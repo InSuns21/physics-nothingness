@@ -23,6 +23,14 @@ test('atomic reference, actual equations, figures, cards and print',async({page}
         if(width!==768)await fig.screenshot({path:info.outputPath(f.id+'-'+i+'-'+width+'.png')});
       }
     }
+    const peakGaps=await page.locator('#ATM-XRAY-01 [data-teaching-figure] svg').evaluate(svg=>{
+      const paths=Array.from(svg.querySelectorAll('path'));
+      const curve=paths.find(p=>p.getAttribute('d').startsWith('M104 205 C'));
+      const peaks=paths.find(p=>p.getAttribute('d').startsWith('M190 '));
+      const m=[...peaks.getAttribute('d').matchAll(/M([\d.]+) ([\d.]+)/g)].map(a=>[+a[1],+a[2]]);
+      return m.map(([x,y])=>{let lo=0,hi=curve.getTotalLength();for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(curve.getPointAtLength(mid).x<x)lo=mid;else hi=mid;}return Math.abs(curve.getPointAtLength((lo+hi)/2).y-y);});
+    });
+    for(const gap of peakGaps)expect(gap).toBeLessThan(.05);
     await page.locator('[data-mode="cards"]').click();
     await expect(page.locator('[data-f-answer]')).toBeEmpty();
     await page.locator('[data-f-category]').selectOption('ATM');
