@@ -979,5 +979,947 @@
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"速度–時刻グラフ。横軸より上の面積は正、下の面積は負。変位は面積の符号付きの和。\"><line x1=\"58\" y1=\"126.38\" x2=\"374\" y2=\"126.38\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M366.87 130.01 L374 126.38 L366.87 122.76\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><line x1=\"58\" y1=\"177\" x2=\"58\" y2=\"26\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M61.62 33.13 L58 26 L54.38 33.13\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><text x=\"380\" y=\"211\" text-anchor=\"end\" style=\"font-size:14px\">t [s]</text><text x=\"10\" y=\"18\" text-anchor=\"start\" style=\"font-size:14px\">v [m/s]</text><line x1=\"58\" y1=\"123.38\" x2=\"58\" y2=\"130.38\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"58\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">0</text><line x1=\"231.77\" y1=\"123.38\" x2=\"231.77\" y2=\"130.38\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"231.77\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">3</text><line x1=\"347.62\" y1=\"123.38\" x2=\"347.62\" y2=\"130.38\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"347.62\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">5</text><line x1=\"54\" y1=\"162.54\" x2=\"62\" y2=\"162.54\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"167.54\" text-anchor=\"end\" style=\"font-size:13px\">−1</text><line x1=\"54\" y1=\"54.08\" x2=\"62\" y2=\"54.08\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"59.08\" text-anchor=\"end\" style=\"font-size:13px\">2</text><rect x=\"58\" y=\"54.08\" width=\"173.77\" height=\"72.31\" fill=\"#e4edf3\" stroke=\"#195f99\" stroke-width=\"1.2\"/><rect x=\"231.77\" y=\"126.38\" width=\"115.85\" height=\"36.15\" fill=\"#f7e8d8\" stroke=\"#a4521c\" stroke-width=\"1.2\"/><line x1=\"231.77\" y1=\"54.08\" x2=\"231.77\" y2=\"162.54\" stroke=\"#74818a\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"144.89\" y=\"90.23\" text-anchor=\"middle\" style=\"font-size:16px\">＋6 m</text><text x=\"289.7\" y=\"150.27\" text-anchor=\"middle\" style=\"font-size:14px\">−2 m</text><line x1=\"231.77\" y1=\"131.38\" x2=\"231.77\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"347.62\" y1=\"131.38\" x2=\"347.62\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"58\" y1=\"177\" x2=\"365\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\"/></svg>"
       }
     ]
+  },
+  {
+    "id": "THM-TEMP-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "絶対温度とセルシウス温度",
+    "equation": "\\begin{gathered}T=t+273.15\\\\\\Delta T=\\Delta t\\end{gathered}",
+    "meaning": "気体の状態方程式では絶対温度を使います。温度差の数値は両方の目盛で等しくなります。",
+    "conditions": "絶対温度は K、セルシウス温度は ℃ で表します。温度差には同じ大きさの目盛を用います。",
+    "units": [
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "絶対温度",
+        "unit": "K"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "セルシウス温度",
+        "unit": "℃"
+      },
+      {
+        "symbol": "\\(\\Delta T\\)",
+        "meaning": "絶対温度の変化",
+        "unit": "K"
+      },
+      {
+        "symbol": "\\(\\Delta t\\)",
+        "meaning": "セルシウス温度の変化",
+        "unit": "℃"
+      }
+    ],
+    "derivation": "両目盛の1目盛は同じ大きさで、原点だけが273.15だけ異なります。差をとると原点の違いが消えます。",
+    "example": "20 ℃ から80 ℃ まで加熱すると、\n\\[T_1=293.15\\,\\mathrm K,\\quad T_2=353.15\\,\\mathrm K\\]\n\\[\\Delta T=353.15-293.15=60.00\\,\\mathrm K\\]",
+    "misuse": "状態方程式の温度に20をそのまま代入しない。温度差に273.15を加えない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "セルシウス温度から絶対温度を求める式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "温度差を K と ℃ で表した数値の関係は？"
+      }
+    ],
+    "figureOmissionReason": "原点の移動と差の不変性は短い数値例で直接確認できる。"
+  },
+  {
+    "id": "THM-HEAT-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "熱量・熱容量・比熱",
+    "equation": "\\begin{gathered}Q=mc\\Delta T\\\\C=mc,\\quad Q=C\\Delta T\\end{gathered}",
+    "meaning": "温度を変えるために必要な熱量は、質量、比熱、温度変化に比例します。",
+    "conditions": "物質の状態が変わらず、比熱を一定とみなせる温度範囲。仕事などによる別のエネルギー移動がある場合は区別します。",
+    "units": [
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "物体が受け取る熱量",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(c\\)",
+        "meaning": "比熱",
+        "unit": "J/(kg·K)"
+      },
+      {
+        "symbol": "\\(\\Delta T\\)",
+        "meaning": "温度変化",
+        "unit": "K"
+      },
+      {
+        "symbol": "\\(C\\)",
+        "meaning": "物体全体の熱容量",
+        "unit": "J/K"
+      }
+    ],
+    "derivation": "単位質量を1 Kだけ温める熱量が比熱です。質量を掛けると物体全体の熱容量になります。",
+    "example": "0.20 kg の水（比熱 4200 J/(kg·K)）を5.0 K温めると、\n\\[Q=0.20\\times4200\\times5.0=4.2\\times10^3\\,\\mathrm J\\]",
+    "misuse": "熱容量と比熱を混同しない。相変化の途中に適用しない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "比熱、質量、温度変化から熱量を求める式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "比熱一定の式を使うとき、相変化について必要な条件は？"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "状態が変化しない斜めの区間では、加熱量が温度変化に対応します。 氷から水への加熱の概念図（横軸の長さは実際の熱量の比ではありません）。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"加熱に伴う温度変化。固体、融解、液体の順で温度が変化する。\"><line x1=\"60\" y1=\"205\" x2=\"375\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"60\" y1=\"205\" x2=\"60\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"14\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\">T [℃]</text><text x=\"375\" y=\"238\" text-anchor=\"end\" style=\"font-size:14px\">加えた熱量 [J]</text><line x1=\"56\" y1=\"118\" x2=\"64\" y2=\"118\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"123\" text-anchor=\"end\" style=\"font-size:13px\">0</text><polyline points=\"60,180 125,118 275,118 350,40\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"/><text x=\"97\" y=\"170\" text-anchor=\"middle\" style=\"font-size:14px\">固体</text><text x=\"200\" y=\"104\" text-anchor=\"middle\" style=\"font-size:14px\">融解</text><text x=\"332\" y=\"112\" text-anchor=\"middle\" style=\"font-size:14px\">液体</text><line x1=\"125\" y1=\"118\" x2=\"125\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"275\" y1=\"118\" x2=\"275\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"200\" y=\"195\" text-anchor=\"middle\" style=\"font-size:14px\">潜熱</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "THM-LATENT-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "潜熱と状態変化",
+    "equation": "Q=mL",
+    "meaning": "融解や蒸発では、温度を変えずに受け取る熱が状態変化に使われます。",
+    "conditions": "純物質が一定圧力で相平衡を保って状態変化する場合。融解熱と蒸発熱を区別します。",
+    "units": [
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "物体が受け取る熱量",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "状態が変化する部分の質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(L\\)",
+        "meaning": "単位質量当たりの潜熱",
+        "unit": "J/kg"
+      }
+    ],
+    "derivation": "単位質量の状態変化に必要な熱量が潜熱なので、変化した質量に比例します。",
+    "example": "0 ℃ の氷0.050 kgをすべて融かす。融解熱を \\(3.34\\times10^5\\,\\mathrm{J/kg}\\) とすると、\n\\[Q=0.050\\times3.34\\times10^5=1.67\\times10^4\\,\\mathrm J\\]",
+    "misuse": "相変化中に比熱を掛けて熱量を0としない。凝固や凝縮では物体から熱が出ます。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "質量と潜熱から状態変化に必要な熱量を求める式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "純物質の融解中、圧力一定で温度はどう変化する？"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "融解中は加熱しても温度が変わらず、熱は状態変化に使われます。 氷から水への加熱の概念図（横軸の長さは実際の熱量の比ではありません）。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"加熱に伴う温度変化。固体、融解、液体の順で温度が変化する。\"><line x1=\"60\" y1=\"205\" x2=\"375\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"60\" y1=\"205\" x2=\"60\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"14\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\">T [℃]</text><text x=\"375\" y=\"238\" text-anchor=\"end\" style=\"font-size:14px\">加えた熱量 [J]</text><line x1=\"56\" y1=\"118\" x2=\"64\" y2=\"118\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"123\" text-anchor=\"end\" style=\"font-size:13px\">0</text><polyline points=\"60,180 125,118 275,118 350,40\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"/><text x=\"97\" y=\"170\" text-anchor=\"middle\" style=\"font-size:14px\">固体</text><text x=\"200\" y=\"104\" text-anchor=\"middle\" style=\"font-size:14px\">融解</text><text x=\"332\" y=\"112\" text-anchor=\"middle\" style=\"font-size:14px\">液体</text><line x1=\"125\" y1=\"118\" x2=\"125\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"275\" y1=\"118\" x2=\"275\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"200\" y=\"195\" text-anchor=\"middle\" style=\"font-size:14px\">潜熱</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "THM-BALANCE-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "熱量保存と混合",
+    "equation": "\\sum_i m_i c_i(T-T_i)=0",
+    "meaning": "断熱容器内で温度の異なる物体を接触させると、放出熱量と吸収熱量が等しくなります。",
+    "conditions": "外部との熱のやり取り、仕事、相変化を無視し、熱平衡後の温度が共通。容器にも熱容量があれば含めます。",
+    "units": [
+      {
+        "symbol": "\\(\\sum_i\\)",
+        "meaning": "熱交換するすべての物体についての和",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(m_i\\)",
+        "meaning": "各物体の質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(c_i\\)",
+        "meaning": "各物体の比熱",
+        "unit": "J/(kg·K)"
+      },
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "熱平衡後の温度",
+        "unit": "K"
+      },
+      {
+        "symbol": "\\(T_i\\)",
+        "meaning": "各物体の初期温度",
+        "unit": "K"
+      }
+    ],
+    "derivation": "各物体が受け取る熱量を符号付きで足し合わせると、外部から熱が入らないため0になります。",
+    "example": "同じ比熱の水0.10 kg（80 ℃）と0.30 kg（20 ℃）を混ぜると、\n\\[0.10(t-80)+0.30(t-20)=0\\]\n\\[t=35\\,^\\circ\\mathrm C\\]\n温度差で表した式なのでセルシウス温度を使っても同じ結果になります。",
+    "misuse": "質量・比熱が異なる場合に単純平均しない。容器の熱容量を無条件に無視しない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "断熱容器内の複数の物体について熱量保存の式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "容器の熱容量を無視できないときはどう扱う？"
+      }
+    ],
+    "figureOmissionReason": "温度差の符号と加重平均の数値例が主題で、装置形状は計算に関与しない。"
+  },
+  {
+    "id": "THM-GAS-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "理想気体の状態方程式",
+    "equation": "\\begin{gathered}pV=nRT\\\\pV=Nk_{\\mathrm B}T\\end{gathered}",
+    "meaning": "気体の圧力、体積、温度、物質量を結び付けます。物質量が一定なら状態を比較できます。",
+    "conditions": "理想気体として扱える熱平衡状態。圧力は絶対圧、温度は絶対温度です。",
+    "units": [
+      {
+        "symbol": "\\(p\\)",
+        "meaning": "圧力",
+        "unit": "Pa"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "体積",
+        "unit": "m³"
+      },
+      {
+        "symbol": "\\(n\\)",
+        "meaning": "物質量",
+        "unit": "mol"
+      },
+      {
+        "symbol": "\\(R\\)",
+        "meaning": "気体定数（約8.31）",
+        "unit": "J/(mol·K)"
+      },
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "絶対温度",
+        "unit": "K"
+      },
+      {
+        "symbol": "\\(N\\)",
+        "meaning": "分子数",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(k_{\\mathrm B}\\)",
+        "meaning": "ボルツマン定数",
+        "unit": "J/K"
+      }
+    ],
+    "derivation": "一定量の気体のボイル・シャルルの法則をまとめると pV/T は一定です。物質量に比例するので nR と表し、分子数で表すと \\(nR=Nk_{\\mathrm B}\\) となります。",
+    "example": "1.0 mol、300 K、100 kPa の気体の体積は、\n\\[V=\\frac{1.0\\times8.31\\times300}{1.00\\times10^5}\\]\n\\[V=2.49\\times10^{-2}\\,\\mathrm{m^3}\\simeq24.9\\,\\mathrm L\\]",
+    "misuse": "ゲージ圧、セルシウス温度、LをPa・m³の式にそのまま混在させない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "理想気体の状態方程式を物質量と分子数でそれぞれ表すと？"
+      },
+      {
+        "type": "condition",
+        "prompt": "圧力と温度に用いる基準は？"
+      }
+    ],
+    "figureOmissionReason": "状態変数の単位換算が中心で、状態変化のグラフは個別公式に置く。"
+  },
+  {
+    "id": "THM-KINETIC-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "気体分子運動論・圧力と温度",
+    "equation": "\\begin{gathered}pV=\\frac13 Nm\\overline{v^2}\\\\\\frac12m\\overline{v^2}=\\frac32k_{\\mathrm B}T\\end{gathered}",
+    "meaning": "分子が容器の壁に衝突して圧力を生じます。分子1個の平均並進運動エネルギーは絶対温度に比例します。",
+    "conditions": "理想気体、分子の弾性衝突、方向による運動の偏りがない平衡状態。平均は速度の二乗について取ります。",
+    "units": [
+      {
+        "symbol": "\\(p\\)",
+        "meaning": "圧力",
+        "unit": "Pa"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "容器の体積",
+        "unit": "m³"
+      },
+      {
+        "symbol": "\\(N\\)",
+        "meaning": "分子数",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "分子1個の質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(\\overline{v^2}\\)",
+        "meaning": "速さの二乗の平均",
+        "unit": "m²/s²"
+      },
+      {
+        "symbol": "\\(k_{\\mathrm B}\\)",
+        "meaning": "ボルツマン定数",
+        "unit": "J/K"
+      },
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "絶対温度",
+        "unit": "K"
+      }
+    ],
+    "derivation": "箱の長さを L とすると、x方向速度成分が \\(v_x\\) の分子は同じ壁へ戻る時間が \\(2L/|v_x|\\) で、壁へ渡す力積は \\(2m|v_x|\\) です。従って平均力は \\(mv_x^2/L\\) となります。方向に偏りがないため \\(\\overline{v_x^2}=\\overline{v^2}/3\\)。全分子の平均力を壁面積で割ると圧力の式を得ます。状態方程式と比較すれば温度との関係が得られます。",
+    "example": "分子1個の質量を \\(4.0\\times10^{-26}\\,\\mathrm{kg}\\)、二乗平均平方根速度を 500 m/s とすると、\n\\[\\frac12m\\overline{v^2}=5.0\\times10^{-21}\\,\\mathrm J\\]\n\\[T=\\frac{2(5.0\\times10^{-21})}{3(1.38\\times10^{-23})}\\simeq242\\,\\mathrm K\\]",
+    "misuse": "平均速度の二乗と速さの二乗の平均は異なる。分子の回転・振動エネルギーを含めた内部エネルギーとは区別する。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "分子の速さの二乗平均から気体の圧力と温度を表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "1/3という係数は、分子の運動についてどのような仮定から出る？"
+      }
+    ],
+    "figures": [
+      {
+        "place": "derivation",
+        "caption": "壁面に垂直な速度成分は弾性衝突で反転します。折れ線は分子中心の経路です（分子の大きさは模式的に誇張しています）。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"分子の中心は右壁の手前で反射する。右壁に垂直な速度成分の符号のみが反転する。\"><rect x=\"40\" y=\"48\" width=\"290\" height=\"151\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"2\"/><path d=\"M175 67 L316 110\" stroke=\"#a4521c\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M235 80 L245.5 88.5 L231 90\" stroke=\"#a4521c\" stroke-width=\"2.2\" fill=\"none\"/><path d=\"M316 110 L175 153\" stroke=\"#195f99\" stroke-width=\"2.4\" fill=\"none\"/><path d=\"M260 132 L245.5 131.5 L256 123\" stroke=\"#195f99\" stroke-width=\"2.2\" fill=\"none\"/><circle cx=\"316\" cy=\"110\" r=\"14\" fill=\"#e4edf3\" stroke=\"#195f99\" stroke-width=\"2\"/><circle cx=\"316\" cy=\"110\" r=\"2.7\" fill=\"#195f99\"/><text x=\"191\" y=\"61\" text-anchor=\"middle\" style=\"font-size:14px\">衝突前</text><text x=\"191\" y=\"176\" text-anchor=\"middle\" style=\"font-size:14px\">衝突後</text><line x1=\"40\" y1=\"199\" x2=\"40\" y2=\"229\" stroke=\"#293941\" stroke-width=\"1.5\"/><line x1=\"330\" y1=\"199\" x2=\"330\" y2=\"229\" stroke=\"#293941\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"219\" x2=\"330\" y2=\"219\" stroke=\"#293941\" stroke-width=\"1.5\"/><path d=\"M48 215 L40 219 L48 223 M322 215 L330 219 L322 223\" stroke=\"#293941\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"185\" y=\"241\" text-anchor=\"middle\" style=\"font-size:14px\">箱の長さ L</text><text x=\"340\" y=\"44\" text-anchor=\"start\" style=\"font-size:13px\">壁</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "THM-INTERNAL-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "単原子分子理想気体の内部エネルギー",
+    "equation": "\\begin{gathered}U=\\frac32nRT=\\frac32pV\\\\\\Delta U=\\frac32nR\\Delta T\\end{gathered}",
+    "meaning": "単原子分子理想気体の内部エネルギーは温度だけで決まります。",
+    "conditions": "単原子分子理想気体で、分子間の位置エネルギーを無視します。変化の式では物質量を一定とします。",
+    "units": [
+      {
+        "symbol": "\\(U\\)",
+        "meaning": "内部エネルギー",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(n\\)",
+        "meaning": "物質量",
+        "unit": "mol"
+      },
+      {
+        "symbol": "\\(R\\)",
+        "meaning": "気体定数",
+        "unit": "J/(mol·K)"
+      },
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "絶対温度",
+        "unit": "K"
+      },
+      {
+        "symbol": "\\(p\\)",
+        "meaning": "圧力",
+        "unit": "Pa"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "体積",
+        "unit": "m³"
+      },
+      {
+        "symbol": "\\(\\Delta U\\)",
+        "meaning": "内部エネルギーの変化",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(\\Delta T\\)",
+        "meaning": "絶対温度の変化",
+        "unit": "K"
+      }
+    ],
+    "derivation": "分子1個の平均並進運動エネルギーは \\(\\frac32k_{\\mathrm B}T\\) なので、分子数 N を掛けると内部エネルギーになります。状態方程式から pV の形でも表せます。",
+    "example": "2.0 mol の単原子分子理想気体を10 K温めると、\n\\[\\Delta U=\\frac32\\times2.0\\times8.31\\times10=249.3\\,\\mathrm J\\]",
+    "misuse": "二原子分子などに3/2を無条件で用いない。内部エネルギー変化と受け取った熱量が常に等しいわけではない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "単原子分子理想気体の内部エネルギーとその変化を求める式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "係数3/2を用いるにはどのような気体が前提？"
+      }
+    ],
+    "figureOmissionReason": "気体分子の模式図は圧力・温度の導出に集約し、ここでは分子数を掛ける計算を中心にする。"
+  },
+  {
+    "id": "THM-WORK-01",
+    "category": "THM",
+    "level": "guided",
+    "title": "気体の仕事と p–V グラフ",
+    "equation": "\\begin{gathered}W=\\int_{V_1}^{V_2}p\\,dV\\\\W=p(V_2-V_1)\\quad(\\text{圧力一定})\\end{gathered}",
+    "meaning": "気体が外部へした仕事を正とします。準静的変化では p–V グラフの符号付き面積が仕事になります。",
+    "conditions": "閉じた系の体積仕事。境界で外圧と気体圧力が等しいとみなせる準静的変化。積の形は圧力一定の場合に限ります。",
+    "units": [
+      {
+        "symbol": "\\(W\\)",
+        "meaning": "気体が外部へした仕事",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(p\\)",
+        "meaning": "気体の圧力",
+        "unit": "Pa"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "体積",
+        "unit": "m³"
+      },
+      {
+        "symbol": "\\(V_1,V_2\\)",
+        "meaning": "初めと終わりの体積",
+        "unit": "m³"
+      },
+      {
+        "symbol": "\\(dV\\)",
+        "meaning": "微小な体積変化",
+        "unit": "m³"
+      }
+    ],
+    "derivation": "断面積 A のピストンに働く力は pA。距離 \\(\\Delta x\\) だけ動くと仕事は \\(pA\\Delta x=p\\Delta V\\) です。圧力が変わる場合は小さな区間の仕事を足し合わせます。",
+    "example": "100 kPa のまま2.0 Lから5.0 Lへ膨張すると、\n\\[W=100\\times(5.0-2.0)=300\\,\\mathrm J\\]\n1 kPa·L = 1 J です。逆の変化なら −300 J となります。",
+    "misuse": "圧縮の仕事を正として第一法則にそのまま代入しない。圧力が変化するとき終状態の圧力と体積差の積で求めない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "準静的変化において気体が外部へする仕事の一般式と定圧の場合の式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "p–V グラフの面積が仕事に等しいとみなせる条件は？"
+      }
+    ],
+    "figures": [
+      {
+        "place": "derivation",
+        "caption": "ピストンの移動距離と体積変化の関係。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"断面積Aのピストンが距離Δxだけ右へ移動する。気体の仕事は圧力と体積変化の積。\"><rect x=\"38\" y=\"69\" width=\"175\" height=\"96\" fill=\"#dceaf3\"/><path d=\"M38 69 H340 M38 69 V165 H340\" stroke=\"#293941\" fill=\"none\" stroke-width=\"3\"/><rect x=\"213\" y=\"69\" width=\"12\" height=\"96\" fill=\"#768792\" stroke=\"#293941\"/><rect x=\"302\" y=\"69\" width=\"12\" height=\"96\" fill=\"none\" stroke=\"#293941\" stroke-dasharray=\"5 4\"/><line x1=\"225\" y1=\"117\" x2=\"302\" y2=\"117\" stroke=\"#a4521c\" stroke-width=\"2.5\"/><path d=\"M294 112 L302 117 L294 122\" stroke=\"#a4521c\" fill=\"none\" stroke-width=\"2\"/><text x=\"120\" y=\"120\" text-anchor=\"middle\" style=\"font-size:14px\">気体 p</text><text x=\"219\" y=\"57\" text-anchor=\"middle\" style=\"font-size:14px\">面積 A</text><text x=\"267\" y=\"101\" text-anchor=\"middle\" style=\"font-size:14px\">膨張</text><line x1=\"213\" y1=\"165\" x2=\"213\" y2=\"215\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"302\" y1=\"165\" x2=\"302\" y2=\"215\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"213\" y1=\"201\" x2=\"302\" y2=\"201\" stroke=\"#293941\" stroke-width=\"1.5\" /><path d=\"M221 197 L213 201 L221 205 M294 197 L302 201 L294 205\" stroke=\"#293941\" fill=\"none\"/><text x=\"257\" y=\"230\" text-anchor=\"middle\" style=\"font-size:14px\">Δx</text></svg>"
+      },
+      {
+        "place": "example",
+        "caption": "青い長方形の面積が膨張仕事300 Jを表します。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"100 kPaの定圧膨張。体積2 Lから5 Lまでの下の面積は300 J。\"><line x1=\"60\" y1=\"207\" x2=\"375\" y2=\"207\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"60\" y1=\"207\" x2=\"60\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.5\" /><path d=\"M366 203 L375 207 L366 211 M56 29 L60 20 L64 29\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.5\"/><text x=\"378\" y=\"241\" text-anchor=\"end\" style=\"font-size:14px\">V [L]</text><text x=\"14\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\">p [kPa]</text><text x=\"52\" y=\"222\" text-anchor=\"end\" style=\"font-size:13px\">0</text><line x1=\"160\" y1=\"203\" x2=\"160\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"160\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">2</text><line x1=\"310\" y1=\"203\" x2=\"310\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"310\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">5</text><line x1=\"56\" y1=\"91\" x2=\"64\" y2=\"91\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"95\" text-anchor=\"end\" style=\"font-size:13px\">100</text><polygon points=\"160.00,207.00 160.00,91.00 310.00,91.00 310.00,207.00\" fill=\"#dceaf3\" stroke=\"none\"/><polyline points=\"160.00,91.00 310.00,91.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M227 95 L235 91 L227 87\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"160\" cy=\"91\" r=\"3.4\" fill=\"#293941\"/><text x=\"153\" y=\"83\" text-anchor=\"end\" style=\"font-size:13px\">1</text><circle cx=\"310\" cy=\"91\" r=\"3.4\" fill=\"#293941\"/><text x=\"317\" y=\"83\" text-anchor=\"start\" style=\"font-size:13px\">2</text><text x=\"235\" y=\"149\" text-anchor=\"middle\" fill=\"#293941\" style=\"font-size:14px\">300 J</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "THM-FIRST-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "熱力学第一法則",
+    "equation": "\\Delta U=Q-W",
+    "meaning": "熱を受け取ることと外部への仕事によって系の内部エネルギーが変わります。",
+    "conditions": "閉じた系の内部エネルギー収支。系全体の運動・位置エネルギーの変化を無視できる場合。Qは気体が受け取る熱を正、Wは気体が外部へした仕事を正とします。",
+    "units": [
+      {
+        "symbol": "\\(\\Delta U\\)",
+        "meaning": "内部エネルギーの変化",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "気体が受け取った熱量",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(W\\)",
+        "meaning": "気体が外部へした仕事",
+        "unit": "J"
+      }
+    ],
+    "derivation": "エネルギー保存則から、系に入る熱を加え、系から仕事として出るエネルギーを差し引きます。外部が気体にした仕事を用いる教科書では、その仕事はここでの −W です。",
+    "example": "気体が500 Jの熱を受け取って200 Jの仕事をしたとき、\n\\[\\Delta U=500-200=300\\,\\mathrm J\\]\n逆に200 Jの仕事を外部から受ける場合は W = −200 J です。",
+    "misuse": "熱を受け取った量を常に内部エネルギー変化としない。仕事の符号規約を途中で変えない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "気体が外部にした仕事を正とする第一法則は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "圧縮される気体について仕事Wの符号は？"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "エネルギーの入出力を同じ符号規約で数えます。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"系に熱Qが入り、系から外部へ仕事Wが出る。\"><rect x=\"139\" y=\"73\" width=\"122\" height=\"106\" rx=\"3\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"2\"/><line x1=\"32\" y1=\"125\" x2=\"139\" y2=\"125\" stroke=\"#a4521c\" stroke-width=\"2.5\"/><path d=\"M130 120 L139 125 L130 130\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"2\"/><line x1=\"261\" y1=\"125\" x2=\"366\" y2=\"125\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M357 120 L366 125 L357 130\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><text x=\"200\" y=\"120\" text-anchor=\"middle\" style=\"font-size:14px\">気体</text><text x=\"200\" y=\"146\" text-anchor=\"middle\" style=\"font-size:14px\">ΔU</text><text x=\"84\" y=\"107\" text-anchor=\"middle\" style=\"font-size:14px\">熱 Q</text><text x=\"314\" y=\"107\" text-anchor=\"middle\" style=\"font-size:14px\">仕事 W</text><text x=\"200\" y=\"211\" text-anchor=\"middle\" style=\"font-size:14px\">ΔU = Q − W</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "THM-CVCP-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "定積・定圧モル比熱とマイヤーの関係",
+    "equation": "\\begin{gathered}C_V=\\frac32 R,\\quad C_p=\\frac52 R\\\\C_p-C_V=R\\\\\\Delta U=nC_V\\Delta T\\end{gathered}",
+    "meaning": "定圧加熱では内部エネルギーの増加だけでなく膨張仕事も必要です。その分だけ定圧モル比熱が大きくなります。",
+    "conditions": "最初の係数3/2と5/2は単原子分子理想気体。マイヤーの関係は理想気体に成立し、有限温度変化の式ではモル比熱を一定とします。",
+    "units": [
+      {
+        "symbol": "\\(C_V\\)",
+        "meaning": "定積モル比熱",
+        "unit": "J/(mol·K)"
+      },
+      {
+        "symbol": "\\(C_p\\)",
+        "meaning": "定圧モル比熱",
+        "unit": "J/(mol·K)"
+      },
+      {
+        "symbol": "\\(R\\)",
+        "meaning": "気体定数",
+        "unit": "J/(mol·K)"
+      },
+      {
+        "symbol": "\\(\\Delta U\\)",
+        "meaning": "内部エネルギーの変化",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(n\\)",
+        "meaning": "物質量",
+        "unit": "mol"
+      },
+      {
+        "symbol": "\\(\\Delta T\\)",
+        "meaning": "絶対温度の変化",
+        "unit": "K"
+      }
+    ],
+    "derivation": "定積変化では仕事が0なので受け取った熱は内部エネルギーの増加に等しく、単原子分子では \\(C_V=3R/2\\)。定圧変化では状態方程式から仕事は \\(p\\Delta V=nR\\Delta T\\)。第一法則に代入して、\n\\[nC_p\\Delta T=nC_V\\Delta T+nR\\Delta T\\]",
+    "example": "2.0 molの単原子分子理想気体を10 K温めると、\n\\[Q_V=2.0\\times\\frac32\\times8.31\\times10=249.3\\,\\mathrm J\\]\n\\[Q_p=2.0\\times\\frac52\\times8.31\\times10=415.5\\,\\mathrm J\\]\n差166.2 Jは定圧膨張の仕事です。",
+    "misuse": "定圧モル比熱を内部エネルギー変化の計算に使わない。物質の種類による自由度の違いを無視しない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "単原子分子理想気体の定積・定圧モル比熱とマイヤーの関係は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "3R/2と5R/2という値を使う気体の条件は？"
+      }
+    ],
+    "figureOmissionReason": "定積・定圧の比較はエネルギー収支と数値の差で説明し、p–V図は各状態変化に置く。"
+  },
+  {
+    "id": "THM-ISOCHORIC-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "定積変化",
+    "equation": "\\begin{gathered}\\frac{p_1}{T_1}=\\frac{p_2}{T_2}\\\\W=0,\\quad Q=\\Delta U\\end{gathered}",
+    "meaning": "体積一定の加熱では圧力が上がります。体積仕事がないため受け取った熱は内部エネルギーの増加になります。",
+    "conditions": "物質量一定の理想気体。体積一定で、体積仕事以外の仕事を考えません。",
+    "units": [
+      {
+        "symbol": "\\(p_1,p_2\\)",
+        "meaning": "初めと終わりの圧力",
+        "unit": "Pa"
+      },
+      {
+        "symbol": "\\(T_1,T_2\\)",
+        "meaning": "初めと終わりの絶対温度",
+        "unit": "K"
+      },
+      {
+        "symbol": "\\(W\\)",
+        "meaning": "気体が外部へした仕事",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "気体が受け取った熱量",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(\\Delta U\\)",
+        "meaning": "内部エネルギーの変化",
+        "unit": "J"
+      }
+    ],
+    "derivation": "状態方程式から p/T は一定です。体積の変化がないので体積仕事が0となり、第一法則から Q=ΔU です。",
+    "example": "体積4.0 Lの単原子分子理想気体の圧力が100 kPaから150 kPaに上がると、\n\\[Q=\\Delta U=\\frac32\\times4.0\\times(150-100)=300\\,\\mathrm J\\]",
+    "misuse": "圧力が変わっても体積変化がなければ体積仕事は0。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "理想気体の定積変化における圧力と温度の関係、仕事と熱量は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "定積変化で体積仕事が0となる理由は？"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "体積が一定なので p–V 図は縦線となり、仕事の面積は0です。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"4 Lの定積加熱、100 kPaから150 kPa。\"><line x1=\"60\" y1=\"207\" x2=\"375\" y2=\"207\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"60\" y1=\"207\" x2=\"60\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.5\" /><path d=\"M366 203 L375 207 L366 211 M56 29 L60 20 L64 29\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.5\"/><text x=\"378\" y=\"241\" text-anchor=\"end\" style=\"font-size:14px\">V [L]</text><text x=\"14\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\">p [kPa]</text><text x=\"52\" y=\"222\" text-anchor=\"end\" style=\"font-size:13px\">0</text><line x1=\"260\" y1=\"203\" x2=\"260\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"260\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">4</text><line x1=\"56\" y1=\"120\" x2=\"64\" y2=\"120\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"124\" text-anchor=\"end\" style=\"font-size:13px\">100</text><line x1=\"56\" y1=\"76.5\" x2=\"64\" y2=\"76.5\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"80.5\" text-anchor=\"end\" style=\"font-size:13px\">150</text><polyline points=\"260.00,120.00 260.00,76.50\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M264 106.25 L260 98.25 L256 106.25\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"260\" cy=\"120\" r=\"3.4\" fill=\"#293941\"/><text x=\"269\" y=\"125\" text-anchor=\"start\" style=\"font-size:13px\">1</text><circle cx=\"260\" cy=\"76.5\" r=\"3.4\" fill=\"#293941\"/><text x=\"269\" y=\"71.5\" text-anchor=\"start\" style=\"font-size:13px\">2</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "THM-ISOBARIC-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "定圧変化",
+    "equation": "\\begin{gathered}\\frac{V_1}{T_1}=\\frac{V_2}{T_2}\\\\W=p(V_2-V_1),\\quad Q=\\Delta U+W\\end{gathered}",
+    "meaning": "圧力一定の加熱では体積が増えます。受け取った熱の一部が膨張仕事に使われます。",
+    "conditions": "物質量一定の理想気体で、準静的に圧力を一定に保ちます。",
+    "units": [
+      {
+        "symbol": "\\(V_1,V_2\\)",
+        "meaning": "初めと終わりの体積",
+        "unit": "m³"
+      },
+      {
+        "symbol": "\\(T_1,T_2\\)",
+        "meaning": "初めと終わりの絶対温度",
+        "unit": "K"
+      },
+      {
+        "symbol": "\\(p\\)",
+        "meaning": "一定の圧力",
+        "unit": "Pa"
+      },
+      {
+        "symbol": "\\(W\\)",
+        "meaning": "気体が外部へした仕事",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "気体が受け取った熱量",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(\\Delta U\\)",
+        "meaning": "内部エネルギーの変化",
+        "unit": "J"
+      }
+    ],
+    "derivation": "状態方程式から V/T は一定。p–V 図の面積は長方形なので仕事は pΔV となり、第一法則を変形して熱量を求めます。",
+    "example": "単原子分子理想気体が100 kPaのまま2.0 Lから5.0 Lへ膨張すると、\n\\[W=300\\,\\mathrm J,\\quad \\Delta U=\\frac32W=450\\,\\mathrm J\\]\n\\[Q=450+300=750\\,\\mathrm J\\]",
+    "misuse": "定圧変化で内部エネルギーと熱量を同一視しない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "定圧変化の状態関係と仕事、熱量は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "定圧膨張では熱の一部が何に使われる？"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "定圧変化の仕事は水平線の下の長方形の面積です。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"100 kPaの定圧膨張、2 Lから5 L。\"><line x1=\"60\" y1=\"207\" x2=\"375\" y2=\"207\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"60\" y1=\"207\" x2=\"60\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.5\" /><path d=\"M366 203 L375 207 L366 211 M56 29 L60 20 L64 29\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.5\"/><text x=\"378\" y=\"241\" text-anchor=\"end\" style=\"font-size:14px\">V [L]</text><text x=\"14\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\">p [kPa]</text><text x=\"52\" y=\"222\" text-anchor=\"end\" style=\"font-size:13px\">0</text><line x1=\"160\" y1=\"203\" x2=\"160\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"160\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">2</text><line x1=\"310\" y1=\"203\" x2=\"310\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"310\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">5</text><line x1=\"56\" y1=\"91\" x2=\"64\" y2=\"91\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"95\" text-anchor=\"end\" style=\"font-size:13px\">100</text><polygon points=\"160.00,207.00 160.00,91.00 310.00,91.00 310.00,207.00\" fill=\"#dceaf3\" stroke=\"none\"/><polyline points=\"160.00,91.00 310.00,91.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M227 95 L235 91 L227 87\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"160\" cy=\"91\" r=\"3.4\" fill=\"#293941\"/><text x=\"152\" y=\"83\" text-anchor=\"end\" style=\"font-size:13px\">1</text><circle cx=\"310\" cy=\"91\" r=\"3.4\" fill=\"#293941\"/><text x=\"318\" y=\"83\" text-anchor=\"start\" style=\"font-size:13px\">2</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "THM-ISOTHERMAL-01",
+    "category": "THM",
+    "level": "guided",
+    "title": "等温変化",
+    "equation": "\\begin{gathered}p_1V_1=p_2V_2\\\\\\Delta U=0,\\quad Q=W\\\\W=nRT\\log\\frac{V_2}{V_1}\\end{gathered}",
+    "meaning": "理想気体の温度が一定なら内部エネルギーは変わりません。膨張仕事をした分だけ熱が流入します。",
+    "conditions": "物質量一定の理想気体で温度一定。対数で表す仕事の式は準静的変化で成り立ち、log は自然対数です。",
+    "units": [
+      {
+        "symbol": "\\(p_1,p_2\\)",
+        "meaning": "初めと終わりの圧力",
+        "unit": "Pa"
+      },
+      {
+        "symbol": "\\(V_1,V_2\\)",
+        "meaning": "初めと終わりの体積",
+        "unit": "m³"
+      },
+      {
+        "symbol": "\\(\\Delta U\\)",
+        "meaning": "内部エネルギーの変化",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "気体が受け取った熱量",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(W\\)",
+        "meaning": "気体が外部へした仕事",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(n\\)",
+        "meaning": "物質量",
+        "unit": "mol"
+      },
+      {
+        "symbol": "\\(R\\)",
+        "meaning": "気体定数",
+        "unit": "J/(mol·K)"
+      },
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "絶対温度",
+        "unit": "K"
+      },
+      {
+        "symbol": "\\(\\log\\)",
+        "meaning": "自然対数（引数は無次元）",
+        "unit": "なし"
+      }
+    ],
+    "derivation": "温度が一定なので pV=nRT は一定です。理想気体の内部エネルギーは温度だけで決まり、ΔU=0。圧力を体積で積分すると、\n\\[W=\\int_{V_1}^{V_2}\\frac{nRT}{V}\\,dV=nRT\\log\\frac{V_2}{V_1}\\]",
+    "example": "初め200 kPa、2.0 Lの気体を等温で4.0 Lにすると、\n\\[p_2=100\\,\\mathrm{kPa}\\]\n\\[Q=W=400\\log 2\\simeq277\\,\\mathrm J\\]",
+    "misuse": "等温と断熱を混同しない。膨張時に熱が入ることを忘れない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "理想気体の等温変化における状態関係、熱量と仕事の関係、準静的仕事の式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "対数で表した仕事の式はどのような変化に適用できる？"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "pV一定の双曲線の下の面積が等温膨張仕事です。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"200 kPa、2 Lから100 kPa、4 Lの等温膨張。\"><line x1=\"60\" y1=\"207\" x2=\"375\" y2=\"207\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"60\" y1=\"207\" x2=\"60\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.5\" /><path d=\"M366 203 L375 207 L366 211 M56 29 L60 20 L64 29\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.5\"/><text x=\"378\" y=\"241\" text-anchor=\"end\" style=\"font-size:14px\">V [L]</text><text x=\"14\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\">p [kPa]</text><text x=\"52\" y=\"222\" text-anchor=\"end\" style=\"font-size:13px\">0</text><line x1=\"180\" y1=\"203\" x2=\"180\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"180\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">2</text><line x1=\"300\" y1=\"203\" x2=\"300\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"300\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">4</text><line x1=\"56\" y1=\"137.39999999999998\" x2=\"64\" y2=\"137.39999999999998\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"141.39999999999998\" text-anchor=\"end\" style=\"font-size:13px\">100</text><line x1=\"56\" y1=\"67.79999999999998\" x2=\"64\" y2=\"67.79999999999998\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"71.79999999999998\" text-anchor=\"end\" style=\"font-size:13px\">200</text><polygon points=\"180.00,207.00 180.00,67.80 181.88,69.94 183.75,72.02 185.63,74.03 187.50,75.99 189.38,77.89 191.25,79.73 193.13,81.52 195.00,83.27 196.88,84.96 198.75,86.61 200.63,88.22 202.50,89.78 204.38,91.30 206.25,92.78 208.13,94.23 210.00,95.64 211.88,97.01 213.75,98.36 215.63,99.67 217.50,100.94 219.38,102.19 221.25,103.41 223.13,104.60 225.00,105.76 226.88,106.90 228.75,108.01 230.63,109.10 232.50,110.17 234.38,111.21 236.25,112.23 238.13,113.22 240.00,114.20 241.88,115.16 243.75,116.09 245.63,117.01 247.50,117.91 249.38,118.79 251.25,119.66 253.13,120.51 255.00,121.34 256.88,122.15 258.75,122.95 260.63,123.74 262.50,124.51 264.38,125.27 266.25,126.01 268.13,126.74 270.00,127.46 271.88,128.16 273.75,128.85 275.63,129.53 277.50,130.20 279.38,130.86 281.25,131.50 283.13,132.14 285.00,132.76 286.88,133.37 288.75,133.98 290.63,134.57 292.50,135.15 294.38,135.73 296.25,136.30 298.13,136.85 300.00,137.40 300.00,207.00\" fill=\"#dceaf3\" stroke=\"none\"/><polyline points=\"180.00,67.80 181.88,69.94 183.75,72.02 185.63,74.03 187.50,75.99 189.38,77.89 191.25,79.73 193.13,81.52 195.00,83.27 196.88,84.96 198.75,86.61 200.63,88.22 202.50,89.78 204.38,91.30 206.25,92.78 208.13,94.23 210.00,95.64 211.88,97.01 213.75,98.36 215.63,99.67 217.50,100.94 219.38,102.19 221.25,103.41 223.13,104.60 225.00,105.76 226.88,106.90 228.75,108.01 230.63,109.10 232.50,110.17 234.38,111.21 236.25,112.23 238.13,113.22 240.00,114.20 241.88,115.16 243.75,116.09 245.63,117.01 247.50,117.91 249.38,118.79 251.25,119.66 253.13,120.51 255.00,121.34 256.88,122.15 258.75,122.95 260.63,123.74 262.50,124.51 264.38,125.27 266.25,126.01 268.13,126.74 270.00,127.46 271.88,128.16 273.75,128.85 275.63,129.53 277.50,130.20 279.38,130.86 281.25,131.50 283.13,132.14 285.00,132.76 286.88,133.37 288.75,133.98 290.63,134.57 292.50,135.15 294.38,135.73 296.25,136.30 298.13,136.85 300.00,137.40\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M230.11946705131308 113.56271095651788 L239.0625 113.71157894736842 L233.8157746234683 106.46783179390856\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"180\" cy=\"67.79999999999998\" r=\"3.4\" fill=\"#293941\"/><text x=\"172\" y=\"59.79999999999998\" text-anchor=\"end\" style=\"font-size:13px\">1</text><circle cx=\"300\" cy=\"137.39999999999998\" r=\"3.4\" fill=\"#293941\"/><text x=\"308\" y=\"129.39999999999998\" text-anchor=\"start\" style=\"font-size:13px\">2</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "THM-ADIABATIC-01",
+    "category": "THM",
+    "level": "guided",
+    "title": "準静的断熱変化・ポアソンの関係",
+    "equation": "\\begin{gathered}Q=0,\\quad \\Delta U=-W\\\\p_1V_1^\\gamma=p_2V_2^\\gamma\\\\T_1V_1^{\\gamma-1}=T_2V_2^{\\gamma-1}\\\\\\gamma=\\frac{C_p}{C_V}\\end{gathered}",
+    "meaning": "外部との熱のやり取りがなく、気体が外部に仕事をする膨張では、理想気体の温度が下がります。",
+    "conditions": "ポアソンの関係は物質量と比熱比が一定の理想気体の可逆・準静的断熱変化。自由膨張など不可逆な断熱変化には一般に使えません。",
+    "units": [
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "気体が受け取った熱量",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(\\Delta U\\)",
+        "meaning": "内部エネルギーの変化",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(W\\)",
+        "meaning": "気体が外部へした仕事",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(p_1,p_2\\)",
+        "meaning": "初めと終わりの圧力",
+        "unit": "Pa"
+      },
+      {
+        "symbol": "\\(V_1,V_2\\)",
+        "meaning": "初めと終わりの体積",
+        "unit": "m³"
+      },
+      {
+        "symbol": "\\(T_1,T_2\\)",
+        "meaning": "初めと終わりの絶対温度",
+        "unit": "K"
+      },
+      {
+        "symbol": "\\(\\gamma\\)",
+        "meaning": "比熱比",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(C_p,C_V\\)",
+        "meaning": "定圧・定積モル比熱",
+        "unit": "J/(mol·K)"
+      }
+    ],
+    "derivation": "断熱条件と第一法則から ΔU=−W が成り立ちます。ポアソンの関係は入試で与えられる場合に使用します。以下はその根拠です。準静的な経路に沿って体積 V を変数とし、内部エネルギーの変化率と仕事の変化率を等置します。\n\\[nC_V\\frac{dT}{dV}=-p=-\\frac{nRT}{V}\\]\nマイヤーの関係から \\(R/C_V=\\gamma-1\\) です。積の微分を使って確認すると、\n\\[\\begin{aligned}\\frac{d}{dV}(TV^{\\gamma-1})&=V^{\\gamma-1}\\frac{dT}{dV}\\\\&\\quad+(\\gamma-1)TV^{\\gamma-2}\\\\&=0\\end{aligned}\\]\nしたがって \\(TV^{\\gamma-1}\\) は一定です。状態方程式を使って \\(T=pV/(nR)\\) を代入すると \\(pV^\\gamma\\) も一定になります。",
+    "example": "単原子分子理想気体（γ=5/3）を320 kPa、1.0 Lから8.0 Lへ準静的に断熱膨張させると、\n\\[p_2=320(1/8)^{5/3}=10\\,\\mathrm{kPa}\\]\n\\[\\frac{T_2}{T_1}=(1/8)^{2/3}=\\frac14\\]\n\\[W=\\frac32(320\\times1.0-10\\times8.0)=360\\,\\mathrm J\\]",
+    "misuse": "熱の出入りがないだけでポアソンの関係を適用しない。等温曲線と同じ形だと考えない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "可逆・準静的断熱変化のポアソンの関係と比熱比の定義は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "断熱自由膨張にポアソンの関係を適用できない理由は？"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "同じ初期状態から膨張する場合、断熱曲線は等温曲線より急に下がります。青：断熱、茶の破線：等温。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"320 kPa、1 Lから8 Lへ膨張する断熱と等温の比較。\"><line x1=\"60\" y1=\"207\" x2=\"375\" y2=\"207\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"60\" y1=\"207\" x2=\"60\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.5\" /><path d=\"M366 203 L375 207 L366 211 M56 29 L60 20 L64 29\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.5\"/><text x=\"378\" y=\"241\" text-anchor=\"end\" style=\"font-size:14px\">V [L]</text><text x=\"14\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\">p [kPa]</text><text x=\"52\" y=\"222\" text-anchor=\"end\" style=\"font-size:13px\">0</text><line x1=\"93.33333333333333\" y1=\"203\" x2=\"93.33333333333333\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"93.33333333333333\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">1</text><line x1=\"326.66666666666663\" y1=\"203\" x2=\"326.66666666666663\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"326.66666666666663\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">8</text><line x1=\"56\" y1=\"202.16666666666666\" x2=\"64\" y2=\"202.16666666666666\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"206.16666666666666\" text-anchor=\"end\" style=\"font-size:13px\">10</text><line x1=\"56\" y1=\"187.66666666666666\" x2=\"64\" y2=\"187.66666666666666\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"191.66666666666666\" text-anchor=\"end\" style=\"font-size:13px\">40</text><line x1=\"56\" y1=\"52.33333333333334\" x2=\"64\" y2=\"52.33333333333334\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"56.33333333333334\" text-anchor=\"end\" style=\"font-size:13px\">320</text><polyline points=\"93.33,52.33 96.98,76.90 100.63,95.77 104.27,110.62 107.92,122.53 111.56,132.25 115.21,140.29 118.85,147.03 122.50,152.75 126.15,157.64 129.79,161.86 133.44,165.54 137.08,168.75 140.73,171.59 144.38,174.10 148.02,176.34 151.67,178.35 155.31,180.15 158.96,181.78 162.60,183.25 166.25,184.60 169.90,185.82 173.54,186.94 177.19,187.97 180.83,188.92 184.48,189.79 188.13,190.60 191.77,191.35 195.42,192.05 199.06,192.69 202.71,193.30 206.35,193.86 210.00,194.39 213.65,194.88 217.29,195.35 220.94,195.79 224.58,196.20 228.23,196.58 231.88,196.95 235.52,197.30 239.17,197.62 242.81,197.93 246.46,198.23 250.10,198.50 253.75,198.77 257.40,199.02 261.04,199.26 264.69,199.49 268.33,199.71 271.98,199.91 275.63,200.11 279.27,200.30 282.92,200.48 286.56,200.66 290.21,200.82 293.85,200.98 297.50,201.14 301.15,201.28 304.79,201.43 308.44,201.56 312.08,201.69 315.73,201.82 319.38,201.94 323.02,202.05 326.67,202.17\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M162.89638488152536 187.85393000934363 L171.71875 186.3822392414437 L165.2479783145953 180.20736160740393\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><polyline points=\"93.33,52.33 96.98,67.58 100.63,80.09 104.27,90.55 107.92,99.41 111.56,107.01 115.21,113.62 118.85,119.40 122.50,124.51 126.15,129.06 129.79,133.13 133.44,136.80 137.08,140.12 140.73,143.14 144.38,145.90 148.02,148.43 151.67,150.76 155.31,152.91 158.96,154.90 162.60,156.75 166.25,158.48 169.90,160.09 173.54,161.59 177.19,163.01 180.83,164.33 184.48,165.58 188.13,166.76 191.77,167.87 195.42,168.93 199.06,169.93 202.71,170.87 206.35,171.77 210.00,172.63 213.65,173.45 217.29,174.22 220.94,174.97 224.58,175.68 228.23,176.35 231.88,177.00 235.52,177.63 239.17,178.22 242.81,178.80 246.46,179.35 250.10,179.88 253.75,180.39 257.40,180.88 261.04,181.36 264.69,181.81 268.33,182.25 271.98,182.68 275.63,183.09 279.27,183.49 282.92,183.87 286.56,184.24 290.21,184.60 293.85,184.95 297.50,185.29 301.15,185.62 304.79,185.94 308.44,186.25 312.08,186.55 315.73,186.84 319.38,187.12 323.02,187.40 326.67,187.67\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"2.4\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"/><path d=\"M210.47724341058736 176.91722552011692 L219.11458333333334 174.59421905027256 L212.0737742038103 169.07815099398238\" stroke=\"#a4521c\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"93.33333333333333\" cy=\"52.33333333333334\" r=\"3.4\" fill=\"#293941\"/><text x=\"101.33333333333333\" y=\"45.33333333333334\" text-anchor=\"start\" style=\"font-size:13px\">1</text><circle cx=\"326.66666666666663\" cy=\"202.16666666666666\" r=\"3.4\" fill=\"#293941\"/><text x=\"140\" y=\"196\" text-anchor=\"middle\" style=\"font-size:13px\">断熱</text><circle cx=\"326.66666666666663\" cy=\"187.66666666666666\" r=\"3.4\" fill=\"#293941\"/><text x=\"216\" y=\"145\" text-anchor=\"middle\" style=\"font-size:13px\">等温</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "THM-CYCLE-01",
+    "category": "THM",
+    "level": "guided",
+    "title": "熱サイクルと p–V 図",
+    "equation": "\\begin{gathered}\\Delta U_{\\mathrm{cycle}}=0\\\\W_{\\mathrm{net}}=Q_{\\mathrm{net}}=\\oint p\\,dV\\end{gathered}",
+    "meaning": "初めの状態に戻る一巡では内部エネルギーの変化が0です。p–V 図の囲まれた面積が一巡の正味仕事を表します。",
+    "conditions": "物質量一定の閉じた系の準静的なサイクル。図の横軸は体積、縦軸は圧力。時計回りを正とします。",
+    "units": [
+      {
+        "symbol": "\\(\\Delta U_{\\mathrm{cycle}}\\)",
+        "meaning": "一巡の内部エネルギー変化",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(W_{\\mathrm{net}}\\)",
+        "meaning": "一巡の正味仕事（気体が外部にする向きを正）",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(Q_{\\mathrm{net}}\\)",
+        "meaning": "一巡の正味吸熱量",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(p\\)",
+        "meaning": "気体の圧力",
+        "unit": "Pa"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "体積",
+        "unit": "m³"
+      },
+      {
+        "symbol": "\\(\\oint\\)",
+        "meaning": "閉じた経路に沿って一巡する積分",
+        "unit": "なし"
+      }
+    ],
+    "derivation": "内部エネルギーは状態で決まるので一巡で変化は0。膨張する区間の仕事から圧縮する区間の仕事の大きさを引くと、閉じた曲線の符号付き面積になります。",
+    "example": "100 kPaと200 kPa、2.0 Lと4.0 Lで囲まれた長方形を時計回りに一巡すると、\n\\[W_{\\mathrm{net}}=(200-100)(4.0-2.0)=200\\,\\mathrm J\\]\n\\[Q_{\\mathrm{net}}=200\\,\\mathrm J\\]",
+    "misuse": "正味吸熱量と、高温側から受け取った総熱量を混同しない。反時計回りなら仕事は負になります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "熱サイクル一巡の内部エネルギー変化と正味仕事・正味吸熱量の関係は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "p–V 図の囲まれた面積が正の仕事になる回り方は？"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "縦線では体積仕事がなく、上側の膨張と下側の圧縮の差が200 Jになります。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"100〜200 kPa、2〜4 Lの時計回り長方形サイクル。\"><line x1=\"60\" y1=\"207\" x2=\"375\" y2=\"207\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"60\" y1=\"207\" x2=\"60\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.5\" /><path d=\"M366 203 L375 207 L366 211 M56 29 L60 20 L64 29\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.5\"/><text x=\"378\" y=\"241\" text-anchor=\"end\" style=\"font-size:14px\">V [L]</text><text x=\"14\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\">p [kPa]</text><text x=\"52\" y=\"222\" text-anchor=\"end\" style=\"font-size:13px\">0</text><line x1=\"180\" y1=\"203\" x2=\"180\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"180\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">2</text><line x1=\"300\" y1=\"203\" x2=\"300\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"300\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">4</text><line x1=\"56\" y1=\"137.39999999999998\" x2=\"64\" y2=\"137.39999999999998\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"141.39999999999998\" text-anchor=\"end\" style=\"font-size:13px\">100</text><line x1=\"56\" y1=\"67.79999999999998\" x2=\"64\" y2=\"67.79999999999998\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"71.79999999999998\" text-anchor=\"end\" style=\"font-size:13px\">200</text><polygon points=\"180.00,137.40 180.00,67.80 300.00,67.80 300.00,137.40\" fill=\"#dceaf3\" stroke=\"none\"/><polyline points=\"180.00,137.40 180.00,67.80\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M184 110.59999999999998 L180 102.59999999999998 L176 110.59999999999998\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><polyline points=\"180.00,67.80 300.00,67.80\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M232 71.79999999999998 L240 67.79999999999998 L232 63.79999999999998\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><polyline points=\"300.00,67.80 300.00,137.40\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M296 94.59999999999998 L300 102.59999999999998 L304 94.59999999999998\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><polyline points=\"300.00,137.40 180.00,137.40\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M248 133.39999999999998 L240 137.39999999999998 L248 141.39999999999998\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"180\" cy=\"137.39999999999998\" r=\"3.4\" fill=\"#293941\"/><text x=\"171\" y=\"153.39999999999998\" text-anchor=\"end\" style=\"font-size:13px\">1</text><circle cx=\"180\" cy=\"67.79999999999998\" r=\"3.4\" fill=\"#293941\"/><text x=\"171\" y=\"60.79999999999998\" text-anchor=\"end\" style=\"font-size:13px\">2</text><circle cx=\"300\" cy=\"67.79999999999998\" r=\"3.4\" fill=\"#293941\"/><text x=\"309\" y=\"60.79999999999998\" text-anchor=\"start\" style=\"font-size:13px\">3</text><circle cx=\"300\" cy=\"137.39999999999998\" r=\"3.4\" fill=\"#293941\"/><text x=\"309\" y=\"153.39999999999998\" text-anchor=\"start\" style=\"font-size:13px\">4</text><text x=\"240\" y=\"102.60000000000001\" text-anchor=\"middle\" fill=\"#293941\" style=\"font-size:14px\">200 J</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "THM-ENGINE-01",
+    "category": "THM",
+    "level": "high-school",
+    "title": "熱機関の効率",
+    "equation": "\\begin{gathered}W=Q_h-Q_c\\\\\\eta=\\frac{W}{Q_h}=1-\\frac{Q_c}{Q_h}\\end{gathered}",
+    "meaning": "熱機関が吸収した熱のうち、外部への正味仕事に変えた割合を熱効率と呼びます。",
+    "conditions": "一巡する熱機関。高温熱源から受け取る熱量Qh、低温熱源へ放出する熱量Qcをそれぞれ正の大きさとして扱います。",
+    "units": [
+      {
+        "symbol": "\\(W\\)",
+        "meaning": "一巡で外部にする正味仕事",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(Q_h\\)",
+        "meaning": "高温側から受け取る熱量",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(Q_c\\)",
+        "meaning": "低温側へ放出する熱量の大きさ",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(\\eta\\)",
+        "meaning": "熱効率",
+        "unit": "なし"
+      }
+    ],
+    "derivation": "一巡の内部エネルギー変化は0なので、正味仕事は吸収した熱と放出した熱の差です。吸収した熱量で割ると効率になります。",
+    "example": "高温側から600 Jを受け取り、低温側へ400 Jを放出すると、\n\\[W=600-400=200\\,\\mathrm J\\]\n\\[\\eta=\\frac{200}{600}=\\frac13\\simeq33.3\\%\\]",
+    "misuse": "分母を正味吸熱量（Qh−Qc）にしない。効率をパーセントで表すときは100を掛けます。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "一巡する熱機関の仕事と熱効率を吸熱量・放熱量で表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "放熱量Qcは符号付きの値か、大きさか？"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "熱機関には高温側から熱が入り、低温側へ熱が出て、外部へ正味仕事をします。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"高温熱源から熱Qhを受け、低温熱源に熱Qcを捨て、外部へ仕事Wをする熱機関。\"><rect x=\"99\" y=\"10\" width=\"196\" height=\"35\" rx=\"3\" fill=\"#f7e8d8\" stroke=\"#293941\"/><rect x=\"130\" y=\"91\" width=\"134\" height=\"65\" rx=\"3\" fill=\"#e4edf3\" stroke=\"#293941\"/><rect x=\"99\" y=\"204\" width=\"196\" height=\"35\" rx=\"3\" fill=\"#e4edf3\" stroke=\"#293941\"/><path d=\"M197 45 V91 M192 81 L197 91 L202 81 M197 156 V204 M192 194 L197 204 L202 194 M264 124 H375 M365 119 L375 124 L365 129\" fill=\"none\" stroke=\"#293941\" stroke-width=\"2\"/><text x=\"197\" y=\"33\" text-anchor=\"middle\" style=\"font-size:14px\">高温熱源</text><text x=\"197\" y=\"130\" text-anchor=\"middle\" style=\"font-size:14px\">熱機関</text><text x=\"197\" y=\"227\" text-anchor=\"middle\" style=\"font-size:14px\">低温熱源</text><text x=\"215\" y=\"73\" text-anchor=\"start\" style=\"font-size:14px\">Qh</text><text x=\"215\" y=\"183\" text-anchor=\"start\" style=\"font-size:14px\">Qc</text><text x=\"320\" y=\"111\" text-anchor=\"middle\" style=\"font-size:14px\">W</text></svg>"
+      }
+    ]
   }
 ]
