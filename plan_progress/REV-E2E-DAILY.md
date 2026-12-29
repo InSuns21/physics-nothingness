@@ -9,3 +9,6 @@
 
 ## 完了条件
 日次・手動のみfull、通常CIでは全件E2Eを実行しないことを回帰テストし、実CIで限定検査を確認。公開ゲート、台帳、単体検査、生成リンク検査は維持する。
+
+## 実装
+全件E2Eをschedule/workflow_dispatchに分離し、通常CIを最大3テストのスモークに限定。差分IDを利用し、共有変更時の代表検査を維持。AGENTS.mdとplan/README.mdの規約を更新。監査: docs/audits/REV-E2E-DAILY.md。
