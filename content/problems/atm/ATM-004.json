@@ -1,0 +1,113 @@
+{
+  "id": "ATM-004",
+  "title": "板に当てる光の向きを変えて力を測るおじさん",
+  "category": "ATM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "運動量",
+    "保存則",
+    "力のつり合い",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "ATM-PHOTON-01",
+    "MEC-IMPULSE-01"
+  ],
+  "prerequisites": [
+    "光子のエネルギーと運動量",
+    "運動量の変化と力積",
+    "ベクトルの成分と連立方程式"
+  ],
+  "assumptions": [
+    "板は支持台に固定されて静止する。透過する光はなく、吸収後に放出される光などによる平均の力は無視する。",
+    "同じ板の両面は同じ鏡面反射率を持ち、反射率は入射角によらない。光の波長は一定とする。"
+  ],
+  "problem": "<p>あるおじさんは、固定された平らな板に単色光を斜めから当て、板が光から受ける力を二方向に分けて記録した。</p><p>板の左面に入る光のエネルギーは1秒当たり \\(P\\,\\mathrm J\\) とする。入射光の進行方向と板に垂直な右向きの方向（法線方向）との角を \\(\\theta\\) とし、板に平行な下向きを接線方向の正とする。入射光は一部が鏡面反射され、残りは吸収される。鏡面反射では入射角と反射角が等しい。入射エネルギーのうち反射する割合を \\(R\\) とする（\\(0\\le R\\le1\\)）。</p><p>光速は \\(c=3.0\\times10^8\\,\\mathrm{m/s}\\) とする。測定した力の法線成分 \\(F_{\\mathrm n}\\) と接線成分 \\(F_{\\mathrm t}\\) は、支持台の力を除いた光による力である。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"支持台に固定された垂直の板に左上から光が入り、左下へ反射する。右向きが法線、下向きが接線。\"><rect x=\"194\" y=\"28\" width=\"12\" height=\"165\" fill=\"#d6e6ef\" stroke=\"#435462\"/><path d=\"M206 193H226V209H174V193H194M150 209H251\" stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"/><path d=\"M45 117H328\" stroke=\"#64748b\" stroke-dasharray=\"4 4\"/><path d=\"M70 24L194 117l-12-3m12 3-6-11M194 117L70 210l7-12m-7 12 13-4\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M157 89A46 46 0 0 0 148 117\" stroke=\"#435462\" fill=\"none\"/><text x=\"145\" y=\"101\" text-anchor=\"end\">θ</text><text x=\"75\" y=\"18\">入射光</text><text x=\"29\" y=\"194\">反射光</text><text x=\"213\" y=\"28\">板</text><path d=\"M247 65H302l-8-5m8 5-8 5M247 65V105l-5-8m5 8 5-8\" stroke=\"#435462\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"309\" y=\"69\">法線</text><text x=\"255\" y=\"107\">接線</text><text x=\"260\" y=\"212\">支持台</text></svg>",
+    "caption": "図1　光の入射方向と板の固定。反射光の矢印は進行方向を示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "光子のエネルギーを \\(E\\) とするとき、1秒間に板に入る光子の個数と、光子全部の運動量の大きさの和を \\(P,E,c\\) を用いて求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "光が吸収される場合と鏡面反射される場合に分け、板が光から受ける力の成分 \\(F_{\\mathrm n},F_{\\mathrm t}\\) を \\(P,R,c,\\theta\\) を用いて求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "\\(\\cos\\theta=4/5,\\ \\sin\\theta=3/5\\) のとき、\\(F_{\\mathrm n}=36\\,\\mathrm{nN}\\)、\\(F_{\\mathrm t}=9.0\\,\\mathrm{nN}\\) であった。\\(1\\,\\mathrm{nN}=10^{-9}\\,\\mathrm N\\) として、\\(P\\) と \\(R\\) を求めよ。また、完全反射する板では接線方向の力が0となる理由を説明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "問(3)の光を当てたまま、板の右面から法線方向に垂直入射する光を追加する。板が光から受ける合力の法線成分を0とするための追加の光のエネルギー毎秒を求めよ。このとき合力の大きさと向きも求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>光子1個の運動量の大きさは \\(p=E/c\\) です。1秒間に入る光のエネルギーは \\(P\\,\\mathrm J\\) なので、光子の個数は</p>\\[N=\\frac{P}{E}\\quad\\text{（1秒当たり）}\\]<p>すべて同じ方向に進むため、1秒間に運ばれる運動量の大きさは</p>\\[Np=\\frac{P}{c}\\]<p>となります。これは単位時間当たりの運動量の流入であり、\\(P/c\\) の単位はNです。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>光が失った運動量を板が受け取ります。光子1個について、法線・接線方向の成分を考えます。</p><table><thead><tr><th>光子の状態</th><th>法線成分</th><th>接線成分</th></tr></thead><tbody><tr><td>入射</td><td>\\(p\\cos\\theta\\)</td><td>\\(p\\sin\\theta\\)</td></tr><tr><td>吸収後</td><td>0</td><td>0</td></tr><tr><td>反射後</td><td>\\(-p\\cos\\theta\\)</td><td>\\(p\\sin\\theta\\)</td></tr></tbody></table><p>吸収では光子の運動量の両成分を板が受け取ります。反射では法線成分だけが反転するため、その2倍が板に渡り、接線方向の変化はありません。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"反射では法線成分が反転して接線成分は変わらない。板には右向きの力が働く。\"><path d=\"M200 20V155M65 85H340\" stroke=\"#64748b\" stroke-dasharray=\"4 4\"/><path d=\"M112 32L200 85l-12-1m12 1-7-10M200 85L112 138l7-10m-7 10 12-1\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M200 85H303l-8-5m8 5-8 5\" stroke=\"#9b4d19\" stroke-width=\"3\" fill=\"none\"/><text x=\"90\" y=\"25\">入射</text><text x=\"79\" y=\"153\">反射</text><text x=\"248\" y=\"73\">板の受ける力</text><text x=\"200\" y=\"174\" text-anchor=\"middle\">鏡面反射の場合</text></svg><figcaption>図2　反射光の運動量の法線成分だけが反転する。</figcaption></figure><p>反射する光子の割合は \\(R\\)、吸収する割合は \\(1-R\\) です。1秒当たりの運動量変化から</p>\\[F_{\\mathrm n}=\\frac{P}{c}\\{(1-R)+2R\\}\\cos\\theta=\\frac{(1+R)P}{c}\\cos\\theta\\]\\[F_{\\mathrm t}=\\frac{(1-R)P}{c}\\sin\\theta\\]<p>完全吸収（\\(R=0\\)）なら力は入射方向、完全反射（\\(R=1\\)）なら力は法線方向になります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問(2)の式に観測値を代入し、法線と接線の2式をそれぞれ整理します。</p>\\[(1+R)P=\\frac{36\\times10^{-9}\\times3.0\\times10^8}{4/5}=13.5\\,\\mathrm W\\]\\[(1-R)P=\\frac{9.0\\times10^{-9}\\times3.0\\times10^8}{3/5}=4.5\\,\\mathrm W\\]<p>加えると \\(2P=18.0\\,\\mathrm W\\)、引くと \\(2RP=9.0\\,\\mathrm W\\) です。</p>\\[P=9.0\\,\\mathrm W,\\qquad R=0.50\\]<p>再代入すると法線力は36 nN、接線力は9.0 nNで観測値と一致します。完全反射では各光子の板に平行な運動量成分が変化せず、板に接線方向の運動量が渡らないため、接線力は0です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>追加する光のエネルギー毎秒を \\(P'\\) とします。右面から垂直入射する光は左向きの力を及ぼします。大きさは問(2)で \\(\\cos\\theta=1\\) とした値です。法線方向のつり合いは</p>\\[36\\times10^{-9}=\\frac{(1+0.50)P'}{3.0\\times10^8}\\]\\[P'=7.2\\,\\mathrm W\\]<p>垂直入射の追加光は接線方向の運動量を運ばないので、もとの接線力は変化しません。したがって光による合力は、板に平行な下向きに</p>\\[F=9.0\\,\\mathrm{nN}\\]<p>です。板は固定されているため、この光による合力は支持台の力によって打ち消されます。</p>"
+    }
+  ],
+  "numericalResult": "\\(P=9.0\\,\\mathrm W,\\ R=0.50\\)。追加光 \\(P'=7.2\\,\\mathrm W\\) で法線力が0となり、光による合力は板に平行な下向きに \\(9.0\\,\\mathrm{nN}\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "radiation-pressure",
+    "afterQuestion": 3,
+    "params": {
+      "power": 9,
+      "c": 300000000
+    },
+    "caption": "図3　光の入射方向・反射率を変えたときの運動量流と力の成分。矢印の長さは同じ種類の量の間で比例する。再生は反射率の連続変更であり、物理時間ではない。",
+    "learningGoal": "吸収・反射の割合と入射方向が法線力・接線力に与える影響を比較する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは光が運ぶ運動量を、板に加わる力から調べたかったのです。光の圧力は、光で推進力を得る光帆にも関係します。反射光の向きを変えると運動量変化の方向も変わります。実際の光帆では反射率の波長・角度依存、吸収による発熱、姿勢なども考慮します。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax College Physics: Photon Momentum",
+      "url": "https://openstax.org/books/college-physics/pages/29-4-photon-momentum",
+      "scope": "光子の運動量、完全吸収・反射による力の一般原理。REF-MEDICALで確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2: Momentum and Radiation Pressure",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/16-4-momentum-and-radiation-pressure",
+      "scope": "放射圧と光帆の一般原理。REF-MEDICALで確認。"
+    }
+  ],
+  "rightsReview": "REF-MEDICALの慈恵2025・日本医科2026前の一般論点から独立設計。原典の粒子反跳・文章・図・誘導・数値を使わず、平板の反射・吸収と2方向の力の逆算を自作。日本医科は二次分析のみ。",
+  "verification": "全小問の自己試解と吸収・反射別の運動量収支による検算。端点・数値・反対光を単体検証。人間・別担当者の試解は未実施。"
+}
