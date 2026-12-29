@@ -22,6 +22,8 @@ const settlingTarget=problems.find(p=>p.id==='MEC-010');
 if(scope?.problems?.includes('MEC-010')&&settlingTarget&&!problemTargets.includes(settlingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(settlingTarget);}
 const cartTarget=problems.find(p=>p.id==='MEC-001');
 if(scope?.problems?.includes('MEC-001')&&cartTarget&&!problemTargets.includes(cartTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cartTarget);}
+const layeredTarget=problems.find(p=>p.id==='OPT-003');
+if(scope?.problems?.includes('OPT-003')&&layeredTarget&&!problemTargets.includes(layeredTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(layeredTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -67,6 +69,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='OPT-003'){
+      const player=page.locator('[data-animation-kind="layered-refraction"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        for(const [i,value] of [[1,'x = 26.2 mm / t = 0.198 ns'],[3,'液体・空気境界：臨界'],[5,'x = 216.0 mm / t = 0.983 ns'],[6,'ガラス・液体境界：臨界'],[8,'x = 43.2 mm / t = 0.234 ns']]){
+          await slider.fill(String(i));await expect(out).toContainText(value);
+        }
+        await slider.fill('5');await player.screenshot({path:info.outputPath('layered-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='OPT-001'){
       const player=page.locator('[data-animation-kind="polarizer-angle"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
