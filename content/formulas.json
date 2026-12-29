@@ -3358,7 +3358,9 @@
     "derivation": "媒質が変わっても境界面で振動数 \\(f\\) は変わりません。\n\\[c=f\\lambda_0,\\quad v=f\\lambda\\]\n二式の比を取り、屈折率の定義を使います。",
     "example": "真空中の波長 \\(600\\,\\mathrm{nm}\\) の光が屈折率1.50の媒質に入ると、\n\\[v=\\frac{3.00\\times10^8}{1.50}=2.00\\times10^8\\,\\mathrm{m/s}\\]\n\\[\\lambda=600/1.50=400\\,\\mathrm{nm}\\]",
     "misuse": "媒質で波長が変わっても振動数は変わりません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-003"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -3454,7 +3456,9 @@
     "derivation": "境界に沿った波面の到達間隔は両側で等しく、幾何学的に \\(\\sin i/\\sin r=v_1/v_2\\) になります。光速と屈折率は反比例し、振動数は境界の両側で同じです。",
     "example": "屈折率1.00から1.50へ入射角 \\(30^\\circ\\) で入ると、\n\\[\\sin r=\\frac{1.00}{1.50}\\sin30^\\circ=\\frac13\\]\n\\[r\\simeq19.5^\\circ\\]",
     "misuse": "屈折率の比を逆にしないでください。入射側より屈折率が大きければ屈折角は小さくなります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-003"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -3502,7 +3506,9 @@
     "derivation": "屈折角が90°になる入射角を臨界角とします。屈折の法則に代入すると、\n\\[n_1\\sin i_{\\mathrm c}=n_2\\sin90^\\circ=n_2\\]\nこれを超える入射角では実数の屈折角が存在しません。",
     "example": "屈折率1.50のガラスから空気（1.00）へ進むとき、\n\\[\\sin i_{\\mathrm c}=1.00/1.50=2/3\\]\n\\[i_{\\mathrm c}\\simeq41.8^\\circ\\]\n入射角50°なら全反射します。",
     "misuse": "低屈折率側から高屈折率側へ入射しても全反射は起こりません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-003"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -5924,7 +5930,9 @@
     "derivation": "位置の差を時間で割ります。\n\\[v_{A/B}=\\frac{\\Delta x_A-\\Delta x_B}{\\Delta t}\\]",
     "example": "右を正とし、Aが7 m/s、Bが3 m/sで右に進むとき、\n\\[v_{A/B}=7-3=4\\,\\mathrm{m/s}\\]",
     "misuse": "速さだけを引かず、向きの符号を含めます。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-009"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -5983,7 +5991,8 @@
     "example": "初速度2 m/s、加速度3 m/s²で4 s進むと、\n\\[\\begin{aligned}v&=2+3\\times4=14\\,\\mathrm{m/s}\\\\x&=2\\times4+\\tfrac12\\times3\\times4^2\\\\&=32\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "加速度が変わる運動にそのまま使いません。変位と道のりも区別します。",
     "relatedProblemIds": [
-      "MEC-001"
+      "MEC-001",
+      "MEC-009"
     ],
     "cards": [
       {
@@ -6097,7 +6106,8 @@
     "misuse": "作用・反作用は異なる物体にはたらくため、一つの物体の合力として相殺しません。",
     "relatedProblemIds": [
       "MEC-010",
-      "MEC-001"
+      "MEC-001",
+      "MEC-009"
     ],
     "cards": [
       {
@@ -6156,7 +6166,9 @@
     "derivation": "静止中はつり合いに必要な摩擦力を求め、最大値と比較します。すべり出した後は動摩擦力を使います。",
     "example": "垂直抗力20 N、静止摩擦係数0.4、動摩擦係数0.3とすると、\n\\[f_{s,\\max}=0.4\\times20=8\\,\\mathrm N\\]\n水平に5 Nで引いて静止していれば静止摩擦力は5 N、すべっていれば\n\\[f_k=0.3\\times20=6\\,\\mathrm N\\]",
     "misuse": "静止摩擦力を常に最大値としません。斜面や鉛直方向の外力があるとNはmgとは限りません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-009"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -6502,7 +6514,9 @@
     "derivation": "一定の合力による直線運動では、運動方程式と等加速度の関係より\n\\[W=max=\\frac12m(v^2-v_0^2)\\]\nしたがって運動エネルギーの変化が仕事に等しくなります。",
     "example": "2 kgの物体の速さが3 m/sから5 m/sに増えたとき、\n\\[W_{\\mathrm{net}}=\\tfrac12\\times2(25-9)=16\\,\\mathrm J\\]",
     "misuse": "一つの力の仕事を、他の力を無視して運動エネルギー変化と等置しません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-009"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -6737,7 +6751,9 @@
     "derivation": "作用・反作用の力積が逆符号で等しいため、\n\\[\\Delta p_1+\\Delta p_2=0\\]\nとなります。",
     "example": "1 kgの物体が右向き6 m/sで静止した2 kgの物体に衝突し一体となると、\n\\[1\\times6+2\\times0=(1+2)v'\\]\n\\[v'=2\\,\\mathrm{m/s}\\]",
     "misuse": "非弾性衝突でも外力の力積が0なら運動量は保存しますが、運動エネルギーは一般に保存しません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-009"
+    ],
     "cards": [
       {
         "type": "equation",
