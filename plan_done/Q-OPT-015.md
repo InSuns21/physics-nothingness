@@ -27,7 +27,7 @@ AGENTS.md、DESIGN.md、関連promptに従い、全小問の高校範囲試解�
 
 ## 完了記録
 
-- 実装PR: #249（claim #246）
+PR: #249（claim #246）
 - 成果物: `content/problems/opt/OPT-015.json`、`src/physics/single-slit.mjs`、`src/web/single-slit-player.mjs`、`tests/single-slit.test.mjs`、`docs/audits/Q-OPT-015.md`。
 - 文字式優先、全小問の高校範囲自己試解、独立式と離散振幅和による検算、大学入門、差分ブラウザ検査を追加。
 - 実装PRのCI成功をマージ条件とする。独立した人間の試解、実画面の目視、本番確認、日次全E2Eは未実施。

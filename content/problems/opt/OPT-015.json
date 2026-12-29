@@ -60,7 +60,7 @@
     },
     {
       "id": 3,
-      "html": "<p>\\(\\lambda/a\\ll1\\) のとき、\\(\\sqrt{a^2-\\lambda^2}\\simeq a\\) です。したがって</p>\\[\\boxed{W\\simeq\\frac{2L\\lambda}{a}}.\\]<p>中央明部幅は開口幅に反比例します。開口幅が半分になれば、近似が成り立つ範囲で中央明部幅は2倍になります。開口を狭くすると光が直進しにくくなり、広い方向に回折します。</p><p>近軸近似を用いずに逆算すると、</p>\\[\\begin{aligned}W\\sqrt{a^2-\\lambda^2}&=2L\\lambda,\\\\a^2&=\\lambda^2+\\frac{4L^2\\lambda^2}{W^2},\\\\\\boxed{a}&=\\boxed{\\lambda\\sqrt{1+\\left(\\frac{2L}{W}\\right)^2}}.\\end{aligned}\\]<p>幅は正なので正の平方根を取ります。</p>"
+      "html": "<p>\\(\\lambda/a\\ll1\\) のとき、\\(\\sqrt{a^2-\\lambda^2}\\simeq a\\) です。したがって</p>\\[\\boxed{W\\simeq\\frac{2L\\lambda}{a}}.\\]<p>中央明部幅は開口幅に反比例します。開口幅が半分になれば、近似が成り立つ範囲で中央明部幅は2倍になります。開口を狭くすると回折光の角度分布が広がります。</p><p>近軸近似を用いずに逆算すると、</p>\\[\\begin{aligned}W\\sqrt{a^2-\\lambda^2}&=2L\\lambda,\\\\a^2&=\\lambda^2+\\frac{4L^2\\lambda^2}{W^2},\\\\\\boxed{a}&=\\boxed{\\lambda\\sqrt{1+\\left(\\frac{2L}{W}\\right)^2}}.\\end{aligned}\\]<p>幅は正なので正の平方根を取ります。</p>"
     },
     {
       "id": 4,
