@@ -1,6 +1,6 @@
 # Q-MEC-013 — 二つの小球の間隔が変わる様子を記録するおばさん
 
-状態: 作業中
+状態: 完了（マージで確定）
 担当: chatgpt-mec013-20261229T224209JST
 着手: 2026-12-29T22:42:09+09:00
 成果物: content/problems/mec/MEC-013.json、src/physics/mec-013.mjs、src/web/gravity-gradient-player.mjs、tests/mec-013.test.mjs、docs/audits/Q-MEC-013.md、関連登録・差分スモーク
@@ -23,3 +23,11 @@
 ## 成果物・完了条件
 
 問題JSON、独自SVG、通常解答、解説アニメーション、必要な物理モデル・単体/差分ブラウザ検証、docs/audits/ 内の個別監査。AGENTS.md、DESIGN.md、prompts/problem-writing.md、plan/README.md に従う。高校生役の全小問試解、教員役の別法・次元・符号・境界・数値検算、出典と独自性、CI・マージを確認。未実施は明記する。関連公式IDは正本を参照。難度はD3候補、正式試解とHARD-REVIEWで判定。原典の再現・翻案ではない。[調査記録](../docs/audits/REF-UTOKYO.md)。
+
+## 完了記録
+
+PR: #206（claim: #202）
+
+- 独自4小問、自由物体図、短時間の重力差アニメーション、公式4項目の相互参照を追加。
+- 数値・符号・近似・非一意解の検算と101状態の単体検査、PC/390px・再生・印刷の差分スモークを実装。最終CIはPRの最新headで確認する。
+- [制作監査](../docs/audits/Q-MEC-013.md)。独立した人間の試解・原典・スクリーンショット目視は未確認。

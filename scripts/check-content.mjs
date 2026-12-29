@@ -19,6 +19,7 @@ import {reversalParams} from '../src/physics/electric-reversal.mjs';
 import {contactParams} from '../src/physics/resistor-contacts.mjs';
 import {diskParams} from '../src/physics/disk-balance.mjs';
 import {diffractionParams} from '../src/physics/electron-diffraction.mjs';
+import {gradientParams} from '../src/physics/mec-013.mjs';
 import {turntableParams} from '../src/physics/mec-012.mjs';
 import {slidingParams} from '../src/physics/sliding-load.mjs';
 import {cartParams} from '../src/physics/immersed-cart.mjs';
@@ -36,6 +37,7 @@ for(const p of problems)if(p.animation.kind==='vapor-transfer')vaporParams(p.ani
 for(const p of problems)if(p.animation.kind==='reflection-beat'){const {f,c,u}=p.animation.params;if(!(c>0&&u>0&&u/c<=0.1))throw Error('beat params');reflectionBeat(f,u/c);}
 for(const p of problems)if(p.animation.kind==='thermal-compression')thermalParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='settling-drag')settlingParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='gravity-gradient')gradientParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='turntable-friction')turntableParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='sliding-load')slidingParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='immersed-cart')cartParams(p.animation.params);

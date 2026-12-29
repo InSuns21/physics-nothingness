@@ -79,6 +79,8 @@ const balanceTarget=problems.find(p=>p.id==='EM-013');
 if(scope?.problems?.includes('EM-013')&&balanceTarget&&!problemTargets.includes(balanceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(balanceTarget);}
 const maskTarget=problems.find(p=>p.id==='OPT-011');
 if(scope?.problems?.includes('OPT-011')&&maskTarget&&!problemTargets.includes(maskTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(maskTarget);}
+const gradientTarget=problems.find(p=>p.id==='MEC-013');
+if(scope?.problems?.includes('MEC-013')&&gradientTarget&&!problemTargets.includes(gradientTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(gradientTarget);}
 const defocusTarget=problems.find(p=>p.id==='OPT-012');
 if(scope?.problems?.includes('OPT-012')&&defocusTarget&&!problemTargets.includes(defocusTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(defocusTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -167,6 +169,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-013'){
+      const player=page.locator('[data-animation-kind="gravity-gradient"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),common=player.locator('[data-common-accel]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await ready(page);
+        await common.selectOption('1');await slider.fill('10');await expect(out).toContainText('Aの変位 250.0 m');await expect(out).toContainText('間隔の増加 150.0 m');
+        await common.selectOption('0');await expect(out).toContainText('Aの変位 200.0 m');await expect(out).toContainText('Bの変位 50.0 m');await expect(out).toContainText('間隔の増加 150.0 m');
+        await expect(player.locator('[data-gradient-ball]')).toHaveCount(2);
+        await player.screenshot({path:info.outputPath('gravity-gradient-'+width+'.png')});await page.locator('#setup figure').first().screenshot({path:info.outputPath('gradient-setup-'+width+'.png')});
+        await player.locator('[data-reset]').click();await player.scrollIntoViewIfNeeded();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await slider.fill('10');await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('gravity-gradient-print.png')});await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-012'){
       const player=page.locator('[data-animation-kind="turntable-friction"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
