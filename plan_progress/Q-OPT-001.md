@@ -1,6 +1,9 @@
 # Q-OPT-001 — 偏光板の角度を不均等に並べるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-opt-20261229-191535
+着手: 2026-12-29T19:15:35+09:00
+成果物: content/problems.json の OPT-001、対応する SVG・解説アニメーション、docs/audits/Q-OPT-001.md
 
 問題ID: OPT-001 / 主分野: OPT
 
