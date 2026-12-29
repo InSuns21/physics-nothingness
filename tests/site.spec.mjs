@@ -96,6 +96,20 @@ test('formula cards, persistence, filtering and print',async({page},info)=>{
   await page.locator('[data-f-category]').selectOption('');await page.locator('[data-f-level]').selectOption('all');await expect(page.locator('[data-f-empty]')).not.toBeVisible();
   await page.locator('[data-f-order]').selectOption('shuffle');await page.locator('[data-f-next]').click();await page.locator('[data-f-prev]').click();
   await page.locator('[data-f-reset]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 0 / '+nCards);
+  await page.locator('[data-f-order]').selectOption('ordered');
+  await page.locator('[data-f-level]').selectOption('standard');
+  await page.locator('[data-f-category]').selectOption('WAV');
+  const question=page.locator('[data-f-question]');
+  await expect(question.locator('mjx-container')).toHaveCount(5);
+  await expect(question).not.toContainText('\\(');
+  await expect(answer).toBeHidden();
+  await page.locator('[data-f-next]').click();
+  await expect(question).toContainText('媒質');
+  await expect(question.locator('mjx-container')).toHaveCount(0);
+  await page.locator('[data-f-prev]').click();
+  await expect(question.locator('mjx-container')).toHaveCount(5);
+  await expect(question).not.toContainText('\\(');
+  await expect(answer).toBeHidden();
   await page.emulateMedia({media:'print'});await expect(page.locator('#flashcards')).not.toBeVisible();await expect(page.locator('#formula-reference')).toBeVisible();
 });
 
