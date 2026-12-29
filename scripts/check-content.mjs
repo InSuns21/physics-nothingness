@@ -1,3 +1,4 @@
+import {circularParams} from '../src/physics/circular-flux.mjs';
 import {depthParams} from '../src/physics/apparent-depth.mjs';
 import {defocusParams} from '../src/physics/defocus-circle.mjs';
 import {maskParams} from '../src/physics/slit-masks.mjs';
@@ -34,6 +35,7 @@ import {fromMeasurements} from '../src/physics/shm.mjs';
 const {problems,formulas}=loadContent();
 validate(problems,formulas);
 for(const p of problems)if(p.animation.kind==='apparent-depth')depthParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='circular-flux')circularParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='shm-gates')fromMeasurements(p.animation.params);
 for(const p of problems)if(p.animation.kind==='vapor-transfer')vaporParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='reflection-beat'){const {f,c,u}=p.animation.params;if(!(c>0&&u>0&&u/c<=0.1))throw Error('beat params');reflectionBeat(f,u/c);}

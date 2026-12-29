@@ -102,6 +102,8 @@ const pipeTarget=problems.find(p=>p.id==='WAV-001');
 if(scope?.problems?.includes('WAV-001')&&pipeTarget&&!problemTargets.includes(pipeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pipeTarget);}
 const depthTarget=problems.find(p=>p.id==='OPT-013');
 if(scope?.problems?.includes('OPT-013')&&depthTarget&&!problemTargets.includes(depthTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(depthTarget);}
+const circularTarget=problems.find(p=>p.id==='EM-005');
+if(scope?.problems?.includes('EM-005')&&circularTarget&&!problemTargets.includes(circularTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(circularTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
@@ -430,6 +432,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
           await slider.fill(String(i));await expect(out).toContainText(v);
         }
         await slider.fill('80');await player.screenshot({path:info.outputPath('apparent-depth-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-005'){
+      const player=page.locator('[data-animation-kind="circular-flux"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        for(const mode of ['linear','circle']){
+          await player.locator('[data-trial]').selectOption(mode);
+          for(const [i,v] of [[0,'I = 0.000 A'],[25,'I = -0.100 A'],[50,'I = 0.000 A'],[75,'I = 0.100 A']]){
+            await slider.fill(String(i));await expect(out).toContainText(v);
+          }
+        }
+        await slider.fill('25');await player.screenshot({path:info.outputPath('circular-flux-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
