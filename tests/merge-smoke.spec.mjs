@@ -45,6 +45,8 @@ const loopTarget=problems.find(p=>p.id==='EM-004');
 if(scope?.problems?.includes('EM-004')&&loopTarget&&!problemTargets.includes(loopTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(loopTarget);}
 const chargeTarget=problems.find(p=>p.id==='EM-002');
 if(scope?.problems?.includes('EM-002')&&chargeTarget&&!problemTargets.includes(chargeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(chargeTarget);}
+const rectifierTarget=problems.find(p=>p.id==='EM-007');
+if(scope?.problems?.includes('EM-007')&&rectifierTarget&&!problemTargets.includes(rectifierTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rectifierTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -262,6 +264,16 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await slider.fill('2');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('m = 46.0 g');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('settling-print.png')});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-007'){
+      const player=page.locator('[data-animation-kind="rectifier-wave"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-trial]').selectOption('direct');await player.locator('[data-resistance]').selectOption('24');await slider.fill('0.75');await expect(out).toContainText('i = -0.500 A');await slider.fill('1');await expect(out).toContainText('熱 = 60.0 mJ');
+        await player.locator('[data-trial]').selectOption('half');await slider.fill('0.75');await expect(out).toContainText('i = 0.000 A');await player.locator('[data-resistance]').selectOption('12');await slider.fill('1');await expect(out).toContainText('熱 = 60.0 mJ');
+        await player.locator('[data-trial]').selectOption('full');await player.locator('[data-resistance]').selectOption('24');await slider.fill('0.75');await expect(out).toContainText('i = 0.500 A');await slider.fill('1');await expect(out).toContainText('電荷 = 6.37 mC');await player.locator('[data-reset]').click();await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');await player.screenshot({path:info.outputPath('rectifier-'+width+'.png')});
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('rectifier-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
     }
     if(p.id==='ATM-001'){
       const player=page.locator('[data-animation-kind="photoelectron-filter"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
