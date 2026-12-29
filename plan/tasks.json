@@ -273,7 +273,8 @@
       "REF-CENTER",
       "EX-AUDIT",
       "REV-VISUAL",
-      "HARD-REVIEW"
+      "HARD-REVIEW",
+      "REV-CONTACT"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -939,5 +940,15 @@
       "REV-INTRO"
     ],
     "detail": "本文末尾の共通ヘッダーと重複する3リンクを削除し、ヘッダーのナビを維持する。"
+  },
+  {
+    "id": "REV-CONTACT",
+    "kind": "revision",
+    "title": "フックの法則・単振動の支持面と接続の再点検",
+    "asset": "content/formulas.json, src/physics/shm-geometry.mjs, src/render.mjs, src/web/site.mjs, tests/, docs/audits/REV-CONTACT.md",
+    "dependencies": [
+      "REV-VISUAL"
+    ],
+    "detail": "MEC-HOOKE-01とSHM-003の支持面・車輪・取付点・測定基準・寸法線を修正し、静止図と全周期のアニメーションを検算・目視確認する。"
   }
 ]
