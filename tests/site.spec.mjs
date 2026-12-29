@@ -112,3 +112,18 @@ test('math subject page and advanced cards',async({page},info)=>{
   await expect(page.locator('mjx-merror')).toHaveCount(0);
   await page.screenshot({path:info.outputPath('math-mobile-card.png'),fullPage:true});
 });
+
+ test('SHM university lecture renders its derivation on desktop and mobile',async({page},info)=>{
+  for(const width of [1280,390]){
+    await page.setViewportSize({width,height:844});await page.goto(problem);
+    await page.locator('#lecture > summary').click();
+    const lecture=page.locator('#lecture');
+    await expect(lecture.getByRole('heading',{name:'大学入門：運動方程式から単振動の公式を導く'})).toBeVisible();
+    await expect(lecture.locator('mjx-container').first()).toBeVisible();
+    await expect(lecture.locator('mjx-container')).not.toHaveCount(0);
+    await expect(lecture.locator('mjx-merror')).toHaveCount(0);
+    await expect(lecture.getByRole('link',{name:'微分・合成関数の公式'})).toHaveAttribute('href','../formulas-math.html#MATH-DIFF-01');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await lecture.screenshot({path:info.outputPath('lecture-'+width+'.png')});
+  }
+});
