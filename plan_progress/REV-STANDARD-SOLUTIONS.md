@@ -1,6 +1,9 @@
 # REV-STANDARD-SOLUTIONS — 高校物理の標準解法の横断監査・改訂
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-standard-solutions-20261229T212457JST
+着手: 2026-12-29T21:24:57+09:00
+成果物パス: docs/audits/REV-STANDARD-SOLUTIONS.md, content/problems/ 以下の対象問題、対応する物理モデル・テスト
 
 ## 優先順位と範囲
 
