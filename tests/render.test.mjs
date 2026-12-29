@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {validate,formatStats} from '../src/schema.mjs';
+import {validate,formatStats,categories} from '../src/schema.mjs';
 import {renderProblem,renderListing,renderFormulaPage,renderHome,renderAbout} from '../src/render.mjs';
 const problems=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url)));
 const formulas=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url)));
@@ -108,4 +108,22 @@ test('cards require a direct answer except formula recall and support reversible
   assert.ok(shm.equation.includes('a=-A\\omega^2\\cos(\\omega t)=-\\omega^2x'));
   assert.ok(shm.units.some(u=>u.symbol==='\\(a\\)'&&u.unit==='m/s²'));
   assert.ok(shm.cards.find(c=>c.type==='equation').prompt.includes('加速度'));
+});
+
+test('category listings switch pages even when the current category has no problems',()=>{
+  for(const id of Object.keys(categories)){
+    const html=renderListing([],{base:'../',category:id});
+    assert.ok(html.includes('data-category-filter data-category-navigation'));
+    assert.ok(html.includes('value="" data-href="../problems.html"'));
+    for(const target of Object.keys(categories)){
+      assert.ok(html.includes('value="'+target+'" data-href="../categories/'+target.toLowerCase()+'.html"'+(target===id?' selected':'')));
+    }
+    assert.ok(html.includes('data-empty>'));
+  }
+  assert.ok(!renderListing(problems).includes('data-category-navigation'));
+  assert.ok(!renderListing(problems,{extra:true}).includes('data-category-navigation'));
+  for(const p of problems.filter(p=>p.status==='formal'&&p.track==='normal')){
+    const html=renderProblem(p,problems,formulas);
+    assert.ok(html.includes('href="../categories/'+p.category.toLowerCase()+'.html"'));
+  }
 });
