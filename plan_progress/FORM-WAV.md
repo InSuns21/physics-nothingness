@@ -1,6 +1,10 @@
 # FORM-WAV — 波動・光学公式集
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-form-wav-20261229T180425JST
+着手: 2026-12-29T18:04:25+09:00
+
+成果物パス: content/formulas.json (WAV・OPT)、分野別公式ページ、tests/wave-formulas.test.mjs、docs/audits/FORM-WAV.md
 
 依存: BASE、FORM-MATH
 
