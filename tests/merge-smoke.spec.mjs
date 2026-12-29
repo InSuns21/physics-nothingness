@@ -71,6 +71,8 @@ const rlcTarget=problems.find(p=>p.id==='EM-012');
 if(scope?.problems?.includes('EM-012')&&rlcTarget&&!problemTargets.includes(rlcTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rlcTarget);}
 const ringTarget=problems.find(p=>p.id==='OPT-008');
 if(scope?.problems?.includes('OPT-008')&&ringTarget&&!problemTargets.includes(ringTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(ringTarget);}
+const turntableTarget=problems.find(p=>p.id==='MEC-012');
+if(scope?.problems?.includes('MEC-012')&&turntableTarget&&!problemTargets.includes(turntableTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(turntableTarget);}
 const maskTarget=problems.find(p=>p.id==='OPT-011');
 if(scope?.problems?.includes('OPT-011')&&maskTarget&&!problemTargets.includes(maskTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(maskTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -81,7 +83,7 @@ const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'
 async function ready(page){
   await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
   await expect(page.locator('mjx-merror')).toHaveCount(0);
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),await page.evaluate(()=>JSON.stringify([...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>[e.tagName,e.className?.baseVal??e.className,e.getBoundingClientRect().right])))).toBe(true);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),await page.evaluate(()=>JSON.stringify([...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>[e.tagName,e.className?.baseVal??e.className,e.getBoundingClientRect().right,e.closest('mjx-container')?.getAttribute('aria-label')??e.textContent?.slice(0,150),location.pathname])))).toBe(true);
 }
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
@@ -159,6 +161,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-012'){
+      const player=page.locator('[data-animation-kind="turntable-friction"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('B：限界の 40.0%');
+        await slider.fill('1');await expect(out).toContainText('B：限界の 100.0%');await expect(out).toContainText('滑り出す直前');
+        await expect(player.locator('[data-turntable-body]')).toHaveCount(2);
+        await player.screenshot({path:info.outputPath('turntable-'+width+'.png')});
+        await page.locator('#setup figure').first().screenshot({path:info.outputPath('turntable-setup-'+width+'.png')});
+        await page.locator('#answer-1 figure').first().screenshot({path:info.outputPath('turntable-uniform-fbd-'+width+'.png')});
+        await page.locator('#answer-2 figure').first().screenshot({path:info.outputPath('turntable-fbd-'+width+'.png')});
+        await player.locator('[data-reset]').click();await player.scrollIntoViewIfNeeded();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await slider.fill('1');await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('turntable-print.png')});await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-004'){
       const player=page.locator('[data-animation-kind="flux-loop"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
@@ -425,8 +442,8 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       const player=page.locator('[data-animation-kind="slit-masks"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [390,768,1280]){
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
-        await player.locator('[data-probe="0.25"]').click();await expect(out).toContainText('全開 0.00、E 2.00、M 2.00');
-        await player.locator('[data-probe="0.3333333333333333"]').click();await expect(out).toContainText('全開 2.00、E 0.00、M 6.00');
+        await player.locator('[data-probe="150"]').click();await expect(out).toContainText('全開 0.00、E 2.00、M 2.00');
+        await player.locator('[data-probe="200"]').click();await expect(out).toContainText('全開 2.00、E 0.00、M 6.00');
         await expect(player.locator('[data-mask-point]')).toHaveCount(3);await player.screenshot({path:info.outputPath('slit-masks-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
