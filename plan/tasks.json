@@ -3,7 +3,7 @@
     "id": "BASE",
     "kind": "infrastructure",
     "title": "静的サイト基盤",
-    "asset": "静的サイト・共通部品・テスト・CI（具体パスはclaim時に確定）",
+    "asset": "package.json, src/, content/, scripts/build.mjs, scripts/check-content.mjs, tests/, .github/workflows/site.yml, docs/audits/BASE.md",
     "dependencies": [],
     "detail": "サイト基盤、共通テンプレート、分類検索、数式・アニメーション、パイロット問題を整備。"
   },
