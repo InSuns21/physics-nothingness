@@ -55,14 +55,18 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   await page.goto('/problems/THM-001.html');
   await page.locator('.crumb').getByRole('link',{name:'熱力学'}).click();
   await expect(page).toHaveURL(/\/categories\/thm\.html$/);
+  await page.waitForLoadState('load');
   await expect(page.locator('[data-category-filter]')).toHaveValue('THM');
   await page.locator('[data-category-filter]').selectOption('SHM');
   await expect(page).toHaveURL(/\/categories\/shm\.html$/);
+  await page.waitForLoadState('load');
   await expect(page.locator('[data-id="SHM-003"]')).toBeVisible();
   await page.locator('[data-category-filter]').selectOption('MIX');
   await expect(page).toHaveURL(/\/categories\/mix\.html$/);
+  await page.waitForLoadState('load');
   await page.locator('[data-category-filter]').selectOption('');
   await expect(page).toHaveURL(/\/problems\.html$/);
+  await page.waitForLoadState('load');
   await page.locator('[data-category-filter]').selectOption('THM');
   await expect(page).toHaveURL(/\/problems\.html$/);
   await expect(page.locator('[data-id="THM-001"]')).toBeVisible();
