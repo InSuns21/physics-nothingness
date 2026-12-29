@@ -62,7 +62,10 @@
     "id": "MEC",
     "title": "力学演習",
     "dependencies": [
-      "FORM-MEC"
+      "FORM-MEC",
+      "Q-MEC-001",
+      "Q-MEC-002",
+      "Q-MEC-003"
     ],
     "detail": "plan/MEC.md"
   },
@@ -70,7 +73,8 @@
     "id": "SHM",
     "title": "単振動演習",
     "dependencies": [
-      "FORM-MEC"
+      "FORM-MEC",
+      "Q-SHM-002"
     ],
     "detail": "plan/SHM.md"
   },
@@ -78,7 +82,8 @@
     "id": "THM",
     "title": "熱演習",
     "dependencies": [
-      "FORM-THM"
+      "FORM-THM",
+      "Q-THM-001"
     ],
     "detail": "plan/THM.md"
   },
@@ -86,7 +91,8 @@
     "id": "WAV",
     "title": "波動演習",
     "dependencies": [
-      "FORM-WAV"
+      "FORM-WAV",
+      "Q-WAV-001"
     ],
     "detail": "plan/WAV.md"
   },
@@ -94,7 +100,9 @@
     "id": "OPT",
     "title": "光学演習",
     "dependencies": [
-      "FORM-WAV"
+      "FORM-WAV",
+      "Q-OPT-001",
+      "Q-OPT-002"
     ],
     "detail": "plan/OPT.md"
   },
@@ -102,7 +110,10 @@
     "id": "EM",
     "title": "電磁気演習",
     "dependencies": [
-      "FORM-EM"
+      "FORM-EM",
+      "Q-EM-001",
+      "Q-EM-002",
+      "Q-EM-003"
     ],
     "detail": "plan/EM.md"
   },
@@ -110,7 +121,8 @@
     "id": "ATM",
     "title": "原子演習",
     "dependencies": [
-      "FORM-ATM"
+      "FORM-ATM",
+      "Q-ATM-001"
     ],
     "detail": "plan/ATM.md"
   },
@@ -140,5 +152,102 @@
       "MIX"
     ],
     "detail": "plan/AUDIT.md"
+  },
+  {
+    "id": "Q-MEC-001",
+    "title": "液体を替えるたびに坂を上る台車",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "plan/Q-MEC-001.md"
+  },
+  {
+    "id": "Q-MEC-002",
+    "title": "加速する水槽の浮体を眺め続けるおじさん",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "plan/Q-MEC-002.md"
+  },
+  {
+    "id": "Q-MEC-003",
+    "title": "人工衛星を円軌道から少しずらすおじさん",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "plan/Q-MEC-003.md"
+  },
+  {
+    "id": "Q-SHM-002",
+    "title": "二台のばね台車の片方だけを押すおじさん",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "plan/Q-SHM-002.md"
+  },
+  {
+    "id": "Q-EM-001",
+    "title": "抵抗線の上で接点を動かすおじさん",
+    "dependencies": [
+      "FORM-EM"
+    ],
+    "detail": "plan/Q-EM-001.md"
+  },
+  {
+    "id": "Q-EM-002",
+    "title": "導体棒を引いてからコンデンサーを放電するおじさん",
+    "dependencies": [
+      "FORM-EM"
+    ],
+    "detail": "plan/Q-EM-002.md"
+  },
+  {
+    "id": "Q-EM-003",
+    "title": "電場で荷電粒子を引き返させるおじさん",
+    "dependencies": [
+      "FORM-EM"
+    ],
+    "detail": "plan/Q-EM-003.md"
+  },
+  {
+    "id": "Q-OPT-001",
+    "title": "偏光板の角度を不均等に並べるおじさん",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "plan/Q-OPT-001.md"
+  },
+  {
+    "id": "Q-OPT-002",
+    "title": "干渉縞をレンズで拡大するおじさん",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "plan/Q-OPT-002.md"
+  },
+  {
+    "id": "Q-THM-001",
+    "title": "理想的ではない気体をゆっくり圧縮するおじさん",
+    "dependencies": [
+      "FORM-THM"
+    ],
+    "detail": "plan/Q-THM-001.md"
+  },
+  {
+    "id": "Q-WAV-001",
+    "title": "共鳴管の近くで音源を移動させるおじさん",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "plan/Q-WAV-001.md"
+  },
+  {
+    "id": "Q-ATM-001",
+    "title": "光電子を電圧で選別するおじさん",
+    "dependencies": [
+      "FORM-ATM",
+      "FORM-EM"
+    ],
+    "detail": "plan/Q-ATM-001.md"
   }
 ]
