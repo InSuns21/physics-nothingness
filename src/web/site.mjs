@@ -1,3 +1,4 @@
+import {attachReleasePlayer} from './release-player.mjs';
 import {attachMirrorPlayer} from './mirror-player.mjs';
 import {attachPressurePlayer} from './pressure-player.mjs';
 import {attachGratingPlayer} from './grating-player.mjs';
@@ -32,6 +33,7 @@ const q=(root,s)=>root.querySelector(s);
 const qa=(root,s)=>Array.from(root.querySelectorAll(s));
 const byId=id=>document.getElementById(id);
 const players=[];
+for(const root of qa(document,'[data-animation-kind="pendulum-release"]'))players.push(attachReleasePlayer(root));
 for(const root of qa(document,'[data-animation-kind="disk-balance"]'))players.push(attachDiskPlayer(root));
 for(const root of qa(document,'[data-animation-kind="sliding-load"]'))players.push(attachSlidingPlayer(root));
 const toc=q(document,'.toc');
@@ -158,7 +160,7 @@ for(const root of qa(document,'[data-animation-kind="rainbow-ray"]'))players.pus
 for(const root of qa(document,'[data-animation-kind="wedge-fringes"]'))players.push(attachWedgePlayer(root));
 for(const root of qa(document,'[data-animation-kind="grating-screen"]'))players.push(attachGratingPlayer(root));
 for(const root of qa(document,'[data-animation-kind="radiation-pressure"]'))players.push(attachPressurePlayer(root));
-for(const root of qa(document,'[data-animation]:not([data-animation-kind="mirror-fringes"]):not([data-animation-kind="radiation-pressure"]):not([data-animation-kind="grating-screen"]):not([data-animation-kind="capacitor-overlap"]):not([data-animation-kind="wedge-fringes"]):not([data-animation-kind="xray-spectrum"]):not([data-animation-kind="rainbow-ray"]):not([data-animation-kind="accelerating-float"]):not([data-animation-kind="rectifier-wave"]):not([data-animation-kind="two-gas-piston"]):not([data-animation-kind="prism-deviation"]):not([data-animation-kind="photoelectron-filter"]):not([data-animation-kind="em-002-charge"]):not([data-animation-kind="flux-loop"]):not([data-animation-kind="fringe-imaging"]):not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"]):not([data-animation-kind="resistor-contacts"]):not([data-animation-kind="electric-reversal"])')){
+for(const root of qa(document,'[data-animation]:not([data-animation-kind="pendulum-release"]):not([data-animation-kind="mirror-fringes"]):not([data-animation-kind="radiation-pressure"]):not([data-animation-kind="grating-screen"]):not([data-animation-kind="capacitor-overlap"]):not([data-animation-kind="wedge-fringes"]):not([data-animation-kind="xray-spectrum"]):not([data-animation-kind="rainbow-ray"]):not([data-animation-kind="accelerating-float"]):not([data-animation-kind="rectifier-wave"]):not([data-animation-kind="two-gas-piston"]):not([data-animation-kind="prism-deviation"]):not([data-animation-kind="photoelectron-filter"]):not([data-animation-kind="em-002-charge"]):not([data-animation-kind="flux-loop"]):not([data-animation-kind="fringe-imaging"]):not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"]):not([data-animation-kind="resistor-contacts"]):not([data-animation-kind="electric-reversal"])')){
   const initial=fromMeasurements(JSON.parse(root.dataset.animation));
   let p=initial,t=0,playing=false,prev=null,raf=0;
   const slider=q(root,'[data-time]'),button=q(root,'[data-play]');
