@@ -308,7 +308,8 @@
       "REF-MEDICAL",
       "REV-STANDARD-SOLUTIONS",
       "REF-UTOKYO",
-      "REF-UTOKYO-OLDER"
+      "REF-UTOKYO-OLDER",
+      "REV-SOLUTION-REPRODUCIBILITY"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -1812,5 +1813,15 @@
       "BASE"
     ],
     "detail": "共通ヘッダー・トップ見出しのきょむのみ手書き系書体にし、本文・数式・ナビの既存字体とアクセシビリティを維持する。フォントの権利・表示・CIを検証。"
+  },
+  {
+    "id": "REV-SOLUTION-REPRODUCIBILITY",
+    "kind": "revision",
+    "title": "解答再現可能性の小問単位横断監査・改訂",
+    "asset": "content/problems/, docs/audits/REV-SOLUTION-REPRODUCIBILITY.md",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "OPT-011改訂を基準例として、全既公開問題の各小問で立式根拠・非自明な途中式・解答図・結論・単位の再現性を点検し、必要な改訂を分割PRでマージ。文字数ノルマなし。"
   }
 ]
