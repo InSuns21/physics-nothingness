@@ -1,6 +1,9 @@
 # REF-UTOKYO — 東京大学物理の重点調査（力学最優先）
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-standard-solutions-20261229T212457JST
+着手: 2026-12-29T21:43:09+09:00
+成果物パス: docs/audits/REF-UTOKYO.md、plan/tasks.json、採用子計画 plan/Q-*.md
 
 依存: なし
 優先度: 高（難関編の重点調査、特に力学）
