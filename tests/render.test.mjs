@@ -70,3 +70,13 @@ test('editorial copy appears only on the introduction page',()=>{
   for(const html of root)assert.ok(html.includes('href="about.html">はじめに</a>'));
   for(const html of nested)assert.ok(html.includes('href="../about.html">はじめに</a>'));
 });
+
+test('home has a single shared sidebar with category and study links',()=>{
+  const html=renderHome(problems,formulas);
+  assert.ok(html.includes('class="page with-toc"'));
+  assert.equal(html.split('aria-label="分野別・教材目次"').length-1,1);
+  const [sidebar,main]=html.split('<main id="main">');
+  for(const p of ['categories/shm.html','problems.html','formulas.html','extra.html','about.html'])assert.ok(sidebar.includes('href="'+p+'"'));
+  assert.ok(main.includes('class="problem-list"'));
+  assert.ok(!main.includes('class="category-list"'));
+});
