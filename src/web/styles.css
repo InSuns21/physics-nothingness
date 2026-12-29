@@ -19,3 +19,8 @@ main :is(p,.question-list li>div,.conditions li,figcaption,.formula dd){text-wra
 main :is(h1,h2,h3,h4){text-wrap:balance}
 #lecture h4{margin-top:1.5rem}
 #lecture h4:first-child{margin-top:0}
+
+.formula-line{margin:.25rem 0;min-width:0;line-break:strict;text-wrap:pretty}
+.formula dd .formula-line:has(mjx-container[display=true]){margin:.5rem 0}
+.formula dd .formula-line:first-child{margin-top:0}
+.flashcard [data-f-answer]>p{margin:.75rem 0 .15rem}

@@ -32,3 +32,8 @@ test('formula source is shared',()=>{
   for(const f of formulas){assert.ok(html.includes('id="'+f.id+'"'));assert.ok(html.includes('href="#'+f.id+'"'));}
   assert.ok(html.includes('id="formula-data"'));assert.ok(html.includes('data-f-answer hidden'));
 });
+
+test('formula definitions and display lines are shared',()=>{
+  for(const f of formulas){assert.ok(f.units.includes('\\('),f.id);assert.ok(f.units.includes('\n'),f.id);}
+  const html=renderFormulaPage(formulas);assert.ok(html.includes('記号の意味と単位'));assert.ok(html.includes('ばね定数 [N/m]'));assert.ok(html.includes('class="formula-line"'));assert.ok(!html.includes('関連問題は制作に合わせて追加'));
+});
