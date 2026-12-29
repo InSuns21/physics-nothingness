@@ -26,6 +26,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
+          cache-dependency-path: package-lock.json
       - name: Determine verified base
         id: base
         env:
@@ -37,7 +39,7 @@ jobs:
           if [ "$EVENT" = pull_request ]; then
             base="$PR_BASE"
           elif [ "$EVENT" = push ]; then
-            # Pending main runs may be replaced. Compare to the last successfully deployed push, not event.before.
+            # Pending main runs may be replaced. Compare to the last successful push (deployed or no semantic changes), not event.before.
             base=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/site.yml/runs?branch=main&event=push&status=success&per_page=20" --jq '.workflow_runs[0].head_sha // ""') || base=""
           fi
           echo "sha=$base" >> "$GITHUB_OUTPUT"
@@ -57,16 +59,8 @@ jobs:
           else
             echo 'reused=false' >> "$GITHUB_OUTPUT"
           fi
-      - name: Install Node dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci --no-audit --no-fund
-          else
-            npm install --no-audit --no-fund
-            echo "::group::Generated lockfile (for reproducibility)"
-            cat package-lock.json
-            echo "::endgroup::"
-          fi
+      - name: Install locked Node dependencies
+        run: npm ci --no-audit --no-fund
       - run: node scripts/check-content.mjs
       - run: npm test
       - run: npm run build
