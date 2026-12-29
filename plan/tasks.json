@@ -268,6 +268,7 @@
       "MIX",
       "REF-WASEDA",
       "REF-ISCT",
+      "REF-SHIBAURA",
       "REF-CHATGPT-MATH",
       "REF-CENTER",
       "EX-AUDIT",
@@ -422,6 +423,14 @@
     "asset": "出典調査記録・独自作問候補（具体パスはclaim時に確定）",
     "dependencies": [],
     "detail": "東京科学大・旧東工大の数理型過去問重点調査。2007〜2026年度を目標に確認範囲・出典・重複・作問案を記録。"
+  },
+  {
+    "id": "REF-SHIBAURA",
+    "kind": "research",
+    "title": "芝浦工業大学の基礎・標準装置型過去問重点調査",
+    "asset": "年度・方式別出典調査記録・独自作問候補（具体パスはclaim時に確定）",
+    "dependencies": [],
+    "detail": "2007〜2026年度を目標に基礎・標準装置型の原典調査、権利・重複監査、難関への発展案と解説アニメーション案を記録。"
   },
   {
     "id": "REF-CHATGPT-MATH",
@@ -894,6 +903,7 @@
     "dependencies": [
       "REF-WASEDA",
       "REF-ISCT",
+      "REF-SHIBAURA",
       "REF-CENTER",
       "REF-CHATGPT-MATH"
     ],
