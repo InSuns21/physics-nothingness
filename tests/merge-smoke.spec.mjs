@@ -87,6 +87,8 @@ const orbitTarget=problems.find(p=>p.id==='MEC-003');
 if(scope?.problems?.includes('MEC-003')&&orbitTarget&&!problemTargets.includes(orbitTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(orbitTarget);}
 const defocusTarget=problems.find(p=>p.id==='OPT-012');
 if(scope?.problems?.includes('OPT-012')&&defocusTarget&&!problemTargets.includes(defocusTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(defocusTarget);}
+const sectorTarget=problems.find(p=>p.id==='EM-006');
+if(scope?.problems?.includes('EM-006')&&sectorTarget&&!problemTargets.includes(sectorTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(sectorTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -287,6 +289,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-006'){
+      const player=page.locator('[data-animation-kind="sector-flux"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await slider.fill('0.2');await expect(out).toContainText('I = 0.000 A');
+        await slider.fill('0.6');await expect(out).toContainText('I = 0.200 A');
+        await slider.fill('1.0');await expect(out).toContainText('I = 0.000 A');
+        await slider.fill('1.4');await expect(out).toContainText('I = -0.200 A');
+        await slider.fill(String(2*Math.PI/4));await expect(out).toContainText('熱 = 6.28 mJ');
+        const gap=await player.evaluate(el=>el.querySelector('.controls').getBoundingClientRect().top-el.querySelector('[data-sector-graphic]').getBoundingClientRect().bottom);expect(gap).toBeLessThan(150);
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+        await player.screenshot({path:info.outputPath('sector-flux-'+width+'.png')});
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('[data-sector-graphic] svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-004'){
       const player=page.locator('[data-animation-kind="flux-loop"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
