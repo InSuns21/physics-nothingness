@@ -1,12 +1,13 @@
 # REF-ENG — 山口大学機械工学公開資料の虚無装置発掘
 
-状態: 作業中
+状態: 完了（マージで確定）
+PR: #70（claim #68）
 担当: chatgpt-ref-eng-20261229-172129
 着手: 2026-12-29T17:21:29+09:00
 
 依存: なし（台帳を正とする）
 
-## 調査対象（ユーザー指定、個別資料の精査は未実施）
+## 調査対象（確認範囲は監査記録参照）
 - https://ds.cc.yamaguchi-u.ac.jp/~tsaito/D01/DyIappendix.html
 - https://ds.cc.yamaguchi-u.ac.jp/~tsaito/D02/DyIIappendix.html
 - https://ds.cc.yamaguchi-u.ac.jp/~tsaito/MBD/MBDappendix.html
@@ -21,3 +22,8 @@ REF-ENG-NATIONAL と資料・装置・数学前提の調査台帳を共有する
 
 ## 成果物パス
 docs/audits/REF-ENG.md, plan/candidates.md（追加候補がある場合）, plan/tasks.json（正式登録時）
+
+## 完成記録
+- [調査台帳・独立資料・数学前提・重複・独立作問案](../docs/audits/REF-ENG.md) を作成。指定5系列の入口と12本文ページを部分確認。既存9題との対応を監査し、追加1題 EX-ENG-10 を登録、親計画の依存に追加。
+- 文字化け、本文未取得章、著者・版・権利未確認の範囲を明記。第三者の図・本文・数値・特徴的誘導を転載しない。資料調査の完了であり、教材実装・独立レビュー・人間試解・表示確認は未実施。
+- 必須CIの結果はPR #70の最新headで確認し、成功後にマージする。
