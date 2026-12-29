@@ -640,7 +640,8 @@
     "example": "\\(\\rho=2.0\\times10^{-8}\\,\\Omega\\,\\mathrm m\\)、\\(l=5.0\\,\\mathrm m\\)、\\(S=1.0\\times10^{-6}\\,\\mathrm{m^2}\\) なら\n\\[\\begin{gathered}R=\\frac{2.0\\times10^{-8}\\cdot5.0}{1.0\\times10^{-6}}\\\\ R=0.10\\,\\Omega\\end{gathered}\\]\n\\(I=2.0\\,\\mathrm A\\) のとき \\(V=0.20\\,\\mathrm V\\) です。",
     "misuse": "温度が変わると抵抗率も変化することがあります。",
     "relatedProblemIds": [
-      "EM-001"
+      "EM-001",
+      "EM-004"
     ],
     "cards": [
       {
@@ -812,7 +813,9 @@
     "derivation": "時間 \\(t\\) に電荷 \\(It\\) が電位差 \\(V\\) を通過するので \\(W=VIt\\)。時間で割りオームの法則を代入します。",
     "example": "\\(R=8.0\\,\\Omega\\)、\\(I=0.50\\,\\mathrm A\\)、\\(t=30\\,\\mathrm s\\) なら\n\\[P=0.50^2\\cdot8.0=2.0\\,\\mathrm W\\]\n\\[W=2.0\\cdot30=60\\,\\mathrm J\\]",
     "misuse": "電力の単位Wと電力量の単位Jを区別します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-004"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1038,7 +1041,9 @@
     "derivation": "導線を流れる荷電粒子一つ一つに働く磁力を合計すると、電流に比例する力になります。向きはフレミングの左手の法則で決めます。",
     "example": "\\(I=3.0\\,\\mathrm A\\)、\\(B=0.40\\,\\mathrm T\\)、\\(l=0.20\\,\\mathrm m\\)、\\(\\theta=90^\\circ\\) では\n\\[F=3.0\\cdot0.40\\cdot0.20=0.24\\,\\mathrm N\\]",
     "misuse": "磁場と電流が平行なら力は0です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-004"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1164,7 +1169,9 @@
     "derivation": "法線方向成分が \\(B\\cos\\theta\\) なので、面積を掛けます。",
     "example": "\\(B=0.40\\,\\mathrm T\\)、\\(S=0.050\\,\\mathrm{m^2}\\)、\\(\\theta=60^\\circ\\) なら\n\\[\\Phi=0.40\\cdot0.050\\cdot\\frac12=0.010\\,\\mathrm{Wb}\\]",
     "misuse": "角度は面そのものと磁場の角度ではありません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-004"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1217,7 +1224,9 @@
     "derivation": "磁束変化の速さに比例するという実験法則です。面の法線とコイルをたどる正方向を右ねじの関係で定め、レンツの法則によって負号が付きます。",
     "example": "100巻のコイルで一巻きの磁束が \\(0.020\\,\\mathrm{Wb}\\) から \\(0.0080\\,\\mathrm{Wb}\\) へ \\(0.10\\,\\mathrm s\\) で減ると、\n\\[\\mathcal E=-100\\frac{0.0080-0.020}{0.10}=+12\\,\\mathrm V\\]",
     "misuse": "磁束の値ではなく変化量を時間で割ります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-004"
+    ],
     "cards": [
       {
         "type": "equation",
