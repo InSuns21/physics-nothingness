@@ -5977,6 +5977,7 @@
     "example": "初速度2 m/s、加速度3 m/s²で4 s進むと、\n\\[\\begin{aligned}v&=2+3\\times4=14\\,\\mathrm{m/s}\\\\x&=2\\times4+\\tfrac12\\times3\\times4^2\\\\&=32\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "加速度が変わる運動にそのまま使いません。変位と道のりも区別します。",
     "relatedProblemIds": [
+      "MEC-001",
       "MEC-009"
     ],
     "cards": [
@@ -6091,6 +6092,7 @@
     "misuse": "作用・反作用は異なる物体にはたらくため、一つの物体の合力として相殺しません。",
     "relatedProblemIds": [
       "MEC-010",
+      "MEC-001",
       "MEC-009"
     ],
     "cards": [
@@ -6274,7 +6276,8 @@
     "example": "水中に完全に沈んだ物体の体積が0.002 m³、重力加速度10 m/s²なら\n\\[F_B=1000\\times10\\times0.002=20\\,\\mathrm N\\]",
     "misuse": "一部だけ水に入っていれば水中の体積を使います。物体の密度ではなく流体の密度です。",
     "relatedProblemIds": [
-      "MEC-010"
+      "MEC-010",
+      "MEC-001"
     ],
     "cards": [
       {
