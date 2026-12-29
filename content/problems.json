@@ -45,7 +45,7 @@
       },
       {
         "id": 2,
-        "html": "二つの通過時刻から \\(T,\\omega,A,k\\) を求め、平衡位置での速さと力学的エネルギーも数値で求めよ。円周率を含む答えはそのままでよい。"
+        "html": "二つの通過時刻から \\(T,\\omega,A,k\\) を求め、平衡位置での速さと力学的エネルギーも数値で求めよ。以下、円周率は \\(\\pi\\simeq3.14\\) とし、円周率を含む数値結果は有効数字2桁で答えよ。"
       },
       {
         "id": 3,
@@ -63,7 +63,7 @@
       },
       {
         "id": 2,
-        "html": "<p>初めて原点を通過するのは、右の折り返し点から振動の四分の一が経過したときです。</p>\\[\\frac{T}{4}=0.30\\,\\mathrm{s},\\quad T=1.20\\,\\mathrm{s},\\quad\\omega=\\frac{2\\pi}{1.20}=\\frac{5\\pi}{3}\\,\\mathrm{rad/s}.\\]<p>先に通過した検出位置では、変位の式に時刻と位置を入れます。</p>\\[\\begin{aligned}0.10&=A\\cos\\left(\\frac{5\\pi}{3}\\times0.20\\right)\\\\&=A\\cos\\frac{\\pi}{3}=\\frac A2.\\end{aligned}\\]<p>よって \\(A=0.20\\,\\mathrm{m}\\) です。また角振動数の式から、</p>\\[\\begin{aligned}k&=m\\omega^2\\\\&=0.36\\left(\\frac{5\\pi}{3}\\right)^2=\\pi^2\\,\\mathrm{N/m}.\\end{aligned}\\]<p>平衡位置では速さが最大です。放した瞬間のエネルギーはすべてばねの弾性エネルギーなので、</p>\\[\\begin{aligned}v_{\\max}&=A\\omega=0.20\\times\\frac{5\\pi}{3}=\\frac{\\pi}{3}\\,\\mathrm{m/s},\\\\E&=\\frac12 kA^2=\\frac12\\pi^2(0.20)^2=0.020\\pi^2\\,\\mathrm J.\\end{aligned}\\]<p>原点では運動エネルギーだけになり、\\(\\tfrac12(0.36)(\\pi/3)^2=0.020\\pi^2\\,\\mathrm J\\) と一致します。</p>"
+        "html": "<p>初めて原点を通過するのは、右の折り返し点から振動の四分の一が経過したときです。</p>\\[\\frac{T}{4}=0.30\\,\\mathrm{s},\\quad T=1.20\\,\\mathrm{s},\\quad\\omega=\\frac{2\\pi}{1.20}=\\frac{5\\pi}{3}\\simeq5.2\\,\\mathrm{rad/s}.\\]<p>先に通過した検出位置では、変位の式に時刻と位置を入れます。</p>\\[\\begin{aligned}0.10&=A\\cos\\left(\\frac{5\\pi}{3}\\times0.20\\right)\\\\&=A\\cos\\frac{\\pi}{3}=\\frac A2.\\end{aligned}\\]<p>よって \\(A=0.20\\,\\mathrm{m}\\) です。また角振動数の式から、</p>\\[\\begin{aligned}k&=m\\omega^2\\\\&=0.36\\left(\\frac{5\\pi}{3}\\right)^2=\\pi^2\\simeq9.9\\,\\mathrm{N/m}.\\end{aligned}\\]<p>平衡位置では速さが最大です。放した瞬間のエネルギーはすべてばねの弾性エネルギーなので、</p>\\[\\begin{aligned}v_{\\max}&=A\\omega=0.20\\times\\frac{5\\pi}{3}=\\frac{\\pi}{3}\\simeq1.0\\,\\mathrm{m/s},\\\\E&=\\frac12 kA^2=\\frac12\\pi^2(0.20)^2=0.020\\pi^2\\simeq0.20\\,\\mathrm J.\\end{aligned}\\]<p>原点では運動エネルギーだけになり、\\(\\tfrac12(0.36)(\\pi/3)^2=0.020\\pi^2\\simeq0.20\\,\\mathrm J\\) と一致します。</p>"
       },
       {
         "id": 3,
@@ -71,10 +71,10 @@
       },
       {
         "id": 4,
-        "html": "<p>追加後の全質量を \\(m'\\)、周期を \\(T'\\) とします。ばね定数は一定なので \\(T\\) の式を二回の測定で割り、未知のばね定数を消します。</p>\\[\\begin{aligned}\\frac{T'}T&=\\sqrt{\\frac{m'}m},\\\\m'&=m\\left(\\frac{T'}T\\right)^2=0.36\\left(\\frac{1.80}{1.20}\\right)^2=0.81\\,\\mathrm{kg}.\\end{aligned}\\]<p>追加質量は \\(0.81-0.36=0.45\\,\\mathrm{kg}\\)。角振動数は \\(2\\pi/1.80=10\\pi/9\\,\\mathrm{rad/s}\\) なので、</p>\\[v'_{\\max}=0.20\\times\\frac{10\\pi}{9}=\\frac{2\\pi}{9}\\,\\mathrm{m/s}.\\]<p>初期位置とばね定数が同じで、両方とも静止から始まるため、放す時点の弾性エネルギーは等しいです。したがって両測定の力学的エネルギーは \\(0.020\\pi^2\\,\\mathrm J\\) のままです。検算すると、</p>\\[\\frac12(0.81)\\left(\\frac{2\\pi}{9}\\right)^2=0.020\\pi^2\\,\\mathrm J.\\]<p>質量を増やしたことで速さは小さくなりましたが、運動エネルギーは同じ最大値に達します。</p>"
+        "html": "<p>追加後の全質量を \\(m'\\)、周期を \\(T'\\) とします。ばね定数は一定なので \\(T\\) の式を二回の測定で割り、未知のばね定数を消します。</p>\\[\\begin{aligned}\\frac{T'}T&=\\sqrt{\\frac{m'}m},\\\\m'&=m\\left(\\frac{T'}T\\right)^2=0.36\\left(\\frac{1.80}{1.20}\\right)^2=0.81\\,\\mathrm{kg}.\\end{aligned}\\]<p>追加質量は \\(0.81-0.36=0.45\\,\\mathrm{kg}\\)。角振動数は \\(2\\pi/1.80=10\\pi/9\\,\\mathrm{rad/s}\\) なので、</p>\\[v'_{\\max}=0.20\\times\\frac{10\\pi}{9}=\\frac{2\\pi}{9}\\simeq0.70\\,\\mathrm{m/s}.\\]<p>初期位置とばね定数が同じで、両方とも静止から始まるため、放す時点の弾性エネルギーは等しいです。したがって両測定の力学的エネルギーは \\(0.020\\pi^2\\simeq0.20\\,\\mathrm J\\) のままです。検算すると、</p>\\[\\frac12(0.81)\\left(\\frac{2\\pi}{9}\\right)^2=0.020\\pi^2\\simeq0.20\\,\\mathrm J.\\]<p>質量を増やしたことで速さは小さくなりましたが、運動エネルギーは同じ最大値に達します。</p>"
       }
     ],
-    "numericalResult": "\\(T=1.20\\,\\mathrm s,\\ A=0.20\\,\\mathrm m,\\ k=\\pi^2\\,\\mathrm{N/m},\\ E=0.020\\pi^2\\,\\mathrm J,\\ \\Delta m=0.45\\,\\mathrm{kg}\\)",
+    "numericalResult": "\\(T=1.20\\,\\mathrm s,\\ A=0.20\\,\\mathrm m,\\ k\\simeq9.9\\,\\mathrm{N/m},\\ E\\simeq0.20\\,\\mathrm J,\\ \\Delta m=0.45\\,\\mathrm{kg},\\ v'_{\\max}\\simeq0.70\\,\\mathrm{m/s}\\)",
     "questionFormats": [
       "numerical",
       "graph",
