@@ -985,5 +985,15 @@
       "REV-CI-SPEED"
     ],
     "detail": "単体テスト同時変更時の差分維持、公式カード・図の重複検査を削減し、全体・差分の実測と安全なフォールバックを検証。"
+  },
+  {
+    "id": "REV-FLASHCARD-QA",
+    "kind": "revision",
+    "title": "公式カードの出題・解答・再開閉の修正",
+    "asset": "src/web/site.mjs, src/render.mjs, content/formulas.json, tests/, DESIGN.md, prompts/formula-writing.md",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "式→条件・意味の表面に式を提示し、問別の明示解答を表示。答えの再開閉と単振動の変位・速度・加速度を整備。既存カードID維持、全種別監査。"
   }
 ]
