@@ -286,12 +286,21 @@ test('SHM card supplies its question context and can hide and reveal the answer 
     await expect(front.locator('mjx-container')).toBeVisible();
     await expect(answer).toBeHidden();await expect(answer).toBeEmpty();
     await expect(button).toHaveText('答えを表示');
+    const position=()=>button.evaluate(el=>{
+      const r=el.getBoundingClientRect(),c=el.closest('[data-f-card]').getBoundingClientRect();
+      return [r.x-c.x,r.y-c.y,r.width,r.height];
+    });
+    await page.evaluate(()=>document.fonts.ready);
+    const closedPosition=await position();
     await button.focus();await page.keyboard.press('Enter');
     await expect(button).toHaveText('答えを閉じる');await expect(button).toBeEnabled();await expect(button).toHaveAttribute('aria-expanded','true');
     await expect(answer.locator('[data-f-direct-answer]')).toContainText('正の折り返し点');
     await expect(answer.locator('.formula-symbols tbody tr')).toHaveCount(6);
     await expect(answer.locator('mjx-container').first()).toBeVisible();
+    expect(await position()).toEqual(closedPosition);
+    expect((await button.boundingBox()).y+(await button.boundingBox()).height).toBeLessThanOrEqual((await answer.boundingBox()).y);
     await button.click();await expect(answer).toBeHidden();await expect(answer).toBeEmpty();await expect(button).toHaveAttribute('aria-expanded','false');
+    expect(await position()).toEqual(closedPosition);
     await expect(card.locator('[data-f-learned]')).toBeDisabled();
     await button.click();await expect(answer.locator('[data-f-direct-answer]')).toBeVisible();
     await button.click();await expect(answer).toBeEmpty();
