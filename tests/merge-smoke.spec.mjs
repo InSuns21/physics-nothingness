@@ -9,6 +9,8 @@ const sample=rows=>rows.length<=2?rows:[rows[0],rows.at(-1)];
 const selected=scope?.selection==='selected';
 const problemTargets=selected?sample(problems.filter(p=>scope.problems.includes(p.id))):problems.slice(0,1);
 if(scope?.shared&&!problemTargets.length&&problems.length)problemTargets.push(problems[0]);
+const vaporTarget=problems.find(p=>p.id==='THM-004');
+if(scope?.shared&&vaporTarget&&!problemTargets.includes(vaporTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vaporTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):formulas.slice(0,1);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -24,7 +26,8 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   await expect(page.locator('header').getByRole('link',{name:'公式集'})).toHaveAttribute('href','formulas.html');
   await page.setViewportSize({width:390,height:844});await ready(page);
 });
-test('@merge-smoke representative changed problem and answer controls',async({page})=>{
+test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
+  test.setTimeout(90000);
   test.skip(!enabled||!problemTargets.length,'no affected problem');
   await page.setViewportSize({width:390,height:844});
   for(const p of problemTargets){
@@ -36,6 +39,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='THM-004'){
+      const player=page.locator('[data-animation-kind="vapor-transfer"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await expect(out).toContainText('液体 = 0.667 mmol');
+        await slider.fill('50');await expect(out).toContainText('T = 400 K');await expect(out).toContainText('p = 3.320 kPa');await expect(out).toContainText('液体 = 0.000 mmol');
+        await slider.fill('150');await expect(out).toContainText('p = 2.767 kPa');await expect(player.locator('[data-vapor-liquid]')).toHaveAttribute('height','0');
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await player.locator('[data-reset]').click();
+        await player.screenshot({path:info.outputPath('vapor-'+width+'.png')});
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('vapor-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
     await page.locator('[data-close-answers]').click();
     await expect(page.locator('#solutions')).not.toHaveAttribute('open','');
   }
