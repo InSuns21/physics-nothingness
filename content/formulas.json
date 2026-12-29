@@ -3628,7 +3628,9 @@
     "derivation": "凸レンズで物体が焦点外にあり実像ができる場合、中心を通る光線から像の高さの比は \\(b/a\\)。光軸に平行に入射して焦点を通る光線から同じ比は \\((b-f)/f\\)。よって、\n\\[\\frac ba=\\frac{b-f}{f}\\]\n整理すると写像公式が得られます。凹レンズ・虚像の場合も符号規約を守れば同じ形になります。",
     "example": "焦点距離 \\(0.20\\,\\mathrm m\\) の凸レンズの前方 \\(0.30\\,\\mathrm m\\) に物体を置くと、\n\\[\\frac1b=\\frac1{0.20}-\\frac1{0.30}=\\frac53\\,\\mathrm{m^{-1}}\\]\n\\[b=0.60\\,\\mathrm m,\\quad M=2.0\\]\n反対側に倒立実像ができます。",
     "misuse": "虚像の距離を正にしたり、凹レンズの焦点距離を正にしたりしないでください。倍率の大きさと像の上下を別に判定します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-002"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -3754,7 +3756,9 @@
     "derivation": "観測方向と正面方向との角を \\(\\theta\\) とすると経路差はほぼ \\(d\\sin\\theta\\)。小角では \\(\\sin\\theta\\simeq\\tan\\theta\\simeq x/L\\) なので、\n\\[d\\,x_m/L\\simeq m\\lambda\\]\n隣り合う次数の差から明線間隔が得られます。",
     "example": "波長 \\(600\\,\\mathrm{nm}\\)、距離 \\(1.5\\,\\mathrm m\\)、間隔 \\(0.30\\,\\mathrm{mm}\\) なら、\n\\[\\Delta x\\simeq\\frac{1.5\\times600\\times10^{-9}}{0.30\\times10^{-3}}\\]\n\\[=3.0\\times10^{-3}\\,\\mathrm m=3.0\\,\\mathrm{mm}\\]",
     "misuse": "大きな角度では明線位置が等間隔になる近似が崩れます。暗線は明線の中間です（小角近似）。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-002"
+    ],
     "cards": [
       {
         "type": "equation",

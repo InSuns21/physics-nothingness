@@ -32,6 +32,8 @@ const diffractionTarget=problems.find(p=>p.id==='ATM-003');
 if(scope?.problems?.includes('ATM-003')&&diffractionTarget&&!problemTargets.includes(diffractionTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(diffractionTarget);}
 const diskTarget=problems.find(p=>p.id==='MEC-006');
 if(scope?.problems?.includes('MEC-006')&&diskTarget&&!problemTargets.includes(diskTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(diskTarget);}
+const imagingTarget=problems.find(p=>p.id==='OPT-002');
+if(scope?.problems?.includes('OPT-002')&&imagingTarget&&!problemTargets.includes(imagingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(imagingTarget);}
 const contactTarget=problems.find(p=>p.id==='EM-001');
 if(scope?.problems?.includes('EM-001')&&contactTarget&&!problemTargets.includes(contactTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(contactTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -79,6 +81,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='OPT-002'){
+      const player=page.locator('[data-animation-kind="fringe-imaging"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        for(const [i,v] of [[0,'B = 9.600 mm'],[2,'B = 2.400 mm'],[4,'B = 0.600 mm']]){
+          await slider.fill(String(i));await expect(out).toContainText(v);
+        }
+        await player.screenshot({path:info.outputPath('imaging-'+width+'.png')});await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='OPT-003'){
       const player=page.locator('[data-animation-kind="layered-refraction"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
