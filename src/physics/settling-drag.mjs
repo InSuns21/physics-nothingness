@@ -14,7 +14,7 @@ export function settlingState(p,m,t){
   const x=terminal**2/a0*logCosh,drag=p.b*v*v,a=(effective-drag)/m;
   return {t,m,x,v,a,a0,terminal,weight,buoyancy,drag};
 }
-export function settlingOutput(s){return 't = '+s.t.toFixed(2)+' s / x = '+s.x.toFixed(3)+' m / v = '+s.v.toFixed(3)+' m/s / a = '+s.a.toFixed(3)+' m/s² / 重力 = '+s.weight.toFixed(3)+' N / 浮力 = '+s.buoyancy.toFixed(3)+' N / 抵抗 = '+s.drag.toFixed(3)+' N';}
+export function settlingOutput(s){return 'm = '+(s.m*1000).toFixed(1)+' g / t = '+s.t.toFixed(2)+' s / x = '+s.x.toFixed(3)+' m / v = '+s.v.toFixed(3)+' m/s / a = '+s.a.toFixed(3)+' m/s² / 重力 = '+s.weight.toFixed(3)+' N / 浮力 = '+s.buoyancy.toFixed(3)+' N / 抵抗 = '+s.drag.toFixed(3)+' N';}
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export function settlingGraphic(p,m,t){
   const s=settlingState(p,m,t),vMax=Math.max(...p.masses.map(x=>settlingState(p,x,0).terminal)),gX=u=>60+280*u/p.duration,gY=v=>400-125*v/vMax,waterY=d=>32+190*d/p.depth;

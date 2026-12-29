@@ -1533,5 +1533,25 @@
       "BASE"
     ],
     "detail": "通常編・番外編の問題題名を行動を表す動詞＋おじさん／おばさんに統一し、コラムの人物との一致を静的検査する。公式集や講義の見出しは対象外。"
+  },
+  {
+    "id": "REV-FORMULA-INDEX",
+    "kind": "revision",
+    "title": "公式集の単元別目次・遅延表示・付録順序",
+    "asset": "src/render.mjs, src/schema.mjs, scripts/build.mjs, src/web/, DESIGN.md, tests/, docs/audits/REV-FORMULA-INDEX.md",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "力学→単振動→熱→波動→光学→電磁気→原子→横断→数学（付録）の明示順序を本文・左目次・カードに共通適用。単元別折り畳み、全分野は軽量な目次を初期表示し詳細は単元ページ/必要時のみ読み込む。恒久アンカー、カード、印刷、タブレット、履歴を維持し転送量・DOM・MathJax処理を比較する。"
+  },
+  {
+    "id": "REV-CONTENT-PARTITION",
+    "kind": "revision",
+    "title": "公式・問題の正本を分野別ファイルへ分割",
+    "asset": "content/formulas/, content/problems/, 共通ローダー、scripts/, tests/, AGENTS.md, docs/, prompts/",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "公式は分野別JSON、問題は分野別フォルダ内の1大問1JSON（番外編はコース別）。集約ローダーに統一し、旧単一JSONの正本を廃止。作問中のclaim/PRと競合しない移行を行い、CI差分判定、全参照、ID・内容・順序・公開URLの同一性、追加時の検査を整備する。"
   }
 ]
