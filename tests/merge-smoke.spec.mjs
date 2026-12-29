@@ -11,6 +11,8 @@ const problemTargets=selected?sample(problems.filter(p=>scope.problems.includes(
 if(scope?.shared&&!problemTargets.length&&problems.length)problemTargets.push(problems[0]);
 const vaporTarget=problems.find(p=>p.id==='THM-004');
 if(scope?.shared&&vaporTarget&&!problemTargets.includes(vaporTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vaporTarget);}
+const beatTarget=problems.find(p=>p.id==='WAV-002');
+if((scope?.shared||scope?.problems?.includes('WAV-002'))&&beatTarget&&!problemTargets.includes(beatTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(beatTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):formulas.slice(0,1);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -50,6 +52,16 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.screenshot({path:info.outputPath('vapor-'+width+'.png')});
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('vapor-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='WAV-002'){
+      const player=page.locator('[data-animation-kind="reflection-beat"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await slider.fill('20');await expect(out).toContainText('98.0 Hz');await expect(out).toContainText('102.0 Hz');
+        await player.locator('[data-reset]').click();await expect(out).toContainText('u/c = 0.000');await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+        await player.screenshot({path:info.outputPath('beat-'+width+'.png')});
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     await page.locator('[data-close-answers]').click();
     await expect(page.locator('#solutions')).not.toHaveAttribute('open','');
