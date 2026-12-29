@@ -153,6 +153,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await expect(player.locator('[data-turntable-body]')).toHaveCount(2);
         await player.screenshot({path:info.outputPath('turntable-'+width+'.png')});
         await page.locator('#setup figure').first().screenshot({path:info.outputPath('turntable-setup-'+width+'.png')});
+        await page.locator('#answer-1 figure').first().screenshot({path:info.outputPath('turntable-uniform-fbd-'+width+'.png')});
         await page.locator('#answer-2 figure').first().screenshot({path:info.outputPath('turntable-fbd-'+width+'.png')});
         await player.locator('[data-reset]').click();await player.scrollIntoViewIfNeeded();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
