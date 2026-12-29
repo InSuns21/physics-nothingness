@@ -57,7 +57,7 @@
     },
     {
       "id": 5,
-      "html": "\\(r=0.10\\,\\mathrm m,\\ B=0.50\\,\\mathrm T,\\ R=0.20\\,\\Omega,\\ v=0.20\\,\\mathrm{m/s}\\) とする。円軌道でも中心の速さが \\(v\\) となるように \\(\\omega\\) を定める。各運動の最大電流の絶対値と、直線の進入・退出各1回の熱量の合計、円軌道1周の熱量を求め、両者の比を求めよ。"
+      "html": "\\(r=0.10\\,\\mathrm m\\)、\\(B=0.50\\,\\mathrm T\\)、\\(R=0.20\\,\\Omega\\)、\\(v=0.20\\,\\mathrm{m/s}\\) とする。円軌道でも中心の速さが \\(v\\) となるように \\(\\omega\\) を定める。各運動の最大電流の絶対値と、直線の進入・退出各1回の熱量の合計、円軌道1周の熱量を求め、両者の比を求めよ。"
     }
   ],
   "solution": [
@@ -82,7 +82,7 @@
       "html": "<p>\\(\\omega=v/r=2.0\\,\\mathrm{rad/s}\\)。両運動の最大絶対値は同じで、</p>\\[I_0=\\frac{2Brv}{R}=0.10\\,\\mathrm A.\\]<p>直線の2試行の合計は</p>\\[Q_{\\rm linear}=2Q_{\\rm in}=\\frac{32B^2vr^3}{3R}=2.67\\,\\mathrm{mJ}.\\]<p>円軌道1周では</p>\\[Q_{\\rm circ}=\\frac{3\\pi B^2r^4\\omega}{R}=2.36\\,\\mathrm{mJ}.\\]<p>比は \\(Q_{\\rm circ}/Q_{\\rm linear}=9\\pi/32\\simeq0.884\\)。速さの大きさが同じでも、境界に垂直な速度成分の時間変化が異なるため、熱量は一致しない。</p>"
     }
   ],
-  "numericalResult": "\\(\\omega=2.0\\,\\mathrm{rad/s}, I_0=0.10\\,\\mathrm A,\\ Q_{\\rm linear}=2.67\\,\\mathrm{mJ}, Q_{\\rm circ}=2.36\\,\\mathrm{mJ}, Q_{\\rm circ}/Q_{\\rm linear}=0.884\\)。",
+  "numericalResult": "\\(\\omega=2.0\\,\\mathrm{rad/s}\\)、\\(I_0=0.10\\,\\mathrm A\\)、\\(Q_{\\rm linear}=2.67\\,\\mathrm{mJ}\\)、\\(Q_{\\rm circ}=2.36\\,\\mathrm{mJ}\\)、\\(Q_{\\rm circ}/Q_{\\rm linear}=0.884\\)。",
   "questionFormats": [
     "numerical",
     "graph",
