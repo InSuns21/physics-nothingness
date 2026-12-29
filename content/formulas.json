@@ -6343,7 +6343,9 @@
     "derivation": "棒の支点から距離rの位置に角度θで力がはたらくと、棒に垂直な成分はF sinθなので、\n\\[M=Fr\\sin\\theta=Fl\\]\n静止には並進と回転の両方のつり合いが必要です。",
     "example": "軽い水平棒の支点から左に0.30 mの位置に下向き20 N、右に0.60 mの位置に下向きの力Fを加えて静止させると、\n\\[20\\times0.30=F\\times0.60\\]\n\\[F=10\\,\\mathrm N\\]",
     "misuse": "支点から作用点までの距離を無条件に使わず、作用線までの垂直距離を使います。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-006"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -6401,7 +6403,9 @@
     "derivation": "重心を支点として重さによるモーメントがつり合う位置は\n\\[m_1(x_1-x_G)+m_2(x_2-x_G)=0\\]\nこれを解き、時間変化を取ると速度の式も得られます。",
     "example": "1 kgの物体が0 m、3 kgの物体が4 mにあるとき、\n\\[x_G=\\frac{1\\times0+3\\times4}{1+3}=3\\,\\mathrm m\\]",
     "misuse": "位置を単純平均できるのは質量が等しい場合です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-006"
+    ],
     "cards": [
       {
         "type": "equation",
