@@ -1802,5 +1802,15 @@
       "REF-UTOKYO"
     ],
     "detail": "1997〜2021年度の25年を力学優先で調査し、2022〜2023年度の原典取得と2024〜2026年度の部分確認大問を補完する。取得不能を明記し、独立候補を追加する。"
+  },
+  {
+    "id": "REV-BRAND-FONT",
+    "kind": "revision",
+    "title": "サイト名の「きょむ」に脱力系書体を適用",
+    "asset": "src/render.mjs, src/web/styles.css, DESIGN.md, tests/render.test.mjs",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "共通ヘッダー・トップ見出しのきょむのみ手書き系書体にし、本文・数式・ナビの既存字体とアクセシビリティを維持する。フォントの権利・表示・CIを検証。"
   }
 ]
