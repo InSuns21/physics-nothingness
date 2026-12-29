@@ -1628,7 +1628,7 @@
       },
       {
         "id": 3,
-        "html": "<p>切替時刻を \\(t_s=10.0\\,\\mathrm{\\mu s}\\)、折返しを \\(T_B=30.0\\,\\mathrm{\\mu s}\\) とします。速度変化は加速度と時間の積であり、二つの区間の和が初速の負の値に等しくなります。</p>\\[0=v_0-\\frac qm\\{E_1t_s+E_2(T_B-t_s)\\}\\]\\[\\frac qm=\\frac{4.00\\times10^3}{200(10.0\\times10^{-6})+100(20.0\\times10^{-6})}=1.00\\times10^6\\,\\mathrm{C/kg}\\]<p>試行Aと一致します。速度は切替まで \\(4.00\\) から \\(2.00\\,\\mathrm{km/s}\\) に、切替後はより小さい傾きで0へ変化します。帰着までを含むグラフを下に示します（負の速度は左向き）。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"試行Bの速度時刻グラフ。0から10マイクロ秒で4から2 km毎秒、30マイクロ秒で0、その後負の速度。\"><path d=\"M55 22V221M55 120H356\" stroke=\"#435462\" stroke-width=\"1.5\" fill=\"none\"/><g stroke=\"#bbc7cf\" stroke-dasharray=\"4 3\"><path d=\"M55 40H350M55 80H350M104 40V221M202 40V221\"/></g><path d=\"M55 40L104 80L202 120L357 183.25\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><g fill=\"#195f99\"><circle cx=\"104\" cy=\"80\" r=\"4\"/><circle cx=\"202\" cy=\"120\" r=\"4\"/></g><g text-anchor=\"end\"><text x=\"47\" y=\"44\">4</text><text x=\"47\" y=\"84\">2</text><text x=\"47\" y=\"124\">0</text><text x=\"47\" y=\"204\">−4</text></g><g text-anchor=\"middle\"><text x=\"55\" y=\"138\">0</text><text x=\"104\" y=\"138\">10</text><text x=\"202\" y=\"138\">30</text></g><text x=\"55\" y=\"15\">v (km/s)</text><text x=\"352\" y=\"240\" text-anchor=\"end\">t (μs)</text><text x=\"113\" y=\"70\">切替</text><text x=\"211\" y=\"112\">折返し</text><text x=\"351\" y=\"198\" text-anchor=\"end\">帰着</text></svg><figcaption>図2　試行Bの速度時刻グラフ。縦軸は符号付き速度。折返しで速度が0となる。</figcaption></figure>"
+        "html": "<p>切替時刻を \\(t_s=10.0\\,\\mathrm{\\mu s}\\)、折返しを \\(T_B=30.0\\,\\mathrm{\\mu s}\\) とします。速度変化は加速度と時間の積であり、二つの区間の和が初速の負の値に等しくなります。</p>\\[0=v_0-\\frac qm\\{E_1t_s+E_2(T_B-t_s)\\}\\]\\[\\frac qm=\\frac{4.00\\times10^3}{200(10.0\\times10^{-6})+100(20.0\\times10^{-6})}=1.00\\times10^6\\,\\mathrm{C/kg}\\]<p>試行Aと一致します。速度は切替まで \\(4.00\\) から \\(2.00\\,\\mathrm{km/s}\\) に、切替後はより小さい傾きで0へ変化します。帰着までを含むグラフを下に示します（負の速度は左向き）。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"試行Bの速度時刻グラフ。0から10マイクロ秒で4から2 km毎秒、30マイクロ秒で0、その後負の速度。\"><path d=\"M55 22V221M55 120H356\" stroke=\"#435462\" stroke-width=\"1.5\" fill=\"none\"/><g stroke=\"#bbc7cf\" stroke-dasharray=\"4 3\"><path d=\"M55 40H350M55 80H350M104 40V221M202 40V221\"/></g><path d=\"M55 40L104 80L202 120L357 183.25\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><g fill=\"#195f99\"><circle cx=\"104\" cy=\"80\" r=\"4\"/><circle cx=\"202\" cy=\"120\" r=\"4\"/></g><g text-anchor=\"end\"><text x=\"47\" y=\"44\">4</text><text x=\"47\" y=\"84\">2</text><text x=\"47\" y=\"124\">0</text><text x=\"47\" y=\"204\">−4</text></g><g text-anchor=\"middle\"><text x=\"55\" y=\"138\">0</text><text x=\"104\" y=\"138\">10</text><text x=\"202\" y=\"138\">30</text><text x=\"350\" y=\"138\">61.6</text></g><text x=\"55\" y=\"15\">v (km/s)</text><text x=\"352\" y=\"240\" text-anchor=\"end\">t (μs)</text><text x=\"113\" y=\"70\">切替</text><text x=\"211\" y=\"112\">折返し</text><text x=\"351\" y=\"198\" text-anchor=\"end\">帰着</text></svg><figcaption>図2　試行Bの速度時刻グラフ。縦軸は符号付き速度。折返しで速度が0となる。</figcaption></figure>"
       },
       {
         "id": 4,
@@ -1698,6 +1698,11 @@
         "title": "2026年度共通テスト物理 第4問（第三者掲載）",
         "url": "https://ktrika.kakomonn.com/questions/95672",
         "scope": "荷電粒子の運動の論点のみ参照。元問の斜め入射・二穴・磁場は使用しない。"
+      },
+      {
+        "title": "Hwang et al., Study and design of a lens-type retarding field energy analyzer without a grid electrode (2020)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31765817/",
+        "scope": "減速電場による荷電粒子のエネルギー分析という科学技術上の応用。構成・操作手順は扱わない。"
       }
     ],
     "rightsReview": "一般原理と着想のみ参照。設定、直線運動、時間切替、仮想値、図、設問と解答を独自制作。公式冊子の全図照合は未実施。",
