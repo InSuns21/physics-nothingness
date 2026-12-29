@@ -1,0 +1,1833 @@
+[
+  {
+    "id": "EM-COULOMB-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "クーロンの法則",
+    "equation": "F=k\\frac{|q_1q_2|}{r^2}",
+    "meaning": "同符号の点電荷は反発し、異符号は引き合います。",
+    "conditions": "真空中の静止した点電荷。空気中では真空の値で近似します。",
+    "units": [
+      {
+        "symbol": "\\(F\\)",
+        "meaning": "静電気力の大きさ",
+        "unit": "N"
+      },
+      {
+        "symbol": "\\(k\\)",
+        "meaning": "クーロンの法則の比例定数",
+        "unit": "N m²/C²"
+      },
+      {
+        "symbol": "\\(q_1,q_2\\)",
+        "meaning": "二つの点電荷の電気量",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(r\\)",
+        "meaning": "点電荷間の距離",
+        "unit": "m"
+      }
+    ],
+    "derivation": "力は二つの電気量の積の大きさに比例し、距離の二乗に反比例するという実験法則です。真空では \\(k\\simeq9.0\\times10^9\\,\\mathrm{N\\,m^2/C^2}\\) です。",
+    "example": "電気量 \\(+2.0\\,\\mu\\mathrm C\\)、\\(-3.0\\,\\mu\\mathrm C\\)、距離 \\(0.30\\,\\mathrm m\\) のとき\n\\[\\begin{aligned}F&=9.0\\times10^9\\frac{2.0\\times10^{-6}\\cdot3.0\\times10^{-6}}{0.30^2}\\\\ &=0.60\\,\\mathrm N\\end{aligned}\\]\n引力です。",
+    "misuse": "力の大きさは負になりません。向きを別に判定します。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "真空中で点電荷 \\(q_1,q_2\\) の距離を \\(r\\)、比例定数を \\(k\\) とすると、静電気力の大きさは？"
+      },
+      {
+        "type": "condition",
+        "prompt": "距離を2倍にすると力は何倍ですか？",
+        "answer": "電気量が同じなら4分の1です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "異符号の電荷には互いに向かう力がはたらく。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"異符号の電荷には互いに向かう力がはたらく。\"><circle cx=\"90\" cy=\"85\" r=\"12\" fill=\"#f4d7d4\" stroke=\"#36454f\" stroke-width=\"1.5\"/><circle cx=\"310\" cy=\"85\" r=\"12\" fill=\"#dce9f7\" stroke=\"#36454f\" stroke-width=\"1.5\"/><text x=\"90\" y=\"91\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">＋</text><text x=\"310\" y=\"91\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">−</text><line x1=\"103\" y1=\"85\" x2=\"175\" y2=\"85\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M166.8959760788259 88.91468980700107 L175 85 L166.8959760788259 81.08531019299893\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"297\" y1=\"85\" x2=\"225\" y2=\"85\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M233.1040239211741 81.08531019299893 L225 85 L233.1040239211741 88.91468980700107\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"90\" y1=\"130\" x2=\"310\" y2=\"130\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"90\" y1=\"123\" x2=\"90\" y2=\"137\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"310\" y1=\"123\" x2=\"310\" y2=\"137\" stroke=\"#36454f\" stroke-width=\"2\" /><text x=\"200\" y=\"152\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">r</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-FIELD-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "電場と電気力",
+    "equation": "\\begin{gathered}E=k\\frac{|Q|}{r^2}\\\\ \\vec F=q\\vec E\\end{gathered}",
+    "meaning": "電場は正の単位電荷に働く力を表します。",
+    "conditions": "点電荷の式は真空中。力の式は任意の静電場に使用できます。",
+    "units": [
+      {
+        "symbol": "\\(E\\)",
+        "meaning": "電場の強さ",
+        "unit": "N/C"
+      },
+      {
+        "symbol": "\\(k\\)",
+        "meaning": "クーロン定数",
+        "unit": "N m²/C²"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "電場をつくる点電荷",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(r\\)",
+        "meaning": "点電荷からの距離",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(\\vec F\\)",
+        "meaning": "試験電荷に働く力",
+        "unit": "N"
+      },
+      {
+        "symbol": "\\(q\\)",
+        "meaning": "試験電荷",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(\\vec E\\)",
+        "meaning": "電場のベクトル",
+        "unit": "N/C"
+      }
+    ],
+    "derivation": "クーロン力の大きさを試験電荷の大きさで割ると、点電荷の電場が求まります。電場の向きは正電荷から外向き、負電荷へ内向きです。",
+    "example": "\\(Q=+4.0\\,\\mu\\mathrm C\\)、\\(r=0.60\\,\\mathrm m\\) の点では\n\\[\\begin{gathered}E=9.0\\times10^9\\frac{4.0\\times10^{-6}}{0.60^2}\\\\ E=1.0\\times10^5\\,\\mathrm{N/C}\\end{gathered}\\]\n\\(-2.0\\,\\mu\\mathrm C\\) には中心向きに \\(0.20\\,\\mathrm N\\) の力が働きます。",
+    "misuse": "負電荷の受ける力は電場と逆向きです。",
+    "relatedProblemIds": [
+      "EM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "点電荷 \\(Q\\) から距離 \\(r\\) の電場の大きさと、その電場で電荷 \\(q\\) が受ける力は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "試験電荷が負なら力と電場の向きは？",
+        "answer": "逆向きです。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "正の点電荷のまわりの電場は放射状に外向き。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"正の点電荷のまわりの電場は放射状に外向き。\"><circle cx=\"200\" cy=\"90\" r=\"16\" fill=\"#f4d7d4\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"224\" y1=\"90\" x2=\"269\" y2=\"90\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M260.8959760788259 93.91468980700107 L269 90 L260.8959760788259 86.08531019299893\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"216.97056274847714\" y1=\"106.97056274847714\" x2=\"248.79036790187178\" y2=\"138.79036790187178\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M240.29185392353926 135.8280613410839 L248.79036790187178 138.79036790187178 L245.8280613410839 130.29185392353926\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"200\" y1=\"114\" x2=\"200\" y2=\"159\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M196.08531019299892 150.8959760788259 L200 159 L203.91468980700108 150.8959760788259\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"183.02943725152286\" y1=\"106.97056274847714\" x2=\"151.20963209812822\" y2=\"138.79036790187178\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M154.1719386589161 130.29185392353926 L151.20963209812822 138.79036790187178 L159.70814607646074 135.8280613410839\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"176\" y1=\"90\" x2=\"131\" y2=\"90.00000000000001\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M139.1040239211741 86.08531019299895 L131 90.00000000000001 L139.1040239211741 93.91468980700108\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"183.02943725152286\" y1=\"73.02943725152286\" x2=\"151.20963209812822\" y2=\"41.209632098128225\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M159.70814607646074 44.171938658916105 L151.20963209812822 41.209632098128225 L154.1719386589161 49.708146076460736\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"200\" y1=\"66\" x2=\"200\" y2=\"21\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M203.91468980700108 29.10402392117409 L200 21 L196.08531019299892 29.10402392117409\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"216.97056274847714\" y1=\"73.02943725152286\" x2=\"248.79036790187178\" y2=\"41.20963209812821\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M245.8280613410839 49.70814607646072 L248.79036790187178 41.20963209812821 L240.29185392353926 44.17193865891609\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"200\" y=\"96\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">＋</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-POTENTIAL-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "電位と静電気力による位置エネルギー",
+    "equation": "\\begin{gathered}V=k\\frac Qr\\\\ U=qV\\end{gathered}",
+    "meaning": "電位は単位正電荷当たりの位置エネルギーです。",
+    "conditions": "点電荷の式は無限遠の電位を0とする真空中の式。",
+    "units": [
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "電位",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(U\\)",
+        "meaning": "静電気力による位置エネルギー",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(k\\)",
+        "meaning": "クーロン定数",
+        "unit": "N m²/C²"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "点電荷の電気量",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(r\\)",
+        "meaning": "点電荷からの距離",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(q\\)",
+        "meaning": "置いた電荷の電気量",
+        "unit": "C"
+      }
+    ],
+    "derivation": "点電荷による力に逆らって無限遠から電荷を運ぶときの仕事が位置エネルギーになります。電荷で割ると電位が得られます。",
+    "example": "\\(Q=+2.0\\,\\mu\\mathrm C\\)、\\(r=0.30\\,\\mathrm m\\) では\n\\[\\begin{gathered}V=9.0\\times10^9\\frac{2.0\\times10^{-6}}{0.30}\\\\ V=6.0\\times10^4\\,\\mathrm V\\end{gathered}\\]\n\\(q=-1.0\\,\\mu\\mathrm C\\) の位置エネルギーは \\(-0.060\\,\\mathrm J\\) です。",
+    "misuse": "電位の符号と電場の向きを混同しません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "無限遠を基準に点電荷 \\(Q\\) から距離 \\(r\\) の電位と、電荷 \\(q\\) の位置エネルギーは？"
+      },
+      {
+        "type": "condition",
+        "prompt": "負電荷を正の電位の点に置くと、位置エネルギーは正ですか？",
+        "answer": "基準を同じにすれば負です。"
+      }
+    ],
+    "figureOmissionReason": "電位はスカラー量であり、この定義と数値例を図なしで確認できるため。"
+  },
+  {
+    "id": "EM-UNIFORM-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "一様な電場と電位差",
+    "equation": "V_A-V_B=Ed",
+    "meaning": "電場の向きに進むほど電位が低くなります。",
+    "conditions": "AからBが電場方向に並び、電場が一様な場合。",
+    "units": [
+      {
+        "symbol": "\\(V_A,V_B\\)",
+        "meaning": "点A、点Bの電位",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(E\\)",
+        "meaning": "一様な電場の強さ",
+        "unit": "V/m"
+      },
+      {
+        "symbol": "\\(d\\)",
+        "meaning": "AからBまでの電場方向の距離",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(q\\)",
+        "meaning": "移動させた電荷の電気量",
+        "unit": "C"
+      }
+    ],
+    "derivation": "正電荷をAからBへ移すと電場は \\(qEd\\) の仕事をします。位置エネルギーの減少 \\(q(V_A-V_B)\\) と等しいので、電位差は \\(Ed\\) です。",
+    "example": "\\(E=2.0\\times10^3\\,\\mathrm{V/m}\\)、\\(d=0.040\\,\\mathrm m\\) なら\n\\[V_A-V_B=2.0\\times10^3\\cdot0.040=80\\,\\mathrm V\\]",
+    "misuse": "斜めに移動したときは電場方向の距離を用います。",
+    "relatedProblemIds": [
+      "EM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "AからBへ電場方向に距離 \\(d\\) だけ進む場合の電位差は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "電場の向きに進むと電位は高くなりますか？",
+        "answer": "低くなります。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "正極板から負極板へ一様な電場が向く。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"正極板から負極板へ一様な電場が向く。\"><rect x=\"80\" y=\"35\" width=\"9\" height=\"110\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><rect x=\"311\" y=\"35\" width=\"9\" height=\"110\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"105\" y1=\"55\" x2=\"295\" y2=\"55\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M286.8959760788259 58.914689807001075 L295 55 L286.8959760788259 51.085310192998925\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"105\" y1=\"90\" x2=\"295\" y2=\"90\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M286.8959760788259 93.91468980700107 L295 90 L286.8959760788259 86.08531019299893\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"105\" y1=\"125\" x2=\"295\" y2=\"125\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M286.8959760788259 128.91468980700108 L295 125 L286.8959760788259 121.08531019299893\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"84\" y=\"25\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">＋</text><text x=\"316\" y=\"25\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">−</text><line x1=\"89\" y1=\"159\" x2=\"311\" y2=\"159\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"89\" y1=\"153\" x2=\"89\" y2=\"165\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"311\" y1=\"153\" x2=\"311\" y2=\"165\" stroke=\"#36454f\" stroke-width=\"2\" /><text x=\"200\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">d</text><text x=\"200\" y=\"76\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">E</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-CAPACITANCE-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "コンデンサーの電気容量",
+    "equation": "\\begin{gathered}Q=CV\\\\ C=\\varepsilon\\frac Sd\\end{gathered}",
+    "meaning": "電気容量が大きいほど同じ電圧で多くの電荷を蓄えます。",
+    "conditions": "平行板の式は端の電場を無視でき、極板間が一様な誘電体で満たされる場合。",
+    "units": [
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "一方の極板の電気量の大きさ",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(C\\)",
+        "meaning": "電気容量",
+        "unit": "F"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "極板間電圧の大きさ",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(\\varepsilon\\)",
+        "meaning": "媒質の誘電率",
+        "unit": "F/m"
+      },
+      {
+        "symbol": "\\(S\\)",
+        "meaning": "向かい合う極板面積",
+        "unit": "m²"
+      },
+      {
+        "symbol": "\\(d\\)",
+        "meaning": "極板間隔",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(E\\)",
+        "meaning": "極板間の電場の強さ",
+        "unit": "V/m"
+      }
+    ],
+    "derivation": "平行板では電場が \\(E=Q/(\\varepsilon S)\\)、電圧が \\(V=Ed\\) なので、\\(C=Q/V=\\varepsilon S/d\\) です。",
+    "example": "空気中で \\(\\varepsilon=8.85\\times10^{-12}\\,\\mathrm{F/m}\\)、\\(S=0.020\\,\\mathrm{m^2}\\)、\\(d=1.0\\,\\mathrm{mm}\\) なら\n\\[\\begin{gathered}C=8.85\\times10^{-12}\\frac{0.020}{0.0010}\\\\ C=1.77\\times10^{-10}\\,\\mathrm F\\end{gathered}\\]\n\\(100\\,\\mathrm V\\) で \\(Q=1.77\\times10^{-8}\\,\\mathrm C\\) です。",
+    "misuse": "極板面積は片側の向かい合う面積です。",
+    "relatedProblemIds": [
+      "EM-001"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "電気量・電圧・電気容量の関係と、面積 \\(S\\)、間隔 \\(d\\)、誘電率 \\(\\varepsilon\\) の平行板容量は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "極板間隔を半分にすると容量は？",
+        "answer": "面積と媒質が同じなら2倍です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "平行板間の距離と電場方向。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"平行板間の距離と電場方向。\"><rect x=\"80\" y=\"35\" width=\"9\" height=\"110\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><rect x=\"311\" y=\"35\" width=\"9\" height=\"110\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"105\" y1=\"55\" x2=\"295\" y2=\"55\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M286.8959760788259 58.914689807001075 L295 55 L286.8959760788259 51.085310192998925\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"105\" y1=\"90\" x2=\"295\" y2=\"90\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M286.8959760788259 93.91468980700107 L295 90 L286.8959760788259 86.08531019299893\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"105\" y1=\"125\" x2=\"295\" y2=\"125\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M286.8959760788259 128.91468980700108 L295 125 L286.8959760788259 121.08531019299893\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"84\" y=\"25\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">＋</text><text x=\"316\" y=\"25\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">−</text><line x1=\"89\" y1=\"159\" x2=\"311\" y2=\"159\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"89\" y1=\"153\" x2=\"89\" y2=\"165\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"311\" y1=\"153\" x2=\"311\" y2=\"165\" stroke=\"#36454f\" stroke-width=\"2\" /><text x=\"200\" y=\"175\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">d</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-CAP-SERIES-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "コンデンサーの直列接続",
+    "equation": "\\frac1C=\\frac1{C_1}+\\frac1{C_2}",
+    "meaning": "直列では各コンデンサーの蓄える電気量の大きさが等しくなります。",
+    "conditions": "中間導体が初めに電気的中性で、外部から電荷が供給されない場合。",
+    "units": [
+      {
+        "symbol": "\\(C\\)",
+        "meaning": "合成容量",
+        "unit": "F"
+      },
+      {
+        "symbol": "\\(C_1,C_2\\)",
+        "meaning": "各コンデンサーの容量",
+        "unit": "F"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "各極板の電気量の大きさ",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "全電圧",
+        "unit": "V"
+      }
+    ],
+    "derivation": "各電圧を足すので \\(V=Q/C_1+Q/C_2\\)。合成容量を \\(Q/V\\) とすれば式が得られます。",
+    "example": "\\(C_1=3.0\\,\\mu\\mathrm F\\)、\\(C_2=6.0\\,\\mu\\mathrm F\\) なら\n\\[C=\\frac{3.0\\cdot6.0}{3.0+6.0}=2.0\\,\\mu\\mathrm F\\]",
+    "misuse": "合成容量はどちらの容量よりも小さくなります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "コンデンサーの直列接続の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "直列の各コンデンサーの電圧はいつも同じですか？",
+        "answer": "いいえ。電気量が同じなので容量に反比例します。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "二つのコンデンサーを直列に接続。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"二つのコンデンサーを直列に接続。\"><line x1=\"50\" y1=\"40\" x2=\"110\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"110\" y1=\"40\" x2=\"135\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"135\" y1=\"22\" x2=\"135\" y2=\"58\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"145\" y1=\"22\" x2=\"145\" y2=\"58\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"145\" y1=\"40\" x2=\"170\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"170\" y1=\"40\" x2=\"230\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"230\" y1=\"40\" x2=\"255\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"255\" y1=\"22\" x2=\"255\" y2=\"58\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"265\" y1=\"22\" x2=\"265\" y2=\"58\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"265\" y1=\"40\" x2=\"290\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"290\" y1=\"40\" x2=\"350\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"40\" x2=\"50\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"350\" y1=\"40\" x2=\"350\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"135\" x2=\"184\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"184\" y1=\"118\" x2=\"184\" y2=\"152\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"198\" y1=\"125\" x2=\"198\" y2=\"145\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"198\" y1=\"135\" x2=\"350\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><text x=\"140\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">1</text><text x=\"260\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">2</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-CAP-PARALLEL-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "コンデンサーの並列接続",
+    "equation": "C=C_1+C_2",
+    "meaning": "並列では各コンデンサーの電圧が同じです。",
+    "conditions": "理想導線で同じ二つの節点に接続する場合。",
+    "units": [
+      {
+        "symbol": "\\(C\\)",
+        "meaning": "合成容量",
+        "unit": "F"
+      },
+      {
+        "symbol": "\\(C_1,C_2\\)",
+        "meaning": "各コンデンサーの容量",
+        "unit": "F"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "合計電気量",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(Q_1,Q_2\\)",
+        "meaning": "各コンデンサーの電気量",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "共通の電圧",
+        "unit": "V"
+      }
+    ],
+    "derivation": "全電気量は \\(Q=Q_1+Q_2=(C_1+C_2)V\\) です。",
+    "example": "\\(C_1=3.0\\,\\mu\\mathrm F\\)、\\(C_2=6.0\\,\\mu\\mathrm F\\) なら\n\\[C=3.0+6.0=9.0\\,\\mu\\mathrm F\\]",
+    "misuse": "並列では電荷の分担が容量に比例します。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "コンデンサーの並列接続の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "並列で電圧は等しいですか？",
+        "answer": "等しいです。電気量は容量が大きいほど大きくなります。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "両端が共通の二つのコンデンサー。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"両端が共通の二つのコンデンサー。\"><line x1=\"50\" y1=\"45\" x2=\"170\" y2=\"45\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"170\" y1=\"45\" x2=\"195\" y2=\"45\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"195\" y1=\"27\" x2=\"195\" y2=\"63\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"205\" y1=\"27\" x2=\"205\" y2=\"63\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"205\" y1=\"45\" x2=\"230\" y2=\"45\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"230\" y1=\"45\" x2=\"350\" y2=\"45\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"105\" x2=\"170\" y2=\"105\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"170\" y1=\"105\" x2=\"195\" y2=\"105\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"195\" y1=\"87\" x2=\"195\" y2=\"123\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"205\" y1=\"87\" x2=\"205\" y2=\"123\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"205\" y1=\"105\" x2=\"230\" y2=\"105\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"230\" y1=\"105\" x2=\"350\" y2=\"105\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"45\" x2=\"50\" y2=\"152\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"350\" y1=\"45\" x2=\"350\" y2=\"152\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"152\" x2=\"184\" y2=\"152\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"184\" y1=\"138\" x2=\"184\" y2=\"166\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"198\" y1=\"145\" x2=\"198\" y2=\"159\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"198\" y1=\"152\" x2=\"350\" y2=\"152\" stroke=\"#36454f\" stroke-width=\"2\" /><text x=\"200\" y=\"26\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">1</text><text x=\"200\" y=\"86\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">2</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-CAP-ENERGY-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "コンデンサーの静電エネルギー",
+    "equation": "\\begin{gathered}U=\\frac12QV=\\frac12CV^2\\\\ U=\\frac{Q^2}{2C}\\end{gathered}",
+    "meaning": "充電に必要な仕事は電荷と電圧のグラフの三角形の面積です。",
+    "conditions": "容量が一定で、電荷と電圧が比例する理想コンデンサー。",
+    "units": [
+      {
+        "symbol": "\\(U\\)",
+        "meaning": "静電エネルギー",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "極板電荷の大きさ",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "極板間電圧",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(C\\)",
+        "meaning": "電気容量",
+        "unit": "F"
+      }
+    ],
+    "derivation": "充電開始時の電圧は0、終了時は \\(V\\) です。微小な電荷を運ぶ仕事を足すと、平均電圧 \\(V/2\\) と全電荷 \\(Q\\) の積になります。",
+    "example": "\\(C=4.0\\,\\mu\\mathrm F\\)、\\(V=10\\,\\mathrm V\\) のとき\n\\[\\begin{gathered}U=\\frac12\\cdot4.0\\times10^{-6}\\cdot10^2\\\\ U=2.0\\times10^{-4}\\,\\mathrm J\\end{gathered}\\]",
+    "misuse": "一定の電圧の電池が供給するエネルギーと静電エネルギーを混同しません。",
+    "relatedProblemIds": [
+      "EM-001"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "コンデンサーの静電エネルギーの関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "なぜ係数が2分の1ですか？",
+        "answer": "充電中の電圧が0から最終値まで比例的に上昇するからです。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "電荷と電圧のグラフの三角形が静電エネルギー。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"電荷と電圧のグラフの三角形が静電エネルギー。\"><path d=\"M55 140 L320 140 L320 35 Z\" fill=\"#dce9f7\"/><line x1=\"55\" y1=\"140\" x2=\"370\" y2=\"140\" stroke=\"#36454f\" stroke-width=\"2\" /><path d=\"M361.8959760788259 143.91468980700108 L370 140 L361.8959760788259 136.08531019299892\" stroke=\"#36454f\" stroke-width=\"2\" fill=\"none\"/><line x1=\"55\" y1=\"140\" x2=\"55\" y2=\"20\" stroke=\"#36454f\" stroke-width=\"2\" /><path d=\"M58.914689807001075 28.10402392117409 L55 20 L51.085310192998925 28.10402392117409\" stroke=\"#36454f\" stroke-width=\"2\" fill=\"none\"/><line x1=\"55\" y1=\"140\" x2=\"320\" y2=\"35\" stroke=\"#195f99\" stroke-width=\"2\" /><text x=\"335\" y=\"159\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">Q</text><text x=\"36\" y=\"35\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">V</text><text x=\"225\" y=\"112\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">U</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-CAP-FORCE-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "平行板コンデンサーの極板間引力",
+    "equation": "F=\\frac12QE=\\frac{Q^2}{2\\varepsilon S}",
+    "meaning": "一枚の極板に力を及ぼすのはもう一枚の極板がつくる電場です。",
+    "conditions": "十分広い平行板、端の効果を無視、一様な媒質。 誘電率一定の理想媒質を仮定します。",
+    "units": [
+      {
+        "symbol": "\\(F\\)",
+        "meaning": "一枚の極板に働く引力の大きさ",
+        "unit": "N"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "一方の極板の電気量の大きさ",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(E\\)",
+        "meaning": "極板間の合成電場の強さ",
+        "unit": "N/C"
+      },
+      {
+        "symbol": "\\(\\varepsilon\\)",
+        "meaning": "誘電率",
+        "unit": "F/m"
+      },
+      {
+        "symbol": "\\(S\\)",
+        "meaning": "極板面積",
+        "unit": "m²"
+      }
+    ],
+    "derivation": "極板間の合成電場 \\(E\\) は二枚の極板がつくる電場を足したものです。一枚が他方から受ける電場は \\(E/2\\) であり、電荷との積が引力です。",
+    "example": "\\(Q=2.0\\,\\mu\\mathrm C\\)、\\(E=3.0\\times10^4\\,\\mathrm{N/C}\\) のとき\n\\[\\begin{gathered}F=\\frac12\\cdot2.0\\times10^{-6}\\cdot3.0\\times10^4\\\\ F=0.030\\,\\mathrm N\\end{gathered}\\]",
+    "misuse": "自分自身がつくる電場を力の計算に含めないようにします。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "平行板コンデンサーの極板間引力の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "極板間の合成電場をそのまま電荷に掛けてよいですか？",
+        "answer": "いいえ。相手の極板がつくる半分の電場を使います。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "左右の極板に互いに向かう引力。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"左右の極板に互いに向かう引力。\"><rect x=\"65\" y=\"30\" width=\"10\" height=\"120\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><rect x=\"325\" y=\"30\" width=\"10\" height=\"120\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"75\" y1=\"90\" x2=\"155\" y2=\"90\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M146.8959760788259 93.91468980700107 L155 90 L146.8959760788259 86.08531019299893\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"325\" y1=\"90\" x2=\"245\" y2=\"90\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M253.1040239211741 86.08531019299893 L245 90 L253.1040239211741 93.91468980700107\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"70\" y=\"20\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">＋</text><text x=\"330\" y=\"20\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">−</text><text x=\"130\" y=\"75\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">F</text><text x=\"270\" y=\"75\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">F</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-CURRENT-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "電流と自由電子の移動",
+    "equation": "\\begin{gathered}I=\\frac{Q}{t}\\\\ I=neSv\\end{gathered}",
+    "meaning": "一定時間に断面を通過する電気量が電流を決めます。",
+    "conditions": "一定の電流、自由電子の密度と平均移動速度が一様。",
+    "units": [
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "電流の大きさ",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "通過した電気量の大きさ",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "経過時間",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(n\\)",
+        "meaning": "単位体積当たりの自由電子数",
+        "unit": "m⁻³"
+      },
+      {
+        "symbol": "\\(e\\)",
+        "meaning": "電気素量",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(S\\)",
+        "meaning": "導線の断面積",
+        "unit": "m²"
+      },
+      {
+        "symbol": "\\(v\\)",
+        "meaning": "電子の平均移動速度の大きさ",
+        "unit": "m/s"
+      }
+    ],
+    "derivation": "時間 \\(t\\) に断面を通る電子は、長さ \\(vt\\) の柱状部分に含まれる \\(nSvt\\) 個です。電気量の大きさを時間で割ります。",
+    "example": "\\(n=5.0\\times10^{28}\\,\\mathrm{m^{-3}}\\)、\\(e=1.6\\times10^{-19}\\,\\mathrm C\\)、\\(S=1.0\\times10^{-6}\\,\\mathrm{m^2}\\)、\\(v=2.0\\times10^{-4}\\,\\mathrm{m/s}\\) なら\n\\[\\begin{aligned}I&=5.0\\times10^{28}\\cdot1.6\\times10^{-19}\\\\ &\\quad{}\\cdot1.0\\times10^{-6}\\cdot2.0\\times10^{-4}\\\\ &=1.6\\,\\mathrm A\\end{aligned}\\]",
+    "misuse": "電子の移動方向と電流の向きは逆です。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "電流と通過電気量の関係、および自由電子密度 \\(n\\)、断面積 \\(S\\)、平均速さ \\(v\\) の導線の電流は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "電子の速度と電流の向きは？",
+        "answer": "自由電子は負電荷なので逆向きです。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "自由電子の平均移動と電流は反対方向。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"自由電子の平均移動と電流は反対方向。\"><rect x=\"40\" y=\"50\" width=\"320\" height=\"80\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><circle cx=\"90\" cy=\"90\" r=\"6\" fill=\"#dce9f7\" stroke=\"#36454f\" stroke-width=\"1.5\"/><circle cx=\"150\" cy=\"90\" r=\"6\" fill=\"#dce9f7\" stroke=\"#36454f\" stroke-width=\"1.5\"/><circle cx=\"210\" cy=\"90\" r=\"6\" fill=\"#dce9f7\" stroke=\"#36454f\" stroke-width=\"1.5\"/><circle cx=\"270\" cy=\"90\" r=\"6\" fill=\"#dce9f7\" stroke=\"#36454f\" stroke-width=\"1.5\"/><circle cx=\"330\" cy=\"90\" r=\"6\" fill=\"#dce9f7\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"280\" y1=\"70\" x2=\"130\" y2=\"70\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M138.1040239211741 66.08531019299893 L130 70 L138.1040239211741 73.91468980700107\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"120\" y1=\"150\" x2=\"290\" y2=\"150\" stroke=\"#a4521c\" stroke-width=\"2\" /><path d=\"M281.8959760788259 153.91468980700108 L290 150 L281.8959760788259 146.08531019299892\" stroke=\"#a4521c\" stroke-width=\"2\" fill=\"none\"/><text x=\"200\" y=\"36\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">電子の移動</text><text x=\"200\" y=\"172\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">電流</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-OHM-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "オームの法則と抵抗率",
+    "equation": "\\begin{gathered}V=RI\\\\ R=\\rho\\frac lS\\end{gathered}",
+    "meaning": "一定温度の導体では電圧と電流が比例します。",
+    "conditions": "オームの法則に従う導体。抵抗率の式は均質で断面積一定の場合。",
+    "units": [
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "抵抗両端の電圧",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(R\\)",
+        "meaning": "電気抵抗",
+        "unit": "Ω"
+      },
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "電流",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(\\rho\\)",
+        "meaning": "抵抗率",
+        "unit": "Ω m"
+      },
+      {
+        "symbol": "\\(l\\)",
+        "meaning": "導線の長さ",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(S\\)",
+        "meaning": "導線の断面積",
+        "unit": "m²"
+      }
+    ],
+    "derivation": "長い導線は抵抗が長さに比例し、太い導線は断面積に反比例します。比例定数が抵抗率です。",
+    "example": "\\(\\rho=2.0\\times10^{-8}\\,\\Omega\\,\\mathrm m\\)、\\(l=5.0\\,\\mathrm m\\)、\\(S=1.0\\times10^{-6}\\,\\mathrm{m^2}\\) なら\n\\[\\begin{gathered}R=\\frac{2.0\\times10^{-8}\\cdot5.0}{1.0\\times10^{-6}}\\\\ R=0.10\\,\\Omega\\end{gathered}\\]\n\\(I=2.0\\,\\mathrm A\\) のとき \\(V=0.20\\,\\mathrm V\\) です。",
+    "misuse": "温度が変わると抵抗率も変化することがあります。",
+    "relatedProblemIds": [
+      "EM-001"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "オームの法則と抵抗率の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "同じ材質で長さが2倍、断面積も2倍なら抵抗は？",
+        "answer": "変わりません。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "均一な導線の長さと断面積。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"均一な導線の長さと断面積。\"><rect x=\"70\" y=\"65\" width=\"260\" height=\"40\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"130\" x2=\"330\" y2=\"130\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"70\" y1=\"123\" x2=\"70\" y2=\"137\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"330\" y1=\"123\" x2=\"330\" y2=\"137\" stroke=\"#36454f\" stroke-width=\"2\" /><text x=\"200\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">l</text><ellipse cx=\"330\" cy=\"85\" rx=\"10\" ry=\"20\" fill=\"#d2e4f1\" stroke=\"#36454f\"/><text x=\"350\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">S</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-RES-SERIES-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "抵抗の直列接続",
+    "equation": "R=R_1+R_2",
+    "meaning": "直列の抵抗には同じ電流が流れ、各電圧の和が全電圧です。",
+    "conditions": "分岐のない理想導線で接続。",
+    "units": [
+      {
+        "symbol": "\\(R\\)",
+        "meaning": "合成抵抗",
+        "unit": "Ω"
+      },
+      {
+        "symbol": "\\(R_1,R_2\\)",
+        "meaning": "各抵抗",
+        "unit": "Ω"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "全電圧",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "共通の電流",
+        "unit": "A"
+      }
+    ],
+    "derivation": "\\(V=R_1I+R_2I=(R_1+R_2)I\\) より求まります。",
+    "example": "\\(R_1=4.0\\,\\Omega\\)、\\(R_2=6.0\\,\\Omega\\) なら\n\\[R=10\\,\\Omega\\]\n\\(5.0\\,\\mathrm V\\) で \\(I=0.50\\,\\mathrm A\\) です。",
+    "misuse": "抵抗にかかる電圧は必ずしも等しくありません。",
+    "relatedProblemIds": [
+      "EM-001"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "抵抗の直列接続の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "直列で電流は等しいですか？",
+        "answer": "等しいです。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "二つの抵抗を直列に接続。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"二つの抵抗を直列に接続。\"><line x1=\"50\" y1=\"40\" x2=\"110\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"110\" y1=\"40\" x2=\"121\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><rect x=\"121\" y=\"31\" width=\"38\" height=\"18\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"159\" y1=\"40\" x2=\"170\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"170\" y1=\"40\" x2=\"230\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"230\" y1=\"40\" x2=\"241\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><rect x=\"241\" y=\"31\" width=\"38\" height=\"18\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"279\" y1=\"40\" x2=\"290\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"290\" y1=\"40\" x2=\"350\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"40\" x2=\"50\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"350\" y1=\"40\" x2=\"350\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"135\" x2=\"184\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"184\" y1=\"118\" x2=\"184\" y2=\"152\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"198\" y1=\"125\" x2=\"198\" y2=\"145\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"198\" y1=\"135\" x2=\"350\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><text x=\"140\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">1</text><text x=\"260\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">2</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-RES-PARALLEL-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "抵抗の並列接続",
+    "equation": "\\frac1R=\\frac1{R_1}+\\frac1{R_2}",
+    "meaning": "並列の抵抗には同じ電圧がかかり、電流は分かれます。",
+    "conditions": "同じ二つの節点に理想導線で接続。",
+    "units": [
+      {
+        "symbol": "\\(R\\)",
+        "meaning": "合成抵抗",
+        "unit": "Ω"
+      },
+      {
+        "symbol": "\\(R_1,R_2\\)",
+        "meaning": "各抵抗",
+        "unit": "Ω"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "共通の電圧",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "全電流",
+        "unit": "A"
+      }
+    ],
+    "derivation": "\\(I=V/R_1+V/R_2\\) を \\(I=V/R\\) と比較します。",
+    "example": "\\(R_1=4.0\\,\\Omega\\)、\\(R_2=6.0\\,\\Omega\\) なら\n\\[R=\\frac{4.0\\cdot6.0}{4.0+6.0}=2.4\\,\\Omega\\]",
+    "misuse": "合成抵抗は各抵抗より小さくなります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "抵抗の並列接続の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "同じ電圧なら抵抗が小さい枝の電流は？",
+        "answer": "大きくなります。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "両端が共通の二つの抵抗。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"両端が共通の二つの抵抗。\"><line x1=\"50\" y1=\"45\" x2=\"170\" y2=\"45\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"170\" y1=\"45\" x2=\"181\" y2=\"45\" stroke=\"#36454f\" stroke-width=\"2\" /><rect x=\"181\" y=\"36\" width=\"38\" height=\"18\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"219\" y1=\"45\" x2=\"230\" y2=\"45\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"230\" y1=\"45\" x2=\"350\" y2=\"45\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"105\" x2=\"170\" y2=\"105\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"170\" y1=\"105\" x2=\"181\" y2=\"105\" stroke=\"#36454f\" stroke-width=\"2\" /><rect x=\"181\" y=\"96\" width=\"38\" height=\"18\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"219\" y1=\"105\" x2=\"230\" y2=\"105\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"230\" y1=\"105\" x2=\"350\" y2=\"105\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"45\" x2=\"50\" y2=\"152\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"350\" y1=\"45\" x2=\"350\" y2=\"152\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"152\" x2=\"184\" y2=\"152\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"184\" y1=\"138\" x2=\"184\" y2=\"166\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"198\" y1=\"145\" x2=\"198\" y2=\"159\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"198\" y1=\"152\" x2=\"350\" y2=\"152\" stroke=\"#36454f\" stroke-width=\"2\" /><text x=\"200\" y=\"26\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">1</text><text x=\"200\" y=\"86\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">2</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-POWER-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "電力とジュール熱",
+    "equation": "\\begin{gathered}P=IV=I^2R=\\frac{V^2}{R}\\\\ W=Pt\\end{gathered}",
+    "meaning": "電力は1秒当たりのエネルギーです。",
+    "conditions": "一定の直流。抵抗で消費する場合は電気エネルギーが熱になります。",
+    "units": [
+      {
+        "symbol": "\\(P\\)",
+        "meaning": "電力",
+        "unit": "W"
+      },
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "電流",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "電圧",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(R\\)",
+        "meaning": "電気抵抗",
+        "unit": "Ω"
+      },
+      {
+        "symbol": "\\(W\\)",
+        "meaning": "電気エネルギーまたは熱量",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "経過時間",
+        "unit": "s"
+      }
+    ],
+    "derivation": "時間 \\(t\\) に電荷 \\(It\\) が電位差 \\(V\\) を通過するので \\(W=VIt\\)。時間で割りオームの法則を代入します。",
+    "example": "\\(R=8.0\\,\\Omega\\)、\\(I=0.50\\,\\mathrm A\\)、\\(t=30\\,\\mathrm s\\) なら\n\\[P=0.50^2\\cdot8.0=2.0\\,\\mathrm W\\]\n\\[W=2.0\\cdot30=60\\,\\mathrm J\\]",
+    "misuse": "電力の単位Wと電力量の単位Jを区別します。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "電力とジュール熱の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "電流を2倍にして抵抗を一定にすると電力は？",
+        "answer": "4倍です。"
+      }
+    ],
+    "figureOmissionReason": "定義と比例関係を数値例で確認できるため。"
+  },
+  {
+    "id": "EM-BATTERY-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "電池の内部抵抗と端子電圧",
+    "equation": "\\begin{gathered}V=E-rI\\\\ I=\\frac E{R+r}\\end{gathered}",
+    "meaning": "放電時は内部抵抗による電圧降下の分だけ端子電圧が低くなります。",
+    "conditions": "起電力と内部抵抗が一定の電池モデル。",
+    "units": [
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "電池の端子電圧",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(E\\)",
+        "meaning": "起電力",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(r\\)",
+        "meaning": "内部抵抗",
+        "unit": "Ω"
+      },
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "放電電流",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(R\\)",
+        "meaning": "外部抵抗",
+        "unit": "Ω"
+      }
+    ],
+    "derivation": "回路一周の電圧を考えると \\(E=rI+RI\\)。外部抵抗両端の電圧は \\(RI\\) なので \\(V=E-rI\\) です。",
+    "example": "\\(E=6.0\\,\\mathrm V\\)、\\(r=1.0\\,\\Omega\\)、\\(R=5.0\\,\\Omega\\) なら\n\\[I=\\frac{6.0}{5.0+1.0}=1.0\\,\\mathrm A\\]\n\\[V=6.0-1.0\\cdot1.0=5.0\\,\\mathrm V\\]",
+    "misuse": "充電時は電流の符号が変わります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "電池の内部抵抗と端子電圧の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "開回路で電流0なら端子電圧は？",
+        "answer": "起電力と等しくなります。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "電池の起電力と直列の内部抵抗・外部抵抗。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"電池の起電力と直列の内部抵抗・外部抵抗。\"><line x1=\"50\" y1=\"40\" x2=\"110\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"110\" y1=\"40\" x2=\"121\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><rect x=\"121\" y=\"31\" width=\"38\" height=\"18\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"159\" y1=\"40\" x2=\"170\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"170\" y1=\"40\" x2=\"230\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"230\" y1=\"40\" x2=\"241\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><rect x=\"241\" y=\"31\" width=\"38\" height=\"18\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"279\" y1=\"40\" x2=\"290\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"290\" y1=\"40\" x2=\"350\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"40\" x2=\"50\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"350\" y1=\"40\" x2=\"350\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"50\" y1=\"135\" x2=\"184\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"184\" y1=\"118\" x2=\"184\" y2=\"152\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"198\" y1=\"125\" x2=\"198\" y2=\"145\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"198\" y1=\"135\" x2=\"350\" y2=\"135\" stroke=\"#36454f\" stroke-width=\"2\" /><text x=\"140\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">1</text><text x=\"260\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">2</text><text x=\"140\" y=\"67\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">r</text><text x=\"260\" y=\"67\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">R</text><text x=\"192\" y=\"112\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">E</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-KIRCHHOFF-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "キルヒホッフの法則",
+    "equation": "\\begin{gathered}\\sum I_{\\mathrm{in}}=\\sum I_{\\mathrm{out}}\\\\ \\sum \\Delta V=0\\end{gathered}",
+    "meaning": "節点では電荷が保存され、閉回路では一周後の電位が元に戻ります。",
+    "conditions": "定常直流回路。電磁誘導がある場合は起電力も含めて考えます。",
+    "units": [
+      {
+        "symbol": "\\(I_{\\mathrm{in}}\\)",
+        "meaning": "節点へ入る電流",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(I_{\\mathrm{out}}\\)",
+        "meaning": "節点から出る電流",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(\\Delta V\\)",
+        "meaning": "回路をたどる向きの電位変化",
+        "unit": "V"
+      }
+    ],
+    "derivation": "節点に電荷が蓄積しないので流入量と流出量は等しくなります。電位変化を符号付きで足すと閉路で0です。",
+    "example": "節点へ \\(1.2\\,\\mathrm A\\) が流入し、一方へ \\(0.7\\,\\mathrm A\\) が流出するとき他方は\n\\[1.2-0.7=0.5\\,\\mathrm A\\]\nです。",
+    "misuse": "抵抗の電圧降下の符号は回路をたどる向きと電流の向きで決まります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "キルヒホッフの法則の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "節点へ入る電流の和は？",
+        "answer": "出る電流の和に等しいです。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "節点で電流が二方向に分かれる。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"節点で電流が二方向に分かれる。\"><line x1=\"50\" y1=\"90\" x2=\"195\" y2=\"90\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M186.8959760788259 93.91468980700107 L195 90 L186.8959760788259 86.08531019299893\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"200\" y1=\"90\" x2=\"330\" y2=\"35\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M324.0617790672509 41.76295291672654 L330 35 L321.011139666194 34.55235069604677\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"200\" y1=\"90\" x2=\"330\" y2=\"145\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M321.011139666194 145.44764930395323 L330 145 L324.0617790672509 138.23704708327347\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"200\" cy=\"90\" r=\"4\" fill=\"#36454f\" stroke=\"#36454f\" stroke-width=\"1.5\"/><text x=\"110\" y=\"72\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">1.2 A</text><text x=\"298\" y=\"23\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">0.7 A</text><text x=\"298\" y=\"165\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">0.5 A</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-MAG-FIELD-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "電流がつくる磁場と磁束密度",
+    "equation": "\\begin{gathered}H=\\frac I{2\\pi r}\\quad\\text{（直線）}\\\\ H=\\frac{NI}{2r}\\quad\\text{（円形）}\\\\ H=nI\\quad\\text{（ソレノイド）}\\\\ B=\\mu H\\end{gathered}",
+    "meaning": "電流の周囲に磁場ができ、磁束密度は媒質の透磁率にも依存します。",
+    "conditions": "十分長い直線導線、薄い円形コイルの中心、十分長いソレノイドの内部というそれぞれの理想化。",
+    "units": [
+      {
+        "symbol": "\\(H\\)",
+        "meaning": "磁場の強さ",
+        "unit": "A/m"
+      },
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "電流",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(r\\)",
+        "meaning": "直線導線からの距離または円形コイル半径",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(N\\)",
+        "meaning": "円形コイルの巻数",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(n\\)",
+        "meaning": "ソレノイドの単位長さ当たりの巻数",
+        "unit": "m⁻¹"
+      },
+      {
+        "symbol": "\\(B\\)",
+        "meaning": "磁束密度",
+        "unit": "T"
+      },
+      {
+        "symbol": "\\(\\mu\\)",
+        "meaning": "透磁率",
+        "unit": "H/m"
+      }
+    ],
+    "derivation": "電流の向きから右ねじの法則で磁場の向きが決まります。直線導線では導線から遠ざかるほど弱くなり、長いソレノイドの内部ではほぼ一様です。",
+    "example": "直線導線に \\(2.0\\,\\mathrm A\\) が流れ、距離 \\(0.10\\,\\mathrm m\\) の点では\n\\[H=\\frac{2.0}{2\\pi\\cdot0.10}\\simeq3.2\\,\\mathrm{A/m}\\]\n真空の透磁率を \\(4\\pi\\times10^{-7}\\,\\mathrm{H/m}\\) とすると \\(B=4.0\\times10^{-6}\\,\\mathrm T\\) です。",
+    "misuse": "磁場の強さと磁束密度は単位が違います。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "直線導線、円形コイル、長いソレノイドの磁場の強さ、および磁束密度との関係は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "直線導線からの距離が2倍になると磁場の強さは？",
+        "answer": "電流が一定なら半分になります。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "紙面の手前向きの電流の周囲に反時計回りの磁場。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"紙面の手前向きの電流の周囲に反時計回りの磁場。\"><circle cx=\"200\" cy=\"90\" r=\"11\" fill=\"#dce9f7\" stroke=\"#36454f\" stroke-width=\"1.5\"/><circle cx=\"200\" cy=\"90\" r=\"3\" fill=\"#36454f\" stroke=\"#36454f\" stroke-width=\"1.5\"/><circle cx=\"200\" cy=\"90\" r=\"35\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><line x1=\"235\" y1=\"98\" x2=\"235\" y2=\"80\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M238.91468980700108 88.10402392117409 L235 80 L231.08531019299892 88.10402392117409\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"200\" cy=\"90\" r=\"65\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><line x1=\"265\" y1=\"98\" x2=\"265\" y2=\"80\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M268.9146898070011 88.10402392117409 L265 80 L261.0853101929989 88.10402392117409\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"265\" y=\"160\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">H</text><text x=\"200\" y=\"107\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">I</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-MAG-FORCE-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "電流が磁場から受ける力",
+    "equation": "F=IBl\\sin\\theta",
+    "meaning": "電流と磁場が直交するほど力は大きくなります。",
+    "conditions": "一様な磁場内の直線導線。",
+    "units": [
+      {
+        "symbol": "\\(F\\)",
+        "meaning": "磁力の大きさ",
+        "unit": "N"
+      },
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "電流",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(B\\)",
+        "meaning": "磁束密度",
+        "unit": "T"
+      },
+      {
+        "symbol": "\\(l\\)",
+        "meaning": "磁場中の導線の長さ",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(\\theta\\)",
+        "meaning": "電流方向と磁場方向のなす角",
+        "unit": "radまたは°"
+      }
+    ],
+    "derivation": "導線を流れる荷電粒子一つ一つに働く磁力を合計すると、電流に比例する力になります。向きはフレミングの左手の法則で決めます。",
+    "example": "\\(I=3.0\\,\\mathrm A\\)、\\(B=0.40\\,\\mathrm T\\)、\\(l=0.20\\,\\mathrm m\\)、\\(\\theta=90^\\circ\\) では\n\\[F=3.0\\cdot0.40\\cdot0.20=0.24\\,\\mathrm N\\]",
+    "misuse": "磁場と電流が平行なら力は0です。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "電流が磁場から受ける力の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "力が最大となる角度は？",
+        "answer": "90°です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "紙面奥向きの磁場中で右向き電流は上向きの力を受ける。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"紙面奥向きの磁場中で右向き電流は上向きの力を受ける。\"><text x=\"65\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"65\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"65\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><line x1=\"85\" y1=\"90\" x2=\"315\" y2=\"90\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"105\" y1=\"90\" x2=\"290\" y2=\"90\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M281.8959760788259 93.91468980700107 L290 90 L281.8959760788259 86.08531019299893\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"200\" y1=\"88\" x2=\"200\" y2=\"22\" stroke=\"#a4521c\" stroke-width=\"2\" /><path d=\"M203.91468980700108 30.10402392117409 L200 22 L196.08531019299892 30.10402392117409\" stroke=\"#a4521c\" stroke-width=\"2\" fill=\"none\"/><text x=\"255\" y=\"79\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">I</text><text x=\"225\" y=\"26\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">F</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-LORENTZ-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "ローレンツ力と円運動",
+    "equation": "\\begin{gathered}F=|q|vB\\sin\\theta\\\\ r=\\frac{mv}{|q|B}\\\\ T=\\frac{2\\pi m}{|q|B}\\end{gathered}",
+    "meaning": "磁力は速度に垂直なので速さを変えず、速度の向きを変えます。",
+    "conditions": "一様な磁場。円運動の式は速度が磁場と直交し、他の力を無視できる場合に用いる。",
+    "units": [
+      {
+        "symbol": "\\(F\\)",
+        "meaning": "磁場から受ける力の大きさ",
+        "unit": "N"
+      },
+      {
+        "symbol": "\\(q\\)",
+        "meaning": "粒子の電気量",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(v\\)",
+        "meaning": "粒子の速さ",
+        "unit": "m/s"
+      },
+      {
+        "symbol": "\\(B\\)",
+        "meaning": "磁束密度",
+        "unit": "T"
+      },
+      {
+        "symbol": "\\(\\theta\\)",
+        "meaning": "速度と磁場のなす角",
+        "unit": "radまたは°"
+      },
+      {
+        "symbol": "\\(r\\)",
+        "meaning": "円運動の半径",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "粒子の質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "円運動の周期",
+        "unit": "s"
+      }
+    ],
+    "derivation": "円運動では磁力が向心力となるので\n\\[\\frac{mv^2}{r}=|q|vB\\]\n半径を求め、周期 \\(2\\pi r/v\\) に代入します。",
+    "example": "\\(m=2.0\\times10^{-6}\\,\\mathrm{kg}\\)、\\(q=+1.0\\times10^{-3}\\,\\mathrm C\\)、\\(v=4.0\\,\\mathrm{m/s}\\)、\\(B=0.20\\,\\mathrm T\\) の粒子では\n\\[\\begin{gathered}r=\\frac{2.0\\times10^{-6}\\cdot4.0}{1.0\\times10^{-3}\\cdot0.20}\\\\ r=0.040\\,\\mathrm m\\end{gathered}\\]",
+    "misuse": "負電荷では円運動の向きが反対になります。磁力は仕事をしません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "磁場中の荷電粒子が受ける磁力の大きさ、磁場に垂直に入射したときの円運動半径と周期は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "磁力だけで運動する粒子の速さは変化しますか？",
+        "answer": "変化しません。磁力が速度に垂直だからです。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "紙面奥向き磁場内で正電荷が反時計回りに円運動する。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"紙面奥向き磁場内で正電荷が反時計回りに円運動する。\"><text x=\"65\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"65\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"65\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><circle cx=\"200\" cy=\"90\" r=\"54\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><circle cx=\"254\" cy=\"90\" r=\"7\" fill=\"#f4d7d4\" stroke=\"#36454f\" stroke-width=\"1.5\"/><line x1=\"254\" y1=\"82\" x2=\"254\" y2=\"23\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M257.9146898070011 31.10402392117409 L254 23 L250.08531019299892 31.10402392117409\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"246\" y1=\"90\" x2=\"202\" y2=\"90\" stroke=\"#a4521c\" stroke-width=\"2\" /><path d=\"M210.1040239211741 86.08531019299893 L202 90 L210.1040239211741 93.91468980700107\" stroke=\"#a4521c\" stroke-width=\"2\" fill=\"none\"/><text x=\"275\" y=\"28\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">v</text><text x=\"226\" y=\"112\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">F</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-FLUX-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "磁束",
+    "equation": "\\Phi=BS\\cos\\theta",
+    "meaning": "磁束は面を貫く磁場の法線方向成分と面積の積です。",
+    "conditions": "一様な磁場と平面。面の正の法線を定めて符号を扱います。",
+    "units": [
+      {
+        "symbol": "\\(\\Phi\\)",
+        "meaning": "選んだ面を通る磁束",
+        "unit": "Wb"
+      },
+      {
+        "symbol": "\\(B\\)",
+        "meaning": "磁束密度",
+        "unit": "T"
+      },
+      {
+        "symbol": "\\(S\\)",
+        "meaning": "面積",
+        "unit": "m²"
+      },
+      {
+        "symbol": "\\(\\theta\\)",
+        "meaning": "面の正の法線と磁場のなす角",
+        "unit": "radまたは°"
+      }
+    ],
+    "derivation": "法線方向成分が \\(B\\cos\\theta\\) なので、面積を掛けます。",
+    "example": "\\(B=0.40\\,\\mathrm T\\)、\\(S=0.050\\,\\mathrm{m^2}\\)、\\(\\theta=60^\\circ\\) なら\n\\[\\Phi=0.40\\cdot0.050\\cdot\\frac12=0.010\\,\\mathrm{Wb}\\]",
+    "misuse": "角度は面そのものと磁場の角度ではありません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "磁束の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "面の法線と磁場が直交すると磁束は？",
+        "answer": "0です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "面の法線と磁場がなす角を用いる。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"面の法線と磁場がなす角を用いる。\"><path d=\"M80 120 L300 120 L340 155 L120 155 Z\" fill=\"#e4edf3\" stroke=\"#36454f\" stroke-width=\"2\"/><line x1=\"210\" y1=\"137\" x2=\"210\" y2=\"25\" stroke=\"#36454f\" stroke-width=\"2\" /><path d=\"M213.91468980700108 33.10402392117409 L210 25 L206.08531019299892 33.10402392117409\" stroke=\"#36454f\" stroke-width=\"2\" fill=\"none\"/><line x1=\"210\" y1=\"137\" x2=\"300\" y2=\"65\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M296.1173078241203 73.11940277775173 L300 65 L291.2263331538296 67.00568443988834\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M210 95 A42 42 0 0 1 243 111\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"2\"/><text x=\"210\" y=\"17\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">法線</text><text x=\"311\" y=\"59\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">B</text><text x=\"246\" y=\"91\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">θ</text><text x=\"140\" y=\"147\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">S</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-FARADAY-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "ファラデーの電磁誘導の法則",
+    "equation": "\\mathcal E=-N\\frac{\\Delta\\Phi}{\\Delta t}",
+    "meaning": "コイルを貫く磁束が変化すると起電力が生じます。負号は磁束の変化を妨げる向きを表します。",
+    "conditions": "同じ磁束が各巻きを貫くコイル。有限時間の平均起電力を表します。",
+    "units": [
+      {
+        "symbol": "\\(\\mathcal E\\)",
+        "meaning": "平均誘導起電力",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(N\\)",
+        "meaning": "コイルの巻数",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(\\Delta\\Phi\\)",
+        "meaning": "一巻きを貫く符号付き磁束の変化",
+        "unit": "Wb"
+      },
+      {
+        "symbol": "\\(\\Delta t\\)",
+        "meaning": "変化に要した時間",
+        "unit": "s"
+      }
+    ],
+    "derivation": "磁束変化の速さに比例するという実験法則です。面の法線とコイルをたどる正方向を右ねじの関係で定め、レンツの法則によって負号が付きます。",
+    "example": "100巻のコイルで一巻きの磁束が \\(0.020\\,\\mathrm{Wb}\\) から \\(0.0080\\,\\mathrm{Wb}\\) へ \\(0.10\\,\\mathrm s\\) で減ると、\n\\[\\mathcal E=-100\\frac{0.0080-0.020}{0.10}=+12\\,\\mathrm V\\]",
+    "misuse": "磁束の値ではなく変化量を時間で割ります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "ファラデーの電磁誘導の法則の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "磁束が一定のとき誘導起電力は？",
+        "answer": "0です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "閉じたコイルで、紙面奥向き磁場が弱まると時計回りに誘導電流が流れる。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"磁束の減少を妨げる向きに電流が生じる。紙面奥向き磁場が弱まる例。\"><text x=\"65\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"65\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"65\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><circle cx=\"200\" cy=\"90\" r=\"62\" fill=\"none\" stroke=\"#36454f\" stroke-width=\"3\"/><line x1=\"262\" y1=\"75\" x2=\"262\" y2=\"104\" stroke=\"#a4521c\" stroke-width=\"2\" /><path d=\"M258.0853101929989 95.89597607882591 L262 104 L265.9146898070011 95.89597607882591\" stroke=\"#a4521c\" stroke-width=\"2\" fill=\"none\"/><text x=\"200\" y=\"167\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">時計回りの誘導電流</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-MOTIONAL-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "導体棒の運動による誘導起電力",
+    "equation": "\\mathcal E=Blv",
+    "meaning": "磁場を横切る導体棒には電荷の分離により電位差が生じます。",
+    "conditions": "棒の長さ、運動方向、磁場方向が互いに直交する一様磁場。",
+    "units": [
+      {
+        "symbol": "\\(\\mathcal E\\)",
+        "meaning": "誘導起電力の大きさ",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(B\\)",
+        "meaning": "磁束密度",
+        "unit": "T"
+      },
+      {
+        "symbol": "\\(l\\)",
+        "meaning": "導体棒の長さ",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(v\\)",
+        "meaning": "棒の速さ",
+        "unit": "m/s"
+      },
+      {
+        "symbol": "\\(q\\)",
+        "meaning": "導体内の電荷",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(E\\)",
+        "meaning": "棒に沿う電場の強さ",
+        "unit": "V/m"
+      }
+    ],
+    "derivation": "荷電粒子に働く磁力と電気力がつり合うと \\(|q|vB=|q|E\\)。棒の両端の電圧は \\(El=Blv\\) です。閉回路なら磁束の変化からも同じ値を得ます。",
+    "example": "\\(B=0.50\\,\\mathrm T\\)、\\(l=0.40\\,\\mathrm m\\)、\\(v=3.0\\,\\mathrm{m/s}\\) なら\n\\[\\mathcal E=0.50\\cdot0.40\\cdot3.0=0.60\\,\\mathrm V\\]",
+    "misuse": "磁場と平行に動くとこの起電力は生じません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "導体棒の運動による誘導起電力の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "棒の速さが2倍になると起電力は？",
+        "answer": "他の条件が同じなら2倍です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "紙面奥向き磁場中で右に動く導体棒の上端が正。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"紙面奥向き磁場中で右に動く導体棒の上端が正。\"><text x=\"65\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"65\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"65\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"150\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"215\" y1=\"90\" x2=\"310\" y2=\"90\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M301.8959760788259 93.91468980700107 L310 90 L301.8959760788259 86.08531019299893\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"225\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">＋</text><text x=\"225\" y=\"167\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">−</text><text x=\"302\" y=\"74\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">v</text><line x1=\"172\" y1=\"30\" x2=\"172\" y2=\"150\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"165\" y1=\"30\" x2=\"179\" y2=\"30\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"165\" y1=\"150\" x2=\"179\" y2=\"150\" stroke=\"#36454f\" stroke-width=\"2\" /><text x=\"160\" y=\"95\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">l</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-SELF-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "コイルの自己誘導",
+    "equation": "\\mathcal E=-L\\frac{\\Delta I}{\\Delta t}",
+    "meaning": "コイル自身の電流が変化すると、それを妨げる向きの起電力が生じます。",
+    "conditions": "自己インダクタンスが一定のコイル。有限時間の平均値。",
+    "units": [
+      {
+        "symbol": "\\(\\mathcal E\\)",
+        "meaning": "平均自己誘導起電力",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(L\\)",
+        "meaning": "自己インダクタンス",
+        "unit": "H"
+      },
+      {
+        "symbol": "\\(\\Delta I\\)",
+        "meaning": "電流の変化",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(\\Delta t\\)",
+        "meaning": "経過時間",
+        "unit": "s"
+      }
+    ],
+    "derivation": "コイルを貫く磁束と電流が比例し、その比例関係を巻数も含めて \\(L\\) で表します。ファラデーの法則に代入します。",
+    "example": "\\(L=0.30\\,\\mathrm H\\) のコイルの電流が \\(0.10\\,\\mathrm s\\) で \\(2.0\\,\\mathrm A\\) 増えると\n\\[\\mathcal E=-0.30\\frac{2.0}{0.10}=-6.0\\,\\mathrm V\\]",
+    "misuse": "電流が一定なら自己誘導起電力は0です。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "コイルの自己誘導の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "電流が増加するとき起電力の向きは？",
+        "answer": "電流の増加を妨げる向きです。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "電流増加に逆らう自己誘導起電力。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"電流増加に逆らう自己誘導起電力。\"><line x1=\"40\" y1=\"85\" x2=\"85\" y2=\"85\" stroke=\"#36454f\" stroke-width=\"2\" /><path d=\"M85 85 q18 -35 36 0 q18 -35 36 0 q18 -35 36 0 q18 -35 36 0 q18 -35 36 0\" fill=\"none\" stroke=\"#36454f\" stroke-width=\"2\"/><line x1=\"265\" y1=\"85\" x2=\"360\" y2=\"85\" stroke=\"#36454f\" stroke-width=\"2\" /><line x1=\"80\" y1=\"42\" x2=\"310\" y2=\"42\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M301.8959760788259 45.914689807001075 L310 42 L301.8959760788259 38.085310192998925\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"310\" y1=\"130\" x2=\"80\" y2=\"130\" stroke=\"#a4521c\" stroke-width=\"2\" /><path d=\"M88.10402392117409 126.08531019299893 L80 130 L88.10402392117409 133.91468980700108\" stroke=\"#a4521c\" stroke-width=\"2\" fill=\"none\"/><text x=\"195\" y=\"32\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">電流増加</text><text x=\"195\" y=\"153\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">誘導起電力</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-INDUCTOR-ENERGY-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "コイルに蓄えられるエネルギー",
+    "equation": "U=\\frac12LI^2",
+    "meaning": "コイルの磁場にエネルギーが蓄えられます。",
+    "conditions": "自己インダクタンス一定で損失を無視。",
+    "units": [
+      {
+        "symbol": "\\(U\\)",
+        "meaning": "磁場のエネルギー",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(L\\)",
+        "meaning": "自己インダクタンス",
+        "unit": "H"
+      },
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "コイルの電流",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(\\Delta I\\)",
+        "meaning": "短い時間での電流の増分",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(\\Delta t\\)",
+        "meaning": "電流変化の時間",
+        "unit": "s"
+      }
+    ],
+    "derivation": "自己誘導に逆らって電流を増やすとき、短い時間の間に供給するエネルギーは、電流 \\(I\\) と電圧 \\(L\\Delta I/\\Delta t\\) と時間 \\(\\Delta t\\) の積、つまり \\(LI\\Delta I\\) です。電流を0から最終値まで増やすので、\\(LI\\) と電流のグラフの三角形の面積が \\(LI^2/2\\) になります。",
+    "example": "\\(L=0.40\\,\\mathrm H\\)、\\(I=3.0\\,\\mathrm A\\) なら\n\\[U=\\frac12\\cdot0.40\\cdot3.0^2=1.8\\,\\mathrm J\\]",
+    "misuse": "電流が2倍ならエネルギーは4倍です。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "コイルに蓄えられるエネルギーの関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "電流の向きを逆にしてもエネルギーは同じですか？",
+        "answer": "大きさが同じなら同じです。"
+      }
+    ],
+    "figureOmissionReason": "二乗比例は計算例とコンデンサーとの比較で確認できるため。"
+  },
+  {
+    "id": "EM-MUTUAL-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "相互誘導",
+    "equation": "\\mathcal E_2=-M\\frac{\\Delta I_1}{\\Delta t}",
+    "meaning": "一次コイルの電流変化が二次コイルを貫く磁束を変えます。",
+    "conditions": "相互インダクタンス一定、巻き方向の正を対応させる。",
+    "units": [
+      {
+        "symbol": "\\(\\mathcal E_2\\)",
+        "meaning": "二次コイルの平均誘導起電力",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(M\\)",
+        "meaning": "相互インダクタンス",
+        "unit": "H"
+      },
+      {
+        "symbol": "\\(\\Delta I_1\\)",
+        "meaning": "一次コイルの電流変化",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(\\Delta t\\)",
+        "meaning": "経過時間",
+        "unit": "s"
+      }
+    ],
+    "derivation": "二次コイルを貫く磁束の巻数を含む変化が一次電流の変化に比例します。その比例係数を \\(M\\) としてファラデーの法則を適用します。",
+    "example": "\\(M=0.20\\,\\mathrm H\\) で一次電流が \\(0.050\\,\\mathrm s\\) に \\(1.5\\,\\mathrm A\\) 増加すれば\n\\[\\mathcal E_2=-0.20\\frac{1.5}{0.050}=-6.0\\,\\mathrm V\\]",
+    "misuse": "二次コイルの巻き方向を変えると符号規約が変わります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "相互誘導の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "一次電流を一定に保つと二次の誘導起電力は？",
+        "answer": "0です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "隣接する二つのコイルを貫く共通磁束。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"隣接する二つのコイルを貫く共通磁束。\"><path d=\"M65 65 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0 M255 65 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0\" fill=\"none\" stroke=\"#36454f\" stroke-width=\"2\"/><line x1=\"75\" y1=\"105\" x2=\"325\" y2=\"105\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M316.8959760788259 108.91468980700107 L325 105 L316.8959760788259 101.08531019299893\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"105\" y=\"42\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">一次</text><text x=\"295\" y=\"42\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">二次</text><text x=\"200\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">磁束の変化</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-AC-RMS-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "正弦波交流の実効値",
+    "equation": "\\begin{gathered}I_{\\mathrm e}=\\frac{I_0}{\\sqrt2}\\\\ V_{\\mathrm e}=\\frac{V_0}{\\sqrt2}\\end{gathered}",
+    "meaning": "抵抗で同じ平均発熱を生じる直流の値を実効値と呼びます。",
+    "conditions": "正弦波交流。",
+    "units": [
+      {
+        "symbol": "\\(I_{\\mathrm e}\\)",
+        "meaning": "電流の実効値",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(I_0\\)",
+        "meaning": "電流の最大値",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(V_{\\mathrm e}\\)",
+        "meaning": "電圧の実効値",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(V_0\\)",
+        "meaning": "電圧の最大値",
+        "unit": "V"
+      }
+    ],
+    "derivation": "電流の二乗の1周期平均は最大値の二乗の半分です。発熱に対応する平方根が実効値です。",
+    "example": "\\(I_0=2.0\\sqrt2\\,\\mathrm A\\)、\\(V_0=100\\sqrt2\\,\\mathrm V\\) なら\n\\[\\begin{gathered}I_{\\mathrm e}=2.0\\,\\mathrm A,\\quad V_{\\mathrm e}\\\\ I_{\\mathrm e}=100\\,\\mathrm V\\end{gathered}\\]",
+    "misuse": "最大値を2で割るのではありません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "正弦波交流の実効値の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "交流電流の1周期平均が0でも発熱しますか？",
+        "answer": "します。発熱は電流の二乗に比例します。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "正弦波電流と正負の最大値。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"正弦波電流と正負の最大値。\"><line x1=\"45\" y1=\"90\" x2=\"375\" y2=\"90\" stroke=\"#36454f\" stroke-width=\"2\" /><path d=\"M366.8959760788259 93.91468980700107 L375 90 L366.8959760788259 86.08531019299893\" stroke=\"#36454f\" stroke-width=\"2\" fill=\"none\"/><line x1=\"45\" y1=\"150\" x2=\"45\" y2=\"20\" stroke=\"#36454f\" stroke-width=\"2\" /><path d=\"M48.914689807001075 28.10402392117409 L45 20 L41.085310192998925 28.10402392117409\" stroke=\"#36454f\" stroke-width=\"2\" fill=\"none\"/><polyline points=\"45.00,90.00 48.10,86.86 51.20,83.73 54.30,80.63 57.40,77.57 60.50,74.55 63.60,71.59 66.70,68.71 69.80,65.91 72.90,63.21 76.00,60.61 79.10,58.13 82.20,55.77 85.30,53.55 88.40,51.47 91.50,49.55 94.60,47.78 97.70,46.18 100.80,44.76 103.90,43.51 107.00,42.45 110.10,41.57 113.20,40.89 116.30,40.39 119.40,40.10 122.50,40.00 125.60,40.10 128.70,40.39 131.80,40.89 134.90,41.57 138.00,42.45 141.10,43.51 144.20,44.76 147.30,46.18 150.40,47.78 153.50,49.55 156.60,51.47 159.70,53.55 162.80,55.77 165.90,58.13 169.00,60.61 172.10,63.21 175.20,65.91 178.30,68.71 181.40,71.59 184.50,74.55 187.60,77.57 190.70,80.63 193.80,83.73 196.90,86.86 200.00,90.00 203.10,93.14 206.20,96.27 209.30,99.37 212.40,102.43 215.50,105.45 218.60,108.41 221.70,111.29 224.80,114.09 227.90,116.79 231.00,119.39 234.10,121.87 237.20,124.23 240.30,126.45 243.40,128.53 246.50,130.45 249.60,132.22 252.70,133.82 255.80,135.24 258.90,136.49 262.00,137.55 265.10,138.43 268.20,139.11 271.30,139.61 274.40,139.90 277.50,140.00 280.60,139.90 283.70,139.61 286.80,139.11 289.90,138.43 293.00,137.55 296.10,136.49 299.20,135.24 302.30,133.82 305.40,132.22 308.50,130.45 311.60,128.53 314.70,126.45 317.80,124.23 320.90,121.87 324.00,119.39 327.10,116.79 330.20,114.09 333.30,111.29 336.40,108.41 339.50,105.45 342.60,102.43 345.70,99.37 348.80,96.27 351.90,93.14 355.00,90.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><line x1=\"45\" y1=\"40\" x2=\"355\" y2=\"40\" stroke=\"#a4521c\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><line x1=\"45\" y1=\"140\" x2=\"355\" y2=\"140\" stroke=\"#a4521c\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"25\" y=\"40\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">I₀</text><text x=\"23\" y=\"144\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">−I₀</text><text x=\"370\" y=\"110\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">t</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-REACTANCE-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "コイルとコンデンサーのリアクタンス",
+    "equation": "\\begin{gathered}X_L=\\omega L\\\\ X_C=\\frac1{\\omega C}\\\\ \\omega=2\\pi f\\end{gathered}",
+    "meaning": "交流の流れにくさはコイルでは周波数とともに増え、コンデンサーでは減ります。",
+    "conditions": "理想コイル・コンデンサーの正弦波定常交流。",
+    "units": [
+      {
+        "symbol": "\\(X_L,X_C\\)",
+        "meaning": "誘導性・容量性リアクタンスの大きさ",
+        "unit": "Ω"
+      },
+      {
+        "symbol": "\\(\\omega\\)",
+        "meaning": "角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(L\\)",
+        "meaning": "自己インダクタンス",
+        "unit": "H"
+      },
+      {
+        "symbol": "\\(C\\)",
+        "meaning": "電気容量",
+        "unit": "F"
+      },
+      {
+        "symbol": "\\(f\\)",
+        "meaning": "交流の振動数",
+        "unit": "Hz"
+      },
+      {
+        "symbol": "\\(I,V\\)",
+        "meaning": "瞬時電流・瞬時電圧",
+        "unit": "A・V（順に）"
+      },
+      {
+        "symbol": "\\(I_0,V_0\\)",
+        "meaning": "電流・電圧の最大値",
+        "unit": "A・V（順に）"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "時刻",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "極板の電気量",
+        "unit": "C"
+      }
+    ],
+    "derivation": "コイルでは電流 \\(I=I_0\\sin\\omega t\\) に対し、電圧は電流の時間変化に比例し、振幅は \\(V_0=\\omega LI_0\\) です。コンデンサーでは電荷 \\(Q=CV\\) の時間変化が電流なので、電圧 \\(V=V_0\\sin\\omega t\\) に対し電流振幅は \\(I_0=\\omega CV_0\\) となります。どちらも \\(V_0/I_0\\) を求めます。",
+    "example": "\\(\\omega=100\\,\\mathrm{rad/s}\\)、\\(L=0.20\\,\\mathrm H\\)、\\(C=100\\,\\mu\\mathrm F\\) なら\n\\[X_L=100\\cdot0.20=20\\,\\Omega\\]\n\\[X_C=\\frac1{100\\cdot100\\times10^{-6}}=100\\,\\Omega\\]",
+    "misuse": "リアクタンスは抵抗のように平均電力を消費する量ではありません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "コイルとコンデンサーのリアクタンスの関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "振動数を増やすとコンデンサーのリアクタンスは？",
+        "answer": "小さくなります。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "周波数に対してコイルは増加、コンデンサーは減少。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"周波数に対してコイルは増加、コンデンサーは減少。\"><line x1=\"45\" y1=\"150\" x2=\"375\" y2=\"150\" stroke=\"#36454f\" stroke-width=\"2\" /><path d=\"M366.8959760788259 153.91468980700108 L375 150 L366.8959760788259 146.08531019299892\" stroke=\"#36454f\" stroke-width=\"2\" fill=\"none\"/><line x1=\"45\" y1=\"150\" x2=\"45\" y2=\"15\" stroke=\"#36454f\" stroke-width=\"2\" /><path d=\"M48.914689807001075 23.10402392117409 L45 15 L41.085310192998925 23.10402392117409\" stroke=\"#36454f\" stroke-width=\"2\" fill=\"none\"/><line x1=\"45\" y1=\"150\" x2=\"345\" y2=\"25\" stroke=\"#195f99\" stroke-width=\"2\" /><polyline points=\"65,25 68.6,34.61538461538461 72.2,42.85714285714286 75.8,50 79.4,56.25 83,61.76470588235294 86.6,66.66666666666667 90.2,71.05263157894737 93.8,75 97.4,78.57142857142857 101,81.81818181818183 104.6,84.78260869565217 108.2,87.5 111.80000000000001,90 115.4,92.30769230769232 119,94.44444444444444 122.6,96.42857142857142 126.2,98.27586206896552 129.8,100 133.4,101.61290322580645 137,103.125 140.60000000000002,104.54545454545455 144.2,105.88235294117646 147.8,107.14285714285714 151.4,108.33333333333334 155,109.45945945945945 158.60000000000002,110.52631578947368 162.2,111.53846153846155 165.8,112.5 169.4,113.41463414634146 173,114.28571428571428 176.60000000000002,115.11627906976744 180.2,115.9090909090909 183.8,116.66666666666666 187.4,117.3913043478261 191,118.08510638297872 194.6,118.75 198.20000000000002,119.38775510204081 201.8,120 205.4,120.58823529411765 209,121.15384615384616 212.6,121.69811320754717 216.20000000000002,122.22222222222223 219.8,122.72727272727273 223.4,123.21428571428571 227,123.6842105263158 230.6,124.13793103448276 234.20000000000002,124.57627118644068 237.8,125 241.4,125.40983606557377 245,125.80645161290323 248.6,126.19047619047619 252.20000000000002,126.5625 255.8,126.92307692307692 259.4,127.27272727272728 263,127.61194029850746 266.6,127.94117647058823 270.20000000000005,128.26086956521738 273.8,128.57142857142856 277.4,128.8732394366197 281,129.16666666666666 284.6,129.45205479452054 288.20000000000005,129.72972972972974 291.8,130 295.4,130.26315789473685 299,130.5194805194805 302.6,130.76923076923077 306.20000000000005,131.0126582278481 309.8,131.25 313.4,131.48148148148147 317,131.70731707317074 320.6,131.9277108433735 324.2,132.14285714285714 327.8,132.35294117647058 331.40000000000003,132.5581395348837 335,132.75862068965517 338.6,132.95454545454544 342.2,133.14606741573033 345.8,133.33333333333334 349.40000000000003,133.5164835164835\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"2\"/><text x=\"330\" y=\"20\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">Xₗ</text><text x=\"330\" y=\"123\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">X꜀</text><text x=\"370\" y=\"171\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">f</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-RLC-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "直列RLC回路と共振",
+    "equation": "\\begin{gathered}Z=\\sqrt{R^2+(X_L-X_C)^2}\\\\ I_{\\mathrm e}=\\frac{V_{\\mathrm e}}Z\\\\ f_0=\\frac1{2\\pi\\sqrt{LC}}\\end{gathered}",
+    "meaning": "コイルとコンデンサーの電圧は位相が反対なので差をとります。共振時は電流が最大になります。",
+    "conditions": "理想素子の直列接続、正弦波定常状態、抵抗が正で電圧実効値一定。",
+    "units": [
+      {
+        "symbol": "\\(Z\\)",
+        "meaning": "インピーダンス",
+        "unit": "Ω"
+      },
+      {
+        "symbol": "\\(R\\)",
+        "meaning": "抵抗",
+        "unit": "Ω"
+      },
+      {
+        "symbol": "\\(X_L,X_C\\)",
+        "meaning": "コイル・コンデンサーのリアクタンス",
+        "unit": "Ω"
+      },
+      {
+        "symbol": "\\(I_{\\mathrm e}\\)",
+        "meaning": "電流実効値",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(V_{\\mathrm e}\\)",
+        "meaning": "電圧実効値",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(f_0\\)",
+        "meaning": "共振振動数",
+        "unit": "Hz"
+      },
+      {
+        "symbol": "\\(L\\)",
+        "meaning": "自己インダクタンス",
+        "unit": "H"
+      },
+      {
+        "symbol": "\\(C\\)",
+        "meaning": "電気容量",
+        "unit": "F"
+      }
+    ],
+    "derivation": "抵抗の電圧とリアクタンスによる電圧は位相が90°ずれているため、三平方の定理を使います。共振では \\(X_L=X_C\\)、すなわち \\(2\\pi f_0 L=1/(2\\pi f_0 C)\\) です。",
+    "example": "\\(R=30\\,\\Omega\\)、\\(X_L=60\\,\\Omega\\)、\\(X_C=20\\,\\Omega\\)、\\(V_{\\mathrm e}=100\\,\\mathrm V\\) なら\n\\[Z=\\sqrt{30^2+40^2}=50\\,\\Omega\\]\n\\[I_{\\mathrm e}=2.0\\,\\mathrm A\\]",
+    "misuse": "インピーダンスを抵抗とリアクタンスの単純な和にしません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "直列RLC回路のインピーダンス、電流実効値、共振振動数は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "共振のときインピーダンスは？",
+        "answer": "抵抗と等しくなります。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "電流を基準にした電圧の位相関係。差の縦成分と抵抗の横成分の合成。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"電流を基準にした電圧の位相関係。差の縦成分と抵抗の横成分の合成。\"><line x1=\"80\" y1=\"140\" x2=\"270\" y2=\"140\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M261.8959760788259 143.91468980700108 L270 140 L261.8959760788259 136.08531019299892\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><line x1=\"270\" y1=\"140\" x2=\"270\" y2=\"40\" stroke=\"#a4521c\" stroke-width=\"2\" /><path d=\"M273.9146898070011 48.10402392117409 L270 40 L266.0853101929989 48.10402392117409\" stroke=\"#a4521c\" stroke-width=\"2\" fill=\"none\"/><line x1=\"80\" y1=\"140\" x2=\"270\" y2=\"40\" stroke=\"#36454f\" stroke-width=\"2\" /><path d=\"M264.65185437079055 47.23860057806533 L270 40 L261.0053487442766 40.310239887688816\" stroke=\"#36454f\" stroke-width=\"2\" fill=\"none\"/><text x=\"170\" y=\"163\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">抵抗の電圧</text><text x=\"318\" y=\"85\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">コイル−容量</text><text x=\"155\" y=\"73\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">全電圧</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-AC-POWER-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "交流回路の平均電力",
+    "equation": "\\overline P=V_{\\mathrm e}I_{\\mathrm e}\\cos\\phi",
+    "meaning": "電圧と電流が同位相のとき平均電力が最大になります。",
+    "conditions": "正弦波交流の定常状態。抵抗のみなら位相差0です。",
+    "units": [
+      {
+        "symbol": "\\(\\overline P\\)",
+        "meaning": "1周期の平均電力",
+        "unit": "W"
+      },
+      {
+        "symbol": "\\(V_{\\mathrm e}\\)",
+        "meaning": "電圧実効値",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(I_{\\mathrm e}\\)",
+        "meaning": "電流実効値",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(\\phi\\)",
+        "meaning": "電圧と電流の位相差",
+        "unit": "radまたは°"
+      }
+    ],
+    "derivation": "電圧と電流の瞬時値を掛け、その積を1周期平均します。位相差に応じて \\(\\cos\\phi\\) の係数が残ります。",
+    "example": "\\(V_{\\mathrm e}=100\\,\\mathrm V\\)、\\(I_{\\mathrm e}=2.0\\,\\mathrm A\\)、\\(\\phi=60^\\circ\\) なら\n\\[\\overline P=100\\cdot2.0\\cdot0.50=100\\,\\mathrm W\\]",
+    "misuse": "電圧実効値と電流実効値の積が常に消費電力とは限りません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "交流回路の平均電力の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "理想コイルだけの平均消費電力は？",
+        "answer": "0です。位相差が90°だからです。"
+      }
+    ],
+    "figureOmissionReason": "位相差の効果は直列RLCの位相図と数値例で確認できるため。"
+  },
+  {
+    "id": "EM-TRANSFORMER-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "理想変圧器",
+    "equation": "\\begin{gathered}\\frac{V_2}{V_1}=\\frac{N_2}{N_1}\\\\ \\frac{I_2}{I_1}=\\frac{N_1}{N_2}\\end{gathered}",
+    "meaning": "巻数比で交流電圧を変換します。",
+    "conditions": "共通磁束が全巻きを貫き、損失と励磁電流を無視する理想変圧器。",
+    "units": [
+      {
+        "symbol": "\\(V_1,V_2\\)",
+        "meaning": "一次・二次電圧実効値",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(I_1,I_2\\)",
+        "meaning": "一次・二次電流実効値",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(N_1,N_2\\)",
+        "meaning": "一次・二次コイルの巻数",
+        "unit": "なし"
+      }
+    ],
+    "derivation": "ファラデーの法則から誘導起電力は巻数に比例します。損失がないので一次と二次の電力が等しく、電流比は電圧比の逆になります。",
+    "example": "\\(N_1=500\\)、\\(N_2=100\\)、\\(V_1=100\\,\\mathrm V\\)、\\(I_2=2.0\\,\\mathrm A\\) なら\n\\[V_2=100\\frac{100}{500}=20\\,\\mathrm V\\]\n\\[I_1=2.0\\frac{100}{500}=0.40\\,\\mathrm A\\]",
+    "misuse": "直流の一定電圧をそのまま変換することはできません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "理想変圧器の関係式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "二次巻数を減らすと二次電圧は？",
+        "answer": "一次電圧が一定なら小さくなります。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "共通の鉄心に巻いた一次と二次のコイル。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"共通の鉄心に巻いた一次と二次のコイル。\"><rect x=\"110\" y=\"30\" width=\"180\" height=\"120\" rx=\"4\" fill=\"none\" stroke=\"#aab8c2\" stroke-width=\"20\"/><path d=\"M80 65 q30 -10 60 0\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M80 78 q30 -10 60 0\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M80 91 q30 -10 60 0\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M80 104 q30 -10 60 0\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M80 117 q30 -10 60 0\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M260 75 q30 -10 60 0\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"3\"/><path d=\"M260 100 q30 -10 60 0\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"3\"/><text x=\"70\" y=\"50\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">一次</text><text x=\"330\" y=\"60\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">二次</text><text x=\"200\" y=\"169\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">共通の鉄心</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "EM-LC-01",
+    "category": "EM",
+    "level": "high-school",
+    "title": "LC回路の電気振動",
+    "equation": "\\begin{gathered}T=2\\pi\\sqrt{LC}\\\\ \\frac12LI^2+\\frac{Q^2}{2C}=\\text{一定}\\end{gathered}",
+    "meaning": "コイルの磁場とコンデンサーの電場との間でエネルギーが移り変わります。",
+    "conditions": "電源と抵抗のない理想LC閉回路。",
+    "units": [
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "電気振動の周期",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(L\\)",
+        "meaning": "自己インダクタンス",
+        "unit": "H"
+      },
+      {
+        "symbol": "\\(C\\)",
+        "meaning": "電気容量",
+        "unit": "F"
+      },
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "瞬時電流",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "一方の極板の符号付き電荷",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(Q_0\\)",
+        "meaning": "電荷の最大値",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(\\omega\\)",
+        "meaning": "角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "時刻",
+        "unit": "s"
+      }
+    ],
+    "derivation": "電荷が最大のとき電流は0、電流が最大のとき電荷は0です。コンデンサーの電圧は \\(Q/C\\)、コイルの電圧は電流の時間変化に比例します。電荷が \\(Q=Q_0\\cos\\omega t\\) と変化すると仮定すると、電流は電荷の時間変化、コイルの電圧はそのさらに時間変化です。回路の電圧のつり合いから \\(\\omega^2=1/(LC)\\) となり、周期は \\(2\\pi/\\omega\\) です。抵抗がないので電場・磁場のエネルギーの和は一定です。",
+    "example": "\\(L=0.10\\,\\mathrm H\\)、\\(C=100\\,\\mu\\mathrm F\\) なら\n\\[T=2\\pi\\sqrt{0.10\\cdot100\\times10^{-6}}\\simeq0.020\\,\\mathrm s\\]",
+    "misuse": "抵抗がある回路ではエネルギーが保存されず、振動が減衰します。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "抵抗のないLC回路の電気振動の周期とエネルギー保存の式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "電荷が最大の瞬間の電流は？",
+        "answer": "0です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "コンデンサーとコイルのエネルギーが交互に最大になる。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"コンデンサーとコイルのエネルギーが交互に最大になる。\"><line x1=\"45\" y1=\"150\" x2=\"375\" y2=\"150\" stroke=\"#36454f\" stroke-width=\"2\" /><path d=\"M366.8959760788259 153.91468980700108 L375 150 L366.8959760788259 146.08531019299892\" stroke=\"#36454f\" stroke-width=\"2\" fill=\"none\"/><line x1=\"45\" y1=\"150\" x2=\"45\" y2=\"20\" stroke=\"#36454f\" stroke-width=\"2\" /><path d=\"M48.914689807001075 28.10402392117409 L45 20 L41.085310192998925 28.10402392117409\" stroke=\"#36454f\" stroke-width=\"2\" fill=\"none\"/><polyline points=\"45.00,55.00 48.10,55.37 51.20,56.49 54.30,58.34 57.40,60.88 60.50,64.07 63.60,67.87 66.70,72.22 69.80,77.05 72.90,82.28 76.00,87.82 79.10,93.60 82.20,99.52 85.30,105.48 88.40,111.40 91.50,117.18 94.60,122.72 97.70,127.95 100.80,132.78 103.90,137.13 107.00,140.93 110.10,144.12 113.20,146.66 116.30,148.51 119.40,149.63 122.50,150.00 125.60,149.63 128.70,148.51 131.80,146.66 134.90,144.12 138.00,140.93 141.10,137.13 144.20,132.78 147.30,127.95 150.40,122.72 153.50,117.18 156.60,111.40 159.70,105.48 162.80,99.52 165.90,93.60 169.00,87.82 172.10,82.28 175.20,77.05 178.30,72.22 181.40,67.87 184.50,64.07 187.60,60.88 190.70,58.34 193.80,56.49 196.90,55.37 200.00,55.00 203.10,55.37 206.20,56.49 209.30,58.34 212.40,60.88 215.50,64.07 218.60,67.87 221.70,72.22 224.80,77.05 227.90,82.28 231.00,87.82 234.10,93.60 237.20,99.52 240.30,105.48 243.40,111.40 246.50,117.18 249.60,122.72 252.70,127.95 255.80,132.78 258.90,137.13 262.00,140.93 265.10,144.12 268.20,146.66 271.30,148.51 274.40,149.63 277.50,150.00 280.60,149.63 283.70,148.51 286.80,146.66 289.90,144.12 293.00,140.93 296.10,137.13 299.20,132.78 302.30,127.95 305.40,122.72 308.50,117.18 311.60,111.40 314.70,105.48 317.80,99.52 320.90,93.60 324.00,87.82 327.10,82.28 330.20,77.05 333.30,72.22 336.40,67.87 339.50,64.07 342.60,60.88 345.70,58.34 348.80,56.49 351.90,55.37 355.00,55.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><polyline points=\"45,150 48.1,149.6254483124377 51.2,148.50770015361 54.3,146.66438307969193 57.4,144.1245673020835 60.5,140.92830723281 63.6,137.12600980251705 66.7,132.77763951306275 69.8,127.95177276150234 72.9,122.72451634934094 76,117.17830723281 79.1,111.40061244282194 82.2,105.4825496776424 85.30000000000001,99.5174503223576 88.4,93.59938755717809 91.5,87.82169276719 94.6,82.27548365065906 97.7,77.04822723849765 100.80000000000001,72.22236048693722 103.9,67.87399019748297 107,64.07169276719 110.10000000000001,60.87543269791648 113.2,58.33561692030807 116.3,56.49229984639004 119.4,55.3745516875623 122.5,55 125.60000000000001,55.3745516875623 128.7,56.49229984639001 131.8,58.335616920308055 134.9,60.87543269791648 138,64.07169276718999 141.10000000000002,67.87399019748294 144.2,72.22236048693725 147.3,77.04822723849767 150.4,82.27548365065907 153.5,87.82169276719 156.60000000000002,93.59938755717809 159.7,99.51745032235763 162.8,105.48254967764237 165.9,111.40061244282191 169,117.17830723280998 172.10000000000002,122.72451634934092 175.20000000000002,127.95177276150234 178.3,132.77763951306275 181.4,137.12600980251705 184.5,140.92830723281 187.6,144.1245673020835 190.70000000000002,146.66438307969193 193.8,148.50770015360996 196.9,149.6254483124377 200,150 203.1,149.6254483124377 206.20000000000002,148.50770015361 209.3,146.66438307969193 212.4,144.12456730208353 215.5,140.92830723281 218.6,137.12600980251705 221.70000000000002,132.77763951306278 224.8,127.95177276150233 227.9,122.72451634934097 231,117.17830723281006 234.1,111.40061244282194 237.20000000000002,105.48254967764242 240.3,99.5174503223576 243.4,93.59938755717806 246.5,87.82169276719 249.6,82.27548365065901 252.70000000000002,77.04822723849766 255.8,72.22236048693719 258.9,67.87399019748294 262,64.07169276719 265.1,60.875432697916466 268.20000000000005,58.335616920308055 271.3,56.49229984639004 274.4,55.3745516875623 277.5,55 280.6,55.3745516875623 283.70000000000005,56.49229984639001 286.8,58.335616920308055 289.9,60.87543269791648 293,64.07169276718999 296.1,67.87399019748293 299.20000000000005,72.22236048693718 302.3,77.0482272384977 305.40000000000003,82.27548365065907 308.5,87.82169276718997 311.6,93.59938755717803 314.7,99.51745032235753 317.8,105.48254967764234 320.90000000000003,111.40061244282194 324,117.17830723280997 327.1,122.7245163493409 330.2,127.95177276150227 333.3,132.77763951306272 336.40000000000003,137.12600980251705 339.5,140.92830723281 342.6,144.1245673020835 345.7,146.66438307969193 348.8,148.50770015360996 351.90000000000003,149.6254483124377 355,150\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"2\"/><text x=\"85\" y=\"37\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">電場</text><text x=\"124\" y=\"50\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">磁場</text><text x=\"370\" y=\"171\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">t</text></svg>"
+      }
+    ]
+  }
+]

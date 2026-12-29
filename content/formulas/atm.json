@@ -1,0 +1,674 @@
+[
+  {
+    "id": "ATM-PHOTON-01",
+    "category": "ATM",
+    "level": "high-school",
+    "title": "光子のエネルギーと運動量",
+    "equation": "\\begin{gathered}E=h\\nu=\\frac{hc}{\\lambda}\\\\p=\\frac{h}{\\lambda}=\\frac{E}{c}\\end{gathered}",
+    "meaning": "光子1個のエネルギーは振動数に比例し、真空中の波長に反比例します。運動量も持ちます。",
+    "conditions": "真空中の光。pは運動量の大きさ、方向は光の進行方向。",
+    "units": [
+      {
+        "symbol": "\\(E\\)",
+        "meaning": "光子1個のエネルギー",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "プランク定数",
+        "unit": "J·s"
+      },
+      {
+        "symbol": "\\(\\nu\\)",
+        "meaning": "振動数",
+        "unit": "Hz"
+      },
+      {
+        "symbol": "\\(c\\)",
+        "meaning": "真空中の光速",
+        "unit": "m/s"
+      },
+      {
+        "symbol": "\\(\\lambda\\)",
+        "meaning": "真空中の波長",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(p\\)",
+        "meaning": "運動量の大きさ",
+        "unit": "kg·m/s"
+      }
+    ],
+    "derivation": "光量子仮説の \\(E=h\\nu\\) に真空中の波の関係 \\(c=\\nu\\lambda\\) を代入します。光子には \\(E=pc\\) が成立します。",
+    "example": "波長600 nm、\\(h=6.63\\times10^{-34}\\,\\mathrm{J\\,s}\\)、\\(c=3.00\\times10^8\\,\\mathrm{m/s}\\) とすると、\n\\[E=\\frac{6.63\\times10^{-34}\\times3.00\\times10^8}{600\\times10^{-9}}=3.32\\times10^{-19}\\,\\mathrm J\\]\n\\[p=\\frac{6.63\\times10^{-34}}{600\\times10^{-9}}=1.11\\times10^{-27}\\,\\mathrm{kg\\,m/s}\\]",
+    "misuse": "光の強度を光子1個のエネルギーと混同しない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "真空中の光子のエネルギーと運動量を波長で表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "光子の運動量の向きは？",
+        "answer": "光の進行方向です。"
+      }
+    ],
+    "figureOmissionReason": "関係式と数値代入で十分に対応が明確。"
+  },
+  {
+    "id": "ATM-ACCEL-01",
+    "category": "ATM",
+    "level": "high-school",
+    "title": "電子の加速と電子ボルト",
+    "equation": "\\begin{gathered}\\Delta K=eV\\\\\\frac12mv^2=eV\\quad(K_0=0)\\\\1\\,\\mathrm{eV}=1.602176634\\times10^{-19}\\,\\mathrm J\\end{gathered}",
+    "meaning": "電子が高電位側に移ると静電気力が正の仕事をします。電子ボルトはエネルギーの単位です。",
+    "conditions": "Vは電子の進む向きの電位上昇。速度の式は初速0の場合。加速中のエネルギー損失を無視する。",
+    "units": [
+      {
+        "symbol": "\\(\\Delta K\\)",
+        "meaning": "運動エネルギーの増加",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(e\\)",
+        "meaning": "電気素量（正）",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "電位の上昇",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "電子の質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(v\\)",
+        "meaning": "速さ",
+        "unit": "m/s"
+      },
+      {
+        "symbol": "\\(K_0\\)",
+        "meaning": "初期運動エネルギー",
+        "unit": "J"
+      }
+    ],
+    "derivation": "電荷 \\(-e\\) の位置エネルギーの変化は \\(-eV\\) です。エネルギー保存から \\(\\Delta K=eV\\) となります。",
+    "example": "100 Vの電位上昇で、\\(e=1.60\\times10^{-19}\\,\\mathrm C\\)、\\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\) とすると、\n\\[K=1.60\\times10^{-17}\\,\\mathrm J=100\\,\\mathrm{eV}\\]\n\\[v=\\sqrt{\\frac{2K}{m}}=5.93\\times10^6\\,\\mathrm{m/s}\\]",
+    "misuse": "電子の電荷を正としない。eVは電圧の単位ではありません。",
+    "relatedProblemIds": [
+      "ATM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "静止していた電子が電位差Vで加速されたとき、運動エネルギーと速さを表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "電子が加速される向きの電位は上昇するか下降するか？",
+        "answer": "電位が高くなる方向です。電子の電荷は負なので電気的な位置エネルギーが減少します。"
+      }
+    ],
+    "figureOmissionReason": "電位差とエネルギーの符号を本文で説明し、具体装置図は不要。"
+  },
+  {
+    "id": "ATM-PHOTO-01",
+    "category": "ATM",
+    "level": "high-school",
+    "title": "光電効果と阻止電圧",
+    "equation": "\\begin{gathered}K_{\\max}=h\\nu-W\\\\\\nu_0=\\frac{W}{h}\\\\eV_s=K_{\\max}\\end{gathered}",
+    "meaning": "光子のエネルギーのうち、仕事関数を超えた分が光電子の最大運動エネルギーになります。",
+    "conditions": "単一光子による光電効果。振動数はしきい値以上。阻止電圧Vsは最大速さの電子も停止する逆向き電位差の大きさ。",
+    "units": [
+      {
+        "symbol": "\\(K_{\\max}\\)",
+        "meaning": "最大運動エネルギー",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "プランク定数",
+        "unit": "J·s"
+      },
+      {
+        "symbol": "\\(\\nu\\)",
+        "meaning": "入射光の振動数",
+        "unit": "Hz"
+      },
+      {
+        "symbol": "\\(W\\)",
+        "meaning": "仕事関数",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(\\nu_0\\)",
+        "meaning": "しきい振動数",
+        "unit": "Hz"
+      },
+      {
+        "symbol": "\\(e\\)",
+        "meaning": "電気素量（正）",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(V_s\\)",
+        "meaning": "阻止電圧の大きさ",
+        "unit": "V"
+      }
+    ],
+    "derivation": "光子1個の吸収により電子が得るエネルギーを、金属から取り出すための仕事と残った運動エネルギーに分けます。最大運動エネルギーの電子を止める仕事は \\(eV_s\\) です。",
+    "example": "光子エネルギー4.0 eV、仕事関数2.5 eVのとき、\n\\[K_{\\max}=4.0-2.5=1.5\\,\\mathrm{eV}\\]\n\\[V_s=1.5\\,\\mathrm V\\]",
+    "misuse": "しきい値未満では負の運動エネルギーではなく光電子が放出されません。光強度を変えても同じ振動数なら最大運動エネルギーは変わりません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "光電効果の最大運動エネルギー、しきい振動数、阻止電圧の関係は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "しきい振動数未満ではどうなる？",
+        "answer": "通常の一光子による光電効果では光電子が放出されません。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "振動数がしきい値を超えたときの最大運動エネルギー。傾きはプランク定数です。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"光電効果の最大運動エネルギーと振動数の関係。\"><line x1=\"65\" y1=\"195\" x2=\"365\" y2=\"195\" stroke=\"#293941\" stroke-width=\"2.1\" /><path d=\"M356 191 L365 195 L356 199\" fill=\"none\" stroke=\"#293941\" stroke-width=\"2.1\"/><line x1=\"65\" y1=\"195\" x2=\"65\" y2=\"32\" stroke=\"#293941\" stroke-width=\"2.1\" /><path d=\"M61 41 L65 32 L69 41\" fill=\"none\" stroke=\"#293941\" stroke-width=\"2.1\"/><text x=\"365\" y=\"218\" text-anchor=\"end\" style=\"font-size:14px\">振動数 ν</text><text x=\"60\" y=\"23\" text-anchor=\"start\" style=\"font-size:14px\">Kmax</text><line x1=\"145\" y1=\"195\" x2=\"335\" y2=\"55\" stroke=\"#2563a0\" stroke-width=\"2.8\" /><line x1=\"145\" y1=\"195\" x2=\"145\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.8\" /><text x=\"145\" y=\"225\" text-anchor=\"middle\" style=\"font-size:14px\">ν₀</text><text x=\"220\" y=\"117\" text-anchor=\"middle\" style=\"font-size:14px\">傾き h</text><text x=\"65\" y=\"215\" text-anchor=\"middle\" style=\"font-size:14px\">0</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "ATM-DEBROGLIE-01",
+    "category": "ATM",
+    "level": "high-school",
+    "title": "ド・ブロイ波長",
+    "equation": "\\begin{gathered}\\lambda=\\frac hp\\\\\\lambda=\\frac{h}{\\sqrt{2mK}}\\end{gathered}",
+    "meaning": "運動量が大きい粒子ほど物質波の波長は短くなります。",
+    "conditions": "第2式は質量を持つ粒子に用いる。Kは運動エネルギー。",
+    "units": [
+      {
+        "symbol": "\\(\\lambda\\)",
+        "meaning": "物質波の波長",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "プランク定数",
+        "unit": "J·s"
+      },
+      {
+        "symbol": "\\(p\\)",
+        "meaning": "運動量の大きさ",
+        "unit": "kg·m/s"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "粒子の質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(K\\)",
+        "meaning": "運動エネルギー",
+        "unit": "J"
+      }
+    ],
+    "derivation": "物質波の仮説 \\(\\lambda=h/p\\) に古典力学の \\(K=p^2/(2m)\\) を代入します。",
+    "example": "100 eVの電子について \\(K=1.60\\times10^{-17}\\,\\mathrm J\\)、\\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\) とすると、\n\\[p=\\sqrt{2mK}=5.40\\times10^{-24}\\,\\mathrm{kg\\,m/s}\\]\n\\[\\lambda=\\frac{6.63\\times10^{-34}}p=1.23\\times10^{-10}\\,\\mathrm m\\]",
+    "misuse": "光子には質量を持つ粒子用の運動エネルギー式を適用しない。",
+    "relatedProblemIds": [
+      "ATM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "物質波の波長を運動量および運動エネルギーで表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "第2式を光子に用いてよいか？",
+        "answer": "用いることはできません。光子のエネルギーと運動量の関係は E=pc です。"
+      }
+    ],
+    "figureOmissionReason": "物質波を粒子の実際の軌跡の波形と誤解させないため、関係式で説明。"
+  },
+  {
+    "id": "ATM-LEVEL-01",
+    "category": "ATM",
+    "level": "high-school",
+    "title": "水素原子のエネルギー準位と遷移",
+    "equation": "\\begin{gathered}E_n=-\\frac{13.6}{n^2}\\,\\mathrm{eV}\\\\h\\nu=|E_i-E_f|\\end{gathered}",
+    "meaning": "水素原子のエネルギーは離散的です。低い準位への遷移では光子を放出し、高い準位への遷移では対応するエネルギーを吸収します。",
+    "conditions": "水素原子の近似的な準位。電子が原子から十分遠く離れた状態をエネルギー0とする。反跳などの小さな補正は無視。",
+    "units": [
+      {
+        "symbol": "\\(E_n\\)",
+        "meaning": "主量子数nのエネルギー",
+        "unit": "eV"
+      },
+      {
+        "symbol": "\\(n\\)",
+        "meaning": "主量子数（正整数）",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(E_i\\)",
+        "meaning": "初期準位のエネルギー",
+        "unit": "JまたはeV"
+      },
+      {
+        "symbol": "\\(E_f\\)",
+        "meaning": "終状態の準位エネルギー",
+        "unit": "JまたはeV"
+      },
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "プランク定数",
+        "unit": "J·s"
+      },
+      {
+        "symbol": "\\(\\nu\\)",
+        "meaning": "光子の振動数",
+        "unit": "Hz"
+      }
+    ],
+    "derivation": "ボーア模型ではクーロン力による円運動と角運動量の量子条件から \\(E_n\\propto-1/n^2\\) が得られます。遷移光のエネルギーは原子のエネルギー変化の大きさです。",
+    "example": "n=3からn=2への遷移では、\n\\[E_i=-13.6/9=-1.51\\,\\mathrm{eV}\\]\n\\[E_f=-13.6/4=-3.40\\,\\mathrm{eV}\\]\n\\[h\\nu=1.89\\,\\mathrm{eV}\\]\n約656 nmの光を放出します（\\(hc\\simeq1240\\,\\mathrm{eV\\,nm}\\)）。",
+    "misuse": "負の準位エネルギーを負の光子エネルギーと解釈しない。JとeVの単位を混用しない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "水素原子の準位と遷移光のエネルギーを表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "高い準位から低い準位への遷移で吸収と放出のどちらが起こる？",
+        "answer": "光子の放出が起こります。放出光子のエネルギーは2準位のエネルギー差です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "水素原子の n=3 から n=2 への遷移。縦軸の位置はエネルギー差に比例します。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"水素原子の離散エネルギー準位と放出光。\"><line x1=\"30\" y1=\"218\" x2=\"30\" y2=\"28\" stroke=\"#293941\" stroke-width=\"2.1\" /><path d=\"M26 37 L30 28 L34 37\" fill=\"none\" stroke=\"#293941\" stroke-width=\"2.1\"/><text x=\"20\" y=\"19\" text-anchor=\"start\" style=\"font-size:14px\">E [eV]</text><line x1=\"85\" y1=\"38\" x2=\"320\" y2=\"38\" stroke=\"#83919b\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"328\" y=\"43\" text-anchor=\"start\" style=\"font-size:14px\">0（電離）</text><line x1=\"85\" y1=\"205\" x2=\"320\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.8\" /><text x=\"79\" y=\"210\" text-anchor=\"end\" style=\"font-size:14px\">−13.6</text><text x=\"325\" y=\"210\" text-anchor=\"start\" style=\"font-size:14px\">n=1</text><line x1=\"85\" y1=\"80\" x2=\"320\" y2=\"80\" stroke=\"#293941\" stroke-width=\"1.8\" /><text x=\"79\" y=\"85\" text-anchor=\"end\" style=\"font-size:14px\">−3.40</text><text x=\"325\" y=\"85\" text-anchor=\"start\" style=\"font-size:14px\">n=2</text><line x1=\"85\" y1=\"56.5\" x2=\"320\" y2=\"56.5\" stroke=\"#293941\" stroke-width=\"1.8\" /><text x=\"79\" y=\"61\" text-anchor=\"end\" style=\"font-size:14px\">−1.51</text><text x=\"325\" y=\"61\" text-anchor=\"start\" style=\"font-size:14px\">n=3</text><line x1=\"200\" y1=\"56.5\" x2=\"200\" y2=\"80\" stroke=\"#2563a0\" stroke-width=\"2.1\" /><path d=\"M204 71 L200 80 L196 71\" fill=\"none\" stroke=\"#2563a0\" stroke-width=\"2.1\"/><text x=\"211\" y=\"104\" text-anchor=\"start\" style=\"font-size:14px\">放出光 1.89 eV</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "ATM-XRAY-01",
+    "category": "ATM",
+    "level": "high-school",
+    "title": "連続X線の短波長端",
+    "equation": "\\begin{gathered}h\\nu_{\\max}=eV\\\\\\lambda_{\\min}=\\frac{hc}{eV}\\end{gathered}",
+    "meaning": "電子の運動エネルギーが1個の光子にすべて移る理想的な場合が連続X線の短波長端です。",
+    "conditions": "電子の初期運動エネルギーと加速中の損失を無視する。特性X線の波長は原子の準位差で決まる。",
+    "units": [
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "プランク定数",
+        "unit": "J·s"
+      },
+      {
+        "symbol": "\\(\\nu_{\\max}\\)",
+        "meaning": "最大振動数",
+        "unit": "Hz"
+      },
+      {
+        "symbol": "\\(e\\)",
+        "meaning": "電気素量（正）",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "加速電位差の大きさ",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(\\lambda_{\\min}\\)",
+        "meaning": "最短波長",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(c\\)",
+        "meaning": "真空中の光速",
+        "unit": "m/s"
+      }
+    ],
+    "derivation": "エネルギー保存から最大光子エネルギーは \\(eV\\)。これに \\(h\\nu=hc/\\lambda\\) を適用します。",
+    "example": "連続X線の短波長端が0.10 nmなら、\n\\[eV=\\frac{1240\\,\\mathrm{eV\\,nm}}{0.10\\,\\mathrm{nm}}=12.4\\,\\mathrm{keV}\\]\n対応する電位差の大きさは12.4 kVです。",
+    "misuse": "短波長端と特性X線のピークを混同しない。連続X線の全光子が最大エネルギーを持つわけではありません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "連続X線の短波長端を電位差で表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "特性X線の波長を決めるものは？",
+        "answer": "原子の電子のエネルギー準位差です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "連続X線の短波長端と、原子に固有の特性X線（模式図）。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"連続X線スペクトルと特性線。\"><line x1=\"52\" y1=\"205\" x2=\"370\" y2=\"205\" stroke=\"#293941\" stroke-width=\"2.1\" /><path d=\"M361 201 L370 205 L361 209\" fill=\"none\" stroke=\"#293941\" stroke-width=\"2.1\"/><line x1=\"52\" y1=\"205\" x2=\"52\" y2=\"30\" stroke=\"#293941\" stroke-width=\"2.1\" /><path d=\"M48 39 L52 30 L56 39\" fill=\"none\" stroke=\"#293941\" stroke-width=\"2.1\"/><text x=\"370\" y=\"228\" text-anchor=\"end\" style=\"font-size:14px\">波長 λ</text><text x=\"47\" y=\"21\" text-anchor=\"start\" style=\"font-size:14px\">強度</text><line x1=\"104\" y1=\"205\" x2=\"104\" y2=\"212\" stroke=\"#293941\" stroke-width=\"1.8\" /><text x=\"104\" y=\"231\" text-anchor=\"middle\" style=\"font-size:14px\">λmin</text><path d=\"M104 205 C125 150 145 90 185 104 S260 169 350 187\" fill=\"none\" stroke=\"#2563a0\" stroke-width=\"2.5\"/><path d=\"M190 105.947 L190 43 L190 105.947 M240 138.002 L240 78 L240 138.002\" fill=\"none\" stroke=\"#af6528\" stroke-width=\"2.5\"/><text x=\"259\" y=\"53\" text-anchor=\"middle\" style=\"font-size:14px\">特性X線</text><text x=\"290\" y=\"153\" text-anchor=\"middle\" style=\"font-size:14px\">連続X線</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "ATM-BRAGG-01",
+    "category": "ATM",
+    "level": "guided",
+    "title": "ブラッグの反射条件",
+    "equation": "2d\\sin\\theta=n\\lambda",
+    "meaning": "隣接する結晶面からの反射波の経路差が波長の整数倍になると強め合います。",
+    "conditions": "平行な結晶面による弾性散乱。θは結晶面と入射光のなす角（法線からの角ではない）。",
+    "units": [
+      {
+        "symbol": "\\(d\\)",
+        "meaning": "結晶面間隔",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(\\theta\\)",
+        "meaning": "結晶面と入射光のなす角",
+        "unit": "radまたは°"
+      },
+      {
+        "symbol": "\\(n\\)",
+        "meaning": "反射次数（正整数）",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(\\lambda\\)",
+        "meaning": "波長",
+        "unit": "m"
+      }
+    ],
+    "derivation": "隣り合う面に向かう光の経路差は、入射側と出射側でそれぞれ \\(d\\sin\\theta\\) です。合計が波長の整数倍なら強め合います。",
+    "example": "面間隔0.20 nm、面に対する角30°、1次反射では、\n\\[\\lambda=2\\times0.20\\times\\sin30^\\circ=0.20\\,\\mathrm{nm}\\]",
+    "misuse": "法線からの角や入射光と散乱光のなす偏向角をそのままθにしない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "ブラッグの反射条件は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "θを結晶面と法線のどちらから測る？",
+        "answer": "結晶面から測ります（法線からではありません）。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "結晶面に対して角θで入射する2本の光。橙色の破線は各光線への垂線であり、入射・出射それぞれの経路差はd sinθです。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"平行な結晶面でのブラッグ反射。\"><line x1=\"30\" y1=\"115\" x2=\"370\" y2=\"115\" stroke=\"#667781\" stroke-width=\"1.8\" /><line x1=\"30\" y1=\"175\" x2=\"370\" y2=\"175\" stroke=\"#667781\" stroke-width=\"1.8\" /><circle cx=\"50\" cy=\"115\" r=\"4\" fill=\"#667781\"/><circle cx=\"50\" cy=\"175\" r=\"4\" fill=\"#667781\"/><circle cx=\"100\" cy=\"115\" r=\"4\" fill=\"#667781\"/><circle cx=\"100\" cy=\"175\" r=\"4\" fill=\"#667781\"/><circle cx=\"150\" cy=\"115\" r=\"4\" fill=\"#667781\"/><circle cx=\"150\" cy=\"175\" r=\"4\" fill=\"#667781\"/><circle cx=\"200\" cy=\"115\" r=\"4\" fill=\"#667781\"/><circle cx=\"200\" cy=\"175\" r=\"4\" fill=\"#667781\"/><circle cx=\"250\" cy=\"115\" r=\"4\" fill=\"#667781\"/><circle cx=\"250\" cy=\"175\" r=\"4\" fill=\"#667781\"/><circle cx=\"300\" cy=\"115\" r=\"4\" fill=\"#667781\"/><circle cx=\"300\" cy=\"175\" r=\"4\" fill=\"#667781\"/><circle cx=\"350\" cy=\"115\" r=\"4\" fill=\"#667781\"/><circle cx=\"350\" cy=\"175\" r=\"4\" fill=\"#667781\"/><line x1=\"70\" y1=\"40\" x2=\"200\" y2=\"115\" stroke=\"#2563a0\" stroke-width=\"2.1\" /><path d=\"M194.2032195395209 107.0377555743994 L200 115 L190.2054399116043 113.96724026278821\" fill=\"none\" stroke=\"#2563a0\" stroke-width=\"2.1\"/><line x1=\"200\" y1=\"115\" x2=\"330\" y2=\"40\" stroke=\"#2563a0\" stroke-width=\"2.1\" /><path d=\"M320.2054399116043 41.03275973721179 L330 40 L324.20321953952094 47.9622444256006\" fill=\"none\" stroke=\"#2563a0\" stroke-width=\"2.1\"/><line x1=\"70\" y1=\"100\" x2=\"200\" y2=\"175\" stroke=\"#2563a0\" stroke-width=\"2.1\" /><path d=\"M194.2032195395209 167.0377555743994 L200 175 L190.2054399116043 173.9672402627882\" fill=\"none\" stroke=\"#2563a0\" stroke-width=\"2.1\"/><line x1=\"200\" y1=\"175\" x2=\"330\" y2=\"100\" stroke=\"#2563a0\" stroke-width=\"2.1\" /><path d=\"M320.2054399116043 101.03275973721179 L330 100 L324.20321953952094 107.9622444256006\" fill=\"none\" stroke=\"#2563a0\" stroke-width=\"2.1\"/><line x1=\"200\" y1=\"115\" x2=\"174.02\" y2=\"160\" stroke=\"#af6528\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><line x1=\"200\" y1=\"115\" x2=\"225.98\" y2=\"160\" stroke=\"#af6528\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><line x1=\"350\" y1=\"115\" x2=\"350\" y2=\"175\" stroke=\"#293941\" stroke-width=\"1.8\" /><line x1=\"345\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#293941\" stroke-width=\"1.8\" /><line x1=\"345\" y1=\"175\" x2=\"355\" y2=\"175\" stroke=\"#293941\" stroke-width=\"1.8\" /><text x=\"365\" y=\"149\" text-anchor=\"middle\" style=\"font-size:14px\">d</text><path d=\"M160 115 A40 40 0 0 1 165.36 95\" fill=\"none\" stroke=\"#293941\"/><text x=\"150\" y=\"97\" text-anchor=\"middle\" style=\"font-size:14px\">θ</text><text x=\"200\" y=\"220\" text-anchor=\"middle\" style=\"font-size:14px\">経路差：2d sinθ</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "ATM-COMPTON-01",
+    "category": "ATM",
+    "level": "guided",
+    "title": "コンプトン散乱の波長変化",
+    "equation": "\\lambda'-\\lambda=\\frac{h}{m_ec}(1-\\cos\\theta)",
+    "meaning": "光子が電子にエネルギーと運動量を渡すと散乱後の波長が長くなります。",
+    "conditions": "静止した自由電子による散乱の理想化。束縛エネルギーを無視。式は入試誘導で与えられるものとして扱う。",
+    "units": [
+      {
+        "symbol": "\\(\\lambda\\)",
+        "meaning": "入射光子の波長",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(\\lambda'\\)",
+        "meaning": "散乱光子の波長",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "プランク定数",
+        "unit": "J·s"
+      },
+      {
+        "symbol": "\\(m_e\\)",
+        "meaning": "電子の静止質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(c\\)",
+        "meaning": "真空中の光速",
+        "unit": "m/s"
+      },
+      {
+        "symbol": "\\(\\theta\\)",
+        "meaning": "光子の散乱角",
+        "unit": "radまたは°"
+      }
+    ],
+    "derivation": "光子と電子のエネルギー・運動量保存を連立し、電子の相対論的エネルギーと運動量の関係を用いると得られます。ここではその結果を使います。",
+    "example": "散乱角90°では、\n\\[\\Delta\\lambda=\\frac{6.63\\times10^{-34}}{9.11\\times10^{-31}\\times3.00\\times10^8}\\]\n\\[\\Delta\\lambda=2.43\\times10^{-12}\\,\\mathrm m\\]\n0°で0、180°でこの値の2倍になります。",
+    "misuse": "θは反跳電子の角度ではありません。古典力学だけで厳密に導出できると考えない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "静止自由電子に対するコンプトン散乱の波長変化は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "θはどの2方向のなす角？",
+        "answer": "入射光子の進行方向と散乱後の光子の進行方向がなす角です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "入射光子と散乱光子の進行方向のなす角がθです。電子の反跳方向とは区別します。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"コンプトン散乱における運動量の向き。\"><line x1=\"35\" y1=\"125\" x2=\"195\" y2=\"125\" stroke=\"#2563a0\" stroke-width=\"2.1\" /><path d=\"M186 121 L195 125 L186 129\" fill=\"none\" stroke=\"#2563a0\" stroke-width=\"2.1\"/><line x1=\"195\" y1=\"125\" x2=\"315\" y2=\"45\" stroke=\"#2563a0\" stroke-width=\"2.1\" /><path d=\"M305.2927465660585 46.66410058867569 L315 45 L309.7303481358603 53.320502943378436\" fill=\"none\" stroke=\"#2563a0\" stroke-width=\"2.1\"/><line x1=\"195\" y1=\"125\" x2=\"300\" y2=\"205\" stroke=\"#af6528\" stroke-width=\"2.1\" /><path d=\"M295.26528738075893 196.3638841825043 L300 205 L290.41694165865607 202.72733794276428\" fill=\"none\" stroke=\"#af6528\" stroke-width=\"2.1\"/><circle cx=\"195\" cy=\"125\" r=\"5\" fill=\"#293941\"/><path d=\"M235 125 A40 40 0 0 0 228.28 102.81\" fill=\"none\" stroke=\"#293941\"/><line x1=\"195\" y1=\"125\" x2=\"340\" y2=\"125\" stroke=\"#83919b\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"90\" y=\"111\" text-anchor=\"middle\" style=\"font-size:14px\">入射光子</text><text x=\"300\" y=\"31\" text-anchor=\"middle\" style=\"font-size:14px\">散乱光子</text><text x=\"264\" y=\"114\" text-anchor=\"middle\" style=\"font-size:14px\">θ</text><text x=\"314\" y=\"219\" text-anchor=\"middle\" style=\"font-size:14px\">反跳電子</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "ATM-DECAY-01",
+    "category": "ATM",
+    "level": "high-school",
+    "title": "放射性崩壊と半減期",
+    "equation": "\\begin{gathered}N=N_0\\,2^{-t/T}\\\\N=N_0e^{-\\lambda t}\\\\\\lambda=\\frac{\\ln2}{T},\\quad A=\\lambda N\\end{gathered}",
+    "meaning": "多数の同種の放射性核種の平均残存数は指数関数的に減少し、半減期ごとに半分になります。",
+    "conditions": "崩壊定数一定の単一核種。生成・流入は無視し、個別の核が崩壊する時刻は予測しない。eは自然対数の底。",
+    "units": [
+      {
+        "symbol": "\\(N\\)",
+        "meaning": "時刻tの平均残存数",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(N_0\\)",
+        "meaning": "初期個数",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "経過時間",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "半減期",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(\\lambda\\)",
+        "meaning": "崩壊定数",
+        "unit": "s⁻¹"
+      },
+      {
+        "symbol": "\\(A\\)",
+        "meaning": "放射能（単位時間当たりの平均崩壊数）",
+        "unit": "Bq = s⁻¹"
+      },
+      {
+        "symbol": "\\(\\mathrm e,\\ln\\)",
+        "meaning": "自然対数の底・自然対数",
+        "unit": "なし"
+      }
+    ],
+    "derivation": "半減期の定義から \\(N/N_0=2^{-t/T}\\) です。指数法則により \\(\\lambda=\\ln2/T\\)。残存数の減少率の大きさが放射能です。",
+    "example": "半減期10 s、初期8000個の仮想核種について30 s後は、\n\\[N=8000\\times2^{-3}=1000\\]\n\\[A=\\frac{\\ln2}{10}\\times1000\\simeq69.3\\,\\mathrm{Bq}\\]",
+    "misuse": "半減期ごとに同じ個数を引かない。放射能と被ばく線量は別の量です。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "半減期・崩壊定数で残存数と放射能を表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "単一核種の指数減衰が成り立つ条件は？",
+        "answer": "同じ核種だけを考え、崩壊定数が一定で、外部からその核種の供給がないこと。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "初めの個数を100としたとき、半減期ごとに残存数は半分になります。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"放射性核種の指数減衰。\"><line x1=\"56\" y1=\"202\" x2=\"365\" y2=\"202\" stroke=\"#293941\" stroke-width=\"2.1\" /><path d=\"M356 198 L365 202 L356 206\" fill=\"none\" stroke=\"#293941\" stroke-width=\"2.1\"/><line x1=\"56\" y1=\"202\" x2=\"56\" y2=\"27\" stroke=\"#293941\" stroke-width=\"2.1\" /><path d=\"M52 36 L56 27 L60 36\" fill=\"none\" stroke=\"#293941\" stroke-width=\"2.1\"/><text x=\"365\" y=\"244\" text-anchor=\"end\" style=\"font-size:14px\">時刻 t</text><text x=\"51\" y=\"18\" text-anchor=\"start\" style=\"font-size:14px\">N</text><circle cx=\"56\" cy=\"42\" r=\"3.5\" fill=\"#2563a0\"/><line x1=\"56\" y1=\"202\" x2=\"56\" y2=\"208\" stroke=\"#293941\" stroke-width=\"1.8\" /><text x=\"56\" y=\"225\" text-anchor=\"middle\" style=\"font-size:14px\">0</text><text x=\"64\" y=\"32\" text-anchor=\"start\" style=\"font-size:14px\">100</text><circle cx=\"152\" cy=\"122\" r=\"3.5\" fill=\"#2563a0\"/><line x1=\"152\" y1=\"202\" x2=\"152\" y2=\"208\" stroke=\"#293941\" stroke-width=\"1.8\" /><text x=\"152\" y=\"225\" text-anchor=\"middle\" style=\"font-size:14px\">T</text><text x=\"160\" y=\"112\" text-anchor=\"start\" style=\"font-size:14px\">50</text><circle cx=\"248\" cy=\"162\" r=\"3.5\" fill=\"#2563a0\"/><line x1=\"248\" y1=\"202\" x2=\"248\" y2=\"208\" stroke=\"#293941\" stroke-width=\"1.8\" /><text x=\"248\" y=\"225\" text-anchor=\"middle\" style=\"font-size:14px\">2T</text><text x=\"256\" y=\"152\" text-anchor=\"start\" style=\"font-size:14px\">25</text><circle cx=\"344\" cy=\"182\" r=\"3.5\" fill=\"#2563a0\"/><line x1=\"344\" y1=\"202\" x2=\"344\" y2=\"208\" stroke=\"#293941\" stroke-width=\"1.8\" /><text x=\"344\" y=\"225\" text-anchor=\"middle\" style=\"font-size:14px\">3T</text><text x=\"352\" y=\"172\" text-anchor=\"start\" style=\"font-size:14px\">12.5</text><path d=\"M56 42 L60.8 47.450187372024715 L65.6 52.71472135411082 L70.4 57.799925982267155 L75.2 62.71190987262014 L80 67.45657355940568 L84.8 72.0396165830023 L89.6 76.46654433651987 L94.4 80.74267467916816 L99.2 84.87314432434997 L104 88.86291501015239 L108.8 92.71677945964836 L113.6 96.43936713816846 L118.4 100.03514981445902 L123.2 103.5084469324067 L128 106.86343079978232 L132.8 110.10413160023721 L137.6 113.2344422345724 L142.4 116.25812299709655 L147.2 119.1788060926898 L152 122 L156.8 124.72509368601236 L161.6 127.35736067705541 L166.4 129.89996299113358 L171.2 132.35595493631007 L176 134.72828677970284 L180.8 137.01980829150116 L185.6 139.23327216825993 L190.4 141.37133733958407 L195.2 143.43657216217497 L200 145.4314575050762 L204.8 147.35838972982418 L209.6 149.21968356908422 L214.4 151.01757490722952 L219.2 152.75422346620334 L224 154.43171539989117 L228.8 156.0520658001186 L233.6 157.6172211172862 L238.4 159.12906149854828 L243.2 160.5894030463449 L248 162 L252.8 163.36254684300616 L257.6 164.6786803385277 L262.4 165.9499814955668 L267.2 167.17797746815504 L272 168.36414338985142 L276.8 169.50990414575057 L281.6 170.61663608412996 L286.4 171.68566866979205 L291.2 172.71828608108748 L296 173.7157287525381 L300.8 174.6791948649121 L305.6 175.6098417845421 L310.4 176.50878745361476 L315.2 177.37711173310169 L320 178.2158576999456 L324.8 179.0260329000593 L329.6 179.8086105586431 L334.4 180.56453074927413 L339.2 181.29470152317245 L344 182\" stroke=\"#2563a0\" stroke-width=\"2.5\" fill=\"none\"/></svg>"
+      }
+    ]
+  },
+  {
+    "id": "ATM-BINDING-01",
+    "category": "ATM",
+    "level": "high-school",
+    "title": "質量欠損と核結合エネルギー",
+    "equation": "\\begin{gathered}\\Delta m=Zm_p+(A-Z)m_n-M\\\\B=\\Delta mc^2\\end{gathered}",
+    "meaning": "自由な陽子・中性子の質量の和と原子核の質量の差に相当するエネルギーが結合エネルギーです。",
+    "conditions": "原子核質量を用いる。原子質量を使う場合は電子質量と電子の結合エネルギーの扱いをそろえる。",
+    "units": [
+      {
+        "symbol": "\\(\\Delta m\\)",
+        "meaning": "質量欠損",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(Z\\)",
+        "meaning": "陽子数",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(A\\)",
+        "meaning": "質量数",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(m_p\\)",
+        "meaning": "陽子の静止質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(m_n\\)",
+        "meaning": "中性子の静止質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(M\\)",
+        "meaning": "原子核の静止質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(B\\)",
+        "meaning": "結合エネルギー",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(c\\)",
+        "meaning": "真空中の光速",
+        "unit": "m/s"
+      }
+    ],
+    "derivation": "核を自由な核子に分けるのに必要なエネルギーは、分離前後の静止エネルギーの差 \\(\\Delta mc^2\\) です。",
+    "example": "質量欠損が0.0100 uなら、\\(1\\,\\mathrm{u}\\,c^2\\simeq931.5\\,\\mathrm{MeV}\\) より、\n\\[B=0.0100\\times931.5=9.32\\,\\mathrm{MeV}\\]\nJでは約 \\(1.49\\times10^{-12}\\,\\mathrm J\\) です。",
+    "misuse": "核結合エネルギーと核子1個当たりの結合エネルギーを混同しない。質量数の差をそのまま質量欠損としない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "原子核の質量欠損と結合エネルギーを表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "原子質量と原子核質量を混用してよいか？",
+        "answer": "混用してはいけません。電子の質量などを含むか否かを統一します。"
+      }
+    ],
+    "figureOmissionReason": "静止エネルギーの帳尻を数式で明示するため図の追加は不要。"
+  },
+  {
+    "id": "ATM-REACTION-01",
+    "category": "ATM",
+    "level": "high-school",
+    "title": "核反応のエネルギー収支と保存則",
+    "equation": "\\begin{gathered}Q=(M_i-M_f)c^2\\\\\\sum A_i=\\sum A_f,\\quad\\sum Z_i=\\sum Z_f\\end{gathered}",
+    "meaning": "反応前後の静止質量の差が、運動エネルギーや放射のエネルギーの増加に対応します。質量数と電荷の保存も確認します。",
+    "conditions": "Mは全粒子の静止質量の和、初期・終状態の粒子の種類と電子の扱いを統一。Zは電荷数（電子では−1）。",
+    "units": [
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "反応エネルギー（放出を正）",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(M_i\\)",
+        "meaning": "反応前の静止質量の和",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(M_f\\)",
+        "meaning": "反応後の静止質量の和",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(c\\)",
+        "meaning": "真空中の光速",
+        "unit": "m/s"
+      },
+      {
+        "symbol": "\\(A_i,A_f\\)",
+        "meaning": "前後の各粒子の質量数",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(Z_i,Z_f\\)",
+        "meaning": "前後の各粒子の電荷数",
+        "unit": "なし"
+      }
+    ],
+    "derivation": "全エネルギーの保存から、静止エネルギーの減少分は運動エネルギー等の増加になります。核反応式では核子数と電荷の帳尻を確認します。",
+    "example": "核反応で反応前後の静止質量の差が \\(2.00\\times10^{-30}\\,\\mathrm{kg}\\) のとき、\n\\[Q=2.00\\times10^{-30}(3.00\\times10^8)^2\\]\n\\[Q=1.80\\times10^{-13}\\,\\mathrm J\\]\n正の値なのでエネルギーを放出する反応です。",
+    "misuse": "質量の和が必ず保存されると考えない。質量数の保存と静止質量の保存を区別する。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "核反応のQ値と保存される質量数・電荷数の関係は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "Q値が正なら吸熱と放出のどちら？",
+        "answer": "エネルギーの放出です。反応前の静止質量の総和が反応後より大きい場合です。"
+      }
+    ],
+    "figureOmissionReason": "反応の収支だけを扱う抽象的な式であり装置図は不要。"
+  }
+]

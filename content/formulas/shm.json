@@ -1,0 +1,603 @@
+[
+  {
+    "id": "SHM-PERIOD-01",
+    "category": "SHM",
+    "level": "high-school",
+    "title": "単振動の角振動数と周期",
+    "equation": "\\begin{gathered}\\omega=\\sqrt{\\frac{k}{m}}\\\\ T=\\frac{2\\pi}{\\omega}=2\\pi\\sqrt{\\frac{m}{k}}\\end{gathered}",
+    "meaning": "ばね定数が大きいほど周期は短く、質量が大きいほど周期は長くなります。",
+    "conditions": "水平なばね振り子で摩擦・空気抵抗を無視し、ばねがフックの法則に従う場合。",
+    "units": [
+      {
+        "symbol": "\\(\\omega\\)",
+        "meaning": "角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "周期",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(k\\)",
+        "meaning": "ばね定数",
+        "unit": "N/m"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "物体の質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(a\\)",
+        "meaning": "加速度",
+        "unit": "m/s²"
+      },
+      {
+        "symbol": "\\(x\\)",
+        "meaning": "平衡位置からの変位",
+        "unit": "m"
+      }
+    ],
+    "derivation": "運動方程式より、\n\\[\\begin{aligned}ma&=-kx\\\\a&=-\\frac{k}{m}x\\end{aligned}\\]\n単振動の加速度 \\(a=-\\omega^2x\\) と比較します。\n\\[\\omega^2=\\frac{k}{m}\\]\n角振動数は正なので、\n\\[\\omega=\\sqrt{\\frac{k}{m}}\\]\n1周期で角度が \\(2\\pi\\) 進むため、周期は \\(T=2\\pi/\\omega\\) です。",
+    "example": "\\(m=2.0\\,\\mathrm{kg}\\)、\\(k=8.0\\,\\mathrm{N/m}\\) のとき、\n\\[\\omega=\\sqrt{\\frac{8.0}{2.0}}=2.0\\,\\mathrm{rad/s}\\]\n\\[T=\\frac{2\\pi}{2.0}\\simeq3.1\\,\\mathrm s\\]",
+    "misuse": "角振動数 \\(\\omega\\) と振動数 \\(f=1/T\\) は異なります。",
+    "relatedProblemIds": [
+      "SHM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "ばねと質点の単振動の角振動数・周期は？"
+      },
+      {
+        "type": "meaning",
+        "prompt": "質量を増やすと周期はどう変わるか？",
+        "answer": "ばね定数 k が一定なら、周期は質量の平方根に比例して長くなります。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "平衡位置の左右を往復する。右端から原点、左端、原点、右端に戻るまでが1周期。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 218\" role=\"img\" aria-label=\"平衡位置の左右を往復する。右端から原点、左端、原点、右端に戻るまでが1周期。\"><line x1=\"30\" y1=\"104\" x2=\"376\" y2=\"104\" stroke=\"#293941\" stroke-width=\"2\" /><path d=\"M368.87 107.62 L376 104 L368.87 100.38\" stroke=\"#293941\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><line x1=\"55\" y1=\"95\" x2=\"55\" y2=\"113\" stroke=\"#293941\" stroke-width=\"1.6\" /><line x1=\"200\" y1=\"95\" x2=\"200\" y2=\"113\" stroke=\"#293941\" stroke-width=\"1.6\" /><line x1=\"345\" y1=\"95\" x2=\"345\" y2=\"113\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"55\" y=\"132\" text-anchor=\"middle\" style=\"font-size:16px\">−A</text><text x=\"200\" y=\"132\" text-anchor=\"middle\" style=\"font-size:16px\">0</text><text x=\"345\" y=\"132\" text-anchor=\"middle\" style=\"font-size:16px\">A</text><line x1=\"345\" y1=\"55\" x2=\"55\" y2=\"55\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M62.13 51.38 L55 55 L62.13 58.62\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><line x1=\"55\" y1=\"166\" x2=\"345\" y2=\"166\" stroke=\"#a4521c\" stroke-width=\"2\" /><path d=\"M337.87 169.62 L345 166 L337.87 162.38\" stroke=\"#a4521c\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><text x=\"200\" y=\"43\" text-anchor=\"middle\" style=\"font-size:16px\">往路 T/2</text><text x=\"200\" y=\"192\" text-anchor=\"middle\" style=\"font-size:16px\">復路 T/2</text><text x=\"55\" y=\"83\" text-anchor=\"middle\" style=\"font-size:16px\">左端</text><text x=\"200\" y=\"83\" text-anchor=\"middle\" style=\"font-size:16px\">平衡位置</text><text x=\"345\" y=\"83\" text-anchor=\"middle\" style=\"font-size:16px\">右端</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "SHM-TIME-01",
+    "category": "SHM",
+    "level": "high-school",
+    "title": "右端から放した単振動",
+    "equation": "\\begin{gathered}x=A\\cos(\\omega t)\\\\v=-A\\omega\\sin(\\omega t)\\\\a=-A\\omega^2\\cos(\\omega t)=-\\omega^2x\\end{gathered}",
+    "meaning": "正の折り返し点から静かに放した物体の変位・速度・加速度を表します。加速度は変位と反対向きで、平衡位置では0です。",
+    "conditions": "単振動する物体を \\(x=A\\) の位置で静止させ、\\(t=0\\) に放します。",
+    "units": [
+      {
+        "symbol": "\\(x\\)",
+        "meaning": "平衡位置からの変位",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(v\\)",
+        "meaning": "速度",
+        "unit": "m/s"
+      },
+      {
+        "symbol": "\\(a\\)",
+        "meaning": "加速度",
+        "unit": "m/s²"
+      },
+      {
+        "symbol": "\\(A\\)",
+        "meaning": "振幅",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(\\omega\\)",
+        "meaning": "角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "放してからの時間",
+        "unit": "s"
+      }
+    ],
+    "derivation": "\\(t=0\\) では \\(\\cos 0=1\\)、\\(\\sin 0=0\\) なので、位置は \\(A\\)、速度は0です。\n位置を時間で微分すると速度が求まります。\n\\[\\begin{aligned}v&=\\frac{dx}{dt}\\\\&=-A\\omega\\sin(\\omega t)\\end{aligned}\\]\n速度を時間で微分すると、加速度が求まります。\n\\[\\begin{aligned}a&=\\frac{dv}{dt}\\\\&=-A\\omega^2\\cos(\\omega t)\\\\&=-\\omega^2x\\end{aligned}\\]",
+    "example": "\\(A=0.10\\,\\mathrm m\\)、\\(\\omega=2.0\\,\\mathrm{rad/s}\\) のとき、最初に原点を通過するのは\n\\[\\omega t=\\frac{\\pi}{2}\\]\n\\[t=\\frac{\\pi}{4}\\simeq0.79\\,\\mathrm s\\]\nそのときの速度は\n\\[v=-0.10\\times2.0=-0.20\\,\\mathrm{m/s}\\]\n原点での加速度は\n\\[a=-\\omega^2\\times0=0\\,\\mathrm{m/s^2}\\]\n放した直後は\n\\[a(0)=-0.10\\times2.0^2=-0.40\\,\\mathrm{m/s^2}\\]",
+    "misuse": "原点から動き始める場合には、この位置の式をそのまま使えません。速さは速度の絶対値です。",
+    "relatedProblemIds": [
+      "SHM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "正の折り返し点で静止させて放した単振動の変位 x、速度 v、加速度 a を、振幅 A、角振動数 ω、時刻 t で表すと？"
+      },
+      {
+        "type": "condition",
+        "prompt": "この3式が成り立つ初期変位と初速度は？",
+        "answer": "\\(x(0)=A\\)、\\(v(0)=0\\)。正の折り返し点で静止させて放した場合です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "右端から放したときの変位。最初の原点通過時（約 \\(0.79\\,\\mathrm s\\)）で速度は \\(-0.20\\,\\mathrm{m/s}\\)。 この瞬間の加速度は0です。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"右端から放したときの変位。最初の原点通過時（約0.79 s）で速度は−0.20 m/s。\"><line x1=\"58\" y1=\"106.5\" x2=\"374\" y2=\"106.5\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M366.87 110.12 L374 106.5 L366.87 102.88\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><line x1=\"58\" y1=\"177\" x2=\"58\" y2=\"26\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M61.62 33.13 L58 26 L54.38 33.13\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><text x=\"380\" y=\"211\" text-anchor=\"end\" style=\"font-size:14px\">t [s]</text><text x=\"10\" y=\"18\" text-anchor=\"start\" style=\"font-size:14px\">x [m]</text><line x1=\"58\" y1=\"103.5\" x2=\"58\" y2=\"110.5\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"58\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">0</text><line x1=\"134.75\" y1=\"103.5\" x2=\"134.75\" y2=\"110.5\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"134.75\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">π/4</text><line x1=\"211.5\" y1=\"103.5\" x2=\"211.5\" y2=\"110.5\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"211.5\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">π/2</text><line x1=\"365\" y1=\"103.5\" x2=\"365\" y2=\"110.5\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"365\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">π</text><line x1=\"54\" y1=\"165.25\" x2=\"62\" y2=\"165.25\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"170.25\" text-anchor=\"end\" style=\"font-size:13px\">−0.10</text><line x1=\"54\" y1=\"47.75\" x2=\"62\" y2=\"47.75\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"52.75\" text-anchor=\"end\" style=\"font-size:13px\">0.10</text><circle cx=\"134.75\" cy=\"106.5\" r=\"3\" fill=\"#a4521c\"/><line x1=\"134.75\" y1=\"177\" x2=\"134.75\" y2=\"36\" stroke=\"#74818a\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><path d=\"M58 47.75 L61.84 47.93 L65.67 48.47 L69.51 49.37 L73.35 50.63 L77.19 52.22 L81.03 54.15 L84.86 56.41 L88.7 58.97 L92.54 61.83 L96.38 64.96 L100.21 68.34 L104.05 71.97 L107.89 75.8 L111.72 79.83 L115.56 84.02 L119.4 88.35 L123.24 92.79 L127.08 97.31 L130.91 101.89 L134.75 106.5 L138.59 111.11 L142.42 115.69 L146.26 120.21 L150.1 124.65 L153.94 128.98 L157.78 133.17 L161.61 137.2 L165.45 141.03 L169.29 144.66 L173.13 148.04 L176.96 151.17 L180.8 154.03 L184.64 156.59 L188.47 158.85 L192.31 160.78 L196.15 162.37 L199.99 163.63 L203.82 164.53 L207.66 165.07 L211.5 165.25 L215.34 165.07 L219.18 164.53 L223.01 163.63 L226.85 162.37 L230.69 160.78 L234.52 158.85 L238.36 156.59 L242.2 154.03 L246.04 151.17 L249.88 148.04 L253.71 144.66 L257.55 141.03 L261.39 137.2 L265.23 133.17 L269.06 128.98 L272.9 124.65 L276.74 120.21 L280.57 115.69 L284.41 111.11 L288.25 106.5 L292.09 101.89 L295.93 97.31 L299.76 92.79 L303.6 88.35 L307.44 84.02 L311.27 79.83 L315.11 75.8 L318.95 71.97 L322.79 68.34 L326.63 64.96 L330.46 61.83 L334.3 58.97 L338.14 56.41 L341.98 54.15 L345.81 52.22 L349.65 50.63 L353.49 49.37 L357.32 48.47 L361.16 47.93 L365 47.75\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2.2\" stroke-linejoin=\"round\" /><line x1=\"134.75\" y1=\"111.5\" x2=\"134.75\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"211.5\" y1=\"111.5\" x2=\"211.5\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"365\" y1=\"111.5\" x2=\"365\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"58\" y1=\"177\" x2=\"365\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\"/></svg>"
+      }
+    ]
+  },
+  {
+    "id": "SHM-ENERGY-01",
+    "category": "SHM",
+    "level": "high-school",
+    "title": "単振動の力学的エネルギー",
+    "equation": "\\begin{aligned}E&=\\frac12mv^2+\\frac12kx^2\\\\&=\\frac12kA^2\\end{aligned}",
+    "meaning": "運動エネルギーとばねの弾性エネルギーの和は一定です。",
+    "conditions": "水平なばね振り子で摩擦・空気抵抗を無視し、ばねがフックの法則に従う場合。",
+    "units": [
+      {
+        "symbol": "\\(E\\)",
+        "meaning": "力学的エネルギー",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "物体の質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(v\\)",
+        "meaning": "速度",
+        "unit": "m/s"
+      },
+      {
+        "symbol": "\\(k\\)",
+        "meaning": "ばね定数",
+        "unit": "N/m"
+      },
+      {
+        "symbol": "\\(x\\)",
+        "meaning": "ばねの自然長からの変位",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(A\\)",
+        "meaning": "振幅",
+        "unit": "m"
+      }
+    ],
+    "derivation": "折り返し点では \\(x=\\pm A\\)、\\(v=0\\) です。\n\\[\\begin{aligned}E&=\\frac12m\\cdot0^2+\\frac12kA^2\\\\&=\\frac12kA^2\\end{aligned}\\]\n力学的エネルギーは保存されるので、運動中のどの位置でも同じ値です。",
+    "example": "\\(k=8.0\\,\\mathrm{N/m}\\)、\\(A=0.10\\,\\mathrm m\\) のとき、\n\\[\\begin{aligned}E&=\\frac12\\times8.0\\times(0.10)^2\\\\&=0.040\\,\\mathrm J\\end{aligned}\\]",
+    "misuse": "原点で弾性エネルギーは0になりますが、力学的エネルギーは0になりません。",
+    "relatedProblemIds": [
+      "SHM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "減衰のない水平ばね振動の全エネルギーは？"
+      },
+      {
+        "type": "meaning",
+        "prompt": "折り返し点と原点でエネルギーはどのように分配されるか？",
+        "answer": "折り返し点では運動エネルギーが0で、すべて弾性エネルギー。原点では弾性エネルギーが0で、すべて運動エネルギーです。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "力学的エネルギー \\(0.040\\,\\mathrm J\\) は一定。右端では弾性エネルギーだけ、原点では運動エネルギーだけとなる。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 200\" role=\"img\" aria-label=\"力学的エネルギー0.040 Jは一定。右端では弾性エネルギーだけ、原点では運動エネルギーだけとなる。\"><text x=\"12\" y=\"22\" text-anchor=\"start\" style=\"font-size:14px\">全体 0.040 J</text><rect x=\"190\" y=\"10\" width=\"14\" height=\"12\" fill=\"#195f99\" stroke=\"#195f99\" stroke-width=\"1.2\"/><text x=\"210\" y=\"22\" text-anchor=\"start\" style=\"font-size:13px\">運動</text><rect x=\"266\" y=\"10\" width=\"14\" height=\"12\" fill=\"#a4521c\" stroke=\"#a4521c\" stroke-width=\"1.2\"/><text x=\"286\" y=\"22\" text-anchor=\"start\" style=\"font-size:13px\">弾性</text><text x=\"10\" y=\"62\" text-anchor=\"start\" style=\"font-size:13px\">x = A</text><rect x=\"135\" y=\"44\" width=\"220\" height=\"22\" fill=\"#a4521c\" stroke=\"#a4521c\" stroke-width=\"1.2\"/><rect x=\"135\" y=\"44\" width=\"220\" height=\"22\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.2\"/><text x=\"10\" y=\"108\" text-anchor=\"start\" style=\"font-size:13px\">x = A/2</text><rect x=\"135\" y=\"90\" width=\"165\" height=\"22\" fill=\"#195f99\" stroke=\"#195f99\" stroke-width=\"1.2\"/><rect x=\"300\" y=\"90\" width=\"55\" height=\"22\" fill=\"#a4521c\" stroke=\"#a4521c\" stroke-width=\"1.2\"/><rect x=\"135\" y=\"90\" width=\"220\" height=\"22\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.2\"/><text x=\"10\" y=\"154\" text-anchor=\"start\" style=\"font-size:13px\">x = 0</text><rect x=\"135\" y=\"136\" width=\"220\" height=\"22\" fill=\"#195f99\" stroke=\"#195f99\" stroke-width=\"1.2\"/><rect x=\"135\" y=\"136\" width=\"220\" height=\"22\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.2\"/></svg>"
+      }
+    ]
+  },
+  {
+    "id": "SHM-RESTORING-01",
+    "category": "SHM",
+    "level": "high-school",
+    "title": "単振動の条件と加速度",
+    "equation": "\\begin{gathered}F=-m\\omega^2x\\\\a=-\\omega^2x\\end{gathered}",
+    "meaning": "合力がつり合い位置からの変位に比例し、つり合い位置に向く運動が単振動です。",
+    "conditions": "質量一定、比例係数が正で一定。他の力を含めた合力について成り立つこと。",
+    "units": [
+      {
+        "symbol": "\\(F\\)",
+        "meaning": "振動方向の合力",
+        "unit": "N"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(\\omega\\)",
+        "meaning": "角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(x\\)",
+        "meaning": "つり合い位置からの変位",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(a\\)",
+        "meaning": "加速度",
+        "unit": "m/s²"
+      }
+    ],
+    "derivation": "運動方程式F=maに復元力の形を代入すると加速度の式が得られます。ばねなら\n\\[\\omega^2=k/m\\]",
+    "example": "角振動数3 rad/s、変位+0.2 mのとき、\n\\[a=-3^2\\times0.2=-1.8\\,\\mathrm{m/s^2}\\]",
+    "misuse": "変位の原点はつり合い位置です。鉛直ばねでは自然長の位置とは一致しないことがあります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "単振動の条件と加速度を表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "単振動の判定に必要な合力と変位の関係は？",
+        "answer": "合力がつり合い位置からの変位に比例し、向きが反対であることです。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "右が正。つり合い位置は破線。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"変位が正の質点と負の加速度\"><line x1=\"40\" y1=\"130\" x2=\"365\" y2=\"130\" stroke=\"#195f99\" stroke-width=\"1.7\"/><path d=\"M358 126 L365 130 L358 134\" stroke=\"#195f99\" stroke-width=\"1.7\" fill=\"none\"/><line x1=\"180\" y1=\"40\" x2=\"180\" y2=\"140\" stroke=\"#74818a\" stroke-width=\"1.7\" stroke-dasharray=\"4 3\"/><circle cx=\"270\" cy=\"130\" r=\"4\" fill=\"#293941\"/><line x1=\"270\" y1=\"130\" x2=\"210\" y2=\"130\" stroke=\"#a4521c\" stroke-width=\"1.7\"/><path d=\"M217 134 L210 130 L217 126\" stroke=\"#a4521c\" stroke-width=\"1.7\" fill=\"none\"/><text x=\"240\" y=\"115\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">a = −1.8</text><text x=\"180\" y=\"31\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">つり合い</text><text x=\"180\" y=\"151\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">0</text><text x=\"270\" y=\"151\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">0.2</text><text x=\"360\" y=\"166\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">x (m)</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "SHM-INITIAL-01",
+    "category": "SHM",
+    "level": "high-school",
+    "title": "単振動の初期条件と位相",
+    "equation": "\\begin{gathered}x=A\\cos(\\omega t+\\phi)\\\\v=-A\\omega\\sin(\\omega t+\\phi)\\\\x_0=A\\cos\\phi,\\quad v_0=-A\\omega\\sin\\phi\\end{gathered}",
+    "meaning": "初めの位置と速度から振幅と初期位相を決めることで、任意の時刻の振動を表します。",
+    "conditions": "単振動で振幅と角振動数が一定。つり合い位置を原点とし、変位と速度の正方向を統一。",
+    "units": [
+      {
+        "symbol": "\\(x,v\\)",
+        "meaning": "変位・速度",
+        "unit": "m, m/s"
+      },
+      {
+        "symbol": "\\(A\\)",
+        "meaning": "振幅",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(\\omega\\)",
+        "meaning": "角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "時刻",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(\\phi\\)",
+        "meaning": "初期位相",
+        "unit": "rad"
+      },
+      {
+        "symbol": "\\(x_0,v_0\\)",
+        "meaning": "時刻0の変位・速度",
+        "unit": "m, m/s"
+      }
+    ],
+    "derivation": "変位の式を時刻で微分すると速度の式が得られます。t=0を代入すれば初期条件の式になります。また、両式を二乗して足すと\n\\[A^2=x_0^2+(v_0/\\omega)^2\\]",
+    "example": "角振動数2 rad/s、初期変位0、初速度+0.6 m/sでは、\n\\[A=0.6/2=0.30\\,\\mathrm m\\]\n\\[\\phi=-\\pi/2\\]\nこのときx=0.30 sin(2t)です。",
+    "misuse": "cosだけから位相を決めず、速度の符号も使います。角度はradで計算します。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "単振動の初期条件と位相を表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "初期位相を決めるのに初期変位のほか何が必要？",
+        "answer": "初期速度も必要です（振幅0の場合は位相を一意に定められません）。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "例の変位時刻グラフ。周期π s。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"正の初速度で原点を通過する単振動\"><line x1=\"45\" y1=\"91\" x2=\"370\" y2=\"91\" stroke=\"#195f99\" stroke-width=\"1.7\"/><path d=\"M363 87 L370 91 L363 95\" stroke=\"#195f99\" stroke-width=\"1.7\" fill=\"none\"/><line x1=\"45\" y1=\"160\" x2=\"45\" y2=\"15\" stroke=\"#195f99\" stroke-width=\"1.7\"/><path d=\"M41 22 L45 15 L49 22\" stroke=\"#195f99\" stroke-width=\"1.7\" fill=\"none\"/><path d=\"M45.00 91.00 L48.00 87.36 L51.00 83.73 L54.00 80.13 L57.00 76.58 L60.00 73.08 L63.00 69.65 L66.00 66.30 L69.00 63.06 L72.00 59.92 L75.00 56.91 L78.00 54.03 L81.00 51.30 L84.00 48.72 L87.00 46.31 L90.00 44.08 L93.00 42.03 L96.00 40.17 L99.00 38.52 L102.00 37.07 L105.00 35.84 L108.00 34.82 L111.00 34.03 L114.00 33.46 L117.00 33.11 L120.00 33.00 L123.00 33.11 L126.00 33.46 L129.00 34.03 L132.00 34.82 L135.00 35.84 L138.00 37.07 L141.00 38.52 L144.00 40.17 L147.00 42.03 L150.00 44.08 L153.00 46.31 L156.00 48.72 L159.00 51.30 L162.00 54.03 L165.00 56.91 L168.00 59.92 L171.00 63.06 L174.00 66.30 L177.00 69.65 L180.00 73.08 L183.00 76.58 L186.00 80.13 L189.00 83.73 L192.00 87.36 L195.00 91.00 L198.00 94.64 L201.00 98.27 L204.00 101.87 L207.00 105.42 L210.00 108.92 L213.00 112.35 L216.00 115.70 L219.00 118.94 L222.00 122.08 L225.00 125.09 L228.00 127.97 L231.00 130.70 L234.00 133.28 L237.00 135.69 L240.00 137.92 L243.00 139.97 L246.00 141.83 L249.00 143.48 L252.00 144.93 L255.00 146.16 L258.00 147.18 L261.00 147.97 L264.00 148.54 L267.00 148.89 L270.00 149.00 L273.00 148.89 L276.00 148.54 L279.00 147.97 L282.00 147.18 L285.00 146.16 L288.00 144.93 L291.00 143.48 L294.00 141.83 L297.00 139.97 L300.00 137.92 L303.00 135.69 L306.00 133.28 L309.00 130.70 L312.00 127.97 L315.00 125.09 L318.00 122.08 L321.00 118.94 L324.00 115.70 L327.00 112.35 L330.00 108.92 L333.00 105.42 L336.00 101.87 L339.00 98.27 L342.00 94.64 L345.00 91.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><text x=\"38\" y=\"37\" text-anchor=\"end\" style=\"font-size:14px\" fill=\"#293941\">0.30</text><text x=\"38\" y=\"150\" text-anchor=\"end\" style=\"font-size:14px\" fill=\"#293941\">−0.30</text><text x=\"38\" y=\"107\" text-anchor=\"end\" style=\"font-size:14px\" fill=\"#293941\">0</text><text x=\"345\" y=\"108\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">π</text><text x=\"355\" y=\"125\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">t (s)</text><text x=\"53\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\" fill=\"#293941\">x (m)</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "SHM-SPRINGS-01",
+    "category": "SHM",
+    "level": "high-school",
+    "title": "ばねの直列・並列接続",
+    "equation": "\\begin{gathered}k_{\\parallel}=k_1+k_2\\\\\\frac1{k_{\\mathrm{series}}}=\\frac1{k_1}+\\frac1{k_2}\\end{gathered}",
+    "meaning": "二つのばねを一つのばねとして扱うときのばね定数です。",
+    "conditions": "ばねの質量は無視し、ばねはフックの法則に従う。直列の接続点に外力や無視できない質量がない。",
+    "units": [
+      {
+        "symbol": "\\(k_1,k_2\\)",
+        "meaning": "二つのばねのばね定数",
+        "unit": "N/m"
+      },
+      {
+        "symbol": "\\(k_{\\parallel}\\)",
+        "meaning": "並列の合成ばね定数",
+        "unit": "N/m"
+      },
+      {
+        "symbol": "\\(k_{\\mathrm{series}}\\)",
+        "meaning": "直列の合成ばね定数",
+        "unit": "N/m"
+      }
+    ],
+    "derivation": "並列では伸びxが同じで力が加わり、直列では力Fが同じで伸びが加わります。\n\\[x=\\frac F{k_1}+\\frac F{k_2}\\]",
+    "example": "ばね定数が20 N/mと30 N/mなら、\n\\[k_{\\parallel}=20+30=50\\,\\mathrm{N/m}\\]\n\\[k_{\\mathrm{series}}=\\frac{20\\times30}{20+30}=12\\,\\mathrm{N/m}\\]",
+    "misuse": "直列で力が等しいとするには、中間接続点の質量などを無視できる必要があります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "ばねの直列・並列接続を表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "直列・並列で、それぞれ共通になる量は？",
+        "answer": "直列では各ばねにはたらく力の大きさ、並列では伸びが共通です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "左端を壁に固定し右端の板を動かす模式図。ばね端は壁と板に接続。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"直列と並列のばね接続\"><line x1=\"30\" y1=\"15\" x2=\"30\" y2=\"160\" stroke=\"#293941\" stroke-width=\"1.7\"/><path d=\"M30 46 L39.61538461538461 40 L49.230769230769226 52 L58.84615384615385 40 L68.46153846153845 52 L78.07692307692308 40 L87.6923076923077 52 L97.3076923076923 40 L106.92307692307692 52 L116.53846153846153 40 L126.15384615384616 52 L135.76923076923077 40 L145.3846153846154 52 L155 46\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.7\"/><path d=\"M155 46 L166.15384615384616 40 L177.30769230769232 52 L188.46153846153845 40 L199.6153846153846 52 L210.76923076923077 40 L221.9230769230769 52 L233.0769230769231 40 L244.23076923076923 52 L255.3846153846154 40 L266.53846153846155 52 L277.6923076923077 40 L288.8461538461538 52 L300 46\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.7\"/><rect x=\"300\" y=\"31\" width=\"20\" height=\"30\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"1.5\"/><text x=\"95\" y=\"25\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">20</text><text x=\"225\" y=\"25\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">30</text><text x=\"340\" y=\"50\" text-anchor=\"start\" style=\"font-size:14px\" fill=\"#293941\">直列</text><path d=\"M30 96 L50.769230769230774 90 L71.53846153846155 102 L92.3076923076923 90 L113.07692307692308 102 L133.84615384615384 90 L154.6153846153846 102 L175.3846153846154 90 L196.15384615384616 102 L216.92307692307693 90 L237.69230769230768 102 L258.46153846153845 90 L279.2307692307692 102 L300 96\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.7\"/><path d=\"M30 136 L50.769230769230774 130 L71.53846153846155 142 L92.3076923076923 130 L113.07692307692308 142 L133.84615384615384 130 L154.6153846153846 142 L175.3846153846154 130 L196.15384615384616 142 L216.92307692307693 130 L237.69230769230768 142 L258.46153846153845 130 L279.2307692307692 142 L300 136\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.7\"/><rect x=\"300\" y=\"82\" width=\"20\" height=\"68\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"1.5\"/><text x=\"160\" y=\"84\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">20</text><text x=\"160\" y=\"123\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">30</text><text x=\"340\" y=\"117\" text-anchor=\"start\" style=\"font-size:14px\" fill=\"#293941\">並列</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "SHM-PENDULUM-01",
+    "category": "SHM",
+    "level": "high-school",
+    "title": "単振り子の周期",
+    "equation": "T\\simeq2\\pi\\sqrt{\\frac lg}",
+    "meaning": "振れ角が十分小さいとき、単振り子はほぼ単振動をします。",
+    "conditions": "糸の質量と空気抵抗を無視し、おもりを質点とみなす。振れ角が小さくsinθ≃θ（rad）とできる範囲。",
+    "units": [
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "周期",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(l\\)",
+        "meaning": "支点からおもりの重心までの距離",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(g\\)",
+        "meaning": "重力加速度の大きさ",
+        "unit": "m/s²"
+      }
+    ],
+    "derivation": "接線方向の力は−mg sinθです。弧に沿う変位をs=lθとすると、\n\\[F\\simeq-mg\\theta=-\\frac{mg}{l}s\\]\nしたがって角振動数は√(g/l)です。",
+    "example": "長さ0.90 m、重力加速度10 m/s²なら、\n\\[T\\simeq2\\pi\\sqrt{0.90/10}=0.60\\pi\\]\n\\[\\simeq1.88\\,\\mathrm s\\]",
+    "misuse": "振れ角が大きい場合、周期はこの近似からずれます。糸の長さだけでなく支点から重心までを測ります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "単振り子の周期を表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "単振り子の周期の近似式はどんな振れ角で使える？",
+        "answer": "振れ角が十分小さく、ラジアンで sinθ≃θ と近似できる範囲です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "長さlは支点から重心。振れ角θは鉛直線との角。模式的に角度を誇張。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"支点から糸でつるされたおもり\"><line x1=\"150\" y1=\"20\" x2=\"250\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.7\"/><circle cx=\"200\" cy=\"20\" r=\"4\" fill=\"#293941\"/><line x1=\"200\" y1=\"20\" x2=\"230\" y2=\"143\" stroke=\"#293941\" stroke-width=\"1.7\"/><line x1=\"200\" y1=\"20\" x2=\"200\" y2=\"155\" stroke=\"#74818a\" stroke-width=\"1.7\" stroke-dasharray=\"4 3\"/><circle cx=\"230\" cy=\"143\" r=\"11\" fill=\"#e4edf3\" stroke=\"#293941\"/><path d=\"M200 70 A50 50 0 0 0 211.8 68.6\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.5\"/><text x=\"219\" y=\"79\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">θ</text><text x=\"241\" y=\"89\" text-anchor=\"start\" style=\"font-size:14px\" fill=\"#293941\">l = 0.90 m</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "SHM-DAMPED-01",
+    "category": "SHM",
+    "level": "guided",
+    "title": "減衰振動の変位（誘導用）",
+    "equation": "\\begin{gathered}x=Ae^{-\\gamma t}\\cos(\\omega_dt+\\phi)\\\\\\gamma=\\frac{b}{2m},\\quad \\omega_d=\\sqrt{\\frac km-\\gamma^2}\\end{gathered}",
+    "meaning": "速度と逆向きの抵抗があると振幅が時間とともに減少します。",
+    "conditions": "抵抗力−bv、ばねの復元力−kx、かつb²が4mkより小さい振動する場合。この解は入試問題で与えられるものとして扱います。",
+    "units": [
+      {
+        "symbol": "\\(x,A\\)",
+        "meaning": "変位・包絡線の初期振幅",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(\\gamma\\)",
+        "meaning": "減衰率",
+        "unit": "1/s"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "時刻",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(\\omega_d\\)",
+        "meaning": "減衰時の角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(\\phi\\)",
+        "meaning": "初期位相",
+        "unit": "rad"
+      },
+      {
+        "symbol": "\\(b\\)",
+        "meaning": "速度に比例する抵抗の係数",
+        "unit": "kg/s"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(k\\)",
+        "meaning": "ばね定数",
+        "unit": "N/m"
+      }
+    ],
+    "derivation": "運動方程式はma=−kx−bvです。上の変位を時刻で2回微分して代入すれば、指数と三角関数の係数から条件を確かめられます。一般の微分方程式の解法は大学入門です。",
+    "example": "m=1 kg、b=2 kg/s、k=5 N/mなら、\n\\[\\gamma=1\\,\\mathrm{s^{-1}},\\quad\\omega_d=2\\,\\mathrm{rad/s}\\]\n1 s後の包絡線の大きさは初めのe⁻¹≃0.37倍です。",
+    "misuse": "包絡線の大きさと瞬間の変位は異なります。減衰が強すぎる場合は振動しません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "減衰振動の変位（誘導用）を表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "減衰振動で時間がたつと何が減少する？",
+        "answer": "振幅の包絡線が時間とともに減少します。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "例の初期位相を0、Aを1 mとした計算曲線。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"指数包絡線内の減衰振動\"><line x1=\"45\" y1=\"90\" x2=\"370\" y2=\"90\" stroke=\"#195f99\" stroke-width=\"1.7\"/><path d=\"M363 86 L370 90 L363 94\" stroke=\"#195f99\" stroke-width=\"1.7\" fill=\"none\"/><line x1=\"45\" y1=\"162\" x2=\"45\" y2=\"14\" stroke=\"#195f99\" stroke-width=\"1.7\"/><path d=\"M41 21 L45 14 L49 21\" stroke=\"#195f99\" stroke-width=\"1.7\" fill=\"none\"/><path d=\"M45.00 25.00 L48.20 27.75 L51.40 30.76 L54.60 34.00 L57.80 37.42 L61.00 40.98 L64.20 44.65 L67.40 48.38 L70.60 52.14 L73.80 55.91 L77.00 59.64 L80.20 63.33 L83.40 66.93 L86.60 70.44 L89.80 73.82 L93.00 77.07 L96.20 80.17 L99.40 83.11 L102.60 85.87 L105.80 88.46 L109.00 90.85 L112.20 93.06 L115.40 95.07 L118.60 96.89 L121.80 98.52 L125.00 99.95 L128.20 101.20 L131.40 102.27 L134.60 103.16 L137.80 103.88 L141.00 104.44 L144.20 104.84 L147.40 105.10 L150.60 105.22 L153.80 105.22 L157.00 105.10 L160.20 104.88 L163.40 104.55 L166.60 104.14 L169.80 103.66 L173.00 103.10 L176.20 102.49 L179.40 101.83 L182.60 101.12 L185.80 100.39 L189.00 99.64 L192.20 98.86 L195.40 98.08 L198.60 97.30 L201.80 96.52 L205.00 95.75 L208.20 95.00 L211.40 94.26 L214.60 93.55 L217.80 92.87 L221.00 92.21 L224.20 91.59 L227.40 91.01 L230.60 90.46 L233.80 89.95 L237.00 89.48 L240.20 89.05 L243.40 88.67 L246.60 88.32 L249.80 88.01 L253.00 87.74 L256.20 87.51 L259.40 87.31 L262.60 87.15 L265.80 87.03 L269.00 86.93 L272.20 86.87 L275.40 86.84 L278.60 86.83 L281.80 86.85 L285.00 86.89 L288.20 86.95 L291.40 87.04 L294.60 87.13 L297.80 87.24 L301.00 87.37 L304.20 87.50 L307.40 87.65 L310.60 87.80 L313.80 87.95 L317.00 88.11 L320.20 88.28 L323.40 88.44 L326.60 88.60 L329.80 88.76 L333.00 88.92 L336.20 89.07 L339.40 89.22 L342.60 89.37 L345.80 89.50 L349.00 89.63 L352.20 89.76 L355.40 89.87 L358.60 89.98 L361.80 90.08 L365.00 90.17\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M45.00 25.00 L48.20 27.55 L51.40 30.00 L54.60 32.35 L57.80 34.61 L61.00 36.78 L64.20 38.87 L67.40 40.87 L70.60 42.80 L73.80 44.65 L77.00 46.43 L80.20 48.14 L83.40 49.78 L86.60 51.36 L89.80 52.87 L93.00 54.33 L96.20 55.73 L99.40 57.07 L102.60 58.36 L105.80 59.60 L109.00 60.79 L112.20 61.94 L115.40 63.04 L118.60 64.10 L121.80 65.11 L125.00 66.09 L128.20 67.03 L131.40 67.93 L134.60 68.79 L137.80 69.62 L141.00 70.42 L144.20 71.19 L147.40 71.93 L150.60 72.64 L153.80 73.32 L157.00 73.97 L160.20 74.60 L163.40 75.20 L166.60 75.78 L169.80 76.34 L173.00 76.88 L176.20 77.39 L179.40 77.89 L182.60 78.36 L185.80 78.82 L189.00 79.26 L192.20 79.68 L195.40 80.08 L198.60 80.47 L201.80 80.84 L205.00 81.20 L208.20 81.55 L211.40 81.88 L214.60 82.20 L217.80 82.50 L221.00 82.80 L224.20 83.08 L227.40 83.35 L230.60 83.61 L233.80 83.86 L237.00 84.10 L240.20 84.33 L243.40 84.56 L246.60 84.77 L249.80 84.98 L253.00 85.17 L256.20 85.36 L259.40 85.54 L262.60 85.72 L265.80 85.89 L269.00 86.05 L272.20 86.20 L275.40 86.35 L278.60 86.49 L281.80 86.63 L285.00 86.76 L288.20 86.89 L291.40 87.01 L294.60 87.13 L297.80 87.24 L301.00 87.35 L304.20 87.45 L307.40 87.55 L310.60 87.65 L313.80 87.74 L317.00 87.83 L320.20 87.92 L323.40 88.00 L326.60 88.08 L329.80 88.15 L333.00 88.22 L336.20 88.29 L339.40 88.36 L342.60 88.42 L345.80 88.49 L349.00 88.55 L352.20 88.60 L355.40 88.66 L358.60 88.71 L361.80 88.76 L365.00 88.81\" fill=\"none\" stroke=\"#74818a\" stroke-dasharray=\"4 3\" stroke-width=\"2\"/><path d=\"M45.00 155.00 L48.20 152.45 L51.40 150.00 L54.60 147.65 L57.80 145.39 L61.00 143.22 L64.20 141.13 L67.40 139.13 L70.60 137.20 L73.80 135.35 L77.00 133.57 L80.20 131.86 L83.40 130.22 L86.60 128.64 L89.80 127.13 L93.00 125.67 L96.20 124.27 L99.40 122.93 L102.60 121.64 L105.80 120.40 L109.00 119.21 L112.20 118.06 L115.40 116.96 L118.60 115.90 L121.80 114.89 L125.00 113.91 L128.20 112.97 L131.40 112.07 L134.60 111.21 L137.80 110.38 L141.00 109.58 L144.20 108.81 L147.40 108.07 L150.60 107.36 L153.80 106.68 L157.00 106.03 L160.20 105.40 L163.40 104.80 L166.60 104.22 L169.80 103.66 L173.00 103.12 L176.20 102.61 L179.40 102.11 L182.60 101.64 L185.80 101.18 L189.00 100.74 L192.20 100.32 L195.40 99.92 L198.60 99.53 L201.80 99.16 L205.00 98.80 L208.20 98.45 L211.40 98.12 L214.60 97.80 L217.80 97.50 L221.00 97.20 L224.20 96.92 L227.40 96.65 L230.60 96.39 L233.80 96.14 L237.00 95.90 L240.20 95.67 L243.40 95.44 L246.60 95.23 L249.80 95.02 L253.00 94.83 L256.20 94.64 L259.40 94.46 L262.60 94.28 L265.80 94.11 L269.00 93.95 L272.20 93.80 L275.40 93.65 L278.60 93.51 L281.80 93.37 L285.00 93.24 L288.20 93.11 L291.40 92.99 L294.60 92.87 L297.80 92.76 L301.00 92.65 L304.20 92.55 L307.40 92.45 L310.60 92.35 L313.80 92.26 L317.00 92.17 L320.20 92.08 L323.40 92.00 L326.60 91.92 L329.80 91.85 L333.00 91.78 L336.20 91.71 L339.40 91.64 L342.60 91.58 L345.80 91.51 L349.00 91.45 L352.20 91.40 L355.40 91.34 L358.60 91.29 L361.80 91.24 L365.00 91.19\" fill=\"none\" stroke=\"#74818a\" stroke-dasharray=\"4 3\" stroke-width=\"2\"/><text x=\"35\" y=\"29\" text-anchor=\"end\" style=\"font-size:14px\" fill=\"#293941\">1</text><text x=\"35\" y=\"158\" text-anchor=\"end\" style=\"font-size:14px\" fill=\"#293941\">−1</text><text x=\"125\" y=\"106\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">1</text><text x=\"365\" y=\"107\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">4</text><text x=\"350\" y=\"130\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">t (s)</text><text x=\"52\" y=\"14\" text-anchor=\"start\" style=\"font-size:14px\" fill=\"#293941\">x (m)</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "SHM-DRIVEN-01",
+    "category": "SHM",
+    "level": "guided",
+    "title": "強制振動の定常振幅（誘導用）",
+    "equation": "A=\\frac{F_0}{\\sqrt{(k-m\\Omega^2)^2+(b\\Omega)^2}}",
+    "meaning": "周期的な外力を受け続けると、外力と同じ角振動数で定常的に振動します。減衰が弱いと固有角振動数の近くで振幅が大きくなります。",
+    "conditions": "線形ばね、抵抗力−bv、b>0、外力F₀ cos(Ωt)。過渡振動が十分減衰した後。式は問題中で与える誘導用。",
+    "units": [
+      {
+        "symbol": "\\(A\\)",
+        "meaning": "定常振動の振幅",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(F_0\\)",
+        "meaning": "周期的な外力の振幅",
+        "unit": "N"
+      },
+      {
+        "symbol": "\\(k\\)",
+        "meaning": "ばね定数",
+        "unit": "N/m"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(\\Omega\\)",
+        "meaning": "外力の角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(b\\)",
+        "meaning": "速度に比例する抵抗の係数",
+        "unit": "kg/s"
+      }
+    ],
+    "derivation": "定常変位をA cos(Ωt−δ)と置いて運動方程式に代入し、外力と同位相の成分と90°ずれた成分を比較します。\n\\[F_0^2=A^2\\{(k-m\\Omega^2)^2+(b\\Omega)^2\\}\\]",
+    "example": "m=1 kg、k=4 N/m、b=1 kg/s、F₀=2 N、Ω=2 rad/sなら、\n\\[A=2/\\sqrt{0^2+2^2}=1\\,\\mathrm m\\]",
+    "misuse": "抵抗のある系で最大振幅になる角振動数は一般に√(k/m)と厳密には一致しません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "強制振動の定常振幅（誘導用）を表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "強制振動の定常角振動数は何によって決まる？",
+        "answer": "加える周期的な外力の角振動数です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "例の計算曲線。Ω=2 rad/sで振幅1 m。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"外力の角振動数と定常振幅\"><line x1=\"45\" y1=\"145\" x2=\"370\" y2=\"145\" stroke=\"#195f99\" stroke-width=\"1.7\"/><path d=\"M363 141 L370 145 L363 149\" stroke=\"#195f99\" stroke-width=\"1.7\" fill=\"none\"/><line x1=\"45\" y1=\"145\" x2=\"45\" y2=\"12\" stroke=\"#195f99\" stroke-width=\"1.7\"/><path d=\"M41 19 L45 12 L49 19\" stroke=\"#195f99\" stroke-width=\"1.7\" fill=\"none\"/><path d=\"M45.00 95.00 L48.20 94.98 L51.40 94.93 L54.60 94.84 L57.80 94.72 L61.00 94.56 L64.20 94.36 L67.40 94.13 L70.60 93.86 L73.80 93.55 L77.00 93.20 L80.20 92.80 L83.40 92.37 L86.60 91.89 L89.80 91.36 L93.00 90.79 L96.20 90.16 L99.40 89.48 L102.60 88.75 L105.80 87.95 L109.00 87.09 L112.20 86.17 L115.40 85.18 L118.60 84.12 L121.80 82.98 L125.00 81.75 L128.20 80.45 L131.40 79.05 L134.60 77.55 L137.80 75.96 L141.00 74.26 L144.20 72.46 L147.40 70.54 L150.60 68.52 L153.80 66.40 L157.00 64.17 L160.20 61.84 L163.40 59.45 L166.60 57.00 L169.80 54.53 L173.00 52.09 L176.20 49.73 L179.40 47.52 L182.60 45.54 L185.80 43.88 L189.00 42.64 L192.20 41.90 L195.40 41.74 L198.60 42.20 L201.80 43.29 L205.00 45.00 L208.20 47.27 L211.40 50.01 L214.60 53.13 L217.80 56.51 L221.00 60.07 L224.20 63.71 L227.40 67.35 L230.60 70.94 L233.80 74.44 L237.00 77.80 L240.20 81.01 L243.40 84.07 L246.60 86.96 L249.80 89.69 L253.00 92.25 L256.20 94.67 L259.40 96.93 L262.60 99.05 L265.80 101.05 L269.00 102.92 L272.20 104.67 L275.40 106.32 L278.60 107.87 L281.80 109.33 L285.00 110.70 L288.20 111.99 L291.40 113.21 L294.60 114.36 L297.80 115.45 L301.00 116.48 L304.20 117.45 L307.40 118.38 L310.60 119.25 L313.80 120.08 L317.00 120.87 L320.20 121.62 L323.40 122.34 L326.60 123.02 L329.80 123.67 L333.00 124.29 L336.20 124.88 L339.40 125.44 L342.60 125.99 L345.80 126.50 L349.00 127.00 L352.20 127.47 L355.40 127.93 L358.60 128.37 L361.80 128.79 L365.00 129.19\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><circle cx=\"205\" cy=\"45\" r=\"4\" fill=\"#293941\"/><line x1=\"205\" y1=\"45\" x2=\"205\" y2=\"145\" stroke=\"#74818a\" stroke-width=\"1.7\" stroke-dasharray=\"4 3\"/><line x1=\"45\" y1=\"45\" x2=\"205\" y2=\"45\" stroke=\"#74818a\" stroke-width=\"1.7\" stroke-dasharray=\"4 3\"/><text x=\"35\" y=\"50\" text-anchor=\"end\" style=\"font-size:14px\" fill=\"#293941\">1</text><text x=\"205\" y=\"162\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">2</text><text x=\"365\" y=\"162\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">4</text><text x=\"55\" y=\"14\" text-anchor=\"start\" style=\"font-size:14px\" fill=\"#293941\">A (m)</text><text x=\"350\" y=\"177\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">Ω (rad/s)</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "SHM-COUPLED-01",
+    "category": "SHM",
+    "level": "guided",
+    "title": "対称な二質点の連成振動（誘導用）",
+    "equation": "\\begin{gathered}\\omega_{\\mathrm{same}}=\\sqrt{\\frac km}\\\\\\omega_{\\mathrm{opposite}}=\\sqrt{\\frac{k+2k_c}{m}}\\end{gathered}",
+    "meaning": "同じ質量の二質点をばねで結ぶと、同じ向きに動く振動と逆向きに動く振動が異なる周期を持ちます。",
+    "conditions": "外側のばねが同じk、中央がk_c、各質量m、摩擦なし、ばね質量なし。二つの変位は各つり合い位置から同じ向きに測る。",
+    "units": [
+      {
+        "symbol": "\\(\\omega_{\\mathrm{same}},\\omega_{\\mathrm{opposite}}\\)",
+        "meaning": "同位相・逆位相の角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "各質点の質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(k\\)",
+        "meaning": "外側の各ばねのばね定数",
+        "unit": "N/m"
+      },
+      {
+        "symbol": "\\(k_c\\)",
+        "meaning": "中央のばねのばね定数",
+        "unit": "N/m"
+      }
+    ],
+    "derivation": "同位相でx₁=x₂なら中央ばねは伸縮せず、質点1の合力は−kx₁です。逆位相でx₂=−x₁なら中央ばねの伸びはx₂−x₁=−2x₁なので、\n\\[F_1=-kx_1-2k_cx_1\\]\n単振動の角振動数が得られます。",
+    "example": "m=1 kg、k=4 N/m、k_c=6 N/mなら、\n\\[\\omega_{\\mathrm{same}}=2\\,\\mathrm{rad/s}\\]\n\\[\\omega_{\\mathrm{opposite}}=4\\,\\mathrm{rad/s}\\]",
+    "misuse": "一般の初期条件で二質点が常に同位相または逆位相になるわけではありません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "対称な二質点の連成振動（誘導用）を表す式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "同位相の振動で中央ばねが伸縮しないのはなぜ？",
+        "answer": "二つの質点が同じ向きに同じ変位だけ動くため、質点間の距離が変わらないからです。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "模式図。上は同位相、下は逆位相の変位方向。ばねの接触点と床面を明示。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 175\" role=\"img\" aria-label=\"両端固定の三ばねと二質点\"><line x1=\"25\" y1=\"20\" x2=\"25\" y2=\"80\" stroke=\"#293941\" stroke-width=\"1.7\"/><line x1=\"375\" y1=\"20\" x2=\"375\" y2=\"80\" stroke=\"#293941\" stroke-width=\"1.7\"/><line x1=\"25\" y1=\"80\" x2=\"375\" y2=\"80\" stroke=\"#293941\" stroke-width=\"1.7\"/><path d=\"M25 60 L32.69230769230769 54 L40.38461538461539 66 L48.07692307692308 54 L55.769230769230774 66 L63.46153846153846 54 L71.15384615384616 66 L78.84615384615384 54 L86.53846153846155 66 L94.23076923076923 54 L101.92307692307692 66 L109.61538461538461 54 L117.3076923076923 66 L125 60\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.7\"/><rect x=\"125\" y=\"42\" width=\"45\" height=\"38\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"1.5\"/><path d=\"M170 60 L174.6153846153846 54 L179.23076923076923 66 L183.84615384615384 54 L188.46153846153845 66 L193.07692307692307 54 L197.69230769230768 66 L202.30769230769232 54 L206.9230769230769 66 L211.53846153846155 54 L216.15384615384616 66 L220.76923076923077 54 L225.3846153846154 66 L230 60\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.7\"/><rect x=\"230\" y=\"42\" width=\"45\" height=\"38\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"1.5\"/><path d=\"M275 60 L282.6923076923077 54 L290.38461538461536 66 L298.0769230769231 54 L305.7692307692308 66 L313.46153846153845 54 L321.15384615384613 66 L328.84615384615387 54 L336.53846153846155 66 L344.2307692307692 54 L351.9230769230769 66 L359.61538461538464 54 L367.3076923076923 66 L375 60\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.7\"/><line x1=\"147\" y1=\"33\" x2=\"181\" y2=\"33\" stroke=\"#195f99\" stroke-width=\"1.7\"/><path d=\"M174 29 L181 33 L174 37\" stroke=\"#195f99\" stroke-width=\"1.7\" fill=\"none\"/><line x1=\"252\" y1=\"33\" x2=\"286\" y2=\"33\" stroke=\"#195f99\" stroke-width=\"1.7\"/><path d=\"M279 29 L286 33 L279 37\" stroke=\"#195f99\" stroke-width=\"1.7\" fill=\"none\"/><text x=\"200\" y=\"14\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">同位相</text><line x1=\"25\" y1=\"102\" x2=\"25\" y2=\"162\" stroke=\"#293941\" stroke-width=\"1.7\"/><line x1=\"375\" y1=\"102\" x2=\"375\" y2=\"162\" stroke=\"#293941\" stroke-width=\"1.7\"/><line x1=\"25\" y1=\"162\" x2=\"375\" y2=\"162\" stroke=\"#293941\" stroke-width=\"1.7\"/><path d=\"M25 142 L32.69230769230769 136 L40.38461538461539 148 L48.07692307692308 136 L55.769230769230774 148 L63.46153846153846 136 L71.15384615384616 148 L78.84615384615384 136 L86.53846153846155 148 L94.23076923076923 136 L101.92307692307692 148 L109.61538461538461 136 L117.3076923076923 148 L125 142\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.7\"/><rect x=\"125\" y=\"124\" width=\"45\" height=\"38\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"1.5\"/><path d=\"M170 142 L174.6153846153846 136 L179.23076923076923 148 L183.84615384615384 136 L188.46153846153845 148 L193.07692307692307 136 L197.69230769230768 148 L202.30769230769232 136 L206.9230769230769 148 L211.53846153846155 136 L216.15384615384616 148 L220.76923076923077 136 L225.3846153846154 148 L230 142\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.7\"/><rect x=\"230\" y=\"124\" width=\"45\" height=\"38\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"1.5\"/><path d=\"M275 142 L282.6923076923077 136 L290.38461538461536 148 L298.0769230769231 136 L305.7692307692308 148 L313.46153846153845 136 L321.15384615384613 148 L328.84615384615387 136 L336.53846153846155 148 L344.2307692307692 136 L351.9230769230769 148 L359.61538461538464 136 L367.3076923076923 148 L375 142\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.7\"/><line x1=\"147\" y1=\"115\" x2=\"181\" y2=\"115\" stroke=\"#195f99\" stroke-width=\"1.7\"/><path d=\"M174 111 L181 115 L174 119\" stroke=\"#195f99\" stroke-width=\"1.7\" fill=\"none\"/><line x1=\"252\" y1=\"115\" x2=\"218\" y2=\"115\" stroke=\"#195f99\" stroke-width=\"1.7\"/><path d=\"M225 119 L218 115 L225 111\" stroke=\"#195f99\" stroke-width=\"1.7\" fill=\"none\"/><text x=\"200\" y=\"96\" text-anchor=\"middle\" style=\"font-size:14px\" fill=\"#293941\">逆位相</text></svg>"
+      }
+    ]
+  }
+]
