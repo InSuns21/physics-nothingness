@@ -6,7 +6,12 @@ const qa=(root,s)=>Array.from(root.querySelectorAll(s));
 const byId=id=>document.getElementById(id);
 const players=[];
 const toc=q(document,'.toc');
-if(toc && matchMedia('(max-width: 800px)').matches) toc.open=false;
+const narrowLayout=matchMedia('(width < 768px)');
+if(toc){
+  const syncToc=()=>{toc.open=!narrowLayout.matches;};
+  syncToc();
+  narrowLayout.addEventListener('change',syncToc);
+}
 function revealAnchor(hash){
   let id;
   try{id=decodeURIComponent(hash.slice(1));}catch{return;}
@@ -21,7 +26,7 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
   if(a){
     revealAnchor(a.hash);
-    if(toc&&a.closest('.toc')&&document.body.classList.contains('formula-page')&&matchMedia('(max-width: 800px)').matches)toc.open=false;
+    if(toc&&a.closest('.toc')&&narrowLayout.matches)toc.open=false;
   }
 });
 window.addEventListener('hashchange',()=>revealAnchor(location.hash));
