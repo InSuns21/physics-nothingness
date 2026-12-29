@@ -23,3 +23,14 @@ test('sliding: momentum, energy, contact and continuity',()=>{
   const graphic=slidingGraphic(p,1);
   assert.match(graphic,/data-slide-load/);assert.match(graphic,/>2\.0<\/text>/);assert.match(graphic,/stroke-dasharray="9 4"/);
 });
+
+test('sliding: initial and animated diagrams distinguish the friction interface from the floor',()=>{
+  const svg=data.find(x=>x.id==='MEC-009').diagram.svg;
+  assert.match(svg,/M12 133H428/);assert.doesNotMatch(svg,/M20 140|#98a2ab/);
+  assert.match(svg,/M90 90L107 75/);assert.match(svg,/摩擦あり/);assert.match(svg,/水平抵抗なし/);
+  for(const t of [0,p.ts,p.duration]){
+    const g=slidingGeometry(p,t),svg=slidingGraphic(p,t),n=x=>x.toFixed(3);
+    assert.ok(svg.includes('M'+n(g.load+g.loadW)+' '+g.deckY+'L'+n(g.load+g.loadW+10)+' 47'));
+    assert.match(svg,/摩擦あり/);assert.match(svg,/水平抵抗なし/);
+  }
+});
