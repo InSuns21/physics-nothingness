@@ -77,6 +77,8 @@ const releaseTarget=problems.find(p=>p.id==='MEC-004');
 if(scope?.problems?.includes('MEC-004')&&releaseTarget&&!problemTargets.includes(releaseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(releaseTarget);}
 const balanceTarget=problems.find(p=>p.id==='EM-013');
 if(scope?.problems?.includes('EM-013')&&balanceTarget&&!problemTargets.includes(balanceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(balanceTarget);}
+const orbitTarget=problems.find(p=>p.id==='MEC-003');
+if(scope?.problems?.includes('MEC-003')&&orbitTarget&&!problemTargets.includes(orbitTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(orbitTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -204,6 +206,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       await player.locator('[data-ratio]').selectOption('1.2');await expect(out).toContainText('未補正質量 = 0.075 kg');await expect(out).toContainText('補正質量 = 0.090 kg');
       await player.screenshot({path:info.outputPath('balance-'+width+'.png')});
       await player.locator('[data-mode]').selectOption('velocity');await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-003'){
+      const player=page.locator('[data-animation-kind="orbit-shift"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),trial=player.locator('[data-orbit-trial]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await trial.selectOption({index:0});await slider.fill('0.5');await expect(out).toContainText('24.00 × 10⁶ m');await expect(out).toContainText('3.46 km/s');
+        await trial.selectOption({index:1});await slider.fill('0.5');await expect(out).toContainText('6.00 × 10⁶ m');await expect(out).toContainText('9.80 km/s');
+        await trial.selectOption({index:2});await slider.fill('0.5');await expect(out).toContainText('18.00 × 10⁶ m');await player.screenshot({path:info.outputPath('orbit-'+width+'.png')});
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }

@@ -1,0 +1,131 @@
+{
+  "id": "MEC-003",
+  "title": "人工衛星を円軌道から少しずらすおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "万有引力",
+    "円運動",
+    "保存則",
+    "数値計算",
+    "場合分け"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-CIRCULAR-01",
+    "MEC-GRAVITY-01",
+    "MEC-ESCAPE-01",
+    "MEC-KEPLER-01"
+  ],
+  "prerequisites": [
+    "万有引力と円運動",
+    "力学的エネルギー保存",
+    "ケプラーの第2・第3法則"
+  ],
+  "assumptions": [
+    "球対称な惑星の外部でのみ運動を考え、惑星中心を固定する。空気抵抗や他天体の引力は無視する。",
+    "推力が働く時間は十分短く、速度変更前後で位置は変わらない。速度変更後は万有引力だけが働く。"
+  ],
+  "problem": "<p>あるおじさんは、半径 \\(R=5.0\\times10^6\\,\\mathrm m\\) の架空の球対称な惑星をまわる人工衛星について考えた。惑星の質量を \\(M\\)、万有引力定数を \\(G\\) とし、\\(\\mu=GM=4.32\\times10^{14}\\,\\mathrm{m^3/s^2}\\) とする。衛星の質量は惑星に比べて十分小さい。</p><p>はじめ衛星は惑星中心 O からの距離 \\(r_0=1.20\\times10^7\\,\\mathrm m\\) の円軌道を速さ \\(v_c\\) で運動している。円軌道上の点 P で短時間だけ推力を加え、速度の方向を変えずに速さを \\(v_0\\) に変える。以後は推力を加えない。\\(q=(v_0/v_c)^2\\) とおく。</p><p>万有引力のもとで衛星の軌道が楕円になるとき、中心 O は楕円の一つの焦点であり、O に最も近い点（近点）と最も遠い点（遠点）では速度が動径に垂直になる。近点と遠点の中心距離を \\(r_p,r_a\\) とすると、長半径（楕円の長い半軸）は \\(a=(r_p+r_a)/2\\) であり、周期の二乗は \\(a^3\\) に比例する。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 250\" role=\"img\" aria-label=\"惑星中心O、初期円軌道、点Pの接線速度。\"><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><circle cx=\"185\" cy=\"125\" r=\"94\" stroke=\"#64748b\" stroke-width=\"2\" stroke-dasharray=\"6 4\" fill=\"none\"/><circle cx=\"185\" cy=\"125\" r=\"39.17\" fill=\"#dce8d9\" stroke=\"#45684a\" stroke-width=\"2\"/><circle cx=\"185\" cy=\"125\" r=\"3\" fill=\"#334155\"/><text x=\"173\" y=\"143\">O</text><path d=\"M185 125H279\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"232\" y=\"115\" text-anchor=\"middle\">r₀</text><rect x=\"272\" y=\"118\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#195f99\"/><text x=\"292\" y=\"142\">P</text><path d=\"M279 117V57l-6 10m6-10 6 10\" stroke=\"#195f99\" stroke-width=\"3\" fill=\"none\"/><text x=\"291\" y=\"62\">接線方向</text><text x=\"185\" y=\"236\" text-anchor=\"middle\">推力は短時間だけ作用する</text></g></svg>",
+    "caption": "図1　速度変更直前の円軌道。推力を加える位置 P と接線方向を示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "円軌道の速さ \\(v_c\\) と衛星の単位質量あたりの力学的エネルギーを求めよ。速度変更直後の単位質量あたりの力学的エネルギー \\(\\varepsilon\\) を \\(q,\\mu,r_0\\) で表せ。エネルギーが負となる \\(q>0\\) の範囲を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "\\(0<q<2,\\ q\\ne1\\) とし、惑星外部で楕円軌道が実現するものとする。P とは反対側にあるもう一つの転回点の中心距離を \\(r_1\\)、その速さを \\(v_1\\) とする。ケプラーの第2法則と力学的エネルギー保存から \\(r_1/r_0\\) を \\(q\\) の式で表せ。P が近点または遠点になる条件も述べよ。"
+    },
+    {
+      "id": 3,
+      "html": "試行 A では \\(q=4/3\\)、試行 B では \\(q=2/3\\) とする。それぞれ \\(r_1,v_1\\) を求め、惑星表面と衝突しないことを確認せよ。元の円軌道の周期を \\(T_0\\) として、それぞれの周期の比 \\(T/T_0\\) を求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "別の試行 C では P から中心距離 \\(1.50r_0\\) の遠点へ移りたい。必要な \\(q,v_0\\) を求めよ。遠点で再び接線方向に短時間の推力を加え、その距離の円軌道に移すために必要な速さの増加量を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 250\" role=\"img\" aria-label=\"速度変更終了後、衛星には中心向きの万有引力だけが働く。\"><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><circle cx=\"85\" cy=\"125\" r=\"35\" fill=\"#dce8d9\" stroke=\"#45684a\"/><text x=\"85\" y=\"130\" text-anchor=\"middle\">O</text><rect x=\"320\" y=\"116\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#195f99\"/><path d=\"M316 125H190l11-7m-11 7 11 7\" stroke=\"#a64b21\" stroke-width=\"3\" fill=\"none\"/><text x=\"250\" y=\"109\" text-anchor=\"middle\">GMm/r²</text><path d=\"M329 110V42l-6 10m6-10 6 10\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"341\" y=\"51\">速度</text><text x=\"220\" y=\"225\" text-anchor=\"middle\">橙：力　青：速度（転回点の例）</text></g></svg><figcaption>図2　推力を加え終えた後の力。転回点では速度と万有引力が垂直。</figcaption></figure><p>円運動では万有引力が向心力となるので</p>\\[\\frac{mv_c^2}{r_0}=\\frac{GMm}{r_0^2},\\qquad v_c=\\sqrt{\\frac{\\mu}{r_0}}\\]\\[v_c=\\sqrt{3.60\\times10^7}=6.00\\times10^3\\,\\mathrm{m/s}\\]<p>無限遠を位置エネルギーの基準に取ると、単位質量あたりの力学的エネルギーは</p>\\[\\varepsilon_c=\\frac{v_c^2}{2}-\\frac{\\mu}{r_0}=-\\frac{\\mu}{2r_0}=-1.80\\times10^7\\,\\mathrm{J/kg}\\]<p>速度変更直後からは万有引力だけが働くため、エネルギーは一定です。\\(v_0^2=q\\mu/r_0\\) を代入すると</p>\\[\\varepsilon=\\frac{v_0^2}{2}-\\frac{\\mu}{r_0}=\\frac{\\mu}{r_0}\\left(\\frac q2-1\\right)\\]<p>\\(0<q<2\\) で負となります。ただし、エネルギーが負でも惑星に衝突する場合があるので、軌道が表面より外にあるか別に調べます。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>二つの転回点では速度が動径に垂直です。面積速度一定より</p>\\[\\frac12r_0v_0=\\frac12r_1v_1,\\qquad v_1=\\frac{r_0}{r_1}v_0\\]<p>また、力学的エネルギー保存より</p>\\[\\frac{v_0^2}{2}-\\frac{\\mu}{r_0}=\\frac{v_1^2}{2}-\\frac{\\mu}{r_1}\\]<p>\\(x=r_1/r_0>0\\) とおき、\\(\\mu/r_0\\) で割ると</p>\\[\\frac q2-1=\\frac{q}{2x^2}-\\frac1x\\]\\[(q-2)x^2+2x-q=0\\]\\[(x-1)\\{(q-2)x+q\\}=0\\]<p>最初の根は P 自身です。\\(q\\ne1\\) のもう一つの根を取ると</p>\\[\\boxed{\\frac{r_1}{r_0}=\\frac{q}{2-q}}\\]<p>\\(1<q<2\\) なら \\(r_1>r_0\\) なので P が近点、\\(0<q<1\\) なら \\(r_1<r_0\\) なので P が遠点です。\\(q=1\\) の極限では二つの根が一致し、円軌道になります。\\(q\\) が2に近づくと遠点は無限に遠ざかります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>試行 A では</p>\\[r_1=\\frac{4/3}{2-4/3}r_0=2r_0=2.40\\times10^7\\,\\mathrm m\\]\\[v_1=\\frac{v_0}{2}=\\frac{6.00}{2}\\sqrt{\\frac43}=3.46\\,\\mathrm{km/s}\\]<p>試行 B では</p>\\[r_1=\\frac{2/3}{2-2/3}r_0=\\frac12r_0=6.00\\times10^6\\,\\mathrm m\\]\\[v_1=2v_0=12.0\\sqrt{\\frac23}=9.80\\,\\mathrm{km/s}\\]<p>最小中心距離は A で \\(r_0\\)、B で \\(r_0/2\\) なので、いずれも惑星半径 \\(5.0\\times10^6\\,\\mathrm m\\) より大きく、理想化した条件では衝突しません。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 250\" role=\"img\" aria-label=\"同じ位置Pから始まる二楕円。AはPが近点、BはPが遠点。惑星中心Oは共通の焦点。\"><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><ellipse cx=\"174\" cy=\"125\" rx=\"108\" ry=\"101.82\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><ellipse cx=\"228\" cy=\"125\" rx=\"54\" ry=\"50.91\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"210\" cy=\"125\" r=\"30\" fill=\"#dce8d9\" stroke=\"#45684a\"/><circle cx=\"210\" cy=\"125\" r=\"3\" fill=\"#334155\"/><text x=\"210\" y=\"131\" text-anchor=\"middle\">O</text><circle cx=\"282\" cy=\"125\" r=\"4\" fill=\"#334155\"/><text x=\"294\" y=\"130\">P</text><circle cx=\"66\" cy=\"125\" r=\"4\" fill=\"#195f99\"/><text x=\"72\" y=\"111\">A遠点</text><circle cx=\"174\" cy=\"125\" r=\"4\" fill=\"#a64b21\"/><text x=\"164\" y=\"113\" text-anchor=\"end\">B近点</text><text x=\"174\" y=\"17\" text-anchor=\"middle\" fill=\"#195f99\">青 A</text><text x=\"228\" y=\"66\" text-anchor=\"middle\" fill=\"#a64b21\">橙 B</text><text x=\"220\" y=\"241\" text-anchor=\"middle\">共通の縮尺、地表半径を含む</text></g></svg><figcaption>図3　AとBの楕円軌道。Pは共通だが反対側の転回点が異なる。</figcaption></figure><p>長半径は A が \\(1.5r_0\\)、B が \\(0.75r_0\\) です。円軌道の長半径は \\(r_0\\) なのでケプラーの第3法則から</p>\\[\\frac{T_A}{T_0}=(1.5)^{3/2}\\simeq1.84,\\qquad \\frac{T_B}{T_0}=(0.75)^{3/2}\\simeq0.650\\]<p>同じ場所での速度変更でも、軌道の大きさと周期は逆方向に変わります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>遠点の中心距離を \\(1.50r_0\\) とするには</p>\\[\\frac{q}{2-q}=1.50,\\qquad q=1.20\\]\\[v_0=v_c\\sqrt{1.20}=6.57\\,\\mathrm{km/s}\\]<p>遠点に達したときは面積速度一定から</p>\\[v_1=\\frac{6.00\\sqrt{1.20}}{1.50}=4.38\\,\\mathrm{km/s}\\]<p>一方、中心距離 \\(1.50r_0\\) での円軌道の速さは</p>\\[v_c'=\\sqrt{\\frac{\\mu}{1.50r_0}}=\\frac{6.00}{\\sqrt{1.50}}=4.90\\,\\mathrm{km/s}\\]<p>したがって遠点で必要な速さの増加量は</p>\\[\\Delta v=v_c'-v_1=0.52\\,\\mathrm{km/s}\\]<p>遠点ではもとの楕円軌道の速度と円軌道の速度がともに動径に垂直です。速度の向きを変えずに速さを増やせば新しい円軌道になります。</p>"
+    }
+  ],
+  "numericalResult": "\\(v_c=6.00\\,\\mathrm{km/s}\\)。A: \\(r_1=2.40\\times10^7\\,\\mathrm m,\\ v_1=3.46\\,\\mathrm{km/s},\\ T/T_0\\simeq1.84\\)。B: \\(r_1=6.00\\times10^6\\,\\mathrm m,\\ v_1=9.80\\,\\mathrm{km/s},\\ T/T_0\\simeq0.650\\)。C: \\(q=1.20,\\ v_0=6.57\\,\\mathrm{km/s},\\ \\Delta v=0.52\\,\\mathrm{km/s}\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      1,
+      3,
+      4
+    ],
+    "qualitative": [
+      2,
+      3
+    ]
+  },
+  "animation": {
+    "kind": "orbit-shift",
+    "afterQuestion": 4,
+    "params": {
+      "mu": 432000000000000,
+      "r0": 12000000,
+      "R": 5000000,
+      "ratios": [
+        1.3333333333333333,
+        0.6666666666666666,
+        1.2
+      ],
+      "duration": 8
+    },
+    "caption": "図4　同じ縮尺での惑星と楕円軌道、単位質量あたりのエネルギーの時間変化。再生時間は各軌道の1周期を同じ長さに縮めている。",
+    "learningGoal": "速度変更の方向で近点・遠点が入れ替わること、力学的エネルギーが保存されること、周期内で速度が一定でないことを確かめる。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは衛星を目的地へ運びたいわけではなく、円軌道上の一点で速度を変えた場合に反対側の距離がどれだけ変わるかを調べていました。</p><p>宇宙機の実際の軌道変更では、この性質が重要です。例えば二つの同一平面の円軌道を楕円で結ぶと、最初の接線方向の速度変更で移行軌道に入り、反対側で速度を調整して新しい円軌道に入れます。本問はその原理を理想化しています。実際には推力の継続時間、惑星の形、他天体の重力なども考慮します。</p>"
+  },
+  "sources": [
+    {
+      "title": "京都大学2023年度物理 I（第三者掲載PDF）",
+      "url": "https://bouseijuku.sakura.ne.jp/2023kyoto-buturi-mondai.pdf",
+      "scope": "2026-12-29に冊子1〜3頁の本文と図を確認。面積速度とエネルギーという一般原理のみ着想。元問の有効ポテンシャル・半径方向の摂動・近似誘導は不使用。公式原本未確認。"
+    },
+    {
+      "title": "NASA Science, Basics of Space Flight, Chapter 3: Gravity & Mechanics",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-4/",
+      "scope": "楕円軌道・軌道上での速度変更の原理。"
+    },
+    {
+      "title": "NASA Science, Basics of Space Flight, Chapter 5: Planetary Orbits",
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter5-1/",
+      "scope": "近点・遠点・楕円の軌道要素。"
+    }
+  ],
+  "rightsReview": "一般法則のみ参照。架空惑星・接線方向の速度変更・二試行の比較・移行軌道の計算と図・解答を独自制作。原問の文章・図・設問構成は転載・翻案しない。公式原本と個別利用条件未確認。",
+  "verification": "高校生役・教員役の自己試解、式の因数分解・別経路のエネルギー再代入・数値・単位・衝突条件・円軌道極限を確認。軌道と面積速度・エネルギーの単体検証、限定ブラウザ検査を追加。独立した人間・別エージェントの試解と手元目視は未実施。"
+}
