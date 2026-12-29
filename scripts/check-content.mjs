@@ -1,3 +1,4 @@
+import {reversalParams} from '../src/physics/electric-reversal.mjs';
 import {diffractionParams} from '../src/physics/electron-diffraction.mjs';
 import {slidingParams} from '../src/physics/sliding-load.mjs';
 import {cartParams} from '../src/physics/immersed-cart.mjs';
@@ -22,3 +23,5 @@ console.log('PASS: problem/formula schema and reciprocal links');
 console.log(JSON.stringify(formatStats(problems),null,2));
 
 for(const p of problems)if(p.animation.kind==='electron-diffraction')diffractionParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='electric-reversal')reversalParams(p.animation.params);

@@ -4182,7 +4182,9 @@
     "derivation": "クーロン力の大きさを試験電荷の大きさで割ると、点電荷の電場が求まります。電場の向きは正電荷から外向き、負電荷へ内向きです。",
     "example": "\\(Q=+4.0\\,\\mu\\mathrm C\\)、\\(r=0.60\\,\\mathrm m\\) の点では\n\\[\\begin{gathered}E=9.0\\times10^9\\frac{4.0\\times10^{-6}}{0.60^2}\\\\ E=1.0\\times10^5\\,\\mathrm{N/C}\\end{gathered}\\]\n\\(-2.0\\,\\mu\\mathrm C\\) には中心向きに \\(0.20\\,\\mathrm N\\) の力が働きます。",
     "misuse": "負電荷の受ける力は電場と逆向きです。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-003"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -4292,7 +4294,9 @@
     "derivation": "正電荷をAからBへ移すと電場は \\(qEd\\) の仕事をします。位置エネルギーの減少 \\(q(V_A-V_B)\\) と等しいので、電位差は \\(Ed\\) です。",
     "example": "\\(E=2.0\\times10^3\\,\\mathrm{V/m}\\)、\\(d=0.040\\,\\mathrm m\\) なら\n\\[V_A-V_B=2.0\\times10^3\\cdot0.040=80\\,\\mathrm V\\]",
     "misuse": "斜めに移動したときは電場方向の距離を用います。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-003"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -5990,7 +5994,8 @@
     "misuse": "加速度が変わる運動にそのまま使いません。変位と道のりも区別します。",
     "relatedProblemIds": [
       "MEC-001",
-      "MEC-009"
+      "MEC-009",
+      "EM-003"
     ],
     "cards": [
       {
