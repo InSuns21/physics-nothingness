@@ -59,6 +59,8 @@ const xrayTarget=problems.find(p=>p.id==='ATM-002');
 if(scope?.problems?.includes('ATM-002')&&xrayTarget&&!problemTargets.includes(xrayTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(xrayTarget);}
 const wedgeTarget=problems.find(p=>p.id==='OPT-007');
 if(scope?.problems?.includes('OPT-007')&&wedgeTarget&&!problemTargets.includes(wedgeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(wedgeTarget);}
+const gratingTarget=problems.find(p=>p.id==='OPT-010');
+if(scope?.problems?.includes('OPT-010')&&gratingTarget&&!problemTargets.includes(gratingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(gratingTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -346,6 +348,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
         await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});
       }
+    }
+    if(p.id==='OPT-010'){
+      const player=page.locator('[data-animation-kind="grating-screen"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('11 か所');
+        await expect(player.locator('[data-mixed="true"]')).toHaveCount(3);
+        await slider.fill('0.3');await expect(out).toContainText('13 か所');
+        await player.screenshot({path:info.outputPath('grating-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeLessThan(.6);await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='OPT-007'){
       const player=page.locator('[data-animation-kind="wedge-fringes"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
