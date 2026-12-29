@@ -87,7 +87,8 @@
       "Q-MEC-006",
       "Q-MEC-007",
       "Q-MEC-008",
-      "Q-MEC-009"
+      "Q-MEC-009",
+      "Q-MEC-010"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -111,7 +112,8 @@
       "FORM-THM",
       "Q-THM-001",
       "Q-THM-002",
-      "Q-THM-003"
+      "Q-THM-003",
+      "Q-THM-004"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -157,7 +159,9 @@
       "Q-EM-007",
       "Q-EM-008",
       "Q-EM-009",
-      "Q-EM-010"
+      "Q-EM-010",
+      "Q-EM-011",
+      "Q-EM-012"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -169,7 +173,8 @@
     "dependencies": [
       "FORM-ATM",
       "Q-ATM-001",
-      "Q-ATM-002"
+      "Q-ATM-002",
+      "Q-ATM-003"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -735,7 +740,8 @@
       "EX-ENG-08",
       "EX-ENG-09",
       "REF-ENG-NATIONAL",
-      "EX-ENG-10"
+      "EX-ENG-10",
+      "EX-ENG-11"
     ],
     "detail": "機械工学の独立問題群、共通数学への導線、原典・重複・網羅性監査。通常編とは別集計。 全国大学の調査結果と未確認範囲・追加候補の反映状況も監査。"
   },
@@ -761,7 +767,7 @@
     "id": "REF-ENG-FLUID",
     "kind": "research",
     "title": "全国大学の流体力学・流体工学・水理学・連続体力学公開教材調査",
-    "asset": "番外編 REF-ENG-FLUID（具体パスはclaim時に確定）",
+    "asset": "docs/audits/REF-ENG-FLUID.md",
     "dependencies": [],
     "detail": "虚無流体力学編の原典調査・科目網羅性・独自作問候補と必要数学の差分監査。"
   },
@@ -784,15 +790,23 @@
     "asset": "番外編 EX-FLUID（具体パスはclaim時に確定）",
     "dependencies": [
       "REF-ENG-FLUID",
-      "EX-FORM-FLUID"
+      "EX-FORM-FLUID",
+      "EX-FLUID-01",
+      "EX-FLUID-02",
+      "EX-FLUID-03",
+      "EX-FLUID-04",
+      "EX-FLUID-05",
+      "EX-FLUID-06",
+      "EX-FLUID-07",
+      "EX-FLUID-08"
     ],
-    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
+    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。 独立8題を登録済み。"
   },
   {
     "id": "REF-ENG-CTRL",
     "kind": "research",
     "title": "全国大学の古典制御・現代制御・システム制御・計測制御公開教材調査",
-    "asset": "番外編 REF-ENG-CTRL（具体パスはclaim時に確定）",
+    "asset": "docs/audits/REF-ENG-CTRL.md、docs/engineering-university-pool.md、EX-CTRL-01〜07の計画",
     "dependencies": [],
     "detail": "虚無制御工学編の原典調査・科目網羅性・独自作問候補と必要数学の差分監査。"
   },
@@ -816,9 +830,17 @@
       "REF-ENG-CTRL",
       "EX-FORM-CTRL",
       "EX-ENG-03",
-      "EX-ENG-09"
+      "EX-ENG-09",
+      "EX-CTRL-01",
+      "EX-CTRL-02",
+      "EX-CTRL-03",
+      "EX-CTRL-04",
+      "EX-CTRL-05",
+      "EX-CTRL-06",
+      "EX-CTRL-07",
+      "EX-ENG-01"
     ],
-    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
+    "detail": "制御工学の正式子計画7件と既存機械力学3題の再利用。全子計画・数学前提・通常編との分離・公開品質を監査する。"
   },
   {
     "id": "REF-ENG-THERMO",
@@ -847,7 +869,15 @@
     "asset": "番外編 EX-THERMO（具体パスはclaim時に確定）",
     "dependencies": [
       "REF-ENG-THERMO",
-      "EX-FORM-THERMO"
+      "EX-FORM-THERMO",
+      "EX-THERMO-01",
+      "EX-THERMO-02",
+      "EX-THERMO-03",
+      "EX-THERMO-04",
+      "EX-THERMO-05",
+      "EX-THERMO-06",
+      "EX-THERMO-07",
+      "EX-THERMO-08"
     ],
     "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
   },
@@ -855,7 +885,7 @@
     "id": "REF-ENG-MAT",
     "kind": "research",
     "title": "全国大学の材料力学・固体力学・材料科学・金属材料・結晶・強度公開教材調査",
-    "asset": "番外編 REF-ENG-MAT（具体パスはclaim時に確定）",
+    "asset": "docs/audits/REF-ENG-MAT.md、EX-MAT-01〜08の設計・台帳",
     "dependencies": [],
     "detail": "虚無材料工学編の原典調査・科目網羅性・独自作問候補と必要数学の差分監査。"
   },
@@ -878,9 +908,17 @@
     "asset": "番外編 EX-MAT（具体パスはclaim時に確定）",
     "dependencies": [
       "REF-ENG-MAT",
-      "EX-FORM-MAT"
+      "EX-FORM-MAT",
+      "EX-MAT-01",
+      "EX-MAT-02",
+      "EX-MAT-03",
+      "EX-MAT-04",
+      "EX-MAT-05",
+      "EX-MAT-06",
+      "EX-MAT-07",
+      "EX-MAT-08"
     ],
-    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
+    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。 初回8題（EX-MAT-01〜08）を個別登録。"
   },
   {
     "id": "REV-CI-SPEED",
@@ -1075,5 +1113,425 @@
       "REV-FLASHCARD-QA"
     ],
     "detail": "開閉ボタンを解答欄より前に配置し、開閉前後の実座標を回帰検査する。"
+  },
+  {
+    "id": "Q-THM-004",
+    "kind": "problem",
+    "title": "温度の違う二容器の液滴を消すおじさん",
+    "asset": "content/problems.json THM-004、熱力学アニメーション、数値検査、docs/audits/THM-004.md",
+    "dependencies": [
+      "FORM-THM",
+      "REF-ISCT"
+    ],
+    "detail": "温度を外部制御した二つの剛体容器の飽和蒸気圧・理想気体・物質量保存。液滴消失の境界、圧力の区分式、連続性・グラフ。原典の再現・翻案ではない。"
+  },
+  {
+    "id": "Q-ATM-003",
+    "kind": "problem",
+    "title": "電子波の回折角から見えない電圧を測るおばさん",
+    "asset": "独自演習 ATM-003（設定図・解説・アニメーション・検証）",
+    "dependencies": [
+      "FORM-ATM",
+      "FORM-WAV",
+      "FORM-EM",
+      "REF-ISCT"
+    ],
+    "detail": "理想透過格子の電子回折、未知の加速電圧オフセットと格子間隔を逆二乗正弦グラフから逆算。次数・非相対論近似。原典の再現・翻案ではない。"
+  },
+  {
+    "id": "Q-MEC-010",
+    "kind": "problem",
+    "title": "液体の中で同じ形の物体を落とし続けるおばさん",
+    "asset": "独自演習 MEC-010（設定図・解説・アニメーション・検証）",
+    "dependencies": [
+      "FORM-MEC",
+      "REF-CENTER"
+    ],
+    "detail": "外形一定・質量可変の沈降体。浮力を補正して終端速度から線形／二乗抵抗を識別、第三の測定点で検証。"
+  },
+  {
+    "id": "Q-EM-011",
+    "kind": "problem",
+    "title": "三つのコイルで磁石の通過を記録するおじさん",
+    "asset": "独自演習 EM-011（設定図・解説・アニメーション・検証）",
+    "dependencies": [
+      "FORM-EM",
+      "FORM-MEC",
+      "REF-CENTER"
+    ],
+    "detail": "校正済み磁束鎖交数の区分線形モデル、非等間隔の独立コイル。通過時刻と起電力から加速度・速度・校正係数を相互検証。"
+  },
+  {
+    "id": "Q-EM-012",
+    "kind": "problem",
+    "title": "抵抗の発熱が半分になる周波数を探すおばさん",
+    "asset": "独自演習 EM-012（設定図・解説・アニメーション・検証）",
+    "dependencies": [
+      "FORM-EM",
+      "REF-CENTER"
+    ],
+    "detail": "直列RLCの電力対角周波数グラフ。二つの半電力点からL,Cを逆算し、共振角周波数・抵抗変更の影響を比較。"
+  },
+  {
+    "id": "EX-CTRL-01",
+    "kind": "problem",
+    "title": "水面の高さを何度も元に戻すおじさん",
+    "asset": "番外編 EX-CTRL-01（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "一定断面容器の微小水位偏差に対して流入・流出の差をモデル化。P/PIで一定外乱に対する偏差と過渡応答を比較。水位制御。EX-FLUIDの流れ場・管路損失やQ-THMの熱・状態変化とは、閉ループ外乱除去が中心で異なる。"
+  },
+  {
+    "id": "EX-CTRL-02",
+    "kind": "problem",
+    "title": "温度の数字が揃うまで加熱し続けるおばさん",
+    "asset": "番外編 EX-CTRL-02（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "熱容量と放熱を持つ一物体に上限付き熱入力を与え、積分器の蓄積と目標変更後の回復を比較する。加熱器の温度調節。EX-THERMOの熱機関・伝熱と異なり、飽和時の制御内部状態を問う。"
+  },
+  {
+    "id": "EX-CTRL-03",
+    "kind": "problem",
+    "title": "台の上の物体を目盛に合わせて止めるおじさん",
+    "asset": "番外編 EX-CTRL-03（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "水平な直線ガイド上の質点に位置と速度の負帰還力を与える。行き過ぎ・整定・入力上限の影響を比較する。位置決め装置。EX-ENG-01の外力周波数掃引・03の倒立不安定性とは異なる。山口大学REF-ENGで保留した入力上限制御をこの題に統合し、別IDを作らない。"
+  },
+  {
+    "id": "EX-CTRL-04",
+    "kind": "problem",
+    "title": "少し前の位置を見て台を動かすおばさん",
+    "asset": "番外編 EX-CTRL-04（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "理想速度指令を受ける直線移動台の位置に一定観測遅延を導入し、遅れとゲインの安定限界を求める。遅延を伴う位置制御。EX-CTRL-03の連続即時帰還・入力制約と別の原因を比較。"
+  },
+  {
+    "id": "EX-CTRL-05",
+    "kind": "problem",
+    "title": "一定間隔でしか電圧を読まないおじさん",
+    "asset": "番外編 EX-CTRL-05（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "線形RCモデルの偏差電圧を離散時点で測定し、保持した指令電圧で駆動する。連続帰還と離散帰還の安定性を比較。デジタル制御。通常編RCの受動充放電とは、標本周期が安定性を変える点が異なる。EX-ENG-08の観測周波数推定とは別。"
+  },
+  {
+    "id": "EX-CTRL-06",
+    "kind": "problem",
+    "title": "二つの箱の片方だけを測り続けるおばさん",
+    "asset": "番外編 EX-CTRL-06（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "熱的に結合した二物体の片方の温度のみから両方の状態を推定し、観測不能になる条件と推定誤差の収束を比較する。内部状態推定。EX-CTRL-02の一温度制御、EX-ENG-08のパラメータ同定とは異なる。"
+  },
+  {
+    "id": "EX-CTRL-07",
+    "kind": "problem",
+    "title": "押した物体をなるべく小さな力で止めるおじさん",
+    "asset": "番外編 EX-CTRL-07（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "理想水平質点の速度偏差を小さくする操作を、速度の二乗と入力の二乗の重み付き積分で評価する。スカラー最適レギュレータを平方完成で導く。評価関数を使った制御設計。EX-ENG-09の電動機モデル・EX-CTRL-03の極指定とは中心が異なる。"
+  },
+  {
+    "id": "EX-MAT-01",
+    "kind": "problem",
+    "title": "棒の端を引いて戻すおじさん",
+    "asset": "番外編 EX-MAT-01（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "二直線の荷重履歴から降伏・永久伸び・戻る仕事を求める。"
+  },
+  {
+    "id": "EX-MAT-02",
+    "kind": "problem",
+    "title": "同じ長方形断面の棒を90度回して同じ荷重を掛けるおばさん",
+    "asset": "番外編 EX-MAT-02（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "同一質量の梁の向きによるたわみ・最大曲げ応力の違い。"
+  },
+  {
+    "id": "EX-MAT-03",
+    "kind": "problem",
+    "title": "棒の両端の固定方法を替えて押すおじさん",
+    "asset": "番外編 EX-MAT-03（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "支持条件ごとの弾性座屈荷重を比較し適用限界を考える。"
+  },
+  {
+    "id": "EX-MAT-04",
+    "kind": "problem",
+    "title": "同じ重さの中実・中空丸棒をねじって戻すおばさん",
+    "asset": "番外編 EX-MAT-04（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "同面積の円軸でねじれとせん断応力を比較する。"
+  },
+  {
+    "id": "EX-MAT-05",
+    "kind": "problem",
+    "title": "架空原子の並びを替えて単位胞の重さを比較するおじさん",
+    "asset": "番外編 EX-MAT-05（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "結晶単位胞の共有数と密度、発展で面・方向とすべりを扱う。"
+  },
+  {
+    "id": "EX-MAT-06",
+    "kind": "problem",
+    "title": "閉じた棒を区画に分けて濃度の均一化を追うおばさん",
+    "asset": "番外編 EX-MAT-06（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "濃度差と全量保存から拡散係数を推定する。"
+  },
+  {
+    "id": "EX-MAT-07",
+    "kind": "problem",
+    "title": "架空二成分固体の温度を変え二つの相の割合を数えるおじさん",
+    "asset": "番外編 EX-MAT-07（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "二相の質量組成と全組成から相の質量割合を逆算する。"
+  },
+  {
+    "id": "EX-MAT-08",
+    "kind": "problem",
+    "title": "同じ架空棒に周期荷重を加え続けるおばさん",
+    "asset": "番外編 EX-MAT-08（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "合成S-Nデータから指数と寿命を内挿しモデル限界を説明する。"
+  },
+  {
+    "id": "EX-ENG-11",
+    "kind": "problem",
+    "title": "同じ向きに二度押して振動を消すおばさん",
+    "asset": "番外編 EX-ENG-11（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-NATIONAL",
+      "EX-MATH-ENG"
+    ],
+    "detail": "ばね質点の二つの同方向撃力の時間差と強さを逆設計して残留振動を消す。無減衰の高校導入から粘性減衰・インパルス応答の重ね合わせ・時刻誤差による残留エネルギーへ進む。正体：入力整形による制振。周期入力、動吸振器、閉ループ位置制御とは異なる。"
+  },
+  {
+    "id": "EX-FLUID-01",
+    "kind": "problem",
+    "title": "太さの違う管をつないで水を流し続けるおじさん",
+    "asset": "番外編 EX-FLUID-01（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "水密度1000 kg/m³、水平、断面8/2 cm²、圧力差7500 Pa、理想モデル。v1=1、v2=4 m/s、Q=0.0008 m³/s。損失を別途与えたときの推定差を問う"
+  },
+  {
+    "id": "EX-FLUID-02",
+    "kind": "problem",
+    "title": "容器に穴を開けて液面を眺め続けるおばさん",
+    "asset": "番外編 EX-FLUID-02（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "タンク面積0.20 m²、孔1e-4 m²、初期水位0.80 m、g=10 m/s²。準定常理想流出、流入なし、流出係数1。初速4 m/s、空になる800 s、400 sで0.20 m。hと平方根hのグラフ"
+  },
+  {
+    "id": "EX-FLUID-03",
+    "kind": "problem",
+    "title": "噴流を曲がった板に当て続けるおじさん",
+    "asset": "番外編 EX-FLUID-03（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "水流量0.0015 m³/s、入口速度6 m/sをx正、水平120度へ同速で曲げる理想板。ゲージ圧0、重力の水平成分0。板の反力（流体から板）=(13.5,−7.794) N、合力15.588 N"
+  },
+  {
+    "id": "EX-FLUID-04",
+    "kind": "problem",
+    "title": "液体を挟んだ板をずらし続けるおばさん",
+    "asset": "番外編 EX-FLUID-04（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "すき間4 mm、上板0.20 m/s、粘度0.60 Pa s、面積0.03 m²。無滑り・定常・圧力勾配なし。せん断30 Pa、力0.90 N、仕事率0.18 W。速度勾配と散逸"
+  },
+  {
+    "id": "EX-FLUID-05",
+    "kind": "problem",
+    "title": "細い管を交換して液体を流すおじさん",
+    "asset": "番外編 EX-FLUID-05（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "R=1 mm、L=0.50 m、粘度0.010 Pa s、圧力差4000 Pa、密度1000 kg/m³。Q=3.1416e-7 m³/s、平均0.10 m/s、Re=20。R倍でQ16倍、Re8倍（160）、入口影響・層流条件の点検"
+  },
+  {
+    "id": "EX-FLUID-06",
+    "kind": "problem",
+    "title": "水槽の中に円柱を置いて流線を眺めるおばさん",
+    "asset": "番外編 EX-FLUID-06（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "2D無限領域の定常非粘性・非圧縮・渦なし・循環なし、U=1.5 m/s、R=0.10 m、密度1000 kg/m³。表面速度−2U sinθ、圧力差前後+1125 Pa・側面−3375 Pa、正味力ゼロ"
+  },
+  {
+    "id": "EX-FLUID-07",
+    "kind": "problem",
+    "title": "液面を回して形が変わるのを眺めるおじさん",
+    "asset": "番外編 EX-FLUID-07（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "円筒半径0.20 m、角速度4 rad/s、平均液深0.08 m、容器高さ0.12 m、g=10。定常剛体回転、液面高差0.032 m、中央0.064 m・外縁0.096 m、体積保存"
+  },
+  {
+    "id": "EX-FLUID-08",
+    "kind": "problem",
+    "title": "流路を細かく区切って色の濃さを数え続けるおばさん",
+    "asset": "番外編 EX-FLUID-08（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "周期1 m、一定流速1 m/sの受動トレーサ。初期濃度1は0〜0.25 m、それ以外0。4セル、CFL 0.5で0.25 s後(0.25,0.5,0.25,0)、真値(0,1,0,0)。積分0.25保存、L1誤差0.25。8/16/32/64セルで0.1875/0.13672/0.09819/0.06997"
+  },
+  {
+    "id": "EX-THERMO-01",
+    "kind": "problem",
+    "title": "同じ気体を違う順序で温め続けるおじさん",
+    "asset": "番外編 EX-THERMO-01（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-THERMO",
+      "EX-FORM-THERMO"
+    ],
+    "detail": "定積加熱と定圧加熱の効率比較。同じ圧縮比 r=4、比熱比 γ=1.5、初温300 K。断熱圧縮後600 K。Dieselの締切比ρ=2.25、加熱後1350 K。Ottoは同じ受熱量になるよう T3=1725 K。高校導入は一周の熱・仕事収支。大学発展では Otto η=1−r^(1−γ)=0.5、Diesel η=1−(ρ^γ−1)/(γ(ρ−1)r^(γ−1))=11/30≈0.3667。一定比熱の仮想理想気体で、実機効率比較ではない。 ピストン位置・p-V状態点・熱と仕事を同期。比較条件を固定。"
+  },
+  {
+    "id": "EX-THERMO-02",
+    "kind": "problem",
+    "title": "空気を回しながら余った熱を返すおばさん",
+    "asset": "番外編 EX-THERMO-02（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-THERMO",
+      "EX-FORM-THERMO"
+    ],
+    "detail": "再生Braytonの有効条件。一定cp=1 kJ/(kg K)、γ=1.4、T1=300,T2=600,T3=1400,T4=700 K。圧力比2^3.5、圧縮仕事300、膨張700、正味400 kJ/kg、受熱800、効率0.5。再生有効度0.5なら圧縮後650 K、排気650 K、外部受熱750、放熱350、効率8/15。T4≤T2では回収しない。高校導入は与えた温度差と熱収支、発展は定常流・断熱式。 流れと熱交換の向き、温度点・エネルギー収支を同期。"
+  },
+  {
+    "id": "EX-THERMO-03",
+    "kind": "problem",
+    "title": "液体を蒸気にしてまた液体に戻すおじさん",
+    "asset": "番外編 EX-THERMO-03（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-THERMO",
+      "EX-FORM-THERMO"
+    ],
+    "detail": "四状態の熱・仕事の逆算。仮想作動流体の与値 h1=200,h2=210,h3=3000,h4=2300 kJ/kg。ポンプ入力10、膨張出力700、正味690、受熱2790、放熱2100、η=690/2790≈0.2473。低圧側飽和 h_f=200,h_g=2600 と仮定すれば x4=0.875。高校導入では各装置のエネルギー差を式として与える。大学発展で定常流式と乾き度を導出し、実水物性は実装時にIAPWS等で検証するか仮想流体を明記。 相状態・流路・比エンタルピーを同期。未確認のT-s線図は実物性と称さない。"
+  },
+  {
+    "id": "EX-THERMO-04",
+    "kind": "problem",
+    "title": "二つの箱から熱を移して数字を揃えるおばさん",
+    "asset": "番外編 EX-THERMO-04（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-THERMO",
+      "EX-FORM-THERMO"
+    ],
+    "detail": "冷却と加熱の同時需要・COP。仮想流体 h1=400,h2=450,h3=h4=250 kJ/kg。冷却150、放熱200、入力50、COP冷却3・加熱4。質量流量0.02 kg/sなら冷却3 kW、加熱4 kW、入力1 kW。熱源270/310 Kなら可逆COP上限6.75/7.75。需要の比が異なると余剰熱処理が必要。高校導入は熱量収支、発展は蒸気圧縮・不可逆。 流体と熱矢印、COPと電力計を同期。実冷媒データではない。"
+  },
+  {
+    "id": "EX-THERMO-05",
+    "kind": "problem",
+    "title": "気体を細い通路に通して温度を記録するおじさん",
+    "asset": "番外編 EX-THERMO-05（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-THERMO",
+      "EX-FORM-THERMO"
+    ],
+    "detail": "等エンタルピーと係数の符号。断熱・軸仕事なし・速度差と高さ差無視の定常絞り。理想気体はh(T)よりΔT=0。仮想測定値μ=±0.2 K/bar、圧力差−5 barならΔT=∓1 K（局所一定近似）。圧力差を絶対値に置換しない。理想気体Δs=R ln(p1/p2)>0。高校導入は与えた比例式、発展でμ=(∂T/∂p)_h と可逆膨張を区別。 流れ・圧力・温度を同期。準静的な平衡曲線と誤認させない。"
+  },
+  {
+    "id": "EX-THERMO-06",
+    "kind": "problem",
+    "title": "二本の管の向きを交互に入れ替えるおばさん",
+    "asset": "番外編 EX-THERMO-06（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-THERMO",
+      "EX-FORM-THERMO"
+    ],
+    "detail": "並流・向流と温度の逆転。両流体熱容量流量100 W/K、入口80/20℃、UA=200 W/K、NTU=2。並流ε=(1−e^(−4))/2、Q≈2945 W、出口50.55/49.45℃。向流ε=2/3、Q=4000 W、出口40/60℃。両端の局所温度差20 Kなので熱流逆転ではない。高校導入は出口熱収支、発展は微小区間の熱移動と境界条件。 二流路の方向・温度場・局所熱流を同位置で同期。"
+  },
+  {
+    "id": "EX-THERMO-07",
+    "kind": "problem",
+    "title": "棒の両端を冷やして真ん中の温度を眺めるおじさん",
+    "asset": "番外編 EX-THERMO-07（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-THERMO",
+      "EX-FORM-THERMO"
+    ],
+    "detail": "熱拡散と余剰エネルギー減衰。長さL=0.10 m、熱拡散率α=10^−5 m²/s、両端温度Tb一定、初期余剰温度A sin(πx/L)。解析解θ=A exp(−απ²t/L²)sin(πx/L)、時定数101.32 s、半減70.23 s。体積熱容量一定なら総余剰熱も同じ比率。両端で熱は外向き、時間微分と端面熱流の積分収支を照合。高校導入は提示された関数の比と定常伝導、発展は拡散方程式。 棒の支持・温度分布・端部熱流・積分量を同期。"
+  },
+  {
+    "id": "EX-THERMO-08",
+    "kind": "problem",
+    "title": "熱い物体を少しずつ冷やして仕事を数えるおばさん",
+    "asset": "番外編 EX-THERMO-08（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-THERMO",
+      "EX-FORM-THERMO"
+    ],
+    "detail": "有限熱源の最大仕事と直接冷却。一定熱容量C=1 kJ/K、初温600 K、環境300 K、最終平衡。可逆微小熱機関を用いた最大仕事C[(600−300)−300 ln2]≈92.056 kJ、放熱207.944 kJ。直接冷却のSgen=300/300−ln2≈0.306853 kJ/K、T0 Sgen=92.056 kJ。高校導入は与えた温度ごとの効率と積分、発展は第二法則・エクセルギー。 温度と微小熱・仕事の累積を同期し、定温熱源との違いを表示。"
+  },
+  {
+    "id": "REV-PROBLEM-TITLES",
+    "kind": "revision",
+    "title": "全問題の人物・行動型タイトルをCIで必須化",
+    "asset": "src/schema.mjs, tests/problem-titles.test.mjs, AGENTS.md, DESIGN.md, docs/problem-schema.md, prompts/problem-writing.md",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "通常編・番外編の問題題名を行動を表す動詞＋おじさん／おばさんに統一し、コラムの人物との一致を静的検査する。公式集や講義の見出しは対象外。"
   }
 ]

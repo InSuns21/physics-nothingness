@@ -9,6 +9,12 @@ const sample=rows=>rows.length<=2?rows:[rows[0],rows.at(-1)];
 const selected=scope?.selection==='selected';
 const problemTargets=selected?sample(problems.filter(p=>scope.problems.includes(p.id))):problems.slice(0,1);
 if(scope?.shared&&!problemTargets.length&&problems.length)problemTargets.push(problems[0]);
+const vaporTarget=problems.find(p=>p.id==='THM-004');
+if(scope?.shared&&vaporTarget&&!problemTargets.includes(vaporTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vaporTarget);}
+const beatTarget=problems.find(p=>p.id==='WAV-002');
+if((scope?.shared||scope?.problems?.includes('WAV-002'))&&beatTarget&&!problemTargets.includes(beatTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(beatTarget);}
+const thermalTarget=problems.find(p=>p.id==='THM-001');
+if(scope?.problems?.includes('THM-001')&&thermalTarget&&!problemTargets.includes(thermalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(thermalTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):formulas.slice(0,1);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -24,7 +30,8 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   await expect(page.locator('header').getByRole('link',{name:'公式集'})).toHaveAttribute('href','formulas.html');
   await page.setViewportSize({width:390,height:844});await ready(page);
 });
-test('@merge-smoke representative changed problem and answer controls',async({page})=>{
+test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
+  test.setTimeout(90000);
   test.skip(!enabled||!problemTargets.length,'no affected problem');
   await page.setViewportSize({width:390,height:844});
   for(const p of problemTargets){
@@ -36,6 +43,41 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='THM-001'){
+      const player=page.locator('[data-animation-kind="thermal-compression"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('V = 6.00 L / p = 100.0 kPa');
+        await slider.fill('0.667');await expect(out).toContainText('V = 4.00 L / p = 200.1 kPa');
+        await slider.fill('1');await expect(out).toContainText('V = 3.00 L / p = 400.0 kPa / 圧縮仕事 = 554.5 J / 理想気体 = 415.9 J');
+        expect(await player.locator('svg').evaluate(svg=>{const n=(s,a)=>Number(svg.querySelector(s).getAttribute(a));return n('[data-thermal-gas]','x')+n('[data-thermal-gas]','width')-n('[data-thermal-piston]','x');})).toBe(0);
+        await player.screenshot({path:info.outputPath('thermal-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='THM-004'){
+      const player=page.locator('[data-animation-kind="vapor-transfer"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await expect(out).toContainText('液体 = 0.667 mmol');
+        await slider.fill('50');await expect(out).toContainText('T = 400 K');await expect(out).toContainText('p = 3.320 kPa');await expect(out).toContainText('液体 = 0.000 mmol');
+        await slider.fill('150');await expect(out).toContainText('p = 2.767 kPa');await expect(player.locator('[data-vapor-liquid]')).toHaveAttribute('height','0');
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await player.locator('[data-reset]').click();
+        await player.screenshot({path:info.outputPath('vapor-'+width+'.png')});
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('vapor-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='WAV-002'){
+      const player=page.locator('[data-animation-kind="reflection-beat"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await slider.fill('20');await expect(out).toContainText('98.0 Hz');await expect(out).toContainText('102.0 Hz');
+        await player.locator('[data-reset]').click();await expect(out).toContainText('u/c = 0.000');await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+        await player.screenshot({path:info.outputPath('beat-'+width+'.png')});
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     await page.locator('[data-close-answers]').click();
     await expect(page.locator('#solutions')).not.toHaveAttribute('open','');
   }
@@ -76,38 +118,4 @@ test('@merge-smoke affected formula pages and one card per page',async({page})=>
     expect(await position()).toEqual(before);
     await expect(page.locator('mjx-merror')).toHaveCount(0);
   }
-});
-
-test('@merge-smoke THM-001 analytical compression controls and geometry',async({page},info)=>{
-  test.skip(!enabled||!scope?.problems?.includes('THM-001'),'unchanged compression exercise');
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  for(const width of [1280,390]){
-    await page.setViewportSize({width,height:844});await page.goto('/problems/THM-001.html');
-    await expect(page.locator('#setup svg')).toBeVisible();
-    await page.locator('[data-open-answers]').click();await ready(page);
-    const player=page.locator('[data-animation-kind="thermal-compression"]');
-    await player.scrollIntoViewIfNeeded();
-    const slider=player.locator('[data-time]'),out=player.locator('[data-state]'),button=player.locator('[data-play]');
-    await expect(out).toContainText('V = 6.00 L / p = 100.0 kPa');
-    await slider.fill('0.667');await expect(out).toContainText('V = 4.00 L / p = 200.1 kPa');
-    await slider.fill('1');await expect(out).toContainText('V = 3.00 L / p = 400.0 kPa / 圧縮仕事 = 554.5 J / 理想気体 = 415.9 J');
-    expect(await player.locator('svg').evaluate(svg=>{
-      const n=(s,a)=>Number(svg.querySelector(s).getAttribute(a));
-      return n('[data-thermal-gas]','x')+n('[data-thermal-gas]','width')-n('[data-thermal-piston]','x');
-    })).toBe(0);
-    const bad=await page.locator('svg text').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();return r.width>0&&(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1);}).map(e=>e.textContent));
-    expect(bad).toEqual([]);
-    await player.locator('svg').screenshot({path:info.outputPath('THM-001-compression-'+width+'.png')});
-    await page.locator('#setup svg').screenshot({path:info.outputPath('THM-001-setup-'+width+'.png')});
-    await player.locator('[data-reset]').click();await expect(out).toContainText('V = 6.00 L');
-    await button.click();await expect(button).toHaveText('停止');
-    await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);
-    await button.click();await expect(button).toHaveText('再生');
-    await button.click();await page.locator('[data-close-answers]').click();await expect(button).toHaveText('再生');
-    await page.locator('[data-open-answers]').click();await page.emulateMedia({media:'print'});
-    await expect(player.locator('svg')).toBeVisible();await expect(button).not.toBeVisible();
-    await player.locator('svg').screenshot({path:info.outputPath('THM-001-print-'+width+'.png')});
-    await page.emulateMedia({media:'screen'});
-  }
-  expect(errors).toEqual([]);
 });

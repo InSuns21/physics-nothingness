@@ -139,6 +139,250 @@
     "verification": "解析式と自動検算。人間の高校生・教員による試解は未実施。監査記録 docs/audits/BASE.md を参照。"
   },
   {
+    "id": "THM-004",
+    "title": "液滴を消すためにもう一方を冷やすおじさん",
+    "category": "THM",
+    "track": "normal",
+    "status": "formal",
+    "tags": [
+      "保存則",
+      "場合分け",
+      "グラフ",
+      "数値計算"
+    ],
+    "difficulty": "D3",
+    "estimatedMinutes": 25,
+    "mathLevel": "high-school",
+    "formulaIds": [
+      "THM-GAS-01"
+    ],
+    "prerequisites": [
+      "理想気体の状態方程式",
+      "飽和蒸気圧",
+      "物質量"
+    ],
+    "assumptions": [
+      "液体の体積、細管の体積と圧力差を無視する。",
+      "気相は理想気体とし、各温度で十分待って圧力と相の状態が定まるものとする。",
+      "物質は純物質で、Aより高温のBの飽和蒸気圧はAより高い。液相はAにのみ存在しうる。"
+    ],
+    "problem": "<p>あるおじさんは、二つの剛体容器 A、B を細管でつなぎ、A の液滴が消えるまで B の温度を変えることにした。容器は外部と物質を交換しない。A は 300 K に保ち、B は 450 K から 300 K までゆっくり冷やす。A、B の体積はそれぞれ 3.00 L、6.00 L である。</p><p>容器内の純物質の全物質量を \\(N=1.00\\times10^{-2}\\,\\mathrm{mol}\\)、A における飽和蒸気圧を \\(p_s=3.32\\,\\mathrm{kPa}\\)、気体定数を \\(R=8.30\\,\\mathrm{J/(mol\\,K)}\\) とする。最初は A に液体が残っている。液体と蒸気が共存している間、圧力はその温度の飽和蒸気圧に等しい。B の絶対温度を \\(T\\)、共通の圧力を \\(p\\) とする。数値は有効数字3桁で答えよ。</p>",
+    "diagram": {
+      "kind": "svg",
+      "svg": "<svg viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"細管でつながれた二つの剛体容器、Aの液体と二つの熱浴\"><rect x=\"20\" y=\"35\" width=\"155\" height=\"115\" fill=\"#e5f2fa\" stroke=\"#456\"/><rect x=\"225\" y=\"35\" width=\"155\" height=\"115\" fill=\"#fcebdc\" stroke=\"#654\"/><path d=\"M65 55V43H335V55\" fill=\"none\" stroke=\"#435462\" stroke-width=\"3\"/><rect x=\"45\" y=\"55\" width=\"110\" height=\"75\" fill=\"white\" stroke=\"#435462\" stroke-width=\"2\"/><rect x=\"245\" y=\"55\" width=\"110\" height=\"75\" fill=\"white\" stroke=\"#435462\" stroke-width=\"2\"/><rect x=\"47\" y=\"115\" width=\"106\" height=\"13\" fill=\"#4286bb\"/><g text-anchor=\"middle\" font-size=\"13\"><text x=\"100\" y=\"25\">A：300 K</text><text x=\"300\" y=\"25\">B：温度 T</text><text x=\"100\" y=\"85\">3.00 L</text><text x=\"300\" y=\"85\">6.00 L</text><text x=\"100\" y=\"105\">液体・気体</text><text x=\"300\" y=\"105\">気体</text><text x=\"200\" y=\"37\">細管</text><text x=\"100\" y=\"166\">熱浴</text><text x=\"300\" y=\"166\">熱浴</text></g></svg>",
+      "caption": "図1　二つの熱浴と細管。容器の寸法および液滴量は模式的。"
+    },
+    "questions": [
+      {
+        "id": 1,
+        "html": "A に液体が残るとき、A、B の気体の物質量 \\(n_A,n_B\\) と液体の物質量 \\(n_l\\) を \\(T\\) の式で表せ。\\(T=450\\,\\mathrm K\\) の各値を求めよ。"
+      },
+      {
+        "id": 2,
+        "html": "全量が気体になった場合の圧力を \\(T\\) の式で表せ。液滴がちょうど消える温度を求めよ。一般の全物質量 \\(N\\) について、温度範囲 300–450 K 内に液体がちょうど消える境界が存在する条件も求めよ。"
+      },
+      {
+        "id": 3,
+        "html": "\\(p\\) と \\(n_l\\) をそれぞれ縦軸、\\(T\\) を横軸としてグラフを描け。300、400、450 K の値を記入し、境界で連続かどうか、および B を冷却するとなぜ A の液体が消えるのかを説明せよ。"
+      },
+      {
+        "id": 4,
+        "html": "別の測定で全物質量を変えたところ、300 K における圧力は 2.49 kPa だった。全物質量を求め、450 K まで温度を上げる間に A に液体が生じるかを判定し、450 K の圧力を求めよ。"
+      }
+    ],
+    "solution": [
+      {
+        "id": 1,
+        "html": "<p>液体が残る間は \\(p=p_s\\) である。各容器に状態方程式を適用し、全物質量の保存を用いる。体積は m³、圧力は Pa に換算する。</p>\\[n_A=\\frac{p_s V_A}{RT_A}=4.00\\times10^{-3}\\,\\mathrm{mol},\\quad n_B=\\frac{p_sV_B}{RT}=\\frac{2.40}{T}\\,\\mathrm{mol}\\]\\[n_l=N-n_A-n_B=0.00600-\\frac{2.40}{T}\\ \\mathrm{mol}.\\]<p>450 K では順に 4.00、5.33、0.667 mmol。ここで \\(1\\,\\mathrm{mmol}=10^{-3}\\,\\mathrm{mol}\\) である。</p>"
+      },
+      {
+        "id": 2,
+        "html": "<p>全量が気体なら \\(N=n_A+n_B=p(V_A/T_A+V_B/T)/R\\) なので、</p>\\[p_0(T)=\\frac{NR}{V_A/T_A+V_B/T}=\\frac{8.30T}{T+600}\\,\\mathrm{kPa}.\\]<p>ただしこの式が実現できるのは \\(p_0\\le p_s\\) の場合である。境界では \\(n_l=0\\)、すなわち \\(0.00600=2.40/T\\) より \\(T=400\\,\\mathrm K\\)。一般には飽和した気体の物質量 \\(C(T)=p_s(V_A/T_A+V_B/T)/R\\) が温度とともに減少するので、境界が区間に存在する条件は \\(C(450)\\le N\\le C(300)\\)、すなわち \\(9.33\\le N/(\\mathrm{mmol})\\le12.0\\)。等号は端点での境界である。</p>"
+      },
+      {
+        "id": 3,
+        "html": "\\[p=\\begin{cases}8.30T/(T+600)&300\\le T\\le400\\\\3.32&400\\le T\\le450\\end{cases}\\quad(\\mathrm{kPa})\\]\\[n_l=\\begin{cases}0&300\\le T\\le400\\\\6.00-2400/T&400\\le T\\le450\\end{cases}\\quad(\\mathrm{mmol})\\]<table><thead><tr><th>T (K)</th><th>p (kPa)</th><th>液体 (mmol)</th></tr></thead><tbody><tr><td>300</td><td>2.77</td><td>0</td></tr><tr><td>400</td><td>3.32</td><td>0</td></tr><tr><td>450</td><td>3.32</td><td>0.667</td></tr></tbody></table><p>両グラフは境界で連続だが傾きが変わる。冷却中、飽和圧が一定なら B に含まれる気体の物質量は \\(1/T\\) に比例して増える。これを補うため A の液体が蒸発し、全量が気体になると圧力が低下する。冷却している容器と相変化する容器が別である点が重要である。</p>"
+      },
+      {
+        "id": 4,
+        "html": "<p>300 K で \\(p&lt;p_s\\) なので全量が気体である。温度が等しいため合計体積 9.00 L を用いて、</p>\\[N=\\frac{2490\\times0.00900}{8.30\\times300}=9.00\\times10^{-3}\\,\\mathrm{mol}.\\]<p>この量は 450 K の飽和容量 9.33 mmol より少ない。従って全区間で未飽和であり、液体は生じない。</p>\\[p(450)=\\frac{0.00900\\times8.30}{0.00300/300+0.00600/450}=3.20\\,\\mathrm{kPa}.\\]<p>3.32 kPa より低く、仮定と整合する。</p>"
+      }
+    ],
+    "numericalResult": "境界 \\(400\\,\\mathrm K\\)、初期液体 \\(0.667\\,\\mathrm{mmol}\\)、300 K の圧力 \\(2.77\\,\\mathrm{kPa}\\)、別測定 \\(N=9.00\\,\\mathrm{mmol}\\)、450 K の圧力 \\(3.20\\,\\mathrm{kPa}\\)。",
+    "questionFormats": [
+      "numerical",
+      "graph",
+      "qualitative"
+    ],
+    "formatEvidence": {
+      "numerical": [
+        1,
+        2,
+        4
+      ],
+      "graph": [
+        3
+      ],
+      "qualitative": [
+        3,
+        4
+      ]
+    },
+    "animation": {
+      "kind": "vapor-transfer",
+      "afterQuestion": 3,
+      "params": {
+        "VA": 0.003,
+        "VB": 0.006,
+        "Tc": 300,
+        "Tmin": 300,
+        "Tmax": 450,
+        "pSat": 3320,
+        "R": 8.3,
+        "N": 0.01
+      },
+      "caption": "図2　温度を変えたときの平衡状態。液滴の厚さは量に比例する模式表示。",
+      "learningGoal": "Bを冷やすとAの液体が消える理由と、飽和・未飽和の境界を確認する。"
+    },
+    "column": {
+      "person": "おじさん",
+      "html": "<p>異なる温度の容器間で蒸気が移動すると、温度と圧力の条件によって相変化の起きる場所が変わる。蒸気の輸送や冷却・凝縮を考える際の基本的なモデルである。本問では熱浴が熱を授受し、蒸発潜熱の供給も担う。実際の熱流や移動速度はこの平衡モデルだけからは求められない。</p>"
+    },
+    "sources": [
+      {
+        "title": "OpenStax University Physics Volume 2, Phase Changes",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes",
+        "scope": "気液平衡の一般原理を参照（2026-12-29）"
+      },
+      {
+        "title": "東京科学大学 2026年度入試 第III問",
+        "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+        "scope": "REF-ISCT監査で相変化・熱サイクルを確認。本問の二容器と冷却による液滴消失は独自設計。"
+      }
+    ],
+    "rightsReview": "一般的物理法則のみ参照。設問、数値、図、解答は新規作成。",
+    "verification": "解析・保存則・数値・境界検算。人間の高校生・教員による試解は未実施。"
+  },
+  {
+    "id": "WAV-002",
+    "title": "反射板を往復させてうなりを測るおじさん",
+    "category": "WAV",
+    "track": "normal",
+    "status": "formal",
+    "tags": [
+      "ドップラー",
+      "グラフ",
+      "数値計算"
+    ],
+    "difficulty": "D3",
+    "estimatedMinutes": 24,
+    "mathLevel": "high-school",
+    "formulaIds": [
+      "WAV-DOPPLER-01",
+      "WAV-BEAT-01"
+    ],
+    "prerequisites": [
+      "音のドップラー効果",
+      "うなり",
+      "比と連立方程式"
+    ],
+    "assumptions": [
+      "空気は静止し、音速は一定。音源・受音器は同じ位置に固定する。",
+      "反射板は音の伝播方向に平行に一定の速さで移動し、反射は1回だけとする。",
+      "折返しや加速に伴う過渡状態は測定しない。"
+    ],
+    "problem": "<p>おじさんは音源の正面に反射板を置き、板を一定の速さで遠ざけたり近づけたりする装置を作った。音源の振動数は \\(f_0=2499\\,\\mathrm{Hz}\\)、空気中の音速を \\(c\\)、板の速さを \\(u\\)（\\(0&lt;u&lt;c\\)）とする。固定受音器は直接音と反射音を同時に受け取る。</p><p>板が遠ざかるときのうなりは 98 Hz、近づくときは 102 Hz だった。別の測定では板が 3.40 m 移動するのに 0.500 s を要した。</p>",
+    "diagram": {
+      "kind": "svg",
+      "svg": "<svg viewBox=\"0 0 400 155\" role=\"img\" aria-label=\"固定音源と受音器、右に置いた反射板、往復方向\"><path d=\"M25 116H375\" stroke=\"#435462\" stroke-width=\"2\"/><rect x=\"35\" y=\"54\" width=\"45\" height=\"62\" fill=\"#dcebf7\" stroke=\"#345\"/><rect x=\"302\" y=\"38\" width=\"12\" height=\"78\" fill=\"#c9d3da\" stroke=\"#345\"/><g fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"><path d=\"M90 55H292l-8-5m8 5-8 5\"/><path d=\"M292 82H90l8-5m-8 5 8 5\"/></g><path d=\"M273 27H342m-69 0 8-5m-8 5 8 5m61-5-8-5m8 5-8 5\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"13\"><text x=\"58\" y=\"137\">音源・受音器</text><text x=\"191\" y=\"47\">入射音</text><text x=\"191\" y=\"99\">反射音</text><text x=\"307\" y=\"137\">反射板</text><text x=\"307\" y=\"16\">往復</text></g></svg>",
+      "caption": "図1　音源・受音器と反射板。音波の矢印は伝播方向。"
+    },
+    "questions": [
+      {
+        "id": 1,
+        "html": "板が遠ざかるとき、板の位置で受け取る振動数、固定受音器に戻る反射音の振動数を求めよ。近づくときについても求めよ。"
+      },
+      {
+        "id": 2,
+        "html": "遠ざかるときのうなりを \\(b_-\\)、近づくときを \\(b_+\\) として、両者を \\(f_0,c,u\\) で表せ。横軸 \\(u/c\\)、縦軸 \\(b_\\pm/f_0\\) のグラフを概形で描き、その特徴（原点、大小関係、\\(u/c\\to1\\) の極限）を説明せよ。"
+      },
+      {
+        "id": 3,
+        "html": "二つのうなりの測定値だけから \\(u/c\\) と反射音の振動数を求めよ。この段階で \\(u,c\\) を個別に決定できない理由も述べよ。"
+      },
+      {
+        "id": 4,
+        "html": "板の移動距離と所要時間を用いて \\(u,c\\) を決定し、両測定値を再現することを確かめよ。数値は有効数字3桁で答えよ。"
+      }
+    ],
+    "solution": [
+      {
+        "id": 1,
+        "html": "<p>反射板をまず移動観測者とみる。遠ざかると板が波面を受け取る頻度は低下し、\\(f_1=f_0(c-u)/c\\)。反射に際して板の位置でこの振動数を保つ移動音源とみると、受音器から遠ざかるため \\(f_-=f_1c/(c+u)\\) である。近づくときは両段階の符号が逆になる。</p>\\[f_-=f_0\\frac{c-u}{c+u},\\qquad f_+=f_0\\frac{c+u}{c-u}.\\]<p>反射による固定の位相差は振動数を変えない。</p>"
+      },
+      {
+        "id": 2,
+        "html": "\\[b_-=f_0-f_-=\\frac{2f_0u}{c+u},\\qquad b_+=f_+-f_0=\\frac{2f_0u}{c-u}.\\]<p>\\(x=u/c\\) とおけば \\(b_-/f_0=2x/(1+x)\\)、\\(b_+/f_0=2x/(1-x)\\)。ともに原点を通って増加し、\\(0&lt;x&lt;1\\) で後者が大きい。\\(x\\to1\\) では前者は1に近づき、後者は発散する。この極限は理想式の数学的性質であり、現実の音速近傍の運動を保証しない。</p>"
+      },
+      {
+        "id": 3,
+        "html": "<p>二式の比をとると \\(b_+/b_-=(1+x)/(1-x)\\) なので、</p>\\[x=\\frac{b_+-b_-}{b_++b_-}=\\frac{102-98}{102+98}=0.0200.\\]<p>反射音は遠ざかるとき \\(2499-98=2401\\,\\mathrm{Hz}\\)、近づくとき \\(2499+102=2601\\,\\mathrm{Hz}\\)。二式の絶対値も \\(f_0\\) と \\(x\\) だけで決まるため、\\(c,u\\) を同じ倍率で変えても観測は同じである。</p>"
+      },
+      {
+        "id": 4,
+        "html": "\\[u=\\frac{3.40}{0.500}=6.80\\,\\mathrm{m/s},\\qquad c=\\frac{6.80}{0.0200}=340\\,\\mathrm{m/s}.\\]<p>再代入すると \\(b_-=2(2499)(0.0200)/(1.0200)=98.0\\,\\mathrm{Hz}\\)、\\(b_+=2(2499)(0.0200)/(0.9800)=102\\,\\mathrm{Hz}\\) となり一致する。</p>"
+      }
+    ],
+    "numericalResult": "\\(u/c=0.0200,\\ u=6.80\\,\\mathrm{m/s},\\ c=340\\,\\mathrm{m/s}\\)。",
+    "questionFormats": [
+      "numerical",
+      "qualitative",
+      "graph"
+    ],
+    "formatEvidence": {
+      "numerical": [
+        3,
+        4
+      ],
+      "qualitative": [
+        2,
+        3
+      ],
+      "graph": [
+        2
+      ]
+    },
+    "animation": {
+      "kind": "reflection-beat",
+      "afterQuestion": 2,
+      "params": {
+        "f": 2499,
+        "c": 340,
+        "u": 6.8
+      },
+      "caption": "図2　速度比を変えたときの入射波・反射波の波長と二つのうなりの理論値。波面は模式表示。",
+      "learningGoal": "反射による二段階の変化と、往復のうなりの非対称性を確認する。"
+    },
+    "column": {
+      "person": "おじさん",
+      "html": "<p>反射音の周波数変化から速度を推定する発想は超音波ドップラー計測に通じる。血流測定では媒質の音速やビーム方向も必要になる。本問は一次元の理想化であり、実際の反射強度や血流分布を扱わない。</p>"
+    },
+    "sources": [
+      {
+        "title": "OpenStax Physics §14.3 Doppler Effect and Sonic Booms",
+        "url": "https://openstax.org/books/physics/pages/14-3-doppler-effect-and-sonic-booms",
+        "scope": "移動観測者・音源の基本公式を照合（2026-12-29）。"
+      },
+      {
+        "title": "OpenStax College Physics 2e §17.7 Ultrasound",
+        "url": "https://openstax.org/books/college-physics-2e/pages/17-7-ultrasound",
+        "scope": "二段階ドップラー変化と超音波速度計測。独自の逆測定を設計。"
+      }
+    ],
+    "rightsReview": "一般物理法則のみ参照し、問題・数値・図・誘導・解答を独自作成。",
+    "verification": "解析と数値再代入、単体・ブラウザ検査。人間の試解と独立担当レビューは未実施。"
+  },
+  {
     "id": "THM-001",
     "title": "理想的ではない気体をゆっくり圧縮するおじさん",
     "category": "THM",

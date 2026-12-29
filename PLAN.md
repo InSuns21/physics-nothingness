@@ -60,7 +60,7 @@
 
 ## 過去問の重点調査先（ユーザー指定）
 
-[REF-WASEDA](plan_done/REF-WASEDA.md) 早稲田理工（装置・途中操作）と [REF-ISCT](plan/REF-ISCT.md) 東京科学大学理工学系・旧東工大（条件整理・一般式・近似）を優先する。各20年を暫定目標として直近5年から調査。既存の作問は継続可能とし、調査は基盤実装に依存させない。両型の特徴は調査上の着眼点であり大学の出題傾向の断定ではない。AUDIT で調査結果と子計画の反映状況を点検する。
+[REF-WASEDA](plan_done/REF-WASEDA.md) 早稲田理工（装置・途中操作）と [REF-ISCT](plan_done/REF-ISCT.md) 東京科学大学理工学系・旧東工大（条件整理・一般式・近似）を優先する。各20年を暫定目標として直近5年から調査。既存の作問は継続可能とし、調査は基盤実装に依存させない。両型の特徴は調査上の着眼点であり大学の出題傾向の断定ではない。AUDIT で調査結果と子計画の反映状況を点検する。
 
 ## 第三の重点調査対象：ChatGPT「数学問題」
 
@@ -73,7 +73,7 @@ Q-EM-004〜006を登録。長方形・三角形の直線通過、円形回路の
 
 ## センター試験・共通テストの装置発掘（追加）
 
-[REF-CENTER](plan/REF-CENTER.md) と [独自作問サンプル](docs/center-device-samples-2026-12-29.md) を追加。2006〜2020年度センター試験と2021〜2026年度共通テストを同等の重点対象とし、選択年度から10件の独立子計画を登録。調査・作問の重複を避け、通常編に登録して調整。AUDITの依存に追加。原典照合と正式問題の制作・試解は未実施。
+[REF-CENTER](plan_done/REF-CENTER.md) と [独自作問サンプル](docs/center-device-samples-2026-12-29.md) を追加。2006〜2020年度センター試験と2021〜2026年度共通テストを同等の重点対象とし、選択年度から10件の独立子計画を登録。調査・作問の重複を避け、通常編に登録して調整。AUDITの依存に追加。[年度別調査監査](docs/audits/REF-CENTER.md)で21年度を一次スクリーニングし、追加3件（Q-MEC-010、Q-EM-011、Q-EM-012）を登録。旧年度公式原典の全問照合と正式問題の制作・試解は未実施。
 
 ## 虚無機械工学番外編（別枠）
 
@@ -91,13 +91,14 @@ Q-EM-004〜006を登録。長方形・三角形の直線通過、円形回路の
 | EX-ENG-08 | ひたすら振動を測って物体の性質を当てるおじさん |
 | EX-ENG-09 | 電流で円盤を回しながら速度を調整するおばさん |
 | EX-ENG-10 | 軸の両端におもりを置いて回し続けるおばさん（動的不釣合い） |
+| EX-ENG-11 | 同じ向きに二度押して振動を消すおばさん（入力整形） |
 | EX-ENG | 機械工学番外編の横断整備 |
 
 各題の数学前提と段階的導入を明示し、用途は解説で明かす。EX-AUDITに統合して通常編とは別集計で品質・重複・数学依存を検証する。
 
 ## 全国大学の公開機械工学教材調査（追加）
 
-[REF-ENG-NATIONAL](plan/REF-ENG-NATIONAL.md) を登録。全国8地域の国公私立大学の機械力学・振動工学・制御工学の公開教材を横断探索する。初回40校程度は探索の暫定目安。山口大学の REF-ENG と共通台帳で資料・装置の重複を避け、共通数学 EX-MATH / EX-MATH-ENG への対応と独自作問候補を記録。既存10題は並行制作可能とし、EX-ENGの完了前に調査と追加候補の反映を監査する。
+[REF-ENG-NATIONAL](plan_done/REF-ENG-NATIONAL.md) を登録。全国8地域の国公私立大学の機械力学・振動工学・制御工学の公開教材を横断探索する。初回40校程度は探索の暫定目安。山口大学の REF-ENG と共通台帳で資料・装置の重複を避け、共通数学 EX-MATH / EX-MATH-ENG への対応と独自作問候補を記録。既存10題は並行制作可能とし、EX-ENGの完了前に調査と追加候補の反映を監査する。
 
 ## 虚無工学演習の4分野拡張（番外編）
 
@@ -105,10 +106,10 @@ Q-EM-004〜006を登録。長方形・三角形の直線通過、円形回路の
 
 | シリーズ | 全国調査 | 数学差分・専門基礎 | 演習親計画 |
 |---|---|---|---|
-| 虚無流体力学編 | [REF-ENG-FLUID](plan/REF-ENG-FLUID.md) | [EX-FORM-FLUID](plan/EX-FORM-FLUID.md) | [EX-FLUID](plan/EX-FLUID.md) |
-| 虚無制御工学編 | [REF-ENG-CTRL](plan/REF-ENG-CTRL.md) | [EX-FORM-CTRL](plan/EX-FORM-CTRL.md) | [EX-CTRL](plan/EX-CTRL.md) |
-| 虚無工業熱力学編 | [REF-ENG-THERMO](plan/REF-ENG-THERMO.md) | [EX-FORM-THERMO](plan/EX-FORM-THERMO.md) | [EX-THERMO](plan/EX-THERMO.md) |
-| 虚無材料工学編 | [REF-ENG-MAT](plan/REF-ENG-MAT.md) | [EX-FORM-MAT](plan/EX-FORM-MAT.md) | [EX-MAT](plan/EX-MAT.md) |
+| 虚無流体力学編 | [REF-ENG-FLUID](plan_done/REF-ENG-FLUID.md) | [EX-FORM-FLUID](plan/EX-FORM-FLUID.md) | [EX-FLUID](plan/EX-FLUID.md) |
+| 虚無制御工学編 | [REF-ENG-CTRL](plan_done/REF-ENG-CTRL.md) | [EX-FORM-CTRL](plan/EX-FORM-CTRL.md) | [EX-CTRL](plan/EX-CTRL.md) |
+| 虚無工業熱力学編 | [REF-ENG-THERMO](plan_done/REF-ENG-THERMO.md) | [EX-FORM-THERMO](plan/EX-FORM-THERMO.md) | [EX-THERMO](plan/EX-THERMO.md) |
+| 虚無材料工学編 | [REF-ENG-MAT](plan_done/REF-ENG-MAT.md) | [EX-FORM-MAT](plan/EX-FORM-MAT.md) | [EX-MAT](plan/EX-MAT.md) |
 
 共通数学は EX-MATH → EX-MATH-ENG → EX-MATH-CONT（連続体・場・輸送現象）を必要に応じ参照。制御は既存E04を優先し、倒立振子と電動機は既存EX-ENG-03/09を再利用。流体・熱・材料のベクトル解析、テンソル、拡散は正本を共通化する。旧番外編の依存は増やさない。暫定題材は各親計画に記載し、調査後に正式な問題計画として登録する。親計画の完了は子計画の完了と網羅性・独自性・数学前提・公開品質の監査後とし、EX-AUDITへ接続する。全国調査の初期40校は共通母集団の探索目安で、分野ごとの教材確認件数ではない。初期探索URLは確認の入口であり、全文・許諾の確認済みとはしない。追加の伝熱・計測等は既存分野との重複を点検してから拡張する。
 
@@ -133,3 +134,7 @@ REV-VISUALで既存公式集とSHM-003の図版を改訂。HARD-REVIEWで重点�
 REV-FORMULA-HIGH-SCHOOL を登録する。既存の通常公式集を高校物理の教科書相当資料・受験用公式集と照合し、高校標準・入試誘導の主公式、記号表、説明、図、計算例、カードを高校生向けに改訂する。THM-CYCLE-01 を最優先の具体例とし、周回積分等の大学範囲の表記は任意の発展に分離する。数学・番外編の明示的な大学入門は維持する。今後のFORM計画にも改訂済みの執筆規約を適用し、AUDITで全体を再確認する。
 
 - 早稲田理工の初回重点調査: [監査記録](docs/audits/REF-WASEDA.md)、独立作問 WAV-003・EM-010 を登録。旧年度の原典未取得範囲は明記。
+
+- 東京科学大・旧東工大の初回重点調査: [監査](docs/audits/REF-ISCT.md)、独立作問 THM-004・ATM-003 を登録。20年原典精査未達の範囲を明記。
+
+全国機械力学・振動工学調査の結果は[分野別監査](docs/audits/REF-ENG-NATIONAL.md)を参照。
