@@ -898,5 +898,16 @@
       "REF-CHATGPT-MATH"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、通常編の難関中心の配分を監査する。"
+  },
+  {
+    "id": "REV-INTRO",
+    "kind": "revision",
+    "title": "はじめにの独立ページ化と共通UIの理念文分離",
+    "asset": "src/render.mjs, scripts/build.mjs, DESIGN.md, tests/, about.html",
+    "dependencies": [
+      "BASE",
+      "REV-VISUAL"
+    ],
+    "detail": "理念・キャッチコピーをはじめにへ集約し、共通ナビ・フッター・トップを教材導線中心にする。"
   }
 ]
