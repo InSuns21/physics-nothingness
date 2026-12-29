@@ -270,6 +270,7 @@
       "EM-013",
       "MEC-013",
       "MEC-011",
+      "MEC-005",
       "SHM-004"
     ],
     "cards": [
@@ -762,7 +763,8 @@
     "misuse": "摩擦が仕事をする場合、力学的エネルギーだけが保存するとは限りません。",
     "relatedProblemIds": [
       "MEC-004",
-      "MEC-011"
+      "MEC-011",
+      "MEC-005"
     ],
     "cards": [
       {
@@ -1048,7 +1050,8 @@
     "relatedProblemIds": [
       "MEC-012",
       "MEC-004",
-      "MEC-003"
+      "MEC-003",
+      "MEC-005"
     ],
     "cards": [
       {
@@ -1113,7 +1116,8 @@
     "example": "右向き2 m/s²で加速する車内の質量3 kgの物体では、\n\\[F_{\\mathrm{inertial}}=-3\\times2=-6\\,\\mathrm N\\]",
     "misuse": "慣性系の運動方程式に慣性力を重ねて足しません。回転系内で移動する物体には他の慣性力も生じます。",
     "relatedProblemIds": [
-      "MEC-002"
+      "MEC-002",
+      "MEC-005"
     ],
     "cards": [
       {
