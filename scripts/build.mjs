@@ -12,12 +12,12 @@ const require=createRequire(import.meta.url),mathjax=dirname(require.resolve('ma
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
 function write(path,content){const dst=join(out,path);mkdirSync(dirname(dst),{recursive:true});writeFileSync(dst,content);}
 write('index.html',renderHome(formal,formulas));write('about.html',renderAbout());write('problems.html',renderListing(formal));
-write('extra.html',renderListing(formal,{extra:true}));write('formulas.html',renderFormulaPage(formulas));
-if(formulas.some(f=>f.category==='MATH'))write('formulas-math.html',renderFormulaPage(formulas.filter(f=>f.category==='MATH'),{title:'数学・近似の公式集',mathPage:true}));
-if(formulas.some(f=>f.category==='THM'))write('formulas-thm.html',renderFormulaPage(formulas.filter(f=>f.category==='THM'),{title:'熱力学の公式集',subjectPage:true}));
-if(formulas.some(f=>f.category==='ATM'))write('formulas-atm.html',renderFormulaPage(formulas.filter(f=>f.category==='ATM'),{title:'原子物理の公式集',subjectPage:true}));
+write('extra.html',renderListing(formal,{extra:true}));write('formulas.html',renderFormulaPage(formulas,formal));
+if(formulas.some(f=>f.category==='MATH'))write('formulas-math.html',renderFormulaPage(formulas.filter(f=>f.category==='MATH'),formal,{title:'数学・近似の公式集',mathPage:true}));
+if(formulas.some(f=>f.category==='THM'))write('formulas-thm.html',renderFormulaPage(formulas.filter(f=>f.category==='THM'),formal,{title:'熱力学の公式集',subjectPage:true}));
+if(formulas.some(f=>f.category==='ATM'))write('formulas-atm.html',renderFormulaPage(formulas.filter(f=>f.category==='ATM'),formal,{title:'原子物理の公式集',subjectPage:true}));
 for(const id of Object.keys(categories))write('categories/'+id.toLowerCase()+'.html',renderListing(formal,{base:'../',category:id}));
-for(const p of formal)write('problems/'+p.id+'.html',renderProblem(p,formal));
+for(const p of formal)write('problems/'+p.id+'.html',renderProblem(p,formal,formulas));
 write('.nojekyll','');write('manifest.json',JSON.stringify({problems:formal.map(p=>p.id),formulas:formulas.map(f=>f.id),formats:formatStats(formal)},null,2)+'\n');
 cpSync(join(root,'src/web'),join(out,'assets'),{recursive:true});cpSync(join(root,'src/physics'),join(out,'assets/physics'),{recursive:true});
 cpSync(join(mathjax,'es5'),join(out,'assets/mathjax'),{recursive:true});

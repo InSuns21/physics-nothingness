@@ -15,32 +15,32 @@ test('schema and format accounting',()=>{
   const bad2=structuredClone(problems);bad2[0].formulaIds.push('MISSING');assert.throws(()=>validate(bad2,formulas));
 });
 test('stable anchors and optional lecture',()=>{
-  const p=problems[0],html=renderProblem(p,problems);
+  const p=problems[0],html=renderProblem(p,problems,formulas);
   for(const question of p.questions){
     assert.ok(html.includes('id="q-'+question.id+'"'));assert.ok(html.includes('id="answer-'+question.id+'"'));
     assert.ok(html.includes('href="#answer-'+question.id+'"'));
   }
   assert.ok(html.includes('id="lecture"'));assert.ok(html.includes('data-animation='));
   const fixture={...p,id:'SHM-999',title:'試験用データ',lecture:undefined,animation:{kind:'none',omissionReason:'fixture',staticAlternative:'静止図で確認'}};
-  const second=renderProblem(fixture,[p,fixture]);
+  const second=renderProblem(fixture,[p,fixture],formulas);
   assert.ok(!second.includes('id="lecture"'));assert.ok(!second.includes('data-animation='));
   assert.ok(second.includes('href="SHM-003.html"'));assert.ok(second.includes('静止図で確認'));
   assert.ok(!renderListing([p,{...fixture,status:'fixture'}]).includes('試験用データ'));
 });
 test('formula source is shared',()=>{
-  const html=renderFormulaPage(formulas);
+  const html=renderFormulaPage(formulas,problems);
   for(const f of formulas){assert.ok(html.includes('id="'+f.id+'"'));assert.ok(html.includes('href="#'+f.id+'"'));}
   assert.ok(html.includes('id="formula-data"'));assert.ok(html.includes('data-f-answer hidden'));
 });
 
 test('formula definitions and display lines are shared',()=>{
   for(const f of formulas){assert.ok(Array.isArray(f.units)&&f.units.length>0,f.id);for(const row of f.units){assert.ok(row.symbol.includes('\\(')&&row.meaning&&row.unit,f.id);}}
-  const html=renderFormulaPage(formulas);assert.ok(html.includes('記号の意味と単位'));assert.ok(html.includes('<td>ばね定数</td><td>N/m</td>'));assert.equal(html.match(/class="formula-symbols"/g).length,formulas.length);assert.ok(html.includes('class="formula-line"'));assert.ok(!html.includes('関連問題は制作に合わせて追加'));
+  const html=renderFormulaPage(formulas,problems);assert.ok(html.includes('記号の意味と単位'));assert.ok(html.includes('<td>ばね定数</td><td>N/m</td>'));assert.equal(html.match(/class="formula-symbols"/g).length,formulas.length);assert.ok(html.includes('class="formula-line"'));assert.ok(!html.includes('関連問題は制作に合わせて追加'));
 });
 
 test('formula reference uses shared sidebar without duplicated table of contents',()=>{
   for(const fs of [formulas,formulas.filter(f=>f.category==='MATH')]){
-    const html=renderFormulaPage(fs);assert.ok(html.includes('class="page with-toc"'));assert.ok(html.includes('class="formula-page"'));assert.ok(html.includes('class="toc-wrap"'));assert.equal(html.match(/aria-label="公式集目次"/g).length,1);
+    const html=renderFormulaPage(fs,problems);assert.ok(html.includes('class="page with-toc"'));assert.ok(html.includes('class="formula-page"'));assert.ok(html.includes('class="toc-wrap"'));assert.equal(html.match(/aria-label="公式集目次"/g).length,1);
     assert.ok(html.indexOf('aria-label="公式集目次"')<html.indexOf('<main id="main">'));for(const f of fs){assert.equal(html.split('href="#'+f.id+'"').length-1,1);}
   }
 });
@@ -48,9 +48,9 @@ test('formula reference uses shared sidebar without duplicated table of contents
 test('formula symbol table schema rejects incomplete definitions',()=>{const bad=structuredClone(formulas);bad[0].units[0].meaning='';assert.throws(()=>validate(problems,bad));});
 
 test('formula figures and human-readable problem difficulty',()=>{
-  const html=renderFormulaPage(formulas);for(const f of formulas){assert.ok(f.figures?.length||f.figureOmissionReason,f.id);for(const d of f.figures||[]){assert.ok(d.svg.includes('role="img"')&&d.svg.includes('aria-label='));}}
+  const html=renderFormulaPage(formulas,problems);for(const f of formulas){assert.ok(f.figures?.length||f.figureOmissionReason,f.id);for(const d of f.figures||[]){assert.ok(d.svg.includes('role="img"')&&d.svg.includes('aria-label='));}}
   assert.equal(html.match(/data-teaching-figure/g).length,formulas.reduce((n,f)=>n+(f.figures?.length||0),0));
-  const p=problems.find(p=>p.id==='SHM-003');assert.equal(p.difficulty,'D2');assert.ok(renderProblem(p,problems).includes(' / 標準 / '));assert.ok(renderListing(problems).includes('<option value="D4">最難関</option>'));assert.ok(renderListing(problems).includes('・標準・'));
+  const p=problems.find(p=>p.id==='SHM-003');assert.equal(p.difficulty,'D2');assert.ok(renderProblem(p,problems,formulas).includes(' / 標準 / '));assert.ok(renderListing(problems).includes('<option value="D4">最難関</option>'));assert.ok(renderListing(problems).includes('・標準・'));
 });
 
 test('editorial copy appears only on the introduction page',()=>{
@@ -64,8 +64,8 @@ test('editorial copy appears only on the introduction page',()=>{
     assert.equal(about.split('href="'+url+'">'+label+'</a>').length-1,1);
     assert.ok(!main.includes('href="'+url+'"'));
   }
-  const root=[renderHome(problems,formulas),renderListing(problems),renderListing(problems,{extra:true}),renderFormulaPage(formulas),renderFormulaPage(formulas.filter(f=>f.category==='MATH'),{mathPage:true})];
-  const nested=[renderListing(problems,{base:'../',category:problems[0].category}),...problems.filter(p=>p.status==='formal').map(p=>renderProblem(p,problems))];
+  const root=[renderHome(problems,formulas),renderListing(problems),renderListing(problems,{extra:true}),renderFormulaPage(formulas,problems),renderFormulaPage(formulas.filter(f=>f.category==='MATH'),problems,{mathPage:true})];
+  const nested=[renderListing(problems,{base:'../',category:problems[0].category}),...problems.filter(p=>p.status==='formal').map(p=>renderProblem(p,problems,formulas))];
   for(const html of [...root,...nested]){assert.ok(!html.includes(copy));assert.ok(!html.includes('<footer'));assert.ok(!html.includes('目的不明の装置を、物理法則で解き明かします。'));}
   for(const html of root)assert.ok(html.includes('href="about.html">はじめに</a>'));
   for(const html of nested)assert.ok(html.includes('href="../about.html">はじめに</a>'));
@@ -79,4 +79,21 @@ test('home has a single shared sidebar with category and study links',()=>{
   for(const p of ['categories/shm.html','problems.html','formulas.html','extra.html','about.html'])assert.ok(sidebar.includes('href="'+p+'"'));
   assert.ok(main.includes('class="problem-list"'));
   assert.ok(!main.includes('class="category-list"'));
+});
+
+test('related links use escaped titles from the canonical records, not internal IDs',()=>{
+  const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  const byId=new Map(formulas.map(f=>[f.id,f]));
+  const formal=problems.filter(p=>p.status==='formal');
+  for(const p of formal){
+    const html=renderProblem(p,formal,formulas);
+    for(const id of p.formulaIds)assert.ok(html.includes('href="../formulas.html#'+id+'">'+escapeText(byId.get(id).title)+'</a>'),p.id+' '+id);
+  }
+  const pilot=formal.find(p=>p.id==='SHM-003');assert.equal(pilot.formulaIds.length,6);
+  const renamed=formulas.map(f=>f.id===pilot.formulaIds[0]?{...f,title:'A & <B>'}:f);
+  assert.ok(renderProblem(pilot,formal,renamed).includes('>A &amp; &lt;B&gt;</a>'));
+  assert.throws(()=>renderProblem(pilot,formal,formulas.filter(f=>f.id!==pilot.formulaIds[0])),/Missing linked title/);
+  const reference=renderFormulaPage(formulas,formal);
+  for(const f of formulas)for(const id of f.relatedProblemIds){const p=formal.find(p=>p.id===id);assert.ok(reference.includes('href="problems/'+id+'.html">'+escapeText(p.title)+'</a>'));}
+  assert.throws(()=>renderFormulaPage(formulas,[]),/Missing linked title/);
 });
