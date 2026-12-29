@@ -43,7 +43,8 @@
     "example": "波長600 nm、\\(h=6.63\\times10^{-34}\\,\\mathrm{J\\,s}\\)、\\(c=3.00\\times10^8\\,\\mathrm{m/s}\\) とすると、\n\\[E=\\frac{6.63\\times10^{-34}\\times3.00\\times10^8}{600\\times10^{-9}}=3.32\\times10^{-19}\\,\\mathrm J\\]\n\\[p=\\frac{6.63\\times10^{-34}}{600\\times10^{-9}}=1.11\\times10^{-27}\\,\\mathrm{kg\\,m/s}\\]",
     "misuse": "光の強度を光子1個のエネルギーと混同しない。",
     "relatedProblemIds": [
-      "ATM-001"
+      "ATM-001",
+      "ATM-002"
     ],
     "cards": [
       {
@@ -102,8 +103,9 @@
     "example": "100 Vの電位上昇で、\\(e=1.60\\times10^{-19}\\,\\mathrm C\\)、\\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\) とすると、\n\\[K=1.60\\times10^{-17}\\,\\mathrm J=100\\,\\mathrm{eV}\\]\n\\[v=\\sqrt{\\frac{2K}{m}}=5.93\\times10^6\\,\\mathrm{m/s}\\]",
     "misuse": "電子の電荷を正としない。eVは電圧の単位ではありません。",
     "relatedProblemIds": [
-      "ATM-003",
-      "ATM-001"
+      "ATM-001",
+      "ATM-002",
+      "ATM-003"
     ],
     "cards": [
       {
@@ -348,7 +350,9 @@
     "derivation": "エネルギー保存から最大光子エネルギーは \\(eV\\)。これに \\(h\\nu=hc/\\lambda\\) を適用します。",
     "example": "連続X線の短波長端が0.10 nmなら、\n\\[eV=\\frac{1240\\,\\mathrm{eV\\,nm}}{0.10\\,\\mathrm{nm}}=12.4\\,\\mathrm{keV}\\]\n対応する電位差の大きさは12.4 kVです。",
     "misuse": "短波長端と特性X線のピークを混同しない。連続X線の全光子が最大エネルギーを持つわけではありません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-002"
+    ],
     "cards": [
       {
         "type": "equation",
