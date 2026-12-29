@@ -1196,11 +1196,10 @@
       "直線の傾きと切片"
     ],
     "assumptions": [
-      "紙上の仮想観測であり実機の製作・操作は扱わない。",
-      "単色電子波が薄い理想透過格子に垂直入射する。格子の前後で電子の運動エネルギーは変化しない。非相対論近似を用いる。",
+      "単色電子波が薄い理想透過格子に垂直入射する。格子の前後で電子の運動エネルギーは変化しない。",
       "前方（法線からの角度の絶対値が90°未満）の回折方向のみを数える。回折強度や検出器の有限の大きさは考えない。"
     ],
-    "problem": "<p>あるおばさんは、格子間隔の分からない薄い透過格子を通る電子波について、回折角を調べることにした。以下は紙上で与えられた仮想観測データである。</p><p>電子の電荷を \\(-e\\)（\\(e=1.60\\times10^{-19}\\,\\mathrm C\\)）、質量を \\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\)、プランク定数を \\(h=6.63\\times10^{-34}\\,\\mathrm{J\\,s}\\) とする。表示電圧を \\(V\\)、未知の一定のずれを \\(V_0\\) とし、入射電子の運動エネルギーは \\(e(V+V_0)\\) である。ただし \\(V+V_0>0\\) とし、非相対論近似が成り立つ。</p><p>格子の周期を \\(d\\)、電子波の波長を \\(\\lambda\\) とする。法線から測った正の \\(j\\) 次回折角 \\(\\theta_j\\) は \\(d\\sin\\theta_j=j\\lambda\\)（\\(j=1,2,\\ldots\\)）を満たすとする。おばさんは一次の角度を測り、\\(Y=1/\\sin^2\\theta_1\\) を計算した。値の丸めは無視する。</p><table><thead><tr><th>表示電圧 V (V)</th><th>Y（無次元）</th></tr></thead><tbody><tr><td>100</td><td>80</td></tr><tr><td>280</td><td>200</td></tr></tbody></table>",
+    "problem": "<p>あるおばさんは、格子間隔の分からない薄い透過格子を通る電子波について、回折角を調べることにした。</p><p>電子の電荷を \\(-e\\)（\\(e=1.60\\times10^{-19}\\,\\mathrm C\\)）、質量を \\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\)、プランク定数を \\(h=6.63\\times10^{-34}\\,\\mathrm{J\\,s}\\) とする。表示電圧を \\(V\\)、未知の一定のずれを \\(V_0\\) とし、入射電子の運動エネルギーは \\(e(V+V_0)\\) である。ただし \\(V+V_0>0\\) とする。</p><p>格子の周期を \\(d\\)、電子波の波長を \\(\\lambda\\) とする。法線から測った正の \\(j\\) 次回折角 \\(\\theta_j\\) は \\(d\\sin\\theta_j=j\\lambda\\)（\\(j=1,2,\\ldots\\)）を満たすとする。おばさんは一次の角度を測り、\\(Y=1/\\sin^2\\theta_1\\) を計算した。値の丸めは無視する。</p><table><thead><tr><th>表示電圧 V (V)</th><th>Y（無次元）</th></tr></thead><tbody><tr><td>100</td><td>80</td></tr><tr><td>280</td><td>200</td></tr></tbody></table>",
     "diagram": {
       "kind": "svg",
       "svg": "<svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"電子波が薄い格子に垂直に入射し、正方向の回折角を法線から測る。\"><path d=\"M42 115H360\" stroke=\"#64748b\" stroke-dasharray=\"5 4\" fill=\"none\"/><rect x=\"170\" y=\"27\" width=\"10\" height=\"176\" fill=\"#d5dee4\" stroke=\"#435462\"/><g stroke=\"#fff\" stroke-width=\"3\"><path d=\"M170 48H180\"/><path d=\"M170 70H180\"/><path d=\"M170 92H180\"/><path d=\"M170 114H180\"/><path d=\"M170 136H180\"/><path d=\"M170 158H180\"/><path d=\"M170 180H180\"/></g><path d=\"M35 115H159L151 110M159 115L151 120\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M180 115L323 58L313 57M323 58L317 66\" fill=\"none\" stroke=\"#9b4d19\" stroke-width=\"2.5\"/><path d=\"M223 115A43 43 0 0 0 220 99\" fill=\"none\" stroke=\"#435462\"/><text x=\"238\" y=\"102\">θ</text><text x=\"36\" y=\"97\">電子波</text><text x=\"175\" y=\"18\" text-anchor=\"middle\">薄い格子</text><text x=\"332\" y=\"47\" text-anchor=\"middle\">回折方向</text><text x=\"360\" y=\"137\" text-anchor=\"end\">法線</text><path d=\"M193 92V114M190 92H196M190 114H196\" stroke=\"#435462\"/><text x=\"203\" y=\"86\">d</text><text x=\"200\" y=\"224\" text-anchor=\"middle\">格子間隔・角度は模式的</text></svg>",
@@ -1225,13 +1224,13 @@
       },
       {
         "id": 5,
-        "html": "表示電圧を130 Vとした仮想観測について、6次の回折角を求めよ。また10次の前方回折が存在する表示電圧の範囲を求め、130 Vで10次を数えられるか判定せよ。"
+        "html": "表示電圧を130 Vとしたとき、6次の回折角を求めよ。また10次の前方回折が存在する表示電圧の範囲を求め、130 Vで10次を数えられるか判定せよ。"
       }
     ],
     "solution": [
       {
         "id": 1,
-        "html": "<p>非相対論的な運動エネルギーは \\(p^2/(2m)\\) です。与えられたエネルギーに等しいので、</p>\\[p=\\sqrt{2me(V+V_0)}\\]<p>ド・ブロイの関係 \\(\\lambda=h/p\\) を用いると、</p>\\[\\lambda=\\frac{h}{\\sqrt{2me(V+V_0)}}\\]<p>電圧が高いほど運動量が大きく、波長は短くなります。</p>"
+        "html": "<p>電子の運動エネルギーは \\(p^2/(2m)\\) です。与えられたエネルギーに等しいので、</p>\\[p=\\sqrt{2me(V+V_0)}\\]<p>ド・ブロイの関係 \\(\\lambda=h/p\\) を用いると、</p>\\[\\lambda=\\frac{h}{\\sqrt{2me(V+V_0)}}\\]<p>電圧が高いほど運動量が大きく、波長は短くなります。</p>"
       },
       {
         "id": 2,
@@ -1239,7 +1238,7 @@
       },
       {
         "id": 3,
-        "html": "<p>二点の差を取ると、</p>\\[A=\\frac{200-80}{280-100}=\\frac23\\,\\mathrm{V^{-1}}\\]\\[AV_0=80-\\frac23\\times100=\\frac{40}{3}\\]\\[V_0=\\frac{40/3}{2/3}=20.0\\,\\mathrm V\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 275\" role=\"img\" aria-label=\"Vと1/sin二乗θ1のグラフ。100 Vで80、280 Vで200。切片は40/3。\"><path d=\"M58 25V225H355\" stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"/><g stroke=\"#bbc7cf\" stroke-dasharray=\"3 3\"><path d=\"M58 158.33H350M58 91.67H350M58 25H350\"/></g><path d=\"M58 213.89L350 47.22\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><g fill=\"#195f99\" stroke=\"white\" stroke-width=\"1.5\"><circle cx=\"155.33\" cy=\"158.33\" r=\"5\"/><circle cx=\"330.53\" cy=\"58.33\" r=\"5\"/></g><g text-anchor=\"end\"><text x=\"48\" y=\"230\">0</text><text x=\"48\" y=\"163\">80</text><text x=\"48\" y=\"96\">160</text><text x=\"48\" y=\"30\">240</text></g><g text-anchor=\"middle\"><text x=\"58\" y=\"244\">0</text><text x=\"155.33\" y=\"244\">100</text><text x=\"330.53\" y=\"244\">280</text></g><text x=\"58\" y=\"16\">1/sin² θ₁</text><text x=\"350\" y=\"266\" text-anchor=\"end\">V (V)</text><text x=\"166\" y=\"151\">(100, 80)</text><text x=\"319\" y=\"48\" text-anchor=\"end\">(280, 200)</text><text x=\"68\" y=\"205\">切片 40/3</text></svg><figcaption>図2　仮想観測値と直線。縦軸は無次元量。</figcaption></figure><p>傾きの式を \\(d>0\\) について解きます。</p>\\[d=h\\sqrt{\\frac{A}{2me}}\\]\\[d=6.63\\times10^{-34}\\sqrt{\\frac{2/3}{2(9.11\\times10^{-31})(1.60\\times10^{-19})}}\\simeq1.00\\times10^{-9}\\,\\mathrm m\\]<p>つまり約1.00 nmです。求めた電圧のずれを使うと \\(Y(100)=80,\\ Y(280)=200\\) と観測値に戻ります。</p>"
+        "html": "<p>二点の差を取ると、</p>\\[A=\\frac{200-80}{280-100}=\\frac23\\,\\mathrm{V^{-1}}\\]\\[AV_0=80-\\frac23\\times100=\\frac{40}{3}\\]\\[V_0=\\frac{40/3}{2/3}=20.0\\,\\mathrm V\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 275\" role=\"img\" aria-label=\"Vと1/sin二乗θ1のグラフ。100 Vで80、280 Vで200。切片は40/3。\"><path d=\"M58 25V225H355\" stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"/><g stroke=\"#bbc7cf\" stroke-dasharray=\"3 3\"><path d=\"M58 158.33H350M58 91.67H350M58 25H350\"/></g><path d=\"M58 213.89L350 47.22\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><g fill=\"#195f99\" stroke=\"white\" stroke-width=\"1.5\"><circle cx=\"155.33\" cy=\"158.33\" r=\"5\"/><circle cx=\"330.53\" cy=\"58.33\" r=\"5\"/></g><g text-anchor=\"end\"><text x=\"48\" y=\"230\">0</text><text x=\"48\" y=\"163\">80</text><text x=\"48\" y=\"96\">160</text><text x=\"48\" y=\"30\">240</text></g><g text-anchor=\"middle\"><text x=\"58\" y=\"244\">0</text><text x=\"155.33\" y=\"244\">100</text><text x=\"330.53\" y=\"244\">280</text></g><text x=\"58\" y=\"16\">1/sin² θ₁</text><text x=\"350\" y=\"266\" text-anchor=\"end\">V (V)</text><text x=\"166\" y=\"151\">(100, 80)</text><text x=\"319\" y=\"48\" text-anchor=\"end\">(280, 200)</text><text x=\"68\" y=\"205\">切片 40/3</text></svg><figcaption>図2　観測値と直線。縦軸は無次元量。</figcaption></figure><p>傾きの式を \\(d>0\\) について解きます。</p>\\[d=h\\sqrt{\\frac{A}{2me}}\\]\\[d=6.63\\times10^{-34}\\sqrt{\\frac{2/3}{2(9.11\\times10^{-31})(1.60\\times10^{-19})}}\\simeq1.00\\times10^{-9}\\,\\mathrm m\\]<p>つまり約1.00 nmです。求めた電圧のずれを使うと \\(Y(100)=80,\\ Y(280)=200\\) と観測値に戻ります。</p>"
       },
       {
         "id": 4,
@@ -1247,7 +1246,7 @@
       },
       {
         "id": 5,
-        "html": "<p>130 Vでは \\(Y=(2/3)(130+20)=100\\) です。したがって6次の角度は、</p>\\[\\sin\\theta_6=\\frac6{10}=0.600,\\quad\\theta_6\\simeq36.9^\\circ\\]<p>10次が前方に存在するには \\(10^2<Y\\) が必要です。</p>\\[100<\\frac23(V+20)\\quad\\Longrightarrow\\quad V>130\\,\\mathrm V\\]<p>130 Vちょうどでは \\(\\theta_{10}=90^\\circ\\) となり格子面に平行な方向なので、指定した前方回折には数えません。前方の正の最大次数は9です。なお、上の電圧範囲は非相対論近似が成り立つ範囲内での条件です。角度測定の誤差や有限検出器についてはモデル外としています。</p>"
+        "html": "<p>130 Vでは \\(Y=(2/3)(130+20)=100\\) です。したがって6次の角度は、</p>\\[\\sin\\theta_6=\\frac6{10}=0.600,\\quad\\theta_6\\simeq36.9^\\circ\\]<p>10次が前方に存在するには \\(10^2<Y\\) が必要です。</p>\\[100<\\frac23(V+20)\\quad\\Longrightarrow\\quad V>130\\,\\mathrm V\\]<p>130 Vちょうどでは \\(\\theta_{10}=90^\\circ\\) となり格子面に平行な方向なので、指定した前方回折には数えません。前方の正の最大次数は9です。</p>"
       }
     ],
     "numericalResult": "\\(V_0=20.0\\,\\mathrm V\\)、\\(d\\simeq1.00\\,\\mathrm{nm}\\)、最大次数8と14、\\(\\theta_6\\simeq36.9^\\circ\\)、10次の前方条件 \\(V>130\\,\\mathrm V\\)。",
@@ -1731,15 +1730,15 @@
       "仕事と運動エネルギー"
     ],
     "assumptions": [
-      "紙上の理想モデル。粒子の質量を m、電荷を −q（q>0）とする。重力、磁場、抵抗を無視する。",
+      "粒子の質量を m、電荷を −q（q>0）とする。重力、磁場、抵抗を無視する。",
       "電場の向きは常に x 軸正方向。電場は指定時刻に領域全体で瞬時に切り替わるモデルとし、粒子の位置・速度は切替時に連続とする。",
       "原点から再び原点へ戻った時点で観測を終える。領域の長さ L = 12.0 cm。"
     ],
-    "problem": "<p>あるおじさんは、電荷が負の粒子を何度も同じ向きに送り出し、引き返すまでの時刻と位置を紙上のモデルで調べた。粒子は時刻0に原点から右向きの速さ \\(v_0\\) で一様電場の領域へ入る。質量 \\(m\\)、電荷 \\(-q\\)（\\(q>0\\)）とする。右向きを \\(x\\) 軸正方向とし、電場も右向きとする。</p><p>試行Aでは電場の強さを \\(E_1=200\\,\\mathrm{N/C}\\) に保った。折返しまでの時刻は \\(20.0\\,\\mathrm{\\mu s}\\)、原点から折返し点までの距離は \\(4.00\\,\\mathrm{cm}\\) だった。試行Bでは初速を変えず、時刻 \\(10.0\\,\\mathrm{\\mu s}\\) に電場の強さを \\(E_2=100\\,\\mathrm{N/C}\\) に切り替えた。その後は一定とし、折返し時刻は \\(30.0\\,\\mathrm{\\mu s}\\) だった。測定の丸めは無視する。</p>",
+    "problem": "<p>あるおじさんは、電荷が負の粒子を何度も同じ向きに送り出し、引き返すまでの時刻と位置を調べた。粒子は時刻0に原点から右向きの速さ \\(v_0\\) で一様電場の領域へ入る。質量 \\(m\\)、電荷 \\(-q\\)（\\(q>0\\)）とする。右向きを \\(x\\) 軸正方向とし、電場も右向きとする。</p><p>試行Aでは電場の強さを \\(E_1=200\\,\\mathrm{N/C}\\) に保った。折返しまでの時刻は \\(20.0\\,\\mathrm{\\mu s}\\)、原点から折返し点までの距離は \\(4.00\\,\\mathrm{cm}\\) だった。試行Bでは初速を変えず、時刻 \\(10.0\\,\\mathrm{\\mu s}\\) に電場の強さを \\(E_2=100\\,\\mathrm{N/C}\\) に切り替えた。その後は一定とし、折返し時刻は \\(30.0\\,\\mathrm{\\mu s}\\) だった。測定の丸めは無視する。</p>",
     "diagram": {
       "kind": "svg",
-      "svg": "<svg viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"負電荷の粒子が原点から右に入射し、右向きの電場により左向きの力を受ける紙上モデル。\"><rect x=\"70\" y=\"36\" width=\"270\" height=\"117\" fill=\"#e8f3f8\" stroke=\"#435462\" stroke-dasharray=\"4 3\"/><path d=\"M70 100H355L347 95M355 100L347 105\" stroke=\"#435462\" fill=\"none\"/><g stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"><path d=\"M95 54h55l-8 -5m8 5l-8 5\"/><path d=\"M175 54h55l-8 -5m8 5l-8 5\"/><path d=\"M255 54h55l-8 -5m8 5l-8 5\"/></g><text x=\"205\" y=\"25\" text-anchor=\"middle\">一様な電場 E</text><circle cx=\"70\" cy=\"100\" r=\"9\" fill=\"#fff\" stroke=\"#435462\" stroke-width=\"2\"/><path d=\"M65 100h10\" stroke=\"#435462\" stroke-width=\"2\"/><path d=\"M82 100H133L125 95M133 100L125 105\" stroke=\"#9b4d19\" stroke-width=\"2\" fill=\"none\"/><text x=\"106\" y=\"90\">v₀</text><text x=\"70\" y=\"174\" text-anchor=\"middle\">0</text><text x=\"340\" y=\"174\" text-anchor=\"middle\">L</text><text x=\"363\" y=\"104\">x</text><text x=\"205\" y=\"199\" text-anchor=\"middle\">電場の領域（模式図）</text></svg>",
-      "caption": "図1　負電荷の粒子と電場の向き。紙上の模式図であり実機の構成を示すものではない。"
+      "svg": "<svg viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"負電荷の粒子が原点から右に入射し、右向きの電場により左向きの力を受ける模式図。\"><rect x=\"70\" y=\"36\" width=\"270\" height=\"117\" fill=\"#e8f3f8\" stroke=\"#435462\" stroke-dasharray=\"4 3\"/><path d=\"M70 100H355L347 95M355 100L347 105\" stroke=\"#435462\" fill=\"none\"/><g stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"><path d=\"M95 54h55l-8 -5m8 5l-8 5\"/><path d=\"M175 54h55l-8 -5m8 5l-8 5\"/><path d=\"M255 54h55l-8 -5m8 5l-8 5\"/></g><text x=\"205\" y=\"25\" text-anchor=\"middle\">一様な電場 E</text><circle cx=\"70\" cy=\"100\" r=\"9\" fill=\"#fff\" stroke=\"#435462\" stroke-width=\"2\"/><path d=\"M65 100h10\" stroke=\"#435462\" stroke-width=\"2\"/><path d=\"M82 100H133L125 95M133 100L125 105\" stroke=\"#9b4d19\" stroke-width=\"2\" fill=\"none\"/><text x=\"106\" y=\"90\">v₀</text><text x=\"70\" y=\"174\" text-anchor=\"middle\">0</text><text x=\"340\" y=\"174\" text-anchor=\"middle\">L</text><text x=\"363\" y=\"104\">x</text><text x=\"205\" y=\"199\" text-anchor=\"middle\">電場の領域（模式図）</text></svg>",
+      "caption": "図1　負電荷の粒子と電場の向き。"
     },
     "questions": [
       {
