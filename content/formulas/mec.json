@@ -259,6 +259,7 @@
       "MEC-009",
       "MEC-010",
       "THM-002",
+      "MEC-012",
       "EM-013"
     ],
     "cards": [
@@ -319,7 +320,8 @@
     "example": "垂直抗力20 N、静止摩擦係数0.4、動摩擦係数0.3とすると、\n\\[f_{s,\\max}=0.4\\times20=8\\,\\mathrm N\\]\n水平に5 Nで引いて静止していれば静止摩擦力は5 N、すべっていれば\n\\[f_k=0.3\\times20=6\\,\\mathrm N\\]",
     "misuse": "静止摩擦力を常に最大値としません。斜面や鉛直方向の外力があるとNはmgとは限りません。",
     "relatedProblemIds": [
-      "MEC-009"
+      "MEC-009",
+      "MEC-012"
     ],
     "cards": [
       {
@@ -1024,7 +1026,9 @@
     "derivation": "短時間に回転する角をΔθとすると、速度の変化の大きさは約vΔθです。時間で割ると\n\\[a=v\\omega=\\frac{v^2}{r}\\]",
     "example": "質量0.5 kg、半径2 m、速さ4 m/sの等速円運動では、\n\\[a=4^2/2=8\\,\\mathrm{m/s^2}\\]\n\\[F_{\\mathrm{in}}=0.5\\times8=4\\,\\mathrm N\\]",
     "misuse": "向心力という新しい力を足しません。実在する力の中心向き成分の合計が必要な向心力です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-012"
+    ],
     "cards": [
       {
         "type": "equation",
