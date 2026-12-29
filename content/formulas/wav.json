@@ -159,7 +159,8 @@
     "example": "波長 \\(0.60\\,\\mathrm m\\) の波で位置の差が \\(0.15\\,\\mathrm m\\) なら、\n\\[|\\Delta\\phi|=2\\pi\\times\\frac{0.15}{0.60}=\\frac{\\pi}{2}\\,\\mathrm{rad}\\]",
     "misuse": "位置も時刻も異なる2点では両方の項を考えます。同位相は位相差が0だけでなく \\(2\\pi\\) の整数倍の場合も含みます。",
     "relatedProblemIds": [
-      "OPT-009"
+      "OPT-009",
+      "OPT-011"
     ],
     "cards": [
       {
@@ -203,7 +204,9 @@
     "derivation": "媒質の変位が小さく、波が互いの進行を乱さないとき、各波の変位を加えたものも波として成り立ちます。",
     "example": "ある瞬間に2波の変位が \\(+0.030\\,\\mathrm m\\) と \\(-0.010\\,\\mathrm m\\) なら、\n\\[y=0.030-0.010=0.020\\,\\mathrm m\\]",
     "misuse": "振幅の大きさだけを足すのではなく、その瞬間の符号付き変位を足します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-011"
+    ],
     "cards": [
       {
         "type": "equation",
