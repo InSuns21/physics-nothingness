@@ -1,3 +1,4 @@
+import {attachVaporPlayer} from './vapor-player.mjs';
 import {fromMeasurements,withPeriod,stateAt} from './physics/shm.mjs';
 import {G,graphPoint,cartSpring,curve,markers} from './physics/shm-geometry.mjs';
 
@@ -57,7 +58,8 @@ for(const form of qa(document,'[data-problem-filter]')){
   filter();
 }
 
-for(const root of qa(document,'[data-animation]')){
+for(const root of qa(document,'[data-animation-kind="vapor-transfer"]'))players.push(attachVaporPlayer(root));
+for(const root of qa(document,'[data-animation]:not([data-animation-kind="vapor-transfer"])')){
   const initial=fromMeasurements(JSON.parse(root.dataset.animation));
   let p=initial,t=0,playing=false,prev=null,raf=0;
   const slider=q(root,'[data-time]'),button=q(root,'[data-play]');
