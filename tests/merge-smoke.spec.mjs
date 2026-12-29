@@ -15,7 +15,9 @@ const beatTarget=problems.find(p=>p.id==='WAV-002');
 if((scope?.shared||scope?.problems?.includes('WAV-002'))&&beatTarget&&!problemTargets.includes(beatTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(beatTarget);}
 const thermalTarget=problems.find(p=>p.id==='THM-001');
 if(scope?.problems?.includes('THM-001')&&thermalTarget&&!problemTargets.includes(thermalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(thermalTarget);}
-const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):formulas.slice(0,1);
+// Use a prompt with inline TeX as the representative shared-change card.
+const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
+const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
 async function ready(page){
@@ -99,6 +101,11 @@ test('@merge-smoke affected formula pages and one card per page',async({page})=>
     await page.locator('[data-mode="cards"]').click();
     await page.locator('[data-f-level]').selectOption('all');
     await page.locator('[data-f-category]').selectOption(rows[0].category);
+    const question=page.locator('[data-f-question]');
+    const firstPrompt=formulas.find(f=>f.category===rows[0].category).cards[0].prompt;
+    const inlineMathCount=(firstPrompt.match(/\\\(/g)||[]).length;
+    await expect(question.locator('mjx-container')).toHaveCount(inlineMathCount);
+    await expect(question).not.toContainText('\\\\(');
     const answer=page.locator('[data-f-answer]'),button=page.locator('[data-f-reveal]');
     const position=()=>button.evaluate(el=>{
       const r=el.getBoundingClientRect(),c=el.closest('[data-f-card]').getBoundingClientRect();
