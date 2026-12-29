@@ -1,6 +1,9 @@
 # Q-MEC-010 — 液体の中で同じ形の物体を落とし続けるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-mec010-20261229-1915
+着手: 2026-12-29T19:15:31+09:00
+成果物: content/problems.json (MEC-010), src/physics/ の専用モデル、共通描画への登録、tests/ の検証、docs/audits/Q-MEC-010.md
 問題ID: MEC-010 / 主分野: MEC
 
 着想: 2023年共通テスト物理第2問の終端速度測定（[第三者掲載問題](https://bouseijuku.sakura.ne.jp/2023kyotu-buturi-mondai.pdf) 印刷15頁、2026-12-29確認。公式原典は未照合）。[REF-CENTER監査](../docs/audits/REF-CENTER.md)参照。原文・図・数値・誘導は利用しない。
