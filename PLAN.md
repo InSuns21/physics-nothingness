@@ -73,7 +73,7 @@ Q-EM-004〜006を登録。長方形・三角形の直線通過、円形回路の
 
 ## センター試験・共通テストの装置発掘（追加）
 
-[REF-CENTER](plan/REF-CENTER.md) と [独自作問サンプル](docs/center-device-samples-2026-12-29.md) を追加。2006〜2020年度センター試験と2021〜2026年度共通テストを同等の重点対象とし、選択年度から10件の独立子計画を登録。調査・作問の重複を避け、通常編に登録して調整。AUDITの依存に追加。原典照合と正式問題の制作・試解は未実施。
+[REF-CENTER](plan_done/REF-CENTER.md) と [独自作問サンプル](docs/center-device-samples-2026-12-29.md) を追加。2006〜2020年度センター試験と2021〜2026年度共通テストを同等の重点対象とし、選択年度から10件の独立子計画を登録。調査・作問の重複を避け、通常編に登録して調整。AUDITの依存に追加。[年度別調査監査](docs/audits/REF-CENTER.md)で21年度を一次スクリーニングし、追加3件（Q-MEC-010、Q-EM-011、Q-EM-012）を登録。旧年度公式原典の全問照合と正式問題の制作・試解は未実施。
 
 ## 虚無機械工学番外編（別枠）
 
@@ -106,9 +106,9 @@ Q-EM-004〜006を登録。長方形・三角形の直線通過、円形回路の
 | シリーズ | 全国調査 | 数学差分・専門基礎 | 演習親計画 |
 |---|---|---|---|
 | 虚無流体力学編 | [REF-ENG-FLUID](plan/REF-ENG-FLUID.md) | [EX-FORM-FLUID](plan/EX-FORM-FLUID.md) | [EX-FLUID](plan/EX-FLUID.md) |
-| 虚無制御工学編 | [REF-ENG-CTRL](plan/REF-ENG-CTRL.md) | [EX-FORM-CTRL](plan/EX-FORM-CTRL.md) | [EX-CTRL](plan/EX-CTRL.md) |
+| 虚無制御工学編 | [REF-ENG-CTRL](plan_done/REF-ENG-CTRL.md) | [EX-FORM-CTRL](plan/EX-FORM-CTRL.md) | [EX-CTRL](plan/EX-CTRL.md) |
 | 虚無工業熱力学編 | [REF-ENG-THERMO](plan/REF-ENG-THERMO.md) | [EX-FORM-THERMO](plan/EX-FORM-THERMO.md) | [EX-THERMO](plan/EX-THERMO.md) |
-| 虚無材料工学編 | [REF-ENG-MAT](plan/REF-ENG-MAT.md) | [EX-FORM-MAT](plan/EX-FORM-MAT.md) | [EX-MAT](plan/EX-MAT.md) |
+| 虚無材料工学編 | [REF-ENG-MAT](plan_done/REF-ENG-MAT.md) | [EX-FORM-MAT](plan/EX-FORM-MAT.md) | [EX-MAT](plan/EX-MAT.md) |
 
 共通数学は EX-MATH → EX-MATH-ENG → EX-MATH-CONT（連続体・場・輸送現象）を必要に応じ参照。制御は既存E04を優先し、倒立振子と電動機は既存EX-ENG-03/09を再利用。流体・熱・材料のベクトル解析、テンソル、拡散は正本を共通化する。旧番外編の依存は増やさない。暫定題材は各親計画に記載し、調査後に正式な問題計画として登録する。親計画の完了は子計画の完了と網羅性・独自性・数学前提・公開品質の監査後とし、EX-AUDITへ接続する。全国調査の初期40校は共通母集団の探索目安で、分野ごとの教材確認件数ではない。初期探索URLは確認の入口であり、全文・許諾の確認済みとはしない。追加の伝熱・計測等は既存分野との重複を点検してから拡張する。
 

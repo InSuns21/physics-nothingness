@@ -87,7 +87,8 @@
       "Q-MEC-006",
       "Q-MEC-007",
       "Q-MEC-008",
-      "Q-MEC-009"
+      "Q-MEC-009",
+      "Q-MEC-010"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -158,7 +159,9 @@
       "Q-EM-007",
       "Q-EM-008",
       "Q-EM-009",
-      "Q-EM-010"
+      "Q-EM-010",
+      "Q-EM-011",
+      "Q-EM-012"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -794,7 +797,7 @@
     "id": "REF-ENG-CTRL",
     "kind": "research",
     "title": "全国大学の古典制御・現代制御・システム制御・計測制御公開教材調査",
-    "asset": "番外編 REF-ENG-CTRL（具体パスはclaim時に確定）",
+    "asset": "docs/audits/REF-ENG-CTRL.md、docs/engineering-university-pool.md、EX-CTRL-01〜07の計画",
     "dependencies": [],
     "detail": "虚無制御工学編の原典調査・科目網羅性・独自作問候補と必要数学の差分監査。"
   },
@@ -818,9 +821,17 @@
       "REF-ENG-CTRL",
       "EX-FORM-CTRL",
       "EX-ENG-03",
-      "EX-ENG-09"
+      "EX-ENG-09",
+      "EX-CTRL-01",
+      "EX-CTRL-02",
+      "EX-CTRL-03",
+      "EX-CTRL-04",
+      "EX-CTRL-05",
+      "EX-CTRL-06",
+      "EX-CTRL-07",
+      "EX-ENG-01"
     ],
-    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
+    "detail": "制御工学の正式子計画7件と既存機械力学3題の再利用。全子計画・数学前提・通常編との分離・公開品質を監査する。"
   },
   {
     "id": "REF-ENG-THERMO",
@@ -857,7 +868,7 @@
     "id": "REF-ENG-MAT",
     "kind": "research",
     "title": "全国大学の材料力学・固体力学・材料科学・金属材料・結晶・強度公開教材調査",
-    "asset": "番外編 REF-ENG-MAT（具体パスはclaim時に確定）",
+    "asset": "docs/audits/REF-ENG-MAT.md、EX-MAT-01〜08の設計・台帳",
     "dependencies": [],
     "detail": "虚無材料工学編の原典調査・科目網羅性・独自作問候補と必要数学の差分監査。"
   },
@@ -880,9 +891,17 @@
     "asset": "番外編 EX-MAT（具体パスはclaim時に確定）",
     "dependencies": [
       "REF-ENG-MAT",
-      "EX-FORM-MAT"
+      "EX-FORM-MAT",
+      "EX-MAT-01",
+      "EX-MAT-02",
+      "EX-MAT-03",
+      "EX-MAT-04",
+      "EX-MAT-05",
+      "EX-MAT-06",
+      "EX-MAT-07",
+      "EX-MAT-08"
     ],
-    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
+    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。 初回8題（EX-MAT-01〜08）を個別登録。"
   },
   {
     "id": "REV-CI-SPEED",
@@ -1082,7 +1101,7 @@
     "id": "Q-THM-004",
     "kind": "problem",
     "title": "温度の違う二容器の液滴を消すおじさん",
-    "asset": "独自演習 THM-004（設定図・解説・アニメーション・検証）",
+    "asset": "content/problems.json THM-004、熱力学アニメーション、数値検査、docs/audits/THM-004.md",
     "dependencies": [
       "FORM-THM",
       "REF-ISCT"
@@ -1101,5 +1120,204 @@
       "REF-ISCT"
     ],
     "detail": "理想透過格子の電子回折、未知の加速電圧オフセットと格子間隔を逆二乗正弦グラフから逆算。次数・非相対論近似。原典の再現・翻案ではない。"
+  },
+  {
+    "id": "Q-MEC-010",
+    "kind": "problem",
+    "title": "液体の中で同じ形の物体を落とし続けるおばさん",
+    "asset": "独自演習 MEC-010（設定図・解説・アニメーション・検証）",
+    "dependencies": [
+      "FORM-MEC",
+      "REF-CENTER"
+    ],
+    "detail": "外形一定・質量可変の沈降体。浮力を補正して終端速度から線形／二乗抵抗を識別、第三の測定点で検証。"
+  },
+  {
+    "id": "Q-EM-011",
+    "kind": "problem",
+    "title": "三つのコイルで磁石の通過を記録するおじさん",
+    "asset": "独自演習 EM-011（設定図・解説・アニメーション・検証）",
+    "dependencies": [
+      "FORM-EM",
+      "FORM-MEC",
+      "REF-CENTER"
+    ],
+    "detail": "校正済み磁束鎖交数の区分線形モデル、非等間隔の独立コイル。通過時刻と起電力から加速度・速度・校正係数を相互検証。"
+  },
+  {
+    "id": "Q-EM-012",
+    "kind": "problem",
+    "title": "抵抗の発熱が半分になる周波数を探すおばさん",
+    "asset": "独自演習 EM-012（設定図・解説・アニメーション・検証）",
+    "dependencies": [
+      "FORM-EM",
+      "REF-CENTER"
+    ],
+    "detail": "直列RLCの電力対角周波数グラフ。二つの半電力点からL,Cを逆算し、共振角周波数・抵抗変更の影響を比較。"
+  },
+  {
+    "id": "EX-CTRL-01",
+    "kind": "problem",
+    "title": "水面の高さを何度も元に戻すおじさん",
+    "asset": "番外編 EX-CTRL-01（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "一定断面容器の微小水位偏差に対して流入・流出の差をモデル化。P/PIで一定外乱に対する偏差と過渡応答を比較。水位制御。EX-FLUIDの流れ場・管路損失やQ-THMの熱・状態変化とは、閉ループ外乱除去が中心で異なる。"
+  },
+  {
+    "id": "EX-CTRL-02",
+    "kind": "problem",
+    "title": "温度の数字が揃うまで加熱し続けるおばさん",
+    "asset": "番外編 EX-CTRL-02（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "熱容量と放熱を持つ一物体に上限付き熱入力を与え、積分器の蓄積と目標変更後の回復を比較する。加熱器の温度調節。EX-THERMOの熱機関・伝熱と異なり、飽和時の制御内部状態を問う。"
+  },
+  {
+    "id": "EX-CTRL-03",
+    "kind": "problem",
+    "title": "台の上の物体を目盛に合わせて止めるおじさん",
+    "asset": "番外編 EX-CTRL-03（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "水平な直線ガイド上の質点に位置と速度の負帰還力を与える。行き過ぎ・整定・入力上限の影響を比較する。位置決め装置。EX-ENG-01の外力周波数掃引・03の倒立不安定性とは異なる。山口大学REF-ENGで保留した入力上限制御をこの題に統合し、別IDを作らない。"
+  },
+  {
+    "id": "EX-CTRL-04",
+    "kind": "problem",
+    "title": "少し前の位置を見て台を動かすおばさん",
+    "asset": "番外編 EX-CTRL-04（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "理想速度指令を受ける直線移動台の位置に一定観測遅延を導入し、遅れとゲインの安定限界を求める。遅延を伴う位置制御。EX-CTRL-03の連続即時帰還・入力制約と別の原因を比較。"
+  },
+  {
+    "id": "EX-CTRL-05",
+    "kind": "problem",
+    "title": "一定間隔でしか電圧を読まないおじさん",
+    "asset": "番外編 EX-CTRL-05（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "線形RCモデルの偏差電圧を離散時点で測定し、保持した指令電圧で駆動する。連続帰還と離散帰還の安定性を比較。デジタル制御。通常編RCの受動充放電とは、標本周期が安定性を変える点が異なる。EX-ENG-08の観測周波数推定とは別。"
+  },
+  {
+    "id": "EX-CTRL-06",
+    "kind": "problem",
+    "title": "二つの箱の片方だけを測り続けるおばさん",
+    "asset": "番外編 EX-CTRL-06（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "熱的に結合した二物体の片方の温度のみから両方の状態を推定し、観測不能になる条件と推定誤差の収束を比較する。内部状態推定。EX-CTRL-02の一温度制御、EX-ENG-08のパラメータ同定とは異なる。"
+  },
+  {
+    "id": "EX-CTRL-07",
+    "kind": "problem",
+    "title": "押した物体をなるべく小さな力で止めるおじさん",
+    "asset": "番外編 EX-CTRL-07（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL"
+    ],
+    "detail": "理想水平質点の速度偏差を小さくする操作を、速度の二乗と入力の二乗の重み付き積分で評価する。スカラー最適レギュレータを平方完成で導く。評価関数を使った制御設計。EX-ENG-09の電動機モデル・EX-CTRL-03の極指定とは中心が異なる。"
+  },
+  {
+    "id": "EX-MAT-01",
+    "kind": "problem",
+    "title": "棒の端を引いて戻すおじさん",
+    "asset": "番外編 EX-MAT-01（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "二直線の荷重履歴から降伏・永久伸び・戻る仕事を求める。"
+  },
+  {
+    "id": "EX-MAT-02",
+    "kind": "problem",
+    "title": "同じ長方形断面の棒を90度回して同じ荷重を掛けるおばさん",
+    "asset": "番外編 EX-MAT-02（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "同一質量の梁の向きによるたわみ・最大曲げ応力の違い。"
+  },
+  {
+    "id": "EX-MAT-03",
+    "kind": "problem",
+    "title": "棒の両端の固定方法を替えて押すおじさん",
+    "asset": "番外編 EX-MAT-03（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "支持条件ごとの弾性座屈荷重を比較し適用限界を考える。"
+  },
+  {
+    "id": "EX-MAT-04",
+    "kind": "problem",
+    "title": "同じ重さの中実・中空丸棒をねじって戻すおばさん",
+    "asset": "番外編 EX-MAT-04（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "同面積の円軸でねじれとせん断応力を比較する。"
+  },
+  {
+    "id": "EX-MAT-05",
+    "kind": "problem",
+    "title": "架空原子の並びを替えて単位胞の重さを比較するおじさん",
+    "asset": "番外編 EX-MAT-05（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "結晶単位胞の共有数と密度、発展で面・方向とすべりを扱う。"
+  },
+  {
+    "id": "EX-MAT-06",
+    "kind": "problem",
+    "title": "閉じた棒を区画に分けて濃度の均一化を追うおばさん",
+    "asset": "番外編 EX-MAT-06（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "濃度差と全量保存から拡散係数を推定する。"
+  },
+  {
+    "id": "EX-MAT-07",
+    "kind": "problem",
+    "title": "架空二成分固体の温度を変え二つの相の割合を数えるおじさん",
+    "asset": "番外編 EX-MAT-07（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "二相の質量組成と全組成から相の質量割合を逆算する。"
+  },
+  {
+    "id": "EX-MAT-08",
+    "kind": "problem",
+    "title": "同じ架空棒に周期荷重を加え続けるおばさん",
+    "asset": "番外編 EX-MAT-08（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "合成S-Nデータから指数と寿命を内挿しモデル限界を説明する。"
   }
 ]
