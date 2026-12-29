@@ -1,0 +1,85 @@
+import {execFileSync} from 'node:child_process';
+import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+import {isDeepStrictEqual} from 'node:util';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+
+const dataPaths=['content/problems.json','content/formulas.json'];
+const docsOnly=p=>/^(?:plan(?:_progress|_done)?\/|docs\/|drafts\/|prompts\/)/.test(p)||/^(?:AGENTS|DESIGN|PLAN|README)\.md$/.test(p);
+const full=reason=>({mode:'full',reason,problems:[],formulas:[],categories:[],listings:[]});
+const none=reason=>({...full(reason),mode:'none'});
+function index(rows){
+  if(!Array.isArray(rows)||rows.some(x=>!x||typeof x.id!=='string'||!/^[A-Z][A-Z0-9-]+$/.test(x.id)))throw Error('invalid rows');
+  const map=new Map(rows.map(x=>[x.id,x]));
+  if(map.size!==rows.length)throw Error('duplicate ID');
+  return map;
+}
+function changed(oldRows,newRows){
+  const a=index(oldRows),b=index(newRows);
+  if([...a.keys()].some(id=>!b.has(id)))throw Error('deletion or rename');
+  if(!isDeepStrictEqual([...a.keys()],[...b.keys()].filter(id=>a.has(id))))throw Error('reordered IDs');
+  return new Set([...b].filter(([id,row])=>!isDeepStrictEqual(a.get(id),row)).map(([id])=>id));
+}
+const formal=rows=>rows.filter(p=>p.status==='formal').sort((a,b)=>a.id.localeCompare(b.id));
+function nav(rows){
+  const out=new Map();
+  for(const track of ['normal','extra']){
+    const list=formal(rows).filter(p=>p.track===track);
+    list.forEach((p,i)=>out.set(p.id,[list[i-1]?.id,list[i+1]?.id]));
+  }
+  return out;
+}
+export function selectScope({paths,oldProblems,newProblems,oldFormulas,newFormulas,force=false}){
+  if(force)return full('manual or scheduled / no verified base');
+  if(!Array.isArray(paths))return full('unknown diff');
+  if(paths.every(docsOnly))return none('documentation only');
+  if(paths.some(p=>!docsOnly(p)&&!dataPaths.includes(p)))return full('shared or unknown path');
+  try{
+    const p=index(newProblems),f=index(newFormulas),oldP=index(oldProblems),oldF=index(oldFormulas);
+    const ps=changed(oldProblems,newProblems),fs=changed(oldFormulas,newFormulas);
+    if([...ps].some(id=>oldP.has(id)&&['track','status','category'].some(k=>oldP.get(id)[k]!==p.get(id)[k]))||
+       [...fs].some(id=>oldF.has(id)&&oldF.get(id).category!==f.get(id).category))return full('changed classification');
+    if(!ps.size&&!fs.size)return none('no semantic data changes');
+    const listings=new Set(['index.html']);
+    // Content dependencies are one hop: formula references and reciprocal links.
+    for(const id of fs){
+      const row=f.get(id);
+      for(const pid of [...(row.relatedProblemIds||[]),...(oldF.get(id)?.relatedProblemIds||[])]){if(!p.has(pid))throw Error('unknown related problem');ps.add(pid);}
+      for(const problem of p.values())if(problem.formulaIds?.includes(id))ps.add(problem.id);
+    }
+    // Only navigation neighbours whose actual prev/next changed.
+    const oldNav=nav(oldProblems),newNav=nav(newProblems);
+    for(const [id,pair] of newNav)if(!isDeepStrictEqual(oldNav.get(id),pair))ps.add(id);
+    for(const id of ps){
+      const row=p.get(id);
+      if(!row||!Array.isArray(row.formulaIds))throw Error('unknown problem dependency');
+      for(const fid of row.formulaIds){if(!f.has(fid))throw Error('unknown formula dependency');fs.add(fid);}
+      for(const fid of oldP.get(id)?.formulaIds||[]){if(!f.has(fid))throw Error('unknown old formula dependency');fs.add(fid);}
+      if(row.status==='formal'){
+        if(row.track==='extra')listings.add('extra.html');
+        else{listings.add('problems.html');listings.add('categories/'+row.category.toLowerCase()+'.html');}
+      }
+    }
+    const categories=[...new Set([...fs].map(id=>f.get(id).category))].sort();
+    return {mode:'selected',reason:'ID-level data diff',problems:[...ps].filter(id=>p.get(id).status==='formal').sort(),formulas:[...fs].sort(),categories,listings:[...listings].sort()};
+  }catch(error){return full(error.message);}
+}
+function git(args){return execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});}
+export function fromGit(base){
+  if(!base||!(/^[0-9a-f]{40}$/.test(base)))return full('missing base');
+  try{
+    git(['merge-base','--is-ancestor',base,'HEAD']);
+    const paths=git(['diff','--name-only','--no-renames','-z',base,'HEAD']).split('\0').filter(Boolean);
+    if(paths.every(docsOnly))return none('documentation only');
+    if(paths.some(p=>!docsOnly(p)&&!dataPaths.includes(p)))return full('shared or unknown path');
+    const old=dataPaths.map(path=>JSON.parse(git(['show',base+':'+path])));
+    const now=dataPaths.map(path=>JSON.parse(readFileSync(path,'utf8')));
+    return selectScope({paths,oldProblems:old[0],oldFormulas:old[1],newProblems:now[0],newFormulas:now[1]});
+  }catch(error){return full('comparison failed: '+error.message.split('\n')[0]);}
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  const scope=fromGit(process.env.CI_BASE_SHA);
+  writeFileSync('.ci-scope.json',JSON.stringify(scope,null,2)+'\n');
+  console.log(JSON.stringify(scope));
+  if(process.env.GITHUB_OUTPUT)appendFileSync(process.env.GITHUB_OUTPUT,'mode='+scope.mode+'\n');
+}

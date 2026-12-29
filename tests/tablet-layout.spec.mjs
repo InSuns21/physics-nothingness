@@ -1,8 +1,10 @@
+import {scope} from './ci-scope.mjs';
 import {test,expect} from '@playwright/test';
 
 const pages=['/','/problems/SHM-003.html','/formulas.html','/formulas-math.html'];
 for(const [width,height] of [[390,844],[767,1024],[768,1024],[810,1080],[1024,768],[1440,900]]){
   test('shared responsive layout at '+width+'x'+height,async({page},info)=>{
+    test.skip(!!scope,'shared layout unchanged; target pages checked separately');
     test.setTimeout(120000);
     await page.setViewportSize({width,height});
     for(const url of pages){
@@ -31,6 +33,7 @@ for(const [width,height] of [[390,844],[767,1024],[768,1024],[810,1080],[1024,76
 }
 
 test('tablet navigation rotation and study controls',async({page})=>{
+    test.skip(!!scope,'shared layout unchanged; target pages checked separately');
   test.setTimeout(90000);
   await page.setViewportSize({width:768,height:1024});
   await page.goto('/');

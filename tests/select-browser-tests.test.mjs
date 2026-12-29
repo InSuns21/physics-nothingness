@@ -1,0 +1,40 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {selectScope,fromGit} from '../scripts/select-browser-tests.mjs';
+const problems=Array.from({length:100},(_,i)=>({id:'MEC-'+String(i+1).padStart(3,'0'),status:'formal',track:'normal',category:'MEC',formulaIds:[],title:'p'+i}));
+const formulas=[{id:'MEC-X',category:'MEC',relatedProblemIds:[]},{id:'ATM-X',category:'ATM',relatedProblemIds:[]}];
+function select(p={}){
+  return selectScope({paths:['content/problems.json'],oldProblems:problems,newProblems:structuredClone(problems),oldFormulas:formulas,newFormulas:structuredClone(formulas),...p});
+}
+test('documentation, unknown, forced, missing and no semantic diff',()=>{
+  assert.equal(select({paths:['plan/X.md','docs/audits/x.md']}).mode,'none');
+  for(const path of ['src/render.mjs','tests/a.spec.mjs','package-lock.json','unknown','content/new.json'])assert.equal(select({paths:[path]}).mode,'full');
+  assert.equal(select({force:true}).mode,'full');assert.equal(fromGit('').mode,'full');
+  assert.equal(select().mode,'none');
+});
+test('one of 100 changes without expanding to every problem',()=>{
+  const p=structuredClone(problems);p[42].title='new';
+  const s=select({newProblems:p});assert.equal(s.mode,'selected');assert.deepEqual(s.problems,['MEC-043']);
+  assert.deepEqual(s.listings,['categories/mec.html','index.html','problems.html']);
+});
+test('added problem changes neighbouring navigation; multi-ID changes',()=>{
+  const p=structuredClone(problems);p.splice(10,0,{...p[10],id:'MEC-010A'});p[0].title='x';
+  const s=select({newProblems:p});assert.equal(s.mode,'selected');
+  assert.deepEqual(s.problems,['MEC-001','MEC-010','MEC-010A','MEC-011']);
+});
+test('formula dependencies are selected in both directions',()=>{
+  const p=structuredClone(problems);p[0].formulaIds=['MEC-X'];
+  const oldF=structuredClone(formulas);oldF[0].relatedProblemIds=[p[0].id];
+  const f=structuredClone(oldF);f[0].meaning='changed';
+  const s=select({paths:['content/formulas.json'],oldProblems:p,newProblems:p,oldFormulas:oldF,newFormulas:f});
+  assert.deepEqual(s.problems,[p[0].id]);assert.deepEqual(s.formulas,['MEC-X']);assert.deepEqual(s.categories,['MEC']);
+  const p2=structuredClone(p);p2[0].title='changed';
+  assert.deepEqual(select({oldProblems:p,newProblems:p2,oldFormulas:oldF,newFormulas:oldF}).formulas,['MEC-X']);
+});
+test('removal, rename, reorder, duplicate, category/status change and bad dependency fail closed',()=>{
+  const p=structuredClone(problems);
+  for(const n of [p.slice(1),p.slice().reverse(),[...p,p[0]],p.map((x,i)=>i?x:{...x,id:'MEC-999'}),p.map((x,i)=>i?x:{...x,status:'fixture'}),p.map((x,i)=>i?x:{...x,formulaIds:['NOPE']})])
+    assert.equal(select({newProblems:n}).mode,'full');
+  assert.equal(select({newFormulas:[{...formulas[0],category:'SHM'},formulas[1]]}).mode,'full');
+  assert.equal(select({newProblems:null}).mode,'full');
+});
