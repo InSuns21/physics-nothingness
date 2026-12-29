@@ -1,3 +1,4 @@
+import {scope,wantsProblem,wantsCategory,wantsFormula} from './ci-scope.mjs';
 import {test,expect} from '@playwright/test';
 import {readdirSync,readFileSync,existsSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
@@ -5,6 +6,7 @@ const problem='/problems/SHM-003.html';
 const formulas=JSON.parse(readFileSync('content/formulas.json','utf8'));
 const nCards=formulas.reduce((n,f)=>n+f.cards.length,0),nStandard=formulas.filter(f=>f.level!=='advanced').reduce((n,f)=>n+f.cards.length,0);
 test('all generated pages and local anchors exist',async({page})=>{
+  test.skip(!(!scope),'unaffected by selected data diff');
   const files=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html'));
   for(const file of files){
     const path=join('dist',file),html=readFileSync(path,'utf8');
@@ -19,6 +21,7 @@ test('all generated pages and local anchors exist',async({page})=>{
   await page.goto('/extra.html');await expect(page.getByRole('heading',{name:'番外編'})).toBeVisible();
 });
 test('desktop problem and analytical animation',async({page},info)=>{
+  test.skip(!(wantsProblem('SHM-003')),'unaffected by selected data diff');
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(problem);await expect(page.locator('#setup mjx-container').first()).toBeVisible();
   await expect(page.locator('#solutions')).not.toHaveAttribute('open','');
@@ -43,6 +46,7 @@ test('desktop problem and analytical animation',async({page},info)=>{
   expect(errors).toEqual([]);
 });
 test('mobile layout, anchors, reduced motion and print',async({page},info)=>{
+  test.skip(!(wantsProblem('SHM-003')),'unaffected by selected data diff');
   await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto(problem);await expect(page.locator('.toc')).not.toHaveAttribute('open','');
   await page.locator('.toc summary').click();await page.locator('.toc a[href="#answer-3"]').click();
@@ -60,6 +64,7 @@ test('mobile layout, anchors, reduced motion and print',async({page},info)=>{
   await page.emulateMedia({media:'print'});await expect(page.locator('[data-play]')).not.toBeVisible();
 });
 test('tag filtering and search',async({page})=>{
+  test.skip(!(!scope),'unaffected by selected data diff');
   await page.goto('/problems.html');const pilot=page.locator('[data-id="SHM-003"]');await expect(pilot).toBeVisible();
   await page.locator('[data-query]').fill('不存在');await expect(page.locator('[data-empty]')).toBeVisible();
   await page.locator('button[type="reset"]').click();await expect(pilot).toBeVisible();
@@ -68,6 +73,7 @@ test('tag filtering and search',async({page})=>{
   await expect(pilot.locator('.meta')).toContainText('標準');await expect(page.locator('[data-difficulty-filter] option')).toHaveText(['すべて','基礎','標準','難関','最難関']);await page.locator('[data-difficulty-filter]').selectOption('D4');await expect(pilot).toBeHidden();
 });
 test('formula cards, persistence, filtering and print',async({page},info)=>{
+  test.skip(!(!scope||scope.formulas.length>0),'unaffected by selected data diff');
   await page.goto('/formulas.html');await expect(page.locator('.formula mjx-container').first()).toBeVisible();
   await page.locator('[data-mode="cards"]').click();
   const answer=page.locator('[data-f-answer]');await expect(answer).toBeHidden();await expect(answer).toBeEmpty();
@@ -86,6 +92,7 @@ test('formula cards, persistence, filtering and print',async({page},info)=>{
 });
 
 test('mobile cards and all-answer controls',async({page},info)=>{
+  test.skip(!(!scope||wantsProblem('SHM-003')),'unaffected by selected data diff');
   await page.setViewportSize({width:390,height:844});
   await page.goto(problem);
   await page.locator('[data-open-answers]').click();await expect(page.locator('details.answer[open]')).toHaveCount(3);
@@ -100,6 +107,7 @@ test('mobile cards and all-answer controls',async({page},info)=>{
 });
 
 test('math subject page and advanced cards',async({page},info)=>{
+  test.skip(!(wantsCategory('MATH')),'unaffected by selected data diff');
   await page.setViewportSize({width:390,height:844});await page.goto('/formulas.html');
   await page.getByRole('link',{name:'数学・近似の公式集（独立ページ）'}).click();
   await expect(page.getByRole('heading',{name:'数学・近似の公式集'})).toBeVisible();
@@ -114,6 +122,7 @@ test('math subject page and advanced cards',async({page},info)=>{
 });
 
  test('SHM university lecture renders its derivation on desktop and mobile',async({page},info)=>{
+  test.skip(!(wantsProblem('SHM-003')),'unaffected by selected data diff');
   for(const width of [1280,390]){
     await page.setViewportSize({width,height:844});await page.goto(problem);
     await page.locator('#lecture > summary').click();
@@ -129,6 +138,7 @@ test('math subject page and advanced cards',async({page},info)=>{
 });
 
 test('Japanese prose wraps naturally and equations remain readable',async({page},info)=>{
+  test.skip(!(wantsProblem('SHM-003')),'unaffected by selected data diff');
   for(const width of [1280,768,390]){
     await page.setViewportSize({width,height:844});await page.goto(problem);
     await page.locator('[data-open-answers]').click();
@@ -146,6 +156,7 @@ test('Japanese prose wraps naturally and equations remain readable',async({page}
 });
 
 test('formula definitions and worked equations render on desktop and mobile',async({page},info)=>{
+  test.skip(!(wantsFormula('MEC-HOOKE-01')||wantsFormula('SHM-PERIOD-01')),'unaffected by selected data diff');
   for(const width of [1280,390]){
     await page.setViewportSize({width,height:844});await page.goto('about:blank');await page.goto('/formulas.html#MEC-HOOKE-01');await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
     const hook=page.locator('#MEC-HOOKE-01'),period=page.locator('#SHM-PERIOD-01');const symbols=hook.getByRole('table',{name:'記号の意味と単位'});await expect(symbols.getByRole('columnheader')).toHaveText(['記号','意味','単位']);await expect(symbols.locator('tbody tr')).toHaveCount(3);await expect(symbols.locator('tbody tr').nth(1).locator('td')).toHaveText(['ばね定数','N/m']);await expect(symbols.locator('tbody tr').nth(2).locator('td')).toHaveText(['ばねの自然長からの変位','m']);await expect(period.locator('.formula-symbols tbody tr')).toHaveCount(6);await expect(period.locator('dd mjx-container[display="true"]').first()).toBeVisible();await expect(page.locator('mjx-merror')).toHaveCount(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
@@ -155,6 +166,7 @@ test('formula definitions and worked equations render on desktop and mobile',asy
 });
 
 test('formula references share desktop sidebar and mobile collapsible navigation',async({page},info)=>{
+  test.skip(!(!scope),'unaffected by selected data diff');
   for(const url of ['/formulas.html','/formulas-math.html']){
     const prefix=url.includes('-math')?'math':'all';
     await page.setViewportSize({width:1280,height:844});await page.goto(url);
@@ -171,11 +183,12 @@ test('formula references share desktop sidebar and mobile collapsible navigation
 });
 
 test('instructional figures are present, bounded and printable on desktop and mobile',async({page},info)=>{
+  test.skip(!(!scope||wantsProblem('SHM-003')),'unaffected by selected data diff');
   test.setTimeout(90000);
   for(const width of [1280,390]){
     await page.setViewportSize({width,height:844});await page.goto('about:blank');await page.goto('/formulas.html');await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
     const figs=page.locator('[data-teaching-figure]');await expect(figs).toHaveCount(formulas.reduce((n,f)=>n+(f.figures?.length||0),0));
-    for(const f of formulas)for(let i=0;i<(f.figures||[]).length;i++)await page.locator('#'+f.id+' [data-teaching-figure]').nth(i).screenshot({path:info.outputPath(f.id+'-'+i+'-'+width+'.png')});
+    for(const f of formulas.filter(f=>wantsFormula(f.id)))for(let i=0;i<(f.figures||[]).length;i++)await page.locator('#'+f.id+' [data-teaching-figure]').nth(i).screenshot({path:info.outputPath(f.id+'-'+i+'-'+width+'.png')});
     const bounds=async()=>page.locator('[data-teaching-figure] svg text').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();return r.width>0&&(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1)}).map(e=>e.textContent));expect(await bounds()).toEqual([]);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     await page.goto(problem);await expect(page.locator('main > .meta').first()).toContainText('標準');await page.locator('[data-open-answers]').click();await expect(page.locator('#solutions [data-teaching-figure]')).toHaveCount(3);await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});expect(await bounds()).toEqual([]);
@@ -186,6 +199,7 @@ test('instructional figures are present, bounded and printable on desktop and mo
 });
 
 test('introduction is separate from study pages and accessible at both viewport sizes',async({page},info)=>{
+  test.skip(!(!scope),'unaffected by selected data diff');
   const copy='問題としては虚無。物理としては本気。';
   const files=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html')&&!f.startsWith('assets/'));
   for(const file of files){
@@ -217,6 +231,7 @@ test('introduction is separate from study pages and accessible at both viewport 
 });
 
 test('Hooke and SHM contact geometry in actual rendering',async({page},info)=>{
+  test.skip(!(wantsProblem('SHM-003')||wantsFormula('MEC-HOOKE-01')),'unaffected by selected data diff');
   test.setTimeout(90000);
   const verifyCart=async svg=>{
     const result=await svg.evaluate(el=>{

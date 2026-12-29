@@ -1,7 +1,9 @@
+import {scope,wantsCategory,wantsFormula} from './ci-scope.mjs';
 import {test,expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 const formulas=JSON.parse(readFileSync('content/formulas.json','utf8')).filter(f=>f.category==='THM');
 test('thermal reference, actual equations, figures, cards and print',async({page},info)=>{
+  test.skip(!wantsCategory('THM'),'unaffected category');
   test.setTimeout(120000);
   for(const width of [1280,768,390]){
     await page.setViewportSize({width,height:844});
@@ -14,7 +16,7 @@ test('thermal reference, actual equations, figures, cards and print',async({page
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     const bounds=await page.locator('[data-teaching-figure] svg text').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();return r.width>0&&(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1)}).map(e=>e.textContent));
     expect(bounds).toEqual([]);
-    for(const f of formulas){
+    for(const f of formulas.filter(f=>wantsFormula(f.id))){
       const a=page.locator('#'+f.id);
       await expect(a.locator('mjx-container').first()).toBeVisible();
       await expect(a.locator('.formula-symbols tbody tr')).toHaveCount(f.units.length);
@@ -42,10 +44,13 @@ test('thermal reference, actual equations, figures, cards and print',async({page
     await page.locator('[data-f-category]').selectOption('THM');
     const deck=formulas.flatMap(f=>f.cards);
     for(const [index,c] of deck.entries()){
+        const target=!scope||wantsFormula(formulas.find(f=>f.cards.includes(c)).id);
+        if(target){
         await expect(page.locator('[data-f-question]')).toContainText(c.prompt);
         await page.locator('[data-f-reveal]').click();
         await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
         await expect(page.locator('mjx-merror')).toHaveCount(0);
+        }
         if(index<deck.length-1)await page.locator('[data-f-next]').click();
         else await expect(page.locator('[data-f-next]')).toBeDisabled();
     }
