@@ -80,3 +80,6 @@
 
 ## REF-ENG-FLUID 初回調査
 [調査・数値検算](../docs/audits/REF-ENG-FLUID.md) に基づき EX-FLUID-01〜08 の8題を正式登録。08は既知速度の移流、材料編の物理拡散とは区別。国内CFD資料の追加確認と高度乱流・圧縮性は後続課題。
+
+## REF-ENG-THERMO 初回調査
+[監査](../docs/audits/REF-ENG-THERMO.md) に基づき EX-THERMO-01〜08 を正式登録。個別計画・数値検算と専門前提を整備。通常熱力学・制御・流体・材料との中心の問いを区別する。
