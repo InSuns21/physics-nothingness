@@ -61,7 +61,7 @@
   "solution": [
     {
       "id": 1,
-      "html": "<p>電場は右向きですが、電荷は負なので電気力は左向きです。右を正として運動方程式を立てます。</p>\\[ma=-qE_1,\\qquad a=-\\frac{qE_1}{m}\\]<p>初期条件は \\(x(0)=0,\\ v(0)=v_0\\) です。等加速度運動から、</p>\\[v=v_0-\\frac{qE_1}{m}t,\\quad x=v_0t-\\frac{qE_1}{2m}t^2\\]<p>折返しでは速度が0であり、加速度は0ではありません。</p>"
+      "html": "<p>電場は右向きですが、電荷は負なので電気力は左向きです。右を正として運動方程式を立てます。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 170\" role=\"img\" aria-label=\"負電荷の粒子に左向きの電気力qE₁が作用する。電場E₁とx軸正方向は右向き。\"><circle cx=\"200\" cy=\"90\" r=\"18\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"1.5\"/><path d=\"M182 90L65 90M73.00 86.00L65 90L73.00 94.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M265 136L361 136M353.00 140.00L361 136L353.00 132.00\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M70 31L160 31M152.00 35.00L160 31L152.00 27.00\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 3\"/><text x=\"115\" y=\"21\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">電場 E₁</text><text x=\"115\" y=\"76\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">電気力 qE₁</text><text x=\"200\" y=\"95\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">−q</text><text x=\"200\" y=\"118\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">粒子</text><text x=\"316\" y=\"157\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">+x</text></svg><figcaption>図2　負電荷に作用する電気力。電場は右向きですが、電気力は左向きです。電場の切替後は大きさが \\(qE_2\\) に変わり、向きは変わりません。</figcaption></figure>\\[ma=-qE_1,\\qquad a=-\\frac{qE_1}{m}\\]<p>初期条件は \\(x(0)=0,\\ v(0)=v_0\\) です。等加速度運動から、</p>\\[v=v_0-\\frac{qE_1}{m}t,\\quad x=v_0t-\\frac{qE_1}{2m}t^2\\]<p>折返しでは速度が0であり、加速度は0ではありません。</p>"
     },
     {
       "id": 2,
@@ -69,7 +69,7 @@
     },
     {
       "id": 3,
-      "html": "<p>切替時刻を \\(t_s=10.0\\,\\mathrm{\\mu s}\\)、折返しを \\(T_B=30.0\\,\\mathrm{\\mu s}\\) とします。速度変化は加速度と時間の積であり、二つの区間の和が初速の負の値に等しくなります。</p>\\[0=v_0-\\frac qm\\{E_1t_s+E_2(T_B-t_s)\\}\\]\\[\\frac qm=\\frac{4.00\\times10^3}{200(10.0\\times10^{-6})+100(20.0\\times10^{-6})}=1.00\\times10^6\\,\\mathrm{C/kg}\\]<p>試行Aと一致します。速度は切替まで \\(4.00\\) から \\(2.00\\,\\mathrm{km/s}\\) に、切替後はより小さい傾きで0へ変化します。帰着までを含むグラフを下に示します（負の速度は左向き）。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"試行Bの速度時刻グラフ。0から10マイクロ秒で4から2 km毎秒、30マイクロ秒で0、その後負の速度。\"><path d=\"M55 22V221M55 120H356\" stroke=\"#435462\" stroke-width=\"1.5\" fill=\"none\"/><g stroke=\"#bbc7cf\" stroke-dasharray=\"4 3\"><path d=\"M55 40H350M55 80H350M104 40V221M202 40V221\"/></g><path d=\"M55 40L104 80L202 120L357 183.25\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><g fill=\"#195f99\"><circle cx=\"104\" cy=\"80\" r=\"4\"/><circle cx=\"202\" cy=\"120\" r=\"4\"/></g><g text-anchor=\"end\"><text x=\"47\" y=\"44\">4</text><text x=\"47\" y=\"84\">2</text><text x=\"47\" y=\"124\">0</text><text x=\"47\" y=\"204\">−4</text></g><g text-anchor=\"middle\"><text x=\"55\" y=\"138\">0</text><text x=\"104\" y=\"138\">10</text><text x=\"202\" y=\"138\">30</text><text x=\"350\" y=\"138\">61.6</text></g><text x=\"55\" y=\"15\">v (km/s)</text><text x=\"352\" y=\"240\" text-anchor=\"end\">t (μs)</text><text x=\"113\" y=\"70\">切替</text><text x=\"211\" y=\"112\">折返し</text><text x=\"351\" y=\"198\" text-anchor=\"end\">帰着</text></svg><figcaption>図2　試行Bの速度時刻グラフ。縦軸は符号付き速度。折返しで速度が0となる。</figcaption></figure>"
+      "html": "<p>切替時刻を \\(t_s=10.0\\,\\mathrm{\\mu s}\\)、折返しを \\(T_B=30.0\\,\\mathrm{\\mu s}\\) とします。速度変化は加速度と時間の積であり、二つの区間の和が初速の負の値に等しくなります。</p>\\[0=v_0-\\frac qm\\{E_1t_s+E_2(T_B-t_s)\\}\\]\\[\\frac qm=\\frac{4.00\\times10^3}{200(10.0\\times10^{-6})+100(20.0\\times10^{-6})}=1.00\\times10^6\\,\\mathrm{C/kg}\\]<p>試行Aと一致します。速度は切替まで \\(4.00\\) から \\(2.00\\,\\mathrm{km/s}\\) に、切替後はより小さい傾きで0へ変化します。帰着までを含むグラフを下に示します（負の速度は左向き）。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"試行Bの速度時刻グラフ。0から10マイクロ秒で4から2 km毎秒、30マイクロ秒で0、その後負の速度。\"><path d=\"M55 22V221M55 120H356\" stroke=\"#435462\" stroke-width=\"1.5\" fill=\"none\"/><g stroke=\"#bbc7cf\" stroke-dasharray=\"4 3\"><path d=\"M55 40H350M55 80H350M104 40V221M202 40V221\"/></g><path d=\"M55 40L104 80L202 120L357 183.25\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><g fill=\"#195f99\"><circle cx=\"104\" cy=\"80\" r=\"4\"/><circle cx=\"202\" cy=\"120\" r=\"4\"/></g><g text-anchor=\"end\"><text x=\"47\" y=\"44\">4</text><text x=\"47\" y=\"84\">2</text><text x=\"47\" y=\"124\">0</text><text x=\"47\" y=\"204\">−4</text></g><g text-anchor=\"middle\"><text x=\"55\" y=\"138\">0</text><text x=\"104\" y=\"138\">10</text><text x=\"202\" y=\"138\">30</text><text x=\"350\" y=\"138\">61.6</text></g><text x=\"55\" y=\"15\">v (km/s)</text><text x=\"352\" y=\"240\" text-anchor=\"end\">t (μs)</text><text x=\"113\" y=\"70\">切替</text><text x=\"211\" y=\"112\">折返し</text><text x=\"351\" y=\"198\" text-anchor=\"end\">帰着</text></svg><figcaption>図3　試行Bの速度時刻グラフ。縦軸は符号付き速度。折返しで速度が0となる。</figcaption></figure>"
     },
     {
       "id": 4,
@@ -112,7 +112,7 @@
       "switchUs": 10,
       "length": 0.12
     },
-    "caption": "図3　位置、速度と電場を同じ時刻に同期。試行を切り替えると、折返しと帰着の時刻が変化する。",
+    "caption": "図4　位置、速度と電場を同じ時刻に同期。試行を切り替えると、折返しと帰着の時刻が変化する。",
     "learningGoal": "速度の符号、位置の最大値、電場切替に伴う加速度の変化を対応させる。"
   },
   "column": {
@@ -147,5 +147,5 @@
     }
   ],
   "rightsReview": "一般原理と着想のみ参照。設定、直線運動、時間切替、仮想値、図、設問と解答を独自制作。公式冊子の全図照合は未実施。",
-  "verification": "符号・単位・二経路の比の推定、面積と位置、帰着・仕事と運動エネルギーの独立検算。人間による試解は未実施。"
+  "verification": "符号・単位・二経路の比の推定、面積と位置、帰着・仕事と運動エネルギーの独立検算。人間による試解は未実施。 解説の自由物体図を追補し、対象・方向・式の符号・作用線を自己点検。実画面・独立レビュー未確認。"
 }

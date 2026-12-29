@@ -67,7 +67,7 @@
     },
     {
       "id": 4,
-      "html": "<p>(2)では全体の重心は O、全質量は \\(0.910+0.0450=0.955\\,\\mathrm{kg}\\) です。支軸から重心までの垂直距離は \\(0.0200\\,\\mathrm m\\) ですから、右側を下げる重力の合モーメントは</p>\\[\\tau=(0.955)(10.0)(0.0200)=+0.191\\,\\mathrm{N\\,m}.\\]<p>上向きの力 \\(F\\) は支軸の右側 \\(0.120\\,\\mathrm m\\) に作用し、逆向きのモーメントを生みます。回転のつり合いより</p>\\[0.191-0.120F=0,\\quad F=1.59\\,\\mathrm N.\\]<p>支軸の鉛直反力は全重量9.55 Nからこの力を引いた7.96 Nで、上向きです。重心を元の中心に戻しても、支軸が中心からずれれば重力のモーメントは残ります。</p>"
+      "html": "<figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 238\" role=\"img\" aria-label=\"円板とおもりを一体とした側面模式図。支軸x=-2 cmから上向き反力、重心Oから下向き全重量、右端x=10 cmから上向きの力F。\"><rect x=\"40\" y=\"102\" width=\"320\" height=\"12\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"1.5\"/><path d=\"M168 114L158 132H178Z\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"1.5\"/><path d=\"M168 114L168 38M172.00 46.00L168 38L164.00 46.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M200 108L200 183M196.00 175.00L200 183L204.00 175.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M360 108L360 38M364.00 46.00L360 38L356.00 46.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"151\" y=\"26\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">支軸反力</text><text x=\"360\" y=\"26\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">F</text><text x=\"213\" y=\"202\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">全重量 9.55 N</text><path d=\"M168 136V167M200 116V167M168 161H200M168 157V165M200 157V165M168 214V229M360 116V229M168 223H360M168 219V227M360 219V227\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.2\" stroke-dasharray=\"3 2\"/><text x=\"184\" y=\"152\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">2 cm</text><text x=\"264\" y=\"215\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">12 cm</text><text x=\"217\" y=\"96\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">O</text><text x=\"144\" y=\"91\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">支軸</text><text x=\"350\" y=\"96\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">右端</text></svg><figcaption>図2　円板とおもりを一体として見た側面の自由物体図。支軸の反力は支軸を通るため、その軸まわりのモーメントは0です。</figcaption></figure><p>(2)では全体の重心は O、全質量は \\(0.910+0.0450=0.955\\,\\mathrm{kg}\\) です。支軸から重心までの垂直距離は \\(0.0200\\,\\mathrm m\\) ですから、右側を下げる重力の合モーメントは</p>\\[\\tau=(0.955)(10.0)(0.0200)=+0.191\\,\\mathrm{N\\,m}.\\]<p>上向きの力 \\(F\\) は支軸の右側 \\(0.120\\,\\mathrm m\\) に作用し、逆向きのモーメントを生みます。回転のつり合いより</p>\\[0.191-0.120F=0,\\quad F=1.59\\,\\mathrm N.\\]<p>支軸の鉛直反力は全重量9.55 Nからこの力を引いた7.96 Nで、上向きです。重心を元の中心に戻しても、支軸が中心からずれれば重力のモーメントは残ります。</p>"
     }
   ],
   "numericalResult": "\\(m_h=90.0\\,\\mathrm g\\)、\\(X=-0.396\\,\\mathrm{cm}\\)、\\(x=8.00\\,\\mathrm{cm}\\)、\\(36.0\\le m/(\\mathrm g)\\le51.4\\)、\\(\\tau=+0.191\\,\\mathrm{N\\,m}\\)、\\(F=1.59\\,\\mathrm N\\)。",
@@ -97,7 +97,7 @@
       "m": 0.045,
       "g": 10
     },
-    "caption": "図2　固定位置を変えると、重心と O まわりの重力モーメントが変わります。重心の移動量は別の拡大目盛で表示。時間発展ではなく配置の比較です。",
+    "caption": "図3　固定位置を変えると、重心と O まわりの重力モーメントが変わります。重心の移動量は別の拡大目盛で表示。時間発展ではなく配置の比較です。",
     "learningGoal": "重心補正は質量と腕の長さの積で決まることを確認する。"
   },
   "column": {
@@ -117,5 +117,5 @@
     }
   ],
   "rightsReview": "重心・モーメントの一般法則と題材のみ参照。非内接の穴、補正質量の逆問題、固定範囲、別支軸、図・数値・解答は新規設計。第三者の本文・図の転載なし。",
-  "verification": "一次モーメントによる自己試解、質量比・境界・支軸反力・単位の別計算を実施。人間の高校生・教員試解は未実施。"
+  "verification": "一次モーメントによる自己試解、質量比・境界・支軸反力・単位の別計算を実施。人間の高校生・教員試解は未実施。 解説の自由物体図を追補し、対象・方向・式の符号・作用線を自己点検。実画面・独立レビュー未確認。"
 }
