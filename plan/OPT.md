@@ -2,7 +2,7 @@
 
 状態: 未着手
 
-依存: 台帳 plan/tasks.json（FORM-WAV、Q-OPT-001〜011）
+依存: 台帳 plan/tasks.json（FORM-WAV、Q-OPT-001〜012）
 
 ## 成果物
 plan/candidates.mdから重複を監査し、固有IDの個別計画へ分割。問題文・設定図・数値計算・詳細解答・アニメーション・科学コラム・必要な大学入門・出典を整備。
