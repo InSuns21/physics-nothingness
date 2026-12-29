@@ -19,4 +19,12 @@
 
 ## 開発
 
-Node.js 22 以上で `npm install`、`npm run check`、`npm test`、`npm run build` を実行。`npm run serve` で http://127.0.0.1:4173 を開ける。ブラウザ試験は `npx playwright install chromium` の後 `npm run test:e2e`。生成先は `dist/`（Git管理外）。問題と公式は `content/` のJSON、共有描画は `src/`。MathJaxも生成先に同梱する。サイトの本番公開は別途確認する。
+Node.js 22 以上で `npm install`、`npm run check`、`npm test`、`npm run build` を実行。`npm run serve` で http://127.0.0.1:4173 を開ける。ブラウザ試験は `npx playwright install chromium` の後 `npm run test:e2e`。生成先は `dist/`（Git管理外）。問題と公式は `content/` のJSON、共有描画は `src/`。MathJaxも生成先に同梱する。サイトの本番公開は次節の手順に従う。
+
+## GitHub Pages 公開
+
+公開先（初回デプロイ成功後）: https://insuns21.github.io/physics-nothingness/
+
+リポジトリの [Settings → Pages](https://github.com/InSuns21/physics-nothingness/settings/pages) で Build and deployment → Source を **GitHub Actions** に設定する。以後、main の教材・サイト基盤の変更時に Site quality が検査・テスト・静的生成・ブラウザテストを実行し、成功した `dist/` のみを GitHub Pages に配信する。初回有効化後や再公開時は [Actions → Site quality](https://github.com/InSuns21/physics-nothingness/actions/workflows/site.yml) から main を選び Run workflow で手動実行できる。PR・他ブランチからは公開しない。生成物のコミットは不要。
+
+公開確認は Actions の Deploy GitHub Pages ジョブの成功と、公開URLでのトップ・問題一覧・個別問題・公式集・番外編・数式・アニメーションの表示を別々に確認する。CI成功だけで本番公開済みとはしない。

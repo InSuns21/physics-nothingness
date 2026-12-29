@@ -19,8 +19,12 @@ on:
       - 'package*.json'
       - 'playwright.config.mjs'
       - '.github/workflows/site.yml'
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   site:
     runs-on: ubuntu-24.04
@@ -45,3 +49,26 @@ jobs:
             test-results/
             playwright-report/
           if-no-files-found: ignore
+      - name: Upload verified site for Pages
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+  deploy:
+    name: Deploy GitHub Pages
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Deploy verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
