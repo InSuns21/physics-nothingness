@@ -27,6 +27,8 @@ if(scope?.problems?.includes('OPT-003')&&layeredTarget&&!problemTargets.includes
 // Prefer the actually changed sliding-load problem over unrelated shared-change representatives.
 const slideTarget=problems.find(p=>p.id==='MEC-009');
 if(scope?.problems?.includes('MEC-009')&&slideTarget&&!problemTargets.includes(slideTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slideTarget);}
+const diffractionTarget=problems.find(p=>p.id==='ATM-003');
+if(scope?.problems?.includes('ATM-003')&&diffractionTarget&&!problemTargets.includes(diffractionTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(diffractionTarget);}
 const imagingTarget=problems.find(p=>p.id==='OPT-002');
 if(scope?.problems?.includes('OPT-002')&&imagingTarget&&!problemTargets.includes(imagingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(imagingTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -180,6 +182,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await slider.fill('2');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('m = 46.0 g');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('settling-print.png')});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='ATM-003'){
+      const player=page.locator('[data-animation-kind="electron-diffraction"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),order=player.locator('[data-order]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await order.selectOption('1');await player.locator('[data-reset]').click();await expect(out).toContainText('Y = 80.00');await expect(out).toContainText('前方最大次数 = 8');
+        await order.selectOption('10');await slider.fill('129');await expect(out).toContainText('回折方向なし');await expect(player.locator('[data-diffraction-ray]')).toHaveCount(0);
+        await slider.fill('130');await expect(out).toContainText('90°');await expect(out).toContainText('前方最大次数 = 9');await expect(player.locator('[data-diffraction-grazing]')).toHaveCount(1);await expect(player.locator('[data-diffraction-grazing]')).toHaveAttribute('stroke-width','2');await player.screenshot({path:info.outputPath('diffraction-grazing-'+width+'.png')});
+        await slider.fill('131');await expect(player.locator('[data-diffraction-ray]')).toHaveCount(2);
+        await order.selectOption('6');await slider.fill('130');await expect(out).toContainText('36.87°');
+        await player.screenshot({path:info.outputPath('diffraction-'+width+'.png')});await page.locator('#setup figure').first().screenshot({path:info.outputPath('diffraction-setup-'+width+'.png')});await page.locator('#answer-3 figure').first().screenshot({path:info.outputPath('diffraction-graph-'+width+'.png')});
+        expect(await page.locator('#setup svg text,#answer-3 svg text').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();return r.width>0&&(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1);}).map(e=>e.textContent))).toEqual([]);
+        await player.scrollIntoViewIfNeeded();await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(100);await play.click();
+      }
+      await slider.fill('280');await order.selectOption('14');await expect(out).toContainText('前方最大次数 = 14');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('14 次');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('diffraction-print.png')});await page.emulateMedia({media:'screen'});
     }
     await page.locator('[data-close-answers]').click();
     await expect(page.locator('#solutions')).not.toHaveAttribute('open','');

@@ -1,3 +1,4 @@
+import {diffractionParams} from '../src/physics/electron-diffraction.mjs';
 import {slidingParams} from '../src/physics/sliding-load.mjs';
 import {cartParams} from '../src/physics/immersed-cart.mjs';
 import {thermalParams} from '../src/physics/thermal-compression.mjs';
@@ -19,3 +20,5 @@ for(const p of problems)if(p.animation.kind==='sliding-load')slidingParams(p.ani
 for(const p of problems)if(p.animation.kind==='immersed-cart')cartParams(p.animation.params);
 console.log('PASS: problem/formula schema and reciprocal links');
 console.log(JSON.stringify(formatStats(problems),null,2));
+
+for(const p of problems)if(p.animation.kind==='electron-diffraction')diffractionParams(p.animation.params);

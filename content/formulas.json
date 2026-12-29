@@ -2045,7 +2045,9 @@
     "derivation": "電荷 \\(-e\\) の位置エネルギーの変化は \\(-eV\\) です。エネルギー保存から \\(\\Delta K=eV\\) となります。",
     "example": "100 Vの電位上昇で、\\(e=1.60\\times10^{-19}\\,\\mathrm C\\)、\\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\) とすると、\n\\[K=1.60\\times10^{-17}\\,\\mathrm J=100\\,\\mathrm{eV}\\]\n\\[v=\\sqrt{\\frac{2K}{m}}=5.93\\times10^6\\,\\mathrm{m/s}\\]",
     "misuse": "電子の電荷を正としない。eVは電圧の単位ではありません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-003"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -2165,7 +2167,9 @@
     "derivation": "物質波の仮説 \\(\\lambda=h/p\\) に古典力学の \\(K=p^2/(2m)\\) を代入します。",
     "example": "100 eVの電子について \\(K=1.60\\times10^{-17}\\,\\mathrm J\\)、\\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\) とすると、\n\\[p=\\sqrt{2mK}=5.40\\times10^{-24}\\,\\mathrm{kg\\,m/s}\\]\n\\[\\lambda=\\frac{6.63\\times10^{-34}}p=1.23\\times10^{-10}\\,\\mathrm m\\]",
     "misuse": "光子には質量を持つ粒子用の運動エネルギー式を適用しない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-003"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -3807,7 +3811,9 @@
     "derivation": "隣のスリットから同じ方向に出る光の経路差は \\(d\\sin\\theta\\)。この差が波長の整数倍なら、すべてのスリットの光が同位相で重なります。",
     "example": "格子間隔 \\(2.0\\,\\mathrm{\\mu m}\\)、波長 \\(500\\,\\mathrm{nm}\\) の第1次明線は、\n\\[\\sin\\theta=\\frac{500\\times10^{-9}}{2.0\\times10^{-6}}=0.25\\]\n\\[\\theta\\simeq14.5^\\circ\\]",
     "misuse": "次数は \\(|m|\\lambda\\le d\\) を満たす必要があります。明線はスクリーン上で一般には等間隔になりません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-003"
+    ],
     "cards": [
       {
         "type": "equation",
