@@ -950,5 +950,15 @@
       "REV-VISUAL"
     ],
     "detail": "MEC-HOOKE-01とSHM-003の支持面・車輪・取付点・測定基準・寸法線を修正し、静止図と全周期のアニメーションを検算・目視確認する。"
+  },
+  {
+    "id": "REV-FORMULA-LINK-LABELS",
+    "kind": "revision",
+    "title": "関連公式リンクの日本語名表示",
+    "asset": "src/render.mjs, scripts/build.mjs, DESIGN.md, tests/",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "全問題の関連公式リンクを公式集の正式名称で表示し、恒久IDは参照・アンカーに維持。共通データから生成し、表示とリンク先の回帰を検証する。"
   }
 ]
