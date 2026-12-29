@@ -1256,7 +1256,9 @@
     "derivation": "一定量の気体のボイル・シャルルの法則をまとめると pV/T は一定です。物質量に比例するので nR と表し、分子数で表すと \\(nR=Nk_{\\mathrm B}\\) となります。",
     "example": "1.0 mol、300 K、100 kPa の気体の体積は、\n\\[V=\\frac{1.0\\times8.31\\times300}{1.00\\times10^5}\\]\n\\[V=2.49\\times10^{-2}\\,\\mathrm{m^3}\\simeq24.9\\,\\mathrm L\\]",
     "misuse": "ゲージ圧、セルシウス温度、LをPa・m³の式にそのまま混在させない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "THM-004"
+    ],
     "cards": [
       {
         "type": "equation",

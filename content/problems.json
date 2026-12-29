@@ -137,5 +137,131 @@
     ],
     "rightsReview": "一般的な物理法則と入試の誘導粒度のみ参照。問題・数値・SVG・解答は独自作成。第三者の問題文・図・画像は使用しない。",
     "verification": "解析式と自動検算。人間の高校生・教員による試解は未実施。監査記録 docs/audits/BASE.md を参照。"
+  },
+  {
+    "id": "THM-004",
+    "title": "液滴を消すためにもう一方を冷やすおじさん",
+    "category": "THM",
+    "track": "normal",
+    "status": "formal",
+    "tags": [
+      "状態方程式",
+      "相変化",
+      "保存則",
+      "グラフ",
+      "数値計算"
+    ],
+    "difficulty": "D3",
+    "estimatedMinutes": 25,
+    "mathLevel": "high-school",
+    "formulaIds": [
+      "THM-GAS-01"
+    ],
+    "prerequisites": [
+      "理想気体の状態方程式",
+      "飽和蒸気圧",
+      "物質量"
+    ],
+    "assumptions": [
+      "液体の体積、細管の体積と圧力差を無視する。",
+      "気相は理想気体とし、各温度で十分待って圧力と相の状態が定まるものとする。",
+      "物質は純物質で、Aより高温のBの飽和蒸気圧はAより高い。液相はAにのみ存在しうる。"
+    ],
+    "problem": "<p>あるおじさんは、二つの剛体容器 A、B を細管でつなぎ、A の液滴が消えるまで B の温度を変えることにした。容器は外部と物質を交換しない。A は 300 K に保ち、B は 450 K から 300 K までゆっくり冷やす。A、B の体積はそれぞれ 3.00 L、6.00 L である。</p><p>容器内の純物質の全物質量を \\(N=1.00\\times10^{-2}\\,\\mathrm{mol}\\)、A における飽和蒸気圧を \\(p_s=3.32\\,\\mathrm{kPa}\\)、気体定数を \\(R=8.30\\,\\mathrm{J/(mol\\,K)}\\) とする。最初は A に液体が残っている。液体と蒸気が共存している間、圧力はその温度の飽和蒸気圧に等しい。B の絶対温度を \\(T\\)、共通の圧力を \\(p\\) とする。数値は有効数字3桁で答えよ。</p>",
+    "diagram": {
+      "kind": "svg",
+      "svg": "<svg viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"細管でつながれた二つの剛体容器、Aの液体と二つの熱浴\"><rect x=\"20\" y=\"35\" width=\"155\" height=\"115\" fill=\"#e5f2fa\" stroke=\"#456\"/><rect x=\"225\" y=\"35\" width=\"155\" height=\"115\" fill=\"#fcebdc\" stroke=\"#654\"/><path d=\"M65 55V43H335V55\" fill=\"none\" stroke=\"#435462\" stroke-width=\"3\"/><rect x=\"45\" y=\"55\" width=\"110\" height=\"75\" fill=\"white\" stroke=\"#435462\" stroke-width=\"2\"/><rect x=\"245\" y=\"55\" width=\"110\" height=\"75\" fill=\"white\" stroke=\"#435462\" stroke-width=\"2\"/><rect x=\"47\" y=\"115\" width=\"106\" height=\"13\" fill=\"#4286bb\"/><g text-anchor=\"middle\" font-size=\"13\"><text x=\"100\" y=\"25\">A：300 K</text><text x=\"300\" y=\"25\">B：温度 T</text><text x=\"100\" y=\"85\">3.00 L</text><text x=\"300\" y=\"85\">6.00 L</text><text x=\"100\" y=\"105\">液体・気体</text><text x=\"300\" y=\"105\">気体</text><text x=\"200\" y=\"37\">細管</text><text x=\"100\" y=\"166\">熱浴</text><text x=\"300\" y=\"166\">熱浴</text></g></svg>",
+      "caption": "図1　二つの熱浴と細管。容器の寸法および液滴量は模式的。"
+    },
+    "questions": [
+      {
+        "id": 1,
+        "html": "A に液体が残るとき、A、B の気体の物質量 \\(n_A,n_B\\) と液体の物質量 \\(n_l\\) を \\(T\\) の式で表せ。\\(T=450\\,\\mathrm K\\) の各値を求めよ。"
+      },
+      {
+        "id": 2,
+        "html": "全量が気体になった場合の圧力を \\(T\\) の式で表せ。液滴がちょうど消える温度を求めよ。一般の全物質量 \\(N\\) について、温度範囲 300–450 K 内に液体がちょうど消える境界が存在する条件も求めよ。"
+      },
+      {
+        "id": 3,
+        "html": "\\(p\\) と \\(n_l\\) をそれぞれ縦軸、\\(T\\) を横軸としてグラフを描け。300、400、450 K の値を記入し、境界で連続かどうか、および B を冷却するとなぜ A の液体が消えるのかを説明せよ。"
+      },
+      {
+        "id": 4,
+        "html": "別の測定で全物質量を変えたところ、300 K における圧力は 2.49 kPa だった。全物質量を求め、450 K まで温度を上げる間に A に液体が生じるかを判定し、450 K の圧力を求めよ。"
+      }
+    ],
+    "solution": [
+      {
+        "id": 1,
+        "html": "<p>液体が残る間は \\(p=p_s\\) である。各容器に状態方程式を適用し、全物質量の保存を用いる。体積は m³、圧力は Pa に換算する。</p>\\[n_A=\\frac{p_s V_A}{RT_A}=4.00\\times10^{-3}\\,\\mathrm{mol},\\quad n_B=\\frac{p_sV_B}{RT}=\\frac{2.40}{T}\\,\\mathrm{mol}\\]\\[n_l=N-n_A-n_B=0.00600-\\frac{2.40}{T}\\ \\mathrm{mol}.\\]<p>450 K では順に 4.00、5.33、0.667 mmol。ここで \\(1\\,\\mathrm{mmol}=10^{-3}\\,\\mathrm{mol}\\) である。</p>"
+      },
+      {
+        "id": 2,
+        "html": "<p>全量が気体なら \\(N=n_A+n_B=p(V_A/T_A+V_B/T)/R\\) なので、</p>\\[p_0(T)=\\frac{NR}{V_A/T_A+V_B/T}=\\frac{8.30T}{T+600}\\,\\mathrm{kPa}.\\]<p>ただしこの式が実現できるのは \\(p_0\\le p_s\\) の場合である。境界では \\(n_l=0\\)、すなわち \\(0.00600=2.40/T\\) より \\(T=400\\,\\mathrm K\\)。一般には飽和した気体の物質量 \\(C(T)=p_s(V_A/T_A+V_B/T)/R\\) が温度とともに減少するので、境界が区間に存在する条件は \\(C(450)\\le N\\le C(300)\\)、すなわち \\(9.33\\le N/(\\mathrm{mmol})\\le12.0\\)。等号は端点での境界である。</p>"
+      },
+      {
+        "id": 3,
+        "html": "\\[p=\\begin{cases}8.30T/(T+600)&300\\le T\\le400\\\\3.32&400\\le T\\le450\\end{cases}\\quad(\\mathrm{kPa})\\]\\[n_l=\\begin{cases}0&300\\le T\\le400\\\\6.00-2400/T&400\\le T\\le450\\end{cases}\\quad(\\mathrm{mmol})\\]<table><thead><tr><th>T (K)</th><th>p (kPa)</th><th>液体 (mmol)</th></tr></thead><tbody><tr><td>300</td><td>2.77</td><td>0</td></tr><tr><td>400</td><td>3.32</td><td>0</td></tr><tr><td>450</td><td>3.32</td><td>0.667</td></tr></tbody></table><p>両グラフは境界で連続だが傾きが変わる。冷却中、飽和圧が一定なら B に含まれる気体の物質量は \\(1/T\\) に比例して増える。これを補うため A の液体が蒸発し、全量が気体になると圧力が低下する。冷却している容器と相変化する容器が別である点が重要である。</p>"
+      },
+      {
+        "id": 4,
+        "html": "<p>300 K で \\(p&lt;p_s\\) なので全量が気体である。温度が等しいため合計体積 9.00 L を用いて、</p>\\[N=\\frac{2490\\times0.00900}{8.30\\times300}=9.00\\times10^{-3}\\,\\mathrm{mol}.\\]<p>この量は 450 K の飽和容量 9.33 mmol より少ない。従って全区間で未飽和であり、液体は生じない。</p>\\[p(450)=\\frac{0.00900\\times8.30}{0.00300/300+0.00600/450}=3.20\\,\\mathrm{kPa}.\\]<p>3.32 kPa より低く、仮定と整合する。</p>"
+      }
+    ],
+    "numericalResult": "境界 \\(400\\,\\mathrm K\\)、初期液体 \\(0.667\\,\\mathrm{mmol}\\)、300 K の圧力 \\(2.77\\,\\mathrm{kPa}\\)、別測定 \\(N=9.00\\,\\mathrm{mmol}\\)、450 K の圧力 \\(3.20\\,\\mathrm{kPa}\\)。",
+    "questionFormats": [
+      "numerical",
+      "graph",
+      "qualitative"
+    ],
+    "formatEvidence": {
+      "numerical": [
+        1,
+        2,
+        4
+      ],
+      "graph": [
+        3
+      ],
+      "qualitative": [
+        3,
+        4
+      ]
+    },
+    "animation": {
+      "kind": "vapor-transfer",
+      "afterQuestion": 3,
+      "params": {
+        "VA": 0.003,
+        "VB": 0.006,
+        "Tc": 300,
+        "Tmin": 300,
+        "Tmax": 450,
+        "pSat": 3320,
+        "R": 8.3,
+        "N": 0.01
+      },
+      "caption": "図2　温度を変えたときの平衡状態。液滴の厚さは量に比例する模式表示。",
+      "learningGoal": "Bを冷やすとAの液体が消える理由と、飽和・未飽和の境界を確認する。"
+    },
+    "column": {
+      "person": "おじさん",
+      "html": "<p>異なる温度の容器間で蒸気が移動すると、温度と圧力の条件によって相変化の起きる場所が変わる。蒸気の輸送や冷却・凝縮を考える際の基本的なモデルである。本問では熱浴が熱を授受し、蒸発潜熱の供給も担う。実際の熱流や移動速度はこの平衡モデルだけからは求められない。</p>"
+    },
+    "sources": [
+      {
+        "title": "OpenStax University Physics Volume 2, Phase Changes",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes",
+        "scope": "気液平衡の一般原理を参照（2026-12-29）"
+      },
+      {
+        "title": "東京科学大学 2026年度入試 第III問",
+        "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+        "scope": "REF-ISCT監査で相変化・熱サイクルを確認。本問の二容器と冷却による液滴消失は独自設計。"
+      }
+    ],
+    "rightsReview": "一般的物理法則のみ参照。設問、数値、図、解答は新規作成。",
+    "verification": "解析・保存則・数値・境界検算。人間の高校生・教員による試解は未実施。"
   }
 ]

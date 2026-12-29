@@ -32,7 +32,7 @@ export function validate(problems,formulas){
     for(const ns of Object.values(p.formatEvidence))assert.ok(unique(ns)&&ns.length>0&&ns.every(n=>p.questions.some(q=>q.id===n)),msg+'format evidence questions');
     if(!p.questionFormats.includes('numerical'))assert.ok(nonempty(p.numericalExceptionReason),msg+'numerical exception');
     assert.ok(p.column&&['おじさん','おばさん'].includes(p.column.person)&&nonempty(p.column.html),msg+'column');
-    assert.ok(p.animation&&(p.animation.kind==='shm-gates'?(p.questions.some(q=>q.id===p.animation.afterQuestion)&&nonempty(p.animation.learningGoal)):nonempty(p.animation.omissionReason)&&nonempty(p.animation.staticAlternative)),msg+'animation');
+    assert.ok(p.animation&&(['shm-gates','vapor-transfer'].includes(p.animation.kind)?(p.questions.some(q=>q.id===p.animation.afterQuestion)&&nonempty(p.animation.learningGoal)):nonempty(p.animation.omissionReason)&&nonempty(p.animation.staticAlternative)),msg+'animation');
     assert.ok(Array.isArray(p.sources)&&p.sources.length>0&&p.sources.every(s=>nonempty(s.title)&&/^https?:\/\//.test(s.url)&&nonempty(s.scope)),msg+'sources');
     if(p.lecture)assert.ok(nonempty(p.lecture.title)&&nonempty(p.lecture.html),msg+'lecture');
   }
