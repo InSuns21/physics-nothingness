@@ -1571,5 +1571,15 @@
     "asset": "docs/audits/REF-KYUSHU-OSAKA-TOHOKU.md, plan/candidates.md, plan/tasks.json（採用子計画）",
     "dependencies": [],
     "detail": "2007〜2026年度を目標に装置型過去問を確認。九大2026年第1問カタンコトンの物理テーマは必須採用。権利確認・既存計画との重複監査・独立設計を経て子計画を登録。阪大・東北大の複合力学・電磁気・熱・波動も調査。"
+  },
+  {
+    "id": "REV-MEC009-FRICTION",
+    "kind": "revision",
+    "title": "MEC-009の摩擦接触面と床の図版修正",
+    "asset": "content/problems.json, src/physics/sliding-load.mjs, tests/sliding-load.test.mjs, AGENTS.md",
+    "dependencies": [
+      "Q-MEC-009"
+    ],
+    "detail": "床の斜線を除去し水平抵抗なし、荷物と荷台の接触面の摩擦ありを明示。解説アニメーションと規約・回帰検査も整合させる。"
   }
 ]
