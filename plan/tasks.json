@@ -285,7 +285,8 @@
       "HARD-REVIEW",
       "REV-CONTACT",
       "REV-FORMULA-HIGH-SCHOOL",
-      "REV-E2E-SCOPE"
+      "REV-E2E-SCOPE",
+      "REF-MEDICAL"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -951,7 +952,8 @@
       "REF-ISCT",
       "REF-SHIBAURA",
       "REF-CENTER",
-      "REF-CHATGPT-MATH"
+      "REF-CHATGPT-MATH",
+      "REF-MEDICAL"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -1553,5 +1555,13 @@
       "BASE"
     ],
     "detail": "公式は分野別JSON、問題は分野別フォルダ内の1大問1JSON（番外編はコース別）。集約ローダーに統一し、旧単一JSONの正本を廃止。作問中のclaim/PRと競合しない移行を行い、CI差分判定、全参照、ID・内容・順序・公開URLの同一性、追加時の検査を整備する。"
+  },
+  {
+    "id": "REF-MEDICAL",
+    "kind": "research",
+    "title": "難関私立医科大学の物理過去問重点調査",
+    "asset": "docs/audits/REF-MEDICAL.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "慈恵医大・日本医科大・順天堂大・慶應医学部・大阪医科薬科大（旧大阪医科大）を対象に、医学・生体物理等の初見モデルと難関水準を調査し独立作問候補を登録する。"
   }
 ]
