@@ -333,7 +333,7 @@
     "id": "Q-EM-001",
     "kind": "problem",
     "title": "抵抗線の上で接点を動かすおじさん",
-    "asset": "問題 EM-001（具体パスはclaim時に確定）",
+    "asset": "content/problems.json (EM-001), src/physics/resistor-contacts.mjs, src/web/resistor-contacts-player.mjs, tests/resistor-contacts.test.mjs, docs/audits/Q-EM-001.md",
     "dependencies": [
       "FORM-EM"
     ],
