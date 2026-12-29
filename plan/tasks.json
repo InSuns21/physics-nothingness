@@ -415,7 +415,7 @@
     "id": "REF-WASEDA",
     "kind": "research",
     "title": "早稲田理工の装置型過去問重点調査",
-    "asset": "出典調査記録・独自作問候補（具体パスはclaim時に確定）",
+    "asset": "docs/audits/REF-WASEDA.md・通常編の新規子計画",
     "dependencies": [],
     "detail": "早稲田理工の装置型過去問重点調査。2007〜2026年度を目標に確認範囲・出典・重複・作問案を記録。"
   },
