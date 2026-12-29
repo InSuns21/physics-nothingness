@@ -156,7 +156,10 @@
       "Q-OPT-009",
       "Q-OPT-010",
       "Q-OPT-011",
-      "Q-OPT-012"
+      "Q-OPT-012",
+      "Q-OPT-013",
+      "Q-OPT-014",
+      "Q-OPT-015"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -1833,5 +1836,35 @@
       "Q-MEC-003"
     ],
     "detail": "中心力・角運動量、軌道方程式と円錐曲線、エネルギーとvis-viva、ホーマン遷移の一般式・試行Cへの適用・工学的意義を独立lectureとして追加。通常解答と虚無の設定は維持。"
+  },
+  {
+    "id": "Q-OPT-013",
+    "kind": "problem",
+    "title": "水の中の印を斜めからのぞき続けるおばさん",
+    "asset": "content/problems/opt/OPT-013.json, docs/audits/Q-OPT-013.md",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "水平な液面下の点状マーカーを異なる観察角で見て、屈折した光線の逆延長と鉛直線の交点の深さを求める。近軸の見かけの深さと有限角の値を区別し、二つの観測から屈折率を推定してモデルの限界を判定する。"
+  },
+  {
+    "id": "Q-OPT-014",
+    "kind": "problem",
+    "title": "へこんだ鏡の前で紙を動かし続けるおじさん",
+    "asset": "content/problems/opt/OPT-014.json, docs/audits/Q-OPT-014.md",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "凹面鏡の近軸結像で実像・虚像・倍率・焦点内外を比較し、スクリーンの二つの配置から焦点距離を逆推定する。球面鏡の符号を定義し、反射光の作図と観測可否を問う。"
+  },
+  {
+    "id": "Q-OPT-015",
+    "kind": "problem",
+    "title": "細長い隙間を狭めて暗い線の間隔を測るおばさん",
+    "asset": "content/problems/opt/OPT-015.json, docs/audits/Q-OPT-015.md",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "幅可変の単スリットの暗線条件を、開口内の点の組合せによる打消しから説明する。角度とスクリーン位置の関係、中央明部幅の近軸近似と適用条件、観測から開口幅を逆推定する。"
   }
 ]
