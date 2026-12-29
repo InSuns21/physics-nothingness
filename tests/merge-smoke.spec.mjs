@@ -97,6 +97,16 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
   await page.goto('/');await expect(page.locator('main h1')).toBeVisible();
+  await expect(page.locator('.brand')).toHaveText('きょむ物理演習');
+  await expect(page.locator('main h1')).toHaveText('きょむ物理演習');
+  await expect(page.locator('.kyomu-brand-prefix')).toHaveCount(2);
+  expect(await page.evaluate(async()=>{
+    const faces=await document.fonts.load('400 24px "Kyomu Title"','きょむ');
+    return faces.length===1&&faces[0].status==='loaded'&&[...document.querySelectorAll('.kyomu-brand-prefix')].every(el=>getComputedStyle(el).fontFamily.includes('Kyomu Title')&&!getComputedStyle(el.parentElement).fontFamily.includes('Kyomu Title'));
+  })).toBe(true);
+  await page.emulateMedia({media:'print'});
+  await expect(page.locator('main h1 .kyomu-brand-prefix')).toBeVisible();
+  await page.emulateMedia({media:'screen'});
   await expect(page.locator('header').getByRole('link',{name:'公式集'})).toHaveAttribute('href','formulas.html');
   await page.setViewportSize({width:390,height:844});await ready(page);
   await page.goto('/problems/THM-001.html');

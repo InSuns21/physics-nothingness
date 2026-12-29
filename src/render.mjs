@@ -40,9 +40,11 @@ function esc(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').
 
 function json(v){return JSON.stringify(v).replaceAll('<','\\u003c')}
 
+const brandNameHtml = '<span class="kyomu-brand-prefix">きょむ</span>物理演習';
+
 function layout({title,body,base='',toc='',className=''}){return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | きょむ物理演習</title><link rel="stylesheet" href="${base}assets/styles.css"><script defer src="${base}assets/mathjax-config.js"></script><script defer src="${base}assets/mathjax/tex-chtml.js"></script><script type="module" src="${base}assets/site.mjs"></script></head>
-<body class="${className}"><a class="skip" href="#main">本文へ</a><header class="site-header"><div class="header-inner"><a class="brand" href="${base}index.html">きょむ物理演習</a><nav aria-label="共通ナビ"><a href="${base}problems.html">問題一覧</a><a href="${base}formulas.html">公式集</a><a href="${base}extra.html">番外編</a><a href="${base}about.html">はじめに</a></nav></div></header><div class="${toc?'page with-toc':'page'}">${toc}<main id="main">${body}</main></div></body></html>`}
+<body class="${className}"><a class="skip" href="#main">本文へ</a><header class="site-header"><div class="header-inner"><a class="brand" href="${base}index.html">${brandNameHtml}</a><nav aria-label="共通ナビ"><a href="${base}problems.html">問題一覧</a><a href="${base}formulas.html">公式集</a><a href="${base}extra.html">番外編</a><a href="${base}about.html">はじめに</a></nav></div></header><div class="${toc?'page with-toc':'page'}">${toc}<main id="main">${body}</main></div></body></html>`}
 
 function tocHtml(items,{label='ページ目次'}={}){return `<aside class="toc-wrap"><details class="toc" open><summary>目次</summary><nav aria-label="${esc(label)}"><ol>${items.map(i=>i.group?`<li class="toc-group">${esc(i.label)}</li>`:`<li class="${i.sub?'sub':''}"><a href="${esc(i.href??('#'+i.id))}">${esc(i.label)}</a></li>`).join('')}</ol></nav></details></aside>`}
 
@@ -88,7 +90,7 @@ function renderFormulaPage(formulas,problems,{title='公式集',mathPage=false,s
 function renderHome(problems,formulas){
   const normal=problems.filter(p=>p.status==='formal'&&p.track==='normal');
   const items=[{group:true,label:'分野別演習'},...Object.entries(categories).map(([id,name])=>({href:'categories/'+id.toLowerCase()+'.html',label:name+'（'+normal.filter(p=>p.category===id).length+'題）',sub:true})),{group:true,label:'教材案内'},{href:'problems.html',label:'全問題一覧（'+normal.length+'題）'},{href:'formulas.html',label:'公式集（'+formulas.length+'項目）'},{href:'extra.html',label:'番外編'},{href:'about.html',label:'はじめに'}];
-  const body=`<h1>きょむ物理演習</h1><p>難関大学受験向けの高校物理演習です。</p><h2>問題一覧</h2><ul class="problem-list">${normal.map(p=>item(p,'')).join('')}</ul>${normal.length?'':'<p>公開中の問題はありません。</p>'}`;
+  const body=`<h1>${brandNameHtml}</h1><p>難関大学受験向けの高校物理演習です。</p><h2>問題一覧</h2><ul class="problem-list">${normal.map(p=>item(p,'')).join('')}</ul>${normal.length?'':'<p>公開中の問題はありません。</p>'}`;
   return layout({title:'トップ',body,toc:tocHtml(items,{label:'分野別・教材目次'}),className:'home-page'});
 }
 function renderAbout(){const body=`<h1>はじめに</h1><p>本サイトは、難関大学受験を目指す高校生のための物理演習集です。</p><h2>この教材の狙い</h2><p>問題としては虚無。物理としては本気。</p><p>何のために作ったのか分からない装置を題材に、運動や状態の変化を物理法則から考えます。装置の用途を知らなくても、与えられた条件からモデルを立て、数値を求め、グラフを読み描きし、現象を定性的に説明できることを目指します。</p><h2>学習の進め方</h2><p>通常編は高校物理の範囲で解ける問題です。まず問題を解き、解答・解説で立式と計算を確認してください。必要に応じて図やアニメーションで装置の動きと物理量の変化を確かめられます。装置の科学技術上の用途は解答後のコラムで紹介します。</p><p>公式や必要な数学は公式集で確認できます。番外編は任意の学習コースで、大学入門の数学・物理を含む発展的な内容も扱います。</p>`;return layout({title:'はじめに',body})}
