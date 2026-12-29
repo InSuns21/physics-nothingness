@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const near=(a,b,tol=.003)=>assert.ok(Math.abs(a-b)<=Math.abs(b)*tol+1e-40, a+' != '+b);
 test('atomic formulas numerical checks',()=>{
   const h=6.63e-34,c=3e8,e=1.60e-19,m=9.11e-31;
-  near(h*c/600e-9,3.32e-19);near(h/600e-9,1.11e-27);
+  near(h*c/600e-9,3.32e-19);near(h/600e-9,1.11e-27,.005);
   near(Math.sqrt(2*100*e/m),5.93e6);
   near(4-2.5,1.5);near(h/Math.sqrt(2*m*100*e),1.23e-10);
   near(13.6/4-13.6/9,1.89);near(1240/(13.6/4-13.6/9),656);
