@@ -929,5 +929,15 @@
       "REV-INTRO"
     ],
     "detail": "トップを共通左目次・右本文構造へ変更し、768 CSS px以上で2カラムを維持。CSS・JSの閾値を統一し、スマホ・印刷・タブレット・PCの表示と操作を検証する。"
+  },
+  {
+    "id": "REV-INTRO-LINKS",
+    "kind": "revision",
+    "title": "はじめにの重複ナビリンクを削除",
+    "asset": "src/render.mjs, tests/render.test.mjs, tests/site.spec.mjs",
+    "dependencies": [
+      "REV-INTRO"
+    ],
+    "detail": "本文末尾の共通ヘッダーと重複する3リンクを削除し、ヘッダーのナビを維持する。"
   }
 ]
