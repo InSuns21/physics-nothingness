@@ -1,0 +1,136 @@
+{
+  "id": "EM-002",
+  "title": "導体棒を引いてからコンデンサーを放電するおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "電磁誘導",
+    "磁場",
+    "コンデンサー",
+    "直流回路",
+    "力のつり合い",
+    "保存則",
+    "微積分",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-MOTIONAL-01",
+    "EM-MAG-FORCE-01",
+    "EM-CAPACITANCE-01",
+    "EM-CAP-ENERGY-01",
+    "EM-CURRENT-01",
+    "EM-POWER-01",
+    "EM-KIRCHHOFF-01"
+  ],
+  "prerequisites": [
+    "導体棒の誘導起電力",
+    "電流が磁場から受ける力",
+    "コンデンサーの静電エネルギー",
+    "指数関数の微分・積分"
+  ],
+  "assumptions": [
+    "レールは水平で、棒はレールと垂直を保ち摩擦なく動く。棒・レール・導線の抵抗および自己誘導は無視する。",
+    "切替にかかる時間と切替時のエネルギー損失は無視する。コンデンサーの電気量は切替前後で連続する。",
+    "放電時は棒側の回路を完全に切り離す。抵抗R₂だけをコンデンサーにつなぐ。"
+  ],
+  "problem": "<p>あるおじさんは、図1の装置で導体棒を右へ一定の速さで引き、途中で回路を切り替えた。充電時の抵抗と放電時の抵抗がそれぞれ発した熱を別々に測る。</p><p>間隔 \\(\\ell\\) の2本のレールに、長さ \\(\\ell\\) の導体棒を載せる。棒の速さを \\(v\\)、鉛直上向き（図1の紙面の裏から表）の一様な磁束密度を \\(B\\)、誘導起電力の大きさを \\(\\mathcal E\\) とする。充電回路には抵抗 \\(R\\) と電気容量 \\(C\\) のコンデンサーが直列につながっている。時刻 \\(t=0\\) でコンデンサーの電気量は0である。</p><p>充電中の電気量の大きさ \\(q\\) は次式に従う。</p>\\[q(t)=C\\mathcal E(1-e^{-t/(RC)})\\]<p>時刻 \\(T\\) に切り替える。切替時の電気量を \\(q_1\\)、放電開始後の経過時間を \\(s=t-T\\) とすると、放電中は \\(q=q_1 e^{-s/(R_2C)}\\) となる。充電時の抵抗で発生した熱量を \\(H_1\\)、完全放電（\\(s\\to\\infty\\)）までに放電時の抵抗で発生した熱量を \\(H_2\\) とする。自然対数を \\(\\log\\) と表す。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 294\" role=\"img\" aria-label=\"充電時は左の抵抗RとコンデンサーC、上下のレール、右の導体棒で一つの回路を作る。切替後は別の抵抗R₂とコンデンサーだけを接続する。\"><g stroke=\"#344454\" stroke-width=\"2\" fill=\"none\"><path d=\"M62 43H352M62 126H352M62 43V56M62 78V93M62 101V126\"/><rect x=\"55\" y=\"56\" width=\"14\" height=\"22\" fill=\"white\"/><path d=\"M48 93H76M48 101H76\"/><path d=\"M270 43V126\" stroke-width=\"6\"/><path d=\"M283 85H324l-7-4m7 4l-7 4\" stroke=\"#9b4d19\"/><path d=\"M363 43V126M358 43H368M358 126H368\" stroke=\"#64748b\"/></g><g fill=\"#527c99\" font-size=\"15\"><text x=\"103\" y=\"64\">⊙</text><text x=\"103\" y=\"108\">⊙</text><text x=\"145\" y=\"64\">⊙</text><text x=\"145\" y=\"108\">⊙</text><text x=\"187\" y=\"64\">⊙</text><text x=\"187\" y=\"108\">⊙</text><text x=\"229\" y=\"64\">⊙</text><text x=\"229\" y=\"108\">⊙</text></g><g font-size=\"14\"><text x=\"62\" y=\"24\" text-anchor=\"middle\">充電時</text><text x=\"86\" y=\"70\">R</text><text x=\"86\" y=\"101\">C</text><text x=\"294\" y=\"77\">v</text><text x=\"370\" y=\"89\">ℓ</text><text x=\"198\" y=\"151\" text-anchor=\"middle\">⊙：紙面の表向きの磁場 B</text><text x=\"200\" y=\"179\" text-anchor=\"middle\">切替後（放電時）</text></g><g stroke=\"#344454\" stroke-width=\"2\" fill=\"none\"><path d=\"M120 193H280V213M280 237V258H120V229M120 221V193\"/><rect x=\"273\" y=\"213\" width=\"14\" height=\"24\" fill=\"white\"/><path d=\"M106 221H134M106 229H134\"/></g><g font-size=\"14\"><text x=\"96\" y=\"229\" text-anchor=\"end\">C</text><text x=\"298\" y=\"230\">R₂</text></g><text x=\"200\" y=\"284\" text-anchor=\"middle\" font-size=\"13\">切替機構は省略（同じコンデンサー）</text></svg>",
+    "caption": "図1　充電と放電の二つの接続状態。上は水平面を上から見た図。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "棒の誘導起電力 \\(\\mathcal E\\) と充電中の電流 \\(I(t)\\) の大きさを求めよ。棒の内部を流れる電流の向きも答えよ。"
+    },
+    {
+      "id": 2,
+      "html": "棒を等速で引く外力 \\(F(t)\\) の向きと大きさを求め、切替までの仕事 \\(W\\) を \\(q_1,\\mathcal E\\) で表せ。"
+    },
+    {
+      "id": 3,
+      "html": "\\(H_1=3H_2\\) が観測された。\\(H_1,H_2\\) をそれぞれ \\(q_1,C,\\mathcal E\\) で表し、切替時刻 \\(T\\) と \\(q_1\\) を求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "放電開始から \\(s=R_2C\\log2\\) までに \\(R_2\\) で発生する熱量を \\(C,\\mathcal E\\) で表せ。さらに切替直前と直後の電流の大きさの比（直後／直前）を求めよ。"
+    },
+    {
+      "id": 5,
+      "html": "磁場・棒・回路の条件を以下の値とする。<ul><li>\\(B=0.80\\,\\mathrm T\\)、\\(\\ell=0.50\\,\\mathrm m\\)、\\(v=5.0\\,\\mathrm{m/s}\\)</li><li>\\(R=12.5\\,\\Omega\\)、\\(R_2=6.25\\,\\Omega\\)、\\(C=0.16\\,\\mathrm F\\)</li></ul>\\(\\log2=0.693\\) として、切替時刻、仕事、\\(H_1\\)、\\(H_2\\)、および放電開始後 \\(s=R_2C\\log2\\) までの放電熱を有効数字2桁で求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>棒の移動により磁束が変化するため、誘導起電力が生じます。その大きさは</p>\\[\\mathcal E=B\\ell v.\\]<p>右向きの速度と紙面の表向きの磁場から、棒内の正電荷が受ける磁気力は下向きです。したがって電流は棒の上端から下端へ流れ、コンデンサーの下側の極板が正になります。電流の大きさは電気量の増加率なので、</p>\\[I(t)=\\frac{dq}{dt}=\\frac{\\mathcal E}{R}e^{-t/(RC)}.\\]<p>回路の式 \\(\\mathcal E=RI+q/C\\) に代入しても成立します。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>下向きの電流と紙面の表向きの磁場から、棒の受ける磁気力は左向きです。棒は等速なので外力は右向きで、磁気力とつり合います。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 232\" role=\"img\" aria-label=\"充電中の棒を上から見ると左向きの磁気力BIℓと右向きの外力F。横から見ると鉛直下向きの重力mg、二つのレールから鉛直上向きの垂直抗力N₁、N₂が作用する。\"><g stroke=\"#344454\" fill=\"none\" stroke-width=\"2\"><rect x=\"192\" y=\"31\" width=\"16\" height=\"62\" fill=\"#e4edf3\"/><path d=\"M192 62H69l8-5m-8 5l8 5M208 62H331l-8-5m8 5l-8 5\" stroke=\"#195f99\"/><path d=\"M300 104H351l-7-4m7 4l-7 4\" stroke=\"#64748b\"/><path d=\"M120 164H280V176H120Z\" fill=\"#e4edf3\"/><path d=\"M128 176H150V189H128ZM250 176H272V189H250Z\" fill=\"#d4dde3\"/><path d=\"M112 189H288\" stroke=\"#64748b\"/><path d=\"M139 176V130l-5 8m5-8l5 8M261 176V130l-5 8m5-8l5 8M200 170V217l-5-8m5 8l5-8\" stroke=\"#195f99\"/></g><g font-size=\"14\"><text x=\"200\" y=\"20\" text-anchor=\"middle\">上から見た棒</text><text x=\"118\" y=\"51\" text-anchor=\"middle\">磁気力 BIℓ</text><text x=\"281\" y=\"51\" text-anchor=\"middle\">外力 F</text><text x=\"354\" y=\"109\">+x</text><text x=\"200\" y=\"122\" text-anchor=\"middle\">進行方向から見た断面の模式図</text><text x=\"139\" y=\"127\" text-anchor=\"middle\">N₁</text><text x=\"261\" y=\"127\" text-anchor=\"middle\">N₂</text><text x=\"214\" y=\"218\">mg</text></g></svg><figcaption>図2　充電時の棒に働く力。上面図の水平二力がつり合います。断面図ではレールからの二つの垂直抗力が重力とつり合います。</figcaption></figure>\\[F(t)=B\\ell I(t)=\\frac{B\\ell\\mathcal E}{R}e^{-t/(RC)}.\\]<p>微小時間に外力がする仕事は \\(Fv\\,dt\\) です。\\(\\mathcal E=B\\ell v\\) を使うと、</p>\\[W=\\int_0^T Fv\\,dt=\\mathcal E\\int_0^T I\\,dt.\\]<p>電流を時間で積分した値は移動した電気量です。初めの電気量は0なので、</p>\\[W=\\mathcal E q_1.\\]"
+    },
+    {
+      "id": 3,
+      "html": "<p>棒の運動エネルギーは変わらず、外力の仕事は抵抗の熱とコンデンサーの静電エネルギーに変わります。切替時の静電エネルギーを \\(U_1=q_1^2/(2C)\\) とおくと、</p>\\[H_1=W-U_1=\\mathcal E q_1-\\frac{q_1^2}{2C}.\\]<p>放電回路にはコンデンサーと抵抗しかないので、完全放電までに \\(U_1\\) のすべてが熱になります。</p>\\[H_2=U_1=\\frac{q_1^2}{2C}.\\]<p>観測された熱量比から、</p>\\[\\mathcal E q_1-\\frac{q_1^2}{2C}=3\\frac{q_1^2}{2C}.\\]<p>充電は正の時間だけ行われたので \\(q_1>0\\) です。両辺を \\(q_1\\) で割り、</p>\\[q_1=\\frac{C\\mathcal E}{2}.\\]<p>充電曲線に代入すると \\(e^{-T/(RC)}=1/2\\) となり、</p>\\[T=RC\\log2.\\]"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(s=R_2C\\log2\\) では電気量は \\(q_1/2\\) です。静電エネルギーは電気量の2乗に比例するため、切替時の4分の1が残ります。失われた分は熱になります。</p>\\[H(s)=\\frac34U_1=\\frac{3}{32}C\\mathcal E^2.\\]<p>切替直前には \\(I_-=\\mathcal E/(2R)\\)、直後には \\(I_+=q_1/(R_2 C)=\\mathcal E/(2R_2)\\) です。後者は放電回路の電流であり、棒には流れません。</p>\\[\\frac{I_+}{I_-}=\\frac{R}{R_2}.\\]<p>電気量は連続でも、抵抗値と回路の構成が変われば電流の大きさは変わります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>起電力と充電時の時定数は</p>\\[\\mathcal E=0.80\\times0.50\\times5.0=2.0\\,\\mathrm V,\\qquad RC=2.0\\,\\mathrm s.\\]<p>切替時刻は \\(2.0\\times0.693=1.386\\,\\mathrm s\\) なので \\(1.4\\,\\mathrm s\\) です。途中の値を丸めずに仕事・エネルギーを求めます。</p>\\[q_1=\\frac{0.16\\times2.0}{2}=0.16\\,\\mathrm C,\\quad W=2.0\\times0.16=0.32\\,\\mathrm J.\\]\\[H_2=U_1=\\frac{0.16^2}{2\\times0.16}=0.080\\,\\mathrm J.\\]\\[H_1=W-U_1=0.24\\,\\mathrm J.\\]<p>放電時の時定数は \\(R_2C=1.0\\,\\mathrm s\\) です。放電開始から \\(0.693\\,\\mathrm s\\) までに発生する熱量は</p>\\[H(s)=\\frac34\\times0.080=0.060\\,\\mathrm J.\\]<p>完全放電までには \\(H_1+H_2=0.32\\,\\mathrm J=W\\) となります。切替直前と直後の電流はそれぞれ \\(0.080\\,\\mathrm A\\)、\\(0.16\\,\\mathrm A\\) で、比は2です。</p>"
+    }
+  ],
+  "numericalResult": "\\(T=1.4\\,\\mathrm s\\)、\\(W=0.32\\,\\mathrm J\\)、\\(H_1=0.24\\,\\mathrm J\\)、\\(H_2=0.080\\,\\mathrm J\\)、\\(H(R_2C\\log2)=0.060\\,\\mathrm J\\)。",
+  "questionFormats": [
+    "numerical"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ]
+  },
+  "animation": {
+    "kind": "em-002-charge",
+    "afterQuestion": 5,
+    "params": {
+      "B": 0.8,
+      "length": 0.5,
+      "v": 5,
+      "R": 12.5,
+      "C": 0.16,
+      "R2": 6.25
+    },
+    "caption": "図3　棒の移動と切替、電荷・電流・仕事・熱・静電エネルギーを同時に表示。再生は表示用に時間を縮尺し、放電は4時定数までを示す。",
+    "learningGoal": "切替時に電荷は連続でも電流が変わることと、全時刻で外力の仕事が熱と静電エネルギーの和に等しいことを確かめる。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、導体棒を引く仕事が充電時と放電時のどちらで熱になるのか、熱の配分から切替時刻を逆算していたようです。電磁誘導による機械的仕事から電気エネルギーへの変換は発電の基本原理です。コンデンサーに一時的に蓄えたエネルギーを別の回路に渡すこともできます。ただし、この装置では最後に抵抗で熱へ変えています。せっかく引いた棒の仕事は、すべて熱になりました。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2, 13.3 Motional Emf",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf",
+      "scope": "導体棒の起電力、磁気力、仕事率の一般原理。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 10.5 RC Circuits",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits",
+      "scope": "充電と放電の指数関数・時定数。"
+    },
+    {
+      "title": "2025年度共通テスト物理の出題分析（河合塾）",
+      "url": "https://www.kawai-juku.ac.jp/nyushi/kyotsutest/25/analysis/4210/",
+      "scope": "導体棒の電磁誘導という出題テーマの確認。本文・図・選択肢は使用しない。"
+    }
+  ],
+  "rightsReview": "公開された出題分析と教科書の一般原理を参照。有限時刻の熱量比による逆算、別抵抗への切替、数値、図、設問は独自設計。公式冊子の利用許諾は未確認のため転載・翻案は行わない。",
+  "verification": "高校範囲での自己試解、熱量比からの逆算、ジュール熱積分との独立照合、次元・符号・極限、切替時の連続性を検査。人間の試解・別担当レビューは未実施。"
+}
