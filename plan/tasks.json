@@ -1065,5 +1065,15 @@
       "REF-WASEDA"
     ],
     "detail": "理想LCの電圧ゼロで無充電容量を並列追加、電流ゼロで切離し。状態の連続、周期の変化、反復するエネルギー配分。原典の再現・翻案ではない。"
+  },
+  {
+    "id": "REV-CARD-TOGGLE-POS",
+    "kind": "revision",
+    "title": "カードの解答開閉ボタンの位置固定",
+    "asset": "src/render.mjs, src/web/styles.css, tests/merge-smoke.spec.mjs, DESIGN.md",
+    "dependencies": [
+      "REV-FLASHCARD-QA"
+    ],
+    "detail": "開閉ボタンを解答欄より前に配置し、開閉前後の実座標を回帰検査する。"
   }
 ]
