@@ -144,3 +144,12 @@ test('Japanese prose wraps naturally and equations remain readable',async({page}
     }
   }
 });
+
+test('formula definitions and worked equations render on desktop and mobile',async({page},info)=>{
+  for(const width of [1280,390]){
+    await page.setViewportSize({width,height:844});await page.goto('/formulas.html#MEC-HOOKE-01');await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
+    const hook=page.locator('#MEC-HOOKE-01'),period=page.locator('#SHM-PERIOD-01');await expect(hook).toContainText('ばね定数 [N/m]');await expect(hook).toContainText('ばねの自然長からの変位 [m]');await expect(period.locator('dd mjx-container[display="true"]').first()).toBeVisible();await expect(page.locator('mjx-merror')).toHaveCount(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await hook.screenshot({path:info.outputPath('hooke-'+width+'.png')});await period.screenshot({path:info.outputPath('period-'+width+'.png')});
+    await page.locator('[data-mode="cards"]').click();await page.locator('[data-f-category]').selectOption('MEC');await page.locator('[data-f-reveal]').click();await expect(page.locator('[data-f-answer]')).toContainText('ばね定数 [N/m]');await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
+  }
+});

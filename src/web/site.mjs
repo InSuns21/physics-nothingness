@@ -154,9 +154,10 @@ if(reference&&flash){
     if(open||!deck[index])return;
     const {f}=deck[index];
     const eq=document.createElement('div');eq.textContent='\\['+f.equation+'\\]';answer.append(eq);
-    for(const [label,value] of [['意味',f.meaning],['成立条件',f.conditions],['単位',f.units]]){
+    for(const [label,value] of [['意味',f.meaning],['成立条件',f.conditions],['記号の意味と単位',f.units]]){
       if(!value)continue;
-      const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=label+'：';p.append(strong,document.createTextNode(Array.isArray(value)?value.join('、'):String(value)));answer.append(p);
+      const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=label+'：';p.append(strong);answer.append(p);
+      for(const line of String(value).split('\n')){const row=document.createElement('div');row.className='formula-line';row.textContent=line;answer.append(row);}
     }
     answer.hidden=false;open=true;
     get('[data-f-reveal]').disabled=true;
