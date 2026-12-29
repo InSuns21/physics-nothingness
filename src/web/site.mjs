@@ -1,4 +1,5 @@
 import {attachCartPlayer} from './immersed-cart-player.mjs';
+import {attachPolarizerPlayer} from './polarizer-player.mjs';
 import {attachThermalPlayer} from './thermal-player.mjs';
 import {attachBeatPlayer} from './beat-player.mjs';
 import {attachVaporPlayer} from './vapor-player.mjs';
@@ -38,10 +39,16 @@ window.addEventListener('hashchange',()=>revealAnchor(location.hash));
 for(const form of qa(document,'[data-problem-filter]')){
   const list=q(document,'[data-problem-list]');
   const rows=qa(list,'.problem-row');
+  const category=q(form,'[data-category-filter]');
+  const categoryNavigation=category.hasAttribute('data-category-navigation');
+  if(categoryNavigation)category.addEventListener('change',()=>{
+    const href=category.selectedOptions[0]?.dataset.href;
+    if(href)location.assign(href);
+  });
   const normalize=s=>s.normalize('NFKC').toLocaleLowerCase();
   function filter(){
     const search=normalize(q(form,'[data-query]').value.trim());
-    const cat=q(form,'[data-category-filter]').value;
+    const cat=categoryNavigation?'':category.value;
     const level=q(form,'[data-difficulty-filter]').value;
     const tags=qa(form,'[data-tag]:checked').map(el=>el.value);
     let n=0;
@@ -65,7 +72,8 @@ for(const root of qa(document,'[data-animation-kind="immersed-cart"]'))players.p
 for(const root of qa(document,'[data-animation-kind="vapor-transfer"]'))players.push(attachVaporPlayer(root));
 for(const root of qa(document,'[data-animation-kind="reflection-beat"]'))players.push(attachBeatPlayer(root));
 for(const root of qa(document,'[data-animation-kind="thermal-compression"]'))players.push(attachThermalPlayer(root));
-for(const root of qa(document,'[data-animation]:not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="immersed-cart"])')){
+for(const root of qa(document,'[data-animation-kind="polarizer-angle"]'))players.push(attachPolarizerPlayer(root));
+for(const root of qa(document,'[data-animation]:not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="immersed-cart"])')){
   const initial=fromMeasurements(JSON.parse(root.dataset.animation));
   let p=initial,t=0,playing=false,prev=null,raf=0;
   const slider=q(root,'[data-time]'),button=q(root,'[data-play]');
