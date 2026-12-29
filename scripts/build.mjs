@@ -1,0 +1,21 @@
+import {readFileSync,writeFileSync,mkdirSync,rmSync,cpSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {join,dirname} from 'node:path';
+import {createRequire} from 'node:module';
+import {validate,categories,formatStats} from '../src/schema.mjs';
+import {renderProblem,renderListing,renderFormulaPage,renderHome} from '../src/render.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url)),out=join(root,'dist');
+const problems=JSON.parse(readFileSync(join(root,'content/problems.json'),'utf8')),formulas=JSON.parse(readFileSync(join(root,'content/formulas.json'),'utf8'));
+validate(problems,formulas);
+const formal=problems.filter(p=>p.status==='formal').sort((a,b)=>a.id.localeCompare(b.id));
+const require=createRequire(import.meta.url),mathjax=dirname(require.resolve('mathjax-full/package.json'));
+rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
+function write(path,content){const dst=join(out,path);mkdirSync(dirname(dst),{recursive:true});writeFileSync(dst,content);}
+write('index.html',renderHome(formal,formulas));write('problems.html',renderListing(formal));
+write('extra.html',renderListing(formal,{extra:true}));write('formulas.html',renderFormulaPage(formulas));
+for(const id of Object.keys(categories))write('categories/'+id.toLowerCase()+'.html',renderListing(formal,{base:'../',category:id}));
+for(const p of formal)write('problems/'+p.id+'.html',renderProblem(p,formal));
+write('.nojekyll','');write('manifest.json',JSON.stringify({problems:formal.map(p=>p.id),formulas:formulas.map(f=>f.id),formats:formatStats(formal)},null,2)+'\n');
+cpSync(join(root,'src/web'),join(out,'assets'),{recursive:true});cpSync(join(root,'src/physics'),join(out,'assets/physics'),{recursive:true});
+cpSync(join(mathjax,'es5'),join(out,'assets/mathjax'),{recursive:true});
+console.log('Built '+formal.length+' problems, '+formulas.length+' formulas in dist/');

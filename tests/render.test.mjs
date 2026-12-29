@@ -1,0 +1,34 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validate,formatStats} from '../src/schema.mjs';
+import {renderProblem,renderListing,renderFormulaPage} from '../src/render.mjs';
+const problems=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url)));
+const formulas=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url)));
+test('schema and format accounting',()=>{
+  validate(problems,formulas);
+  const p=problems[0];
+  const s=formatStats([...problems,{...p,status:'fixture'},{...p,track:'extra'}]);
+  assert.equal(s.total,problems.filter(p=>p.track==='normal'&&p.status==='formal').length);
+  for(const kind of p.questionFormats)assert.ok(s[kind].count>=1);
+  const bad=structuredClone(problems);bad[0].formatEvidence.numerical=[999];assert.throws(()=>validate(bad,formulas));
+  const bad2=structuredClone(problems);bad2[0].formulaIds.push('MISSING');assert.throws(()=>validate(bad2,formulas));
+});
+test('stable anchors and optional lecture',()=>{
+  const p=problems[0],html=renderProblem(p,problems);
+  for(const question of p.questions){
+    assert.ok(html.includes('id="q-'+question.id+'"'));assert.ok(html.includes('id="answer-'+question.id+'"'));
+    assert.ok(html.includes('href="#answer-'+question.id+'"'));
+  }
+  assert.ok(html.includes('id="lecture"'));assert.ok(html.includes('data-animation='));
+  const fixture={...p,id:'SHM-999',title:'試験用データ',lecture:undefined,animation:{kind:'none',omissionReason:'fixture',staticAlternative:'静止図で確認'}};
+  const second=renderProblem(fixture,[p,fixture]);
+  assert.ok(!second.includes('id="lecture"'));assert.ok(!second.includes('data-animation='));
+  assert.ok(second.includes('href="SHM-003.html"'));assert.ok(second.includes('静止図で確認'));
+  assert.ok(!renderListing([p,{...fixture,status:'fixture'}]).includes('試験用データ'));
+});
+test('formula source is shared',()=>{
+  const html=renderFormulaPage(formulas);
+  for(const f of formulas){assert.ok(html.includes('id="'+f.id+'"'));assert.ok(html.includes('href="#'+f.id+'"'));}
+  assert.ok(html.includes('id="formula-data"'));assert.ok(html.includes('data-f-answer hidden'));
+});
