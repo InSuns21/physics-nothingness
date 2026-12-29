@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {fromMeasurements,withPeriod,stateAt,crossingTimes,sample} from '../src/physics/shm.mjs';
-import {G,graphPoint,spring,curve,markers} from '../src/physics/shm-geometry.mjs';
+import {G,graphPoint,spring,curve,markers,cartGeometry,cartSpring} from '../src/physics/shm-geometry.mjs';
 const p=fromMeasurements({mass:.36,gate:.1,gateTime:.2,zeroTime:.3,secondPeriod:1.8});
 const near=(a,b,tol=1e-10)=>assert.ok(Math.abs(a-b)<tol,a+' != '+b);
 test('inverse measurements and second experiment',()=>{
@@ -28,4 +28,15 @@ test('geometry shares the analytic model',()=>{
   const marks=markers(p);near(marks[0][0],G.left+(G.right-G.left)/6);near(marks[0][1],G.mid-(G.mid-G.top)/2);
   assert.equal(marks.length,4);assert.ok(curve(p).startsWith('M66.000 185.000'));assert.ok(spring(35,375).endsWith('L375 84'));
   assert.throws(()=>withPeriod(p,0),RangeError);
+});
+
+test('cart support and spring attachment are exact throughout both trials',()=>{
+  for(const trial of [p,withPeriod(p,1.8)])for(const s of sample(trial,720)){
+    const center=G.origin+G.scale*s.x,c=cartGeometry(center);
+    near(c.wheelY+c.wheelR,c.railY);near(c.wheelY-c.wheelR,c.bodyBottom);
+    near(c.left,center-G.cartHalf);near(c.right,center+G.cartHalf);
+    assert.ok(c.left>G.wall);assert.ok(c.springY>c.bodyTop&&c.springY<c.bodyBottom);
+    for(const x of c.wheelXs)assert.ok(x-c.wheelR>=c.left&&x+c.wheelR<=c.right);
+    const nums=cartSpring(center).match(/-?\\d+(?:\\.\\d+)?/g).map(Number);near(nums[0],G.wall);near(nums[1],c.springY);near(nums.at(-2),c.left);near(nums.at(-1),c.springY);
+  }
 });

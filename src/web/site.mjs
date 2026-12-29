@@ -1,5 +1,5 @@
 import {fromMeasurements,withPeriod,stateAt} from './physics/shm.mjs';
-import {G,graphPoint,spring,curve,markers} from './physics/shm-geometry.mjs';
+import {G,graphPoint,cartSpring,curve,markers} from './physics/shm-geometry.mjs';
 
 const q=(root,s)=>root.querySelector(s);
 const qa=(root,s)=>Array.from(root.querySelectorAll(s));
@@ -61,7 +61,7 @@ for(const root of qa(document,'[data-animation]')){
   function draw(){
     const s=stateAt(p,t),x=G.origin+G.scale*s.x;
     attr(q(root,'[data-cart]'),'transform','translate('+x+' 0)');
-    attr(q(root,'[data-spring]'),'d',spring(35,x-25));
+    attr(q(root,'[data-spring]'),'d',cartSpring(x));
     const [gx,gy]=graphPoint(p,t,s.x);
     attr(q(root,'[data-cursor]'),'d','M '+gx+' '+G.top+' V '+G.bottom);
     attr(q(root,'[data-point]'),'cx',gx);
