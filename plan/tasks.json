@@ -1523,5 +1523,15 @@
       "EX-FORM-THERMO"
     ],
     "detail": "有限熱源の最大仕事と直接冷却。一定熱容量C=1 kJ/K、初温600 K、環境300 K、最終平衡。可逆微小熱機関を用いた最大仕事C[(600−300)−300 ln2]≈92.056 kJ、放熱207.944 kJ。直接冷却のSgen=300/300−ln2≈0.306853 kJ/K、T0 Sgen=92.056 kJ。高校導入は与えた温度ごとの効率と積分、発展は第二法則・エクセルギー。 温度と微小熱・仕事の累積を同期し、定温熱源との違いを表示。"
+  },
+  {
+    "id": "REV-PROBLEM-TITLES",
+    "kind": "revision",
+    "title": "全問題の人物・行動型タイトルをCIで必須化",
+    "asset": "src/schema.mjs, tests/problem-titles.test.mjs, AGENTS.md, DESIGN.md, docs/problem-schema.md, prompts/problem-writing.md",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "通常編・番外編の問題題名を行動を表す動詞＋おじさん／おばさんに統一し、コラムの人物との一致を静的検査する。公式集や講義の見出しは対象外。"
   }
 ]
