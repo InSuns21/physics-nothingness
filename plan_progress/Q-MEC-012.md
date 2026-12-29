@@ -1,6 +1,9 @@
 # Q-MEC-012 — 回転台に置いた二つの物体が滑り出す速さを比べるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-mec012-20261229T222328JST
+着手: 2026-12-29T22:23:28+09:00
+成果物パス: content/problems/mec/MEC-012.json、src/physics/mec-012.mjs、対応プレイヤー・テスト、docs/audits/Q-MEC-012.md
 
 依存: FORM-MEC、REF-UTOKYO（台帳を正とする）
 
