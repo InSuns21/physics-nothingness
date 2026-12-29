@@ -9,7 +9,7 @@ test('FORM-MATH independent numerical checks',()=>{
   near(3**2-0,9);
   near(3*Math.exp(-2),.4060058497098381);
   near(Math.log(Math.exp(.5*2))/2,.5);
-  near(1+.1+.1**2/2,1.105);near(Math.exp(.1)-1.105,.000170185988091,1e-12);
+  near(1+.1+.1**2/2,1.105);near(Math.exp(.1)-1.105,.0001709180756477,1e-12);
   near(1.02**2-(1+2*.02),.0004);
   near(Math.sin(.1),.09983341664682815);near(Math.cos(.1),.9950041652780258);
   near(3**2,9);near(2*2*3,12);
