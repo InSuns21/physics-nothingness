@@ -36,6 +36,8 @@ const imagingTarget=problems.find(p=>p.id==='OPT-002');
 if(scope?.problems?.includes('OPT-002')&&imagingTarget&&!problemTargets.includes(imagingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(imagingTarget);}
 const contactTarget=problems.find(p=>p.id==='EM-001');
 if(scope?.problems?.includes('EM-001')&&contactTarget&&!problemTargets.includes(contactTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(contactTarget);}
+const reversalTarget=problems.find(p=>p.id==='EM-003');
+if(scope?.problems?.includes('EM-003')&&reversalTarget&&!problemTargets.includes(reversalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(reversalTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -216,6 +218,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.scrollIntoViewIfNeeded();await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(100);await play.click();
       }
       await slider.fill('280');await order.selectOption('14');await expect(out).toContainText('前方最大次数 = 14');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('14 次');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('diffraction-print.png')});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-003'){
+      const player=page.locator('[data-animation-kind="electric-reversal"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),trial=player.locator('[data-trial]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await trial.selectOption('A');await player.locator('[data-reset]').click();await slider.fill('20');await expect(out).toContainText('x = 4.00 cm');await expect(out).toContainText('v = 0.000 km/s');
+        await trial.selectOption('B');await slider.fill('10');await expect(out).toContainText('E = 100 N/C');await expect(out).toContainText('x = 3.00 cm');
+        await slider.fill('30');await expect(out).toContainText('x = 5.00 cm');await expect(player.locator('[data-reversal-body]')).toBeVisible();
+        await player.screenshot({path:info.outputPath('reversal-'+width+'.png')});await page.locator('#setup figure').first().screenshot({path:info.outputPath('reversal-setup-'+width+'.png')});await page.locator('#answer-3 figure').first().screenshot({path:info.outputPath('reversal-graph-'+width+'.png')});
+        await slider.focus();await slider.press('End');await expect(out).toContainText('x = 0.00 cm');await expect(out).toContainText('v = -3.162 km/s');
+        await player.locator('[data-reset]').click();await player.scrollIntoViewIfNeeded();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await slider.fill('30');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('試行 B');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('reversal-print.png')});await page.emulateMedia({media:'screen'});
     }
     await page.locator('[data-close-answers]').click();
     await expect(page.locator('#solutions')).not.toHaveAttribute('open','');
