@@ -1,6 +1,10 @@
 # Q-THM-001 — 理想的ではない気体をゆっくり圧縮するおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-q-thm-001-20261229T173539JST
+着手: 2026-12-29T17:35:39+09:00
+
+成果物パス: content/problems.json (THM-001), src/physics/thermal-compression.mjs, docs/audits/Q-THM-001.md
 
 問題ID: THM-001 / 主分野: THM
 

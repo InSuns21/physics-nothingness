@@ -376,7 +376,7 @@
     "id": "Q-THM-001",
     "kind": "problem",
     "title": "理想的ではない気体をゆっくり圧縮するおじさん",
-    "asset": "問題 THM-001（具体パスはclaim時に確定）",
+    "asset": "content/problems.json (THM-001), src/physics/thermal-compression.mjs, 描画・操作・検証、docs/audits/Q-THM-001.md",
     "dependencies": [
       "FORM-THM"
     ],
