@@ -77,6 +77,8 @@ const releaseTarget=problems.find(p=>p.id==='MEC-004');
 if(scope?.problems?.includes('MEC-004')&&releaseTarget&&!problemTargets.includes(releaseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(releaseTarget);}
 const balanceTarget=problems.find(p=>p.id==='EM-013');
 if(scope?.problems?.includes('EM-013')&&balanceTarget&&!problemTargets.includes(balanceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(balanceTarget);}
+const maskTarget=problems.find(p=>p.id==='OPT-011');
+if(scope?.problems?.includes('OPT-011')&&maskTarget&&!problemTargets.includes(maskTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(maskTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -465,6 +467,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await slider.fill('0.3');await expect(out).toContainText('13 か所');
         await player.screenshot({path:info.outputPath('grating-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeLessThan(.6);await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='OPT-011'){
+      const player=page.locator('[data-animation-kind="slit-masks"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-probe="150"]').click();await expect(out).toContainText('全開 0.00、E 2.00、M 2.00');
+        await player.locator('[data-probe="200"]').click();await expect(out).toContainText('全開 2.00、E 0.00、M 6.00');
+        await expect(player.locator('[data-mask-point]')).toHaveCount(3);await player.screenshot({path:info.outputPath('slit-masks-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
