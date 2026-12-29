@@ -44,7 +44,8 @@
     "misuse": "角振動数 \\(\\omega\\) と振動数 \\(f=1/T\\) は異なります。",
     "relatedProblemIds": [
       "SHM-003",
-      "SHM-004"
+      "SHM-004",
+      "SHM-002"
     ],
     "cards": [
       {
@@ -174,7 +175,8 @@
     "example": "\\(k=8.0\\,\\mathrm{N/m}\\)、\\(A=0.10\\,\\mathrm m\\) のとき、\n\\[\\begin{aligned}E&=\\frac12\\times8.0\\times(0.10)^2\\\\&=0.040\\,\\mathrm J\\end{aligned}\\]",
     "misuse": "原点で弾性エネルギーは0になりますが、力学的エネルギーは0になりません。",
     "relatedProblemIds": [
-      "SHM-003"
+      "SHM-003",
+      "SHM-002"
     ],
     "cards": [
       {
@@ -346,7 +348,9 @@
     "derivation": "並列では伸びxが同じで力が加わり、直列では力Fが同じで伸びが加わります。\n\\[x=\\frac F{k_1}+\\frac F{k_2}\\]",
     "example": "ばね定数が20 N/mと30 N/mなら、\n\\[k_{\\parallel}=20+30=50\\,\\mathrm{N/m}\\]\n\\[k_{\\mathrm{series}}=\\frac{20\\times30}{20+30}=12\\,\\mathrm{N/m}\\]",
     "misuse": "直列で力が等しいとするには、中間接続点の質量などを無視できる必要があります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "SHM-002"
+    ],
     "cards": [
       {
         "type": "equation",

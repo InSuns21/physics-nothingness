@@ -108,6 +108,8 @@ const slitTarget=problems.find(p=>p.id==='OPT-015');
 if(scope?.problems?.includes('OPT-015')&&slitTarget&&!problemTargets.includes(slitTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slitTarget);}
 const circularTarget=problems.find(p=>p.id==='EM-005');
 if(scope?.problems?.includes('EM-005')&&circularTarget&&!problemTargets.includes(circularTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(circularTarget);}
+const seriesTarget=problems.find(p=>p.id==='SHM-002');
+if(scope?.problems?.includes('SHM-002')&&seriesTarget&&!problemTargets.includes(seriesTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(seriesTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
@@ -593,6 +595,26 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.screenshot({path:info.outputPath('vapor-'+width+'.png')});
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('vapor-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='SHM-002'){
+      const player=page.locator('[data-animation-kind="series-impulse"]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-peak]').click();
+        await expect(out).toContainText('全伸び 0.250 m');
+        await expect(out).toContainText('ばね1 0.167 m');
+        await expect(out).toContainText('ばね2 0.083 m');
+        const ground=await player.locator('[data-series-cart]').first().getAttribute('transform');
+        await player.locator('[data-trial]').selectOption('cm');
+        await expect(player.locator('[data-series-cart]').first()).not.toHaveAttribute('transform',ground);
+        await player.locator('[data-trial]').selectOption('ground');
+        await player.screenshot({path:info.outputPath('series-impulse-'+width+'.png')});
+        await player.locator('[data-reset]').click();await expect(out).toContainText('全伸び 0.000 m');
+        await play.click();await expect(play).toHaveAttribute('aria-pressed','true');await play.click();
+      }
+      await player.locator('[data-peak]').click();await page.emulateMedia({media:'print'});
+      await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();
+      await page.emulateMedia({media:'screen'});
     }
     if(p.id==='WAV-001'){
       const player=page.locator('[data-animation-kind="doppler-pipe"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
