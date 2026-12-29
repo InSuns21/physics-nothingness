@@ -1007,5 +1007,15 @@
       "EX-MATH-ENG"
     ],
     "detail": "剛体の回転軸に離れた二面の偏心質量を置き、重心が軸上でも回転偶力・支持反力が残ることを調べ、二面の補正をベクトル連立で設計する。静的重心調整、歳差、一定外力の振動とは別の問い。紙上モデル。"
+  },
+  {
+    "id": "REV-E2E-DAILY",
+    "kind": "revision",
+    "title": "全体E2Eを日次に分離しマージ前は限定スモーク",
+    "asset": ".github/workflows/site.yml, tests/merge-smoke.spec.mjs, scripts/select-browser-tests.mjs, scripts/ci-proof.mjs, docs/audits/REV-E2E-DAILY.md",
+    "dependencies": [
+      "REV-CI-SPEED"
+    ],
+    "detail": "ユーザー指定により全件ブラウザ回帰は日次・明示手動のみ。PRとmain公開は静的検査と差分・代表スモーク。検証証跡の範囲を区別。"
   }
 ]
