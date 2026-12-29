@@ -1,6 +1,9 @@
 # Q-SHM-004 — 段のある浮きを押し込んで振動を比べるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-shm004-20261230T001206JST
+着手: 2026-12-30T00:12:06+09:00
+成果物パス: content/problems/shm/SHM-004.json、src/physics/stepped-float.mjs、対応プレイヤー・単体検証、docs/audits/Q-SHM-004.md
 
 依存: FORM-MEC、REF-MEDICAL（台帳を正とする）
 
