@@ -16,5 +16,9 @@ test('polarizer intensity, inverse readings and bounds',()=>{
   }
   assert.throws(()=>polarizerState(0,0));assert.throws(()=>polarizerState(160,NaN));
   assert.match(polarizerGraphic(160,120),/data-polarizer-point/);
+  // From the viewer, a clockwise 45° axis has its upper endpoint on the right.
+  const axes=[...polarizerGraphic(160,45).matchAll(/<line x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"/g)];
+  assert.equal(axes.length,3);
+  assert.ok(Number(axes[1][1])>Number(axes[1][3])&&Number(axes[1][2])<Number(axes[1][4]));
   assert.match(polarizerOutput(160,45),/B後 = 80.0 W\/m² \/ C後 = 40.0 W\/m²/);
 });
