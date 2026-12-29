@@ -46,8 +46,8 @@ async function loadFormula(el){
       return article;
     }catch(error){
       console.error(error);
-      // The permanent subject-page link remains available if lazy loading fails.
-      return el;
+      // Keep the original fallback link available, even if typesetting fails.
+      return byId(id)||el;
     }finally{detailRequests.delete(id);}
   })());
   return detailRequests.get(id);
@@ -308,6 +308,7 @@ if(reference&&flash){
       try{
         loading??=data.dataset.src?fetch(data.dataset.src).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}):Promise.resolve(JSON.parse(data.textContent));
         refreshCards=initCards(await loading);
+        openCards.textContent='フラッシュカードで学ぶ';
       }catch(error){console.error(error);loading=null;openCards.textContent='読み込みに失敗しました。再試行';return;}
       finally{openCards.disabled=false;}
     }

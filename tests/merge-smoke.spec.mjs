@@ -267,6 +267,92 @@ test('@merge-smoke affected formula pages and one card per page',async({page})=>
   test.skip(!enabled||!formulaTargets.length,'no affected formula');
   test.setTimeout(90000);
   await page.setViewportSize({width:390,height:844});
+  if(!selected||scope?.shared){
+    const requested=[];
+    const record=req=>{if(/\/formula-(?:details\/|cards\.json)/.test(req.url()))requested.push(req.url());};
+    page.on('request',record);
+    const f=formulas.find(x=>x.id==='MEC-HOOKE-01')||formulas[0];
+    const expected=[...new Set(formulas.map(x=>x.category))];
+    for(const width of [390,768,1440]){
+      requested.length=0;
+      await page.setViewportSize({width,height:900});await page.goto('/formulas.html');await ready(page);
+      await expect(page.locator('#formula-reference .formula')).toHaveCount(0);
+      await expect(page.locator('main mjx-container')).toHaveCount(0);
+      expect(requested).toEqual([]);
+      expect(await page.locator('[data-formula-unit]').evaluateAll(es=>es.map(e=>e.dataset.formulaUnit))).toEqual(expected);
+      expect(expected.at(-1)).toBe('MATH');
+      await expect(page.locator('[data-formula-unit][open]')).toHaveCount(0);
+      const toc=page.locator('.toc');
+      if(width<768)await toc.locator(':scope > summary').click();
+      const unit=toc.locator('[data-formula-unit="'+f.category+'"]');
+      await unit.locator(':scope > summary').click();
+      await expect(unit.locator('a[href="#'+f.id+'"]')).toBeVisible();
+      await unit.locator(':scope > summary').click();
+      await expect(unit.locator('a[href="#'+f.id+'"]')).toBeHidden();
+      await unit.locator(':scope > summary').click();
+      await unit.locator('a[href="#'+f.id+'"]').click();
+      await expect(page.locator('#'+f.id+' .formula-equation mjx-container').first()).toBeVisible();
+      await expect(page.locator('#formula-reference .formula')).toHaveCount(1);
+      await expect(page).toHaveURL(new RegExp('#'+f.id+'{const url=pageFor(f);if(!groups.has(url))groups.set(url,[]);groups.get(url).push(f);}
+  for(const [url,rows] of groups){
+    await page.goto(url);await ready(page);
+    for(const f of sample(rows)){
+      const article=page.locator('#'+f.id);
+      await expect(article.locator('h2')).toHaveText(f.title);
+      await expect(article.locator('mjx-container').first()).toBeVisible();
+      await expect(article.locator('.formula-symbols tbody tr')).toHaveCount(f.units.length);
+    }
+    await page.locator('[data-mode="cards"]').click();
+    await page.locator('[data-f-level]').selectOption('all');
+    await page.locator('[data-f-category]').selectOption(rows[0].category);
+    const question=page.locator('[data-f-question]');
+    const firstPrompt=formulas.find(f=>f.category===rows[0].category).cards[0].prompt;
+    const inlineMathCount=(firstPrompt.match(/\\\(/g)||[]).length;
+    await expect(question.locator('mjx-container')).toHaveCount(inlineMathCount);
+    await expect(question).not.toContainText('\\\\(');
+    const answer=page.locator('[data-f-answer]'),button=page.locator('[data-f-reveal]');
+    const position=()=>button.evaluate(el=>{
+      const r=el.getBoundingClientRect(),c=el.closest('[data-f-card]').getBoundingClientRect();
+      return [r.x-c.x,r.y-c.y,r.width,r.height];
+    });
+    await expect(answer).toBeHidden();
+    await button.scrollIntoViewIfNeeded();
+    const before=await position();
+    await button.click();
+    await expect(answer.locator('mjx-container').first()).toBeVisible();
+    await expect(button).toHaveText('答えを閉じる');
+    expect(await position()).toEqual(before);
+    expect((await button.boundingBox()).y+(await button.boundingBox()).height).toBeLessThanOrEqual((await answer.boundingBox()).y);
+    await button.click();
+    await expect(answer).toBeHidden();
+    await expect(button).toHaveText('答えを表示');
+    expect(await position()).toEqual(before);
+    await expect(page.locator('mjx-merror')).toHaveCount(0);
+  }
+});
+));
+      expect(requested.filter(u=>u.includes('/formula-details/')).length).toBe(1);
+      await page.emulateMedia({media:'print'});await expect(page.locator('#'+f.id+' .formula-equation')).toBeVisible();await expect(toc).toBeHidden();await page.emulateMedia({media:'screen'});
+      await page.reload();await expect(page.locator('#'+f.id+' .formula-equation mjx-container').first()).toBeVisible();
+      await page.locator('[data-mode="cards"]').click();
+      await expect(page.locator('#flashcards')).toBeVisible();
+      await page.locator('[data-f-category]').selectOption(f.category);
+      await page.locator('[data-f-level]').selectOption('all');
+      await page.locator('[data-f-reveal]').click();
+      await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
+      await page.locator('[data-f-link]').click();await expect(page.locator('#formula-reference')).toBeVisible();
+      await expect(page.locator('mjx-merror')).toHaveCount(0);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      if(width===1440){
+        const index=readFileSync('dist/formulas.html','utf8'),full=readFileSync('dist/formulas-all.html','utf8');
+        const metrics=await page.evaluate(({index,full})=>[index,full].map(html=>{const d=new DOMParser().parseFromString(html,'text/html');return {nodes:d.querySelectorAll('*').length,formulaArticles:d.querySelectorAll('article.formula').length,mathTokens:(d.querySelector('main').textContent.match(/\\[([]/g)||[]).length};}),{index,full});
+        console.log('FORMULA INDEX METRICS '+JSON.stringify({indexBytes:Buffer.byteLength(index),fullBytes:Buffer.byteLength(full),index:metrics[0],full:metrics[1]}));
+        expect(Buffer.byteLength(index)).toBeLessThan(Buffer.byteLength(full)/4);
+        expect(metrics[0].mathTokens).toBe(0);expect(metrics[1].mathTokens).toBeGreaterThan(0);
+      }
+    }
+    page.off('request',record);
+  }
   const groups=new Map();
   for(const f of formulaTargets){const url=pageFor(f);if(!groups.has(url))groups.set(url,[]);groups.get(url).push(f);}
   for(const [url,rows] of groups){

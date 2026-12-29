@@ -121,7 +121,7 @@ test('mobile cards and all-answer controls',async({page},info)=>{
   await page.locator('[data-open-answers]').click();await expect(page.locator('details.answer[open]')).toHaveCount(3);
   await page.locator('[data-close-answers]').click();await expect(page.locator('details.answer[open]')).toHaveCount(0);
   await page.goto('/formulas.html');await page.locator('[data-mode="cards"]').click();
-  await page.locator('[data-f-reveal]').focus();await page.keyboard.press('Enter');
+  await expect(page.locator('[data-f-reveal]')).toBeVisible();await page.locator('[data-f-reveal]').focus();await page.keyboard.press('Enter');
   await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   await page.screenshot({path:info.outputPath('mobile-cards.png'),fullPage:true});

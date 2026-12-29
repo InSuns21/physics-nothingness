@@ -31,12 +31,14 @@ test('formula dependencies are selected in both directions',()=>{
   const p2=structuredClone(p);p2[0].title='changed';
   assert.deepEqual(select({oldProblems:p,newProblems:p2,oldFormulas:oldF,newFormulas:oldF}).formulas,['MEC-X']);
 });
-test('removal, rename, reorder, duplicate, category/status change and bad dependency fail closed',()=>{
+test('removal, rename, duplicate, category/status change and bad dependency fail closed',()=>{
   const p=structuredClone(problems);
-  for(const n of [p.slice(1),p.slice().reverse(),[...p,p[0]],p.map((x,i)=>i?x:{...x,id:'MEC-999'}),p.map((x,i)=>i?x:{...x,status:'fixture'}),p.map((x,i)=>i?x:{...x,formulaIds:['NOPE']})])
+  for(const n of [p.slice(1),[...p,p[0]],p.map((x,i)=>i?x:{...x,id:'MEC-999'}),p.map((x,i)=>i?x:{...x,status:'fixture'}),p.map((x,i)=>i?x:{...x,formulaIds:['NOPE']})])
     assert.equal(select({newProblems:n}).mode,'full');
   assert.equal(select({newFormulas:[{...formulas[0],category:'SHM'},formulas[1]]}).mode,'full');
   assert.equal(select({newProblems:null}).mode,'full');
+  assert.equal(select({newProblems:p.slice().reverse()}).mode,'none'); // problems are ordered by canonical ID
+  assert.equal(select({newFormulas:formulas.slice().reverse()}).mode,'full');
 });
 
 test('reciprocal link addition to a formula shared by 100 problems stays local',()=>{
