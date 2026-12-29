@@ -1,6 +1,6 @@
 # Q-WAV-003 — 三種類の弦をつないで波を送り返すおじさん
 
-状態: 作業中
+状態: 完了（マージで確定）
 担当: chatgpt-wav003-20261230T010649JST
 着手: 2026-12-30T01:06:49+09:00
 成果物パス: content/problems/wav/WAV-003.json、波束モデル・プレイヤー・検証、docs/audits/Q-WAV-003.md
@@ -11,3 +11,11 @@
 
 ## 完了条件
 通常編・高校範囲で解ける独立問題、符号・数値・極限・エネルギー検算、設定図・段階的説明・波束アニメーション、出典と重複確認、試解による難度確定、CI、PRマージ。
+
+## 完了記録
+
+PR: #251（claim #250）
+
+- 成果物: `content/problems/wav/WAV-003.json`、`src/physics/string-packets.mjs`、`src/web/string-packets-player.mjs`、`tests/string-packets.test.mjs`、`docs/audits/Q-WAV-003.md`。
+- 全小問を高校範囲で自己試解、符号・境界連続・時刻・エネルギーの独立検算、大学入門、差分ブラウザ検査を追加。
+- 実装PRのCI成功をマージ条件とする。人間の試解・別担当レビュー、実画面の目視、日次全E2E、本番確認は未実施。
