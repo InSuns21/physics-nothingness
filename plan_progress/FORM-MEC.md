@@ -7,7 +7,7 @@
 依存: BASE、FORM-MATH
 
 ## 成果物
-content/formulas.json の MEC・SHM、独立公式ページ formulas-mec.html（力学・単振動を統合）、tests/mechanical-formulas.test.mjs、docs/audits/FORM-MEC.md。定義・単位・成立条件・根拠・数値例・誤用・関連リンク。公式範囲は prompts/formula-writing.md。
+content/formulas.json の MEC・SHM、独立公式ページ formulas-mec.html・formulas-shm.html（既存カテゴリ別ページと整合）、tests/mechanical-formulas.test.mjs、docs/audits/FORM-MEC.md。定義・単位・成立条件・根拠・数値例・誤用・関連リンク。公式範囲は prompts/formula-writing.md。
 
 ## 完了条件
 AGENTS.md、DESIGN.md、関連promptの品質要件を満たす。検証とPR記録を残し、mainにマージされた時点で完了。
