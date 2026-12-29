@@ -11,6 +11,6 @@ test('sealed vessel gas law and force balance throughout heating',()=>{
  assert.match(vesselGraphic(p,end),/data-vessel-interface/);assert.match(vesselGraph(p,end),/data-vessel-point/);
 });
 test('mass determines which threshold occurs first',()=>{
- for(const [m,expected] of [[2.7,-2],[2.9,0],[3.1,2]]){const p=vesselParams({...input,m});near(vesselState(p,1).S,expected);assert.equal(Math.sign(Math.round((p.yStar-p.H)*1e6)),Math.sign(expected));}
+ for(const [m,expected] of [[2.7,-2],[2.9,0],[3.1,2]]){const p=vesselParams({...input,m});near(vesselState(p,1).S,expected);if(expected===0)near(p.yStar,p.H);else assert.equal(Math.sign(p.yStar-p.H),Math.sign(expected));}
  assert.throws(()=>vesselParams({...input,y0:.25}),RangeError);assert.throws(()=>vesselState(vesselParams(input),1.1),RangeError);
 });
