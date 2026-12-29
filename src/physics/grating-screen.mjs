@@ -29,7 +29,7 @@ export function gratingOutput(p,L){
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export function gratingGraphic(p,L){
   const s=gratingState(p,L),X=x=>220+170*x/p.halfWidth;
-  const rows=[['A（400 nm）',s.byColor[0].map(v=>({...v,colors:[0]}))],['B（600 nm）',s.byColor[1].map(v=>({...v,colors:[1]}))],['同時照射',s.combined]];
+  const rows=[['A（'+p.wavelengths[0]+' nm）',s.byColor[0].map(v=>({...v,colors:[0]}))],['B（'+p.wavelengths[1]+' nm）',s.byColor[1].map(v=>({...v,colors:[1]}))],['同時照射',s.combined]];
   let body='';
   for(let i=0;i<rows.length;i++){
     const [label,spots]=rows[i],y=62+78*i;

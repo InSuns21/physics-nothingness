@@ -89,7 +89,8 @@
       "Q-MEC-008",
       "Q-MEC-009",
       "Q-MEC-010",
-      "REF-UTOKYO"
+      "REF-UTOKYO",
+      "Q-MEC-011"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -101,7 +102,8 @@
     "dependencies": [
       "FORM-MEC",
       "Q-SHM-002",
-      "REF-UTOKYO"
+      "REF-UTOKYO",
+      "Q-SHM-004"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -149,7 +151,8 @@
       "Q-OPT-008",
       "Q-OPT-009",
       "Q-OPT-010",
-      "Q-OPT-011"
+      "Q-OPT-011",
+      "Q-OPT-012"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -184,7 +187,8 @@
       "FORM-ATM",
       "Q-ATM-001",
       "Q-ATM-002",
-      "Q-ATM-003"
+      "Q-ATM-003",
+      "Q-ATM-004"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -1702,5 +1706,50 @@
     "asset": "docs/audits/REF-UTOKYO.md・独自作問候補・通常編の採用子計画",
     "dependencies": [],
     "detail": "1997〜2026年度を暫定目標とし直近5年の力学から調査。拘束・摩擦・衝突・剛体・複数物体・測定装置を優先し、精密計測を含む他分野も収集。原典・権利・重複を監査し独立作問を登録する。"
+  },
+  {
+    "id": "Q-MEC-011",
+    "kind": "problem",
+    "title": "二つのばねを組み替えておもりを落とすおじさん",
+    "asset": "content/problems/mec/MEC-011.json, docs/audits/Q-MEC-011.md",
+    "dependencies": [
+      "FORM-MEC",
+      "REF-MEDICAL"
+    ],
+    "detail": "直列・並列の理想ばねに落下するおもりを接触させ、個々の最大荷重と架空の指示器の上限、限界落下高を比較。 原典の再現・翻案ではない。"
+  },
+  {
+    "id": "Q-SHM-004",
+    "kind": "problem",
+    "title": "段のある浮きを押し込んで振動を比べるおばさん",
+    "asset": "content/problems/shm/SHM-004.json, docs/audits/Q-SHM-004.md",
+    "dependencies": [
+      "FORM-MEC",
+      "REF-MEDICAL"
+    ],
+    "detail": "異なる断面積を持つ浮体の質量を替え、局所的な単振動・復元力グラフ・段差を横断する運動の折返し点を比較。 原典の再現・翻案ではない。"
+  },
+  {
+    "id": "Q-OPT-012",
+    "kind": "problem",
+    "title": "丸い光の跡を二つの位置で測るおばさん",
+    "asset": "content/problems/opt/OPT-012.json, docs/audits/Q-OPT-012.md",
+    "dependencies": [
+      "FORM-WAV",
+      "REF-MEDICAL"
+    ],
+    "detail": "薄い凸レンズと開口・受光面の幾何的ぼけ。二位置のぼけ直径から焦点位置・焦点距離を逆算、開口径と全光量を比較。 原典の再現・翻案ではない。"
+  },
+  {
+    "id": "Q-ATM-004",
+    "kind": "problem",
+    "title": "板に当てる光の向きを変えて力を測るおじさん",
+    "asset": "content/problems/atm/ATM-004.json, docs/audits/Q-ATM-004.md",
+    "dependencies": [
+      "FORM-ATM",
+      "FORM-MEC",
+      "REF-MEDICAL"
+    ],
+    "detail": "可視光が一部吸収・一部鏡面反射される板の力の2成分から光束と反射率を逆算、反対側の光で法線力だけ打ち消す。 原典の再現・翻案ではない。"
   }
 ]
