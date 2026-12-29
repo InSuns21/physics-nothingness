@@ -37,3 +37,10 @@ test('formula definitions and display lines are shared',()=>{
   for(const f of formulas){assert.ok(f.units.includes('\\('),f.id);assert.ok(f.units.includes('\n'),f.id);}
   const html=renderFormulaPage(formulas);assert.ok(html.includes('記号の意味と単位'));assert.ok(html.includes('ばね定数 [N/m]'));assert.ok(html.includes('class="formula-line"'));assert.ok(!html.includes('関連問題は制作に合わせて追加'));
 });
+
+test('formula reference uses shared sidebar without duplicated table of contents',()=>{
+  for(const fs of [formulas,formulas.filter(f=>f.category==='MATH')]){
+    const html=renderFormulaPage(fs);assert.ok(html.includes('class="page with-toc"'));assert.ok(html.includes('class="formula-page"'));assert.ok(html.includes('class="toc-wrap"'));assert.equal(html.match(/aria-label="公式集目次"/g).length,1);
+    assert.ok(html.indexOf('aria-label="公式集目次"')<html.indexOf('<main id="main">'));for(const f of fs){assert.equal(html.split('href="#'+f.id+'"').length-1,1);}
+  }
+});

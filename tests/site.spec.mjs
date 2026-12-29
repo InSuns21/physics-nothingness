@@ -153,3 +153,19 @@ test('formula definitions and worked equations render on desktop and mobile',asy
     await page.locator('[data-mode="cards"]').click();await page.locator('[data-f-category]').selectOption('MEC');await page.locator('[data-f-reveal]').click();await expect(page.locator('[data-f-answer]')).toContainText('ばね定数 [N/m]');await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
   }
 });
+
+test('formula references share desktop sidebar and mobile collapsible navigation',async({page},info)=>{
+  for(const url of ['/formulas.html','/formulas-math.html']){
+    const prefix=url.includes('-math')?'math':'all';
+    await page.setViewportSize({width:1280,height:844});await page.goto(url);
+    const sidebar=page.locator('.toc-wrap'),toc=sidebar.locator('details'),main=page.locator('main');const nav=sidebar.getByRole('navigation',{name:'公式集目次'});
+    await expect(toc).toHaveAttribute('open','');await expect(nav).toBeVisible();await expect(main.getByRole('navigation',{name:'公式集目次'})).toHaveCount(0);
+    const [left,right]=await Promise.all([sidebar.boundingBox(),main.boundingBox()]);expect(left.x+left.width).toBeLessThan(right.x);expect(Math.abs(left.y-right.y)).toBeLessThan(2);
+    const last=nav.locator('a').last(),target=await last.getAttribute('href');await last.click();await expect(page).toHaveURL(new RegExp(target+'$'));await expect(page.locator(target)).toBeVisible();
+    expect(await sidebar.evaluate(el=>getComputedStyle(el).position)).toBe('sticky');await page.screenshot({path:info.outputPath(prefix+'-sidebar-desktop.png')});
+    await page.locator('[data-mode="cards"]').click();await expect(page.locator('#flashcards')).toBeVisible();await last.click();await expect(page.locator('#formula-reference')).toBeVisible();await expect(page.locator(target)).toBeVisible();
+    await page.setViewportSize({width:390,height:844});await page.goto('about:blank');await page.goto(url);await expect(toc).not.toHaveAttribute('open','');await expect(main.locator('h1')).toBeVisible();await expect(nav).not.toBeVisible();await page.screenshot({path:info.outputPath(prefix+'-sidebar-mobile.png')});
+    await toc.locator('summary').click();await expect(nav).toBeVisible();await last.click();await expect(toc).not.toHaveAttribute('open','');await expect(page).toHaveURL(new RegExp(target+'$'));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await page.emulateMedia({media:'print'});await expect(sidebar).not.toBeVisible();await expect(page.locator('#formula-reference')).toBeVisible();await page.emulateMedia({media:'screen'});
+  }
+});

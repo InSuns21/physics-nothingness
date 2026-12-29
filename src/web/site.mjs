@@ -19,7 +19,10 @@ function revealAnchor(hash){
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
-  if(a)revealAnchor(a.hash);
+  if(a){
+    revealAnchor(a.hash);
+    if(toc&&a.closest('.toc')&&document.body.classList.contains('formula-page')&&matchMedia('(max-width: 800px)').matches)toc.open=false;
+  }
 });
 window.addEventListener('hashchange',()=>revealAnchor(location.hash));
 
