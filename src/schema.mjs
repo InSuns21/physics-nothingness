@@ -44,6 +44,7 @@ export function validate(problems,formulas){
     assert.ok(unique(f.relatedProblemIds)&&f.relatedProblemIds.every(id=>pids.has(id)),f.id+' related problem');
     for(const id of f.relatedProblemIds)assert.ok(problems.find(p=>p.id===id).formulaIds.includes(f.id),f.id+' reciprocal link');
     assert.ok(Array.isArray(f.cards)&&f.cards.length>=2&&unique(f.cards.map(c=>c.type))&&f.cards.every(c=>Object.hasOwn(cardTypes,c.type)&&nonempty(c.prompt)),f.id+' cards');
+    assert.ok(f.cards.every(c=>c.type==='equation'||nonempty(c.answer)),f.id+' direct card answer');
     assert.ok(f.cards.some(c=>c.type==='equation')&&f.cards.some(c=>['condition','meaning'].includes(c.type)),f.id+' card coverage');
   }
   for(const p of problems)for(const id of p.formulaIds)assert.ok(formulas.find(f=>f.id===id).relatedProblemIds.includes(p.id),p.id+' reciprocal formula link');
