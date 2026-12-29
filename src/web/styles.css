@@ -81,3 +81,14 @@ main :is(h1,h2,h3,h4){text-wrap:balance}
 /* Kyomu Title: three-glyph derivative of Yomogi, SIL OFL 1.1; see kyomu-title-OFL.txt. */
 @font-face{font-family:"Kyomu Title";src:url("data:font/woff2;base64,d09GMk9UVE8AAAVMAAkAAAAACNwAAAUIAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAADYZuBmAARAE2AiQDCgQGBYcZByAbNAhRlEtOB/PFAU+GNzJEHR8qmuqrzSbsoxrfCE2Exb2rOMAJLl2t6e5BAEmxI3RURFeLwhE6RI1GV9dVNh0fUn80t2npFyd4hCSi8ZnJDZVGyIRMKUQPFaLnbzS7L4LEAwoKJISANND7clNuWZV/3roI0TevTMuY+Z1ju2cbjgDLcU5exYtWSzLDx/P/f++4xZ0A1wWO/b6/VkXz+Bo4Fw3QvH18bZrHMwsUs8ChR+/94K+Dq6n2wDOIFTCor23RWz5pSA6/eRHGv9PVc6bnas89Pcv2c6zY74F3p9QHq7ruopbig1S2OH5yrC0CLYGJonfHqKnBGD00rCOW/onI/VPwrASyKdLChrsNzAs1wu2SuuUaNAu1Fo8OhDgRehOUxmVTFOCbXefrsgjzHaan65kOlfkVumm6nmTzQOBneEaBUTS7LEQeqjrccLQF04pHEbEoqN6o6Zzp0uQN3e0jIxKWBcWPoWyTjDhPmm6ZH1qezQJPRmUs4zSEgeSQ/y9CpPOe7YXtoyvGypSX8no4wRbPiZaEq40XLGnzAsikMQGg+bL0DzhBK9Mq99f+T6RIPcvoNXIuYPctnt52qexr3wvnA3AD3UBHRByUVXfArqz1ZeP2aP7BvqveV0QEAsylL9+2t/xcEqQYzgEJ4LR5LelWu6RSix0BEEOH0GFJC0eJSOiAfCz92AkPc2Kxt8Y9ACjiaW/d6ItCheFpHkKvgzD+zVUG+8Xe9N5Bamxs8fgYOyB3yp3hkQPOA46D8NAUcZg/IB5QZpRYOKipcXxauHPDdLPzRkWAC/gCYkCcCnLx8tfl18oP+PWtpH50TljAMq/yKpRsAmEc45G+MWHj/7nW3ieNuiZ5k0KYsSMGD4ND6Kj/mHBUmQmHQqomH+GP8JorwoQpqdm719PjMI27iF/9QNIMVCknBDaUhYxNRv9+gp1zMWgxojDQ3IQ+cAiNMT4WHZR6vd3eEcZqMZvpYXeXp1PoUXvVnpmJE9Qx+rj7pEgcF/arobg2dtx80XbRfhM+4O/7b4WuHr16+MTt2GcUgwrrZ/wAuK2O0pGODhNh7mhlm9IbO3FkcPFAZCJKxd3HeX2trO/XL/vImCyH0GIUApJTIIwrAq9vTNCPGPeTICPRGq2v2vezXfVoUBWEgF91qc4gO737krH8qwUzCDKEHiqg04qIY5SZ0BU+A1T8il2pR0ii6A5PSvUU0tGIAQs9Fk48IiFBQHCXsUsQvIVfwA40JeH80uDpPRbU2baE0hYAf0/t4sls/N/o1SiRKaQYTZrz51aba0gDJoC8y94Z/NSgjQA6f5FHkOMYlBsJACE2D5SJBozeHji5YxDRuYGSz/26isPPwE0KAK/+K0CmnAChygtQ4XwCE8ovcKZyEAnUDkrVFoajkuwGL+wB4UvwakvW6FlOhMmGOVnMl1viYLQUPoe1VeR6NB+swrYHhePROMOkb3QyyeWFkNnivcKIhv4/SEoaJUEiyg7k0rSwIwL4ZioLBbZmLAbTAkiIWV7Qi9Jp/Dib1YMML2hlz0Q2jTJ605YerwkTInNAALRuITCXFBUtiFkylyYiFHChqDnS8PNo6xbhtEdRhQqQ30REVdsEcUkUAnvBpenQGJZcxEym0qFTuJ5PWFxEDGAnGP0D2iqJFiEyFK4b0fqushrQFNBqZmV4SPBblGH2OU0IIOoc34gyApP1od0dxMjmn7shiqUA") format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+304D,U+3080,U+3087}
 .brand .kyomu-brand-prefix,.home-page h1 .kyomu-brand-prefix{font-family:"Kyomu Title","BIZ UDPGothic","BIZ UDPゴシック","Noto Sans JP",sans-serif;font-weight:400}
+
+/* Keep animation controls close to the physical scene; screen-only sizing leaves print intact. */
+@media screen{
+  .animation svg{max-height:22rem}
+  .animation-focus .animation-motion{margin:.35rem 0 .4rem}
+  .animation-focus .animation-motion svg{max-height:15rem;max-height:min(15rem,40svh)}
+  .animation-focus output{margin:.4rem 0}
+  .animation-graph{margin:1rem 0 .3rem}
+  .animation-graph svg{max-height:18rem;max-height:min(18rem,45svh)}
+}
+@media print{.animation-focus{break-inside:avoid}.animation-graph{break-inside:avoid}}

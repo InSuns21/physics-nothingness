@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {loadProblems} from '../src/content.mjs';
-import {gravityGradient,gradientInverse,gradientParams,gradientState,gradientGraphic} from '../src/physics/mec-013.mjs';
+import {gravityGradient,gradientInverse,gradientParams,gradientState,gradientGraphic,gradientMotionGraphic,gradientGraph,gradientAnimation} from '../src/physics/mec-013.mjs';
 const p=gradientParams(loadProblems().find(x=>x.id==='MEC-013').animation.params);
 const close=(a,b)=>assert.ok(Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(b)),a+' != '+b);
 test('gravity gradient: solve inverse and independently reconstruct observations',()=>{
@@ -23,4 +23,15 @@ test('gravity gradient: common acceleration cancels for 101 states; displacement
   const end=gradientState(p,10,1);close(end.sA,250);close(end.sB,100);close(end.delta,150);
   assert.ok(end.sA/p.r<1e-4);assert.throws(()=>gradientParams({...p,duration:100}));assert.throws(()=>gradientState(p,11));
   const svg=gradientGraphic(p,10,0);assert.match(svg,/data-gradient-ball="A"/);assert.match(svg,/data-gradient-point/);assert.doesNotMatch(svg,/NaN|Infinity/);
+});
+
+test('gravity gradient: motion and graph are separate, controls and state precede graph',()=>{
+  const motion=gradientMotionGraphic(p,10,0),graph=gradientGraph(p,10,0);
+  assert.match(motion,/data-gradient-ball="A"/);assert.doesNotMatch(motion,/data-gradient-point/);
+  assert.match(graph,/data-gradient-point/);assert.doesNotMatch(graph,/data-gradient-ball/);
+  assert.equal(gradientGraphic(p,10,0),motion+graph);
+  const html=gradientAnimation({params:p,learningGoal:'比較',caption:'図'});
+  const indices=['data-gradient-graphic>','data-time ','data-state ','data-gradient-graph>'].map(s=>html.indexOf(s));
+  assert.ok(indices.every((x,i)=>x>=0&&(i===0||x>indices[i-1])));
+  assert.equal((html.match(/<svg /g)||[]).length,2);
 });
