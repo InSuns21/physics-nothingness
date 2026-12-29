@@ -1,6 +1,9 @@
 # REF-MEDICAL — 難関私立医科大学の物理過去問重点調査
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-medical-20261229T212510JST
+着手: 2026-12-29T21:27:10+09:00
+成果物パス: docs/audits/REF-MEDICAL.md, plan/tasks.json, plan/candidates.md, 採用子計画
 
 依存: なし
 優先度: 高（難関・最難関の題材収集）
