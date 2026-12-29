@@ -1,6 +1,9 @@
 # Q-ATM-004 — 板に当てる光の向きを変えて力を測るおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-atm004-20261229T214528JST
+着手: 2026-12-29T21:45:28+09:00
+成果物パス: content/problems/atm/ATM-004.json, docs/audits/Q-ATM-004.md, 物理モデル・プレイヤー・検証
 
 依存: FORM-ATM、FORM-MEC、REF-MEDICAL（台帳を正とする）
 
