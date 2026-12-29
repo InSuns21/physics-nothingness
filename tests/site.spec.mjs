@@ -4,6 +4,8 @@ import {readdirSync,readFileSync,existsSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
 const problem='/problems/SHM-003.html';
 const formulas=JSON.parse(readFileSync('content/formulas.json','utf8'));
+const problemData=JSON.parse(readFileSync('content/problems.json','utf8'));
+const pilot=problemData.find(p=>p.id==='SHM-003');
 const nCards=formulas.reduce((n,f)=>n+f.cards.length,0),nStandard=formulas.filter(f=>f.level!=='advanced').reduce((n,f)=>n+f.cards.length,0);
 test('all generated pages and local anchors exist',async({page})=>{
   test.skip(!(!scope),'unaffected by selected data diff');
@@ -43,6 +45,11 @@ test('desktop problem and analytical animation',async({page},info)=>{
   await page.screenshot({path:info.outputPath('desktop.png'),fullPage:true});
   await player.locator('svg').screenshot({path:info.outputPath('desktop-diagram.jpg'),type:'jpeg',quality:75});
   await page.locator('#setup svg').screenshot({path:info.outputPath('desktop-setup.jpg'),type:'jpeg',quality:75});
+  const links=page.locator('.related-formulas a');
+  await expect(links).toHaveText(pilot.formulaIds.map(id=>formulas.find(f=>f.id===id).title));
+  for(const [i,id] of pilot.formulaIds.entries())await expect(links.nth(i)).toHaveAttribute('href','../formulas.html#'+id);
+  const id=pilot.formulaIds[0];await links.first().click();await expect(page).toHaveURL(url=>url.pathname.endsWith('/formulas.html')&&url.hash==='#'+id);await expect(page.locator('#'+id)).toBeVisible();
+  await expect(page.locator('#'+id+' .related-problems a')).toHaveText(pilot.title);
   expect(errors).toEqual([]);
 });
 test('mobile layout, anchors, reduced motion and print',async({page},info)=>{
@@ -61,6 +68,7 @@ test('mobile layout, anchors, reduced motion and print',async({page},info)=>{
   await page.screenshot({path:info.outputPath('mobile.png'),fullPage:true});
   await page.locator('[data-animation] svg').screenshot({path:info.outputPath('mobile-diagram.jpg'),type:'jpeg',quality:75});
   await page.locator('#setup svg').screenshot({path:info.outputPath('mobile-setup.jpg'),type:'jpeg',quality:75});
+  await expect(page.locator('.related-formulas a')).toHaveText(pilot.formulaIds.map(id=>formulas.find(f=>f.id===id).title));
   await page.emulateMedia({media:'print'});await expect(page.locator('[data-play]')).not.toBeVisible();
 });
 test('tag filtering and search',async({page})=>{
