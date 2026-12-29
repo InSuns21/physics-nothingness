@@ -23,7 +23,7 @@ main :is(h1,h2,h3,h4){text-wrap:balance}
 .formula-line{margin:.25rem 0;min-width:0;line-break:strict;text-wrap:pretty}
 .formula dd .formula-line:has(mjx-container[display=true]){margin:.5rem 0}
 .formula dd .formula-line:first-child{margin-top:0}
-.flashcard [data-f-answer]>p{margin:.75rem 0 .15rem}
+.flashcard [data-f-answer] p{margin:.75rem 0 .15rem}.flashcard .flashcard-direct-answer{font-weight:600;margin-bottom:1rem}.flashcard [data-f-front-equation]{margin:0 0 1rem}
 
 /* Formula references use the shared two-column layout. */
 .formula-page .toc-group{font-weight:600;margin:1rem 0 .35rem;line-height:1.45}

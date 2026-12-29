@@ -97,3 +97,15 @@ test('related links use escaped titles from the canonical records, not internal 
   for(const f of formulas)for(const id of f.relatedProblemIds){const p=formal.find(p=>p.id===id);assert.ok(reference.includes('href="problems/'+id+'.html">'+escapeText(p.title)+'</a>'));}
   assert.throws(()=>renderFormulaPage(formulas,[]),/Missing linked title/);
 });
+
+test('cards require a direct answer except formula recall and support reversible disclosure',()=>{
+  const bad=structuredClone(formulas);delete bad[0].cards.find(c=>c.type!=='equation').answer;
+  assert.throws(()=>validate(problems,bad),/direct card answer/);
+  const html=renderFormulaPage(formulas,problems);
+  assert.ok(html.includes('data-f-front-equation hidden'));
+  assert.ok(html.includes('aria-expanded="false" aria-controls="flashcard-answer"'));
+  const shm=formulas.find(f=>f.id==='SHM-TIME-01');
+  assert.ok(shm.equation.includes('a=-A\\omega^2\\cos(\\omega t)=-\\omega^2x'));
+  assert.ok(shm.units.some(u=>u.symbol==='\\(a\\)'&&u.unit==='m/s²'));
+  assert.ok(shm.cards.find(c=>c.type==='equation').prompt.includes('加速度'));
+});
