@@ -1,6 +1,9 @@
 # FORM-MATH — 数学・近似・全微分
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-form-math-20261229T125221JST
+着手: 2026-12-29T12:52:21+09:00
+成果物パス: content/formulas.json (MATH-*), 数学公式集の分野別ページ、docs/audits/FORM-MATH.md
 
 依存: BASE
 
