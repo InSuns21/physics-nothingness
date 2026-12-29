@@ -255,6 +255,7 @@
     "misuse": "作用・反作用は異なる物体にはたらくため、一つの物体の合力として相殺しません。",
     "relatedProblemIds": [
       "MEC-001",
+      "MEC-002",
       "MEC-009",
       "MEC-010",
       "THM-002"
@@ -386,7 +387,9 @@
     "derivation": "断面積S、深さhの液柱を考えると、底面と上面の圧力差による力が液柱の重さに等しいので、\n\\[(p-p_0)S=\\rho Shg\\]",
     "example": "水の密度を1000 kg/m³、重力加速度を10 m/s²とすると、深さ0.30 mで液面より増えた圧力は\n\\[p-p_0=1000\\times10\\times0.30=3000\\,\\mathrm{Pa}\\]",
     "misuse": "液面からの深さであり、底からの高さではありません。圧力差と絶対圧を区別します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-002"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -440,8 +443,9 @@
     "example": "水中に完全に沈んだ物体の体積が0.002 m³、重力加速度10 m/s²なら\n\\[F_B=1000\\times10\\times0.002=20\\,\\mathrm N\\]",
     "misuse": "一部だけ水に入っていれば水中の体積を使います。物体の密度ではなく流体の密度です。",
     "relatedProblemIds": [
-      "MEC-010",
-      "MEC-001"
+      "MEC-001",
+      "MEC-002",
+      "MEC-010"
     ],
     "cards": [
       {
@@ -1080,7 +1084,9 @@
     "derivation": "慣性系の加速度を観測系の加速度と相対加速度に分けると\n\\[m(a_{\\mathrm{rel}}+a_0)=F\\]\nなので相対運動には−ma₀を加えます。円運動で静止して見える物体には、実際の中心向き合力と等しい遠心力を加えます。",
     "example": "右向き2 m/s²で加速する車内の質量3 kgの物体では、\n\\[F_{\\mathrm{inertial}}=-3\\times2=-6\\,\\mathrm N\\]",
     "misuse": "慣性系の運動方程式に慣性力を重ねて足しません。回転系内で移動する物体には他の慣性力も生じます。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-002"
+    ],
     "cards": [
       {
         "type": "equation",

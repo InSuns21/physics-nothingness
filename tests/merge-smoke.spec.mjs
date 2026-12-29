@@ -49,6 +49,8 @@ const prismTarget=problems.find(p=>p.id==='OPT-004');
 if(scope?.problems?.includes('OPT-004')&&prismTarget&&!problemTargets.includes(prismTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(prismTarget);}
 const pistonTarget=problems.find(p=>p.id==='THM-002');
 if(scope?.problems?.includes('THM-002')&&pistonTarget&&!problemTargets.includes(pistonTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pistonTarget);}
+const floatTarget=problems.find(p=>p.id==='MEC-002');
+if(scope?.problems?.includes('MEC-002')&&floatTarget&&!problemTargets.includes(floatTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(floatTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -193,6 +195,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-contact]').click();await expect(out).toContainText('Tₗ = 800.0 K');await expect(out).toContainText('N = 0.0 N');
         await slider.fill('1');await expect(out).toContainText('N = 500.0 N');await expect(out).toContainText('Q = 2093.3 J');
         await player.screenshot({path:info.outputPath('two-gas-piston-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-002'){
+      const player=page.locator('[data-animation-kind="accelerating-float"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('T = 12.00 N');
+        await slider.fill('7.5');await expect(out).toContainText('tan θ = 0.750');await expect(out).toContainText('T = 15.00 N');
+        await slider.fill('-7.5');await expect(out).toContainText('tan θ = -0.750');await expect(out).toContainText('水圧合力 = 25.00 N');
+        await player.screenshot({path:info.outputPath('accelerating-float-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});

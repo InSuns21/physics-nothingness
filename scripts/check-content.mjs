@@ -1,3 +1,4 @@
+import {floatParams} from '../src/physics/accelerating-float.mjs';
 import {pistonParams} from '../src/physics/two-gas-piston.mjs';
 import {prismParams} from '../src/physics/prism-deviation.mjs';
 import {photoParams} from '../src/physics/photoelectron-filter.mjs';
@@ -35,6 +36,7 @@ for(const p of problems)if(p.animation.kind==='electron-diffraction')diffraction
 for(const p of problems)if(p.animation.kind==='electric-reversal')reversalParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='two-gas-piston')pistonParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='accelerating-float')floatParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='em-002-charge')chargeParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='flux-loop')loopParams(p.animation.params);
 
