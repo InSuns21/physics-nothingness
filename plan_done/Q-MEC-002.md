@@ -1,7 +1,7 @@
 # Q-MEC-002 — 加速する水槽の浮体を眺め続けるおじさん
 
 状態: 完了（マージで確定）
-PR: #157（claim）、実装PR番号は作成後記入
+PR: #158（実装）、#157（claim）
 担当: agent-q-mec-002-20261229-203959
 着手: 2026-12-29T21:06:54+09:00
 成果物: content/problems/mec/MEC-002.json, src/physics/accelerating-float.mjs, src/web/accelerating-float-player.mjs, tests/accelerating-float.test.mjs, docs/audits/Q-MEC-002.md

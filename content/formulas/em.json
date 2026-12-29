@@ -645,7 +645,8 @@
     "misuse": "温度が変わると抵抗率も変化することがあります。",
     "relatedProblemIds": [
       "EM-001",
-      "EM-004"
+      "EM-004",
+      "EM-007"
     ],
     "cards": [
       {
@@ -819,7 +820,8 @@
     "misuse": "電力の単位Wと電力量の単位Jを区別します。",
     "relatedProblemIds": [
       "EM-002",
-      "EM-004"
+      "EM-004",
+      "EM-007"
     ],
     "cards": [
       {
@@ -1510,7 +1512,9 @@
     "derivation": "電流の二乗の1周期平均は最大値の二乗の半分です。発熱に対応する平方根が実効値です。",
     "example": "\\(I_0=2.0\\sqrt2\\,\\mathrm A\\)、\\(V_0=100\\sqrt2\\,\\mathrm V\\) なら\n\\[\\begin{gathered}I_{\\mathrm e}=2.0\\,\\mathrm A,\\quad V_{\\mathrm e}\\\\ I_{\\mathrm e}=100\\,\\mathrm V\\end{gathered}\\]",
     "misuse": "最大値を2で割るのではありません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-007"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1714,7 +1718,9 @@
     "derivation": "電圧と電流の瞬時値を掛け、その積を1周期平均します。位相差に応じて \\(\\cos\\phi\\) の係数が残ります。",
     "example": "\\(V_{\\mathrm e}=100\\,\\mathrm V\\)、\\(I_{\\mathrm e}=2.0\\,\\mathrm A\\)、\\(\\phi=60^\\circ\\) なら\n\\[\\overline P=100\\cdot2.0\\cdot0.50=100\\,\\mathrm W\\]",
     "misuse": "電圧実効値と電流実効値の積が常に消費電力とは限りません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-007"
+    ],
     "cards": [
       {
         "type": "equation",
