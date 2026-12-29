@@ -65,6 +65,12 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: node scripts/check-generated-links.mjs
+      - name: Benchmark browser binary cache
+        uses: actions/cache@v4
+        if: steps.scope.outputs.mode != 'none' && steps.reuse.outputs.reused != 'true'
+        with:
+          path: ~/.cache/ms-playwright
+          key: benchmark-playwright-shell-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - name: Install Chromium headless shell
         if: steps.scope.outputs.mode != 'none' && steps.reuse.outputs.reused != 'true'
         run: npx playwright install --with-deps --only-shell chromium
