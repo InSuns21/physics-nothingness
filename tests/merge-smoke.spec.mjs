@@ -209,7 +209,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.screenshot({path:info.outputPath('vessel-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
-      await slider.fill('1');await page.emulateMedia({media:'print'});await expect(player.locator('[data-vessel-interface]')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+      await slider.fill('1');await page.emulateMedia({media:'print'});await expect(player.locator('[data-vessel-motion] svg')).toBeVisible();await expect(player.locator('[data-vessel-interface]')).toHaveAttribute('d','M124 189H216');await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-012'){
       const player=page.locator('[data-animation-kind="rlc-half-power"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
