@@ -106,6 +106,8 @@ const concaveTarget=problems.find(p=>p.id==='OPT-014');
 if(scope?.problems?.includes('OPT-014')&&concaveTarget&&!problemTargets.includes(concaveTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(concaveTarget);}
 const slitTarget=problems.find(p=>p.id==='OPT-015');
 if(scope?.problems?.includes('OPT-015')&&slitTarget&&!problemTargets.includes(slitTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slitTarget);}
+const packetTarget=problems.find(p=>p.id==='WAV-003');
+if(scope?.problems?.includes('WAV-003')&&packetTarget&&!problemTargets.includes(packetTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(packetTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
@@ -213,6 +215,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       await expect(player.locator('[data-slit-dark]')).toHaveCount(2);
       await player.locator('[data-reset]').click();await expect(out).toContainText('中央明部幅 6.00 mm');
       await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeLessThan(.30);
+      await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await player.locator('[data-reset]').click();
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='WAV-003'){
+      const player=page.locator('[data-animation-kind="string-packets"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);}
+      await expect(out).toContainText('t = -0.25 s');
+      await slider.fill('0.5');await expect(out).toContainText('t = 0.50 s');
+      await slider.fill('1');await expect(out).toContainText('t = 1.00 s');
+      await player.locator('[data-reset]').click();await expect(out).toContainText('t = -0.25 s');
+      await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(-.25);
       await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
       await player.locator('[data-reset]').click();
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});

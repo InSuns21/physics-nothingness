@@ -33,7 +33,8 @@
     "example": "波長 \\(0.80\\,\\mathrm m\\)、振動数 \\(5.0\\,\\mathrm{Hz}\\) なら、\n\\[v=5.0\\times0.80=4.0\\,\\mathrm{m/s}\\]\n\\[T=1/5.0=0.20\\,\\mathrm s\\]",
     "misuse": "変位と位置のグラフからは波長、変位と時刻のグラフからは周期を読み取ります。",
     "relatedProblemIds": [
-      "WAV-001"
+      "WAV-001",
+      "WAV-003"
     ],
     "cards": [
       {
@@ -208,7 +209,8 @@
     "example": "ある瞬間に2波の変位が \\(+0.030\\,\\mathrm m\\) と \\(-0.010\\,\\mathrm m\\) なら、\n\\[y=0.030-0.010=0.020\\,\\mathrm m\\]",
     "misuse": "振幅の大きさだけを足すのではなく、その瞬間の符号付き変位を足します。",
     "relatedProblemIds": [
-      "OPT-011"
+      "OPT-011",
+      "WAV-003"
     ],
     "cards": [
       {
@@ -426,7 +428,9 @@
     "derivation": "張力が強いほど弦を元に戻す力が大きく、単位長さの質量が大きいほど加速度が小さくなります。弦を伝わる波の速さは \\(v=\\sqrt{S/\\mu}\\) です。\n両端が節なので、長さに半波長が整数個入ります。\n\\[L=n\\frac{\\lambda_n}{2}\\]\n波の基本式 \\(f_n=v/\\lambda_n\\) を用いれば固有振動数が求まります。",
     "example": "長さ \\(0.80\\,\\mathrm m\\)、張力 \\(16\\,\\mathrm N\\)、線密度 \\(0.010\\,\\mathrm{kg/m}\\) なら、\n\\[v=\\sqrt{16/0.010}=40\\,\\mathrm{m/s}\\]\n\\[f_1=\\frac{40}{1.60}=25\\,\\mathrm{Hz},\\quad f_2=50\\,\\mathrm{Hz}\\]",
     "misuse": "張力と弦の全質量を直接代入せず、単位長さあたりの質量を使います。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "WAV-003"
+    ],
     "cards": [
       {
         "type": "equation",
