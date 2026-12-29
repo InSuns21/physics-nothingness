@@ -1928,7 +1928,7 @@
     "level": "high-school",
     "title": "光子のエネルギーと運動量",
     "equation": "\\begin{gathered}E=h\\nu=\\frac{hc}{\\lambda}\\\\p=\\frac{h}{\\lambda}=\\frac{E}{c}\\end{gathered}",
-    "meaning": "光子1個のエネルギーは振動数に比例し、真空中の波長に反比例します。運動量も持ちます。（CI差分検証用の一時変更・公開しない。）",
+    "meaning": "光子1個のエネルギーは振動数に比例し、真空中の波長に反比例します。運動量も持ちます。（CI差分検証用の一時変更・ウォーム計測・公開しない。）",
     "conditions": "真空中の光。pは運動量の大きさ、方向は光の進行方向。",
     "units": [
       {
