@@ -207,6 +207,10 @@ test('introduction is separate from study pages and accessible at both viewport 
       await expect(page).toHaveURL(/\/about\.html$/);
       await expect(page.getByRole('heading',{name:'はじめに',exact:true})).toBeVisible();
       await expect(page.getByText(copy,{exact:true})).toBeVisible();
+      for(const [url,label] of [['problems.html','問題一覧'],['formulas.html','公式集'],['extra.html','番外編']]){
+        await expect(page.locator('main').getByRole('link',{name:label,exact:true})).toHaveCount(0);
+        await expect(page.getByRole('navigation',{name:'共通ナビ'}).getByRole('link',{name:label,exact:true})).toHaveAttribute('href',url);
+      }
     }
     await page.screenshot({path:info.outputPath('about-'+width+'.png'),fullPage:true});
   }

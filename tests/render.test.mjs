@@ -59,6 +59,11 @@ test('editorial copy appears only on the introduction page',()=>{
   assert.equal(about.split(copy).length-1,1);
   assert.ok(about.includes('<h1>はじめに</h1>'));
   assert.ok(about.includes('href="about.html">はじめに</a>'));
+  const main=about.split('<main id="main">')[1].split('</main>')[0];
+  for(const [url,label] of [['problems.html','問題一覧'],['formulas.html','公式集'],['extra.html','番外編']]){
+    assert.equal(about.split('href="'+url+'">'+label+'</a>').length-1,1);
+    assert.ok(!main.includes('href="'+url+'"'));
+  }
   const root=[renderHome(problems,formulas),renderListing(problems),renderListing(problems,{extra:true}),renderFormulaPage(formulas),renderFormulaPage(formulas.filter(f=>f.category==='MATH'),{mathPage:true})];
   const nested=[renderListing(problems,{base:'../',category:problems[0].category}),...problems.filter(p=>p.status==='formal').map(p=>renderProblem(p,problems))];
   for(const html of [...root,...nested]){assert.ok(!html.includes(copy));assert.ok(!html.includes('<footer'));assert.ok(!html.includes('目的不明の装置を、物理法則で解き明かします。'));}
