@@ -73,6 +73,12 @@ const ringTarget=problems.find(p=>p.id==='OPT-008');
 if(scope?.problems?.includes('OPT-008')&&ringTarget&&!problemTargets.includes(ringTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(ringTarget);}
 const turntableTarget=problems.find(p=>p.id==='MEC-012');
 if(scope?.problems?.includes('MEC-012')&&turntableTarget&&!problemTargets.includes(turntableTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(turntableTarget);}
+const releaseTarget=problems.find(p=>p.id==='MEC-004');
+if(scope?.problems?.includes('MEC-004')&&releaseTarget&&!problemTargets.includes(releaseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(releaseTarget);}
+const balanceTarget=problems.find(p=>p.id==='EM-013');
+if(scope?.problems?.includes('EM-013')&&balanceTarget&&!problemTargets.includes(balanceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(balanceTarget);}
+const gradientTarget=problems.find(p=>p.id==='MEC-013');
+if(scope?.problems?.includes('MEC-013')&&gradientTarget&&!problemTargets.includes(gradientTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(gradientTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -160,6 +166,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
+    if(p.id==='MEC-013'){
+      const player=page.locator('[data-animation-kind="gravity-gradient"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),common=player.locator('[data-common-accel]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await ready(page);
+        await common.selectOption('1');await slider.fill('10');await expect(out).toContainText('Aの変位 250.0 m');await expect(out).toContainText('間隔の増加 150.0 m');
+        await common.selectOption('0');await expect(out).toContainText('Aの変位 200.0 m');await expect(out).toContainText('Bの変位 50.0 m');await expect(out).toContainText('間隔の増加 150.0 m');
+        await expect(player.locator('[data-gradient-ball]')).toHaveCount(2);
+        await player.screenshot({path:info.outputPath('gravity-gradient-'+width+'.png')});await page.locator('#setup figure').first().screenshot({path:info.outputPath('gradient-setup-'+width+'.png')});
+        await player.locator('[data-reset]').click();await player.scrollIntoViewIfNeeded();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await slider.fill('10');await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('gravity-gradient-print.png')});await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='MEC-012'){
       const player=page.locator('[data-animation-kind="turntable-friction"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
@@ -174,6 +192,34 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await player.scrollIntoViewIfNeeded();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await slider.fill('1');await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('turntable-print.png')});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-004'){
+      const player=page.locator('[data-animation-kind="pendulum-release"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-release]').click();await expect(out).toContainText('解除後');await expect(out).toContainText('13.33 N');
+        const releaseTime=Number(await slider.inputValue());await slider.fill(String(releaseTime-.001));await expect(out).toContainText('固定中');await expect(out).toContainText('30.00 N');
+        await player.locator('[data-release]').click();await player.screenshot({path:info.outputPath('pendulum-release-'+width+'.png')});
+        await player.locator('[data-reset]').click();await expect(out).toContainText('固定中');await expect(out).toContainText('0.00 N');
+        await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await player.locator('[data-release]').click();
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('pendulum-release-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-013'){
+      const player=page.locator('[data-animation-kind="balance-calibration"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-mode]').selectOption('velocity');
+        await player.locator('[data-speed]').selectOption('0.2');await expect(out).toContainText('0.130 V');await slider.fill('0.5');await expect(out).toContainText('t = 1.00 s');
+      await player.locator('[data-speed]').selectOption('-0.2');await expect(out).toContainText('-0.110 V');
+      await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
+      await player.locator('[data-mode]').selectOption('force');await player.locator('[data-ratio]').selectOption('1');await player.locator('[data-loaded]').uncheck();await expect(out).toContainText('I = 0.500 A');await player.locator('[data-loaded]').check();await expect(out).toContainText('I = 2.000 A');
+      await player.locator('[data-ratio]').selectOption('1.2');await expect(out).toContainText('未補正質量 = 0.075 kg');await expect(out).toContainText('補正質量 = 0.090 kg');
+      await player.screenshot({path:info.outputPath('balance-'+width+'.png')});
+      await player.locator('[data-mode]').selectOption('velocity');await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-004'){
       const player=page.locator('[data-animation-kind="flux-loop"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
