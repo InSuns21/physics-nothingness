@@ -1,3 +1,4 @@
+import {attachCartPlayer} from './immersed-cart-player.mjs';
 import {attachPolarizerPlayer} from './polarizer-player.mjs';
 import {attachThermalPlayer} from './thermal-player.mjs';
 import {attachBeatPlayer} from './beat-player.mjs';
@@ -68,12 +69,13 @@ for(const form of qa(document,'[data-problem-filter]')){
   filter();
 }
 
+for(const root of qa(document,'[data-animation-kind="immersed-cart"]'))players.push(attachCartPlayer(root));
 for(const root of qa(document,'[data-animation-kind="vapor-transfer"]'))players.push(attachVaporPlayer(root));
 for(const root of qa(document,'[data-animation-kind="reflection-beat"]'))players.push(attachBeatPlayer(root));
 for(const root of qa(document,'[data-animation-kind="thermal-compression"]'))players.push(attachThermalPlayer(root));
 for(const root of qa(document,'[data-animation-kind="polarizer-angle"]'))players.push(attachPolarizerPlayer(root));
 for(const root of qa(document,'[data-animation-kind="settling-drag"]'))players.push(attachSettlingPlayer(root));
-for(const root of qa(document,'[data-animation]:not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="settling-drag"])')){
+for(const root of qa(document,'[data-animation]:not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"])')){
   const initial=fromMeasurements(JSON.parse(root.dataset.animation));
   let p=initial,t=0,playing=false,prev=null,raf=0;
   const slider=q(root,'[data-time]'),button=q(root,'[data-play]');

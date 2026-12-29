@@ -29,7 +29,7 @@ export function validate(problems,formulas){
     for(const k of ['prerequisites','assumptions'])assert.ok(Array.isArray(p[k])&&p[k].every(nonempty),msg+k);
     assert.ok(unique(p.tags)&&p.tags.every(t=>tags.includes(t)),msg+'tags');
     assert.ok(unique(p.formulaIds)&&p.formulaIds.every(id=>fids.has(id)),msg+'formula links');
-    assert.ok(p.diagram&&(p.diagram.kind==='shm-gates'||nonempty(p.diagram.svg))&&nonempty(p.diagram.caption),msg+'diagram');
+    assert.ok(p.diagram&&(['shm-gates','immersed-cart'].includes(p.diagram.kind)||nonempty(p.diagram.svg))&&nonempty(p.diagram.caption),msg+'diagram');
     assert.ok(Array.isArray(p.questions)&&p.questions.length>0&&Array.isArray(p.solution)&&p.solution.length===p.questions.length,msg+'questions/answers');
     p.questions.forEach((q,i)=>{assert.equal(q.id,i+1,msg+'question number');assert.equal(p.solution[i].id,q.id,msg+'answer number');assert.ok(nonempty(q.html)&&nonempty(p.solution[i].html),msg+'question text');});
     assert.ok(unique(p.questionFormats)&&p.questionFormats.every(f=>formats.includes(f)),msg+'formats');
@@ -38,7 +38,7 @@ export function validate(problems,formulas){
     if(!p.questionFormats.includes('numerical'))assert.ok(nonempty(p.numericalExceptionReason),msg+'numerical exception');
     assert.ok(p.column&&['おじさん','おばさん'].includes(p.column.person)&&nonempty(p.column.html),msg+'column');
     assert.ok(p.title.endsWith(p.column.person),msg+'title/column person mismatch: '+p.title+' / '+p.column.person);
-    assert.ok(p.animation&&(['shm-gates','vapor-transfer','reflection-beat','thermal-compression','polarizer-angle','settling-drag'].includes(p.animation.kind)?(p.questions.some(q=>q.id===p.animation.afterQuestion)&&nonempty(p.animation.learningGoal)):nonempty(p.animation.omissionReason)&&nonempty(p.animation.staticAlternative)),msg+'animation');
+    assert.ok(p.animation&&(['shm-gates','immersed-cart','vapor-transfer','reflection-beat','thermal-compression','polarizer-angle','settling-drag'].includes(p.animation.kind)?(p.questions.some(q=>q.id===p.animation.afterQuestion)&&nonempty(p.animation.learningGoal)):nonempty(p.animation.omissionReason)&&nonempty(p.animation.staticAlternative)),msg+'animation');
     assert.ok(Array.isArray(p.sources)&&p.sources.length>0&&p.sources.every(s=>nonempty(s.title)&&/^https?:\/\//.test(s.url)&&nonempty(s.scope)),msg+'sources');
     if(p.lecture)assert.ok(nonempty(p.lecture.title)&&nonempty(p.lecture.html),msg+'lecture');
   }

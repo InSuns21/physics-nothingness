@@ -1,3 +1,4 @@
+import {checkImmersedCart} from './immersed-cart-browser.mjs';
 import {test,expect} from '@playwright/test';
 import {readFileSync,existsSync} from 'node:fs';
 // Only these three tests run on ordinary PR/main changes. Exhaustive tests remain daily.
@@ -19,6 +20,8 @@ const polarizerTarget=problems.find(p=>p.id==='OPT-001');
 if(scope?.problems?.includes('OPT-001')&&polarizerTarget&&!problemTargets.includes(polarizerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(polarizerTarget);}
 const settlingTarget=problems.find(p=>p.id==='MEC-010');
 if(scope?.problems?.includes('MEC-010')&&settlingTarget&&!problemTargets.includes(settlingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(settlingTarget);}
+const cartTarget=problems.find(p=>p.id==='MEC-001');
+if(scope?.problems?.includes('MEC-001')&&cartTarget&&!problemTargets.includes(cartTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cartTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -76,6 +79,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
+    if(p.id==='MEC-001')await checkImmersedCart(page,info,ready);
     if(p.id==='THM-001'){
       const player=page.locator('[data-animation-kind="thermal-compression"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
