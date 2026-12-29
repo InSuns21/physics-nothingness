@@ -1,0 +1,761 @@
+[
+  {
+    "id": "MATH-VEC-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "ベクトルの大きさ・内積",
+    "equation": "\\begin{gathered}|\\mathbf a|=\\sqrt{a_x^2+a_y^2}\\\\\\mathbf a\\cdot\\mathbf b=|\\mathbf a||\\mathbf b|\\cos\\theta\\\\=a_xb_x+a_yb_y\\end{gathered}",
+    "meaning": "直交座標におけるベクトルの長さと、二つのベクトルの向きの関係。内積は成分積の和 \\(a_xb_x+a_yb_y\\)。",
+    "conditions": "直交座標を使用。角度は両ベクトルが非零の場合に定義される。",
+    "units": [
+      {
+        "symbol": "\\(\\mathbf a,\\mathbf b\\)",
+        "meaning": "平面上のベクトル",
+        "unit": "元の物理量と同じ"
+      },
+      {
+        "symbol": "\\(a_x,a_y\\)",
+        "meaning": "ベクトル \\(\\mathbf a\\) の成分",
+        "unit": "元の物理量と同じ"
+      },
+      {
+        "symbol": "\\(b_x,b_y\\)",
+        "meaning": "ベクトル \\(\\mathbf b\\) の成分",
+        "unit": "元の物理量と同じ"
+      },
+      {
+        "symbol": "\\(\\theta\\)",
+        "meaning": "2つのベクトルのなす角",
+        "unit": "rad または °"
+      },
+      {
+        "symbol": "\\(\\mathbf a\\cdot\\mathbf b\\)",
+        "meaning": "内積",
+        "unit": "2つの量の単位の積（力と変位なら J）"
+      }
+    ],
+    "derivation": "ベクトルの大きさは三平方の定理から求められます。内積の成分表示は余弦定理から得られます。",
+    "example": "力 \\((3,4)\\,\\mathrm N\\) と変位 \\((2,0)\\,\\mathrm m\\) の内積は\n\\[3\\times2+4\\times0=6\\,\\mathrm J\\]",
+    "misuse": "内積を大きさの積と混同しない。垂直なら零、逆向きなら負。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "ベクトルの長さと内積の式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "内積が零または負になる幾何学的条件は？",
+        "answer": "零ベクトルでない2つのベクトルが直交すると内積は0、なす角が鈍角または180°なら負です。零ベクトルとの内積も0です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "ベクトルの成分と大きさ。横・縦の成分が直角三角形の2辺となる。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"ベクトルの成分と大きさ。横・縦の成分が直角三角形の2辺となる。\"><line x1=\"58\" y1=\"175\" x2=\"365\" y2=\"175\" stroke=\"#293941\" stroke-width=\"2\" /><path d=\"M357.87 178.62 L365 175 L357.87 171.38\" stroke=\"#293941\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><line x1=\"58\" y1=\"175\" x2=\"58\" y2=\"20\" stroke=\"#293941\" stroke-width=\"2\" /><path d=\"M61.62 27.13 L58 20 L54.38 27.13\" stroke=\"#293941\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M58 175H242V45\" stroke=\"#74818a\" fill=\"none\" stroke-width=\"1.6\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"58\" y1=\"175\" x2=\"242\" y2=\"45\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M238.27 52.07 L242 45 L234.08 46.16\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><text x=\"48\" y=\"194\" text-anchor=\"middle\" style=\"font-size:16px\">O</text><text x=\"368\" y=\"193\" text-anchor=\"middle\" style=\"font-size:16px\">x</text><text x=\"43\" y=\"24\" text-anchor=\"middle\" style=\"font-size:16px\">y</text><text x=\"150\" y=\"196\" text-anchor=\"middle\" style=\"font-size:16px\">aₓ</text><text x=\"259\" y=\"110\" text-anchor=\"middle\" style=\"font-size:16px\">aᵧ</text><text x=\"133\" y=\"92\" text-anchor=\"middle\" style=\"font-size:16px\">|a|</text><path d=\"M230 175V163H242\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><circle cx=\"242\" cy=\"45\" r=\"3\" fill=\"#195f99\"/></svg>"
+      },
+      {
+        "place": "example",
+        "caption": "力の横成分は \\(3\\,\\mathrm N\\)。変位は右向きに \\(2\\,\\mathrm m\\) なので、仕事には横成分だけが寄与する。力と変位は別の量で、共通の縮尺ではない。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 255\" role=\"img\" aria-label=\"力の横成分は3 N。変位は右向きに2 mなので、仕事には横成分だけが寄与する。力と変位は別の量で、共通の縮尺ではない。\"><line x1=\"58\" y1=\"176\" x2=\"365\" y2=\"176\" stroke=\"#74818a\" stroke-width=\"2\" /><path d=\"M357.87 179.62 L365 176 L357.87 172.38\" stroke=\"#74818a\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><line x1=\"58\" y1=\"176\" x2=\"58\" y2=\"20\" stroke=\"#74818a\" stroke-width=\"2\" /><path d=\"M61.62 27.13 L58 20 L54.38 27.13\" stroke=\"#74818a\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M58 176H178V16\" stroke=\"#74818a\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"58\" y1=\"176\" x2=\"178\" y2=\"16\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M176.62 23.88 L178 16 L170.82 19.53\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><line x1=\"58\" y1=\"224\" x2=\"138\" y2=\"224\" stroke=\"#a4521c\" stroke-width=\"2\"/><path d=\"M131 220 L138 224 L131 228\" stroke=\"#a4521c\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M85 176 A27 27 0 0 0 74.2 154.4\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><text x=\"102\" y=\"164\" text-anchor=\"middle\" style=\"font-size:14px\">θ</text><text x=\"188\" y=\"115\" text-anchor=\"start\" style=\"font-size:16px\">4 N</text><text x=\"119\" y=\"201\" text-anchor=\"middle\" style=\"font-size:16px\">3 N</text><text x=\"190\" y=\"28\" text-anchor=\"start\" style=\"font-size:16px\">F (5 N)</text><text x=\"150\" y=\"229\" text-anchor=\"start\" style=\"font-size:16px\">変位 2 m</text><text x=\"366\" y=\"193\" text-anchor=\"middle\" style=\"font-size:16px\">x</text><text x=\"43\" y=\"24\" text-anchor=\"middle\" style=\"font-size:16px\">y</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "MATH-TRIG-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "三角比・成分分解",
+    "equation": "\\begin{gathered}\\sin\\theta=\\frac{y}{r}\\\\\\cos\\theta=\\frac{x}{r}\\\\\\tan\\theta=\\frac{y}{x}\\end{gathered}",
+    "meaning": "ベクトルの大きさと角度から横・縦成分を求められます。",
+    "conditions": "\\(r=\\sqrt{x^2+y^2}>0\\)、正接は \\(x\\ne0\\)。",
+    "units": [
+      {
+        "symbol": "\\(x,y\\)",
+        "meaning": "ベクトルの横・縦成分",
+        "unit": "元の物理量と同じ"
+      },
+      {
+        "symbol": "\\(r\\)",
+        "meaning": "ベクトルの大きさ",
+        "unit": "成分と同じ"
+      },
+      {
+        "symbol": "\\(\\theta\\)",
+        "meaning": "正の \\(x\\) 軸から反時計回りに測った角度",
+        "unit": "rad または °"
+      },
+      {
+        "symbol": "\\(\\sin\\theta,\\cos\\theta,\\tan\\theta\\)",
+        "meaning": "三角比",
+        "unit": "なし"
+      }
+    ],
+    "derivation": "単位円上の座標の定義から、任意の大きさのベクトルへ拡張する。",
+    "example": "大きさ \\(10\\,\\mathrm N\\) の力が正の \\(x\\) 軸と \\(30^\\circ\\) をなすとき、\n\\[\\begin{aligned}F_x&=10\\cos30^\\circ\\\\&=5\\sqrt3\\simeq8.7\\,\\mathrm N\\\\F_y&=10\\sin30^\\circ=5.0\\,\\mathrm N\\end{aligned}\\]",
+    "misuse": "角度をどの軸から測るか確認します。成分の符号はベクトルの向きで決まります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "原点から距離 r の点 (x, y) と正の x 軸から測った角 θ について、sin・cos・tan を x、y、r で表すと？"
+      },
+      {
+        "type": "condition",
+        "prompt": "正接が定義できない条件は？",
+        "answer": "\\(x=0\\) のとき（\\(\\cos\\theta=0\\)）、正接は定義されません。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "\\(10\\,\\mathrm N\\) の力を横・縦成分に分解する。横成分は \\(8.7\\,\\mathrm N\\)、縦成分は \\(5.0\\,\\mathrm N\\)。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"10 Nの力を横・縦成分に分解する。横成分は8.7 N、縦成分は5.0 N。\"><line x1=\"60\" y1=\"175\" x2=\"365\" y2=\"175\" stroke=\"#74818a\" stroke-width=\"2\" /><path d=\"M357.87 178.62 L365 175 L357.87 171.38\" stroke=\"#74818a\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><line x1=\"60\" y1=\"175\" x2=\"60\" y2=\"20\" stroke=\"#74818a\" stroke-width=\"2\" /><path d=\"M63.62 27.13 L60 20 L56.38 27.13\" stroke=\"#74818a\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M60 175H259.19V60\" stroke=\"#74818a\" fill=\"none\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"175\" x2=\"259.19\" y2=\"60\" stroke=\"#195f99\" stroke-width=\"2\" /><path d=\"M254.82 66.7 L259.19 60 L251.2 60.43\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M105 175 A45 45 0 0 0 98.97 152.5\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><text x=\"124\" y=\"162\" text-anchor=\"middle\" style=\"font-size:16px\">30°</text><text x=\"156\" y=\"199\" text-anchor=\"middle\" style=\"font-size:16px\">Fₓ = 8.7 N</text><text x=\"273.19\" y=\"126\" text-anchor=\"start\" style=\"font-size:16px\">Fᵧ = 5.0 N</text><text x=\"149\" y=\"91\" text-anchor=\"middle\" style=\"font-size:16px\">10 N</text><path d=\"M247.19 175V163H259.19\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><text x=\"365\" y=\"192\" text-anchor=\"middle\" style=\"font-size:16px\">x</text><text x=\"45\" y=\"25\" text-anchor=\"middle\" style=\"font-size:16px\">y</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "MATH-DIFF-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "微分・合成関数",
+    "equation": "\\begin{gathered}f'(t)=\\lim_{h\\to0}\\frac{f(t+h)-f(t)}h\\\\(g\\circ f)'(t)=g'(f(t))f'(t)\\end{gathered}",
+    "meaning": "微分は瞬間の変化の割合を表します。位置を時間で微分すると速度、速度を時間で微分すると加速度になります。",
+    "conditions": "対象点で微分可能。合成関数では内側と外側が必要な点で微分可能。",
+    "units": [
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "独立変数",
+        "unit": "時間なら s"
+      },
+      {
+        "symbol": "\\(f(t),g(t)\\)",
+        "meaning": "関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "独立変数の微小な変化",
+        "unit": "\\(t\\) と同じ"
+      },
+      {
+        "symbol": "\\(f'(t)\\)",
+        "meaning": "微分係数",
+        "unit": "関数値の単位 ÷ 独立変数の単位"
+      },
+      {
+        "symbol": "\\(g\\circ f\\)",
+        "meaning": "合成関数 \\(g(f(t))\\)",
+        "unit": "外側の関数による"
+      }
+    ],
+    "derivation": "微分係数は、変化の割合の極限として定義します。合成関数では外側の関数と内側の関数の微分を掛けます。",
+    "example": "位置が \\(x=0.20\\cos(2t)\\,\\mathrm m\\)（\\(t\\) は秒）のとき、\n\\[v=-0.40\\sin(2t)\\,\\mathrm{m/s}\\]\n\\(t=\\pi/4\\,\\mathrm s\\) では \\(v=-0.40\\,\\mathrm{m/s}\\) です。",
+    "misuse": "合成関数の微分で内側の係数を落とさない。瞬間変化率と区間平均を区別。",
+    "relatedProblemIds": [
+      "SHM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "微分の定義と合成関数の微分則は？"
+      },
+      {
+        "type": "meaning",
+        "prompt": "位置を時間微分したときの物理的意味は？",
+        "answer": "瞬間の速度（位置の時間変化率）です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "変位–時刻グラフの接線の傾きが速度。\\(t=\\frac{\\pi}{4}\\,\\mathrm s\\) における傾きは \\(-0.40\\,\\mathrm{m/s}\\)。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"変位–時刻グラフの接線の傾きが速度。t = π/4 s における傾きは −0.40 m/s。\"><line x1=\"58\" y1=\"106.5\" x2=\"374\" y2=\"106.5\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M366.87 110.12 L374 106.5 L366.87 102.88\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><line x1=\"58\" y1=\"177\" x2=\"58\" y2=\"26\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M61.62 33.13 L58 26 L54.38 33.13\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><text x=\"380\" y=\"211\" text-anchor=\"end\" style=\"font-size:14px\">t [s]</text><text x=\"10\" y=\"18\" text-anchor=\"start\" style=\"font-size:14px\">x [m]</text><line x1=\"58\" y1=\"103.5\" x2=\"58\" y2=\"110.5\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"58\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">0</text><line x1=\"211.58\" y1=\"103.5\" x2=\"211.58\" y2=\"110.5\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"211.58\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">π/4</text><line x1=\"365\" y1=\"103.5\" x2=\"365\" y2=\"110.5\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"365\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">1.57</text><line x1=\"54\" y1=\"165.25\" x2=\"62\" y2=\"165.25\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"170.25\" text-anchor=\"end\" style=\"font-size:13px\">−0.20</text><line x1=\"54\" y1=\"47.75\" x2=\"62\" y2=\"47.75\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"52.75\" text-anchor=\"end\" style=\"font-size:13px\">0.20</text><line x1=\"140.13\" y1=\"63.57\" x2=\"282.87\" y2=\"149.34\" stroke=\"#a4521c\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><circle cx=\"211.58\" cy=\"106.5\" r=\"3\" fill=\"#a4521c\"/><text x=\"269\" y=\"47\" text-anchor=\"start\" style=\"font-size:14px\">接線</text><line x1=\"273\" y1=\"52\" x2=\"256\" y2=\"130\" stroke=\"#74818a\" stroke-width=\"1.1\"/><path d=\"M58 47.75 L61.84 47.8 L65.67 47.93 L69.51 48.16 L73.35 48.47 L77.19 48.88 L81.03 49.37 L84.86 49.95 L88.7 50.62 L92.54 51.38 L96.38 52.22 L100.21 53.14 L104.05 54.15 L107.89 55.23 L111.72 56.4 L115.56 57.64 L119.4 58.96 L123.24 60.35 L127.08 61.81 L130.91 63.34 L134.75 64.94 L138.59 66.6 L142.42 68.33 L146.26 70.11 L150.1 71.94 L153.94 73.84 L157.77 75.78 L161.61 77.77 L165.45 79.8 L169.29 81.87 L173.13 83.98 L176.96 86.13 L180.8 88.31 L184.64 90.52 L188.47 92.75 L192.31 95 L196.15 97.27 L199.99 99.55 L203.82 101.85 L207.66 104.15 L211.5 106.45 L215.34 108.76 L219.17 111.06 L223.01 113.36 L226.85 115.64 L230.69 117.91 L234.52 120.16 L238.36 122.39 L242.2 124.6 L246.04 126.78 L249.88 128.93 L253.71 131.04 L257.55 133.12 L261.39 135.15 L265.22 137.14 L269.06 139.09 L272.9 140.98 L276.74 142.82 L280.57 144.6 L284.41 146.33 L288.25 147.99 L292.09 149.59 L295.93 151.13 L299.76 152.59 L303.6 153.99 L307.44 155.31 L311.27 156.55 L315.11 157.72 L318.95 158.81 L322.79 159.82 L326.63 160.75 L330.46 161.59 L334.3 162.35 L338.14 163.02 L341.98 163.61 L345.81 164.1 L349.65 164.51 L353.49 164.83 L357.32 165.06 L361.16 165.2 L365 165.25\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2.2\" stroke-linejoin=\"round\" /><line x1=\"211.58\" y1=\"111.5\" x2=\"211.58\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"365\" y1=\"111.5\" x2=\"365\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"58\" y1=\"177\" x2=\"365\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\"/></svg>"
+      }
+    ]
+  },
+  {
+    "id": "MATH-INT-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "定積分・累積変化",
+    "equation": "\\begin{gathered}\\int_a^b f(t)\\,dt=F(b)-F(a)\\\\F'(t)=f(t)\\end{gathered}",
+    "meaning": "変化率を区間で積み上げた符号付きの変化量。",
+    "conditions": "積分区間で連続な関数を想定。原始関数が存在する場合に端点差で計算。",
+    "units": [
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "積分変数",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(a,b\\)",
+        "meaning": "積分区間の下端・上端",
+        "unit": "\\(t\\) と同じ"
+      },
+      {
+        "symbol": "\\(f(t)\\)",
+        "meaning": "積分する関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(F(t)\\)",
+        "meaning": "\\(F'(t)=f(t)\\) を満たす関数",
+        "unit": "関数値の単位 × 積分変数の単位"
+      }
+    ],
+    "derivation": "変化の割合を区間全体で積分すると、その区間での変化量になります。",
+    "example": "速度が \\(v=2t\\,\\mathrm{m/s}\\)（\\(t\\) は秒）のとき、0秒から3秒までの変位は\n\\[\\begin{aligned}\\int_0^3 2t\\,dt&=[t^2]_0^3\\\\&=9\\,\\mathrm m\\end{aligned}\\]",
+    "misuse": "変位は符号付き。道のりには速さの積分が必要。積分定数は定積分で相殺される。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "定積分を原始関数で評価する式は？"
+      },
+      {
+        "type": "meaning",
+        "prompt": "速度の時間積分と道のりの違いは？",
+        "answer": "速度の時間積分は符号付きの変位です。道のりは速さ（速度の絶対値）の時間積分です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "速度–時刻グラフの三角形の面積が変位。底辺 \\(3\\,\\mathrm s\\)、高さ \\(6\\,\\mathrm{m/s}\\) から \\(9\\,\\mathrm m\\)。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"速度–時刻グラフの三角形の面積が変位。底辺3 s、高さ6 m/sから9 m。\"><line x1=\"58\" y1=\"177\" x2=\"374\" y2=\"177\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M366.87 180.62 L374 177 L366.87 173.38\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><line x1=\"58\" y1=\"177\" x2=\"58\" y2=\"26\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M61.62 33.13 L58 26 L54.38 33.13\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><text x=\"380\" y=\"211\" text-anchor=\"end\" style=\"font-size:14px\">t [s]</text><text x=\"10\" y=\"18\" text-anchor=\"start\" style=\"font-size:14px\">v [m/s]</text><line x1=\"58\" y1=\"174\" x2=\"58\" y2=\"181\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"58\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">0</text><line x1=\"337.09\" y1=\"174\" x2=\"337.09\" y2=\"181\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"337.09\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">3</text><line x1=\"54\" y1=\"48.82\" x2=\"62\" y2=\"48.82\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"53.82\" text-anchor=\"end\" style=\"font-size:13px\">6</text><path d=\"M58 177 L337.0909090909091 48.81818181818181 V177 Z\" stroke=\"#195f99\" fill=\"#e4edf3\" stroke-width=\"2\" stroke-linejoin=\"round\" /><line x1=\"58\" y1=\"48.82\" x2=\"337.09\" y2=\"48.82\" stroke=\"#74818a\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"271.97\" y=\"142.82\" text-anchor=\"middle\" style=\"font-size:16px\">9 m</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "MATH-ODE-01",
+    "category": "MATH",
+    "level": "advanced",
+    "title": "変数分離法",
+    "equation": "\\begin{gathered}\\frac{dy}{dt}=g(t)h(y)\\\\\\int\\frac{dy}{h(y)}=\\int g(t)\\,dt+C\\end{gathered}",
+    "meaning": "未知関数の変数と独立変数を別々にまとめて積分する。",
+    "conditions": "\\(h(y)\\ne0\\) の区間で使用。零点に対応する定数解を別途検討し、初期条件で定数を決める。",
+    "units": [
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "独立変数",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(y(t)\\)",
+        "meaning": "求める関数",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(g(t),h(y)\\)",
+        "meaning": "与えられた関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(C\\)",
+        "meaning": "積分定数",
+        "unit": "積分値と同じ"
+      }
+    ],
+    "derivation": "合成関数の微分則により、左辺の原始関数を時間微分すると右辺に等しくなる。",
+    "example": "\\(k=2\\,\\mathrm{s^{-1}}\\)、\\(y(0)=3\\,\\mathrm m\\) のとき、\n\\[\\frac{dy}{dt}=-ky\\]\n\\[\\begin{aligned}y(t)&=3e^{-kt}\\,\\mathrm m\\\\y(1)&=3e^{-2}\\simeq0.406\\,\\mathrm m\\end{aligned}\\]",
+    "misuse": "零解を割り算で失わない。分離できない方程式にはそのまま適用しない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "変数分離可能な微分方程式を積分する式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "分離時に割ってはいけない値は？",
+        "answer": "\\(h(y)=0\\) となる値。割る前に零点に対応する定数解を別に検討します。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "初期値 \\(3\\,\\mathrm m\\) から指数関数的に減少する解。\\(1\\,\\mathrm s\\) 後は約 \\(0.406\\,\\mathrm m\\)。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"初期値3 mから指数関数的に減少する解。1 s後は約0.406 m。\"><line x1=\"58\" y1=\"177\" x2=\"374\" y2=\"177\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M366.87 180.62 L374 177 L366.87 173.38\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><line x1=\"58\" y1=\"177\" x2=\"58\" y2=\"26\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M61.62 33.13 L58 26 L54.38 33.13\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><text x=\"380\" y=\"211\" text-anchor=\"end\" style=\"font-size:14px\">t [s]</text><text x=\"10\" y=\"18\" text-anchor=\"start\" style=\"font-size:14px\">y [m]</text><line x1=\"58\" y1=\"174\" x2=\"58\" y2=\"181\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"58\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">0</text><line x1=\"211.5\" y1=\"174\" x2=\"211.5\" y2=\"181\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"211.5\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">1</text><line x1=\"365\" y1=\"174\" x2=\"365\" y2=\"181\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"365\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">2</text><line x1=\"54\" y1=\"48.82\" x2=\"62\" y2=\"48.82\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"53.82\" text-anchor=\"end\" style=\"font-size:13px\">3</text><line x1=\"211.5\" y1=\"177\" x2=\"211.5\" y2=\"159.65\" stroke=\"#74818a\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><circle cx=\"211.5\" cy=\"159.65\" r=\"3\" fill=\"#195f99\"/><text x=\"235\" y=\"133\" text-anchor=\"start\" style=\"font-size:14px\">0.406 m</text><path d=\"M58 48.82 L61.84 55.07 L65.67 61.02 L69.51 66.67 L73.35 72.05 L77.19 77.17 L81.03 82.04 L84.86 86.67 L88.7 91.08 L92.54 95.27 L96.38 99.25 L100.21 103.05 L104.05 106.65 L107.89 110.08 L111.72 113.35 L115.56 116.45 L119.4 119.4 L123.24 122.21 L127.08 124.89 L130.91 127.43 L134.75 129.84 L138.59 132.14 L142.43 134.33 L146.26 136.41 L150.1 138.39 L153.94 140.28 L157.78 142.07 L161.61 143.77 L165.45 145.39 L169.29 146.93 L173.13 148.4 L176.96 149.79 L180.8 151.12 L184.64 152.38 L188.47 153.58 L192.31 154.73 L196.15 155.81 L199.99 156.85 L203.82 157.83 L207.66 158.76 L211.5 159.65 L215.34 160.5 L219.18 161.3 L223.01 162.07 L226.85 162.8 L230.69 163.49 L234.52 164.15 L238.36 164.78 L242.2 165.37 L246.04 165.94 L249.88 166.48 L253.71 166.99 L257.55 167.48 L261.39 167.94 L265.23 168.39 L269.06 168.81 L272.9 169.21 L276.74 169.59 L280.57 169.95 L284.41 170.29 L288.25 170.62 L292.09 170.93 L295.93 171.23 L299.76 171.51 L303.6 171.78 L307.44 172.03 L311.27 172.27 L315.11 172.5 L318.95 172.72 L322.79 172.93 L326.63 173.13 L330.46 173.32 L334.3 173.5 L338.14 173.67 L341.98 173.83 L345.81 173.99 L349.65 174.13 L353.49 174.27 L357.32 174.41 L361.16 174.53 L365 174.65\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2.2\" stroke-linejoin=\"round\" /></svg>"
+      }
+    ]
+  },
+  {
+    "id": "MATH-LOG-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "対数微分",
+    "equation": "\\frac{d}{dt}\\ln\\frac{y}{y_0}=\\frac{1}{y}\\frac{dy}{dt}",
+    "meaning": "正の量の相対変化率。\\(y_0\\) は固定された正の基準量。",
+    "conditions": "\\(y\\gt0\\) で微分可能であり、\\(y_0\\) は時間に依存しない正の定数です。",
+    "units": [
+      {
+        "symbol": "\\(y\\)",
+        "meaning": "時間 \\(t\\) によって変わる正の量",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(y_0\\)",
+        "meaning": "正の基準量",
+        "unit": "\\(y\\) と同じ"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "時間",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(\\ln\\)",
+        "meaning": "自然対数",
+        "unit": "引数・値とも単位なし"
+      },
+      {
+        "symbol": "\\(\\frac1y\\frac{dy}{dt}\\)",
+        "meaning": "相対変化率",
+        "unit": "s⁻¹"
+      }
+    ],
+    "derivation": "自然対数の微分と合成関数の微分則を用いる。",
+    "example": "\\(y=y_0e^{kt}\\)、\\(k=0.5\\,\\mathrm{s^{-1}}\\) のとき、\n\\[\\frac{1}{y}\\frac{dy}{dt}=k=0.5\\,\\mathrm{s^{-1}}\\]",
+    "misuse": "次元のある量を無条件に対数へ入れない。絶対変化率と相対変化率を区別。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "正の量の対数微分の式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "対数を取る前に必要な条件は？",
+        "answer": "\\(y>0\\)、基準量 \\(y_0>0\\) で、比 \\(y/y_0\\) は無次元です。"
+      }
+    ],
+    "figureOmissionReason": "相対変化率の式変形が中心で、指数曲線は変数分離法の図と重複する。"
+  },
+  {
+    "id": "MATH-TAYLOR-01",
+    "category": "MATH",
+    "level": "advanced",
+    "title": "テイラー展開（2次）",
+    "equation": "\\begin{aligned}f(a+h)&=f(a)+f'(a)h\\\\&+\\frac{f''(a)}2h^2+O(h^3)\\end{aligned}",
+    "meaning": "展開点近くで関数を多項式に近似する。",
+    "conditions": "無次元変数について、基準点の近くで3階微分が連続である場合。\\(h\\) は十分小さい変化です。",
+    "units": [
+      {
+        "symbol": "\\(f\\)",
+        "meaning": "近似する関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(a\\)",
+        "meaning": "展開の基準となる点",
+        "unit": "なし（この式では無次元）"
+      },
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "基準点からの変化",
+        "unit": "なし（この式では無次元）"
+      },
+      {
+        "symbol": "\\(f',f''\\)",
+        "meaning": "1階・2階微分",
+        "unit": "ここでは \\(f\\) と同じ"
+      },
+      {
+        "symbol": "\\(O(h^3)\\)",
+        "meaning": "\\(h\\) が0に近づくとき、絶対値が定数倍の \\(|h|^3\\) 以下に抑えられる残りの項",
+        "unit": "\\(f\\) と同じ"
+      }
+    ],
+    "derivation": "テイラーの定理。定数項・1次項・2次項を残し、残差を3次のオーダーで評価する。",
+    "example": "\\[\\begin{aligned}e^{0.1}&\\simeq1+0.1+\\frac{0.1^2}{2}\\\\&=1.105\\end{aligned}\\]\n真値は約1.10517、絶対誤差は約0.00017です。",
+    "misuse": "離れた点では精度を保証しない。無限級数と有限次数の近似を区別。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "展開点aでの2次テイラー近似は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "3次の残差評価に必要な滑らかさは？",
+        "answer": "展開点の近くで3階微分が連続であることは十分条件です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "指数関数（実線）と2次近似（破線）。0付近では重なり、離れると差が広がる。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"指数関数（実線）と2次近似（破線）。0付近では重なり、離れると差が広がる。\"><line x1=\"58\" y1=\"177\" x2=\"374\" y2=\"177\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M366.87 180.62 L374 177 L366.87 173.38\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><line x1=\"58\" y1=\"177\" x2=\"58\" y2=\"26\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M61.62 33.13 L58 26 L54.38 33.13\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><text x=\"380\" y=\"211\" text-anchor=\"end\" style=\"font-size:14px\">h</text><text x=\"10\" y=\"18\" text-anchor=\"start\" style=\"font-size:14px\">関数値</text><line x1=\"58\" y1=\"174\" x2=\"58\" y2=\"181\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"58\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">0</text><line x1=\"211.5\" y1=\"174\" x2=\"211.5\" y2=\"181\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"211.5\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">0.6</text><line x1=\"365\" y1=\"174\" x2=\"365\" y2=\"181\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"365\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">1.2</text><line x1=\"54\" y1=\"137.83\" x2=\"62\" y2=\"137.83\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"142.83\" text-anchor=\"end\" style=\"font-size:13px\">1</text><line x1=\"54\" y1=\"98.67\" x2=\"62\" y2=\"98.67\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"103.67\" text-anchor=\"end\" style=\"font-size:13px\">2</text><line x1=\"54\" y1=\"59.5\" x2=\"62\" y2=\"59.5\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"64.5\" text-anchor=\"end\" style=\"font-size:13px\">3</text><path d=\"M58 137.83 L61.84 137.24 L65.67 136.64 L69.51 136.03 L73.35 135.41 L77.19 134.78 L81.03 134.14 L84.86 133.5 L88.7 132.84 L92.54 132.17 L96.38 131.49 L100.21 130.81 L104.05 130.11 L107.89 129.4 L111.73 128.68 L115.56 127.95 L119.4 127.21 L123.24 126.46 L127.07 125.69 L130.91 124.92 L134.75 124.13 L138.59 123.33 L142.42 122.52 L146.26 121.7 L150.1 120.86 L153.94 120.01 L157.78 119.15 L161.61 118.28 L165.45 117.39 L169.29 116.49 L173.13 115.57 L176.96 114.65 L180.8 113.7 L184.64 112.75 L188.48 111.78 L192.31 110.79 L196.15 109.79 L199.99 108.77 L203.83 107.74 L207.66 106.7 L211.5 105.63 L215.34 104.56 L219.18 103.46 L223.01 102.35 L226.85 101.22 L230.69 100.08 L234.52 98.91 L238.36 97.73 L242.2 96.53 L246.04 95.32 L249.88 94.08 L253.71 92.83 L257.55 91.56 L261.39 90.27 L265.22 88.96 L269.06 87.63 L272.9 86.28 L276.74 84.9 L280.57 83.51 L284.41 82.1 L288.25 80.67 L292.09 79.21 L295.93 77.73 L299.76 76.23 L303.6 74.71 L307.44 73.16 L311.28 71.59 L315.11 70 L318.95 68.38 L322.79 66.74 L326.63 65.08 L330.46 63.38 L334.3 61.67 L338.14 59.92 L341.97 58.15 L345.81 56.36 L349.65 54.53 L353.49 52.68 L357.32 50.81 L361.16 48.9 L365 46.96\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2.2\" stroke-linejoin=\"round\" /><path d=\"M58 137.83 L61.84 137.24 L65.67 136.64 L69.51 136.03 L73.35 135.41 L77.19 134.79 L81.03 134.15 L84.86 133.5 L88.7 132.85 L92.54 132.19 L96.38 131.52 L100.21 130.84 L104.05 130.15 L107.89 129.45 L111.73 128.74 L115.56 128.03 L119.4 127.31 L123.24 126.57 L127.07 125.83 L130.91 125.08 L134.75 124.32 L138.59 123.55 L142.42 122.78 L146.26 121.99 L150.1 121.2 L153.94 120.39 L157.78 119.58 L161.61 118.76 L165.45 117.93 L169.29 117.09 L173.13 116.24 L176.96 115.39 L180.8 114.52 L184.64 113.65 L188.48 112.76 L192.31 111.87 L196.15 110.97 L199.99 110.06 L203.83 109.15 L207.66 108.22 L211.5 107.28 L215.34 106.34 L219.18 105.39 L223.01 104.42 L226.85 103.45 L230.69 102.47 L234.52 101.48 L238.36 100.49 L242.2 99.48 L246.04 98.47 L249.88 97.44 L253.71 96.41 L257.55 95.37 L261.39 94.32 L265.22 93.26 L269.06 92.19 L272.9 91.12 L276.74 90.03 L280.57 88.94 L284.41 87.83 L288.25 86.72 L292.09 85.6 L295.93 84.47 L299.76 83.33 L303.6 82.19 L307.44 81.03 L311.28 79.86 L315.11 78.69 L318.95 77.51 L322.79 76.32 L326.63 75.12 L330.46 73.91 L334.3 72.69 L338.14 71.46 L341.97 70.23 L345.81 68.99 L349.65 67.73 L353.49 66.47 L357.32 65.2 L361.16 63.92 L365 62.63\" stroke=\"#a4521c\" fill=\"none\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"85\" y1=\"16\" x2=\"109\" y2=\"16\" stroke=\"#195f99\" stroke-width=\"1.6\" /><text x=\"115\" y=\"20\" text-anchor=\"start\" style=\"font-size:13px\">eʰ</text><line x1=\"180\" y1=\"16\" x2=\"204\" y2=\"16\" stroke=\"#a4521c\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"210\" y=\"20\" text-anchor=\"start\" style=\"font-size:13px\">2次近似</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "MATH-BINOM-01",
+    "category": "MATH",
+    "level": "guided",
+    "title": "二項近似（1次）",
+    "equation": "(1+\\varepsilon)^\\alpha\\simeq1+\\alpha\\varepsilon",
+    "meaning": "基準値からの相対変化が小さいべき乗を一次式で扱う。",
+    "conditions": "固定された実数 \\(\\alpha\\)、\\(1+\\varepsilon>0,\\ |\\varepsilon|\\ll1\\)。\\(\\varepsilon\\) は無次元。",
+    "units": [
+      {
+        "symbol": "\\(\\varepsilon\\)",
+        "meaning": "基準値からの小さな相対変化",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(\\alpha\\)",
+        "meaning": "一定の指数",
+        "unit": "なし"
+      }
+    ],
+    "derivation": "関数 \\(f(\\varepsilon)=(1+\\varepsilon)^\\alpha\\) は \\(\\varepsilon=0\\) で値が1、微分係数が \\(\\alpha\\) です。グラフを接線で近似するとこの式になります。",
+    "example": "\\[\\begin{aligned}(1.02)^2&\\simeq1+2\\times0.02\\\\&=1.04\\end{aligned}\\]\n正確な値は1.0404です。",
+    "misuse": "\\(|\\varepsilon|\\) が小さい場合の近似です。正確な等式ではありません。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "小さな相対変化に対する二項近似は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "近似の変数の次元と大きさの条件は？",
+        "answer": "相対変化 \\(\\varepsilon\\) は無次元で、\\(|\\varepsilon|\\ll1\\) であること。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "\\(\\alpha=2\\) の場合。\\(\\varepsilon=0\\) での接線（破線）を使って、元の曲線（実線）を近似する。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"α = 2 の場合。ε = 0 での接線（破線）を使って、元の曲線（実線）を近似する。\"><line x1=\"58\" y1=\"177\" x2=\"374\" y2=\"177\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M366.87 180.62 L374 177 L366.87 173.38\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><line x1=\"180.8\" y1=\"177\" x2=\"180.8\" y2=\"26\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M184.42 33.13 L180.8 26 L177.18 33.13\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><text x=\"380\" y=\"211\" text-anchor=\"end\" style=\"font-size:14px\">ε</text><text x=\"10\" y=\"18\" text-anchor=\"start\" style=\"font-size:14px\">関数値</text><line x1=\"58\" y1=\"174\" x2=\"58\" y2=\"181\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"58\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">−0.4</text><line x1=\"180.8\" y1=\"174\" x2=\"180.8\" y2=\"181\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"180.8\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">0</text><line x1=\"365\" y1=\"174\" x2=\"365\" y2=\"181\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"365\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">0.6</text><line x1=\"176.8\" y1=\"126.64\" x2=\"184.8\" y2=\"126.64\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"172\" y=\"131.64\" text-anchor=\"end\" style=\"font-size:13px\">1</text><line x1=\"176.8\" y1=\"76.29\" x2=\"184.8\" y2=\"76.29\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"172\" y=\"81.29\" text-anchor=\"end\" style=\"font-size:13px\">2</text><circle cx=\"180.8\" cy=\"126.64\" r=\"3\" fill=\"#195f99\"/><path d=\"M58 158.87 L61.84 158.11 L65.68 157.33 L69.51 156.53 L73.35 155.72 L77.19 154.9 L81.03 154.06 L84.86 153.2 L88.7 152.32 L92.54 151.44 L96.38 150.53 L100.21 149.61 L104.05 148.67 L107.89 147.72 L111.72 146.75 L115.56 145.77 L119.4 144.77 L123.24 143.76 L127.08 142.73 L130.91 141.68 L134.75 140.62 L138.59 139.54 L142.43 138.45 L146.26 137.34 L150.1 136.21 L153.94 135.07 L157.78 133.91 L161.61 132.74 L165.45 131.55 L169.29 130.35 L173.13 129.13 L176.96 127.89 L180.8 126.64 L184.64 125.38 L188.47 124.09 L192.31 122.8 L196.15 121.48 L199.99 120.15 L203.82 118.81 L207.66 117.44 L211.5 116.07 L215.34 114.68 L219.18 113.27 L223.01 111.84 L226.85 110.4 L230.69 108.95 L234.52 107.48 L238.36 105.99 L242.2 104.49 L246.04 102.97 L249.88 101.43 L253.71 99.88 L257.55 98.32 L261.39 96.74 L265.23 95.14 L269.06 93.53 L272.9 91.9 L276.74 90.25 L280.57 88.59 L284.41 86.92 L288.25 85.22 L292.09 83.52 L295.93 81.79 L299.76 80.05 L303.6 78.3 L307.44 76.53 L311.27 74.74 L315.11 72.94 L318.95 71.12 L322.79 69.29 L326.63 67.44 L330.46 65.58 L334.3 63.7 L338.14 61.8 L341.98 59.89 L345.81 57.96 L349.65 56.02 L353.49 54.06 L357.32 52.08 L361.16 50.09 L365 48.09\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2.2\" stroke-linejoin=\"round\" /><path d=\"M58 166.93 L61.84 165.67 L65.68 164.41 L69.51 163.15 L73.35 161.89 L77.19 160.63 L81.03 159.38 L84.86 158.12 L88.7 156.86 L92.54 155.6 L96.38 154.34 L100.21 153.08 L104.05 151.82 L107.89 150.56 L111.72 149.3 L115.56 148.04 L119.4 146.79 L123.24 145.53 L127.08 144.27 L130.91 143.01 L134.75 141.75 L138.59 140.49 L142.43 139.23 L146.26 137.97 L150.1 136.71 L153.94 135.46 L157.78 134.2 L161.61 132.94 L165.45 131.68 L169.29 130.42 L173.13 129.16 L176.96 127.9 L180.8 126.64 L184.64 125.38 L188.47 124.13 L192.31 122.87 L196.15 121.61 L199.99 120.35 L203.82 119.09 L207.66 117.83 L211.5 116.57 L215.34 115.31 L219.18 114.05 L223.01 112.79 L226.85 111.54 L230.69 110.28 L234.52 109.02 L238.36 107.76 L242.2 106.5 L246.04 105.24 L249.88 103.98 L253.71 102.72 L257.55 101.46 L261.39 100.21 L265.23 98.95 L269.06 97.69 L272.9 96.43 L276.74 95.17 L280.57 93.91 L284.41 92.65 L288.25 91.39 L292.09 90.13 L295.93 88.88 L299.76 87.62 L303.6 86.36 L307.44 85.1 L311.27 83.84 L315.11 82.58 L318.95 81.32 L322.79 80.06 L326.63 78.8 L330.46 77.54 L334.3 76.29 L338.14 75.03 L341.98 73.77 L345.81 72.51 L349.65 71.25 L353.49 69.99 L357.32 68.73 L361.16 67.47 L365 66.21\" stroke=\"#a4521c\" fill=\"none\" stroke-width=\"2.2\" stroke-linejoin=\"round\" stroke-dasharray=\"5 4\"/><line x1=\"85\" y1=\"16\" x2=\"109\" y2=\"16\" stroke=\"#195f99\" stroke-width=\"1.6\" /><text x=\"115\" y=\"20\" text-anchor=\"start\" style=\"font-size:13px\">(1+ε)²</text><line x1=\"214\" y1=\"16\" x2=\"238\" y2=\"16\" stroke=\"#a4521c\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"244\" y=\"20\" text-anchor=\"start\" style=\"font-size:13px\">接線</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "MATH-SMALL-01",
+    "category": "MATH",
+    "level": "guided",
+    "title": "小角近似",
+    "equation": "\\begin{gathered}\\sin\\theta\\simeq\\theta\\\\\\cos\\theta\\simeq1-\\frac{\\theta^2}{2}\\\\\\tan\\theta\\simeq\\theta\\end{gathered}",
+    "meaning": "小さい角度に対する三角関数の近似。",
+    "conditions": "\\(\\theta\\) はラジアンで表し、絶対値が1より十分小さい場合に使います。",
+    "units": [
+      {
+        "symbol": "\\(\\theta\\)",
+        "meaning": "角度",
+        "unit": "rad"
+      },
+      {
+        "symbol": "\\(\\sin\\theta,\\cos\\theta,\\tan\\theta\\)",
+        "meaning": "三角関数の値",
+        "unit": "なし"
+      }
+    ],
+    "derivation": "単位円から \\(\\theta\\) が0に近づくとき、\\(\\sin\\theta/\\theta\\) と \\(\\tan\\theta/\\theta\\) は1に近づきます。\\(\\cos\\theta\\) は半角の公式から近似できます。\n\\[\\begin{aligned}\\cos\\theta&=1-2\\sin^2\\frac{\\theta}{2}\\\\&\\simeq1-\\frac{\\theta^2}{2}\\end{aligned}\\]",
+    "example": "\\(\\theta=0.10\\,\\mathrm{rad}\\) のとき、\n\\[\\sin\\theta\\simeq0.10\\]\n\\[\\cos\\theta\\simeq1-\\frac{0.10^2}{2}=0.995\\]\n正確な値に近い値が得られます。",
+    "misuse": "角度を度で表した数値をそのまま代入しないようにします。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "角度が十分小さいときのsin、cos、tanの近似式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "小角近似で必ず使う角度単位は？",
+        "answer": "ラジアン（rad）です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "meaning",
+        "caption": "半径1の円で、弧長は \\(\\theta\\)（ラジアン）。\\(\\sin\\theta\\) は縦の成分、\\(\\tan\\theta\\) は接線上の長さ。角度を小さくすると3つの長さが近づく。角度は見やすく拡大。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"半径1の円で、弧長はθ（rad）。sin θ は縦の成分、tan θ は接線上の長さ。角度を小さくすると3つの長さが近づく。角度は見やすく拡大。\"><line x1=\"60\" y1=\"175\" x2=\"320\" y2=\"175\" stroke=\"#74818a\" stroke-width=\"2\" /><path d=\"M312.87 178.62 L320 175 L312.87 171.38\" stroke=\"#74818a\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><line x1=\"60\" y1=\"175\" x2=\"60\" y2=\"15\" stroke=\"#74818a\" stroke-width=\"2\" /><path d=\"M63.62 22.13 L60 15 L56.38 22.13\" stroke=\"#74818a\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><path d=\"M210 175 A150 150 0 0 0 60 25\" stroke=\"#74818a\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><line x1=\"60\" y1=\"175\" x2=\"193.05\" y2=\"105.73\" stroke=\"#195f99\" stroke-width=\"1.6\" /><line x1=\"193.05\" y1=\"105.73\" x2=\"193.05\" y2=\"175\" stroke=\"#a4521c\" stroke-width=\"1.6\" /><line x1=\"210\" y1=\"175\" x2=\"210\" y2=\"96.91\" stroke=\"#a4521c\" stroke-width=\"1.6\" /><line x1=\"193.05\" y1=\"105.73\" x2=\"210\" y2=\"96.91\" stroke=\"#195f99\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><path d=\"M99 175 A39 39 0 0 0 94.59 156.99\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><path d=\"M210 175 A150 150 0 0 0 193.05 105.73\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><text x=\"107\" y=\"163\" text-anchor=\"middle\" style=\"font-size:16px\">θ</text><text x=\"132\" y=\"117\" text-anchor=\"middle\" style=\"font-size:16px\">1</text><text x=\"187\" y=\"139\" text-anchor=\"end\" style=\"font-size:14px\">sin θ</text><text x=\"225\" y=\"139\" text-anchor=\"start\" style=\"font-size:14px\">tan θ</text><line x1=\"204\" y1=\"112\" x2=\"260\" y2=\"80\" stroke=\"#74818a\" stroke-width=\"1.6\" /><text x=\"265\" y=\"76\" text-anchor=\"start\" style=\"font-size:14px\">弧長 θ</text><text x=\"52\" y=\"194\" text-anchor=\"middle\" style=\"font-size:16px\">O</text><text x=\"210\" y=\"195\" text-anchor=\"middle\" style=\"font-size:16px\">1</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "MATH-PARTIAL-01",
+    "category": "MATH",
+    "level": "advanced",
+    "title": "偏微分",
+    "equation": "\\begin{aligned}f_x(x,y)&=\\left(\\frac{\\partial f}{\\partial x}\\right)_y\\\\&=\\lim_{h\\to0}\\frac{f(x+h,y)-f(x,y)}h\\end{aligned}",
+    "meaning": "多変数関数で一つの独立変数だけを変えた瞬間変化率。",
+    "conditions": "他の独立変数を固定し、対象の偏微分が存在する。",
+    "units": [
+      {
+        "symbol": "\\(f(x,y)\\)",
+        "meaning": "2つの変数の関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(x,y\\)",
+        "meaning": "独立変数",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "\\(x\\) の微小な変化",
+        "unit": "\\(x\\) と同じ"
+      },
+      {
+        "symbol": "\\(f_x\\)",
+        "meaning": "\\(y\\) を固定した \\(x\\) による偏微分",
+        "unit": "\\(f\\) の単位 ÷ \\(x\\) の単位"
+      }
+    ],
+    "derivation": "固定した変数を定数として通常の微分を行う。",
+    "example": "\\(V=xy^2\\)、\\(x=2\\,\\mathrm m\\)、\\(y=3\\,\\mathrm m\\) のとき、\n\\[V_x=y^2=9\\,\\mathrm{m^2}\\]\n\\[V_y=2xy=12\\,\\mathrm{m^2}\\]",
+    "misuse": "\\(y\\) も同時に変わるときの変化率とは異なります。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "yを固定したx偏微分の定義は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "偏微分で固定するものは？",
+        "answer": "x で偏微分するときは、もう一方の独立変数 y を固定します。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "\\(V=xy^2\\) の直方体。\\(y\\) を固定して \\(x\\) だけを変えると、断面積 \\(y^2\\) が体積の変化率になる。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"V = xy² の直方体。y を固定して x だけを変えると、断面積 y² が体積の変化率になる。\"><path d=\"M65 166L242 166L310 113L133 113Z\" stroke=\"#293941\" fill=\"#e4edf3\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><path d=\"M65 166V68L133 15V113\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><path d=\"M65 68H242L310 15H133\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><path d=\"M242 68V166L310 113V15Z\" stroke=\"#195f99\" fill=\"#e4edf3\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><path d=\"M65 68H242M133 113H310\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.7\" stroke-linejoin=\"round\" /><line x1=\"65\" y1=\"193\" x2=\"242\" y2=\"193\" stroke=\"#a4521c\" stroke-width=\"2\" /><path d=\"M234.87 196.62 L242 193 L234.87 189.38\" stroke=\"#a4521c\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><text x=\"154\" y=\"214\" text-anchor=\"middle\" style=\"font-size:16px\">x = 2 m</text><text x=\"46\" y=\"118\" text-anchor=\"end\" style=\"font-size:16px\">y</text><text x=\"286\" y=\"152\" text-anchor=\"middle\" style=\"font-size:16px\">y</text><text x=\"276\" y=\"60\" text-anchor=\"middle\" style=\"font-size:16px\">y²</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "MATH-TOTAL-01",
+    "category": "MATH",
+    "level": "advanced",
+    "title": "全微分・一次変化",
+    "equation": "\\begin{gathered}df=f_x\\,dx+f_y\\,dy\\\\\\Delta f\\simeq f_x\\Delta x+f_y\\Delta y\\end{gathered}",
+    "meaning": "独立な複数の変数の微小変化を足し合わせた一次変化。",
+    "conditions": "展開点で全微分可能。有限差分への適用は各変化が十分小さい場合。",
+    "units": [
+      {
+        "symbol": "\\(f(x,y)\\)",
+        "meaning": "2変数の関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(x,y\\)",
+        "meaning": "独立変数",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(f_x,f_y\\)",
+        "meaning": "それぞれの偏微分",
+        "unit": "\\(f\\) の単位 ÷ 各変数の単位"
+      },
+      {
+        "symbol": "\\(dx,dy\\)",
+        "meaning": "各変数の微分",
+        "unit": "各変数と同じ"
+      },
+      {
+        "symbol": "\\(df\\)",
+        "meaning": "全微分",
+        "unit": "\\(f\\) と同じ"
+      },
+      {
+        "symbol": "\\(\\Delta x,\\Delta y,\\Delta f\\)",
+        "meaning": "有限の変化量",
+        "unit": "各量と同じ"
+      }
+    ],
+    "derivation": "多変数関数の一次近似。偏微分は残りの独立変数を固定して評価する。",
+    "example": "\\(A=xy\\)、\\(x=2\\,\\mathrm m\\)、\\(y=3\\,\\mathrm m\\)、\\(\\Delta x=\\Delta y=0.01\\,\\mathrm m\\) のとき、\n\\[\\begin{aligned}\\Delta A&\\simeq3\\times0.01+2\\times0.01\\\\&=0.05\\,\\mathrm{m^2}\\end{aligned}\\]\n正確な変化量は \\(0.0501\\,\\mathrm{m^2}\\) です。",
+    "misuse": "有限変化で交差項を無視できるか確認する。独立変数が拘束されるときは拘束式も用いる。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "2変数関数の全微分は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "全微分を有限差分に使う条件は？",
+        "answer": "展開点で全微分可能で、各変化量が十分小さく、高次の項を無視できること。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "長方形の辺を \\(\\Delta x\\)、\\(\\Delta y\\) だけ増やす。2本の帯が一次変化、隅の小長方形が積 \\(\\Delta x\\Delta y\\)（増分は拡大して表示）。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 265\" role=\"img\" aria-label=\"長方形の面積と辺の微小変化\"><rect x=\"82\" y=\"45\" width=\"120\" height=\"180\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"1.2\"/><rect x=\"202\" y=\"45\" width=\"34\" height=\"180\" fill=\"#f7e8d8\" stroke=\"#293941\" stroke-width=\"1.2\"/><rect x=\"82\" y=\"11\" width=\"120\" height=\"34\" fill=\"#f7e8d8\" stroke=\"#293941\" stroke-width=\"1.2\"/><rect x=\"202\" y=\"11\" width=\"34\" height=\"34\" fill=\"#d8e3ec\" stroke=\"#293941\" stroke-width=\"1.2\"/><text x=\"142\" y=\"140\" text-anchor=\"middle\" style=\"font-size:16px\">xy</text><text x=\"142\" y=\"33\" text-anchor=\"middle\" style=\"font-size:14px\">x Δy</text><text x=\"219\" y=\"140\" text-anchor=\"middle\" style=\"font-size:12px\">y Δx</text><line x1=\"236\" y1=\"28\" x2=\"272\" y2=\"28\" stroke=\"#74818a\" stroke-width=\"1.6\"/><text x=\"278\" y=\"33\" text-anchor=\"start\" style=\"font-size:14px\">ΔxΔy</text><text x=\"142\" y=\"249\" text-anchor=\"middle\" style=\"font-size:16px\">x = 2 m</text><text x=\"219\" y=\"249\" text-anchor=\"middle\" style=\"font-size:16px\">Δx</text><text x=\"70\" y=\"139\" text-anchor=\"end\" style=\"font-size:16px\">3 m</text><text x=\"70\" y=\"33\" text-anchor=\"end\" style=\"font-size:16px\">Δy</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "MATH-ERR-01",
+    "category": "MATH",
+    "level": "advanced",
+    "title": "誤差・標準不確かさの伝播",
+    "equation": "u_f^2\\approx\\sum_i\\left(\\frac{\\partial f}{\\partial x_i}\\right)^2u_i^2",
+    "meaning": "入力の標準不確かさから出力の標準不確かさを一次近似する。",
+    "conditions": "入力の共分散が零で、一次近似が妥当。相関がある場合は共分散項が必要。",
+    "units": [
+      {
+        "symbol": "\\(f\\)",
+        "meaning": "複数の入力から計算する量",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(x_i\\)",
+        "meaning": "\\(i\\) 番目の入力",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(u_i\\)",
+        "meaning": "入力 \\(x_i\\) の標準不確かさ",
+        "unit": "\\(x_i\\) と同じ"
+      },
+      {
+        "symbol": "\\(u_f\\)",
+        "meaning": "出力の標準不確かさ",
+        "unit": "\\(f\\) と同じ"
+      },
+      {
+        "symbol": "\\(\\sum_i\\)",
+        "meaning": "全入力についての和",
+        "unit": "—"
+      }
+    ],
+    "derivation": "一次変化の分散を取ると、無相関の場合に分散の和になる。",
+    "example": "\\(L=x+y\\)、\\(u_x=0.03\\,\\mathrm m\\)、\\(u_y=0.04\\,\\mathrm m\\) で入力が無相関なら、\n\\[\\begin{aligned}u_L&=\\sqrt{0.03^2+0.04^2}\\\\&=0.05\\,\\mathrm m\\end{aligned}\\]",
+    "misuse": "最大誤差の上限と標準不確かさを混同しない。絶対誤差の最大値なら条件次第で和を用いる。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "無相関な入力の標準不確かさの一次伝播式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "二乗和が成立するために必要な相関の条件は？",
+        "answer": "各入力の誤差が互いに無相関で、共分散による交差項が0であること。"
+      }
+    ],
+    "figureOmissionReason": "無相関な標準不確かさの二乗和が中心。誤差の範囲や幾何的方向と混同させないため、現行例では数式と数値を使用。"
+  },
+  {
+    "id": "MATH-NONDIM-01",
+    "category": "MATH",
+    "level": "guided",
+    "title": "無次元化",
+    "equation": "\\begin{gathered}X=\\frac{x}{L},\\quad \\tau=\\frac{t}{T}\\\\x=LX,\\quad t=T\\tau\\end{gathered}",
+    "meaning": "長さや時間を基準となる量で割ることで、装置の大きさによらない比を使って運動を表します。",
+    "conditions": "\\(L,T\\) は正の定数で、位置・時間と同じ単位を持ちます。",
+    "units": [
+      {
+        "symbol": "\\(x\\)",
+        "meaning": "位置",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(L\\)",
+        "meaning": "基準となる長さ",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "時間",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "基準となる時間",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(X,\\tau\\)",
+        "meaning": "無次元の位置・時間",
+        "unit": "なし"
+      }
+    ],
+    "derivation": "単位を持つ量同士の比で次元が相殺される。逆変換で元の量を復元する。",
+    "example": "\\(L=0.20\\,\\mathrm m\\)、\\(T=1.20\\,\\mathrm s\\)、\\(x=0.10\\,\\mathrm m\\)、\\(t=0.30\\,\\mathrm s\\) のとき、\n\\[X=\\frac{0.10}{0.20}=0.50\\]\n\\[\\tau=\\frac{0.30}{1.20}=0.25\\]",
+    "misuse": "数値を単にSI単位に直す操作ではない。基準量を途中で変えない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "長さと時間の無次元変数の定義は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "代表尺度の次元と符号の条件は？",
+        "answer": "代表尺度 L、T はそれぞれ長さ、時間と同じ次元を持つ正の量です。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "同じ位置と時刻を、基準の長さ \\(L\\)・時間 \\(T\\) で割って表示する。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 205\" role=\"img\" aria-label=\"同じ位置と時刻を、基準の長さL・時間Tで割って表示する。\"><text x=\"15\" y=\"19\" text-anchor=\"start\" style=\"font-size:16px\">位置</text><line x1=\"50\" y1=\"60\" x2=\"365\" y2=\"60\" stroke=\"#293941\" stroke-width=\"2\" /><path d=\"M357.87 63.62 L365 60 L357.87 56.38\" stroke=\"#293941\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><line x1=\"50\" y1=\"51\" x2=\"50\" y2=\"69\" stroke=\"#293941\" stroke-width=\"1.6\" /><line x1=\"200\" y1=\"51\" x2=\"200\" y2=\"69\" stroke=\"#293941\" stroke-width=\"1.6\" /><line x1=\"350\" y1=\"51\" x2=\"350\" y2=\"69\" stroke=\"#293941\" stroke-width=\"1.6\" /><circle cx=\"200\" cy=\"60\" r=\"3\" fill=\"#195f99\"/><text x=\"50\" y=\"45\" text-anchor=\"middle\" style=\"font-size:16px\">0</text><text x=\"200\" y=\"45\" text-anchor=\"middle\" style=\"font-size:16px\">0.10 m</text><text x=\"350\" y=\"45\" text-anchor=\"middle\" style=\"font-size:16px\">0.20 m</text><text x=\"50\" y=\"85\" text-anchor=\"middle\" style=\"font-size:16px\">0</text><text x=\"200\" y=\"85\" text-anchor=\"middle\" style=\"font-size:16px\">0.50</text><text x=\"350\" y=\"85\" text-anchor=\"middle\" style=\"font-size:16px\">1</text><text x=\"15\" y=\"116\" text-anchor=\"start\" style=\"font-size:16px\">時間</text><line x1=\"50\" y1=\"155\" x2=\"365\" y2=\"155\" stroke=\"#293941\" stroke-width=\"2\" /><path d=\"M357.87 158.62 L365 155 L357.87 151.38\" stroke=\"#293941\" fill=\"none\" stroke-width=\"2\" stroke-linejoin=\"round\" /><line x1=\"50\" y1=\"146\" x2=\"50\" y2=\"164\" stroke=\"#293941\" stroke-width=\"1.6\" /><line x1=\"125\" y1=\"146\" x2=\"125\" y2=\"164\" stroke=\"#293941\" stroke-width=\"1.6\" /><line x1=\"350\" y1=\"146\" x2=\"350\" y2=\"164\" stroke=\"#293941\" stroke-width=\"1.6\" /><circle cx=\"125\" cy=\"155\" r=\"3\" fill=\"#195f99\"/><text x=\"50\" y=\"140\" text-anchor=\"middle\" style=\"font-size:16px\">0</text><text x=\"125\" y=\"140\" text-anchor=\"middle\" style=\"font-size:16px\">0.30 s</text><text x=\"350\" y=\"140\" text-anchor=\"middle\" style=\"font-size:16px\">1.20 s</text><text x=\"50\" y=\"181\" text-anchor=\"middle\" style=\"font-size:16px\">0</text><text x=\"125\" y=\"181\" text-anchor=\"middle\" style=\"font-size:16px\">0.25</text><text x=\"350\" y=\"181\" text-anchor=\"middle\" style=\"font-size:16px\">1</text></svg>"
+      }
+    ]
+  },
+  {
+    "id": "MATH-GRAPH-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "グラフの傾きと符号付き面積",
+    "equation": "\\begin{gathered}\\text{傾き}=\\frac{dy}{dx}\\\\\\text{符号付き面積}=\\int_a^b y(x)\\,dx\\end{gathered}",
+    "meaning": "グラフの傾きは変化率、面積は積み上げ量を表す。",
+    "conditions": "接線の傾きは微分可能な点で定義。面積には横軸より下の負の領域も含める。",
+    "units": [
+      {
+        "symbol": "\\(x,y\\)",
+        "meaning": "横軸・縦軸の量",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(a,b\\)",
+        "meaning": "横軸上の区間の端",
+        "unit": "\\(x\\) と同じ"
+      },
+      {
+        "symbol": "\\(\\frac{dy}{dx}\\)",
+        "meaning": "傾き",
+        "unit": "縦軸の単位 ÷ 横軸の単位"
+      },
+      {
+        "symbol": "\\(\\int_a^b y(x)\\,dx\\)",
+        "meaning": "符号付き面積",
+        "unit": "縦軸の単位 × 横軸の単位"
+      }
+    ],
+    "derivation": "曲線の接線の傾きは微分係数です。横軸とグラフで囲まれた面積は積分で計算できます。",
+    "example": "速度が \\(2\\,\\mathrm{m/s}\\) で3秒続き、その後 \\(-1\\,\\mathrm{m/s}\\) で2秒続くとき、変位は\n\\[2\\times3+(-1)\\times2=4\\,\\mathrm m\\]\n道のりは\n\\[2\\times3+1\\times2=8\\,\\mathrm m\\]",
+    "misuse": "曲線の接線と原点からの傾きを混同しない。面積の符号と軸の単位を確認する。",
+    "relatedProblemIds": [
+      "SHM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "グラフの接線の傾きと符号付き面積の式は？"
+      },
+      {
+        "type": "meaning",
+        "prompt": "速度-時間グラフの符号付き面積は何を表す？",
+        "answer": "変位です。時間軸より上の面積を正、下の面積を負として加えます。"
+      }
+    ],
+    "figures": [
+      {
+        "place": "example",
+        "caption": "速度–時刻グラフ。横軸より上の面積は正、下の面積は負。変位は面積の符号付きの和。",
+        "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"速度–時刻グラフ。横軸より上の面積は正、下の面積は負。変位は面積の符号付きの和。\"><line x1=\"58\" y1=\"126.38\" x2=\"374\" y2=\"126.38\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M366.87 130.01 L374 126.38 L366.87 122.76\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><line x1=\"58\" y1=\"177\" x2=\"58\" y2=\"26\" stroke=\"#293941\" stroke-width=\"1.4\" /><path d=\"M61.62 33.13 L58 26 L54.38 33.13\" stroke=\"#293941\" fill=\"none\" stroke-width=\"1.4\" stroke-linejoin=\"round\" /><text x=\"380\" y=\"211\" text-anchor=\"end\" style=\"font-size:14px\">t [s]</text><text x=\"10\" y=\"18\" text-anchor=\"start\" style=\"font-size:14px\">v [m/s]</text><line x1=\"58\" y1=\"123.38\" x2=\"58\" y2=\"130.38\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"58\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">0</text><line x1=\"231.77\" y1=\"123.38\" x2=\"231.77\" y2=\"130.38\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"231.77\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">3</text><line x1=\"347.62\" y1=\"123.38\" x2=\"347.62\" y2=\"130.38\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"347.62\" y=\"195\" text-anchor=\"middle\" style=\"font-size:13px\">5</text><line x1=\"54\" y1=\"162.54\" x2=\"62\" y2=\"162.54\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"167.54\" text-anchor=\"end\" style=\"font-size:13px\">−1</text><line x1=\"54\" y1=\"54.08\" x2=\"62\" y2=\"54.08\" stroke=\"#293941\" stroke-width=\"1.6\" /><text x=\"50\" y=\"59.08\" text-anchor=\"end\" style=\"font-size:13px\">2</text><rect x=\"58\" y=\"54.08\" width=\"173.77\" height=\"72.31\" fill=\"#e4edf3\" stroke=\"#195f99\" stroke-width=\"1.2\"/><rect x=\"231.77\" y=\"126.38\" width=\"115.85\" height=\"36.15\" fill=\"#f7e8d8\" stroke=\"#a4521c\" stroke-width=\"1.2\"/><line x1=\"231.77\" y1=\"54.08\" x2=\"231.77\" y2=\"162.54\" stroke=\"#74818a\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><text x=\"144.89\" y=\"90.23\" text-anchor=\"middle\" style=\"font-size:16px\">＋6 m</text><text x=\"289.7\" y=\"150.27\" text-anchor=\"middle\" style=\"font-size:14px\">−2 m</text><line x1=\"231.77\" y1=\"131.38\" x2=\"231.77\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"347.62\" y1=\"131.38\" x2=\"347.62\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"58\" y1=\"177\" x2=\"365\" y2=\"177\" stroke=\"#aab4bd\" stroke-width=\"1\"/></svg>"
+      }
+    ]
+  }
+]

@@ -1,3 +1,4 @@
+import {loadProblems,loadFormulas} from '../src/content.mjs';
 import {checkResistorContacts} from './resistor-contacts-browser.mjs';
 import {checkImmersedCart} from './immersed-cart-browser.mjs';
 import {test,expect} from '@playwright/test';
@@ -5,8 +6,8 @@ import {readFileSync,existsSync} from 'node:fs';
 // Only these three tests run on ordinary PR/main changes. Exhaustive tests remain daily.
 const enabled=process.env.CI_SCOPE==='smoke';
 const scope=enabled?JSON.parse(readFileSync('.ci-scope.json','utf8')):null;
-const problems=JSON.parse(readFileSync('content/problems.json','utf8')).filter(p=>p.status==='formal');
-const formulas=JSON.parse(readFileSync('content/formulas.json','utf8'));
+const problems=loadProblems().filter(p=>p.status==='formal');
+const formulas=loadFormulas();
 const sample=rows=>rows.length<=2?rows:[rows[0],rows.at(-1)];
 const selected=scope?.selection==='selected';
 const problemTargets=selected?sample(problems.filter(p=>scope.problems.includes(p.id))):problems.slice(0,1);
@@ -266,6 +267,65 @@ test('@merge-smoke affected formula pages and one card per page',async({page})=>
   test.skip(!enabled||!formulaTargets.length,'no affected formula');
   test.setTimeout(90000);
   await page.setViewportSize({width:390,height:844});
+  if(!selected||scope?.shared){
+    const requested=[];
+    const record=req=>{if(/\/formula-(?:details\/|cards\.json)/.test(req.url()))requested.push(req.url());};
+    page.on('request',record);
+    const f=formulas.find(x=>x.id==='MEC-HOOKE-01')||formulas[0];
+    const expected=[...new Set(formulas.map(x=>x.category))];
+    for(const width of [390,768,1440]){
+      requested.length=0;
+      await page.setViewportSize({width,height:900});await page.goto('/formulas.html');await ready(page);
+      await expect(page.locator('#formula-reference .formula')).toHaveCount(0);
+      await expect(page.locator('main mjx-container')).toHaveCount(0);
+      expect(requested).toEqual([]);
+      expect(await page.locator('[data-formula-unit]').evaluateAll(es=>es.map(e=>e.dataset.formulaUnit))).toEqual(expected);
+      expect(expected.at(-1)).toBe('MATH');
+      await expect(page.locator('[data-formula-unit][open]')).toHaveCount(0);
+      const toc=page.locator('.toc');
+      if(width<768)await toc.locator(':scope > summary').click();
+      const unit=toc.locator('[data-formula-unit="'+f.category+'"]');
+      await unit.locator(':scope > summary').click();
+      await expect(unit.locator('a[href="#'+f.id+'"]')).toBeVisible();
+      await unit.locator(':scope > summary').click();
+      await expect(unit.locator('a[href="#'+f.id+'"]')).toBeHidden();
+      await unit.locator(':scope > summary').click();
+      await unit.locator('a[href="#'+f.id+'"]').click();
+      await expect(page.locator('#'+f.id+' .formula-equation mjx-container').first()).toBeVisible();
+      await expect(page.locator('#formula-reference .formula')).toHaveCount(1);
+      expect(new URL(page.url()).hash).toBe('#'+f.id);
+      expect(requested.filter(u=>u.includes('/formula-details/')).length).toBe(1);
+      await page.emulateMedia({media:'print'});await expect(page.locator('#'+f.id+' .formula-equation')).toBeVisible();await expect(toc).toBeHidden();await page.emulateMedia({media:'screen'});
+      await page.reload();await expect(page.locator('#'+f.id+' .formula-equation mjx-container').first()).toBeVisible();
+      if(width===1440){
+        const second=formulas.find(x=>x.category===f.category&&x.id!==f.id);
+        if(second){
+          await toc.locator('a[href="#'+second.id+'"]').click();
+          await expect(page.locator('#'+second.id+' .formula-equation mjx-container').first()).toBeVisible();
+          await page.goBack();
+          expect(new URL(page.url()).hash).toBe('#'+f.id);
+          await expect(page.locator('#'+f.id+' .formula-equation mjx-container').first()).toBeVisible();
+        }
+      }
+      await page.locator('[data-mode="cards"]').click();
+      await expect(page.locator('#flashcards')).toBeVisible();
+      await page.locator('[data-f-category]').selectOption(f.category);
+      await page.locator('[data-f-level]').selectOption('all');
+      await page.locator('[data-f-reveal]').click();
+      await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
+      await page.locator('[data-f-link]').click();await expect(page.locator('#formula-reference')).toBeVisible();
+      await expect(page.locator('mjx-merror')).toHaveCount(0);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      if(width===1440){
+        const index=readFileSync('dist/formulas.html','utf8'),full=readFileSync('dist/formulas-all.html','utf8');
+        const metrics=await page.evaluate(({index,full})=>[index,full].map(html=>{const d=new DOMParser().parseFromString(html,'text/html');return {nodes:d.querySelectorAll('*').length,formulaArticles:d.querySelectorAll('article.formula').length,mathTokens:(d.querySelector('main').textContent.match(/\\[([]/g)||[]).length};}),{index,full});
+        console.log('FORMULA INDEX METRICS '+JSON.stringify({indexBytes:Buffer.byteLength(index),fullBytes:Buffer.byteLength(full),index:metrics[0],full:metrics[1]}));
+        expect(Buffer.byteLength(index)).toBeLessThan(Buffer.byteLength(full)/4);
+        expect(metrics[0].mathTokens).toBe(0);expect(metrics[1].mathTokens).toBeGreaterThan(0);
+      }
+    }
+    page.off('request',record);
+  }
   const groups=new Map();
   for(const f of formulaTargets){const url=pageFor(f);if(!groups.has(url))groups.set(url,[]);groups.get(url).push(f);}
   for(const [url,rows] of groups){

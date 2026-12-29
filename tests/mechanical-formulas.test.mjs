@@ -1,10 +1,10 @@
+import {loadFormulas,loadProblems} from '../src/content.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {validate} from '../src/schema.mjs';
 import {renderFormulaPage} from '../src/render.mjs';
-const formulas=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url),'utf8'));
-const problems=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url),'utf8'));
+const formulas=loadFormulas();
+const problems=loadProblems();
 const ids=[
   "MEC-RELATIVE-01",
   "MEC-ACCEL-01",
@@ -44,7 +44,7 @@ test('mechanics and oscillation coverage, card scope and stable ids',()=>{
   for(const id of ['MEC-HOOKE-01','SHM-PERIOD-01','SHM-TIME-01','SHM-ENERGY-01',...ids])assert.ok(byId.has(id),id);
   for(const id of ids){const f=byId.get(id);assert.equal(f.category,id.split('-')[0]);assert.equal(f.cards.length,2);assert.ok(f.cards[1].answer?.trim(),id);assert.ok(f.units.every(u=>u.symbol&&u.meaning&&u.unit));assert.ok(f.example.includes('\\['),id);assert.ok(f.figures?.length||f.figureOmissionReason,id);}
   for(const id of ['MEC-VARIABLE-MASS-01','SHM-DAMPED-01','SHM-DRIVEN-01','SHM-COUPLED-01'])assert.equal(byId.get(id).level,'guided');
-  const html=renderFormulaPage(formulas,problems);
+  const html=renderFormulaPage(formulas,problems,{indexPage:true});
   for(const cat of ['mec','shm'])assert.ok(html.includes('href="formulas-'+cat+'.html"'));
 });
 test('independent numerical checks for all thirty added formulas',()=>{

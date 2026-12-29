@@ -12,4 +12,20 @@ for(const file of files){
     if(hash)assert.ok(readFileSync(dest,'utf8').includes('id="'+hash+'"'),file+' -> '+href);
   }
 }
-console.log('PASS: local links and anchors in '+files.length+' pages');
+const landing=readFileSync('dist/formulas.html','utf8');
+const manifest=JSON.parse(readFileSync('dist/manifest.json','utf8'));
+const cards=JSON.parse(readFileSync('dist/formula-cards.json','utf8'));
+assert.deepEqual(cards.map(f=>f.id),manifest.formulas,'card manifest');
+for(const id of manifest.formulas){
+  const path='formula-details/'+id+'.json';
+  assert.ok(landing.includes('id="'+id+'" data-formula-source="'+path+'"'),'missing lazy formula '+id);
+  const fragment=JSON.parse(readFileSync(join('dist',path),'utf8'));
+  assert.ok(fragment.startsWith('<article id="'+id+'" class="formula">'),'bad lazy detail '+id);
+  for(const m of fragment.matchAll(/href="([^"]+)"/g)){
+    const href=m[1];if(/^(https?:|mailto:)/.test(href))continue;
+    const [target,hash]=href.split('#');const dest=resolve('dist',target);
+    assert.ok(existsSync(dest),path+' -> '+href);
+    if(hash)assert.ok(readFileSync(dest,'utf8').includes('id="'+hash+'"'),path+' -> '+href);
+  }
+}
+console.log('PASS: local links and anchors in '+files.length+' pages and '+manifest.formulas.length+' lazy formula fragments');

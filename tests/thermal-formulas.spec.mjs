@@ -1,7 +1,7 @@
+import {loadFormulas} from '../src/content.mjs';
 import {scope,wantsCategory,wantsFormula} from './ci-scope.mjs';
 import {test,expect} from '@playwright/test';
-import {readFileSync} from 'node:fs';
-const formulas=JSON.parse(readFileSync('content/formulas.json','utf8')).filter(f=>f.category==='THM');
+const formulas=loadFormulas().filter(f=>f.category==='THM');
 test('thermal reference, actual equations, figures, cards and print',async({page},info)=>{
   test.skip(!wantsCategory('THM'),'unaffected category');
   test.setTimeout(120000);

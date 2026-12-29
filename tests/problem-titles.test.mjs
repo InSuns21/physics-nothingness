@@ -1,9 +1,9 @@
+import {loadProblems,loadFormulas} from '../src/content.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {isProblemTitle,validate} from '../src/schema.mjs';
-const problems=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url)));
-const formulas=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url)));
+const problems=loadProblems();
+const formulas=loadFormulas();
 
 test('problem title must describe an action followed by the character',()=>{
   for(const title of ['光を遮る時刻だけ記録するおばさん','液滴を消すためにもう一方を冷やすおじさん','反射板を往復させてうなりを測るおじさん','円盤を回すおばさん','球を運ぶおじさん','一定間隔でしか電圧を読まないおじさん'])assert.ok(isProblemTitle(title),title);

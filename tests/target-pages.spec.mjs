@@ -1,8 +1,9 @@
+import {loadProblems,loadFormulas} from '../src/content.mjs';
 import {test,expect} from '@playwright/test';
 import {readFileSync,existsSync,readdirSync} from 'node:fs';
 import {scope,wantsProblem,wantsFormula} from './ci-scope.mjs';
-const problems=JSON.parse(readFileSync('content/problems.json','utf8')).filter(p=>p.status==='formal'&&wantsProblem(p.id));
-const formulas=JSON.parse(readFileSync('content/formulas.json','utf8')).filter(f=>wantsFormula(f.id));
+const problems=loadProblems().filter(p=>p.status==='formal'&&wantsProblem(p.id));
+const formulas=loadFormulas().filter(f=>wantsFormula(f.id));
 const widths=[1280,768,390];
 const ready=async page=>{
   await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
@@ -10,7 +11,7 @@ const ready=async page=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 };
 async function layout(page,width){
-  const sidebar=page.locator('.toc-wrap'),toc=sidebar.locator('details'),main=page.locator('main');
+  const sidebar=page.locator('.toc-wrap'),toc=sidebar.locator('details.toc'),main=page.locator('main');
   if(width>=768){
     await expect(toc).toHaveAttribute('open','');
     const [left,right]=await Promise.all([sidebar.boundingBox(),main.boundingBox()]);
@@ -52,11 +53,11 @@ for(const p of problems)test('target problem '+p.id,async({page},info)=>{
   }
   expect(errors).toEqual([]);
 });
-const pages=readdirSync('dist').filter(p=>/^formulas(?:-[a-z]+)?\.html$/.test(p));
-const allFormulas=JSON.parse(readFileSync('content/formulas.json','utf8'));
+const pages=readdirSync('dist').filter(p=>/^formulas-[a-z]+\.html$/.test(p));
+const allFormulas=loadFormulas();
 const canonicalPage=f=>pages.includes('formulas-'+f.category.toLowerCase()+'.html')?'formulas-'+f.category.toLowerCase()+'.html':'formulas.html';
 for(const url of pages){
-  const category=url==='formulas.html'?null:url.slice(9,-5).toUpperCase();
+  const category=url==='formulas-all.html'?null:url.slice(9,-5).toUpperCase();
   const selected=formulas.filter(f=>!category||f.category===category);
   if(!selected.length)continue;
   test('target formulas '+url,async({page},info)=>{

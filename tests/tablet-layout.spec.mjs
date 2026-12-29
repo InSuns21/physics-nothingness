@@ -12,7 +12,7 @@ for(const url of pages){
     await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
     for(const [width,height] of viewports){
       await page.setViewportSize({width,height});
-      const sidebar=page.locator('.toc-wrap'),toc=sidebar.locator('details'),nav=toc.locator('nav'),main=page.locator('main');
+      const sidebar=page.locator('.toc-wrap'),toc=sidebar.locator('details.toc'),nav=toc.locator('nav'),main=page.locator('main');
       if(width>=768){
         await expect(toc).toHaveAttribute('open','');
         await expect(nav).toBeVisible();
@@ -47,8 +47,8 @@ test('tablet navigation rotation and study controls',async({page})=>{
   await expect(page.locator('[data-id="SHM-003"]')).toBeVisible();
   await page.goto('/formulas.html');
   await page.setViewportSize({width:767,height:1024});await expect(toc).not.toHaveAttribute('open','');
-  await toc.locator('summary').click();
-  const link=toc.locator('a').first(),hash=await link.getAttribute('href');
+  await toc.locator(':scope > summary').click();
+  await toc.locator('[data-formula-unit]').first().locator(':scope > summary').click();const link=toc.locator('a').first(),hash=await link.getAttribute('href');
   await link.click();await expect(toc).not.toHaveAttribute('open','');await expect(page.locator(hash)).toBeVisible();
   await page.setViewportSize({width:768,height:1024});await expect(toc).toHaveAttribute('open','');
   await page.setViewportSize({width:1024,height:768});await expect(toc).toHaveAttribute('open','');

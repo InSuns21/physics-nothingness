@@ -1,14 +1,14 @@
+import {loadFormulas,loadProblems} from '../src/content.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {renderFormulaPage} from '../src/render.mjs';
-const rows=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url),'utf8')).filter(x=>x.category==='EM');
+const rows=loadFormulas().filter(x=>x.category==='EM');
 const near=(x,y,tol=1e-9)=>assert.ok(Math.abs(x-y)<=tol*Math.max(Math.abs(y),1e-20),x+' != '+y);
 test('EM formula records and page',()=>{
  assert.equal(rows.length,31);assert.equal(new Set(rows.map(x=>x.id)).size,31);
  assert.equal(rows.filter(x=>x.figures).length,27);
  for(const x of rows){assert.deepEqual(x.cards.map(c=>c.type),['equation','condition']);assert.ok(x.cards[1].answer&&x.units.length&&x.derivation&&x.example);}
- const html=renderFormulaPage(rows,JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url),'utf8')),{title:'電磁気の公式集',subjectPage:true});
+ const html=renderFormulaPage(rows,loadProblems(),{title:'電磁気の公式集',subjectPage:true});
  for(const x of rows)assert.ok(html.includes('id="'+x.id+'"'));
 });
 test('electrostatics, capacitors, DC examples',()=>{

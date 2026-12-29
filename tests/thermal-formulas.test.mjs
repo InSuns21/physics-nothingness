@@ -1,6 +1,6 @@
+import {loadFormulas} from '../src/content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 const near=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<=tol,a+' != '+b);
 test('thermal formula numerical checks and signs',()=>{
   near((80+273.15)-(20+273.15),60);
@@ -28,7 +28,7 @@ test('thermal formula numerical checks and signs',()=>{
   near((200-100)*(4-2),200);near((600-400)/600,1/3);
 });
 test('thermal formula ids, card coverage, figures and scope',()=>{
-  const f=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url),'utf8')).filter(x=>x.category==='THM');
+  const f=loadFormulas().filter(x=>x.category==='THM');
   assert.deepEqual(f.map(x=>x.id),['TEMP','HEAT','LATENT','BALANCE','GAS','KINETIC','INTERNAL','WORK','FIRST','CVCP','ISOCHORIC','ISOBARIC','ISOTHERMAL','ADIABATIC','CYCLE','ENGINE'].map(x=>'THM-'+x+'-01'));
   assert.equal(f.reduce((n,x)=>n+x.cards.length,0),32);
   assert.equal(f.reduce((n,x)=>n+(x.figures?.length||0),0),12);
@@ -37,7 +37,7 @@ test('thermal formula ids, card coverage, figures and scope',()=>{
 });
 
 test('high-school work, isothermal and cycle formula notation',()=>{
-  const formulas=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url),'utf8'));
+  const formulas=loadFormulas();
   const f=id=>formulas.find(x=>x.id==='THM-'+id+'-01');
   for(const id of ['WORK','ISOTHERMAL','CYCLE']){
     const x=f(id);

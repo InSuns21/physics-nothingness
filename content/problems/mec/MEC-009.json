@@ -1,0 +1,132 @@
+{
+  "id": "MEC-009",
+  "title": "台車上で滑る荷物から摩擦係数を測るおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "摩擦",
+    "運動方程式",
+    "相対運動",
+    "運動量",
+    "保存則",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-FRICTION-01",
+    "MEC-NEWTON-01",
+    "MEC-RELATIVE-01",
+    "MEC-ACCEL-01",
+    "MEC-MOMENTUM-01",
+    "MEC-ENERGY-01"
+  ],
+  "prerequisites": [
+    "運動方程式",
+    "動摩擦力",
+    "等加速度直線運動",
+    "運動量保存",
+    "運動エネルギー"
+  ],
+  "assumptions": [
+    "台車の車輪と床の間に水平抵抗はない。車輪の回転に要するエネルギーは無視する。",
+    "荷物と荷台の間の動摩擦係数は一定で、滑りが止まるまでは荷物に左向きの動摩擦力がはたらく。",
+    "荷台は水平で十分に長く、荷物は落下も転倒もしない。滑りが止まった後は両者が同じ速度で動く。"
+  ],
+  "problem": "<p>あるおばさんは、水平な床の上に台車を置き、荷台の左端近くから小さな荷物を右向きに滑らせた。手が荷物から離れた瞬間を \\(t=0\\) として、荷物と台車それぞれの速度を床に対して記録した。</p><p>荷物の質量を \\(m\\)、台車の質量を \\(M\\)、荷物の初速度を \\(v_0\\)、動摩擦係数を \\(\\mu\\)、重力加速度の大きさを \\(g\\) とする。台車の初速度は0である。右向きを正とし、床に固定した座標で測る荷物と台車の変位をそれぞれ \\(x_m,x_M\\) とする。滑りが止まる時刻を \\(t_s\\)、そのときの共通速度を \\(V\\) とする。</p><p>ある測定では \\(m=1.0\\,\\mathrm{kg}\\)、\\(v_0=6.0\\,\\mathrm{m/s}\\)、\\(V=2.0\\,\\mathrm{m/s}\\)、\\(t_s=1.0\\,\\mathrm{s}\\)、\\(g=10\\,\\mathrm{m/s^2}\\) であった。数値は有効数字2桁で答えよ。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 175\" role=\"img\" aria-label=\"水平抵抗のない床に接する車輪、摩擦のある荷台と荷物の接触面、荷物の右向き初速度\"><path d=\"M12 133H428\" stroke=\"#293941\" stroke-width=\"2\"/><rect x=\"30\" y=\"90\" width=\"350\" height=\"19\" rx=\"1\" class=\"cart\"/><circle cx=\"65\" cy=\"121\" r=\"12\" class=\"wheel\"/><circle cx=\"345\" cy=\"121\" r=\"12\" class=\"wheel\"/><rect x=\"48\" y=\"58\" width=\"42\" height=\"32\" fill=\"#e8cda9\" stroke=\"#293941\" stroke-width=\"2\"/><text x=\"69\" y=\"79\" text-anchor=\"middle\">m</text><text x=\"208\" y=\"104\" text-anchor=\"middle\">M</text><path d=\"M69 42H142l-9-5m9 5-9 5\" class=\"line\"/><text x=\"105\" y=\"28\" text-anchor=\"middle\">v₀</text><path d=\"M90 90L107 75\" class=\"line thin\"/><text x=\"112\" y=\"77\">摩擦あり</text><text x=\"16\" y=\"153\">水平抵抗なし</text><path d=\"M312 155H410l-8-5m8 5-8 5\" class=\"line thin\"/><text x=\"310\" y=\"170\">右向き正</text></svg>",
+    "caption": "図1　初期状態。台車は静止しており、荷物だけが右向きに動く。寸法は模式的。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "滑りが続く間、荷物と台車にはたらく水平力をそれぞれ求め、運動方程式から速度 \\(v_m,v_M\\) を時刻 \\(t\\) の式で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "\\(t_s,V\\) を \\(m,M,v_0,\\mu,g\\) のうち必要な量で表せ。また、測定値から \\(M,\\mu\\) を求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "横軸を時刻 \\(t\\)（s）、縦軸を速度（m/s）として、\\(0\\le t\\le2.0\\,\\mathrm{s}\\) の \\(v_m,v_M\\) と相対速度 \\(v_m-v_M\\) のグラフを描け。各直線の端点と滑り停止後の値を示せ。グラフを利用して、滑りが止まるまでの \\(x_m,x_M\\) および荷物の荷台に対する変位を求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "床に対する荷物の変位ではなく、荷台に対する変位を動摩擦力の大きさに掛けると両物体の運動エネルギーの減少量になる理由を、それぞれの物体に対する摩擦の仕事に着目して説明せよ。その減少量を数値で求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>鉛直方向には荷物の加速度がないため、荷台からの垂直抗力は \\(mg\\) です。荷物は荷台に対して右向きに滑っているので、荷物が受ける動摩擦力は左向きです。その反作用として台車は右向きに同じ大きさの力を受けます。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"荷物mに上向き垂直抗力N、下向き重力mg、左向き摩擦力μmg。台車Mに上向き床からの垂直抗力N床、下向き重力Mgと荷物からの垂直抗力N、右向き摩擦力μmg。\"><rect x=\"75\" y=\"94\" width=\"65\" height=\"42\" fill=\"#e8cda9\" stroke=\"#293941\" stroke-width=\"1.5\"/><rect x=\"249\" y=\"94\" width=\"82\" height=\"42\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"1.5\"/><path d=\"M107 94L107 33M111.00 41.00L107 33L103.00 41.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M107 115L107 204M103.00 196.00L107 204L111.00 196.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M75 115L15 115M23.00 111.00L15 115L23.00 119.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M290 136L290 39M294.00 47.00L290 39L286.00 47.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M271 115L271 185M267.00 177.00L271 185L275.00 177.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M309 94L309 205M305.00 197.00L309 205L313.00 197.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M331 115L385 115M377.00 119.00L385 115L377.00 111.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"107\" y=\"22\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">N</text><text x=\"107\" y=\"221\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">mg</text><text x=\"44\" y=\"103\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">μmg</text><text x=\"290\" y=\"26\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">N床</text><text x=\"255\" y=\"203\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">Mg</text><text x=\"322\" y=\"222\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">N</text><text x=\"356\" y=\"103\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">μmg</text><text x=\"107\" y=\"239\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">荷物 m</text><text x=\"290\" y=\"239\" text-anchor=\"middle\" style=\"font-size:14px;paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">台車 M</text></svg><figcaption>図2　滑っている間の自由物体図。荷物と台車の間の垂直抗力 \\(N=mg\\) と動摩擦力 \\(\\mu mg\\) はそれぞれ作用・反作用の組です。床が台車に及ぼす垂直抗力は \\(N_{\\mathrm{床}}=(M+m)g\\) で、床との水平抵抗はありません。矢印は模式的です。</figcaption></figure><p>右向きを正にして運動方程式を立てます。</p>\\[ma_m=-\\mu mg,\\qquad Ma_M=\\mu mg.\\]<p>したがって \\(a_m=-\\mu g\\)、\\(a_M=\\mu mg/M\\) です。どちらも一定なので、初速度を用いて</p>\\[v_m=v_0-\\mu gt,\\qquad v_M=\\frac{\\mu mg}{M}t\\quad(0\\le t\\le t_s).\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>滑りが止まる条件は、床に対する速度がともに0になることではなく、二つの速度が等しくなることです。(1)の差を0と置きます。</p>\\[v_m-v_M=v_0-\\mu g\\left(1+\\frac mM\\right)t.\\]\\[t_s=\\frac{Mv_0}{\\mu g(M+m)}.\\]<p>荷物と台車を合わせた系には水平外力がはたらかないので、水平運動量は保存されます。</p>\\[mv_0=(m+M)V,\\qquad V=\\frac{mv_0}{m+M}.\\]<p>観測した共通速度は質量を決め、停止時刻は動摩擦係数を決めます。</p>\\[M=m\\left(\\frac{v_0}{V}-1\\right)=1.0(6.0/2.0-1)=2.0\\,\\mathrm{kg}.\\]\\[\\mu=\\frac{v_0-V}{gt_s}=\\frac{6.0-2.0}{10\\times1.0}=0.40.\\]<p>この値で台車の加速度も \\(0.40\\times10\\times1.0/2.0=2.0\\,\\mathrm{m/s^2}\\) となり、1.0 s 後の速度2.0 m/sを再現します。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>滑りが続く1.0 sまでは荷物の速度は毎秒4.0 m/s減り、台車の速度は毎秒2.0 m/s増えます。滑り停止後は水平外力がないため、両者は2.0 m/sのまま進みます。</p>\\[\\begin{array}{c|ccc}t\\,(\\mathrm{s})&0&1.0&2.0\\\\\\hline v_m\\,(\\mathrm{m/s})&6.0&2.0&2.0\\\\v_M\\,(\\mathrm{m/s})&0&2.0&2.0\\\\v_m-v_M\\,(\\mathrm{m/s})&6.0&0&0\\end{array}\\]<p>各行の点を直線で結んだものが速度グラフです。滑り停止時までの速度グラフの面積は床に対する変位を表します。</p>\\[x_m=\\frac{6.0+2.0}{2}\\times1.0=4.0\\,\\mathrm m.\\]\\[x_M=\\frac{0+2.0}{2}\\times1.0=1.0\\,\\mathrm m.\\]<p>相対速度のグラフの三角形の面積は、荷物が荷台に対して滑った距離です。</p>\\[x_m-x_M=\\frac{6.0\\times1.0}{2}=3.0\\,\\mathrm m.\\]<p>変位はそれぞれの初期位置を基準にしているため、初めから荷物が台車の中心と同じ場所にあったと仮定する必要はありません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>動摩擦力の大きさは両物体とも \\(f=\\mu mg=4.0\\,\\mathrm N\\) です。しかし力と変位の向きが異なります。荷物に対する摩擦の仕事は \\(-fx_m\\)、台車に対する仕事は \\(+fx_M\\) です。両方とも床に対する変位を用いて計算しています。</p>\\[W_{\\mathrm{fr}}=-fx_m+fx_M=-f(x_m-x_M).\\]<p>したがって失われた運動エネルギーは荷物だけの変位ではなく相対変位を掛けた \\(f(x_m-x_M)\\) です。荷物が失うエネルギーの一部は台車の運動エネルギーになります。残りは内部エネルギーに変わります。</p>\\[\\Delta E_{\\mathrm{int}}=4.0\\times3.0=12\\,\\mathrm J.\\]<p>初めと終わりの運動エネルギーからも同じ結果が得られます。</p>\\[K_0=\\tfrac12\\times1.0\\times6.0^2=18\\,\\mathrm J.\\]\\[K_s=\\tfrac12(1.0+2.0)\\times2.0^2=6.0\\,\\mathrm J.\\]\\[K_0-K_s=12\\,\\mathrm J.\\]"
+    }
+  ],
+  "numericalResult": "\\(M=2.0\\,\\mathrm{kg}\\)、\\(\\mu=0.40\\)、荷物変位 \\(4.0\\,\\mathrm m\\)、台車変位 \\(1.0\\,\\mathrm m\\)、相対変位 \\(3.0\\,\\mathrm m\\)、内部エネルギー増加 \\(12\\,\\mathrm J\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      2,
+      3,
+      4
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "sliding-load",
+    "afterQuestion": 3,
+    "params": {
+      "m": 1,
+      "M": 2,
+      "v0": 6,
+      "mu": 0.4,
+      "g": 10,
+      "duration": 2
+    },
+    "caption": "図3　同じ時刻で荷物・台車の位置、速度、内部エネルギー増加を表示します。荷台と荷物の寸法は模式的。水平変位は共通縮尺です。",
+    "learningGoal": "二つの速度が一致すると滑りが止まり、相対速度の面積が滑った距離になることを確認する。"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは荷物を滑らせるだけで、台車の質量と接触面の動摩擦係数を知りたかったようです。物体に直接力計を取り付けなくても、速度変化と運動量保存から未知量を推定できます。搬送装置で物体の滑りや摩擦によるエネルギー損失を評価する際にも同じ物理が現れます。実際には車輪の抵抗、摩擦係数の速度依存性、荷物の変形や転倒なども考える必要があります。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax College Physics 2e — Friction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+      "scope": "動摩擦力の一般法則（REF-SHIBAURA調査記録）"
+    },
+    {
+      "title": "OpenStax College Physics 2e — Conservation of Momentum",
+      "url": "https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum",
+      "scope": "水平外力がない系の運動量保存（REF-SHIBAURA調査記録）"
+    }
+  ],
+  "rightsReview": "一般的な摩擦・運動量保存のみ参照。装置設定、数値、設問、図、解答は独自作成。過去問本文・図を転載していない。",
+  "verification": "運動方程式・運動量保存・仕事と運動エネルギーの収支を相互検算。実際の生徒・教員による試解は未実施。 解説の自由物体図を追補し、対象・方向・式の符号・作用線を自己点検。実画面・独立レビュー未確認。"
+}

@@ -1,0 +1,118 @@
+{
+  "id": "OPT-002",
+  "title": "干渉縞をレンズで拡大するおじさん",
+  "category": "OPT",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "干渉",
+    "レンズ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "OPT-LENS-01",
+    "OPT-YOUNG-01"
+  ],
+  "prerequisites": [
+    "ヤングの実験",
+    "凸レンズの公式",
+    "二次方程式"
+  ],
+  "assumptions": [
+    "二重スリットは同位相、等振幅で照らされ、縞は中心近くの近軸領域のみを扱う。スリット幅による回折包絡は無視する。",
+    "スクリーンAは光を透過・拡散し、Aの明暗分布を薄い凸レンズでスクリーンBに結像できるものとする。レンズで再び二重スリットの干渉を作るのではない。",
+    "レンズの収差・有限開口による像のぼけ・光量の違いを無視する。"
+  ],
+  "problem": "<p>おじさんは波長 \\(\\lambda\\) の単色光を間隔 \\(d=0.300\\,\\mathrm{mm}\\) の二重スリットに垂直に入射させ、スリットから \\(L=1.20\\,\\mathrm{m}\\) の距離に置いた透過スクリーンAに明暗の縞を作った。Aを透過して拡散した光を、焦点距離 \\(f=0.120\\,\\mathrm{m}\\) の薄い凸レンズでスクリーンBに投影する。AとBの間隔は \\(D=0.750\\,\\mathrm{m}\\) で固定した。レンズの光軸はスリットの中点とA、Bの中心を結ぶ。</p><p>レンズを動かしてB上に鮮明な拡大像を作ったところ、中央明線の両側の第2明線どうしの距離は38.4 mmだった。Aとレンズの距離を \\(a\\)、レンズとBの距離を \\(b\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "caption": "図1　スリットで縞を作る区間と、スクリーンAの明暗分布をBに投影する区間。距離は模式的に描いた。",
+    "svg": "<svg viewBox=\"0 0 440 234\" role=\"img\" aria-label=\"二重スリット、透過スクリーンA、凸レンズ、スクリーンBを光軸に沿って配置。\"><path d=\"M17 106H423\" stroke=\"#74818a\" stroke-dasharray=\"5 4\"/><path d=\"M48 41V91M48 97V115M48 121V170\" stroke=\"#435462\" stroke-width=\"5\"/><path d=\"M139 39V173M398 39V173\" stroke=\"#435462\" stroke-width=\"4\"/><path d=\"M260 42Q240 106 260 170Q280 106 260 42Z\" fill=\"#dcebf7\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M12 94H42m-7-4 7 4-7 4M12 118H42m-7-4 7 4-7 4\" stroke=\"#195f99\" fill=\"none\"/><g stroke=\"#66747e\" fill=\"none\"><path d=\"M48 187H139m-91-5v10m91-10v10M139 187H260m-121-5v10m121-10v10M260 187H398m-138-5v10m138-10v10M139 216H398m-259-5v10m259-10v10\"/></g><g text-anchor=\"middle\"><text x=\"48\" y=\"30\">スリット</text><text x=\"139\" y=\"30\">A</text><text x=\"260\" y=\"30\">凸レンズ</text><text x=\"398\" y=\"30\">B</text><text x=\"93\" y=\"181\">L</text><text x=\"200\" y=\"181\">a</text><text x=\"329\" y=\"181\">b</text><text x=\"269\" y=\"209\">D</text></g></svg>"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "スクリーンA上の中央明線から第 \\(k\\) 明線までの変位を、近軸近似のもとで求め、明線間隔 \\(\\Delta x\\) を \\(\\lambda,L,d\\) で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "AとBを固定したまま鮮明な実像が得られるレンズ位置は2通りある。\\(a,b\\) と倍率の絶対値をそれぞれ求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "拡大像の測定値38.4 mmを用いて \\(\\lambda\\) を nm 単位で求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "レンズをもう一方の結像位置へ移した。B上の明線間隔を有効数字3桁で求め、Bの中心から左右2.00 mm以内に入る明線の総数を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>A上の中心からの符号付き変位を \\(x\\) とする。スリットの中点から点を見込む角を \\(\\alpha\\) とすると、近軸近似 \\(\\sin\\alpha\\simeq\\tan\\alpha=x/L\\) が成り立つ。経路差を \\(d\\sin\\alpha\\) と近似し、明線条件を適用すると、</p>\\[d\\frac{x_k}{L}=k\\lambda,\\quad x_k=\\frac{k\\lambda L}{d}\\quad(k=0,\\pm1,\\pm2,\\ldots).\\]<p>したがって隣り合う明線の間隔は</p>\\[\\Delta x=\\frac{\\lambda L}{d}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>レンズの物体はスリットではなくAの明暗分布である。実像の結像条件と距離の和は</p>\\[\\frac1a+\\frac1b=\\frac1f,\\qquad a+b=D.\\]<p>よって \\(ab=fD=0.0900\\,\\mathrm{m^2}\\)。 \\(b=D-a\\) を代入する。</p>\\[a^2-0.750a+0.0900=0,\\quad (a-0.150)(a-0.600)=0.\\]<p>倍率の絶対値は \\(M=b/a\\) であり、両条件とも倒立実像である。</p><table><thead><tr><th>条件</th><th>a (m)</th><th>b (m)</th><th>M</th></tr></thead><tbody><tr><td>拡大</td><td>0.150</td><td>0.600</td><td>4.00</td></tr><tr><td>縮小</td><td>0.600</td><td>0.150</td><td>0.250</td></tr></tbody></table>"
+    },
+    {
+      "id": 3,
+      "html": "<p>第−2明線から第+2明線までは4間隔である。実像では左右は反転するが、間隔の絶対値は \\(M\\Delta x\\) となる。</p>\\[\\Delta X=\\frac{38.4}{4}=9.60\\,\\mathrm{mm},\\qquad \\Delta x=\\frac{9.60}{4.00}=2.40\\,\\mathrm{mm}.\\]<p>ヤングの実験の式を逆に解く。</p>\\[\\lambda=\\frac{d\\Delta x}{L}=\\frac{0.300\\times10^{-3}\\times2.40\\times10^{-3}}{1.20}=6.00\\times10^{-7}\\,\\mathrm{m}=600\\,\\mathrm{nm}.\\]"
+    },
+    {
+      "id": 4,
+      "html": "<p>スクリーンAの明線間隔は変わらず、縮小像の倍率だけが変わる。</p>\\[\\Delta X'=0.250\\times2.40=0.600\\,\\mathrm{mm}.\\]<p>Bの中央明線を次数0とすると、B上の明線位置は符号の向きにかかわらず \\(0,\\pm0.600,\\pm1.20,\\pm1.80,\\pm2.40,\\ldots\\) mmとなる。左右2.00 mm以内に入るのは中心1本と左右各3本、計7本である。</p><p>拡大・縮小の2条件でB上の縞間隔は16倍異なるが、Aの干渉条件と光の波長は同じである。</p>"
+    }
+  ],
+  "numericalResult": "\\(a,b=(0.150,0.600),(0.600,0.150)\\,\\mathrm{m}\\)、\\(\\lambda=600\\,\\mathrm{nm}\\)、縮小像の間隔 \\(0.600\\,\\mathrm{mm}\\)、明線7本。",
+  "questionFormats": [
+    "numerical"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      2,
+      3,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "fringe-imaging",
+    "afterQuestion": 4,
+    "params": {
+      "f": 0.12,
+      "L": 1.2,
+      "d": 0.0003,
+      "wavelength": 6e-7,
+      "index": 0
+    },
+    "caption": "図2　Aの縞の一つの点から出る光線と倒立実像。上側は光路（横方向と高さの尺度は別）、下側は同一尺度の縞間隔。",
+    "learningGoal": "物体面Aの縞間隔を変えずに、レンズの結像倍率でBの縞間隔が変わることを確認する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは直接測りにくい縞間隔を大きくして測り、波長を調べたかったらしい。干渉縞による波長の測定と、光学系で細かい構造を拡大して観察する技術を組み合わせている。実際の計測ではレンズの分解能、スクリーンの散乱、倍率の校正なども重要になる。</p>"
+  },
+  "sources": [
+    {
+      "title": "名古屋大学 2024年度物理 出題の意図・正解解答例",
+      "url": "https://www.nagoya-u.ac.jp/admissions/exam/upload/4_r6ito_kaitorei_physics.pdf",
+      "scope": "問題IIIの出題意図2ページ目を画像で照合。凸レンズ・プリズム・波面と干渉条件の論点のみ参照（2026-12-29）。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 3 §3.2 Mathematics of Interference",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/3-2-mathematics-of-interference",
+      "scope": "二重スリットの経路差・近軸の明線条件を照合。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 3 §2.4 Thin Lenses",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses",
+      "scope": "薄レンズ公式、倒立実像、倍率を照合。"
+    }
+  ],
+  "rightsReview": "二重スリットと独立した透過スクリーンの結像を組み合わせ、二つの結像位置、測定からの波長逆算、縞本数を独自設計。原問のプリズム、平面波の干渉設定、文章・図・数値は使用しない。公式原問本文は未照合。",
+  "verification": "高校範囲の自己試解と二次方程式・倍率・単位の別計算、結像モデル単体・ブラウザ操作試験。人間の試解、独立担当レビューは未実施。"
+}

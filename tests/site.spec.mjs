@@ -1,10 +1,11 @@
+import {loadFormulas,loadProblems} from '../src/content.mjs';
 import {scope,wantsProblem,wantsCategory,wantsFormula} from './ci-scope.mjs';
 import {test,expect} from '@playwright/test';
 import {readdirSync,readFileSync,existsSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
 const problem='/problems/SHM-003.html';
-const formulas=JSON.parse(readFileSync('content/formulas.json','utf8'));
-const problemData=JSON.parse(readFileSync('content/problems.json','utf8'));
+const formulas=loadFormulas();
+const problemData=loadProblems();
 const pilot=problemData.find(p=>p.id==='SHM-003');
 const nCards=formulas.reduce((n,f)=>n+f.cards.length,0),nStandard=formulas.filter(f=>f.level!=='advanced').reduce((n,f)=>n+f.cards.length,0);
 test('all generated pages and local anchors exist',async({page})=>{
@@ -82,7 +83,7 @@ test('tag filtering and search',async({page})=>{
 });
 test('formula cards, persistence, filtering and print',async({page},info)=>{
   test.skip(!(!scope||scope.formulas.length>0),'unaffected by selected data diff');
-  await page.goto('/formulas.html');await expect(page.locator('.formula mjx-container').first()).toBeVisible();
+  await page.goto('/formulas.html');await expect(page.locator('.formula')).toHaveCount(0);
   await page.locator('[data-mode="cards"]').click();
   const answer=page.locator('[data-f-answer]');await expect(answer).toBeHidden();await expect(answer).toBeEmpty();
   await page.locator('[data-f-reveal]').click();await expect(answer).toBeVisible();await expect(answer.locator('mjx-container').first()).toBeVisible();
@@ -120,7 +121,7 @@ test('mobile cards and all-answer controls',async({page},info)=>{
   await page.locator('[data-open-answers]').click();await expect(page.locator('details.answer[open]')).toHaveCount(3);
   await page.locator('[data-close-answers]').click();await expect(page.locator('details.answer[open]')).toHaveCount(0);
   await page.goto('/formulas.html');await page.locator('[data-mode="cards"]').click();
-  await page.locator('[data-f-reveal]').focus();await page.keyboard.press('Enter');
+  await expect(page.locator('[data-f-reveal]')).toBeVisible();await page.locator('[data-f-reveal]').focus();await page.keyboard.press('Enter');
   await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   await page.screenshot({path:info.outputPath('mobile-cards.png'),fullPage:true});
@@ -180,7 +181,7 @@ test('Japanese prose wraps naturally and equations remain readable',async({page}
 test('formula definitions and worked equations render on desktop and mobile',async({page},info)=>{
   test.skip(!(wantsFormula('MEC-HOOKE-01')||wantsFormula('SHM-PERIOD-01')),'unaffected by selected data diff');
   for(const width of [1280,390]){
-    await page.setViewportSize({width,height:844});await page.goto('about:blank');await page.goto('/formulas.html#MEC-HOOKE-01');await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
+    await page.setViewportSize({width,height:844});await page.goto('about:blank');await page.goto('/formulas-all.html#MEC-HOOKE-01');await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
     const hook=page.locator('#MEC-HOOKE-01'),period=page.locator('#SHM-PERIOD-01');const symbols=hook.getByRole('table',{name:'記号の意味と単位'});await expect(symbols.getByRole('columnheader')).toHaveText(['記号','意味','単位']);await expect(symbols.locator('tbody tr')).toHaveCount(3);await expect(symbols.locator('tbody tr').nth(1).locator('td')).toHaveText(['ばね定数','N/m']);await expect(symbols.locator('tbody tr').nth(2).locator('td')).toHaveText(['ばねの自然長からの変位','m']);await expect(period.locator('.formula-symbols tbody tr')).toHaveCount(6);await expect(period.locator('dd mjx-container[display="true"]').first()).toBeVisible();await expect(page.locator('mjx-merror')).toHaveCount(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     await hook.screenshot({path:info.outputPath('hooke-'+width+'.png')});await period.screenshot({path:info.outputPath('period-'+width+'.png')});
     await page.locator('[data-mode="cards"]').click();await page.locator('[data-f-category]').selectOption('MEC');await page.locator('[data-f-reveal]').click();const cardSymbols=page.locator('[data-f-answer] .formula-symbols');await expect(cardSymbols.getByRole('columnheader')).toHaveText(['記号','意味','単位']);await expect(cardSymbols.locator('tbody tr').nth(1).locator('td')).toHaveText(['ばね定数','N/m']);await cardSymbols.screenshot({path:info.outputPath('card-symbols-'+width+'.png')});await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
@@ -192,14 +193,14 @@ test('formula references share desktop sidebar and mobile collapsible navigation
   for(const url of ['/formulas.html','/formulas-math.html']){
     const prefix=url.includes('-math')?'math':'all';
     await page.setViewportSize({width:1280,height:844});await page.goto(url);
-    const sidebar=page.locator('.toc-wrap'),toc=sidebar.locator('details'),main=page.locator('main');const nav=sidebar.getByRole('navigation',{name:'公式集目次'});
+    const sidebar=page.locator('.toc-wrap'),toc=sidebar.locator('details.toc'),main=page.locator('main');const nav=sidebar.getByRole('navigation',{name:'公式集目次'});
     await expect(toc).toHaveAttribute('open','');await expect(nav).toBeVisible();await expect(main.getByRole('navigation',{name:'公式集目次'})).toHaveCount(0);
     const [left,right]=await Promise.all([sidebar.boundingBox(),main.boundingBox()]);expect(left.x+left.width).toBeLessThan(right.x);expect(Math.abs(left.y-right.y)).toBeLessThan(2);
-    const last=nav.locator('a').last(),target=await last.getAttribute('href');await last.click();await expect(page).toHaveURL(new RegExp(target+'$'));await expect(page.locator(target)).toBeVisible();
+    const last=nav.locator('a').last(),target=await last.getAttribute('href');const group=nav.locator('[data-formula-unit]').last();if(!(await group.getAttribute('open')!==null))await group.locator(':scope > summary').click();await last.click();await expect(page).toHaveURL(new RegExp(target+'$'));await expect(page.locator(target)).toBeVisible();
     expect(await sidebar.evaluate(el=>getComputedStyle(el).position)).toBe('sticky');await page.screenshot({path:info.outputPath(prefix+'-sidebar-desktop.png')});
     await page.locator('[data-mode="cards"]').click();await expect(page.locator('#flashcards')).toBeVisible();await last.click();await expect(page.locator('#formula-reference')).toBeVisible();await expect(page.locator(target)).toBeVisible();
     await page.setViewportSize({width:390,height:844});await page.goto('about:blank');await page.goto(url);await expect(toc).not.toHaveAttribute('open','');await expect(main.locator('h1')).toBeVisible();await expect(nav).not.toBeVisible();await page.screenshot({path:info.outputPath(prefix+'-sidebar-mobile.png')});
-    await toc.locator('summary').click();await expect(nav).toBeVisible();await last.click();await expect(toc).not.toHaveAttribute('open','');await expect(page).toHaveURL(new RegExp(target+'$'));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await toc.locator(':scope > summary').click();await expect(nav).toBeVisible();if(await group.getAttribute('open')===null)await group.locator(':scope > summary').click();await last.click();await expect(toc).not.toHaveAttribute('open','');await expect(page).toHaveURL(new RegExp(target+'$'));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     await page.emulateMedia({media:'print'});await expect(sidebar).not.toBeVisible();await expect(page.locator('#formula-reference')).toBeVisible();await page.emulateMedia({media:'screen'});
   }
 });
@@ -208,7 +209,7 @@ test('instructional figures are present, bounded and printable on desktop and mo
   test.skip(!(!scope||wantsProblem('SHM-003')),'unaffected by selected data diff');
   test.setTimeout(90000);
   for(const width of [1280,390]){
-    await page.setViewportSize({width,height:844});await page.goto('about:blank');await page.goto('/formulas.html');await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
+    await page.setViewportSize({width,height:844});await page.goto('about:blank');await page.goto('/formulas-all.html');await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
     const figs=page.locator('[data-teaching-figure]');await expect(figs).toHaveCount(formulas.reduce((n,f)=>n+(f.figures?.length||0),0));
     // Individual formula screenshots are captured once on the canonical page in target-pages.spec.
     const bounds=async()=>page.locator('[data-teaching-figure] svg text').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();return r.width>0&&(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1)}).map(e=>e.textContent));expect(await bounds()).toEqual([]);
@@ -270,7 +271,7 @@ test('Hooke and SHM contact geometry in actual rendering',async({page},info)=>{
   for(const width of [1280,390]){
     await page.setViewportSize({width,height:844});await page.goto('/formulas.html#MEC-HOOKE-01');await page.evaluate(()=>document.fonts.ready);
     const hook=page.locator('#MEC-HOOKE-01 [data-teaching-figure] svg');
-    const gaps=await hook.evaluate(el=>{const q=s=>el.querySelector(s),n=(e,a)=>Number(e.getAttribute(a));const b=q('[data-hooke-body]'),floor=q('[data-hooke-floor]'),s=q('[data-hooke-spring]'),ref=q('[data-hooke-ref]'),d=q('[data-hooke-displacement]'),f=q('[data-hooke-force]'),fb=q('[data-hooke-force-body]');const end=s.getPointAtLength(s.getTotalLength());return [n(b,'y')+n(b,'height')-n(floor,'y1'),end.x-n(b,'x'),end.y-(n(b,'y')+n(b,'height')/2),n(d,'x1')-n(ref,'x1'),n(d,'x2')-n(b,'x'),n(f,'x1')-n(fb,'x'),n(f,'y1')-(n(fb,'y')+n(fb,'height')/2)];});
+    await expect(hook).toBeVisible();const gaps=await hook.evaluate(el=>{const q=s=>el.querySelector(s),n=(e,a)=>Number(e.getAttribute(a));const b=q('[data-hooke-body]'),floor=q('[data-hooke-floor]'),s=q('[data-hooke-spring]'),ref=q('[data-hooke-ref]'),d=q('[data-hooke-displacement]'),f=q('[data-hooke-force]'),fb=q('[data-hooke-force-body]');const end=s.getPointAtLength(s.getTotalLength());return [n(b,'y')+n(b,'height')-n(floor,'y1'),end.x-n(b,'x'),end.y-(n(b,'y')+n(b,'height')/2),n(d,'x1')-n(ref,'x1'),n(d,'x2')-n(b,'x'),n(f,'x1')-n(fb,'x'),n(f,'y1')-(n(fb,'y')+n(fb,'height')/2)];});
     for(const v of gaps)expect(Math.abs(v)).toBeLessThan(.002);
     await hook.screenshot({path:info.outputPath('contact-hooke-'+width+'.png')});
     await page.emulateMedia({media:'print'});await hook.screenshot({path:info.outputPath('contact-hooke-print-'+width+'.png')});await page.emulateMedia({media:'screen'});

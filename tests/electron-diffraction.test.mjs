@@ -1,8 +1,8 @@
+import {loadProblems} from '../src/content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {diffractionParams,diffractionState,diffractionGraphic} from '../src/physics/electron-diffraction.mjs';
-const problem=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url))).find(p=>p.id==='ATM-003');
+const problem=loadProblems().find(p=>p.id==='ATM-003');
 const p=diffractionParams(problem.animation.params),near=(a,b,tol=1e-9)=>assert.ok(Math.abs(a-b)<=tol,a+' != '+b);
 test('diffraction: inverse calibration and SI dimensions',()=>{
   const slope=(200-80)/(280-100),offset=(80-slope*100)/slope,d=6.63e-34*Math.sqrt(slope/(2*9.11e-31*1.60e-19));

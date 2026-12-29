@@ -4,7 +4,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 
-const dataPaths=['content/problems.json','content/formulas.json'];
+import {isContentPath,collectContent,loadContent} from '../src/content.mjs';
 const docsOnly=p=>/^(?:plan(?:_progress|_done)?\/|docs\/|drafts\/|prompts\/)/.test(p)||/^(?:AGENTS|DESIGN|PLAN|README)\.md$/.test(p);
 // These files contain content-only Node tests, not browser fixtures or site code.
 // New names must be explicitly reviewed here. npm test runs every *.test.mjs regardless of scope.
@@ -37,10 +37,10 @@ export function selectScope({paths,oldProblems,newProblems,oldFormulas,newFormul
   if(force)return full('manual or scheduled / no verified base');
   if(!Array.isArray(paths))return full('unknown diff');
   if(paths.every(browserNeutral))return none(paths.some(contentUnitOnly)?'documentation / content unit tests only':'documentation only');
-  if(paths.some(p=>!browserNeutral(p)&&!dataPaths.includes(p)))return full('shared or unknown path');
+  if(paths.some(p=>!browserNeutral(p)&&!isContentPath(p)))return full('shared or unknown path');
   try{
     const p=index(newProblems),f=index(newFormulas),oldP=index(oldProblems),oldF=index(oldFormulas);
-    const ps=changed(oldProblems,newProblems),fs=changed(oldFormulas,newFormulas);
+    const ps=changed([...oldProblems].sort((a,b)=>a.id.localeCompare(b.id)),[...newProblems].sort((a,b)=>a.id.localeCompare(b.id))),fs=changed(oldFormulas,newFormulas);
     if([...ps].some(id=>oldP.has(id)&&['track','status','category'].some(k=>oldP.get(id)[k]!==p.get(id)[k]))||
        [...fs].some(id=>oldF.has(id)&&oldF.get(id).category!==f.get(id).category))return full('changed classification');
     if(!ps.size&&!fs.size)return none('no semantic data changes');
@@ -85,11 +85,13 @@ export function fromGit(base,{includeSharedData=false}={}){
     const paths=git(['diff','--name-only','--no-renames','-z',base,'HEAD']).split('\0').filter(Boolean);
     if(paths.some(p=>contentUnitOnly(p)&&!existsSync(p)))return full('deleted content unit test');
     if(paths.every(browserNeutral))return none(paths.some(contentUnitOnly)?'documentation / content unit tests only':'documentation only');
-    const shared=paths.some(p=>!browserNeutral(p)&&!dataPaths.includes(p));
-    if(shared&&(!includeSharedData||!paths.some(p=>dataPaths.includes(p))))return full('shared or unknown path');
-    const old=dataPaths.map(path=>JSON.parse(git(['show',base+':'+path])));
-    const now=dataPaths.map(path=>JSON.parse(readFileSync(path,'utf8')));
-    const result=selectScope({paths:shared?paths.filter(p=>browserNeutral(p)||dataPaths.includes(p)):paths,oldProblems:old[0],oldFormulas:old[1],newProblems:now[0],newFormulas:now[1]});
+    const shared=paths.some(p=>!browserNeutral(p)&&!isContentPath(p));
+    if(shared&&(!includeSharedData||!paths.some(p=>isContentPath(p))))return full('shared or unknown path');
+    const basePaths=git(['ls-tree','-r','--name-only','-z',base,'content']).split('\0').filter(Boolean);
+    if(basePaths.includes('content/formulas.json'))return full('content storage migration');
+    const old=collectContent(basePaths,path=>git(['show',base+':'+path]));
+    const now=loadContent();
+    const result=selectScope({paths:shared?paths.filter(p=>browserNeutral(p)||isContentPath(p)):paths,oldProblems:old.problems,oldFormulas:old.formulas,newProblems:now.problems,newFormulas:now.formulas});
     if(shared)return result.mode==='selected'?{...result,shared:true}:full('shared or unknown path');
     return result;
   }catch(error){return full('comparison failed: '+error.message.split('\n')[0]);}
