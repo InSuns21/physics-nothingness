@@ -147,7 +147,8 @@
     "relatedProblemIds": [
       "OPT-003",
       "OPT-004",
-      "OPT-005"
+      "OPT-005",
+      "OPT-013"
     ],
     "cards": [
       {
@@ -263,7 +264,9 @@
     "derivation": "物体から境界を通る光について、入射角を \\(i\\)、屈折角を \\(r\\) とします。法線に近い角では正弦と正接をほぼ同じとみなせます。境界での法線からの水平距離を \\(l\\) とすると、\n\\[l=h\\tan i=h'\\tan r\\]\n屈折の法則を用いて、\n\\[\\frac{h'}h=\\frac{\\tan i}{\\tan r}\\simeq\\frac{\\sin i}{\\sin r}=\\frac{n_2}{n_1}\\]",
     "example": "水の屈折率を4/3、空気を1、物体の深さ \\(0.80\\,\\mathrm m\\) とすると、\n\\[h'\\simeq\\frac{1}{4/3}\\times0.80=0.60\\,\\mathrm m\\]",
     "misuse": "斜めから大きな角度で見た場合、この近似で見かけの深さを厳密には求められません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-013"
+    ],
     "cards": [
       {
         "type": "equation",
