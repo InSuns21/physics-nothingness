@@ -1,6 +1,10 @@
 # Q-WAV-001 — 共鳴管の近くで音源を移動させるおじさん
 
-状態: 未着手
+状態: 完了（マージで確定）
+PR: #243（claim #240）
+担当: chatgpt-wav001-20261230T004234JST
+着手: 2026-12-30T00:42:34+09:00
+成果物パス: content/problems/wav/WAV-001.json、対応する音響図・共鳴モデルと検証、docs/audits/Q-WAV-001.md
 
 問題ID: WAV-001 / 主分野: WAV
 
@@ -22,3 +26,10 @@
 ## 完了条件
 
 AGENTS.md・DESIGN.md・各promptに従い、既存候補・問題との重複、原典・利用条件、全小問の高校範囲での試解、独立検算、図・数式実描画、アニメーションの物理・操作性、CI、PRを確認。mainマージ後に完了を記録する。
+
+## 実装記録
+
+- 成果物: `content/problems/wav/WAV-001.json`、`src/physics/doppler-pipe.mjs`、`src/web/doppler-pipe-player.mjs`、`tests/doppler-pipe.test.mjs`、`docs/audits/Q-WAV-001.md`。
+- 全4小問、文字式から未知次数・端補正・音速・振動数を逆推定。自作図、共鳴管長比較プレイヤー、大学入門、関連公式リンクを追加。
+- 自己検算: 37.0/56.0 cm、41.0/62.0 cm を再現。n=2, e=1.0 cm, u/c=.05, c=340 m/s, f0=850 Hz。CI・マージはPRの結果を正とする。
+- 公式出題意図の検索抜粋確認、PDF全体取得失敗。別担当・人間試解、ローカルブラウザ目視は未実施。詳細は監査記録。

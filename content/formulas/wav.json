@@ -32,7 +32,9 @@
     "derivation": "1周期に進む距離は \\(\\lambda\\) なので、\n\\[v=\\frac{\\lambda}{T}=f\\lambda\\]",
     "example": "波長 \\(0.80\\,\\mathrm m\\)、振動数 \\(5.0\\,\\mathrm{Hz}\\) なら、\n\\[v=5.0\\times0.80=4.0\\,\\mathrm{m/s}\\]\n\\[T=1/5.0=0.20\\,\\mathrm s\\]",
     "misuse": "変位と位置のグラフからは波長、変位と時刻のグラフからは周期を読み取ります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "WAV-001"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -481,7 +483,9 @@
     "derivation": "腹から次の腹までの間隔は半波長です。\n\\[L=n\\lambda_n/2\\]\n\\(f_n=v/\\lambda_n\\) より振動数を求めます。",
     "example": "有効長 \\(0.85\\,\\mathrm m\\)、音速 \\(340\\,\\mathrm{m/s}\\) なら、\n\\[f_1=\\frac{340}{2\\times0.85}=200\\,\\mathrm{Hz}\\]\n\\[f_2=400\\,\\mathrm{Hz}\\]",
     "misuse": "両開口端は圧力の節です。閉管の奇数倍だけという条件を使いません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "WAV-001"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -685,7 +689,8 @@
     "example": "音速 \\(340\\,\\mathrm{m/s}\\)、音源が観測者へ \\(20\\,\\mathrm{m/s}\\)、観測者静止、音源振動数 \\(480\\,\\mathrm{Hz}\\) なら、\n\\[f=\\frac{340}{340-20}\\times480=510\\,\\mathrm{Hz}\\]",
     "misuse": "音源へ近づく観測者の速度は、この符号規約では負です。近づく速さを両方とも正として同じ符号に入れないでください。",
     "relatedProblemIds": [
-      "WAV-002"
+      "WAV-002",
+      "WAV-001"
     ],
     "cards": [
       {
