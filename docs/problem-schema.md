@@ -2,7 +2,7 @@
 
 永続IDは分野接頭辞+3桁（例 MEC-001, SHM-001）。主分野は MEC（力学）, SHM（単振動）, THM（熱）, WAV（波動）, OPT（光）, EM（電磁気）, ATM（原子）, MIX（横断）。タグは複数可。分野とタグは別軸。
 
-必須項目: id, title, category, tags, difficulty, estimatedMinutes, mathLevel, formulaIds, prerequisites, assumptions, problem, diagram, questions, solution, numericalResult, animation, column, sources, rightsReview, verification。発展 lecture は任意。難度は D1=標準、D2=難関標準、D3=難関応用、D4=最難関（高校範囲の推論・誘導）。時間は試解に基づく目安。mathLevel は問題・通常解答が高校範囲であることを示す。大学入門の有無は任意の lecture に分離し、難度や受験範囲と混同しない。タグ「全微分」など大学範囲の内容は発展解説または公式集への関連を示す場合のみ使用し、問題の必須知識にはしない。
+必須項目: id, title, category, tags, difficulty, estimatedMinutes, mathLevel, formulaIds, prerequisites, assumptions, problem, diagram, questions, solution, numericalResult, animation, column, sources, rightsReview, verification。発展 lecture は任意。難度の内部コードは D1=基礎、D2=標準、D3=難関、D4=最難関（高校範囲の推論・誘導）。公開UIには日本語名だけを表示し、一覧・詳細・フィルターで共通化する。時間は試解に基づく目安。mathLevel は問題・通常解答が高校範囲であることを示す。大学入門の有無は任意の lecture に分離し、難度や受験範囲と混同しない。タグ「全微分」など大学範囲の内容は発展解説または公式集への関連を示す場合のみ使用し、問題の必須知識にはしない。
 
 統制タグの初期値:
 運動方程式、力のつり合い、摩擦、拘束条件、相対運動、保存則、運動量、重心、衝突、円運動、剛体、万有引力、浮力、流体、変質量系、単振動、連成振動、共振、減衰、断熱、熱機関、気体分子運動論、定常波、ドップラー、干渉、回折、屈折、レンズ、電場、電位、コンデンサー、直流回路、交流回路、磁場、電磁誘導、荷電粒子、加速器、光電効果、物質波、放射性崩壊、微積分、近似、全微分、場合分け、グラフ、数値計算、誤差。
@@ -18,3 +18,6 @@
 ## 公式集の記号定義
 
 公式データの `units` は `{symbol, meaning, unit}` の配列。各値は空でない文字列、`symbol` は項目内で重複させない。記号はMathJaxのインライン数式で記載し、意味と単位を別の列にする。通常公式ページとカードの3列テーブルは同一データから生成する。単位がない場合は「なし」、条件によって異なる場合はその内容を記す。
+
+
+公式集の `figures` は必要な意味・導出・例を示す `{place,caption,svg}` 配列（place は meaning/derivation/example）。省略は `figureOmissionReason` に理由を記録する。SVGは自作、アクセシビリティ説明付きとし、データと数式を照合する。

@@ -46,3 +46,9 @@ test('formula reference uses shared sidebar without duplicated table of contents
 });
 
 test('formula symbol table schema rejects incomplete definitions',()=>{const bad=structuredClone(formulas);bad[0].units[0].meaning='';assert.throws(()=>validate(problems,bad));});
+
+test('formula figures and human-readable problem difficulty',()=>{
+  const html=renderFormulaPage(formulas);for(const f of formulas){assert.ok(f.figures?.length||f.figureOmissionReason,f.id);for(const d of f.figures||[]){assert.ok(d.svg.includes('role="img"')&&d.svg.includes('aria-label='));}}
+  assert.equal(html.match(/data-teaching-figure/g).length,formulas.reduce((n,f)=>n+(f.figures?.length||0),0));
+  const p=problems.find(p=>p.id==='SHM-003');assert.equal(p.difficulty,'D2');assert.ok(renderProblem(p,problems).includes(' / 標準 / '));assert.ok(renderListing(problems).includes('<option value="D4">最難関</option>'));assert.ok(renderListing(problems).includes('・標準・'));
+});

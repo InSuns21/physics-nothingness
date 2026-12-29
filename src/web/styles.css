@@ -41,3 +41,8 @@ main :is(h1,h2,h3,h4){text-wrap:balance}
 .formula-symbols tbody th{background:none;font-weight:400}
 .formula-symbols tbody mjx-container{max-width:100%;overflow-x:auto;vertical-align:middle}
 @media(max-width:800px){.formula-symbols{font-size:.88rem}.formula-symbols th,.formula-symbols td{padding:.35rem .3rem}.formula-symbols th:first-child{width:24%}.formula-symbols th:last-child{width:25%}}
+
+.teaching-figure{max-width:32rem;margin:1rem auto 1.4rem;break-inside:avoid}
+.teaching-figure svg{max-height:none;width:100%;height:auto}
+.teaching-figure figcaption{line-height:1.6;margin-top:.4rem;text-wrap:pretty}
+@media print{.teaching-figure{max-width:26rem;break-inside:avoid}}

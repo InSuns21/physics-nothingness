@@ -65,7 +65,7 @@ test('tag filtering and search',async({page})=>{
   await page.locator('button[type="reset"]').click();await expect(pilot).toBeVisible();
   await page.locator('[data-tag][value="単振動"]').check();await expect(pilot).toBeVisible();
   await page.locator('[data-tag][value="保存則"]').check();await expect(pilot).toBeVisible();
-  await page.locator('[data-difficulty-filter]').selectOption('D4');await expect(pilot).toBeHidden();
+  await expect(pilot.locator('.meta')).toContainText('標準');await expect(page.locator('[data-difficulty-filter] option')).toHaveText(['すべて','基礎','標準','難関','最難関']);await page.locator('[data-difficulty-filter]').selectOption('D4');await expect(pilot).toBeHidden();
 });
 test('formula cards, persistence, filtering and print',async({page},info)=>{
   await page.goto('/formulas.html');await expect(page.locator('.formula mjx-container').first()).toBeVisible();
@@ -168,4 +168,19 @@ test('formula references share desktop sidebar and mobile collapsible navigation
     await toc.locator('summary').click();await expect(nav).toBeVisible();await last.click();await expect(toc).not.toHaveAttribute('open','');await expect(page).toHaveURL(new RegExp(target+'$'));expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     await page.emulateMedia({media:'print'});await expect(sidebar).not.toBeVisible();await expect(page.locator('#formula-reference')).toBeVisible();await page.emulateMedia({media:'screen'});
   }
+});
+
+test('instructional figures are present, bounded and printable on desktop and mobile',async({page},info)=>{
+  test.setTimeout(90000);
+  for(const width of [1280,390]){
+    await page.setViewportSize({width,height:844});await page.goto('about:blank');await page.goto('/formulas.html');await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
+    const figs=page.locator('[data-teaching-figure]');await expect(figs).toHaveCount(formulas.reduce((n,f)=>n+(f.figures?.length||0),0));
+    for(const f of formulas)for(let i=0;i<(f.figures||[]).length;i++)await page.locator('#'+f.id+' [data-teaching-figure]').nth(i).screenshot({path:info.outputPath(f.id+'-'+i+'-'+width+'.png')});
+    const bounds=async()=>page.locator('[data-teaching-figure] svg text').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();return r.width>0&&(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1)}).map(e=>e.textContent));expect(await bounds()).toEqual([]);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await page.goto(problem);await expect(page.locator('main > .meta').first()).toContainText('標準');await page.locator('[data-open-answers]').click();await expect(page.locator('#solutions [data-teaching-figure]')).toHaveCount(3);await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});expect(await bounds()).toEqual([]);
+    for(const id of [1,2,4])await page.locator('#answer-'+id+' [data-teaching-figure]').screenshot({path:info.outputPath('SHM-'+id+'-'+width+'.png')});
+    await page.emulateMedia({media:'print'});await expect(page.locator('#answer-1 [data-teaching-figure]')).toBeVisible();await page.emulateMedia({media:'screen'});
+  }
+  await page.goto('/formulas-math.html');await expect(page.locator('#MATH-VEC-01 [data-teaching-figure]')).toHaveCount(2);
 });
