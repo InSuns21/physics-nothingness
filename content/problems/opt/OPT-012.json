@@ -1,0 +1,121 @@
+{
+  "id": "OPT-012",
+  "title": "丸い光の跡を二つの位置で測るおばさん",
+  "category": "OPT",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "レンズ",
+    "数値計算",
+    "グラフ",
+    "場合分け"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "OPT-LENS-01"
+  ],
+  "prerequisites": [
+    "薄い凸レンズの公式",
+    "三角形の相似",
+    "絶対値と一次関数",
+    "円の面積"
+  ],
+  "assumptions": [
+    "点光源を薄い凸レンズの光軸上に置き、レンズの反対側に実像ができる。近軸光線のみを考え、回折と収差を無視する。",
+    "円形開口の中心は光軸上にあり、開口面の照度は一様とする。受光面は通過した光をすべて受ける。絞りによってレンズの焦点距離は変化しない。"
+  ],
+  "problem": "<p>あるおばさんは、点光源と凸レンズ、光軸に垂直な受光面を図1のように配置した。点光源からレンズまでの距離を \\(a=30.0\\,\\mathrm{cm}\\)、レンズ面の円形開口の直径を \\(D=2.00\\,\\mathrm{cm}\\) とする。レンズから受光面までの距離を \\(x\\)、その面にできる円形の光の跡の直径を \\(c\\) とする。</p><p>おばさんは受光面の位置を変え、\\(x=12.0\\,\\mathrm{cm}\\) で \\(c=0.400\\,\\mathrm{cm}\\)、\\(x=14.0\\,\\mathrm{cm}\\) で \\(c=2/15\\,\\mathrm{cm}\\) を記録した。レンズの反対側にできる点光源の実像までの距離を \\(b\\)、焦点距離を \\(f\\) とする。受光面を取り除いたとき、開口を通った光線はすべて実像の位置に集まる。</p>",
+  "diagram": {
+    "caption": "図1　装置の側面。点光源と薄いレンズ、円形開口、可動の受光面。開口直径は見やすく誇張している。",
+    "svg": "<svg viewBox=\"0 0 440 255\" role=\"img\" aria-label=\"光軸上の点光源、30 cm離れた薄い凸レンズ、直径Dの開口と距離xにある受光面。\"><path d=\"M22 110H414\" stroke=\"#768591\" stroke-dasharray=\"5 4\"/><circle cx=\"38\" cy=\"110\" r=\"4\" fill=\"#a4521c\"/><text x=\"38\" y=\"94\" text-anchor=\"middle\">光源</text><path d=\"M225 38Q209 110 225 182Q241 110 225 38\" fill=\"#e7f1f5\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M225 16V76M225 144V199\" stroke=\"#344652\" stroke-width=\"5\"/><path d=\"M249 76V144M243 76H255M243 144H255\" stroke=\"#344652\" fill=\"none\"/><text x=\"261\" y=\"114\">D</text><path d=\"M38 110L225 76M38 110L225 144\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M330 25V195\" stroke=\"#344652\" stroke-width=\"4\"/><text x=\"330\" y=\"17\" text-anchor=\"middle\">受光面</text><text x=\"225\" y=\"211\" text-anchor=\"middle\">レンズ面</text><path d=\"M38 224H225M38 219V229M225 219V229M225 237H330M225 232V242M330 232V242\" fill=\"none\" stroke=\"#344652\"/><text x=\"131.5\" y=\"219\" text-anchor=\"middle\">a</text><text x=\"277.5\" y=\"231\" text-anchor=\"middle\">x</text></svg>"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "開口の上端・下端を通る光線を描き、受光面が実像の手前にある場合と奥にある場合について、相似から \\(c\\) を \\(D,x,b\\) で表せ。二つの場合を一つの式にまとめよ。"
+    },
+    {
+      "id": 2,
+      "html": "\\(x=12.0\\,\\mathrm{cm}\\) の測定だけから考えられる像距離 \\(b\\) をすべて求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "\\(x=14.0\\,\\mathrm{cm}\\) の測定を用いて正しい像距離と焦点距離を求めよ。求めた像距離に対して、横軸を \\(x\\)（cm）、縦軸を \\(c\\)（cm）とするグラフを \\(0\\le x\\le 22.5\\,\\mathrm{cm}\\) の範囲で描け。"
+    },
+    {
+      "id": 4,
+      "html": "受光面を \\(x=12.0\\,\\mathrm{cm}\\) に戻し、円形開口の直径を \\(1.00\\,\\mathrm{cm}\\) にした。光の跡の直径は何cmになるか。また、受光面が受ける全光量（単位時間当たりの光エネルギー）と、光の跡の面積当たりの平均照度は、それぞれ変更前の何倍になるか。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>開口の半径は \\(D/2\\) です。開口端から実像までの光線は直線です。図2では受光面の位置を二通り示します。</p><figure><svg viewBox=\"0 0 440 214\" role=\"img\" aria-label=\"光束の上端と下端が像Iで交差する。手前の受光面と奥の受光面のいずれでも相似三角形ができる。\"><path d=\"M38 97H410\" stroke=\"#768591\" stroke-dasharray=\"5 4\"/><path d=\"M65 37V157\" stroke=\"#344652\" stroke-width=\"3\"/><path d=\"M65 37L390 181M65 157L390 13\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M170 22V178M340 22V178\" stroke=\"#768591\" stroke-dasharray=\"4 3\"/><circle cx=\"200.4167\" cy=\"97\" r=\"4\" fill=\"#a4521c\"/><text x=\"200.4\" y=\"86\" text-anchor=\"middle\">I</text><text x=\"170\" y=\"195\" text-anchor=\"middle\">手前</text><text x=\"340\" y=\"195\" text-anchor=\"middle\">奥</text><text x=\"65\" y=\"176\" text-anchor=\"middle\">開口</text><path d=\"M49 37V157M44 37H54M44 157H54\" stroke=\"#344652\"/><text x=\"34\" y=\"101\" text-anchor=\"middle\">D</text><path d=\"M65 204H200.4167M65 199V209M200.4167 199V209\" stroke=\"#344652\"/><text x=\"132\" y=\"200\" text-anchor=\"middle\">b</text></svg><figcaption>図2　実像Iの手前と奥の光線束。二つの受光面は別々の測定状態を表す。</figcaption></figure><p>受光面が手前（\\(x<b\\)）なら、頂点を実像とする三角形の高さの比は \\((b-x)/b\\) です。</p>\\[\\frac{c}{D}=\\frac{b-x}{b}.\\]<p>奥（\\(x>b\\)）では、交差後の三角形を使うため、\\((x-b)/b\\) になります。実像位置では \\(c=0\\) です。したがって、</p>\\[\\boxed{c=D\\left|1-\\frac{x}{b}\\right|}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>測定から \\(c/D=0.400/2.00=0.200\\) です。</p>\\[\\left|1-\\frac{12.0}{b}\\right|=0.200.\\]<p>受光面が実像の手前なら \\(12.0/b=0.800\\)、奥なら \\(12.0/b=1.200\\) です。いずれも \\(b>0\\) を満たすので、</p>\\[\\boxed{b=15.0\\,\\mathrm{cm}\\quad\\text{または}\\quad10.0\\,\\mathrm{cm}}.\\]"
+    },
+    {
+      "id": 3,
+      "html": "<p>第二の位置 \\(x=14.0\\,\\mathrm{cm}\\) でそれぞれの候補を調べます。</p>\\[\\begin{aligned}b=15.0:\\quad c&=2\\left(1-\\frac{14}{15}\\right)=\\frac2{15}\\,\\mathrm{cm},\\\\b=10.0:\\quad c&=2\\left(\\frac{14}{10}-1\\right)=0.800\\,\\mathrm{cm}.\\end{aligned}\\]<p>測定値と一致するのは \\(b=15.0\\,\\mathrm{cm}\\) だけです。薄いレンズの公式を用いると、</p>\\[\\frac1f=\\frac1{30.0}+\\frac1{15.0}=\\frac1{10.0}\\quad(\\mathrm{cm^{-1}}).\\]<p>よって焦点距離は \\(f=10.0\\,\\mathrm{cm}\\) です。グラフは \\(c=2|1-x/15|\\) のV字形となり、\\((0,2),(15,0),(22.5,1)\\) を通ります。傾きは像より手前では \\(-2/15\\)、奥では \\(+2/15\\) です。図3の全開の線と一致します。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>像距離と受光面の位置は変わりませんから、直径は開口直径に比例します。</p>\\[c'=0.400\\times\\frac{1.00}{2.00}=\\boxed{0.200\\,\\mathrm{cm}}.\\]<p>開口面の照度は一様なので、通過する全光量は開口面積に比例します。</p>\\[\\frac{\\text{変更後の全光量}}{\\text{変更前の全光量}}=\\left(\\frac{1.00}{2.00}\\right)^2=\\boxed{\\frac14}.\\]<p>受光面の光の跡の面積も直径の二乗に比例するため1/4倍になります。全光量を光の跡の面積で割った平均照度は、\\((1/4)/(1/4)=\\boxed{1\\text{倍}}\\) です。小さく絞ると跡は小さくなりますが、この理想条件の非結像位置では平均照度は変わりません。実像位置では幾何光学の点像の面積が零になるため、この平均照度の比較は適用しません。</p>"
+    }
+  ],
+  "numericalResult": "第一測定の像距離候補は \\(15.0,10.0\\,\\mathrm{cm}\\)。第二測定で \\(b=15.0\\,\\mathrm{cm}\\)、\\(f=10.0\\,\\mathrm{cm}\\)。絞り後の直径 \\(0.200\\,\\mathrm{cm}\\)、全光量1/4倍、平均照度1倍。",
+  "questionFormats": [
+    "numerical",
+    "graph"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      2,
+      3,
+      4
+    ],
+    "graph": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "defocus-circle",
+    "afterQuestion": 4,
+    "params": {
+      "objectDistance": 30,
+      "imageDistance": 15,
+      "diameter": 2,
+      "maxScreen": 22.5,
+      "initialScreen": 12
+    },
+    "caption": "図3　光束の断面、光の跡、受光面の位置と直径のグラフ。光軸方向と直径方向の縮尺は異なる。破線の像位置は受光面を取り除いた場合の位置。 像位置の点像は表示上の点記号で示す。",
+    "learningGoal": "受光面が像の位置を通過するときのV字形の変化と、絞りによる直径・全光量の変化を確かめる。"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは、ピントを合わせずにぼけた光の跡からレンズの焦点距離を調べたかったらしい。カメラでは受光面と像のずれが錯乱円を生じます。許容する錯乱円の直径を決めれば、どの距離の物体まで鮮明に写るかを評価できます。開口を絞ると幾何学的なぼけは小さくなりますが、実際には光の回折があるため、無限に絞れば無限に鮮明になるわけではありません。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 3 §2.4 Thin Lenses",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses",
+      "scope": "2026-12-29本文確認。薄い凸レンズの結像、光線図と公式。"
+    },
+    {
+      "title": "Stanford ISETCam: The circle of confusion",
+      "url": "https://web.stanford.edu/~wandell/data/isetcam/optics/s_opticsCoC.html",
+      "scope": "2026-12-29本文確認。幾何的なぼけ径、開口、被写界深度。"
+    },
+    {
+      "title": "TOMAS 慶應医学部2023年度物理の分析",
+      "url": "https://www.tomas.co.jp/medic/exam-analysis/keio-university_2023/butsuri.php",
+      "scope": "REF-MEDICALでの二次分析。眼球モデルの一般論点のみ。原問題・原図は未確認。"
+    }
+  ],
+  "rightsReview": "REF-MEDICALの独立設計を実装。慶應の眼球モデル・フェルマー原理・原図・数値・問題文・誘導を採用せず、単レンズと可変受光面・開口の逆推定を独自に制作。参考資料の図・文章は転載しない。",
+  "verification": "同一担当の高校生役試解・教員役検算。相似、絶対値、薄レンズ式、面積比だけで完結。光線を直接直線補間し、ぼけ径と候補を独立検算。人間の高校生・別担当による試解は未実施。"
+}
