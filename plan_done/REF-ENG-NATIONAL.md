@@ -1,6 +1,8 @@
 # REF-ENG-NATIONAL — 全国の大学の機械力学・振動工学・制御工学の公開教材調査
 
-状態: 作業中
+状態: 完了（マージで確定）
+PR: #94（claim #90）
+成果物: docs/audits/REF-ENG-NATIONAL.md、EX-ENG-11
 担当: chatgpt-ref-center-20261229-180430
 着手: 2026-12-29T18:14:30+09:00
 
@@ -36,3 +38,6 @@ REF-ENG-FLUID/CTRL/THERMO/MAT（正式IDは台帳参照）と全国の探索母�
 
 ## 並行作業との分離
 REF-ENG-CTRL・REF-ENG-MATのclaimを確認。今回の実装は機械力学・振動工学に重点を置き、制御の詳細調査はREF-ENG-CTRLへ委ねる。共有台帳に競合する更新はしない。
+
+## 実施結果
+[全国調査監査](../docs/audits/REF-ENG-NATIONAL.md) を作成し、40校＋追加3校を探索対象、5校を新規関連本文確認として記録。EX-ENG-11を追加し、EX-ENGの依存を更新。共通母集団はREF-ENG-CTRL作成の正本を参照。地域別の本文確認不足・独立レビュー・全頁確認・教材実装は後続の監査または子計画で扱う。
