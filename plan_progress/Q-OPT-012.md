@@ -1,6 +1,9 @@
 # Q-OPT-012 — 丸い光の跡を二つの位置で測るおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-opt012-20261229T225024JST
+着手: 2026-12-29T13:50:38.859+00:00
+成果物パス: content/problems/opt/OPT-012.json, docs/audits/Q-OPT-012.md, 物理モデル・プレイヤー・検証
 
 依存: FORM-WAV、REF-MEDICAL（台帳を正とする）
 
