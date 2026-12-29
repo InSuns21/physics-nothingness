@@ -74,6 +74,8 @@ for(const form of qa(document,'[data-problem-filter]')){
   form.addEventListener('submit',e=>{e.preventDefault();filter();});
   form.addEventListener('reset',()=>setTimeout(filter,0));
   filter();
+  // Navigation and filtering must not accept changes before their handlers exist.
+  category.disabled=false;
 }
 
 for(const root of qa(document,'[data-animation-kind="immersed-cart"]'))players.push(attachCartPlayer(root));

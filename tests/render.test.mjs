@@ -113,7 +113,7 @@ test('cards require a direct answer except formula recall and support reversible
 test('category listings switch pages even when the current category has no problems',()=>{
   for(const id of Object.keys(categories)){
     const html=renderListing([],{base:'../',category:id});
-    assert.ok(html.includes('data-category-filter data-category-navigation'));
+    assert.ok(html.includes('data-category-filter data-category-navigation disabled'));
     assert.ok(html.includes('value="" data-href="../problems.html"'));
     for(const target of Object.keys(categories)){
       assert.ok(html.includes('value="'+target+'" data-href="../categories/'+target.toLowerCase()+'.html"'+(target===id?' selected':'')));
