@@ -1,6 +1,7 @@
 # Q-THM-002 — 二つの気体でばね付きピストンを動かすおじさん
 
-状態: 作業中
+状態: 完了（マージで確定）
+PR: #152（claim）、実装PR番号は作成後記入
 担当: agent-q-thm-002-20261229-203959
 着手: 2026-12-29T20:57:47+09:00
 成果物: content/problems/thm/THM-002.json, src/physics/two-gas-piston.mjs, src/web/two-gas-piston-player.mjs, tests/two-gas-piston.test.mjs, docs/audits/Q-THM-002.md
@@ -16,3 +17,8 @@ THM-001は非理想気体。本題は二室と拘束の切替。
 
 ## 完了条件
 AGENTS.md・docs/source-policy.md・prompts/solution-explanation.mdに従い、高校範囲で完結するD3/D4独立大問、定量的最終小問、自作設定図・必要な解説図とアニメーション、科学技術の意義、全小問検算・高校生役試解・教員役監査・出典権利・表示・CIを記録しマージする。問題制作は未実施。
+
+## 成果物・検証
+
+- 正式問題・接触前後の自由物体図・二段階の準静的加熱プレイヤー・単体検査・変更対象ブラウザ検査。
+- [制作監査](../docs/audits/Q-THM-002.md)。人間試解・独立担当レビュー・画像目視は未実施、CI結果はPRで確認。

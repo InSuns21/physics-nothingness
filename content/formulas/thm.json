@@ -253,8 +253,9 @@
     "example": "1.0 mol、300 K、100 kPa の気体の体積は、\n\\[V=\\frac{1.0\\times8.31\\times300}{1.00\\times10^5}\\]\n\\[V=2.49\\times10^{-2}\\,\\mathrm{m^3}\\simeq24.9\\,\\mathrm L\\]",
     "misuse": "ゲージ圧、セルシウス温度、LをPa・m³の式にそのまま混在させない。",
     "relatedProblemIds": [
-      "THM-004",
-      "THM-001"
+      "THM-001",
+      "THM-002",
+      "THM-004"
     ],
     "cards": [
       {
@@ -390,7 +391,9 @@
     "derivation": "分子1個の平均並進運動エネルギーは \\(\\frac32k_{\\mathrm B}T\\) なので、分子数 N を掛けると内部エネルギーになります。状態方程式から pV の形でも表せます。",
     "example": "2.0 mol の単原子分子理想気体を10 K温めると、\n\\[\\Delta U=\\frac32\\times2.0\\times8.31\\times10=249.3\\,\\mathrm J\\]",
     "misuse": "二原子分子などに3/2を無条件で用いない。内部エネルギー変化と受け取った熱量が常に等しいわけではない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "THM-002"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -438,7 +441,8 @@
     "example": "100 kPa のまま 2.0 L から 5.0 L に膨張すると、\n\\[\\Delta V=(5.0-2.0)\\times10^{-3}\\,\\mathrm{m^3}\\]\n\\[W=1.00\\times10^5\\times3.0\\times10^{-3}=300\\,\\mathrm J\\]\n圧縮で同じ経路を逆に進むと −300 J になります。p を kPa、V を L で表したグラフでは、1 kPa·L = 1 J です。",
     "misuse": "圧力が変化する場合、最後の圧力と体積変化をそのまま掛けない。圧縮では W が負になることに注意します。",
     "relatedProblemIds": [
-      "THM-001"
+      "THM-001",
+      "THM-002"
     ],
     "cards": [
       {
@@ -493,7 +497,8 @@
     "example": "気体が500 Jの熱を受け取って200 Jの仕事をしたとき、\n\\[\\Delta U=500-200=300\\,\\mathrm J\\]\n逆に200 Jの仕事を外部から受ける場合は W = −200 J です。",
     "misuse": "熱を受け取った量を常に内部エネルギー変化としない。仕事の符号規約を途中で変えない。",
     "relatedProblemIds": [
-      "THM-001"
+      "THM-001",
+      "THM-002"
     ],
     "cards": [
       {
@@ -609,7 +614,9 @@
     "derivation": "状態方程式から p/T は一定です。体積の変化がないので体積仕事が0となり、第一法則から Q=ΔU です。",
     "example": "体積4.0 Lの単原子分子理想気体の圧力が100 kPaから150 kPaに上がると、\n\\[Q=\\Delta U=\\frac32\\times4.0\\times(150-100)=300\\,\\mathrm J\\]",
     "misuse": "圧力が変わっても体積変化がなければ体積仕事は0。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "THM-002"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -731,7 +738,8 @@
     "example": "200 kPa、2.0 L の気体を等温で 4.0 L まで膨張させると、\n\\[p_2=\\frac{200\\times2.0}{4.0}=100\\,\\mathrm{kPa}\\]\nとなります。例えば、この区間の p–V 図の面積が 277 J と与えられていれば、\n\\[W=277\\,\\mathrm J,\\quad Q=277\\,\\mathrm J\\]\nと求められます。",
     "misuse": "等温変化と断熱変化を混同しない。等温膨張で温度を保つには、外部にした仕事の分だけ吸熱する必要があります。",
     "relatedProblemIds": [
-      "THM-001"
+      "THM-001",
+      "THM-002"
     ],
     "cards": [
       {
