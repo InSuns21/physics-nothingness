@@ -344,7 +344,7 @@
     "id": "Q-EM-002",
     "kind": "problem",
     "title": "導体棒を引いてからコンデンサーを放電するおじさん",
-    "asset": "問題 EM-002（具体パスはclaim時に確定）",
+    "asset": "content/problems/em/EM-002.json, src/physics/em-002.mjs, src/web/em-002-player.mjs, tests/em-002.test.mjs, docs/audits/Q-EM-002.md",
     "dependencies": [
       "FORM-EM"
     ],
