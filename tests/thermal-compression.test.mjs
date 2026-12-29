@@ -13,8 +13,8 @@ test('THM-001 inverse model, exact endpoints and work',()=>{
   near(mid.work,400*Math.log(2));near(end.work-mid.work,mid.work);
   near(end.work,800*Math.log(2));near(end.idealWork,600*Math.log(2));
   near(end.work-end.idealWork,200*Math.log(2));
-  assert.equal(Math.round(end.work),555); // exact ln2 rounds to 555; printed question instructs ln2=0.693 -> 554.4
-  assert.equal(Math.round(800*0.693),554);
+  assert.equal(Math.round(end.work),555);
+  assert.equal(Math.round(800*0.69315),555);
 });
 test('compression work derivative and independent quadrature',()=>{
   const n=10000,h=(p.start-p.end)/n;let integral=0;

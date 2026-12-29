@@ -63,3 +63,37 @@ test('@merge-smoke affected formula pages and one card per page',async({page})=>
     await expect(page.locator('mjx-merror')).toHaveCount(0);
   }
 });
+
+test('@merge-smoke THM-001 analytical compression controls and geometry',async({page},info)=>{
+  test.skip(!enabled||!scope?.problems?.includes('THM-001'),'unchanged compression exercise');
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  for(const width of [1280,390]){
+    await page.setViewportSize({width,height:844});await page.goto('/problems/THM-001.html');
+    await expect(page.locator('#setup svg')).toBeVisible();
+    await page.locator('[data-open-answers]').click();await ready(page);
+    const player=page.locator('[data-animation-kind="thermal-compression"]');
+    await player.scrollIntoViewIfNeeded();
+    const slider=player.locator('[data-time]'),out=player.locator('[data-state]'),button=player.locator('[data-play]');
+    await expect(out).toContainText('V = 6.00 L / p = 100.0 kPa');
+    await slider.fill('0.667');await expect(out).toContainText('V = 4.00 L / p = 200.1 kPa');
+    await slider.fill('1');await expect(out).toContainText('V = 3.00 L / p = 400.0 kPa / 圧縮仕事 = 554.5 J / 理想気体 = 415.9 J');
+    expect(await player.locator('svg').evaluate(svg=>{
+      const n=(s,a)=>Number(svg.querySelector(s).getAttribute(a));
+      return n('[data-thermal-gas]','x')+n('[data-thermal-gas]','width')-n('[data-thermal-piston]','x');
+    })).toBe(0);
+    const bad=await page.locator('svg text').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();return r.width>0&&(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1);}).map(e=>e.textContent));
+    expect(bad).toEqual([]);
+    await player.locator('svg').screenshot({path:info.outputPath('THM-001-compression-'+width+'.png')});
+    await page.locator('#setup svg').screenshot({path:info.outputPath('THM-001-setup-'+width+'.png')});
+    await player.locator('[data-reset]').click();await expect(out).toContainText('V = 6.00 L');
+    await button.click();await expect(button).toHaveText('停止');
+    await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);
+    await button.click();await expect(button).toHaveText('再生');
+    await button.click();await page.locator('[data-close-answers]').click();await expect(button).toHaveText('再生');
+    await page.locator('[data-open-answers]').click();await page.emulateMedia({media:'print'});
+    await expect(player.locator('svg')).toBeVisible();await expect(button).not.toBeVisible();
+    await player.locator('svg').screenshot({path:info.outputPath('THM-001-print-'+width+'.png')});
+    await page.emulateMedia({media:'screen'});
+  }
+  expect(errors).toEqual([]);
+});
