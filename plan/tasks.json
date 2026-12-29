@@ -270,7 +270,9 @@
       "REF-ISCT",
       "REF-CHATGPT-MATH",
       "REF-CENTER",
-      "EX-AUDIT"
+      "EX-AUDIT",
+      "REV-VISUAL",
+      "HARD-REVIEW"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -872,5 +874,29 @@
       "BASE"
     ],
     "detail": "19世紀科学とAWS SAPのCIを参考に、JSON単位差分・影響ページ・安全な全体フォールバック・headless shell・定期全体検証・公開整合性を整備。"
+  },
+  {
+    "id": "REV-VISUAL",
+    "kind": "revision",
+    "title": "公式集の図版とSHM-003の静止解説図の補強",
+    "asset": "content/formulas.json, content/problems.json, src/render.mjs, docs/audits/REV-VISUAL.md, tests/",
+    "dependencies": [
+      "BASE",
+      "FORM-MATH"
+    ],
+    "detail": "全既存公式の図必要性を監査し、幾何・力・グラフ・数値例に対応する独自SVGと単振動の力・位置・エネルギー図を追加する。"
+  },
+  {
+    "id": "HARD-REVIEW",
+    "kind": "design",
+    "title": "難関大入試水準の難度校正と問題配分",
+    "asset": "難度監査表・過去問照合記録・既存Q計画の改訂/不足子計画",
+    "dependencies": [
+      "REF-WASEDA",
+      "REF-ISCT",
+      "REF-CENTER",
+      "REF-CHATGPT-MATH"
+    ],
+    "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、通常編の難関中心の配分を監査する。"
   }
 ]
