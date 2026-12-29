@@ -1,6 +1,9 @@
 # Q-OPT-006 — 二枚のレンズの間隔を変え続けるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-opt-006-20261230T000607JST
+着手: 2026-12-30T00:06:07+09:00
+成果物パス: content/problems/opt/OPT-006.json、docs/audits/Q-OPT-006.md、必要な個別検証
 
 依存: FORM-WAV（台帳を正とする）
 
