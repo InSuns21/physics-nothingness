@@ -94,6 +94,8 @@ if(scope?.problems?.includes('EM-006')&&sectorTarget&&!problemTargets.includes(s
 // Use a prompt with inline TeX as the representative shared-change card.
 const steppedTarget=problems.find(p=>p.id==='SHM-004');
 if(scope?.problems?.includes('SHM-004')&&steppedTarget&&!problemTargets.includes(steppedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(steppedTarget);}
+const vesselTarget=problems.find(p=>p.id==='THM-003');
+if(scope?.problems?.includes('THM-003')&&vesselTarget&&!problemTargets.includes(vesselTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vesselTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
@@ -193,6 +195,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       await page.emulateMedia({media:'print'});await expect(player.locator('.controls')).toBeHidden();await expect(player.locator('[data-float-body]')).toBeVisible();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='THM-003'){
+      const player=page.locator('[data-animation-kind="inverted-vessel"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('S = 2.00 N');
+        const initial=await player.locator('[data-vessel-interface]').getAttribute('d');
+        await slider.fill('1');await expect(out).toContainText('S = -2.00 N');await expect(out).toContainText('開口到達');
+        expect(await player.locator('[data-vessel-interface]').getAttribute('d')).not.toBe(initial);
+        await player.screenshot({path:info.outputPath('vessel-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await slider.fill('1');await page.emulateMedia({media:'print'});await expect(player.locator('[data-vessel-interface]')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-012'){
       const player=page.locator('[data-animation-kind="rlc-half-power"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
