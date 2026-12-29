@@ -1,7 +1,7 @@
 # Q-THM-002 — 二つの気体でばね付きピストンを動かすおじさん
 
 状態: 完了（マージで確定）
-PR: #152（claim）、実装PR番号は作成後記入
+PR: #154（実装）、#152（claim）
 担当: agent-q-thm-002-20261229-203959
 着手: 2026-12-29T20:57:47+09:00
 成果物: content/problems/thm/THM-002.json, src/physics/two-gas-piston.mjs, src/web/two-gas-piston-player.mjs, tests/two-gas-piston.test.mjs, docs/audits/Q-THM-002.md
