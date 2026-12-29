@@ -37,10 +37,16 @@ window.addEventListener('hashchange',()=>revealAnchor(location.hash));
 for(const form of qa(document,'[data-problem-filter]')){
   const list=q(document,'[data-problem-list]');
   const rows=qa(list,'.problem-row');
+  const category=q(form,'[data-category-filter]');
+  const categoryNavigation=category.hasAttribute('data-category-navigation');
+  if(categoryNavigation)category.addEventListener('change',()=>{
+    const href=category.selectedOptions[0]?.dataset.href;
+    if(href)location.assign(href);
+  });
   const normalize=s=>s.normalize('NFKC').toLocaleLowerCase();
   function filter(){
     const search=normalize(q(form,'[data-query]').value.trim());
-    const cat=q(form,'[data-category-filter]').value;
+    const cat=categoryNavigation?'':category.value;
     const level=q(form,'[data-difficulty-filter]').value;
     const tags=qa(form,'[data-tag]:checked').map(el=>el.value);
     let n=0;
