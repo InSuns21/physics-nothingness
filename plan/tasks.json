@@ -274,7 +274,8 @@
       "EX-AUDIT",
       "REV-VISUAL",
       "HARD-REVIEW",
-      "REV-CONTACT"
+      "REV-CONTACT",
+      "REV-FORMULA-HIGH-SCHOOL"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -960,5 +961,18 @@
       "BASE"
     ],
     "detail": "全問題の関連公式リンクを公式集の正式名称で表示し、恒久IDは参照・アンカーに維持。共通データから生成し、表示とリンク先の回帰を検証する。"
+  },
+  {
+    "id": "REV-FORMULA-HIGH-SCHOOL",
+    "kind": "revision",
+    "title": "高校物理公式集としての表記・解説・カード横断改訂",
+    "asset": "content/formulas.json, 必要な共通表示・テスト, docs/audits/REV-FORMULA-HIGH-SCHOOL.md",
+    "dependencies": [
+      "BASE",
+      "FORM-MATH",
+      "FORM-THM",
+      "FORM-ATM"
+    ],
+    "detail": "複数の高校物理公式集と照合し、現行公式の高校標準・入試誘導の主公式・図・記号・導出・計算例・カードを監査・改訂。THM-CYCLE-01を優先し、大学的な記法は任意の発展へ分離する。"
   }
 ]
