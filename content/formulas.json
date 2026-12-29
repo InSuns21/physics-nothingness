@@ -1,0 +1,106 @@
+[
+  {
+    "id": "MEC-HOOKE-01",
+    "category": "MEC",
+    "level": "high-school",
+    "title": "フックの法則",
+    "equation": "F=-kx",
+    "meaning": "\\(x\\) を自然長からの変位としたとき、ばねの力は変位と逆向きで大きさが変位に比例する。",
+    "conditions": "ばねが線形弾性範囲にあり、変位の符号と力の正方向が一致する座標を用いる。",
+    "units": "\\(F:\\mathrm N,\\ k:\\mathrm{N/m},\\ x:\\mathrm m\\)",
+    "derivation": "ばね定数は変位に対する力の大きさの比例係数。復元力は変位と逆向きなので負号を付ける。",
+    "example": "\\(k=20\\,\\mathrm{N/m},x=0.10\\,\\mathrm m\\) なら \\(F=-2.0\\,\\mathrm N\\)。",
+    "misuse": "力の符号と大きさを混同しない。自然長からの変位と、外力を含む平衡位置からの変位は一般には異なる。",
+    "relatedProblemIds": [
+      "SHM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "自然長からの変位とばねの復元力を結ぶ式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "フックの法則を使う条件と負号の意味は？"
+      }
+    ]
+  },
+  {
+    "id": "SHM-PERIOD-01",
+    "category": "SHM",
+    "level": "high-school",
+    "title": "単振動の角振動数と周期",
+    "equation": "\\omega=\\sqrt{\\frac{k}{m}},\\quad T=\\frac{2\\pi}{\\omega}",
+    "meaning": "復元力の比例係数が大きいほど周期は短く、質量が大きいほど長い。",
+    "conditions": "質量一定、復元力が変位に比例して逆向き、減衰・外力なし。",
+    "units": "\\(\\omega:\\mathrm{rad/s},\\ T:\\mathrm s,\\ k:\\mathrm{N/m},\\ m:\\mathrm{kg}\\)",
+    "derivation": "運動方程式 \\(ma=-kx\\) より \\(a=-(k/m)x\\)。単振動の \\(a=-\\omega^2x\\) と比較する。",
+    "example": "\\(m=2.0\\,\\mathrm{kg},k=8.0\\,\\mathrm{N/m}\\) なら \\(\\omega=2.0\\,\\mathrm{rad/s},T=\\pi\\,\\mathrm s\\)。",
+    "misuse": "角振動数と振動数を混同しない。非線形ばねの大振幅運動や強い減衰にはそのまま使わない。",
+    "relatedProblemIds": [
+      "SHM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "ばねと質点の単振動の角振動数・周期は？"
+      },
+      {
+        "type": "meaning",
+        "prompt": "質量を増やすと周期はどう変わるか？"
+      }
+    ]
+  },
+  {
+    "id": "SHM-TIME-01",
+    "category": "SHM",
+    "level": "high-school",
+    "title": "右端から放した単振動",
+    "equation": "x=A\\cos(\\omega t),\\quad v=-A\\omega\\sin(\\omega t)",
+    "meaning": "右端で静止していた質点の変位と速度の時間変化。速度は変位グラフの傾きに一致する。",
+    "conditions": "単振動で \\(x(0)=A,\\ v(0)=0,\\ A\\gt0\\) を満たす。",
+    "units": "\\(x,A:\\mathrm m,\\ v:\\mathrm{m/s},\\ t:\\mathrm s,\\ \\omega:\\mathrm{rad/s}\\)",
+    "derivation": "余弦関数の初期値は1、微分は \\(-\\sin\\) なので初速度は0。時間微分により速度を得る。",
+    "example": "\\(A=0.10\\,\\mathrm m,\\omega=2\\,\\mathrm{rad/s}\\) のとき、原点を最初に通過する時刻は \\(\\pi/4\\,\\mathrm s\\)、速度は \\(-0.20\\,\\mathrm{m/s}\\)。",
+    "misuse": "原点から初速度を与えた場合は初期位相が異なる。速さは速度の絶対値。",
+    "relatedProblemIds": [
+      "SHM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "正の折り返し点で静止させて放した単振動の変位・速度は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "この余弦関数の位相が0になる初期条件は？"
+      }
+    ]
+  },
+  {
+    "id": "SHM-ENERGY-01",
+    "category": "SHM",
+    "level": "high-school",
+    "title": "単振動の力学的エネルギー",
+    "equation": "E=\\frac12mv^2+\\frac12kx^2=\\frac12kA^2",
+    "meaning": "運動エネルギーとばねの弾性エネルギーの和が一定。",
+    "conditions": "保存力だけが仕事をし、ばねは線形、振幅は一定。重力位置エネルギーが一定の水平運動を想定する。",
+    "units": "\\(E:\\mathrm J,\\ m:\\mathrm{kg},\\ v:\\mathrm{m/s},\\ k:\\mathrm{N/m},\\ x,A:\\mathrm m\\)",
+    "derivation": "折り返し点では \\(v=0,\\ |x|=A\\)。そこでの全エネルギーと任意の時刻の全エネルギーを等置する。",
+    "example": "\\(k=8.0\\,\\mathrm{N/m},A=0.10\\,\\mathrm m\\) なら \\(E=0.040\\,\\mathrm J\\)。",
+    "misuse": "摩擦でエネルギーが失われる場合や、途中でばね定数を変更する場合に保存を仮定しない。",
+    "relatedProblemIds": [
+      "SHM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "減衰のない水平ばね振動の全エネルギーは？"
+      },
+      {
+        "type": "meaning",
+        "prompt": "折り返し点と原点でエネルギーはどのように分配されるか？"
+      }
+    ]
+  }
+]

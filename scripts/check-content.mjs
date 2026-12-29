@@ -1,0 +1,9 @@
+import {readFileSync} from 'node:fs';
+import {validate,formatStats} from '../src/schema.mjs';
+import {fromMeasurements} from '../src/physics/shm.mjs';
+const problems=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url)));
+const formulas=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url)));
+validate(problems,formulas);
+for(const p of problems)if(p.animation.kind==='shm-gates')fromMeasurements(p.animation.params);
+console.log('PASS: problem/formula schema and reciprocal links');
+console.log(JSON.stringify(formatStats(problems),null,2));

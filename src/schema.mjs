@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+export const categories={MEC:'力学',SHM:'単振動',THM:'熱力学',WAV:'波動',OPT:'光学',EM:'電磁気学',ATM:'原子物理',MIX:'横断'};
+export const tags='運動方程式、力のつり合い、摩擦、拘束条件、相対運動、保存則、運動量、重心、衝突、円運動、剛体、万有引力、浮力、流体、変質量系、単振動、連成振動、共振、減衰、断熱、熱機関、気体分子運動論、定常波、ドップラー、干渉、回折、屈折、レンズ、電場、電位、コンデンサー、直流回路、交流回路、磁場、電磁誘導、荷電粒子、加速器、光電効果、物質波、放射性崩壊、微積分、近似、全微分、場合分け、グラフ、数値計算、誤差'.split('、');
+export const levels={'high-school':'高校標準','guided':'入試誘導','advanced':'発展'};
+export const cardTypes={equation:'公式名・現象 → 式',condition:'式 → 条件',meaning:'式 → 意味',phenomenon:'現象 → 法則',graph:'グラフ → 法則'};
+const formats=['numerical','graph','qualitative'];
+const nonempty=x=>typeof x==='string'&&x.trim().length>0;
+const unique=a=>Array.isArray(a)&&new Set(a).size===a.length;
+export function validate(problems,formulas){
+  assert.ok(Array.isArray(problems)&&Array.isArray(formulas));
+  assert.ok(unique(problems.map(p=>p.id)),'duplicate problem ID');
+  assert.ok(unique(formulas.map(f=>f.id)),'duplicate formula ID');
+  const pids=new Set(problems.map(p=>p.id)),fids=new Set(formulas.map(f=>f.id));
+  for(const p of problems){
+    const msg=p.id+': ';
+    assert.match(p.id,/^(?:[A-Z]+-\d{3}|EX-[A-Z0-9-]+)$/);
+    assert.ok(['normal','extra'].includes(p.track)&&['formal','fixture'].includes(p.status),msg+'track/status');
+    assert.ok(Object.hasOwn(categories,p.category)&&['D1','D2','D3','D4'].includes(p.difficulty),msg+'category/difficulty');
+    assert.ok(Number.isFinite(p.estimatedMinutes)&&p.estimatedMinutes>0,msg+'time');
+    if(p.track==='normal') {assert.equal(p.mathLevel,'high-school',msg+'normal scope');assert.ok(p.id.startsWith(p.category+'-'),msg+'ID prefix');}
+    for(const k of ['title','problem','rightsReview','verification','numericalResult'])assert.ok(nonempty(p[k]),msg+k);
+    for(const k of ['prerequisites','assumptions'])assert.ok(Array.isArray(p[k])&&p[k].every(nonempty),msg+k);
+    assert.ok(unique(p.tags)&&p.tags.every(t=>tags.includes(t)),msg+'tags');
+    assert.ok(unique(p.formulaIds)&&p.formulaIds.every(id=>fids.has(id)),msg+'formula links');
+    assert.ok(p.diagram&&(p.diagram.kind==='shm-gates'||nonempty(p.diagram.svg))&&nonempty(p.diagram.caption),msg+'diagram');
+    assert.ok(Array.isArray(p.questions)&&p.questions.length>0&&Array.isArray(p.solution)&&p.solution.length===p.questions.length,msg+'questions/answers');
+    p.questions.forEach((q,i)=>{assert.equal(q.id,i+1,msg+'question number');assert.equal(p.solution[i].id,q.id,msg+'answer number');assert.ok(nonempty(q.html)&&nonempty(p.solution[i].html),msg+'question text');});
+    assert.ok(unique(p.questionFormats)&&p.questionFormats.every(f=>formats.includes(f)),msg+'formats');
+    assert.deepEqual(Object.keys(p.formatEvidence).sort(),[...p.questionFormats].sort(),msg+'format evidence keys');
+    for(const ns of Object.values(p.formatEvidence))assert.ok(unique(ns)&&ns.length>0&&ns.every(n=>p.questions.some(q=>q.id===n)),msg+'format evidence questions');
+    if(!p.questionFormats.includes('numerical'))assert.ok(nonempty(p.numericalExceptionReason),msg+'numerical exception');
+    assert.ok(p.column&&['おじさん','おばさん'].includes(p.column.person)&&nonempty(p.column.html),msg+'column');
+    assert.ok(p.animation&&(p.animation.kind==='shm-gates'?(p.questions.some(q=>q.id===p.animation.afterQuestion)&&nonempty(p.animation.learningGoal)):nonempty(p.animation.omissionReason)&&nonempty(p.animation.staticAlternative)),msg+'animation');
+    assert.ok(Array.isArray(p.sources)&&p.sources.length>0&&p.sources.every(s=>nonempty(s.title)&&/^https?:\/\//.test(s.url)&&nonempty(s.scope)),msg+'sources');
+    if(p.lecture)assert.ok(nonempty(p.lecture.title)&&nonempty(p.lecture.html),msg+'lecture');
+  }
+  for(const f of formulas){
+    assert.ok(/^[A-Z][A-Z0-9-]+$/.test(f.id)&&Object.hasOwn(categories,f.category)&&Object.hasOwn(levels,f.level),f.id+' metadata');
+    for(const key of ['title','equation','meaning','conditions','units','derivation','example','misuse'])assert.ok(nonempty(f[key]),f.id+' '+key);
+    assert.ok(unique(f.relatedProblemIds)&&f.relatedProblemIds.every(id=>pids.has(id)),f.id+' related problem');
+    for(const id of f.relatedProblemIds)assert.ok(problems.find(p=>p.id===id).formulaIds.includes(f.id),f.id+' reciprocal link');
+    assert.ok(Array.isArray(f.cards)&&f.cards.length>=2&&unique(f.cards.map(c=>c.type))&&f.cards.every(c=>Object.hasOwn(cardTypes,c.type)&&nonempty(c.prompt)),f.id+' cards');
+    assert.ok(f.cards.some(c=>c.type==='equation')&&f.cards.some(c=>['condition','meaning'].includes(c.type)),f.id+' card coverage');
+  }
+  for(const p of problems)for(const id of p.formulaIds)assert.ok(formulas.find(f=>f.id===id).relatedProblemIds.includes(p.id),p.id+' reciprocal formula link');
+}
+export function formatStats(problems){
+  const normal=problems.filter(p=>p.track==='normal'&&p.status==='formal'),total=normal.length;
+  return {total,...Object.fromEntries(formats.map(f=>{const count=normal.filter(p=>p.questionFormats.includes(f)).length;return [f,{count,percent:total?100*count/total:0}]}))};
+}
