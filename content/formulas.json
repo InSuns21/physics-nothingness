@@ -5916,7 +5916,9 @@
     "derivation": "位置の差を時間で割ります。\n\\[v_{A/B}=\\frac{\\Delta x_A-\\Delta x_B}{\\Delta t}\\]",
     "example": "右を正とし、Aが7 m/s、Bが3 m/sで右に進むとき、\n\\[v_{A/B}=7-3=4\\,\\mathrm{m/s}\\]",
     "misuse": "速さだけを引かず、向きの符号を含めます。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-009"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -5974,7 +5976,9 @@
     "derivation": "速度と時刻のグラフは直線です。変位は符号付き面積なので、\n\\[x=\\frac{v_0+v}{2}t\\]\n速度の式を代入すると第2式が得られます。時間を消去すると第3式になります。",
     "example": "初速度2 m/s、加速度3 m/s²で4 s進むと、\n\\[\\begin{aligned}v&=2+3\\times4=14\\,\\mathrm{m/s}\\\\x&=2\\times4+\\tfrac12\\times3\\times4^2\\\\&=32\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "加速度が変わる運動にそのまま使いません。変位と道のりも区別します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-009"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -6085,7 +6089,9 @@
     "derivation": "運動の第2法則そのものです。加速度は合力と同方向で、質量が大きいほど同じ力に対する加速度は小さくなります。",
     "example": "水平な床上の2 kgの物体に右向き10 N、左向き4 Nの水平力がはたらくと、\n\\[a=\\frac{10-4}{2}=3\\,\\mathrm{m/s^2}\\]",
     "misuse": "作用・反作用は異なる物体にはたらくため、一つの物体の合力として相殺しません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-009"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -6143,7 +6149,9 @@
     "derivation": "静止中はつり合いに必要な摩擦力を求め、最大値と比較します。すべり出した後は動摩擦力を使います。",
     "example": "垂直抗力20 N、静止摩擦係数0.4、動摩擦係数0.3とすると、\n\\[f_{s,\\max}=0.4\\times20=8\\,\\mathrm N\\]\n水平に5 Nで引いて静止していれば静止摩擦力は5 N、すべっていれば\n\\[f_k=0.3\\times20=6\\,\\mathrm N\\]",
     "misuse": "静止摩擦力を常に最大値としません。斜面や鉛直方向の外力があるとNはmgとは限りません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-009"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -6486,7 +6494,9 @@
     "derivation": "一定の合力による直線運動では、運動方程式と等加速度の関係より\n\\[W=max=\\frac12m(v^2-v_0^2)\\]\nしたがって運動エネルギーの変化が仕事に等しくなります。",
     "example": "2 kgの物体の速さが3 m/sから5 m/sに増えたとき、\n\\[W_{\\mathrm{net}}=\\tfrac12\\times2(25-9)=16\\,\\mathrm J\\]",
     "misuse": "一つの力の仕事を、他の力を無視して運動エネルギー変化と等置しません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-009"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -6721,7 +6731,9 @@
     "derivation": "作用・反作用の力積が逆符号で等しいため、\n\\[\\Delta p_1+\\Delta p_2=0\\]\nとなります。",
     "example": "1 kgの物体が右向き6 m/sで静止した2 kgの物体に衝突し一体となると、\n\\[1\\times6+2\\times0=(1+2)v'\\]\n\\[v'=2\\,\\mathrm{m/s}\\]",
     "misuse": "非弾性衝突でも外力の力積が0なら運動量は保存しますが、運動エネルギーは一般に保存しません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-009"
+    ],
     "cards": [
       {
         "type": "equation",

@@ -1,3 +1,4 @@
+import {slidingParams} from '../src/physics/sliding-load.mjs';
 import {thermalParams} from '../src/physics/thermal-compression.mjs';
 import {reflectionBeat} from '../src/physics/reflection-beat.mjs';
 import {vaporParams} from '../src/physics/vapor-transfer.mjs';
@@ -13,3 +14,5 @@ for(const p of problems)if(p.animation.kind==='reflection-beat'){const {f,c,u}=p
 for(const p of problems)if(p.animation.kind==='thermal-compression')thermalParams(p.animation.params);
 console.log('PASS: problem/formula schema and reciprocal links');
 console.log(JSON.stringify(formatStats(problems),null,2));
+
+for(const p of problems)if(p.animation.kind==='sliding-load')slidingParams(p.animation.params);
