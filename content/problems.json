@@ -777,5 +777,156 @@
     ],
     "rightsReview": "着想・一般法則のみ参照し、設問・設定・数値・図・解答を新規制作。第三者の図や文章を転載していない。",
     "verification": "静力学・単位・二液体の逆算・再代入・解析解と運動方程式の検算。人間の高校生・教員による試解は未実施。"
+  },
+  {
+    "id": "ATM-003",
+    "title": "電子波の回折角から見えない電圧を測るおばさん",
+    "category": "ATM",
+    "track": "normal",
+    "status": "formal",
+    "tags": [
+      "物質波",
+      "回折",
+      "荷電粒子",
+      "グラフ",
+      "数値計算",
+      "近似"
+    ],
+    "difficulty": "D3",
+    "estimatedMinutes": 25,
+    "mathLevel": "high-school",
+    "formulaIds": [
+      "ATM-ACCEL-01",
+      "ATM-DEBROGLIE-01",
+      "OPT-GRATING-01"
+    ],
+    "prerequisites": [
+      "運動エネルギー",
+      "ド・ブロイ波長",
+      "三角比",
+      "直線の傾きと切片"
+    ],
+    "assumptions": [
+      "紙上の仮想観測であり実機の製作・操作は扱わない。",
+      "単色電子波が薄い理想透過格子に垂直入射する。格子の前後で電子の運動エネルギーは変化しない。非相対論近似を用いる。",
+      "前方（法線からの角度の絶対値が90°未満）の回折方向のみを数える。回折強度や検出器の有限の大きさは考えない。"
+    ],
+    "problem": "<p>あるおばさんは、格子間隔の分からない薄い透過格子を通る電子波について、回折角を調べることにした。以下は紙上で与えられた仮想観測データである。</p><p>電子の電荷を \\(-e\\)（\\(e=1.60\\times10^{-19}\\,\\mathrm C\\)）、質量を \\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\)、プランク定数を \\(h=6.63\\times10^{-34}\\,\\mathrm{J\\,s}\\) とする。表示電圧を \\(V\\)、未知の一定のずれを \\(V_0\\) とし、入射電子の運動エネルギーは \\(e(V+V_0)\\) である。ただし \\(V+V_0>0\\) とし、非相対論近似が成り立つ。</p><p>格子の周期を \\(d\\)、電子波の波長を \\(\\lambda\\) とする。法線から測った正の \\(j\\) 次回折角 \\(\\theta_j\\) は \\(d\\sin\\theta_j=j\\lambda\\)（\\(j=1,2,\\ldots\\)）を満たすとする。おばさんは一次の角度を測り、\\(Y=1/\\sin^2\\theta_1\\) を計算した。値の丸めは無視する。</p><table><thead><tr><th>表示電圧 V (V)</th><th>Y（無次元）</th></tr></thead><tbody><tr><td>100</td><td>80</td></tr><tr><td>280</td><td>200</td></tr></tbody></table>",
+    "diagram": {
+      "kind": "svg",
+      "svg": "<svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"電子波が薄い格子に垂直に入射し、正方向の回折角を法線から測る。\"><path d=\"M42 115H360\" stroke=\"#64748b\" stroke-dasharray=\"5 4\" fill=\"none\"/><rect x=\"170\" y=\"27\" width=\"10\" height=\"176\" fill=\"#d5dee4\" stroke=\"#435462\"/><g stroke=\"#fff\" stroke-width=\"3\"><path d=\"M170 48H180\"/><path d=\"M170 70H180\"/><path d=\"M170 92H180\"/><path d=\"M170 114H180\"/><path d=\"M170 136H180\"/><path d=\"M170 158H180\"/><path d=\"M170 180H180\"/></g><path d=\"M35 115H159L151 110M159 115L151 120\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M180 115L323 58L313 57M323 58L317 66\" fill=\"none\" stroke=\"#9b4d19\" stroke-width=\"2.5\"/><path d=\"M223 115A43 43 0 0 0 220 99\" fill=\"none\" stroke=\"#435462\"/><text x=\"238\" y=\"102\">θ</text><text x=\"36\" y=\"97\">電子波</text><text x=\"175\" y=\"18\" text-anchor=\"middle\">薄い格子</text><text x=\"332\" y=\"47\" text-anchor=\"middle\">回折方向</text><text x=\"360\" y=\"137\" text-anchor=\"end\">法線</text><path d=\"M193 92V114M190 92H196M190 114H196\" stroke=\"#435462\"/><text x=\"203\" y=\"86\">d</text><text x=\"200\" y=\"224\" text-anchor=\"middle\">格子間隔・角度は模式的</text></svg>",
+      "caption": "図1　電子波の入射と回折角。格子の寸法・方向の模式図であり、装置の製作図ではない。"
+    },
+    "questions": [
+      {
+        "id": 1,
+        "html": "電子の運動量の大きさ \\(p\\) と波長 \\(\\lambda\\) を \\(V,V_0,m,e,h\\) を用いて表せ。"
+      },
+      {
+        "id": 2,
+        "html": "一次回折の \\(Y\\) を \\(V\\) の一次式で表し、グラフの傾きと切片を \\(d,m,e,h,V_0\\) で表せ。"
+      },
+      {
+        "id": 3,
+        "html": "二つの観測値をグラフに描き、傾きと切片を求めよ。そこから \\(V_0\\) と \\(d\\) を求めよ。"
+      },
+      {
+        "id": 4,
+        "html": "表示電圧が100 Vと280 Vの場合に、前方で存在できる正の最大回折次数をそれぞれ求めよ。電圧を大きくすると一次の角度と最大次数はどう変化するか、理由とともに説明せよ。"
+      },
+      {
+        "id": 5,
+        "html": "表示電圧を130 Vとした仮想観測について、6次の回折角を求めよ。また10次の前方回折が存在する表示電圧の範囲を求め、130 Vで10次を数えられるか判定せよ。"
+      }
+    ],
+    "solution": [
+      {
+        "id": 1,
+        "html": "<p>非相対論的な運動エネルギーは \\(p^2/(2m)\\) です。与えられたエネルギーに等しいので、</p>\\[p=\\sqrt{2me(V+V_0)}\\]<p>ド・ブロイの関係 \\(\\lambda=h/p\\) を用いると、</p>\\[\\lambda=\\frac{h}{\\sqrt{2me(V+V_0)}}\\]<p>電圧が高いほど運動量が大きく、波長は短くなります。</p>"
+      },
+      {
+        "id": 2,
+        "html": "<p>一次の条件は \\(d\\sin\\theta_1=\\lambda\\) です。両辺を二乗し、逆数を取って(1)の結果を代入します。</p>\\[Y=\\frac{d^2}{\\lambda^2}=\\frac{2med^2}{h^2}(V+V_0)\\]<p>\\(A=2med^2/h^2\\) とおくと \\(Y=AV+AV_0\\)。傾きは \\(A\\)（単位 \\(\\mathrm{V^{-1}}\\)）、切片は \\(AV_0\\)（無次元）です。角度そのものではなく逆二乗正弦を縦軸にするのは、二つの未知量を直線の傾き・切片に分けるためです。</p>"
+      },
+      {
+        "id": 3,
+        "html": "<p>二点の差を取ると、</p>\\[A=\\frac{200-80}{280-100}=\\frac23\\,\\mathrm{V^{-1}}\\]\\[AV_0=80-\\frac23\\times100=\\frac{40}{3}\\]\\[V_0=\\frac{40/3}{2/3}=20.0\\,\\mathrm V\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 275\" role=\"img\" aria-label=\"Vと1/sin二乗θ1のグラフ。100 Vで80、280 Vで200。切片は40/3。\"><path d=\"M58 25V225H355\" stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"/><g stroke=\"#bbc7cf\" stroke-dasharray=\"3 3\"><path d=\"M58 158.33H350M58 91.67H350M58 25H350\"/></g><path d=\"M58 213.89L350 47.22\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><g fill=\"#195f99\" stroke=\"white\" stroke-width=\"1.5\"><circle cx=\"155.33\" cy=\"158.33\" r=\"5\"/><circle cx=\"330.53\" cy=\"58.33\" r=\"5\"/></g><g text-anchor=\"end\"><text x=\"48\" y=\"230\">0</text><text x=\"48\" y=\"163\">80</text><text x=\"48\" y=\"96\">160</text><text x=\"48\" y=\"30\">240</text></g><g text-anchor=\"middle\"><text x=\"58\" y=\"244\">0</text><text x=\"155.33\" y=\"244\">100</text><text x=\"330.53\" y=\"244\">280</text></g><text x=\"58\" y=\"16\">1/sin² θ₁</text><text x=\"350\" y=\"266\" text-anchor=\"end\">V (V)</text><text x=\"166\" y=\"151\">(100, 80)</text><text x=\"319\" y=\"48\" text-anchor=\"end\">(280, 200)</text><text x=\"68\" y=\"205\">切片 40/3</text></svg><figcaption>図2　仮想観測値と直線。縦軸は無次元量。</figcaption></figure><p>傾きの式を \\(d>0\\) について解きます。</p>\\[d=h\\sqrt{\\frac{A}{2me}}\\]\\[d=6.63\\times10^{-34}\\sqrt{\\frac{2/3}{2(9.11\\times10^{-31})(1.60\\times10^{-19})}}\\simeq1.00\\times10^{-9}\\,\\mathrm m\\]<p>つまり約1.00 nmです。求めた電圧のずれを使うと \\(Y(100)=80,\\ Y(280)=200\\) と観測値に戻ります。</p>"
+      },
+      {
+        "id": 4,
+        "html": "<p>正の \\(j\\) 次では \\(\\sin\\theta_j=j\\lambda/d=j/\\sqrt{Y}\\) です。前方の条件は \\(\\theta_j<90^\\circ\\) なので、</p>\\[j<\\sqrt{Y}\\]<p>100 Vでは \\(\\sqrt{80}=8.94\\ldots\\) より8次、280 Vでは \\(\\sqrt{200}=14.14\\ldots\\) より14次です。電圧を上げると \\(Y\\) が増加するため、一次の正弦は小さく、角度は小さくなります。一方で条件を満たす整数 \\(j\\) の範囲は広がり、最大次数は段階的に増えます。これは回折方向の存在条件であり、すべての次数が同じ強さで観測されることは意味しません。</p>"
+      },
+      {
+        "id": 5,
+        "html": "<p>130 Vでは \\(Y=(2/3)(130+20)=100\\) です。したがって6次の角度は、</p>\\[\\sin\\theta_6=\\frac6{10}=0.600,\\quad\\theta_6\\simeq36.9^\\circ\\]<p>10次が前方に存在するには \\(10^2<Y\\) が必要です。</p>\\[100<\\frac23(V+20)\\quad\\Longrightarrow\\quad V>130\\,\\mathrm V\\]<p>130 Vちょうどでは \\(\\theta_{10}=90^\\circ\\) となり格子面に平行な方向なので、指定した前方回折には数えません。前方の正の最大次数は9です。なお、上の電圧範囲は非相対論近似が成り立つ範囲内での条件です。角度測定の誤差や有限検出器についてはモデル外としています。</p>"
+      }
+    ],
+    "numericalResult": "\\(V_0=20.0\\,\\mathrm V\\)、\\(d\\simeq1.00\\,\\mathrm{nm}\\)、最大次数8と14、\\(\\theta_6\\simeq36.9^\\circ\\)、10次の前方条件 \\(V>130\\,\\mathrm V\\)。",
+    "questionFormats": [
+      "numerical",
+      "graph",
+      "qualitative"
+    ],
+    "formatEvidence": {
+      "numerical": [
+        3,
+        4,
+        5
+      ],
+      "graph": [
+        3
+      ],
+      "qualitative": [
+        4,
+        5
+      ]
+    },
+    "animation": {
+      "kind": "electron-diffraction",
+      "afterQuestion": 5,
+      "params": {
+        "slope": 0.6666666666666666,
+        "offset": 20,
+        "min": 100,
+        "max": 280,
+        "orders": [
+          1,
+          6,
+          10,
+          14
+        ],
+        "duration": 5
+      },
+      "caption": "図3　電圧と選択次数に応じた回折方向・直線グラフ。角度は法線から測る。線の濃さは強度を表さない。",
+      "learningGoal": "電圧による角度の変化と、90°の境界で前方回折の次数が増えることを確認する。"
+    },
+    "column": {
+      "person": "おばさん",
+      "html": "<p>おばさんが知りたかったのは、電圧表示に一定のずれがあっても、角度のデータから格子間隔とずれを別々に推定できるかということでした。電子回折は物質波の性質を示し、結晶や薄膜の構造解析にも用いられます。ただし実際の結晶では構造因子、散乱、強度、試料厚さなどが重要です。本問は透過格子の方向だけに着目した理想化で、実際の装置の校正手順ではありません。</p>"
+    },
+    "sources": [
+      {
+        "title": "OpenStax University Physics Volume 3, 6.5 De Broglie's Matter Waves",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/6-5-de-broglies-matter-waves",
+        "scope": "物質波の波長と運動量、電子回折の物理原理。"
+      },
+      {
+        "title": "OpenStax University Physics Volume 3, 6.6 Wave-Particle Duality",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/6-6-wave-particle-duality",
+        "scope": "干渉条件と電子の波動性、電子顕微鏡の応用。"
+      },
+      {
+        "title": "University of Texas at Austin, Electron Diffraction",
+        "url": "https://farside.ph.utexas.edu/teaching/355/Surveyhtml/node165.html",
+        "scope": "透過型電子回折の科学史と物質波。"
+      },
+      {
+        "title": "2023年度東京工業大学 前期物理 第3問（第三者掲載）",
+        "url": "https://www.kgkrkgk.com/phys/tip23f.htm",
+        "scope": "結晶内の電子波と回折の出題論点のみ確認。原典の反射・屈折モデル、問題文、図、数値、誘導を使用しない。"
+      }
+    ],
+    "rightsReview": "着想と一般法則のみ参照。仮想測定値、薄い透過格子、逆問題、設問と自作図を独立構成。公式問題冊子の全図照合は未実施。",
+    "verification": "傾き・切片・単位・再代入・整数次数・90度境界・非相対論近似の検算を実施。人間による試解は未実施。"
   }
 ]

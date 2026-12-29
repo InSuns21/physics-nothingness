@@ -1,3 +1,4 @@
+import {diffractionParams} from '../src/physics/electron-diffraction.mjs';
 import {thermalParams} from '../src/physics/thermal-compression.mjs';
 import {reflectionBeat} from '../src/physics/reflection-beat.mjs';
 import {vaporParams} from '../src/physics/vapor-transfer.mjs';
@@ -15,3 +16,5 @@ for(const p of problems)if(p.animation.kind==='thermal-compression')thermalParam
 for(const p of problems)if(p.animation.kind==='settling-drag')settlingParams(p.animation.params);
 console.log('PASS: problem/formula schema and reciprocal links');
 console.log(JSON.stringify(formatStats(problems),null,2));
+
+for(const p of problems)if(p.animation.kind==='electron-diffraction')diffractionParams(p.animation.params);
