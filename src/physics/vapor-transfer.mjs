@@ -1,6 +1,6 @@
 export function vaporParams(p){for(const k of ['VA','VB','Tc','Tmin','Tmax','pSat','R','N'])if(!Number.isFinite(p[k])||p[k]<=0)throw new RangeError(k);if(p.Tmin<p.Tc||p.Tmax<=p.Tmin)throw new RangeError('temperature range');return {...p};}
 export function boundaryTemperature(p){const d=p.N*p.R/p.pSat-p.VA/p.Tc;return d>0?p.VB/d:null;}
-export function vaporState(p,T){if(!Number.isFinite(T)||T<p.Tmin||T>p.Tmax)throw new RangeError('T');const pressure=Math.min(p.pSat,p.N*p.R/(p.VA/p.Tc+p.VB/T));const nA=pressure*p.VA/(p.R*p.Tc),nB=pressure*p.VB/(p.R*T);return {T,pressure,nA,nB,nL:Math.max(0,p.N-nA-nB)};}
+export function vaporState(p,T){if(!Number.isFinite(T)||T<p.Tmin||T>p.Tmax)throw new RangeError('T');const p0=p.N*p.R/(p.VA/p.Tc+p.VB/T),pressure=Math.min(p.pSat,p0);const nA=pressure*p.VA/(p.R*p.Tc),nB=pressure*p.VB/(p.R*T);return {T,pressure,nA,nB,nL:p0<=p.pSat?0:Math.max(0,p.N-nA-nB)};}
 export function vaporOutput(s){return 'T = '+s.T.toFixed(0)+' K / p = '+(s.pressure/1000).toFixed(3)+' kPa / A 気体 = '+(s.nA*1000).toFixed(3)+' mmol / B 気体 = '+(s.nB*1000).toFixed(3)+' mmol / 液体 = '+(s.nL*1000).toFixed(3)+' mmol';}
 export function vaporGraphic(p,T){
  const s=vaporState(p,T),hi=vaporState(p,p.Tmax),scaleL=Math.max(hi.nL,0.0001),x=t=>55+300*(t-p.Tmin)/(p.Tmax-p.Tmin),yp=v=>160-110*v/p.pSat,yl=v=>310-110*v/scaleL;
