@@ -65,7 +65,7 @@
     "id": "FORM-ATM",
     "kind": "formula",
     "title": "原子公式集",
-    "asset": "公式集 FORM-ATM（具体パスはclaim時に確定）",
+    "asset": "content/formulas.json (ATM-*), formulas-atm.html (generated), tests/atomic-formulas.test.mjs, tests/e2e/atomic-formulas.spec.mjs, docs/audits/FORM-ATM.md",
     "dependencies": [
       "BASE",
       "FORM-MATH"
