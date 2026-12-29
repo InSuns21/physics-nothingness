@@ -206,7 +206,7 @@
   {
     "id": "EX-01",
     "kind": "problem",
-    "title": "万有引力スイングバイ虚無おじさん",
+    "title": "移動する惑星の近くに小物体を通すおじさん",
     "asset": "番外編 EX-01（具体パスはclaim時に確定）",
     "dependencies": [
       "EX-MATH"
@@ -216,7 +216,7 @@
   {
     "id": "EX-02",
     "kind": "problem",
-    "title": "二重振り子虚無おじさん",
+    "title": "二重振り子を揺らして軌跡を眺めるおじさん",
     "asset": "番外編 EX-02（具体パスはclaim時に確定）",
     "dependencies": [
       "EX-MATH"
@@ -226,7 +226,7 @@
   {
     "id": "EX-03",
     "kind": "problem",
-    "title": "三重振り子虚無おじさん",
+    "title": "振り子をもう一つ増やして揺らすおじさん",
     "asset": "番外編 EX-03（具体パスはclaim時に確定）",
     "dependencies": [
       "EX-02"
@@ -236,7 +236,7 @@
   {
     "id": "EX-04",
     "kind": "problem",
-    "title": "万有引力三体問題・ピタゴラス編",
+    "title": "三つの物体を直角三角形に並べて手を離すおじさん",
     "asset": "番外編 EX-04（具体パスはclaim時に確定）",
     "dependencies": [
       "EX-MATH"
@@ -292,7 +292,7 @@
   {
     "id": "Q-MEC-001",
     "kind": "problem",
-    "title": "液体を替えるたびに坂を上る台車",
+    "title": "液体を替えて台車を坂の上へ動かすおじさん",
     "asset": "問題 MEC-001（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-MEC"
