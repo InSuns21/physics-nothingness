@@ -24,6 +24,9 @@ const cartTarget=problems.find(p=>p.id==='MEC-001');
 if(scope?.problems?.includes('MEC-001')&&cartTarget&&!problemTargets.includes(cartTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cartTarget);}
 const layeredTarget=problems.find(p=>p.id==='OPT-003');
 if(scope?.problems?.includes('OPT-003')&&layeredTarget&&!problemTargets.includes(layeredTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(layeredTarget);}
+// Prefer the actually changed sliding-load problem over unrelated shared-change representatives.
+const slideTarget=problems.find(p=>p.id==='MEC-009');
+if(scope?.problems?.includes('MEC-009')&&slideTarget&&!problemTargets.includes(slideTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slideTarget);}
 const diffractionTarget=problems.find(p=>p.id==='ATM-003');
 if(scope?.problems?.includes('ATM-003')&&diffractionTarget&&!problemTargets.includes(diffractionTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(diffractionTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -96,6 +99,22 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-001')await checkImmersedCart(page,info,ready);
+    if(p.id==='MEC-009'){
+      const player=page.locator('[data-animation-kind="sliding-load"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('荷物 v = 6.00 m/s');
+        await slider.fill('1');await expect(out).toContainText('荷物 v = 2.00 m/s / 台車 v = 2.00 m/s / 相対変位 = 3.00 m / 内部エネルギー増加 = 12.00 J / 荷物変位 = 4.00 m / 台車変位 = 1.00 m');
+        await slider.fill('2');await expect(out).toContainText('内部エネルギー増加 = 12.00 J');
+        expect(await player.locator('svg').first().evaluate(svg=>{
+          const n=(s,a)=>Number(svg.querySelector(s).getAttribute(a));
+          return n('[data-slide-load]','y')+n('[data-slide-load]','height')-n('[data-slide-deck]','y');
+        })).toBe(0);
+        await player.screenshot({path:info.outputPath('sliding-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('sliding-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='THM-001'){
       const player=page.locator('[data-animation-kind="thermal-compression"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
@@ -157,7 +176,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
         await order.selectOption('1');await player.locator('[data-reset]').click();await expect(out).toContainText('Y = 80.00');await expect(out).toContainText('前方最大次数 = 8');
         await order.selectOption('10');await slider.fill('129');await expect(out).toContainText('回折方向なし');await expect(player.locator('[data-diffraction-ray]')).toHaveCount(0);
-        await slider.fill('130');await expect(out).toContainText('90°');await expect(out).toContainText('前方最大次数 = 9');await expect(player.locator('[data-diffraction-grazing]')).toBeVisible();
+        await slider.fill('130');await expect(out).toContainText('90°');await expect(out).toContainText('前方最大次数 = 9');await expect(player.locator('[data-diffraction-grazing]')).toHaveCount(1);await expect(player.locator('[data-diffraction-grazing]')).toHaveAttribute('stroke-width','2');await player.screenshot({path:info.outputPath('diffraction-grazing-'+width+'.png')});
         await slider.fill('131');await expect(player.locator('[data-diffraction-ray]')).toHaveCount(2);
         await order.selectOption('6');await slider.fill('130');await expect(out).toContainText('36.87°');
         await player.screenshot({path:info.outputPath('diffraction-'+width+'.png')});await page.locator('#setup figure').first().screenshot({path:info.outputPath('diffraction-setup-'+width+'.png')});await page.locator('#answer-3 figure').first().screenshot({path:info.outputPath('diffraction-graph-'+width+'.png')});

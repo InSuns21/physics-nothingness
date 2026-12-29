@@ -1563,5 +1563,13 @@
     "asset": "docs/audits/REF-MEDICAL.md, plan/candidates.md, plan/tasks.json（採用子計画）",
     "dependencies": [],
     "detail": "慈恵医大・日本医科大・順天堂大・慶應医学部・大阪医科薬科大（旧大阪医科大）を対象に、医学・生体物理等の初見モデルと難関水準を調査し独立作問候補を登録する。"
+  },
+  {
+    "id": "REF-KYUSHU-OSAKA-TOHOKU",
+    "kind": "research",
+    "title": "九州大学・大阪大学・東北大学の装置型過去問重点調査",
+    "asset": "docs/audits/REF-KYUSHU-OSAKA-TOHOKU.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2007〜2026年度を目標に装置型過去問を確認。九大2026年第1問カタンコトンの物理テーマは必須採用。権利確認・既存計画との重複監査・独立設計を経て子計画を登録。阪大・東北大の複合力学・電磁気・熱・波動も調査。"
   }
 ]
