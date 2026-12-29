@@ -88,7 +88,8 @@
       "Q-MEC-007",
       "Q-MEC-008",
       "Q-MEC-009",
-      "Q-MEC-010"
+      "Q-MEC-010",
+      "REF-UTOKYO"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -99,7 +100,8 @@
     "asset": "単振動演習の個別問題群・網羅性監査",
     "dependencies": [
       "FORM-MEC",
-      "Q-SHM-002"
+      "Q-SHM-002",
+      "REF-UTOKYO"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -295,7 +297,8 @@
       "REV-FORMULA-HIGH-SCHOOL",
       "REV-E2E-SCOPE",
       "REF-MEDICAL",
-      "REV-STANDARD-SOLUTIONS"
+      "REV-STANDARD-SOLUTIONS",
+      "REF-UTOKYO"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -962,7 +965,8 @@
       "REF-SHIBAURA",
       "REF-CENTER",
       "REF-CHATGPT-MATH",
-      "REF-MEDICAL"
+      "REF-MEDICAL",
+      "REF-UTOKYO"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -1690,5 +1694,13 @@
       "BASE"
     ],
     "detail": "新規作問より優先して通常編と番外編の高校段階を小問単位で再試解。ATM-001、EM-004、EM-007、THM-001、THM-002、OPT-004、OPT-005を優先。不要な微積分・非標準時間関数を除き、本質的な使用は根拠を記録。改訂・検算・表示・CI・マージまで。"
+  },
+  {
+    "id": "REF-UTOKYO",
+    "kind": "research",
+    "title": "東京大学物理過去問の重点調査（力学最優先）",
+    "asset": "docs/audits/REF-UTOKYO.md・独自作問候補・通常編の採用子計画",
+    "dependencies": [],
+    "detail": "1997〜2026年度を暫定目標とし直近5年の力学から調査。拘束・摩擦・衝突・剛体・複数物体・測定装置を優先し、精密計測を含む他分野も収集。原典・権利・重複を監査し独立作問を登録する。"
   }
 ]
