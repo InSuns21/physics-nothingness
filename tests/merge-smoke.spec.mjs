@@ -98,6 +98,8 @@ const steppedTarget=problems.find(p=>p.id==='SHM-004');
 if(scope?.problems?.includes('SHM-004')&&steppedTarget&&!problemTargets.includes(steppedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(steppedTarget);}
 const vesselTarget=problems.find(p=>p.id==='THM-003');
 if(scope?.problems?.includes('THM-003')&&vesselTarget&&!problemTargets.includes(vesselTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vesselTarget);}
+const depthTarget=problems.find(p=>p.id==='OPT-013');
+if(scope?.problems?.includes('OPT-013')&&depthTarget&&!problemTargets.includes(depthTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(depthTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
