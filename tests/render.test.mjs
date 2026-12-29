@@ -150,3 +150,14 @@ test('public listings share stable group anchors and keep empty/extra tracks sep
   assert.ok(extra.indexOf('data-id="EX-01"')<extra.indexOf('data-id="EX-ENG-01"'));
   assert.ok(renderListing([],{extra:true}).includes('data-empty>'));
 });
+
+test('only the brand prefix uses the handwritten title font',()=>{
+  const prefix='<span class="kyomu-brand-prefix">きょむ</span>物理演習';
+  const home=renderHome(problems,formulas);
+  assert.ok(home.includes('<h1>'+prefix+'</h1>'));
+  assert.equal(home.split(prefix).length-1,2);
+  for(const html of [renderAbout(),renderListing(problems),renderFormulaPage(formulas,problems),renderListing(problems,{base:'../',category:problems[0].category}),...problems.filter(p=>p.status==='formal').map(p=>renderProblem(p,problems,formulas))]){
+    assert.equal(html.split(prefix).length-1,1);
+    assert.match(html,/<a class="brand" href="(?:\.\.\/)?index\.html"><span class="kyomu-brand-prefix">きょむ<\/span>物理演習<\/a>/);
+  }
+});
