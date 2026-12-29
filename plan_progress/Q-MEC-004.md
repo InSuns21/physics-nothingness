@@ -1,6 +1,9 @@
 # Q-MEC-004 — 振り子の最下点で固定を解除するおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-mec004-20261229T222332JST
+着手: 2026-12-29T22:25:49+09:00
+成果物パス: content/problems/mec/MEC-004.json, docs/audits/Q-MEC-004.md, src/physics/pendulum-release.mjs, 対応プレイヤー・検証
 
 問題ID: MEC-004 / 主分野: MEC
 タグ候補: 円運動、重心、相対運動、拘束条件、運動方程式、保存則、数値計算
