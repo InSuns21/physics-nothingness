@@ -55,12 +55,16 @@ const floatTarget=problems.find(p=>p.id==='MEC-002');
 if(scope?.problems?.includes('MEC-002')&&floatTarget&&!problemTargets.includes(floatTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(floatTarget);}
 const rainbowTarget=problems.find(p=>p.id==='OPT-005');
 if(scope?.problems?.includes('OPT-005')&&rainbowTarget&&!problemTargets.includes(rainbowTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rainbowTarget);}
+const pressureTarget=problems.find(p=>p.id==='ATM-004');
+if(scope?.problems?.includes('ATM-004')&&pressureTarget&&!problemTargets.includes(pressureTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pressureTarget);}
 const xrayTarget=problems.find(p=>p.id==='ATM-002');
 if(scope?.problems?.includes('ATM-002')&&xrayTarget&&!problemTargets.includes(xrayTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(xrayTarget);}
 const wedgeTarget=problems.find(p=>p.id==='OPT-007');
 if(scope?.problems?.includes('OPT-007')&&wedgeTarget&&!problemTargets.includes(wedgeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(wedgeTarget);}
 const overlapTarget=problems.find(p=>p.id==='EM-009');
 if(scope?.problems?.includes('EM-009')&&overlapTarget&&!problemTargets.includes(overlapTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(overlapTarget);}
+const gratingTarget=problems.find(p=>p.id==='OPT-010');
+if(scope?.problems?.includes('OPT-010')&&gratingTarget&&!problemTargets.includes(gratingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(gratingTarget);}
 const mirrorTarget=problems.find(p=>p.id==='OPT-009');
 if(scope?.problems?.includes('OPT-009')&&mirrorTarget&&!problemTargets.includes(mirrorTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mirrorTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -361,6 +365,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});
       }
     }
+    if(p.id==='ATM-004'){
+      const player=page.locator('[data-animation-kind="radiation-pressure"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('法線力 24.00 nN / 接線力 18.00 nN');
+        await slider.fill('0.5');await expect(out).toContainText('法線力 36.00 nN / 接線力 9.00 nN');
+        await player.locator('[data-angle]').selectOption('normal');await expect(out).toContainText('法線力 45.00 nN / 接線力 0.00 nN');
+        await player.locator('[data-angle]').selectOption('oblique');await slider.fill('1');await expect(out).toContainText('法線力 48.00 nN / 接線力 0.00 nN');
+        await player.screenshot({path:info.outputPath('pressure-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+        await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+      }
+    }
     if(p.id==='ATM-002'){
       const player=page.locator('[data-animation-kind="xray-spectrum"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),metal=player.locator('[data-xray-metal]');
       for(const width of [1280,768,390]){
@@ -373,6 +390,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
         await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});
       }
+    }
+    if(p.id==='OPT-010'){
+      const player=page.locator('[data-animation-kind="grating-screen"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('11 か所');
+        await expect(player.locator('[data-mixed="true"]')).toHaveCount(3);
+        await slider.fill('0.3');await expect(out).toContainText('13 か所');
+        await player.screenshot({path:info.outputPath('grating-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeLessThan(.6);await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='OPT-007'){
       const player=page.locator('[data-animation-kind="wedge-fringes"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');

@@ -500,7 +500,8 @@
     "example": "格子間隔 \\(2.0\\,\\mathrm{\\mu m}\\)、波長 \\(500\\,\\mathrm{nm}\\) の第1次明線は、\n\\[\\sin\\theta=\\frac{500\\times10^{-9}}{2.0\\times10^{-6}}=0.25\\]\n\\[\\theta\\simeq14.5^\\circ\\]",
     "misuse": "次数は \\(|m|\\lambda\\le d\\) を満たす必要があります。明線はスクリーン上で一般には等間隔になりません。",
     "relatedProblemIds": [
-      "ATM-003"
+      "ATM-003",
+      "OPT-010"
     ],
     "cards": [
       {

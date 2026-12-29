@@ -861,7 +861,9 @@
     "derivation": "運動方程式に時間を掛けると、\n\\[F\\Delta t=ma\\Delta t=m(v_2-v_1)\\]\nとなります。",
     "example": "0.5 kgの物体に右向き4 Nの合力が0.25 sはたらくと、\n\\[I=4\\times0.25=1.0\\,\\mathrm{N\\,s}\\]\n\\[\\Delta v=1.0/0.5=2.0\\,\\mathrm{m/s}\\]",
     "misuse": "力積と力を区別します。運動量も符号を含む量です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-004"
+    ],
     "cards": [
       {
         "type": "equation",
