@@ -1,4 +1,6 @@
 import {rectifierParams} from '../src/physics/rectifier-wave.mjs';
+import {pistonParams} from '../src/physics/two-gas-piston.mjs';
+import {prismParams} from '../src/physics/prism-deviation.mjs';
 import {photoParams} from '../src/physics/photoelectron-filter.mjs';
 import {chargeParams} from '../src/physics/em-002.mjs';
 import {loopParams} from '../src/physics/flux-loop.mjs';
@@ -33,9 +35,12 @@ for(const p of problems)if(p.animation.kind==='electron-diffraction')diffraction
 
 for(const p of problems)if(p.animation.kind==='electric-reversal')reversalParams(p.animation.params);
 
+for(const p of problems)if(p.animation.kind==='two-gas-piston')pistonParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='em-002-charge')chargeParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='flux-loop')loopParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='photoelectron-filter')photoParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='prism-deviation')prismParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='rectifier-wave')rectifierParams(p.animation.params);

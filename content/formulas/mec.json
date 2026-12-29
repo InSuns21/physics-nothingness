@@ -28,7 +28,8 @@
     "example": "ばね定数が \\(20\\,\\mathrm{N/m}\\)、自然長からの変位が \\(0.10\\,\\mathrm m\\) のとき、\n\\[\\begin{aligned}F&=-20\\times0.10\\\\&=-2.0\\,\\mathrm N\\end{aligned}\\]\n力は負の向きにはたらきます。",
     "misuse": "負号は力の向きを表します。力の大きさを聞かれた場合は正の値で答えます。",
     "relatedProblemIds": [
-      "SHM-003"
+      "SHM-003",
+      "THM-002"
     ],
     "cards": [
       {
@@ -253,9 +254,10 @@
     "example": "水平な床上の2 kgの物体に右向き10 N、左向き4 Nの水平力がはたらくと、\n\\[a=\\frac{10-4}{2}=3\\,\\mathrm{m/s^2}\\]",
     "misuse": "作用・反作用は異なる物体にはたらくため、一つの物体の合力として相殺しません。",
     "relatedProblemIds": [
-      "MEC-010",
       "MEC-001",
-      "MEC-009"
+      "MEC-009",
+      "MEC-010",
+      "THM-002"
     ],
     "cards": [
       {
