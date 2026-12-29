@@ -25,6 +25,6 @@ Node.js 22 以上で `npm install`、`npm run check`、`npm test`、`npm run bui
 
 公開先（初回デプロイ成功後）: https://insuns21.github.io/physics-nothingness/
 
-リポジトリの [Settings → Pages](https://github.com/InSuns21/physics-nothingness/settings/pages) で Build and deployment → Source を **GitHub Actions** に設定する。以後、main の教材・サイト基盤の変更時に Site quality が検査・テスト・静的生成・ブラウザテストを実行し、成功した `dist/` のみを GitHub Pages に配信する。初回有効化後や再公開時は [Actions → Site quality](https://github.com/InSuns21/physics-nothingness/actions/workflows/site.yml) から main を選び Run workflow で手動実行できる。PR・他ブランチからは公開しない。生成物のコミットは不要。
+リポジトリの [Settings → Pages](https://github.com/InSuns21/physics-nothingness/settings/pages) で Build and deployment → Source を **GitHub Actions** に設定する。以後、main の教材・サイト基盤の変更時に Site quality が単体・静的検査・生成・限定ブラウザスモークを実行し、成功した `dist/` のみを GitHub Pages に配信する。全件E2Eは毎日03:17 JSTの定期実行または明示的な手動実行で行い、通常のPR・main pushでは全件を実行しない。初回有効化後や再公開時は [Actions → Site quality](https://github.com/InSuns21/physics-nothingness/actions/workflows/site.yml) から main を選び Run workflow で手動実行できる。PR・他ブランチからは公開しない。生成物のコミットは不要。
 
 公開確認は Actions の Deploy GitHub Pages ジョブの成功と、公開URLでのトップ・問題一覧・個別問題・公式集・番外編・数式・アニメーションの表示を別々に確認する。CI成功だけで本番公開済みとはしない。

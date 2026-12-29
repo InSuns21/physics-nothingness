@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {selectScope,fromGit} from '../scripts/select-browser-tests.mjs';
+import {selectScope,fromGit,scopeForEvent} from '../scripts/select-browser-tests.mjs';
 const problems=Array.from({length:100},(_,i)=>({id:'MEC-'+String(i+1).padStart(3,'0'),status:'formal',track:'normal',category:'MEC',formulaIds:[],title:'p'+i}));
 const formulas=[{id:'MEC-X',category:'MEC',relatedProblemIds:[]},{id:'ATM-X',category:'ATM',relatedProblemIds:[]}];
 function select(p={}){
@@ -59,4 +59,19 @@ test('content-only unit tests do not expand formula data diff to full',()=>{
   for(const path of ['tests/select-browser-tests.test.mjs','tests/unknown-formulas.test.mjs','tests/ci-scope.mjs','scripts/select-browser-tests.mjs','src/render.mjs']){
     assert.equal(select({paths:['content/formulas.json',path],newFormulas:f}).mode,'full');
   }
+});
+
+test('full E2E is reserved for daily or explicit manual events, even on unknown shared changes',()=>{
+  for(const event of ['pull_request','push']){
+    const unknown=scopeForEvent(event,select({paths:['src/render.mjs']}));
+    assert.equal(unknown.mode,'smoke');assert.equal(unknown.selection,'representative');
+    assert.equal(scopeForEvent(event,fromGit('')).mode,'smoke');
+    assert.equal(scopeForEvent(event,select({paths:['plan/X.md']})).mode,'none');
+    const p=structuredClone(problems);p[0].title='changed';
+    const diff=scopeForEvent(event,select({newProblems:p}));
+    assert.equal(diff.mode,'smoke');assert.equal(diff.selection,'selected');assert.deepEqual(diff.problems,['MEC-001']);
+    assert.equal(scopeForEvent(event,{...select({newProblems:p}),shared:true}).shared,true);
+  }
+  for(const event of ['schedule','workflow_dispatch'])assert.equal(scopeForEvent(event,select()).mode,'full');
+  assert.throws(()=>scopeForEvent('unknown',select()));
 });
