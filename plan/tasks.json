@@ -1823,5 +1823,15 @@
       "BASE"
     ],
     "detail": "OPT-011改訂を基準例として、全既公開問題の各小問で立式根拠・非自明な途中式・解答図・結論・単位の再現性を点検し、必要な改訂を分割PRでマージ。文字数ノルマなし。"
+  },
+  {
+    "id": "REV-MEC-003-LECTURE",
+    "kind": "revision",
+    "title": "MEC-003の軌道力学・ホーマン遷移の発展解説",
+    "asset": "content/problems/mec/MEC-003.json, docs/audits/REV-MEC-003-LECTURE.md",
+    "dependencies": [
+      "Q-MEC-003"
+    ],
+    "detail": "中心力・角運動量、軌道方程式と円錐曲線、エネルギーとvis-viva、ホーマン遷移の一般式・試行Cへの適用・工学的意義を独立lectureとして追加。通常解答と虚無の設定は維持。"
   }
 ]
