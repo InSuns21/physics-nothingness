@@ -69,6 +69,8 @@ const mirrorTarget=problems.find(p=>p.id==='OPT-009');
 if(scope?.problems?.includes('OPT-009')&&mirrorTarget&&!problemTargets.includes(mirrorTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mirrorTarget);}
 const rlcTarget=problems.find(p=>p.id==='EM-012');
 if(scope?.problems?.includes('EM-012')&&rlcTarget&&!problemTargets.includes(rlcTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rlcTarget);}
+const balanceTarget=problems.find(p=>p.id==='EM-013');
+if(scope?.problems?.includes('EM-013')&&balanceTarget&&!problemTargets.includes(balanceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(balanceTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -155,6 +157,16 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-013'){
+      const player=page.locator('[data-animation-kind="balance-calibration"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      await player.locator('[data-speed]').selectOption('0.2');await expect(out).toContainText('0.130 V');await slider.fill('0.5');await expect(out).toContainText('t = 1.00 s');
+      await player.locator('[data-speed]').selectOption('-0.2');await expect(out).toContainText('-0.110 V');
+      await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
+      await player.locator('[data-mode]').selectOption('force');await expect(out).toContainText('I = 0.500 A');await player.locator('[data-loaded]').check();await expect(out).toContainText('I = 2.000 A');
+      await player.locator('[data-ratio]').selectOption('1.2');await expect(out).toContainText('未補正質量 = 0.075 kg');await expect(out).toContainText('補正質量 = 0.090 kg');
+      await player.screenshot({path:info.outputPath('balance-'+width+'.png')});
+      await player.locator('[data-mode]').selectOption('velocity');await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
     }
     if(p.id==='EM-004'){
       const player=page.locator('[data-animation-kind="flux-loop"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');

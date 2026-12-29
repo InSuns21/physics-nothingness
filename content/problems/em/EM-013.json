@@ -1,0 +1,151 @@
+{
+  "id": "EM-013",
+  "title": "導体棒を上下させて電圧と電流を記録するおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "電磁誘導",
+    "ローレンツ力",
+    "力のつり合い",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-MOTIONAL-01",
+    "EM-MAG-FORCE-01",
+    "EM-OHM-01",
+    "MEC-NEWTON-01"
+  ],
+  "prerequisites": [
+    "導体棒の運動による起電力",
+    "電流が磁場から受ける力",
+    "オームの法則",
+    "力のつり合い"
+  ],
+  "assumptions": [
+    "レールと棒の接触抵抗、摩擦、電圧計を流れる電流は無視する。棒以外の回路部分に働く磁気力は固定された支持部が受ける。",
+    "棒と追加物体は水平を保つ。速度モードでは外部の駆動装置で等速運動させ、力モードでは駆動装置を外し静止させる。",
+    "特に断らない限り磁場は二モードで同じであり、電圧計のゼロ点ずれは一定とする。"
+  ],
+  "problem": "<p>あるおじさんは、図1のような鉛直に平行な二本の導体レールと、その間を上下する水平な導体棒を用意した。レール間隔を \\(L\\)、棒の運動範囲にある一様な磁場の磁束密度の大きさを \\(B\\) とする。磁場は紙面の奥向きで、棒以外に働く磁気力は棒の運動に影響しない。上向きを速度 \\(v\\) の正方向、棒を左から右に流れる電流を \\(I\\) の正方向とする。重力加速度は \\(g=10\\,\\mathrm{m/s^2}\\) とする。</p><p>おじさんは次の二種類の測定を行った。</p><p><strong>速度モード：</strong>電源を接続せず、左レールを電圧計の正端子につなぐ。外部の駆動装置で棒だけを等速運動させる。電圧計の表示 \\(U\\) には一定のゼロ点ずれ \\(d\\) があり、真の電位差を \\(E\\) とすると \\(U=E+d\\) である。上昇時 \\(v=+0.20\\,\\mathrm{m/s}\\) では \\(U=+0.13\\,\\mathrm V\\)、下降時 \\(v=-0.20\\,\\mathrm{m/s}\\) では \\(U=-0.11\\,\\mathrm V\\) だった。</p><p><strong>力モード：</strong>電圧計と外部駆動装置を外し、電流を調節できる電源に切り替える。棒を静止させるのに必要な電流は、棒だけのとき \\(I_0=0.50\\,\\mathrm A\\)、質量 \\(m\\) の物体を棒に載せたとき \\(I_1=2.00\\,\\mathrm A\\) であった。棒の質量を \\(m_0\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 245\" role=\"img\" aria-label=\"左は開回路の速度モード、右は電源と電流計を直列につないだ力モード。磁場は紙面の奥向き。\"><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"105\" y=\"18\" text-anchor=\"middle\">速度モード</text><text x=\"330\" y=\"18\" text-anchor=\"middle\">力モード</text><g stroke=\"#64748b\" stroke-width=\"4\" fill=\"none\"><path d=\"M47 68V188M163 68V188\"/></g><rect x=\"43\" y=\"119\" width=\"124\" height=\"12\" rx=\"2\" fill=\"#b98b43\" stroke=\"#334155\" stroke-width=\"1.5\"/><g fill=\"#64748b\" font-size=\"14\"><text x=\"67\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"67\" y=\"174\" text-anchor=\"middle\">⊗</text><text x=\"105\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"105\" y=\"174\" text-anchor=\"middle\">⊗</text><text x=\"143\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"143\" y=\"174\" text-anchor=\"middle\">⊗</text></g><g stroke=\"#64748b\" stroke-width=\"4\" fill=\"none\"><path d=\"M272 68V188M388 68V188\"/></g><rect x=\"268\" y=\"119\" width=\"124\" height=\"12\" rx=\"2\" fill=\"#b98b43\" stroke=\"#334155\" stroke-width=\"1.5\"/><g fill=\"#64748b\" font-size=\"14\"><text x=\"292\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"292\" y=\"174\" text-anchor=\"middle\">⊗</text><text x=\"330\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"330\" y=\"174\" text-anchor=\"middle\">⊗</text><text x=\"368\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"368\" y=\"174\" text-anchor=\"middle\">⊗</text></g><g stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"><path d=\"M47 68V48H83M127 48H163V68\"/><circle cx=\"105\" cy=\"48\" r=\"22\"/><path d=\"M272 68V43H309M347 43H388V68\"/><path d=\"M309 28V58M347 34V52\"/></g><text x=\"105\" y=\"53\" text-anchor=\"middle\">V</text><text x=\"74\" y=\"43\">＋</text><text x=\"132\" y=\"43\">−</text><text x=\"298\" y=\"31\">＋</text><text x=\"350\" y=\"31\">−</text><circle cx=\"272\" cy=\"68\" r=\"13\" fill=\"white\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"272\" y=\"73\" text-anchor=\"middle\">A</text><rect x=\"311\" y=\"101\" width=\"38\" height=\"18\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#334155\"/><text x=\"330\" y=\"96\" text-anchor=\"middle\">追加物体</text><path d=\"M25 153V103l-5 8m5-8 5 8\" stroke=\"#334155\" fill=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"168\">＋</text><text x=\"105\" y=\"214\" text-anchor=\"middle\">⊗：紙面の奥向きの磁場</text><text x=\"330\" y=\"214\" text-anchor=\"middle\">棒の左→右を電流の正方向</text><text x=\"105\" y=\"235\" text-anchor=\"middle\">電圧計の＋は左</text></g></svg>",
+    "caption": "図1　速度モードと力モード。レール、電源、計器は固定し、棒と追加物体だけが運動できる。磁場は棒の運動範囲に作用する。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "棒が上昇する場合、棒の左右のどちらの電位が高いか。理由を述べ、\\(U\\) と \\(v\\) の関係式を \\(B,L,d\\) を用いて表せ。二つの測定値から \\(BL,d\\) を求め、\\(U\\)-\\(v\\) グラフを描け。"
+    },
+    {
+      "id": 2,
+      "html": "力モードにおける棒と物体に働く鉛直方向の力を示し、棒だけの場合と物体を載せた場合のつり合いの式を立てよ。\\(m_0,m\\) を求めよ。また、速度モードの測定に用いた速さの大きさを \\(v_s\\)、上下の電圧表示を \\(U_+,U_-\\) として、\\(B,L\\) を含まない \\(m\\) の式を導け。"
+    },
+    {
+      "id": 3,
+      "html": "力モードの電流計の代わりに、直列に接続した抵抗 \\(R=2.0\\,\\mathrm\\Omega\\) の両端の電圧を測ることにした。棒だけの場合と物体を載せた場合の電圧差を求めよ。実際の抵抗が \\(2.0\\,\\mathrm\\Omega\\) であるのに、おじさんが \\(2.5\\,\\mathrm\\Omega\\) と誤認して電圧から電流を計算したとき、求める質量はいくらになるか。"
+    },
+    {
+      "id": 4,
+      "html": "別の測定で、速度モードの速さを \\(0.30\\,\\mathrm{m/s}\\) にすると電圧表示は上昇時 \\(+0.19\\,\\mathrm V\\)、下降時 \\(-0.17\\,\\mathrm V\\) だった。ところが、力モードに切り替えた際に磁場の大きさが速度モードより20%大きくなり、追加物体を載せる前後の電流差が \\(1.25\\,\\mathrm A\\) になった。速度モードの \\(BL\\) をそのまま用いた質量と、磁場変化を考慮した質量を求めよ。なぜ磁場が変わると二モードの係数をそのまま消去できないのか説明せよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>上向きに動く正電荷には、紙面の奥向きの磁場によって左向きのローレンツ力が働きます。そのため棒の左側の電位が高くなります。下降時は逆です。真の電位差は \\(E=BLv\\) なので、表示は</p>\\[U=BLv+d\\]<p>二つの測定値を代入すると</p>\\[0.13=0.20BL+d,\\qquad -0.11=-0.20BL+d\\]\\[BL=\\frac{0.13-(-0.11)}{0.40}=0.60\\,\\mathrm{T\\,m}\\]\\[d=\\frac{0.13+(-0.11)}{2}=0.010\\,\\mathrm V\\]<p>すなわち傾きが \\(0.60\\,\\mathrm{V/(m/s)}\\)、切片が \\(0.010\\,\\mathrm V\\) の直線です。正負の測定を使えば、起電力の符号だけが反転するので一定のずれを分離できます。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 245\" role=\"img\" aria-label=\"電圧表示と速度の直線。速度ゼロで0.01V、傾き0.60 V/(m/s)。\"><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><path d=\"M48 126H408M228 23V225\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M48 211L408 31\" stroke=\"#195f99\" stroke-width=\"3\" fill=\"none\"/><g fill=\"#195f99\" stroke=\"white\" stroke-width=\"1\"><circle cx=\"108\" cy=\"181\" r=\"5\"/><circle cx=\"228\" cy=\"121\" r=\"5\"/><circle cx=\"348\" cy=\"61\" r=\"5\"/></g><text x=\"405\" y=\"145\" text-anchor=\"end\">v (m/s)</text><text x=\"238\" y=\"22\">U (V)</text><text x=\"108\" y=\"199\" text-anchor=\"middle\">−0.20, −0.11</text><text x=\"238\" y=\"113\">0.01</text><text x=\"348\" y=\"51\" text-anchor=\"middle\">0.20, 0.13</text><text x=\"218\" y=\"143\" text-anchor=\"end\">0</text><text x=\"58\" y=\"242\">傾き 0.60 V/(m/s)</text></g></svg><figcaption>図2　速度と電圧表示の関係。電圧表示がゼロになる速度は、棒が静止する速度とはわずかに異なる。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 245\" role=\"img\" aria-label=\"力モードで棒と物体を一つの系とした自由物体図。上向き電磁力と下向き重力。\"><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><rect x=\"174\" y=\"105\" width=\"92\" height=\"40\" rx=\"5\" fill=\"#e5edf4\" stroke=\"#334155\"/><text x=\"220\" y=\"130\" text-anchor=\"middle\">棒＋物体</text><g stroke-width=\"3\" fill=\"none\"><path d=\"M220 103V37l-7 11m7-11 7 11\" stroke=\"#195f99\"/><path d=\"M220 147V212l-7-11m7 11 7-11\" stroke=\"#a64b21\"/></g><text x=\"235\" y=\"55\">BLI</text><text x=\"235\" y=\"209\">(m₀ + m)g</text><path d=\"M66 155V87l-6 10m6-10 6 10\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"/><text x=\"77\" y=\"100\">正方向</text><text x=\"220\" y=\"235\" text-anchor=\"middle\">鉛直方向の力のつり合い（静止）</text></g></svg><figcaption>図3　力モードの自由物体図。棒だけの場合は m=0 とする。</figcaption></figure><p>左から右の電流と奥向き磁場から、棒が受ける電磁力は上向きで大きさは \\(BLI\\) です。摩擦を無視すると、鉛直方向の力は電磁力と重力だけです。棒だけの場合と物体を載せた場合にそれぞれ</p>\\[BLI_0=m_0g,\\qquad BLI_1=(m_0+m)g\\]\\[m_0=\\frac{0.60\\times0.50}{10}=0.030\\,\\mathrm{kg}\\]<p>二式を引くと棒の質量が消えます。</p>\\[BL(I_1-I_0)=mg\\]\\[m=\\frac{0.60(2.00-0.50)}{10}=0.090\\,\\mathrm{kg}\\]<p>速度モードでは \\(U_+-U_-=2BLv_s\\) です。これを力モードに代入すると</p>\\[m=\\frac{(U_+-U_-)(I_1-I_0)}{2gv_s}\\]<p>別々の測定から得た量だけで質量が求まります。例えば \\(mgv_s=0.18\\,\\mathrm W\\) は、真の起電力の大きさ \\(0.12\\,\\mathrm V\\) と電流差 \\(1.50\\,\\mathrm A\\) の積に一致します。ただし、二モードを同時に行った実際の電力収支ではなく、二種類の測定値の積です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>抵抗の電圧を \\(W=RI\\) とおくと、棒だけの場合 \\(W_0=1.0\\,\\mathrm V\\)、物体を載せた場合 \\(W_1=4.0\\,\\mathrm V\\) です。</p>\\[\\Delta W=W_1-W_0=3.0\\,\\mathrm V\\]<p>誤認した値を \\(R'=2.5\\,\\mathrm\\Omega\\) とすれば、電流差は \\(\\Delta I'=3.0/2.5=1.2\\,\\mathrm A\\) と計算されます。したがって</p>\\[m'=\\frac{0.60\\times1.2}{10}=0.072\\,\\mathrm{kg}\\]<p>抵抗値を実際より25%大きく見積もると、質量は \\(2.0/2.5=0.80\\) 倍、すなわち20%小さくなります。電流を電圧と抵抗から求める際には、抵抗値の校正が質量の精度に直結します。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>別の速度測定でも</p>\\[K_v=BL=\\frac{0.19-(-0.17)}{0.60}=0.60\\,\\mathrm{T\\,m}\\]<p>となり、初回と一致します。しかし力モードの係数は \\(K_f=1.20K_v=0.72\\,\\mathrm{T\\,m}\\) です。</p><p>速度モードの値をそのまま使うと</p>\\[m_{\\mathrm{誤}}=\\frac{0.60\\times1.25}{10}=0.075\\,\\mathrm{kg}\\]<p>実際には力モードのつり合いに \\(K_f\\) を使わなければなりません。</p>\\[m=\\frac{0.72\\times1.25}{10}=0.090\\,\\mathrm{kg}\\]<p>初回の値を再現しました。一般には \\(mg=K_f\\Delta I=(K_f/K_v)E\\Delta I/v_s\\) となるため、二モードの係数が等しい場合だけ比 \\(K_f/K_v\\) が1になります。磁場が変わる場合にはその比を別途知る必要があります。</p>"
+    }
+  ],
+  "numericalResult": "\\(BL=0.60\\,\\mathrm{T\\,m}\\)、\\(d=0.010\\,\\mathrm V\\)、\\(m_0=0.030\\,\\mathrm{kg}\\)、\\(m=0.090\\,\\mathrm{kg}\\)。抵抗誤認時は \\(0.072\\,\\mathrm{kg}\\)、磁場変化を無視すると \\(0.075\\,\\mathrm{kg}\\)。補正後は \\(0.090\\,\\mathrm{kg}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "graph": [
+      1
+    ],
+    "qualitative": [
+      1,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "balance-calibration",
+    "afterQuestion": 4,
+    "params": {
+      "K": 0.6,
+      "offset": 0.01,
+      "g": 10,
+      "m0": 0.03,
+      "m": 0.09,
+      "speeds": [
+        -0.3,
+        -0.2,
+        0,
+        0.2,
+        0.3
+      ],
+      "ratios": [
+        1,
+        1.2
+      ],
+      "duration": 2
+    },
+    "caption": "図4　速度モードでは棒の位置と表示電圧、力モードでは静止した棒の荷重と電流を示す。切替時の過渡現象は扱わない。",
+    "learningGoal": "正負の速度からゼロ点を分離し、磁場の変化に伴う力モードの電流差と質量推定の誤差を比較する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、重さをばねの伸びや分銅との比較ではなく、電圧と電流から決められないかと考えていました。実際の精密測定装置であるキッブルばかりでは、コイルを磁場中で動かす速度モードと、電磁力で重力を支える力モードを組み合わせ、共通の磁気的係数を消去します。</p><p>2019年のSI改定以来、プランク定数 \\(h\\) の数値は正確に定義されており、電圧・抵抗を量子電気標準と結び付けることで質量の単位を実現できます。本問はその測定原理だけを水平な棒とレールで表したものであり、実際の装置には磁場、速度、重力加速度などの精密な管理が必要です。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京大学 2023年度物理第2問（アトリエファクトリー掲載の書き起こし）",
+      "url": "https://atelierfactory.jp/exam/u-tokyo/2023/physics/q2.html",
+      "scope": "2026-12-29に第三者掲載の本文を確認。二モードによる係数消去という一般原理のみ着想。公式原本未確認。円盤、滑車、干渉計、量子ホール抵抗校正の構成は使用しない。"
+    },
+    {
+      "title": "NIST: Kilogram — The Kibble Balance",
+      "url": "https://www.nist.gov/si-redefinition/kilogram/kilogram-kibble-balance",
+      "scope": "速度モード・力モード、プランク定数と質量標準の関係。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 13.3 Motional Emf",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf",
+      "scope": "運動起電力と符号の一般法則。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 11.4 Magnetic Force on a Current-Carrying Conductor",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-4-magnetic-force-on-a-current-carrying-conductor",
+      "scope": "電流が受ける磁気力と方向。"
+    }
+  ],
+  "rightsReview": "一般原理のみを参照し、レール装置、正負測定によるゼロ点分離、抵抗誤認と磁場変化の逆問題、数値・設問・図・解答を独自作成。原問や資料の図・文章の転載・翻案は行わない。公式原本および原問の個別利用条件は未確認。",
+  "verification": "高校生役・教員役の自己試解、再代入、力と電圧の符号、単位、別速度と磁場変化の検算。物理モデルの単体テストと限定ブラウザ操作検査を追加。人間・別エージェントによる独立試解と手元目視は未実施。"
+}
