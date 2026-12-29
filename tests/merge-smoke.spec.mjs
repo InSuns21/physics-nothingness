@@ -104,6 +104,8 @@ const depthTarget=problems.find(p=>p.id==='OPT-013');
 if(scope?.problems?.includes('OPT-013')&&depthTarget&&!problemTargets.includes(depthTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(depthTarget);}
 const concaveTarget=problems.find(p=>p.id==='OPT-014');
 if(scope?.problems?.includes('OPT-014')&&concaveTarget&&!problemTargets.includes(concaveTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(concaveTarget);}
+const slitTarget=problems.find(p=>p.id==='OPT-015');
+if(scope?.problems?.includes('OPT-015')&&slitTarget&&!problemTargets.includes(slitTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slitTarget);}
 const circularTarget=problems.find(p=>p.id==='EM-005');
 if(scope?.problems?.includes('EM-005')&&circularTarget&&!problemTargets.includes(circularTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(circularTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
@@ -201,6 +203,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       await player.locator('[data-reset]').click();await expect(out).toContainText('b = 60.0 cm');
       await expect(player.locator('[data-mirror-paper]')).toHaveCount(1);
       await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(30);
+      await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await player.locator('[data-reset]').click();
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='OPT-015'){
+      const player=page.locator('[data-animation-kind="single-slit"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);}
+      await expect(out).toContainText('中央明部幅 6.00 mm');
+      await slider.fill('0.15');await expect(out).toContainText('中央明部幅 12.00 mm');
+      await expect(player.locator('[data-slit-dark]')).toHaveCount(2);
+      await player.locator('[data-reset]').click();await expect(out).toContainText('中央明部幅 6.00 mm');
+      await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeLessThan(.30);
       await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
       await player.locator('[data-reset]').click();
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
