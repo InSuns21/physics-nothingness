@@ -403,7 +403,8 @@
     "example": "水の密度を1000 kg/m³、重力加速度を10 m/s²とすると、深さ0.30 mで液面より増えた圧力は\n\\[p-p_0=1000\\times10\\times0.30=3000\\,\\mathrm{Pa}\\]",
     "misuse": "液面からの深さであり、底からの高さではありません。圧力差と絶対圧を区別します。",
     "relatedProblemIds": [
-      "MEC-002"
+      "MEC-002",
+      "MEC-007"
     ],
     "cards": [
       {
@@ -632,7 +633,8 @@
     "example": "10 Nの力と変位が60°をなし、2 m移動したとき、\n\\[W=10\\times2\\times\\tfrac12=10\\,\\mathrm J\\]",
     "misuse": "力があっても変位に垂直なら仕事は0です。逆向きの力の仕事は負になります。",
     "relatedProblemIds": [
-      "MEC-011"
+      "MEC-011",
+      "MEC-007"
     ],
     "cards": [
       {
@@ -694,7 +696,8 @@
     "relatedProblemIds": [
       "MEC-009",
       "MEC-011",
-      "SHM-004"
+      "SHM-004",
+      "MEC-007"
     ],
     "cards": [
       {
@@ -937,7 +940,8 @@
     "example": "1 kgの物体が右向き6 m/sで静止した2 kgの物体に衝突し一体となると、\n\\[1\\times6+2\\times0=(1+2)v'\\]\n\\[v'=2\\,\\mathrm{m/s}\\]",
     "misuse": "非弾性衝突でも外力の力積が0なら運動量は保存しますが、運動エネルギーは一般に保存しません。",
     "relatedProblemIds": [
-      "MEC-009"
+      "MEC-009",
+      "MEC-007"
     ],
     "cards": [
       {
@@ -1419,7 +1423,9 @@
     "derivation": "分離前後で全質量を同じ系に含めて運動量保存を適用します。分離後の残りの質量はM−Δmです。",
     "example": "静止した5 kgの物体から1 kgを左向き8 m/sで分離すると、\n\\[0=4v+1\\times(-8)\\]\n\\[v=2\\,\\mathrm{m/s}\\]",
     "misuse": "分離速度が本体に対する相対速度で与えられる場合はuにそのまま代入しません。連続的な質量変化の微分方程式とは区別します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-007"
+    ],
     "cards": [
       {
         "type": "equation",
