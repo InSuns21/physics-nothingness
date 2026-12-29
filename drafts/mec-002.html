@@ -1,0 +1,34 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MEC-002 加速する水槽の浮体を眺め続けるおじさん</title><style>:root{color-scheme:light}body{font:17px/1.85 "Helvetica Neue",Arial,"BIZ UDPGothic","BIZ UDPゴシック",sans-serif;color:#222;background:#fff;max-width:48rem;margin:auto;padding:1rem}h1{font-size:1.65rem;line-height:1.4}h2{font-size:1.25rem}h3{font-size:1.05rem}svg{width:100%;height:auto;display:block}figure{margin:1.2rem 0}figcaption,.meta{font-size:.9rem;color:#555}summary{cursor:pointer;font-weight:bold;padding:.7rem 0}button,input{font:inherit}button{min-height:44px;margin:.2rem}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}input[type=range]{width:min(100%,18rem)}output{font-variant-numeric:tabular-nums}a{color:#174a81}.eq{overflow-x:auto}text{font-family:Arial,"BIZ UDPGothic",sans-serif}@media print{.controls{display:none}details:not([open])>.solution{display:block}}</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script></head><body><main><p class="meta">きょむ物理演習・試作 / MEC-002 / 力学・浮力・運動方程式・間接測定 / 難度未確定</p><h1>加速する水槽の浮体を眺め続けるおじさん</h1>
+<p>あるおじさんは、完全に水で満たされた水槽を水平に加速させ、水槽の中の小さな浮体を眺める装置を製作した。</p>
+<p>水槽の底の点 O に軽く伸びない糸を取り付け、体積 \(V\)、質量 \(m\) の浮体を水中につないだ。水の密度を \(\rho\)、重力加速度の大きさを \(g\) とし、\(m<\rho V\) とする。水槽を右向きに一定の加速度 \(a\) で運動させたところ、十分時間が経過して水も浮体も水槽に対して静止した。浮体は壁・底に接触せず、糸は張っている。水槽内の水の密度は一定とする。</p>
+<figure><svg viewBox="0 0 520 230" role="img" aria-label="水槽の底に糸でつないだ浮体、右向きに加速する水槽">
+<rect x="55" y="32" width="410" height="155" rx="2" fill="#e9f4f9" stroke="#333" stroke-width="2"/><path d="M220 187L270 81" stroke="#333" stroke-width="2"/><ellipse cx="279" cy="62" rx="27" ry="20" fill="#f3dda6" stroke="#333"/><circle cx="220" cy="187" r="3" fill="#333"/><path d="M220 187V65" stroke="#777" stroke-dasharray="4 4"/><path d="M220 152 A35 35 0 0 1 235 155" fill="none" stroke="#333"/><g font-size="15" fill="#222"><text x="211" y="207">O</text><text x="235" y="145">θ</text><text x="309" y="63">浮体</text><text x="75" y="55">水</text><text x="385" y="16">a</text></g><path d="M355 20H445l-9-5m9 5-9 5" stroke="#333" fill="none" stroke-width="2"/></svg><figcaption>図1　浮体と加速する水槽（模式図）。角 θ は鉛直上向きと糸のなす角。</figcaption></figure>
+<ol><li>浮体と同じ位置に、浮体と同じ体積の水がある場合を考える。この水に周囲の水から働く圧力による合力の水平・鉛直成分を求めよ。</li><li>浮体に働く圧力による合力は (1) と同じとみなせる。糸の張力の大きさを \(T\) として、浮体の水平・鉛直方向の運動方程式を立て、\(\tan\theta\) と \(T\) を求めよ。</li><li>おじさんは \(\tan\theta=0.75\)、\(T=15\,\mathrm{N}\) を測定した。\(g=10\,\mathrm{m/s^2}\)、\(\rho=1.0\times10^3\,\mathrm{kg/m^3}\)、\(V=2.0\times10^{-3}\,\mathrm{m^3}\) とする。水槽の加速度と浮体の質量を求めよ。</li></ol>
+<details id="answer"><summary>解答・解説</summary><div class="solution">
+<h2>(1) 水に働く圧力による合力</h2><p>右向き、上向きをそれぞれ正とします。同体積の水の質量は \(\rho V\) です。水は水槽とともに水平に加速し、鉛直方向の加速度は0です。圧力による力の成分を \(F_x,F_y\) とすると、</p>
+<div class="eq">\[F_x=\rho Va,\qquad F_y-\rho Vg=0.\]</div>
+<p>したがって \(F_y=\rho Vg\) です。水槽が加速しているので、圧力による力は鉛直方向だけではありません。</p>
+<h2>(2) 糸の角度と張力</h2><p>浮体にも同じ圧力による力が働きます。糸は浮体を点 O に向けて引くので、張力の水平成分は左向き、鉛直成分は下向きです。</p>
+<div class="eq">\[\begin{aligned}\rho Va-T\sin\theta&=ma,\\\rho Vg-mg-T\cos\theta&=0.\end{aligned}\]</div>
+<p>整理して、</p><div class="eq">\[T\sin\theta=(\rho V-m)a,\quad T\cos\theta=(\rho V-m)g.\]</div>
+<p>2式の比と二乗和から、</p><div class="eq">\[\boxed{\tan\theta=\frac ag},\qquad \boxed{T=(\rho V-m)\sqrt{a^2+g^2}}.\]</div>
+<p>加速度が0なら糸は鉛直になり、張力は通常の浮力と重力との差になります。</p>
+<h2>(3) 数値計算</h2><div class="eq">\[a=g\tan\theta=10\times0.75=7.5\,\mathrm{m/s^2}.\]</div>
+<p>\(\sqrt{a^2+g^2}=12.5\,\mathrm{m/s^2}\) なので、</p><div class="eq">\[m=\rho V-\frac{T}{\sqrt{a^2+g^2}}=2.0-\frac{15}{12.5}=0.80\,\mathrm{kg}.\]</div>
+<p>水の同体積の質量2.0 kgより小さく、糸が張るという条件に一致します。おじさんが測定したのは、浮体の質量と水槽の加速度でした。</p>
+<h2>加速度と糸の傾き</h2><p>各加速度で水槽に対して静止した状態を連続して表示します。切り替え直後の水の流れや浮体の過渡運動を再現するものではありません。</p>
+<figure><svg viewBox="0 0 520 240" role="img" aria-label="加速度に応じて傾く糸と浮体の定常状態"><rect x="45" y="30" width="430" height="160" fill="#e9f4f9" stroke="#333" stroke-width="2"/><path d="M230 190V46" stroke="#888" stroke-dasharray="5 5"/><circle cx="230" cy="190" r="4" fill="#333"/><line id="rope" x1="230" y1="190" x2="230" y2="80" stroke="#333" stroke-width="2"/><ellipse id="float" cx="230" cy="65" rx="24" ry="17" fill="#f3dda6" stroke="#333"/><path id="acc" d="M355 20H410l-8-5m8 5-8 5" fill="none" stroke="#333" stroke-width="2"/><text x="350" y="15" font-size="13">加速度</text><text x="210" y="212" font-size="13">O</text></svg><figcaption>図2　定常状態の比較。糸の傾きは \(\tan\theta=a/g\) から計算。</figcaption></figure>
+<div class="controls"><button type="button" id="play">再生</button><button type="button" id="reset">初期値</button><label for="a">加速度 (m/s²)</label><input type="range" id="a" min="0" max="10" step=".1" value="7.5"></div><output id="out" for="a">a=7.5 m/s²</output>
+<h2>このおじさんは、本当は何がしたかったのか</h2><p>加速する液体の圧力分布は、加速する容器内の液面の傾きや、液体を用いる傾斜計・加速度計の考え方につながります。実際の装置では揺れ、粘性、温度による密度変化も影響します。水槽で浮体を眺めるだけでも、加速度を推定できます。</p>
+<h2>発展・大学入門：加速する座標系</h2><p>水槽の座標系では左向きに慣性力が働きます。重力加速度と座標系の加速度の差を有効重力加速度とみなすと、浮力はその反対向きになります。静水圧の式も同様に一般化できます。通常解答では地上の座標系で運動方程式を立てたので、この考え方を知っている必要はありません。</p>
+<p class="meta">着想元：<a href="https://bouseijuku.sakura.ne.jp/2026kyotu-buturi-mondai.pdf">2026年度大学入学共通テスト 物理 第1問問3（望星塾掲載）</a>。風船と加速する車両の物理テーマのみを参考にした独自作問。水槽・底の糸・測定値・設問・図は新規。公式原典・利用条件と科学技術コラムの出典は正式制作時に確認。</p>
+</div></details>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);let raf=0,playing=false,start=null;
+function draw(a){const theta=Math.atan(a/10),x=230+110*Math.sin(theta),y=190-110*Math.cos(theta);$("rope").setAttribute("x2",x);$("rope").setAttribute("y2",y);$("float").setAttribute("cx",230+128*Math.sin(theta));$("float").setAttribute("cy",190-128*Math.cos(theta));$("acc").style.visibility=a===0?"hidden":"visible";$("a").value=String(a);$("out").value="a="+a.toFixed(1)+" m/s²　θ="+(theta*180/Math.PI).toFixed(1)+"°　T="+(1.2*Math.hypot(a,10)).toFixed(2)+" N";}
+function stop(){playing=false;cancelAnimationFrame(raf);start=null;$("play").textContent="再生";}
+function tick(now){if(!playing)return;if(start===null)start=now;const phase=(now-start)/4000;draw(5*(1-Math.cos(phase*Math.PI)));raf=requestAnimationFrame(tick);}
+$("play").onclick=()=>{if(playing)stop();else{playing=true;$("play").textContent="停止";raf=requestAnimationFrame(tick);}};
+$("reset").onclick=()=>{stop();draw(7.5)};$("a").oninput=e=>{stop();draw(Number(e.target.value))};$("answer").ontoggle=()=>{if(!$("answer").open)stop()};document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});if("IntersectionObserver" in window)new IntersectionObserver(e=>{if(!e[0].isIntersecting)stop()}).observe($("out"));draw(7.5);
+</script></main></body></html>
