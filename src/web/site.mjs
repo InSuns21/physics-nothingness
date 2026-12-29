@@ -1,3 +1,4 @@
+import {attachRectifierPlayer} from './rectifier-player.mjs';
 import {attachPistonPlayer} from './two-gas-piston-player.mjs';
 import {attachPrismPlayer} from './prism-player.mjs';
 import {attachPhotoPlayer} from './photoelectron-player.mjs';
@@ -140,7 +141,8 @@ for(const root of qa(document,'[data-animation-kind="em-002-charge"]'))players.p
 for(const root of qa(document,'[data-animation-kind="photoelectron-filter"]'))players.push(attachPhotoPlayer(root));
 for(const root of qa(document,'[data-animation-kind="prism-deviation"]'))players.push(attachPrismPlayer(root));
 for(const root of qa(document,'[data-animation-kind="two-gas-piston"]'))players.push(attachPistonPlayer(root));
-for(const root of qa(document,'[data-animation]:not([data-animation-kind="two-gas-piston"]):not([data-animation-kind="prism-deviation"]):not([data-animation-kind="photoelectron-filter"]):not([data-animation-kind="em-002-charge"]):not([data-animation-kind="flux-loop"]):not([data-animation-kind="fringe-imaging"]):not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"]):not([data-animation-kind="resistor-contacts"]):not([data-animation-kind="electric-reversal"])')){
+for(const root of qa(document,'[data-animation-kind="rectifier-wave"]'))players.push(attachRectifierPlayer(root));
+for(const root of qa(document,'[data-animation]:not([data-animation-kind="rectifier-wave"]):not([data-animation-kind="two-gas-piston"]):not([data-animation-kind="prism-deviation"]):not([data-animation-kind="photoelectron-filter"]):not([data-animation-kind="em-002-charge"]):not([data-animation-kind="flux-loop"]):not([data-animation-kind="fringe-imaging"]):not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"]):not([data-animation-kind="resistor-contacts"]):not([data-animation-kind="electric-reversal"])')){
   const initial=fromMeasurements(JSON.parse(root.dataset.animation));
   let p=initial,t=0,playing=false,prev=null,raf=0;
   const slider=q(root,'[data-time]'),button=q(root,'[data-play]');

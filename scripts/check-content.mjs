@@ -1,3 +1,4 @@
+import {rectifierParams} from '../src/physics/rectifier-wave.mjs';
 import {pistonParams} from '../src/physics/two-gas-piston.mjs';
 import {prismParams} from '../src/physics/prism-deviation.mjs';
 import {photoParams} from '../src/physics/photoelectron-filter.mjs';
@@ -41,3 +42,5 @@ for(const p of problems)if(p.animation.kind==='flux-loop')loopParams(p.animation
 for(const p of problems)if(p.animation.kind==='photoelectron-filter')photoParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='prism-deviation')prismParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='rectifier-wave')rectifierParams(p.animation.params);
