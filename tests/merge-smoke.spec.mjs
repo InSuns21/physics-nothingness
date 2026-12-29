@@ -75,6 +75,10 @@ const turntableTarget=problems.find(p=>p.id==='MEC-012');
 if(scope?.problems?.includes('MEC-012')&&turntableTarget&&!problemTargets.includes(turntableTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(turntableTarget);}
 const releaseTarget=problems.find(p=>p.id==='MEC-004');
 if(scope?.problems?.includes('MEC-004')&&releaseTarget&&!problemTargets.includes(releaseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(releaseTarget);}
+const balanceTarget=problems.find(p=>p.id==='EM-013');
+if(scope?.problems?.includes('EM-013')&&balanceTarget&&!problemTargets.includes(balanceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(balanceTarget);}
+const maskTarget=problems.find(p=>p.id==='OPT-011');
+if(scope?.problems?.includes('OPT-011')&&maskTarget&&!problemTargets.includes(maskTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(maskTarget);}
 const springDropTarget=problems.find(p=>p.id==='MEC-011');
 if(scope?.problems?.includes('MEC-011')&&springDropTarget&&!problemTargets.includes(springDropTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(springDropTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -191,6 +195,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await player.locator('[data-release]').click();
       await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('pendulum-release-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-013'){
+      const player=page.locator('[data-animation-kind="balance-calibration"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-mode]').selectOption('velocity');
+        await player.locator('[data-speed]').selectOption('0.2');await expect(out).toContainText('0.130 V');await slider.fill('0.5');await expect(out).toContainText('t = 1.00 s');
+      await player.locator('[data-speed]').selectOption('-0.2');await expect(out).toContainText('-0.110 V');
+      await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
+      await player.locator('[data-mode]').selectOption('force');await player.locator('[data-ratio]').selectOption('1');await player.locator('[data-loaded]').uncheck();await expect(out).toContainText('I = 0.500 A');await player.locator('[data-loaded]').check();await expect(out).toContainText('I = 2.000 A');
+      await player.locator('[data-ratio]').selectOption('1.2');await expect(out).toContainText('未補正質量 = 0.075 kg');await expect(out).toContainText('補正質量 = 0.090 kg');
+      await player.screenshot({path:info.outputPath('balance-'+width+'.png')});
+      await player.locator('[data-mode]').selectOption('velocity');await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-011'){
       const player=page.locator('[data-animation-kind="spring-drop"]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
@@ -460,6 +479,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await slider.fill('0.3');await expect(out).toContainText('13 か所');
         await player.screenshot({path:info.outputPath('grating-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeLessThan(.6);await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='OPT-011'){
+      const player=page.locator('[data-animation-kind="slit-masks"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-probe="150"]').click();await expect(out).toContainText('全開 0.00、E 2.00、M 2.00');
+        await player.locator('[data-probe="200"]').click();await expect(out).toContainText('全開 2.00、E 0.00、M 6.00');
+        await expect(player.locator('[data-mask-point]')).toHaveCount(3);await player.screenshot({path:info.outputPath('slit-masks-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }

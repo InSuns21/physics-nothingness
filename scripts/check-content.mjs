@@ -1,3 +1,4 @@
+import {maskParams} from '../src/physics/slit-masks.mjs';
 import {ringParams} from '../src/physics/newton-rings.mjs';
 import {mirrorParams} from '../src/physics/mirror-fringes.mjs';
 import {pressureParams} from '../src/physics/radiation-pressure.mjs';
@@ -71,3 +72,5 @@ for(const p of problems)if(p.animation.kind==='grating-screen')gratingParams(p.a
 for(const p of problems)if(p.animation.kind==='mirror-fringes')mirrorParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='newton-rings')ringParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='slit-masks')maskParams(p.animation.params);

@@ -1,6 +1,9 @@
 # Q-MEC-003 — 人工衛星を円軌道から少しずらすおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261229-222338
+着手: 2026-12-29T22:47:58+09:00
+成果物パス: content/problems/mec/MEC-003.json、src/physics/orbit-shift.mjs、対応プレイヤー・テスト、docs/audits/Q-MEC-003.md
 
 問題ID: MEC-003 / 主分野: MEC
 
