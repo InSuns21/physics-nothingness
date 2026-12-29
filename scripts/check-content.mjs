@@ -1,3 +1,4 @@
+import {contactParams} from '../src/physics/resistor-contacts.mjs';
 import {cartParams} from '../src/physics/immersed-cart.mjs';
 import {thermalParams} from '../src/physics/thermal-compression.mjs';
 import {reflectionBeat} from '../src/physics/reflection-beat.mjs';
@@ -15,5 +16,6 @@ for(const p of problems)if(p.animation.kind==='reflection-beat'){const {f,c,u}=p
 for(const p of problems)if(p.animation.kind==='thermal-compression')thermalParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='settling-drag')settlingParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='immersed-cart')cartParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='resistor-contacts')contactParams(p.animation.params);
 console.log('PASS: problem/formula schema and reciprocal links');
 console.log(JSON.stringify(formatStats(problems),null,2));

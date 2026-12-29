@@ -4348,7 +4348,9 @@
     "derivation": "平行板では電場が \\(E=Q/(\\varepsilon S)\\)、電圧が \\(V=Ed\\) なので、\\(C=Q/V=\\varepsilon S/d\\) です。",
     "example": "空気中で \\(\\varepsilon=8.85\\times10^{-12}\\,\\mathrm{F/m}\\)、\\(S=0.020\\,\\mathrm{m^2}\\)、\\(d=1.0\\,\\mathrm{mm}\\) なら\n\\[\\begin{gathered}C=8.85\\times10^{-12}\\frac{0.020}{0.0010}\\\\ C=1.77\\times10^{-10}\\,\\mathrm F\\end{gathered}\\]\n\\(100\\,\\mathrm V\\) で \\(Q=1.77\\times10^{-8}\\,\\mathrm C\\) です。",
     "misuse": "極板面積は片側の向かい合う面積です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-001"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -4512,7 +4514,9 @@
     "derivation": "充電開始時の電圧は0、終了時は \\(V\\) です。微小な電荷を運ぶ仕事を足すと、平均電圧 \\(V/2\\) と全電荷 \\(Q\\) の積になります。",
     "example": "\\(C=4.0\\,\\mu\\mathrm F\\)、\\(V=10\\,\\mathrm V\\) のとき\n\\[\\begin{gathered}U=\\frac12\\cdot4.0\\times10^{-6}\\cdot10^2\\\\ U=2.0\\times10^{-4}\\,\\mathrm J\\end{gathered}\\]",
     "misuse": "一定の電圧の電池が供給するエネルギーと静電エネルギーを混同しません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-001"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -4701,7 +4705,9 @@
     "derivation": "長い導線は抵抗が長さに比例し、太い導線は断面積に反比例します。比例定数が抵抗率です。",
     "example": "\\(\\rho=2.0\\times10^{-8}\\,\\Omega\\,\\mathrm m\\)、\\(l=5.0\\,\\mathrm m\\)、\\(S=1.0\\times10^{-6}\\,\\mathrm{m^2}\\) なら\n\\[\\begin{gathered}R=\\frac{2.0\\times10^{-8}\\cdot5.0}{1.0\\times10^{-6}}\\\\ R=0.10\\,\\Omega\\end{gathered}\\]\n\\(I=2.0\\,\\mathrm A\\) のとき \\(V=0.20\\,\\mathrm V\\) です。",
     "misuse": "温度が変わると抵抗率も変化することがあります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-001"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -4754,7 +4760,9 @@
     "derivation": "\\(V=R_1I+R_2I=(R_1+R_2)I\\) より求まります。",
     "example": "\\(R_1=4.0\\,\\Omega\\)、\\(R_2=6.0\\,\\Omega\\) なら\n\\[R=10\\,\\Omega\\]\n\\(5.0\\,\\mathrm V\\) で \\(I=0.50\\,\\mathrm A\\) です。",
     "misuse": "抵抗にかかる電圧は必ずしも等しくありません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-001"
+    ],
     "cards": [
       {
         "type": "equation",
