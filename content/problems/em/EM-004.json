@@ -1,0 +1,139 @@
+{
+  "id": "EM-004",
+  "title": "長方形と三角形の導線を等速で磁場に入れるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "電磁誘導",
+    "磁場",
+    "保存則",
+    "力のつり合い",
+    "場合分け",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-FLUX-01",
+    "EM-FARADAY-01",
+    "EM-MAG-FORCE-01",
+    "EM-OHM-01",
+    "EM-POWER-01"
+  ],
+  "prerequisites": [
+    "磁束と電磁誘導",
+    "電流が磁場から受ける力",
+    "仕事とジュール熱",
+    "二次関数の微分・積分"
+  ],
+  "assumptions": [
+    "水平面上を摩擦なく移動し、回路の面は水平に保たれる。磁場は紙面奥向きで、境界は直線とする。",
+    "抵抗は \\(R\\) のみ、回路の自己誘導を無視する。電流の正方向は上から見て時計回り。"
+  ],
+  "problem": "<p>あるおじさんは、抵抗を一つ含む長方形と二等辺三角形の閉じた導線を用意した。図1のように、それぞれを別々に水平面上で右向きに一定の速さ \\(v\\) で移動させ、幅 \\(D\\) の一様な磁場を通過させる。磁場の磁束密度の大きさは \\(B\\) で、面に垂直に奥向きである。回路の右端が磁場の左境界に達した瞬間を \\(t=0\\) とする。</p><p>両回路の進行方向の長さは \\(a\\)、長方形の高さは \\(h/2\\)、三角形の底辺は \\(h\\) で、三角形の頂点が先頭である。\\(D\\gt a\\) とし、両回路の抵抗は \\(R\\) とする。時計回りの電流を正とする。境界通過の瞬間の電流値は問わない。</p><p>数値は \\(a=0.20\\,\\mathrm m,\\ h=0.30\\,\\mathrm m,\\ D=0.60\\,\\mathrm m\\)、\\(v=0.50\\,\\mathrm{m/s},\\ B=0.80\\,\\mathrm T,\\ R=0.40\\,\\Omega\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 305\" role=\"img\" aria-label=\"水平面を上から見た長方形回路と頂点が先頭の二等辺三角形回路。両者を別々に右へ等速移動させ、有限幅の磁場を通過させる。\"><rect x=\"152\" y=\"32\" width=\"180\" height=\"226\" fill=\"#e8f3f8\" stroke=\"#435462\" stroke-dasharray=\"4 3\"/><g fill=\"#64748b\" text-anchor=\"middle\"><text x=\"182\" y=\"64\">×</text><text x=\"242\" y=\"64\">×</text><text x=\"302\" y=\"64\">×</text><text x=\"182\" y=\"144\">×</text><text x=\"242\" y=\"144\">×</text><text x=\"302\" y=\"144\">×</text><text x=\"182\" y=\"224\">×</text><text x=\"242\" y=\"224\">×</text><text x=\"302\" y=\"224\">×</text></g><text x=\"242\" y=\"22\" text-anchor=\"middle\">B（奥向き）</text><path d=\"M92 81H112M132 81H152V126H92V81\" fill=\"none\" stroke=\"#293941\" stroke-width=\"2\"/><rect x=\"112\" y=\"76\" width=\"20\" height=\"10\" fill=\"white\" stroke=\"#293941\"/><text x=\"122\" y=\"70\" text-anchor=\"middle\">R</text><path d=\"M85 81V126M82 81H88M82 126H88\" stroke=\"#435462\"/><text x=\"78\" y=\"108\" text-anchor=\"end\">h/2</text><path d=\"M92 132H152M92 129V135M152 129V135\" stroke=\"#435462\"/><text x=\"122\" y=\"149\" text-anchor=\"middle\">a</text><text x=\"8\" y=\"85\">長方形</text><path d=\"M92 162L152 207L92 252V217M92 197V162\" fill=\"none\" stroke=\"#293941\" stroke-width=\"2\"/><rect x=\"87\" y=\"197\" width=\"10\" height=\"20\" fill=\"white\" stroke=\"#293941\"/><text x=\"78\" y=\"211\" text-anchor=\"end\">R</text><text x=\"7\" y=\"151\">三角形</text><path d=\"M62 162V252M59 162H65M59 252H65\" stroke=\"#435462\"/><text x=\"54\" y=\"238\" text-anchor=\"end\">h</text><path d=\"M92 262H152M92 258V266M152 258V266\" stroke=\"#435462\"/><text x=\"122\" y=\"280\" text-anchor=\"middle\">a</text><path d=\"M152 286H332M152 282V290M332 282V290\" stroke=\"#435462\"/><text x=\"242\" y=\"302\" text-anchor=\"middle\">D</text><path d=\"M154 103H200l-8-5m8 5-8 5M154 207H200l-8-5m8 5-8 5\" stroke=\"#9b4d19\" fill=\"none\" stroke-width=\"2\"/><text x=\"190\" y=\"95\">v</text><text x=\"190\" y=\"199\">v</text></svg>",
+    "caption": "図1　上から見た2種類の回路の模式図（別々に通過させる）。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "磁場に進入し終わる時刻、退出を始める時刻、退出し終わる時刻を文字式で求めよ。右端から距離 \\(z\\) までの部分の面積 \\(A(z)\\) を、それぞれ \\(0\\le z\\le a\\) について求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "両回路について、進入・完全浸入・退出の各区間における磁束と符号付き電流を時刻の式で表せ。指定値を使って両回路の \\(I-t\\) グラフを同じ座標に描け。"
+    },
+    {
+      "id": 3,
+      "html": "各回路が進入するとき、磁場内にある導線に働く磁気力の進行方向成分の合計を求めよ。退出時にも磁気力が運動を妨げることを示し、等速を保つ外力の仕事率とジュール熱の発生率が一致することを証明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "磁場を通過する間に流れる電荷量の絶対値の総和を両回路について求めよ。続いて、全通過中のジュール熱と外力がした仕事を数値で求め、大小を比較せよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>右端が \\(vt\\) だけ進むので、時刻の境界を \\(T=a/v,\\ S=D/v\\) とおくと、</p>\\[T=\\frac av=0.40\\,\\mathrm s,\\]\\[S=\\frac Dv=1.20\\,\\mathrm s,\\]\\[S+T=1.60\\,\\mathrm s\\]<p>先頭から距離 \\(z\\) の位置で、進行方向に垂直な切断長は長方形なら \\(h/2\\)、三角形なら相似から \\(hz/a\\) です。面積は長方形・三角形の面積公式より、</p>\\[A_{\\mathrm R}(z)=\\frac{hz}{2},\\]\\[A_{\\mathrm T}(z)=\\frac{hz^2}{2a}\\]<p>どちらも全体の面積は \\(A(a)=ha/2\\) です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>時計回りを正としたので、その右ねじの向きである紙面奥向きの磁束を正とします。進入中は重なった面積が \\(A(vt)\\)、完全浸入中は \\(A(a)\\)、退出中は先頭側から \\(v(t-S)\\) の部分が出ているので \\(A(a)-A(v(t-S))\\) です。</p>\\[\\Phi(t)=B\\begin{cases}A(vt)&0\\lt t\\lt T\\\\A(a)&T\\lt t\\lt S\\\\A(a)-A(v(t-S))&S\\lt t\\lt S+T\\end{cases}\\]<p>ファラデーの法則とオームの法則から \\(I=-\\frac1R\\frac{d\\Phi}{dt}\\) です。\\(I_0=Bvh/R\\) とおくと、</p>\\[I_{\\mathrm R}=\\begin{cases}-I_0/2&0\\lt t\\lt T\\\\0&T\\lt t\\lt S\\\\I_0/2&S\\lt t\\lt S+T\\end{cases}\\]\\[I_{\\mathrm T}=\\begin{cases}-I_0t/T&0\\lt t\\lt T\\\\0&T\\lt t\\lt S\\\\I_0(t-S)/T&S\\lt t\\lt S+T\\end{cases}\\]<p>磁束が増える進入中は反時計回り、減る退出中は時計回りです。完全に磁場内にある間は磁束が一定なので電流は流れません。数値は \\(I_0=0.30\\,\\mathrm A\\) です。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 252\" role=\"img\" aria-label=\"長方形は進入中マイナス0.15 A、退出中プラス0.15 A。三角形は進入中0からマイナス0.30 A、退出中0からプラス0.30 Aへ直線変化。完全浸入中はともに0。\"><path d=\"M55 30V205M55 120H365\" stroke=\"#435462\" fill=\"none\"/><path d=\"M130 30V205M280 30V205M355 30V205\" stroke=\"#bbc7cf\" stroke-dasharray=\"4 3\"/><path d=\"M55 160H130M130 120H280M280 80H355\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M55 120L130 200M130 120H280L355 40\" stroke=\"#9b4d19\" stroke-width=\"2.5\" stroke-dasharray=\"6 3\" fill=\"none\"/><g text-anchor=\"end\"><text x=\"47\" y=\"44\">0.30</text><text x=\"47\" y=\"84\">0.15</text><text x=\"47\" y=\"124\">0</text><text x=\"47\" y=\"164\">−0.15</text><text x=\"47\" y=\"204\">−0.30</text></g><g text-anchor=\"middle\"><text x=\"55\" y=\"225\">0</text><text x=\"130\" y=\"225\">0.4</text><text x=\"280\" y=\"225\">1.2</text><text x=\"355\" y=\"225\">1.6</text></g><text x=\"55\" y=\"20\">I (A)</text><text x=\"390\" y=\"245\" text-anchor=\"end\">t (s)</text><path d=\"M150 15h20\" stroke=\"#195f99\" stroke-width=\"2\"/><text x=\"175\" y=\"20\">長方形</text><path d=\"M260 15h20\" stroke=\"#9b4d19\" stroke-width=\"2\" stroke-dasharray=\"6 3\"/><text x=\"285\" y=\"20\">三角形</text></svg><figcaption>図2　電流の時間変化。境界通過瞬間の値は定めず、各区間内の値を示します。</figcaption></figure>"
+    },
+    {
+      "id": 3,
+      "html": "<p>境界で回路を横切る線分の長さを \\(\\ell\\) とします。長方形は \\(\\ell=h/2\\)、三角形は進入時に \\(\\ell=hvt/a\\)、退出時に \\(\\ell=hv(t-S)/a\\) です。進入中、磁場内の導線の各部分に働く力の進行方向成分は、電流に沿った進行方向と直角な投影長（図1の上下方向）に \\(B|I|\\) を掛けたものです。磁場内の導線を電流に沿ってたどると、この投影の合計は境界上の両端の高さの差 \\(\\ell\\) になります。横方向の成分は回路の上下対称性で打ち消し合い、進行方向成分は左向きです。</p><p>退出中は磁場内の部分の両端を結ぶ投影の向きが逆になり、電流の向きも逆になるので、力の向きはやはり左向きです。右を正とした合力は</p>\\[F_{\\mathrm m}=-B|I|\\ell\\]<p>水平面内には外力と磁気力が働きます。鉛直方向の重力と支持力は相殺します。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 200\" role=\"img\" aria-label=\"回路全体に作用する力。上から見て磁気力は左、外力は右。横から見ると重力と支持力が打ち消し合う。\"><text x=\"200\" y=\"20\" text-anchor=\"middle\">上から見た回路全体</text><rect x=\"170\" y=\"50\" width=\"60\" height=\"35\" fill=\"#e8f3f8\" stroke=\"#293941\"/><path d=\"M170 67H70l8-5m-8 5 8 5M230 67H330l-8-5m8 5-8 5\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"120\" y=\"48\" text-anchor=\"middle\">磁気力 Fₘ</text><text x=\"280\" y=\"48\" text-anchor=\"middle\">外力 F</text><text x=\"200\" y=\"110\" text-anchor=\"middle\">横から見た回路</text><rect x=\"175\" y=\"143\" width=\"50\" height=\"10\" fill=\"#e8f3f8\" stroke=\"#293941\"/><path d=\"M110 153H290\" stroke=\"#435462\"/><path d=\"M200 153V117l-5 8m5-8 5 8M200 148V184l-5-8m5 8 5-8\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"220\" y=\"128\">N</text><text x=\"220\" y=\"183\">mg</text></svg><figcaption>図3　進入・退出中の自由物体図。回路全体に対する水平合力は0です。完全に磁場内にある間は水平の2力も0になります。</figcaption></figure><p>等速なので \\(F=B|I|\\ell\\) です。また磁束の変化率の大きさは \\(Bv\\ell\\) ですから、</p>\\[|I|R=Bv\\ell,\\]\\[P_{\\mathrm{ext}}=Fv=B|I|\\ell v=RI^2\\]<p>したがって、外力が供給するエネルギーはこのモデルではすべて抵抗のジュール熱になります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>進入中と退出中で磁束の変化の大きさはそれぞれ \\(Bha/2\\) です。電流の絶対値の時間積分（グラフの面積）は、どちらの回路も</p>\\[\\int_0^{S+T}|I|\\,dt=\\frac{Bha}{R}=0.12\\,\\mathrm C\\]<p>符号付き電荷量の総和は0ですが、ジュール熱は電流の二乗で決まるため相殺されません。長方形は大きさ一定の電流が合計 \\(2T\\) 流れるので、</p>\\[Q_{\\mathrm R}=2RT\\left(\\frac{I_0}{2}\\right)^2=\\frac{RTI_0^2}{2}=7.20\\times10^{-3}\\,\\mathrm J\\]<p>三角形の退出時の電流の大きさは、進入時と同じ形で変わります。各区間を長さ \\(T\\) として積分すると、</p>\\[Q_{\\mathrm T}=2R\\int_0^T I_0^2\\frac{t^2}{T^2}\\,dt=\\frac{2RTI_0^2}{3}=9.60\\times10^{-3}\\,\\mathrm J\\]<p>外力の仕事はそれぞれの熱量と一致します。三角形の方が \\(4/3\\) 倍です。電荷量が等しくても、電流が時間的に集中するほど二乗の時間積分は大きくなります。</p>"
+    }
+  ],
+  "numericalResult": "\\(T=0.40\\,\\mathrm s,\\) 、\\(S=1.20\\,\\mathrm s,\\) 、\\(I_0=0.30\\,\\mathrm A\\)。絶対電荷量は両者 \\(0.12\\,\\mathrm C\\)、仕事と熱量は長方形 \\(7.20\\,\\mathrm{mJ}\\)、三角形 \\(9.60\\,\\mathrm{mJ}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      1,
+      4
+    ],
+    "graph": [
+      2
+    ]
+  },
+  "animation": {
+    "kind": "flux-loop",
+    "afterQuestion": 4,
+    "params": {
+      "a": 0.2,
+      "h": 0.3,
+      "width": 0.6,
+      "v": 0.5,
+      "B": 0.8,
+      "R": 0.4
+    },
+    "caption": "図4　回路の形を切り替え、青い重なりと電流、外力、熱量を比較する。 理想境界での電流は直後の値を表示する。",
+    "learningGoal": "重なり面積そのものではなく、その変化率が電流を決めることを確かめる。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんが知りたかったのは、同じ磁束変化でも導線の形によって力と発熱の時間分布が変わるか、ということでした。導体が磁場を横切るときに生じる電流の磁気力を使う技術に電磁ブレーキがあります。実際の渦電流ブレーキでは板の内部に分布する電流を考える必要があり、この回路のモデルとは異なります。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2, 13.1 Faraday’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+      "scope": "磁束の変化率と誘導起電力の一般原理。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 13.2 Lenz’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-2-lenzs-law",
+      "scope": "電流の向きとエネルギー保存。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, Chapter 13 Summary",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-summary",
+      "scope": "電磁誘導・渦電流ブレーキの応用。"
+    },
+    {
+      "title": "2025年度大学入学共通テスト 物理 第4問（河合塾出題分析）",
+      "url": "https://www.kawai-juku.ac.jp/nyushi/kyotsutest/25/analysis/4210/",
+      "scope": "移動導体の電磁誘導・エネルギー・理論式とグラフの対応という論点のみ。原本全図は未照合。"
+    },
+    {
+      "title": "大学入試センター 令和7年度本試験 物理 第4問",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=771&f=abm00005964.pdf&n=2025_op_39_butsuri.pdf",
+      "scope": "2026-12-29に原本の選択ページ（98・99・100・102頁）を図も含め確認。導体棒・回路のエネルギーとグラフという論点のみ。本文・図・数値・誘導は転用しない。"
+    }
+  ],
+  "rightsReview": "一般原理と出題分析の論点のみ参照。ユーザー提案から閉回路二形状・有限幅・等面積・発熱比較を独立設計し、図・数値・誘導・解説を自作。 共通テスト原本の選択頁を確認し、導体棒・コンデンサー等の回路と本問の等面積閉回路の相違を確認。",
+  "verification": "解析式を別の電荷量・仕事率計算で照合し、モデルの境界・面積・熱の数値試験を追加。高校生役・教員役は同一担当の自己試解・検算であり、独立エージェントと人間の試解は未実施。"
+}
