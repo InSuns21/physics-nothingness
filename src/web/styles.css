@@ -24,3 +24,10 @@ main :is(h1,h2,h3,h4){text-wrap:balance}
 .formula dd .formula-line:has(mjx-container[display=true]){margin:.5rem 0}
 .formula dd .formula-line:first-child{margin-top:0}
 .flashcard [data-f-answer]>p{margin:.75rem 0 .15rem}
+
+/* Formula references use the shared two-column layout. */
+.formula-page .toc-group{font-weight:600;margin:1rem 0 .35rem;line-height:1.45}
+.formula-page .toc-group:first-child{margin-top:.6rem}
+.formula-page .toc .sub{padding-left:.6rem;margin:.35rem 0;line-break:strict;overflow-wrap:anywhere}
+.formula-page .formula{scroll-margin-top:1rem}
+@media(max-width:800px){.formula-page .toc ol{columns:1}.formula-page .toc nav{max-height:55vh;overflow-y:auto;padding-right:.3rem}}
