@@ -79,6 +79,8 @@ const balanceTarget=problems.find(p=>p.id==='EM-013');
 if(scope?.problems?.includes('EM-013')&&balanceTarget&&!problemTargets.includes(balanceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(balanceTarget);}
 const maskTarget=problems.find(p=>p.id==='OPT-011');
 if(scope?.problems?.includes('OPT-011')&&maskTarget&&!problemTargets.includes(maskTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(maskTarget);}
+const defocusTarget=problems.find(p=>p.id==='OPT-012');
+if(scope?.problems?.includes('OPT-012')&&defocusTarget&&!problemTargets.includes(defocusTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(defocusTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -467,6 +469,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await slider.fill('0.3');await expect(out).toContainText('13 か所');
         await player.screenshot({path:info.outputPath('grating-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeLessThan(.6);await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='OPT-012'){
+      const player=page.locator('[data-animation-kind="defocus-circle"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('ぼけ径 0.400 cm');
+        await slider.fill('15');await expect(out).toContainText('ぼけ径 0.000 cm');
+        await slider.fill('12');await player.locator('[data-aperture]').selectOption('0.5');await expect(out).toContainText('ぼけ径 0.200 cm / 全光量 0.25 倍');
+        await expect(player.locator('[data-graph-point]')).toHaveCount(1);await player.screenshot({path:info.outputPath('defocus-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(12);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
