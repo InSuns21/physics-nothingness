@@ -31,7 +31,7 @@ test('gravity gradient: motion and graph are separate, controls and state preced
   assert.match(graph,/data-gradient-point/);assert.doesNotMatch(graph,/data-gradient-ball/);
   assert.equal(gradientGraphic(p,10,0),motion+graph);
   const html=gradientAnimation({params:p,learningGoal:'比較',caption:'図'});
-  const indices=['data-gradient-graphic','data-time','data-state','data-gradient-graph'].map(s=>html.indexOf(s));
+  const indices=['data-gradient-graphic>','data-time ','data-state ','data-gradient-graph>'].map(s=>html.indexOf(s));
   assert.ok(indices.every((x,i)=>x>=0&&(i===0||x>indices[i-1])));
   assert.equal((html.match(/<svg /g)||[]).length,2);
 });
