@@ -32,5 +32,28 @@ test('thermal formula ids, card coverage, figures and scope',()=>{
   assert.deepEqual(f.map(x=>x.id),['TEMP','HEAT','LATENT','BALANCE','GAS','KINETIC','INTERNAL','WORK','FIRST','CVCP','ISOCHORIC','ISOBARIC','ISOTHERMAL','ADIABATIC','CYCLE','ENGINE'].map(x=>'THM-'+x+'-01'));
   assert.equal(f.reduce((n,x)=>n+x.cards.length,0),32);
   assert.equal(f.reduce((n,x)=>n+(x.figures?.length||0),0),12);
-  for(const id of ['WORK','ISOTHERMAL','ADIABATIC','CYCLE'])assert.equal(f.find(x=>x.id==='THM-'+id+'-01').level,'guided');
+  for(const id of ['WORK','ISOTHERMAL','CYCLE'])assert.equal(f.find(x=>x.id==='THM-'+id+'-01').level,'high-school');
+  assert.equal(f.find(x=>x.id==='THM-ADIABATIC-01').level,'guided');
+});
+
+test('high-school work, isothermal and cycle formula notation',()=>{
+  const formulas=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url),'utf8'));
+  const f=id=>formulas.find(x=>x.id==='THM-'+id+'-01');
+  for(const id of ['WORK','ISOTHERMAL','CYCLE']){
+    const x=f(id);
+    for(const text of [x.equation,x.derivation,x.example,...x.units.map(u=>u.symbol),...x.cards.map(c=>c.prompt)]){
+      assert.doesNotMatch(text,/\\(?:oint|int|log|ln|partial)\b/);
+    }
+    assert.match(x.meaning+x.derivation,/面積/);
+  }
+  assert.ok(f('WORK').equation.includes('W=p\\Delta V'));
+  assert.ok(f('WORK').equation.includes('W=0'));
+  assert.ok(f('ISOTHERMAL').equation.includes('p_1V_1=p_2V_2'));
+  assert.ok(f('ISOTHERMAL').equation.includes('Q=W'));
+  assert.ok(f('CYCLE').equation.includes('\\Delta U=0'));
+  assert.ok(f('CYCLE').equation.includes('W=Q_1-Q_2'));
+  near(200*(4-2),400);
+  near(100*(2-4),-200);
+  near(200*(4-2)+100*(2-4),200);
+  near(100*(4-2)+200*(2-4),-200);
 });
