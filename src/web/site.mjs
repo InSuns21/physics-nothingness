@@ -68,6 +68,11 @@ for(const form of qa(document,'[data-problem-filter]')){
         &&tags.every(tag=>JSON.parse(row.dataset.tags).includes(tag));
       row.hidden=!ok;if(ok)n++;
     }
+    for(const group of qa(list,'[data-listing-group]')){
+      group.hidden=!qa(group,'.problem-row').some(row=>!row.hidden);
+      const link=toc&&q(toc,'a[href="#'+group.id+'"]');
+      if(link)link.closest('li').hidden=group.hidden;
+    }
     q(document,'[data-count]').textContent=n+' 件';
     q(document,'[data-empty]').hidden=n!==0;
   }

@@ -61,3 +61,7 @@ main :is(h1,h2,h3,h4){text-wrap:balance}
 
 /* Keep the reveal control's width constant for both Japanese labels. */
 .flashcard [data-f-reveal]{width:9em;max-width:100%;white-space:nowrap}
+
+/* Listing anchors and mobile navigation share the existing TOC shell. */
+.listing-page [data-listing-group],.listing-page #listing-filters,.listing-page #listing-results{scroll-margin-top:1rem}
+@media screen and (width < 768px){.listing-page .toc ol{columns:1}}

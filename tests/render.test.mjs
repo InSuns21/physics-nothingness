@@ -127,3 +127,26 @@ test('category listings switch pages even when the current category has no probl
     assert.ok(html.includes('href="../categories/'+p.category.toLowerCase()+'.html"'));
   }
 });
+
+test('public listings share stable group anchors and keep empty/extra tracks separate',()=>{
+  const source=problems.find(p=>p.track==='normal'&&p.status==='formal');
+  const sample=(id,category,track='normal',status='formal')=>({...source,id,category,track,status});
+  const data=[sample('THM-901','THM'),sample('MEC-901','MEC'),sample('EX-ENG-01','MEC','extra'),sample('EX-01','MEC','extra'),sample('EX-FLUID-01','MEC','extra'),sample('EX-CTRL-01','MEC','extra','fixture')];
+  for(const [html,label,anchors] of [
+    [renderListing(data),'問題一覧目次',['listing-filters','listing-mec','listing-thm']],
+    [renderListing(data,{extra:true}),'番外編目次',['listing-filters','listing-classical','listing-eng','listing-fluid']],
+    [renderListing([],{extra:true}),'番外編目次',['listing-results']]
+  ]){
+    const [sidebar,main]=html.split('<main id="main">');
+    assert.ok(sidebar.includes('class="page with-toc"'));
+    assert.equal(sidebar.split('aria-label="'+label+'"').length-1,1);
+    assert.deepEqual([...sidebar.matchAll(/href="#(listing-[^"]+)"/g)].map(m=>m[1]),anchors);
+    for(const id of anchors)assert.equal(main.split('id="'+id+'"').length-1,1);
+    assert.ok(!main.includes('EX-CTRL-01'));
+  }
+  const normal=renderListing(data),extra=renderListing(data,{extra:true});
+  assert.ok(!normal.includes('EX-ENG-01')&&!extra.includes('THM-901'));
+  assert.ok(normal.indexOf('data-id="MEC-901"')<normal.indexOf('data-id="THM-901"'));
+  assert.ok(extra.indexOf('data-id="EX-01"')<extra.indexOf('data-id="EX-ENG-01"'));
+  assert.ok(renderListing([],{extra:true}).includes('data-empty>'));
+});
