@@ -312,7 +312,7 @@
     "id": "Q-MEC-002",
     "kind": "problem",
     "title": "加速する水槽の浮体を眺め続けるおじさん",
-    "asset": "問題 MEC-002（具体パスはclaim時に確定）",
+    "asset": "content/problems/mec/MEC-002.json, src/physics/accelerating-float.mjs, src/web/accelerating-float-player.mjs, tests/accelerating-float.test.mjs, docs/audits/Q-MEC-002.md",
     "dependencies": [
       "FORM-MEC"
     ],
