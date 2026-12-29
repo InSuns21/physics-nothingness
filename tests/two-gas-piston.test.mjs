@@ -18,3 +18,11 @@ test('independent midpoint quadrature, force and energy balance',()=>{
   near(w,pistonState(p,.5).W,1e-6);near(hr,pistonState(p,.5).HR,1e-6);
   let last=0;for(let i=0;i<=100;i++){let s=pistonState(p,i/100);near(s.VL+s.VR,2*p.V0);near(s.pR*s.VR,p.p0*p.V0);near(s.pL*s.VL,p.nR*s.TL);near(p.A*(s.pL-s.pR),p.k*s.x+s.N);near(s.Q-s.HR,s.dU+s.Us);assert.ok(s.Q>=last-1e-7);last=s.Q;assert.ok(!pistonGraphic(p,i/100).includes('NaN'));}
 });
+
+test('THM-002 supplied heat and standard energy balance agree at answer precision',()=>{
+  const contact=pistonState(p,.5),final=pistonState(p,1);
+  assert.equal(Number(contact.HR.toFixed(1)),243.3);
+  assert.equal(Math.round(243.3+contact.Us),Math.round(contact.W));
+  assert.equal((243.3+contact.Us+contact.dU).toPrecision(3),contact.Q.toPrecision(3));
+  assert.equal((243.3+final.Us+final.dU).toPrecision(3),final.Q.toPrecision(3));
+});

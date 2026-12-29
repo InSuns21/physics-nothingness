@@ -1,4 +1,5 @@
 import {attachWedgePlayer} from './wedge-player.mjs';
+import {attachXrayPlayer} from './xray-player.mjs';
 import {attachRainbowPlayer} from './rainbow-player.mjs';
 import {attachFloatPlayer} from './accelerating-float-player.mjs';
 import {attachRectifierPlayer} from './rectifier-player.mjs';
@@ -142,13 +143,14 @@ for(const root of qa(document,'[data-animation-kind="electric-reversal"]'))playe
 for(const root of qa(document,'[data-animation-kind="flux-loop"]'))players.push(attachLoopPlayer(root));
 for(const root of qa(document,'[data-animation-kind="em-002-charge"]'))players.push(attachChargePlayer(root));
 for(const root of qa(document,'[data-animation-kind="photoelectron-filter"]'))players.push(attachPhotoPlayer(root));
+for(const root of qa(document,'[data-animation-kind="xray-spectrum"]'))players.push(attachXrayPlayer(root));
 for(const root of qa(document,'[data-animation-kind="prism-deviation"]'))players.push(attachPrismPlayer(root));
 for(const root of qa(document,'[data-animation-kind="two-gas-piston"]'))players.push(attachPistonPlayer(root));
 for(const root of qa(document,'[data-animation-kind="rectifier-wave"]'))players.push(attachRectifierPlayer(root));
 for(const root of qa(document,'[data-animation-kind="accelerating-float"]'))players.push(attachFloatPlayer(root));
 for(const root of qa(document,'[data-animation-kind="rainbow-ray"]'))players.push(attachRainbowPlayer(root));
 for(const root of qa(document,'[data-animation-kind="wedge-fringes"]'))players.push(attachWedgePlayer(root));
-for(const root of qa(document,'[data-animation]:not([data-animation-kind="wedge-fringes"]):not([data-animation-kind="rainbow-ray"]):not([data-animation-kind="accelerating-float"]):not([data-animation-kind="rectifier-wave"]):not([data-animation-kind="two-gas-piston"]):not([data-animation-kind="prism-deviation"]):not([data-animation-kind="photoelectron-filter"]):not([data-animation-kind="em-002-charge"]):not([data-animation-kind="flux-loop"]):not([data-animation-kind="fringe-imaging"]):not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"]):not([data-animation-kind="resistor-contacts"]):not([data-animation-kind="electric-reversal"])')){
+for(const root of qa(document,'[data-animation]:not([data-animation-kind="wedge-fringes"]):not([data-animation-kind="xray-spectrum"]):not([data-animation-kind="rainbow-ray"]):not([data-animation-kind="accelerating-float"]):not([data-animation-kind="rectifier-wave"]):not([data-animation-kind="two-gas-piston"]):not([data-animation-kind="prism-deviation"]):not([data-animation-kind="photoelectron-filter"]):not([data-animation-kind="em-002-charge"]):not([data-animation-kind="flux-loop"]):not([data-animation-kind="fringe-imaging"]):not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"]):not([data-animation-kind="resistor-contacts"]):not([data-animation-kind="electric-reversal"])')){
   const initial=fromMeasurements(JSON.parse(root.dataset.animation));
   let p=initial,t=0,playing=false,prev=null,raf=0;
   const slider=q(root,'[data-time]'),button=q(root,'[data-play]');

@@ -29,3 +29,11 @@ test('thermal SVG geometry maintains chamber contact and state point',()=>{
   for(let i=0;i<=100;i++){const g=thermalGeometry(p,i/100);near(g.left+g.gasWidth,g.pistonX);near(g.rodStart,g.pistonX+12);assert.ok(g.pistonX<=last&&g.pistonX>=38&&g.rodStart<350);last=g.pistonX;near(g.x,g.gx(thermalState(p,i/100).V));near(g.y,g.gy(thermalState(p,i/100).pressure));assert.ok(!g.area.includes('NaN'));}
   assert.ok(thermalSvg(p).includes('data-thermal-point'));
 });
+
+test('THM-001 given work and scaled areas agree at answer precision',()=>{
+  const half=thermalState(p,2/3).work,end=thermalState(p,1);
+  assert.equal(Number(half.toFixed(1)),277.3);
+  assert.equal(Math.round(2*277.3),Math.round(end.work));
+  assert.equal(Math.round(1.5*277.3),Math.round(end.idealWork));
+  assert.equal(Math.round(.5*277.3),Math.round(end.work-end.idealWork));
+});
