@@ -1,3 +1,4 @@
+import {diskParams} from '../src/physics/disk-balance.mjs';
 import {slidingParams} from '../src/physics/sliding-load.mjs';
 import {cartParams} from '../src/physics/immersed-cart.mjs';
 import {thermalParams} from '../src/physics/thermal-compression.mjs';
@@ -17,5 +18,6 @@ for(const p of problems)if(p.animation.kind==='thermal-compression')thermalParam
 for(const p of problems)if(p.animation.kind==='settling-drag')settlingParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='sliding-load')slidingParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='immersed-cart')cartParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='disk-balance')diskParams(p.animation.params);
 console.log('PASS: problem/formula schema and reciprocal links');
 console.log(JSON.stringify(formatStats(problems),null,2));
