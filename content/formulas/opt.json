@@ -567,7 +567,9 @@
     "derivation": "膜内の往復距離は \\(2d/\\cos r\\) です。入射側の屈折率を \\(n_1\\)、入射角を \\(i\\) とします。膜内を往復した光の出射点は上面反射点から \\(2d\\tan r\\) 離れます。上面反射光が同じ波面まで進む光路長を差し引くと、光路差は\n\\[\\frac{2nd}{\\cos r}-2n_1d\\tan r\\sin i\\]\n屈折の法則 \\(n_1\\sin i=n\\sin r\\) を用いて、\n\\[\\frac{2nd}{\\cos r}(1-\\sin^2r)=2nd\\cos r\\]\n一方だけが反射で半波長分位相反転するため、明暗条件が入れ替わります。垂直入射では光路差は \\(2nd\\) です。",
     "example": "空気中に屈折率1.50の膜を置き、波長 \\(600\\,\\mathrm{nm}\\) の光を垂直入射させます。最小の正の明線厚さは、\n\\[2nd=\\lambda_0/2\\]\n\\[d=\\frac{600}{4\\times1.50}=100\\,\\mathrm{nm}\\]",
     "misuse": "反射で両光線が同じ位相変化を受ける場合は明暗条件が逆になります。膜内波長と真空波長を混用しないでください。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-007"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -635,7 +637,9 @@
     "derivation": "接触点から距離 \\(x\\) の厚さは \\(d=x\\tan\\alpha\\)。反射暗線の条件を代入すると、\n\\[x_m=\\frac{m\\lambda}{2\\tan\\alpha}\\]\n次数を1増やした差が縞間隔です。",
     "example": "波長 \\(600\\,\\mathrm{nm}\\)、くさびの角度が \\(\\tan\\alpha=1.0\\times10^{-3}\\) のとき、\n\\[\\Delta x=\\frac{600\\times10^{-9}}{2\\times10^{-3}}\\]\n\\[=3.0\\times10^{-4}\\,\\mathrm m=0.30\\,\\mathrm{mm}\\]",
     "misuse": "接触点の暗線を0次と数えます。厚さの変化とスクリーン上の縞間隔を区別します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-007"
+    ],
     "cards": [
       {
         "type": "equation",
