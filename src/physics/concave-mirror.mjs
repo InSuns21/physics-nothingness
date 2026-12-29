@@ -30,7 +30,7 @@ export function concaveGraphic(p,a,centerRay=false){
   }
   const visible=s.b!==null&&Math.abs(s.b)<=80&&Math.abs(s.m*p.h)<=11;
   const image=visible?arrow(s.b,s.m*p.h,'#7b3f94',s.kind==='virtual'?'d':''):'';
-  const paper=s.onPaper&&visible?'<path d="M'+X(s.b)+' 106V172" stroke="#52616b" stroke-width="2" stroke-dasharray="3 3" data-mirror-paper/>':'';
+  const paper=s.onPaper&&visible?'<path d="M'+X(s.b)+' 97V172" stroke="#52616b" stroke-width="2" stroke-dasharray="3 3" data-mirror-paper/>':'';
   const imageNote=s.kind==='parallel'?'有限の像なし':!visible?'像は表示範囲外':s.kind==='real'?'紫：実像（倒立）':'紫：虚像（正立）';
   return '<svg viewBox="0 0 440 192" role="img" aria-label="凹面鏡の近軸光線。'+imageNote+'"><path d="M35 96H435" stroke="#9aa7ae" stroke-dasharray="4 3"/><path d="M236 25Q244 96 236 167" stroke="#344652" stroke-width="3" fill="none"/><path d="M240 24V168" stroke="#9aa7ae" stroke-dasharray="2 4"/>'+paper+rays+arrow(a,p.h,'#344652')+image+mark(2*p.f,'C')+mark(p.f,'F')+mark(0,'V')+'<text x="240" y="17" text-anchor="middle">凹面鏡</text><text x="12" y="17">黒：物体</text><text x="12" y="34">青：平行入射</text><text x="12" y="51">橙：頂点反射</text><text x="12" y="182">'+imageNote+'</text></svg>';
 }
