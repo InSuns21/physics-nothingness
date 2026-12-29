@@ -58,3 +58,6 @@ main :is(h1,h2,h3,h4){text-wrap:balance}
 @media screen and (width < 768px){
   .home-page .toc ol{columns:1}
 }
+
+/* Keep the reveal control's width constant for both Japanese labels. */
+.flashcard [data-f-reveal]{width:9em;max-width:100%;white-space:nowrap}

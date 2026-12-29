@@ -57,9 +57,23 @@ test('@merge-smoke affected formula pages and one card per page',async({page})=>
     await page.locator('[data-mode="cards"]').click();
     await page.locator('[data-f-level]').selectOption('all');
     await page.locator('[data-f-category]').selectOption(rows[0].category);
-    await expect(page.locator('[data-f-answer]')).toBeHidden();
-    await page.locator('[data-f-reveal]').click();
-    await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
+    const answer=page.locator('[data-f-answer]'),button=page.locator('[data-f-reveal]');
+    const position=()=>button.evaluate(el=>{
+      const r=el.getBoundingClientRect(),c=el.closest('[data-f-card]').getBoundingClientRect();
+      return [r.x-c.x,r.y-c.y,r.width,r.height];
+    });
+    await expect(answer).toBeHidden();
+    await button.scrollIntoViewIfNeeded();
+    const before=await position();
+    await button.click();
+    await expect(answer.locator('mjx-container').first()).toBeVisible();
+    await expect(button).toHaveText('答えを閉じる');
+    expect(await position()).toEqual(before);
+    expect((await button.boundingBox()).y+(await button.boundingBox()).height).toBeLessThanOrEqual((await answer.boundingBox()).y);
+    await button.click();
+    await expect(answer).toBeHidden();
+    await expect(button).toHaveText('答えを表示');
+    expect(await position()).toEqual(before);
     await expect(page.locator('mjx-merror')).toHaveCount(0);
   }
 });
