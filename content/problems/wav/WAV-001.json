@@ -1,0 +1,123 @@
+{
+  "id": "WAV-001",
+  "title": "共鳴管の近くで音源を移動させるおじさん",
+  "category": "WAV",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "ドップラー",
+    "定常波",
+    "共振",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "WAV-BASIC-01",
+    "WAV-PIPE-OPEN-01",
+    "WAV-DOPPLER-01"
+  ],
+  "prerequisites": [
+    "波の基本式",
+    "気柱の共鳴",
+    "音のドップラー効果"
+  ],
+  "assumptions": [
+    "空気は静止し、音速は一定。音源の速さは音速より小さい。",
+    "各測定で音源が管の軸上を一定速度で進む間の定常的な応答を調べる。折返し付近は測定しない。",
+    "開口端補正の合計 e は管の長さや振動数によらず一定とする。"
+  ],
+  "problem": "<p>おじさんは、長さを調節できる両端の開いた管と、台車に固定した一定振動数 \\(f_0\\) の音源を用意した。音源は管の左側の軸上で、管に近づく向きと遠ざかる向きに同じ速さ \\(u\\) で移動する。音速を \\(c\\) とする。</p><p>管を静止させたまま長さ \\(L\\) を調節し、音が共鳴する長さを記録する。各開口端で変位の腹が管の端より \\(e/2\\) だけ外にあるとみなし、有効長を \\(L+e\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 162\" role=\"img\" aria-label=\"水平レール上の音源台車と軸をそろえた長さ可変の開管。左右の管端はいずれも開いている。\"><path d=\"M22 116H165\" fill=\"none\" stroke=\"#435462\" stroke-width=\"2\"/><rect x=\"65\" y=\"91\" width=\"54\" height=\"15\" fill=\"#dcebf7\" stroke=\"#345\"/><circle cx=\"76\" cy=\"111\" r=\"5\" fill=\"#435462\"/><circle cx=\"107\" cy=\"111\" r=\"5\" fill=\"#435462\"/><rect x=\"80\" y=\"60\" width=\"24\" height=\"31\" fill=\"#dcebf7\" stroke=\"#345\"/><path d=\"M104 68l12-5v26l-12-5\" fill=\"#dcebf7\" stroke=\"#345\"/><path d=\"M120 76H413\" stroke=\"#8795a0\" stroke-dasharray=\"4 4\"/><path d=\"M204 56H383M204 96H383\" stroke=\"#435462\" stroke-width=\"4\" fill=\"none\"/><path d=\"M242 98V122h-16m112-24v24h16\" stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"/><path d=\"M204 42V50M383 42V50M204 46H383m-179 0 7-4m-7 4 7 4m172-4-7-4m7 4-7 4\" stroke=\"#435462\" fill=\"none\"/><path d=\"M56 42H132m0 0-7-4m7 4-7 4M132 25H56m0 0 7-4m-7 4 7 4\" stroke=\"#a4521c\" fill=\"none\" stroke-width=\"2\"/><g text-anchor=\"middle\" font-size=\"13\"><text x=\"94\" y=\"15\">遠ざかる</text><text x=\"94\" y=\"56\">近づく</text><text x=\"294\" y=\"36\">L</text><text x=\"92\" y=\"141\">音源台車</text><text x=\"294\" y=\"145\">開管</text></g></svg>",
+    "caption": "図1　音源台車と長さを調節する開管。破線は共通の軸を示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>音源が近づく場合と遠ざかる場合について、管に届く音波の波長 \\(\\lambda_{\\mathrm{a}},\\lambda_{\\mathrm{r}}\\) と振動数 \\(f_{\\mathrm{a}},f_{\\mathrm{r}}\\) を、それぞれ \\(c,u,f_0\\) で表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>有効長に半波長が \\(n\\) 個入る共鳴を第 \\(n\\) 次（\\(n=1,2,\\ldots\\)）とする。両方向について第 \\(n\\) 次の管の長さ \\(L_{\\mathrm{a},n},L_{\\mathrm{r},n}\\) を求めよ。さらに、隣り合う次数の長さの差を \\(d_{\\mathrm{a}},d_{\\mathrm{r}}\\) とし、\\(u/c\\) をこの二つの差で表せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>おじさんは同じ二つの連続した次数 \\(n,n+1\\) を両方向で記録したが、次数そのものは記録しなかった。測定値を表1に示す。</p><table><caption>表1　共鳴する管の長さ</caption><thead><tr><th scope=\"col\">方向</th><th scope=\"col\">短い方 (cm)</th><th scope=\"col\">長い方 (cm)</th></tr></thead><tbody><tr><th scope=\"row\">近づく</th><td>37.0</td><td>56.0</td></tr><tr><th scope=\"row\">遠ざかる</th><td>41.0</td><td>62.0</td></tr></tbody></table><p>短い方の次数 \\(n\\)、端補正 \\(e\\)、速度比 \\(u/c\\) を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>別の測定で音源台車は \\(3.40\\,\\mathrm{m}\\) を \\(0.200\\,\\mathrm{s}\\) で移動した。音速 \\(c\\)、音源の振動数 \\(f_0\\)、近づく場合と遠ざかる場合の受信振動数を求めよ。振動数と音速は有効数字3桁で答えよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>音源が一周期 \\(T_0=1/f_0\\) の間に次の波面を出すまでに、先の波面は管へ向かって \\(cT_0\\) 進みます。近づく音源はその間に \\(uT_0\\) だけ管に接近するため、二つの波面の間隔は \\(cT_0-uT_0\\) です。遠ざかる場合は音源の移動が反対なので間隔は \\(cT_0+uT_0\\) になります。</p>\\[\\begin{aligned}\\lambda_{\\mathrm a}&=\\frac{c-u}{f_0},\\\\\\lambda_{\\mathrm r}&=\\frac{c+u}{f_0}.\\end{aligned}\\]<p>管も空気も静止しているので、管の位置を通る波面は速さ \\(c\\) で進みます。波の基本式 \\(c=f\\lambda\\) に各波長を代入すると、</p>\\[\\begin{aligned}f_{\\mathrm a}&=\\frac{cf_0}{c-u},\\\\f_{\\mathrm r}&=\\frac{cf_0}{c+u}.\\end{aligned}\\]<p>音源が近づけば波面が詰まり、受信振動数が高くなります。遠ざかる場合は逆です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>両端が開いている管では、有効な両端が変位の腹です。腹から隣の腹までの間隔は半波長なので、第 \\(n\\) 次では有効長に半波長が \\(n\\) 個並びます。実際の管長は有効長から \\(e\\) を引いた値です。</p>\\[\\begin{aligned}L_{\\mathrm a,n}+e&=\\frac{n\\lambda_{\\mathrm a}}2,\\\\L_{\\mathrm r,n}+e&=\\frac{n\\lambda_{\\mathrm r}}2.\\end{aligned}\\]\\[\\begin{aligned}L_{\\mathrm a,n}&=\\frac{n(c-u)}{2f_0}-e,\\\\L_{\\mathrm r,n}&=\\frac{n(c+u)}{2f_0}-e.\\end{aligned}\\]<p>隣り合う次数では半波長一つ分だけ有効長が増え、同じ端補正は差を取ると消えます。</p>\\[\\begin{aligned}d_{\\mathrm a}&=\\frac{c-u}{2f_0},\\\\d_{\\mathrm r}&=\\frac{c+u}{2f_0}.\\end{aligned}\\]<p>音速を取り出すには和、音源の速さを取り出すには差を取ります。</p>\\[d_{\\mathrm r}+d_{\\mathrm a}=\\frac{c}{f_0},\\qquad d_{\\mathrm r}-d_{\\mathrm a}=\\frac{u}{f_0}.\\]\\[ \\boxed{\\frac{u}{c}=\\frac{d_{\\mathrm r}-d_{\\mathrm a}}{d_{\\mathrm r}+d_{\\mathrm a}}}\\]<p>この比を求めるだけなら、端補正も音源の振動数も知る必要がありません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>表1の同じ方向の測定値の差から半波長を求めます。</p>\\[\\begin{aligned}d_{\\mathrm a}&=(56.0-37.0)\\,\\mathrm{cm}=19.0\\,\\mathrm{cm},\\\\d_{\\mathrm r}&=(62.0-41.0)\\,\\mathrm{cm}=21.0\\,\\mathrm{cm}.\\end{aligned}\\]<p>短い方は両方向とも第 \\(n\\) 次なので、(2) より \\(L_{\\mathrm a,n}=nd_{\\mathrm a}-e\\)、\\(L_{\\mathrm r,n}=nd_{\\mathrm r}-e\\) です。方向間で差を取ると端補正が消え、次数だけが残ります。</p>\\[\\begin{aligned}L_{\\mathrm r,n}-L_{\\mathrm a,n}&=n(d_{\\mathrm r}-d_{\\mathrm a}),\\\\n&=\\frac{41.0-37.0}{21.0-19.0}=2.\\end{aligned}\\]<p>第2次だと分かったので、近づく場合の測定値から端補正を計算します。</p>\\[e=nd_{\\mathrm a}-L_{\\mathrm a,n}=2(19.0)-37.0=1.0\\,\\mathrm{cm}.\\]<p>遠ざかる場合でも \\(2(21.0)-41.0=1.0\\,\\mathrm{cm}\\) となります。速度比は</p>\\[\\frac{u}{c}=\\frac{21.0-19.0}{21.0+19.0}=0.0500.\\]<p>第3次の予測値は近づく場合 \\(3(19.0)-1.0=56.0\\,\\mathrm{cm}\\)、遠ざかる場合 \\(3(21.0)-1.0=62.0\\,\\mathrm{cm}\\) で、表と一致します。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>音源台車の移動距離を所要時間で割ると、速さが分かります。</p>\\[u=\\frac{3.40}{0.200}=17.0\\,\\mathrm{m/s}.\\]<p>(3) では速度比だけが分かりました。ここで速さが独立に測定されたので音速を決定できます。</p>\\[c=\\frac{u}{u/c}=\\frac{17.0}{0.0500}=340\\,\\mathrm{m/s}.\\]<p>(2) の和の式に戻ります。管長の単位を m にそろえて代入します。</p>\\[f_0=\\frac{c}{d_{\\mathrm r}+d_{\\mathrm a}}=\\frac{340}{0.400}=850\\,\\mathrm{Hz}.\\]<p>受信振動数は (1) の式に戻して求めます。</p>\\[\\begin{aligned}f_{\\mathrm a}&=\\frac{850}{1-0.0500}\\simeq895\\,\\mathrm{Hz},\\\\f_{\\mathrm r}&=\\frac{850}{1+0.0500}\\simeq810\\,\\mathrm{Hz}.\\end{aligned}\\]<p>検算として、丸め前の値を用いると \\(c/f_{\\mathrm a}=0.380\\,\\mathrm m\\)、\\(c/f_{\\mathrm r}=0.420\\,\\mathrm m\\) で、表から得た半波長のちょうど2倍です。</p>"
+    }
+  ],
+  "numericalResult": "\\(n=2,\\ e=1.0\\,\\mathrm{cm},\\ u/c=0.0500,\\ c=340\\,\\mathrm{m/s},\\ f_0=850\\,\\mathrm{Hz},\\ f_{\\mathrm a}\\simeq895\\,\\mathrm{Hz},\\ f_{\\mathrm r}\\simeq810\\,\\mathrm{Hz}\\)。",
+  "questionFormats": [
+    "numerical"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "doppler-pipe",
+    "afterQuestion": 2,
+    "params": {
+      "c": 340,
+      "f0": 850,
+      "u": 17,
+      "e": 0.01,
+      "n": 2
+    },
+    "caption": "図2　波面間隔と第2次の共鳴管長の比較。変位の腹を有効端に置いた模式図。",
+    "learningGoal": "音源の速さを変えると、二方向の波長と共鳴する管長がどのように変わるかを確認する。"
+  },
+  "lecture": {
+    "title": "波動方程式と開管の固有振動",
+    "html": "<p>通常解答では開管の共鳴条件を半波長の並びから得ました。ここでは空気の微小な変位を連続関数として表し、その条件を導きます。有効長を \\(\\ell=L+e\\)、左の有効端からの距離を \\(x\\)、時刻を \\(t\\)、空気粒子の軸方向変位を \\(\\xi(x,t)\\) とします。空気の平衡密度を \\(\\rho_0\\)、体積弾性率を \\(K\\) とし、振幅が小さく一次元で伝わる場合を考えます。</p><p>長さ \\(\\Delta x\\) の空気の両端の変位差が \\(\\Delta \\xi\\) なら、体積の相対変化は \\(\\Delta\\xi/\\Delta x\\) です。極限で圧力変化 \\(p'\\) は</p>\\[p'=-K\\frac{\\partial\\xi}{\\partial x}.\\]<p>偏微分は他の変数を固定した変化率です。ここでは時刻を固定して位置による変位の変化を取ります。断面積 \\(S\\) の微小な空気柱に働く圧力の差は \\(-S\\Delta p'\\)、質量は \\(\\rho_0S\\Delta x\\) なので、運動方程式を極限にすると</p>\\[\\rho_0\\frac{\\partial^2\\xi}{\\partial t^2}=-\\frac{\\partial p'}{\\partial x}.\\]<p>圧力変化の式を代入して整理すると一次元波動方程式になります。</p>\\[\\frac{\\partial^2\\xi}{\\partial t^2}=c^2\\frac{\\partial^2\\xi}{\\partial x^2},\\qquad c=\\sqrt{\\frac K{\\rho_0}}.\\]<p>開口端では外気に接するので、理想化した有効端において圧力変化がゼロです。したがって \\(\\partial\\xi/\\partial x=0\\) が両端で成り立つ必要があります。角振動数 \\(\\omega\\)、波数 \\(k\\) の定常波を</p>\\[\\xi(x,t)=(A\\cos kx+B\\sin kx)\\cos\\omega t\\]<p>と置くと、波動方程式への代入で \\(\\omega^2=c^2k^2\\) を得ます。左端で空間微分がゼロになるため \\(Bk=0\\)、振動モードでは \\(k>0\\) なので \\(B=0\\) です。右端でも微分がゼロであるには</p>\\[-Ak\\sin(k\\ell)=0,\\qquad k\\ell=n\\pi\\quad(n=1,2,\\ldots)\\]<p>が必要です。よって固有振動数は</p>\\[f_n=\\frac{\\omega}{2\\pi}=\\frac{nc}{2\\ell}.\\]<p>これは通常解答の \\(\\ell=n\\lambda/2\\) と同じです。実際の開口では音響放射により完全な反射にはならず、補正は管径や振動数にも依存します。本問では両方向で同一の \\(e\\) とみなしたため、長さの差で消去できました。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>共鳴する気柱の長さから波長を測る方法は音響測定の基本です。ドップラー変化から速度を推定する方法も、流速計や移動物体の速度測定につながります。ただし、実用の超音波速度計は多くの場合、反射波の振動数変化を直接測ります。</p><p>このおじさんは、台車の速さを知るために管の長さを何度も調節していたようです。最終的には台車の移動距離と時間も測りました。</p>"
+  },
+  "sources": [
+    {
+      "title": "東北大学 令和6年度 個別学力試験 物理 出題意図等",
+      "url": "https://www.tnc.tohoku.ac.jp/images/ito/R6/2024physics.pdf",
+      "scope": "公式出題意図の公開検索抜粋で第3問の論点を確認。テーマのみ参照。PDF本文全体は取得できていない。"
+    },
+    {
+      "title": "OpenStax Physics 14.4 Sound Interference and Resonance",
+      "url": "https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance",
+      "scope": "開管の腹・固有振動数。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 17.7 The Doppler Effect",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect",
+      "scope": "移動音源の波長とドップラー効果、速度測定の用途。"
+    }
+  ],
+  "rightsReview": "一般物理法則と公開された出題単元のみ参照し、装置・測定値・端補正の逆推定・図・設問・解説を独自に設計した。",
+  "verification": "文字式・次元・数値再代入による自己検算。単体・差分ブラウザ検査を追加。独立の人間試解は未実施。"
+}
