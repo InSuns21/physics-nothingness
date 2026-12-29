@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>試作 SHM-001 両側にばねをつなぐおじさん</title>
+<style>
+body{font-family:"Helvetica Neue",Arial,"BIZ UDPGothic","BIZ UDPゴシック",sans-serif;color:#222;background:#fff;max-width:48rem;margin:auto;padding:1rem;line-height:1.85;font-size:17px}h1{font-size:1.65rem;line-height:1.4}h2{font-size:1.25rem}h3{font-size:1.05rem}svg{width:100%;height:auto;display:block}figure{margin:1.2rem 0}figcaption,.meta{font-size:.9rem;color:#555}summary{cursor:pointer;font-weight:bold;padding:.7rem 0}button,input{font:inherit}button{min-height:44px;margin:.2rem}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}input[type=range]{width: min(100%,18rem)}output{font-variant-numeric:tabular-nums}a{color:#174a81}@media print{.controls{display:none}details:not([open])>.solution{display:block}}
+</style>
+<main>
+<p class="meta">きょむ物理演習・試作 / SHM-001 / 力学・単振動・保存則・数値計算 / D1</p>
+<h1>両側にばねをつなぐおじさん</h1>
+<p>あるおじさんは、水平な台の左右の壁からばねを取り付け、中央の台車を往復させる装置を製作した。</p>
+<p>質量 m の台車は摩擦のない水平面を動く。左と右のばね定数をそれぞれ k₁、k₂ とし、ばねの質量は無視する。両ばねは台車に固定され、伸びても縮んでもフックの法則に従う。平衡位置 x=0 では両方が自然長である。右向きを正とし、台車を x=A（A&gt;0）まで移動させて静かに放す。</p>
+<figure><svg viewBox="0 0 560 200" role="img" aria-label="左右の固定壁とばね、中央の台車、右向き座標軸">
+<g fill="none" stroke="#333" stroke-width="2"><path d="M35 25V138H525V25"/><path d="M35 82H65L74 68 92 96 110 68 128 96 146 68 164 96 182 68 200 96 218 82H245"/><path d="M315 82H342L360 68 378 96 396 68 414 96 432 68 450 96 468 68 486 82H525"/><path d="M280 154V178M280 166H490l-9-5m9 5-9 5"/><rect x="245" y="55" width="70" height="63" fill="#e5ebf0"/><circle cx="260" cy="125" r="12"/><circle cx="300" cy="125" r="12"/></g>
+<g font-size="16" fill="#222" text-anchor="middle"><text x="140" y="50">k₁</text><text x="420" y="50">k₂</text><text x="280" y="88">m</text><text x="280" y="195">0</text><text x="505" y="170">x</text></g>
+</svg><figcaption>図1　自然長での装置（模式図）</figcaption></figure>
+<ol><li>変位 x における合力を求めよ。</li><li>角振動数と周期を求め、変位の時間変化を表せ。</li><li>平衡位置を通過する速さと力学的エネルギーを求めよ。</li><li>m=2.0 kg、k₁=12 N/m、k₂=20 N/m、A=0.15 m とする。周期、最大の速さ、エネルギーを数値で求めよ。π=3.14 とする。</li></ol>
+<details id="answer"><summary>解答・解説</summary><div class="solution">
+<h2>解答</h2>
+<h3>(1) 二つのばねによる合力</h3><p>右に x だけ移動すると左のばねは x だけ伸び、右のばねは x だけ縮みます。どちらも左向きに力を及ぼします。x が負の場合も符号付きで同じ式になるので、合力は F=−k₁x−k₂x=−(k₁+k₂)x です。</p>
+<h3>(2) 単振動</h3><p>運動方程式は m d²x/dt²=−(k₁+k₂)x。単振動の式 d²x/dt²=−ω²x と比較すると ω=√((k₁+k₂)/m)、T=2π/ω です。初期条件 x(0)=A、v(0)=0 を満たす解は x(t)=A cos(ωt) です。</p>
+<h3>(3) 速さとエネルギー</h3><p>時間で微分すると v(t)=−Aω sin(ωt)。平衡位置では |sin(ωt)|=1 なので速さは Aω。両ばねに蓄えられるエネルギーは U=(k₁+k₂)x²/2 です。放した瞬間は速さが0なので全エネルギー E=(k₁+k₂)A²/2 となります。</p>
+<h3>(4) 数値計算</h3><p>ω=√(32/2.0)=4.0 rad/s。T=2×3.14/4.0=1.57 s。最大の速さは 0.15×4.0=0.60 m/s。E=32×0.15²/2=0.36 J。平衡位置での運動エネルギーも 2.0×0.60²/2=0.36 J です。</p>
+<h3>装置を動かしてみる</h3>
+<figure><svg viewBox="0 0 560 270" role="img" aria-label="台車の位置と二つのばね、運動エネルギーと弾性エネルギー">
+<g fill="none" stroke="#333" stroke-width="2"><path d="M35 25V138H525V25"/><path id="left"/><path id="right"/><path d="M280 32V138" stroke-dasharray="5 4" stroke="#888"/></g><g id="cart"><rect x="-35" y="55" width="70" height="63" fill="#e5ebf0" stroke="#333" stroke-width="2"/><circle cx="-20" cy="125" r="12" fill="white" stroke="#333"/><circle cx="20" cy="125" r="12" fill="white" stroke="#333"/></g>
+<g font-size="15"><text x="35" y="180">運動 K</text><text x="35" y="224">弾性 U</text><rect x="130" y="162" width="360" height="22" fill="#eee"/><rect x="130" y="206" width="360" height="22" fill="#eee"/><rect id="kin" x="130" y="162" height="22" fill="#226b99"/><rect id="pot" x="130" y="206" height="22" fill="#b26a32"/><text x="130" y="251">0 J</text><text x="490" y="251" text-anchor="end">0.36 J</text></g></svg>
+<figcaption>図2　数値設定 (4) における解析解。台車位置とエネルギーを同じ時刻から計算しています。</figcaption></figure>
+<div class="controls"><button id="play" type="button">再生</button><button id="reset" type="button">先頭</button><label for="time">時刻（s）</label><input id="time" type="range" min="0" max="1.5707963267948966" step="0.001" value="0"></div>
+<output id="state" for="time">t=0.00 s、x=0.150 m、v=0.000 m/s</output>
+<h2>このおじさんは、本当は何がしたかったのか</h2>
+<p>二つのばねを組み合わせても、平衡位置からの復元力は一つのばねと同じ形になります。ばね定数を足し合わせて振動の周期を予測できることは、機械の振動を等価なばねと質量で扱う最も基本的なモデルです。実際の制振装置では減衰や外力も考える必要があります。架空のおじさんが制振装置を研究していたかどうかは不明です。</p>
+<h2>大学入門：復元力を線形化する</h2>
+<p>平衡点の近くで復元力 F(x) が滑らかなら F(0)=0 なので F(x)≈F′(0)x。F′(0)&lt;0 の場合、等価ばね定数 k=−F′(0)&gt;0 を定義できます。したがって小振幅での運動は単振動に近づきます。実物のばねが非線形でも、小さな振幅ならこの発想を使えます。</p>
+<p class="meta">出典：独自作問。振動・制振の一般的背景：<a href="https://openstax.org/books/university-physics-volume-1/pages/15-introduction">OpenStax, University Physics Volume 1, Ch. 15 Introduction</a>、<a href="https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion">15.1 Simple Harmonic Motion</a>。数値は教材値、図は自作。</p>
+</div></details></main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const period=Math.PI/2, A=.15, omega=4, mass=2, k=32, E=k*A*A/2;
+let t=0,raf=0,previous=null,playing=false;
+const spring=(a,b)=>{let d="M"+a+" 82";for(let i=1;i<=17;i++){const x=a+(b-a)*i/18;d+=" L"+x+" "+(i%2?68:96)}return d+" L"+b+" 82"};
+function draw(){const x=A*Math.cos(omega*t), v=-A*omega*Math.sin(omega*t), X=280+600*x; $("cart").setAttribute("transform","translate("+X+" 0)");$("left").setAttribute("d",spring(35,X-35));$("right").setAttribute("d",spring(X+35,525));$("kin").setAttribute("width",360*(mass*v*v/2)/E);$("pot").setAttribute("width",360*(k*x*x/2)/E);$("time").value=String(t);$("state").value="t="+t.toFixed(2)+" s、x="+x.toFixed(3)+" m、v="+v.toFixed(3)+" m/s";}
+function stop(){playing=false;cancelAnimationFrame(raf);previous=null;$("play").textContent="再生";}
+function tick(now){if(!playing)return;if(previous!==null)t=(t+(now-previous)/1000)%period;previous=now;draw();raf=requestAnimationFrame(tick);}
+$("play").addEventListener("click",()=>{if(playing){stop();return}playing=true;previous=null;$("play").textContent="停止";raf=requestAnimationFrame(tick)});
+$("reset").addEventListener("click",()=>{stop();t=0;draw()});$("time").addEventListener("input",e=>{stop();t=Number(e.target.value);draw()});
+$("answer").addEventListener("toggle",()=>{if(!$("answer").open)stop()});document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});if("IntersectionObserver" in window){new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)stop()}).observe($("state"))}draw();
+</script></html>
