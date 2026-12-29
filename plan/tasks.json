@@ -600,7 +600,7 @@
     "id": "REF-ENG",
     "kind": "research",
     "title": "山口大学機械工学公開資料の虚無装置発掘",
-    "asset": "番外編 REF-ENG（具体パスはclaim時に確定）",
+    "asset": "docs/audits/REF-ENG.md, plan/candidates.md（追加候補がある場合）, plan/tasks.json（正式登録時）",
     "dependencies": [],
     "detail": "指定5資料を調査し、着想元・利用条件・既存教材との重複・必要数学・独自作問候補を記録。"
   },
