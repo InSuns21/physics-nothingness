@@ -102,5 +102,345 @@
         "prompt": "折り返し点と原点でエネルギーはどのように分配されるか？"
       }
     ]
+  },
+  {
+    "id": "MATH-VEC-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "ベクトルの大きさ・内積",
+    "equation": "|\\mathbf a|=\\sqrt{a_x^2+a_y^2},\\quad \\mathbf a\\cdot\\mathbf b=|\\mathbf a||\\mathbf b|\\cos\\theta",
+    "meaning": "直交座標におけるベクトルの長さと、二つのベクトルの向きの関係。内積は成分積の和 \\(a_xb_x+a_yb_y\\)。",
+    "conditions": "直交座標を使用。角度は両ベクトルが非零の場合に定義される。",
+    "units": "各成分は元の量の単位。力と変位の内積は \\(\\mathrm{N\\,m=J}\\)。",
+    "derivation": "ピタゴラスの定理と余弦定理から得られる。",
+    "example": "力 \\((3,4)\\,\\mathrm N\\) と変位 \\((2,0)\\,\\mathrm m\\) の内積は \\(3\\times2+4\\times0=6\\,\\mathrm J\\)。",
+    "misuse": "内積を大きさの積と混同しない。垂直なら零、逆向きなら負。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "ベクトルの長さと内積の式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "内積が零または負になる幾何学的条件は？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-TRIG-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "三角比・成分分解",
+    "equation": "\\sin\\theta=\\frac{y}{r},\\quad\\cos\\theta=\\frac{x}{r},\\quad\\tan\\theta=\\frac{y}{x}",
+    "meaning": "正の \\(x\\) 軸から反時計回りに測る角度と、ベクトルの直交成分の対応。",
+    "conditions": "\\(r=\\sqrt{x^2+y^2}>0\\)、正接は \\(x\\ne0\\)。",
+    "units": "三角比は無次元。角度は度またはradで指定し、計算モードを合わせる。",
+    "derivation": "単位円上の座標の定義から、任意の大きさのベクトルへ拡張する。",
+    "example": "\\(10\\,\\mathrm N\\) の力が正の \\(x\\) 軸と \\(30^\\circ\\) をなすとき、\\(F_x=5\\sqrt3\\,\\mathrm N,\\ F_y=5\\,\\mathrm N\\)。",
+    "misuse": "角度を鉛直から測る場合には成分が入れ替わる。符号は象限で確認。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "正の横軸から測る角度で力を成分分解する式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "正接が定義できない条件は？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-DIFF-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "微分・合成関数",
+    "equation": "f'(t)=\\lim_{h\\to0}\\frac{f(t+h)-f(t)}h,\\quad (g\\circ f)'(t)=g'(f(t))f'(t)",
+    "meaning": "瞬間変化率。位置 \\(x(t)\\) の微分は速度、速度の微分は加速度。",
+    "conditions": "対象点で微分可能。合成関数では内側と外側が必要な点で微分可能。",
+    "units": "位置が \\(\\mathrm m\\)、時間が \\(\\mathrm s\\) なら \\(x'\\) は \\(\\mathrm{m/s}\\)。",
+    "derivation": "差商の極限で接線の傾きを定義する。合成関数では内側の変化率と外側の変化率を掛ける。",
+    "example": "\\(x=(0.20\\,\\mathrm m)\\cos((2\\,\\mathrm{rad/s})t)\\) なら \\(v=-(0.40\\,\\mathrm{m/s})\\sin(2t)\\)。\\(t=\\pi/4\\,\\mathrm s\\) で \\(v=-0.40\\,\\mathrm{m/s}\\)。",
+    "misuse": "合成関数の微分で内側の係数を落とさない。瞬間変化率と区間平均を区別。",
+    "relatedProblemIds": [
+      "SHM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "微分の定義と合成関数の微分則は？"
+      },
+      {
+        "type": "meaning",
+        "prompt": "位置を時間微分したときの物理的意味は？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-INT-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "定積分・累積変化",
+    "equation": "\\int_a^b f(t)\\,dt=F(b)-F(a),\\quad F'=f",
+    "meaning": "変化率を区間で積み上げた符号付きの変化量。",
+    "conditions": "積分区間で連続な関数を想定。原始関数が存在する場合に端点差で計算。",
+    "units": "速度 \\(\\mathrm{m/s}\\) の時間積分は \\(\\mathrm m\\)。",
+    "derivation": "微小区間の変化を足し合わせ、微積分の基本定理を用いる。",
+    "example": "\\(v=(2\\,\\mathrm{m/s^2})t\\) を \\(0\\) から \\(3\\,\\mathrm s\\) まで積分すると \\([t^2]_0^3=9\\,\\mathrm m\\)（SI数値）。",
+    "misuse": "変位は符号付き。道のりには速さの積分が必要。積分定数は定積分で相殺される。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "定積分を原始関数で評価する式は？"
+      },
+      {
+        "type": "meaning",
+        "prompt": "速度の時間積分と道のりの違いは？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-ODE-01",
+    "category": "MATH",
+    "level": "advanced",
+    "title": "変数分離法",
+    "equation": "\\frac{dy}{dt}=g(t)h(y)\\ \\Rightarrow\\ \\int\\frac{dy}{h(y)}=\\int g(t)\\,dt+C",
+    "meaning": "未知関数の変数と独立変数を別々にまとめて積分する。",
+    "conditions": "\\(h(y)\\ne0\\) の区間で使用。零点に対応する定数解を別途検討し、初期条件で定数を決める。",
+    "units": "両辺の積分の次元を一致させる。指数関数・対数関数の引数は無次元。",
+    "derivation": "合成関数の微分則により、左辺の原始関数を時間微分すると右辺に等しくなる。",
+    "example": "\\(dy/dt=-ky,\\ k=2\\,\\mathrm{s^{-1}},\\ y(0)=3\\,\\mathrm m\\) なら \\(y=3\\,\\mathrm m\\,e^{-kt}\\)。\\(t=1\\,\\mathrm s\\) で約 \\(0.406\\,\\mathrm m\\)。",
+    "misuse": "零解を割り算で失わない。分離できない方程式にはそのまま適用しない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "変数分離可能な微分方程式を積分する式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "分離時に割ってはいけない値は？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-LOG-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "対数微分",
+    "equation": "\\frac{d}{dt}\\ln\\frac{y}{y_0}=\\frac{1}{y}\\frac{dy}{dt}",
+    "meaning": "正の量の相対変化率。\\(y_0\\) は固定された正の基準量。",
+    "conditions": "yは正で微分可能、基準量は時間に依存しない。",
+    "units": "対数の引数は無次元。時間微分は \\(\\mathrm{s^{-1}}\\)。",
+    "derivation": "自然対数の微分と合成関数の微分則を用いる。",
+    "example": "\\(y=y_0e^{kt},\\ k=0.5\\,\\mathrm{s^{-1}}\\) なら相対変化率は \\(0.5\\,\\mathrm{s^{-1}}\\)。",
+    "misuse": "次元のある量を無条件に対数へ入れない。絶対変化率と相対変化率を区別。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "正の量の対数微分の式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "対数を取る前に必要な条件は？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-TAYLOR-01",
+    "category": "MATH",
+    "level": "advanced",
+    "title": "テイラー展開（2次）",
+    "equation": "f(a+h)=f(a)+f'(a)h+\\frac{f''(a)}2h^2+O(h^3)",
+    "meaning": "展開点近くで関数を多項式に近似する。",
+    "conditions": "無次元変数で記述。展開点付近で3階微分が連続で、小さい変化hを考える。",
+    "units": "各項の単位は関数値と同じ。hはここでは無次元。",
+    "derivation": "テイラーの定理。定数項・1次項・2次項を残し、残差を3次のオーダーで評価する。",
+    "example": "\\(e^{0.1}\\approx1+0.1+0.005=1.105\\)。真値は約1.10517、絶対誤差は約0.00017。",
+    "misuse": "離れた点では精度を保証しない。無限級数と有限次数の近似を区別。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "展開点aでの2次テイラー近似は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "3次の残差評価に必要な滑らかさは？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-BINOM-01",
+    "category": "MATH",
+    "level": "guided",
+    "title": "二項近似（1次）",
+    "equation": "(1+\\varepsilon)^\\alpha=1+\\alpha\\varepsilon+O(\\varepsilon^2)",
+    "meaning": "基準値からの相対変化が小さいべき乗を一次式で扱う。",
+    "conditions": "固定された実数 \\(\\alpha\\)、\\(1+\\varepsilon>0,\\ |\\varepsilon|\\ll1\\)。\\(\\varepsilon\\) は無次元。",
+    "units": "両辺は無次元。",
+    "derivation": "展開点0の値は1、微分係数はα。αが非負整数なら二項定理からも確認できる。",
+    "example": "\\(1.02^2=1.0404\\approx1+2(0.02)=1.04\\)。絶対誤差0.0004。",
+    "misuse": "変化量に単位があるときは基準量で割る。αが大きい場合は高次項も評価する。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "小さな相対変化に対する二項近似は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "近似の変数の次元と大きさの条件は？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-SMALL-01",
+    "category": "MATH",
+    "level": "guided",
+    "title": "小角近似",
+    "equation": "\\sin\\theta=\\theta+O(\\theta^3),\\quad \\cos\\theta=1-\\frac{\\theta^2}{2}+O(\\theta^4),\\quad\\tan\\theta=\\theta+O(\\theta^3)",
+    "meaning": "小さい角度に対する三角関数の近似。",
+    "conditions": "角度はラジアンで \\(|\\theta|\\ll1\\)。展開点は0。",
+    "units": "radはSIの無次元の角度単位。",
+    "derivation": "単位円による極限と、発展では0でのテイラー展開を使う。",
+    "example": "\\(\\theta=0.10\\,\\mathrm{rad}\\) では \\(\\sin\\theta\\approx0.10\\)、真値0.099833、\\(\\cos\\theta\\approx0.995\\)、真値0.995004。",
+    "misuse": "度数の10をそのまま代入しない。余弦を1と置くと二次の変化は失われる。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "小角でのsin・cos・tanの近似は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "小角近似で必ず使う角度単位は？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-PARTIAL-01",
+    "category": "MATH",
+    "level": "advanced",
+    "title": "偏微分",
+    "equation": "f_x(x,y)=\\left(\\frac{\\partial f}{\\partial x}\\right)_y=\\lim_{h\\to0}\\frac{f(x+h,y)-f(x,y)}h",
+    "meaning": "多変数関数で一つの独立変数だけを変えた瞬間変化率。",
+    "conditions": "他の独立変数を固定し、対象の偏微分が存在する。",
+    "units": "体積 \\(V\\) の長さ \\(x\\) による偏微分なら \\(\\mathrm{m^2}\\)。",
+    "derivation": "固定した変数を定数として通常の微分を行う。",
+    "example": "\\(V=xy^2,\\ x=2\\,\\mathrm m,\\ y=3\\,\\mathrm m\\) で \\(V_x=y^2=9\\,\\mathrm{m^2}\\)、\\(V_y=2xy=12\\,\\mathrm{m^2}\\)。",
+    "misuse": "拘束条件でyも変わる経路の全変化率とは異なる。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "yを固定したx偏微分の定義は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "偏微分で固定するものは？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-TOTAL-01",
+    "category": "MATH",
+    "level": "advanced",
+    "title": "全微分・一次変化",
+    "equation": "df=f_x\\,dx+f_y\\,dy,\\quad \\Delta f\\approx f_x\\Delta x+f_y\\Delta y",
+    "meaning": "独立な複数の変数の微小変化を足し合わせた一次変化。",
+    "conditions": "展開点で全微分可能。有限差分への適用は各変化が十分小さい場合。",
+    "units": "各積の単位はfと同じ。",
+    "derivation": "多変数関数の一次近似。偏微分は残りの独立変数を固定して評価する。",
+    "example": "\\(A=xy,\\ x=2\\,\\mathrm m,\\ y=3\\,\\mathrm m\\) で \\(\\Delta x=\\Delta y=0.01\\,\\mathrm m\\) なら \\(\\Delta A\\approx3(0.01)+2(0.01)=0.05\\,\\mathrm{m^2}\\)。厳密値は \\(0.0501\\,\\mathrm{m^2}\\)。",
+    "misuse": "有限変化で交差項を無視できるか確認する。独立変数が拘束されるときは拘束式も用いる。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "2変数関数の全微分は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "全微分を有限差分に使う条件は？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-ERR-01",
+    "category": "MATH",
+    "level": "advanced",
+    "title": "誤差・標準不確かさの伝播",
+    "equation": "u_f^2\\approx\\sum_i\\left(\\frac{\\partial f}{\\partial x_i}\\right)^2u_i^2",
+    "meaning": "入力の標準不確かさから出力の標準不確かさを一次近似する。",
+    "conditions": "入力の共分散が零で、一次近似が妥当。相関がある場合は共分散項が必要。",
+    "units": "各項はfの単位の二乗。標準不確かさu_fはfと同じ単位。",
+    "derivation": "一次変化の分散を取ると、無相関の場合に分散の和になる。",
+    "example": "\\(L=x+y,\\ u_x=0.03\\,\\mathrm m,\\ u_y=0.04\\,\\mathrm m\\) なら \\(u_L=\\sqrt{0.03^2+0.04^2}=0.05\\,\\mathrm m\\)。",
+    "misuse": "最大誤差の上限と標準不確かさを混同しない。絶対誤差の最大値なら条件次第で和を用いる。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "無相関な入力の標準不確かさの一次伝播式は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "二乗和が成立するために必要な相関の条件は？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-NONDIM-01",
+    "category": "MATH",
+    "level": "guided",
+    "title": "無次元化",
+    "equation": "X=\\frac{x}{L},\\quad \\tau=\\frac{t}{T},\\quad x=LX,\\quad t=T\\tau",
+    "meaning": "代表的な長さ・時間で割り、装置の規模と無次元の挙動を分離する。",
+    "conditions": "LとTは正の固定された代表量で、元の変数と同じ次元。",
+    "units": "\\(L:\\mathrm m,\\ T:\\mathrm s\\)、\\(X,\\tau\\) は無次元。",
+    "derivation": "単位を持つ量同士の比で次元が相殺される。逆変換で元の量を復元する。",
+    "example": "\\(L=0.20\\,\\mathrm m,\\ T=1.20\\,\\mathrm s,\\ x=0.10\\,\\mathrm m,\\ t=0.30\\,\\mathrm s\\) なら \\(X=0.5,\\ \\tau=0.25\\)。",
+    "misuse": "数値を単にSI単位に直す操作ではない。基準量を途中で変えない。",
+    "relatedProblemIds": [],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "長さと時間の無次元変数の定義は？"
+      },
+      {
+        "type": "condition",
+        "prompt": "代表尺度の次元と符号の条件は？"
+      }
+    ]
+  },
+  {
+    "id": "MATH-GRAPH-01",
+    "category": "MATH",
+    "level": "high-school",
+    "title": "グラフの傾きと符号付き面積",
+    "equation": "\\text{傾き}=\\frac{dy}{dx},\\qquad \\text{符号付き面積}=\\int_a^b y(x)\\,dx",
+    "meaning": "グラフの傾きは変化率、面積は積み上げ量を表す。",
+    "conditions": "接線の傾きは微分可能な点で定義。面積には横軸より下の負の領域も含める。",
+    "units": "位置-時間グラフの傾きは \\(\\mathrm{m/s}\\)、速度-時間グラフの面積は \\(\\mathrm m\\)。",
+    "derivation": "差商の極限と、幅×高さの微小和でそれぞれ定義する。",
+    "example": "\\(v=2\\,\\mathrm{m/s}\\) が \\(3\\,\\mathrm s\\) 続き、その後 \\(v=-1\\,\\mathrm{m/s}\\) が \\(2\\,\\mathrm s\\) 続くと変位は \\(6-2=4\\,\\mathrm m\\)、道のりは8m。",
+    "misuse": "曲線の接線と原点からの傾きを混同しない。面積の符号と軸の単位を確認する。",
+    "relatedProblemIds": [
+      "SHM-003"
+    ],
+    "cards": [
+      {
+        "type": "equation",
+        "prompt": "グラフの接線の傾きと符号付き面積の式は？"
+      },
+      {
+        "type": "meaning",
+        "prompt": "速度-時間グラフの符号付き面積は何を表す？"
+      }
+    ]
   }
 ]
