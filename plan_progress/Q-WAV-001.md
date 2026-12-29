@@ -1,6 +1,9 @@
 # Q-WAV-001 — 共鳴管の近くで音源を移動させるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-wav001-20261230T004234JST
+着手: 2026-12-30T00:42:34+09:00
+成果物パス: content/problems/wav/WAV-001.json、対応する音響図・共鳴モデルと検証、docs/audits/Q-WAV-001.md
 
 問題ID: WAV-001 / 主分野: WAV
 
