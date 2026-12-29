@@ -1,6 +1,9 @@
 # BASE — 静的サイト基盤
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-base-20261229T122456JST
+着手: 2026-12-29T12:30:24+09:00
+成果物パス: package.json, src/, content/, scripts/build.mjs, scripts/check-content.mjs, tests/, .github/workflows/site.yml, docs/audits/BASE.md
 
 依存: なし
 
