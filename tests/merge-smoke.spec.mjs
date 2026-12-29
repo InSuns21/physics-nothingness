@@ -47,6 +47,8 @@ const chargeTarget=problems.find(p=>p.id==='EM-002');
 if(scope?.problems?.includes('EM-002')&&chargeTarget&&!problemTargets.includes(chargeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(chargeTarget);}
 const prismTarget=problems.find(p=>p.id==='OPT-004');
 if(scope?.problems?.includes('OPT-004')&&prismTarget&&!problemTargets.includes(prismTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(prismTarget);}
+const pistonTarget=problems.find(p=>p.id==='THM-002');
+if(scope?.problems?.includes('THM-002')&&pistonTarget&&!problemTargets.includes(pistonTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pistonTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -179,6 +181,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
           await slider.fill(String(a));await expect(out).toContainText(value);
         }
         await player.screenshot({path:info.outputPath('polarizer-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='THM-002'){
+      const player=page.locator('[data-animation-kind="two-gas-piston"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('Tₗ = 300.0 K');
+        await player.locator('[data-contact]').click();await expect(out).toContainText('Tₗ = 800.0 K');await expect(out).toContainText('N = 0.0 N');
+        await slider.fill('1');await expect(out).toContainText('N = 500.0 N');await expect(out).toContainText('Q = 2093.3 J');
+        await player.screenshot({path:info.outputPath('two-gas-piston-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
