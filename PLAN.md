@@ -106,7 +106,7 @@ Q-EM-004〜006を登録。長方形・三角形の直線通過、円形回路の
 | シリーズ | 全国調査 | 数学差分・専門基礎 | 演習親計画 |
 |---|---|---|---|
 | 虚無流体力学編 | [REF-ENG-FLUID](plan/REF-ENG-FLUID.md) | [EX-FORM-FLUID](plan/EX-FORM-FLUID.md) | [EX-FLUID](plan/EX-FLUID.md) |
-| 虚無制御工学編 | [REF-ENG-CTRL](plan/REF-ENG-CTRL.md) | [EX-FORM-CTRL](plan/EX-FORM-CTRL.md) | [EX-CTRL](plan/EX-CTRL.md) |
+| 虚無制御工学編 | [REF-ENG-CTRL](plan_done/REF-ENG-CTRL.md) | [EX-FORM-CTRL](plan/EX-FORM-CTRL.md) | [EX-CTRL](plan/EX-CTRL.md) |
 | 虚無工業熱力学編 | [REF-ENG-THERMO](plan/REF-ENG-THERMO.md) | [EX-FORM-THERMO](plan/EX-FORM-THERMO.md) | [EX-THERMO](plan/EX-THERMO.md) |
 | 虚無材料工学編 | [REF-ENG-MAT](plan/REF-ENG-MAT.md) | [EX-FORM-MAT](plan/EX-FORM-MAT.md) | [EX-MAT](plan/EX-MAT.md) |
 
