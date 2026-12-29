@@ -135,6 +135,7 @@ if(reference&&flash){
   const get=s=>q(flash,s);
   const category=get('[data-f-category]'),level=get('[data-f-level]'),type=get('[data-f-type]'),order=get('[data-f-order]'),unlearned=get('[data-f-unlearned]');
   const answer=get('[data-f-answer]'),front=get('[data-f-front-equation]'),revealButton=get('[data-f-reveal]');
+  const question=get('[data-f-question]');
   // Serialize dynamic MathJax jobs; ignore nodes from earlier card renders.
   let mathQueue=Promise.resolve();
   function clearMath(root){
@@ -167,7 +168,7 @@ if(reference&&flash){
     index=0;render();
   }
   function render(){
-    clearAnswer();clearMath(front);
+    clearAnswer();clearMath(front);clearMath(question);
     const card=deck[index];
     get('[data-f-card]').hidden=!card;
     get('[data-f-empty]').hidden=!!card;
@@ -175,7 +176,9 @@ if(reference&&flash){
     get('[data-f-progress]').textContent='学習済み '+done+' / '+all.length+' 枚'+(card?'　表示 '+(index+1)+' / '+deck.length:'');
     if(!card)return;
     get('[data-f-meta]').textContent=(learned[card.id]==='learned'?'学習済み':learned[card.id]==='review'?'要復習':'未学習');
-    get('[data-f-question]').textContent=card.c.prompt;
+    // Give each prompt its own node so queued MathJax jobs cannot render a previous card.
+    const prompt=document.createElement('span');prompt.textContent=card.c.prompt;
+    question.append(prompt);question.hidden=false;typeset(prompt);
     if(['condition','meaning'].includes(card.c.type)){
       const eq=equationNode(card.f);front.append(eq);front.hidden=false;typeset(eq);
     }
