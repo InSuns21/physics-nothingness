@@ -1,3 +1,4 @@
+import {checkResistorContacts} from './resistor-contacts-browser.mjs';
 import {checkImmersedCart} from './immersed-cart-browser.mjs';
 import {test,expect} from '@playwright/test';
 import {readFileSync,existsSync} from 'node:fs';
@@ -33,6 +34,8 @@ const diskTarget=problems.find(p=>p.id==='MEC-006');
 if(scope?.problems?.includes('MEC-006')&&diskTarget&&!problemTargets.includes(diskTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(diskTarget);}
 const imagingTarget=problems.find(p=>p.id==='OPT-002');
 if(scope?.problems?.includes('OPT-002')&&imagingTarget&&!problemTargets.includes(imagingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(imagingTarget);}
+const contactTarget=problems.find(p=>p.id==='EM-001');
+if(scope?.problems?.includes('EM-001')&&contactTarget&&!problemTargets.includes(contactTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(contactTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -52,14 +55,18 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   await page.goto('/problems/THM-001.html');
   await page.locator('.crumb').getByRole('link',{name:'熱力学'}).click();
   await expect(page).toHaveURL(/\/categories\/thm\.html$/);
+  await page.waitForLoadState('load');
   await expect(page.locator('[data-category-filter]')).toHaveValue('THM');
   await page.locator('[data-category-filter]').selectOption('SHM');
   await expect(page).toHaveURL(/\/categories\/shm\.html$/);
+  await page.waitForLoadState('load');
   await expect(page.locator('[data-id="SHM-003"]')).toBeVisible();
   await page.locator('[data-category-filter]').selectOption('MIX');
   await expect(page).toHaveURL(/\/categories\/mix\.html$/);
+  await page.waitForLoadState('load');
   await page.locator('[data-category-filter]').selectOption('');
   await expect(page).toHaveURL(/\/problems\.html$/);
+  await page.waitForLoadState('load');
   await page.locator('[data-category-filter]').selectOption('THM');
   await expect(page).toHaveURL(/\/problems\.html$/);
   await expect(page.locator('[data-id="THM-001"]')).toBeVisible();
@@ -113,6 +120,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
+    if(p.id==='EM-001')await checkResistorContacts(page,info,ready);
     if(p.id==='MEC-001')await checkImmersedCart(page,info,ready);
     if(p.id==='MEC-006'){
       const player=page.locator('[data-animation-kind="disk-balance"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
