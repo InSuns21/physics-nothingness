@@ -1,6 +1,7 @@
 # REV-E2E-DAILY — 全体E2Eの日次分離
 
-状態: 作業中
+状態: 完了（マージで確定）
+PR: #75（claim #72）
 担当: chatgpt-daily-e2e-20261229T173020JST
 着手: 2026-12-29T17:30:20+09:00
 
@@ -12,3 +13,6 @@
 
 ## 実装
 全件E2Eをschedule/workflow_dispatchに分離し、通常CIを最大3テストのスモークに限定。差分IDを利用し、共有変更時の代表検査を維持。AGENTS.mdとplan/README.mdの規約を更新。監査: docs/audits/REV-E2E-DAILY.md。
+
+## 検証
+マージ条件: 最新headのSite quality・Plan ledger成功、通常CIでfullを実行せず限定スモークを実行したことを確認。日次初回実行とmain公開は別に確認する。
