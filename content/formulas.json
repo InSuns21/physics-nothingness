@@ -4093,7 +4093,7 @@
     "cards": [
       {
         "type": "equation",
-        "prompt": "クーロンの法則の関係式は？"
+        "prompt": "真空中で点電荷 \\(q_1,q_2\\) の距離を \\(r\\)、比例定数を \\(k\\) とすると、静電気力の大きさは？"
       },
       {
         "type": "condition",
@@ -4161,7 +4161,7 @@
     "cards": [
       {
         "type": "equation",
-        "prompt": "電場と電気力の関係式は？"
+        "prompt": "点電荷 \\(Q\\) から距離 \\(r\\) の電場の大きさと、その電場で電荷 \\(q\\) が受ける力は？"
       },
       {
         "type": "condition",
@@ -4224,7 +4224,7 @@
     "cards": [
       {
         "type": "equation",
-        "prompt": "電位と静電気力による位置エネルギーの関係式は？"
+        "prompt": "無限遠を基準に点電荷 \\(Q\\) から距離 \\(r\\) の電位と、電荷 \\(q\\) の位置エネルギーは？"
       },
       {
         "type": "condition",
@@ -4257,6 +4257,11 @@
         "symbol": "\\(d\\)",
         "meaning": "AからBまでの電場方向の距離",
         "unit": "m"
+      },
+      {
+        "symbol": "\\(q\\)",
+        "meaning": "移動させた電荷の電気量",
+        "unit": "C"
       }
     ],
     "derivation": "正電荷をAからBへ移すと電場は \\(qEd\\) の仕事をします。位置エネルギーの減少 \\(q(V_A-V_B)\\) と等しいので、電位差は \\(Ed\\) です。",
@@ -4266,7 +4271,7 @@
     "cards": [
       {
         "type": "equation",
-        "prompt": "一様な電場と電位差の関係式は？"
+        "prompt": "AからBへ電場方向に距離 \\(d\\) だけ進む場合の電位差は？"
       },
       {
         "type": "condition",
@@ -4320,6 +4325,11 @@
         "symbol": "\\(d\\)",
         "meaning": "極板間隔",
         "unit": "m"
+      },
+      {
+        "symbol": "\\(E\\)",
+        "meaning": "極板間の電場の強さ",
+        "unit": "V/m"
       }
     ],
     "derivation": "平行板では電場が \\(E=Q/(\\varepsilon S)\\)、電圧が \\(V=Ed\\) なので、\\(C=Q/V=\\varepsilon S/d\\) です。",
@@ -4329,7 +4339,7 @@
     "cards": [
       {
         "type": "equation",
-        "prompt": "コンデンサーの電気容量の関係式は？"
+        "prompt": "電気量・電圧・電気容量の関係と、面積 \\(S\\)、間隔 \\(d\\)、誘電率 \\(\\varepsilon\\) の平行板容量は？"
       },
       {
         "type": "condition",
@@ -4363,6 +4373,16 @@
         "symbol": "\\(C_1,C_2\\)",
         "meaning": "各コンデンサーの容量",
         "unit": "F"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "各極板の電気量の大きさ",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "全電圧",
+        "unit": "V"
       }
     ],
     "derivation": "各電圧を足すので \\(V=Q/C_1+Q/C_2\\)。合成容量を \\(Q/V\\) とすれば式が得られます。",
@@ -4406,6 +4426,21 @@
         "symbol": "\\(C_1,C_2\\)",
         "meaning": "各コンデンサーの容量",
         "unit": "F"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "合計電気量",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(Q_1,Q_2\\)",
+        "meaning": "各コンデンサーの電気量",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "共通の電圧",
+        "unit": "V"
       }
     ],
     "derivation": "全電気量は \\(Q=Q_1+Q_2=(C_1+C_2)V\\) です。",
@@ -4491,7 +4526,7 @@
     "title": "平行板コンデンサーの極板間引力",
     "equation": "F=\\frac12QE=\\frac{Q^2}{2\\varepsilon S}",
     "meaning": "一枚の極板に力を及ぼすのはもう一枚の極板がつくる電場です。",
-    "conditions": "十分広い平行板、端の効果を無視、一様な媒質。",
+    "conditions": "十分広い平行板、端の効果を無視、一様な媒質。 誘電率一定の理想媒質を仮定します。",
     "units": [
       {
         "symbol": "\\(F\\)",
@@ -4588,13 +4623,13 @@
       }
     ],
     "derivation": "時間 \\(t\\) に断面を通る電子は、長さ \\(vt\\) の柱状部分に含まれる \\(nSvt\\) 個です。電気量の大きさを時間で割ります。",
-    "example": "\\(n=5.0\\times10^{28}\\,\\mathrm{m^{-3}},\\ e=1.6\\times10^{-19}\\,\\mathrm C,\\ S=1.0\\times10^{-6}\\,\\mathrm{m^2},\\ v=2.0\\times10^{-4}\\,\\mathrm{m/s}\\) なら\n\\[I=1.6\\,\\mathrm A\\]",
+    "example": "\\(n=5.0\\times10^{28}\\,\\mathrm{m^{-3}},\\ e=1.6\\times10^{-19}\\,\\mathrm C,\\ S=1.0\\times10^{-6}\\,\\mathrm{m^2},\\ v=2.0\\times10^{-4}\\,\\mathrm{m/s}\\) なら\n\\[\\begin{aligned}I&=5.0\\times10^{28}\\cdot1.6\\times10^{-19}\\\\ &\\quad{}\\cdot1.0\\times10^{-6}\\cdot2.0\\times10^{-4}\\\\ &=1.6\\,\\mathrm A\\end{aligned}\\]",
     "misuse": "電子の移動方向と電流の向きは逆です。",
     "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
-        "prompt": "電流と自由電子の移動の関係式は？"
+        "prompt": "電流と通過電気量の関係、および自由電子密度 \\(n\\)、断面積 \\(S\\)、平均速さ \\(v\\) の導線の電流は？"
       },
       {
         "type": "condition",
@@ -4651,7 +4686,7 @@
       }
     ],
     "derivation": "長い導線は抵抗が長さに比例し、太い導線は断面積に反比例します。比例定数が抵抗率です。",
-    "example": "\\(\\rho=2.0\\times10^{-8}\\,\\Omega\\,\\mathrm m,\\ l=5.0\\,\\mathrm m,\\ S=1.0\\times10^{-6}\\,\\mathrm{m^2}\\) なら\n\\[R=0.10\\,\\Omega\\]\n\\(I=2.0\\,\\mathrm A\\) のとき \\(V=0.20\\,\\mathrm V\\) です。",
+    "example": "\\(\\rho=2.0\\times10^{-8}\\,\\Omega\\,\\mathrm m,\\ l=5.0\\,\\mathrm m,\\ S=1.0\\times10^{-6}\\,\\mathrm{m^2}\\) なら\n\\[R=\\frac{2.0\\times10^{-8}\\cdot5.0}{1.0\\times10^{-6}}=0.10\\,\\Omega\\]\n\\(I=2.0\\,\\mathrm A\\) のとき \\(V=0.20\\,\\mathrm V\\) です。",
     "misuse": "温度が変わると抵抗率も変化することがあります。",
     "relatedProblemIds": [],
     "cards": [
@@ -4691,6 +4726,16 @@
         "symbol": "\\(R_1,R_2\\)",
         "meaning": "各抵抗",
         "unit": "Ω"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "全電圧",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "共通の電流",
+        "unit": "A"
       }
     ],
     "derivation": "\\(V=R_1I+R_2I=(R_1+R_2)I\\) より求まります。",
@@ -4734,6 +4779,16 @@
         "symbol": "\\(R_1,R_2\\)",
         "meaning": "各抵抗",
         "unit": "Ω"
+      },
+      {
+        "symbol": "\\(V\\)",
+        "meaning": "共通の電圧",
+        "unit": "V"
+      },
+      {
+        "symbol": "\\(I\\)",
+        "meaning": "全電流",
+        "unit": "A"
       }
     ],
     "derivation": "\\(I=V/R_1+V/R_2\\) を \\(I=V/R\\) と比較します。",
@@ -4974,7 +5029,7 @@
     "cards": [
       {
         "type": "equation",
-        "prompt": "電流がつくる磁場と磁束密度の関係式は？"
+        "prompt": "直線導線、円形コイル、長いソレノイドの磁場の強さ、および磁束密度との関係は？"
       },
       {
         "type": "condition",
@@ -5105,7 +5160,7 @@
     "cards": [
       {
         "type": "equation",
-        "prompt": "ローレンツ力と円運動の関係式は？"
+        "prompt": "磁場中の荷電粒子が受ける磁力の大きさ、磁場に垂直に入射したときの円運動半径と周期は？"
       },
       {
         "type": "condition",
@@ -5222,7 +5277,7 @@
     "figures": [
       {
         "place": "meaning",
-        "caption": "磁束の減少を妨げる向きに電流が生じる。紙面奥向き磁場が弱まる例。",
+        "caption": "閉じたコイルで、紙面奥向き磁場が弱まると時計回りに誘導電流が流れる。",
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"磁束の減少を妨げる向きに電流が生じる。紙面奥向き磁場が弱まる例。\"><text x=\"65\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"65\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"65\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"132\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"199\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"266\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"90\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><text x=\"333\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">×</text><circle cx=\"200\" cy=\"90\" r=\"62\" fill=\"none\" stroke=\"#36454f\" stroke-width=\"3\"/><line x1=\"262\" y1=\"75\" x2=\"262\" y2=\"104\" stroke=\"#a4521c\" stroke-width=\"2\" /><path d=\"M258.0853101929989 95.89597607882591 L262 104 L265.9146898070011 95.89597607882591\" stroke=\"#a4521c\" stroke-width=\"2\" fill=\"none\"/><text x=\"200\" y=\"167\" font-size=\"15\" text-anchor=\"middle\" style=\"paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round\">時計回りの誘導電流</text></svg>"
       }
     ]
@@ -5255,6 +5310,16 @@
         "symbol": "\\(v\\)",
         "meaning": "棒の速さ",
         "unit": "m/s"
+      },
+      {
+        "symbol": "\\(q\\)",
+        "meaning": "導体内の電荷",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(E\\)",
+        "meaning": "棒に沿う電場の強さ",
+        "unit": "V/m"
       }
     ],
     "derivation": "荷電粒子に働く磁力と電気力がつり合うと \\(|q|vB=|q|E\\)。棒の両端の電圧は \\(El=Blv\\) です。閉回路なら磁束の変化からも同じ値を得ます。",
@@ -5356,9 +5421,19 @@
         "symbol": "\\(I\\)",
         "meaning": "コイルの電流",
         "unit": "A"
+      },
+      {
+        "symbol": "\\(\\Delta I\\)",
+        "meaning": "短い時間での電流の増分",
+        "unit": "A"
+      },
+      {
+        "symbol": "\\(\\Delta t\\)",
+        "meaning": "電流変化の時間",
+        "unit": "s"
       }
     ],
-    "derivation": "電流を増やす仕事は誘導起電力に逆らう仕事です。電流変化に比例する磁束を考えると、電流を0から \\(I\\) まで増やすエネルギーは \\(LI^2/2\\) になります。",
+    "derivation": "自己誘導に逆らって電流を増やすとき、短い時間の間に供給するエネルギーは、電流 \\(I\\) と電圧 \\(L\\Delta I/\\Delta t\\) と時間 \\(\\Delta t\\) の積、つまり \\(LI\\Delta I\\) です。電流を0から最終値まで増やすので、\\(LI\\) と電流のグラフの三角形の面積が \\(LI^2/2\\) になります。",
     "example": "\\(L=0.40\\,\\mathrm H,\\ I=3.0\\,\\mathrm A\\) なら\n\\[U=\\frac12\\cdot0.40\\cdot3.0^2=1.8\\,\\mathrm J\\]",
     "misuse": "電流が2倍ならエネルギーは4倍です。",
     "relatedProblemIds": [],
@@ -5514,9 +5589,29 @@
         "symbol": "\\(f\\)",
         "meaning": "交流の振動数",
         "unit": "Hz"
+      },
+      {
+        "symbol": "\\(I,V\\)",
+        "meaning": "瞬時電流・瞬時電圧",
+        "unit": "A・V（順に）"
+      },
+      {
+        "symbol": "\\(I_0,V_0\\)",
+        "meaning": "電流・電圧の最大値",
+        "unit": "A・V（順に）"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "時刻",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(Q\\)",
+        "meaning": "極板の電気量",
+        "unit": "C"
       }
     ],
-    "derivation": "電流の時間変化に比例するコイルの電圧、電荷の時間変化が電流となるコンデンサーの式に正弦波を代入すると、電圧振幅と電流振幅の比が得られます。",
+    "derivation": "コイルでは電流 \\(I=I_0\\sin\\omega t\\) に対し、電圧は電流の時間変化に比例し、振幅は \\(V_0=\\omega LI_0\\) です。コンデンサーでは電荷 \\(Q=CV\\) の時間変化が電流なので、電圧 \\(V=V_0\\sin\\omega t\\) に対し電流振幅は \\(I_0=\\omega CV_0\\) となります。どちらも \\(V_0/I_0\\) を求めます。",
     "example": "\\(\\omega=100\\,\\mathrm{rad/s},\\ L=0.20\\,\\mathrm H,\\ C=100\\,\\mu\\mathrm F\\) なら\n\\[X_L=100\\cdot0.20=20\\,\\Omega\\]\n\\[X_C=\\frac1{100\\cdot100\\times10^{-6}}=100\\,\\Omega\\]",
     "misuse": "リアクタンスは抵抗のように平均電力を消費する量ではありません。",
     "relatedProblemIds": [],
@@ -5596,7 +5691,7 @@
     "cards": [
       {
         "type": "equation",
-        "prompt": "直列RLC回路と共振の関係式は？"
+        "prompt": "直列RLC回路のインピーダンス、電流実効値、共振振動数は？"
       },
       {
         "type": "condition",
@@ -5740,16 +5835,31 @@
         "symbol": "\\(Q\\)",
         "meaning": "一方の極板の符号付き電荷",
         "unit": "C"
+      },
+      {
+        "symbol": "\\(Q_0\\)",
+        "meaning": "電荷の最大値",
+        "unit": "C"
+      },
+      {
+        "symbol": "\\(\\omega\\)",
+        "meaning": "角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "時刻",
+        "unit": "s"
       }
     ],
-    "derivation": "電荷が最大のとき電流は0、電流が最大のとき電荷は0です。キルヒホッフの法則を電荷の時間変化で表すと単振動と同じ形になり、周期は \\(2\\pi\\sqrt{LC}\\) です。",
+    "derivation": "電荷が最大のとき電流は0、電流が最大のとき電荷は0です。コンデンサーの電圧は \\(Q/C\\)、コイルの電圧は電流の時間変化に比例します。電荷が \\(Q=Q_0\\cos\\omega t\\) と変化すると仮定すると、電流は電荷の時間変化、コイルの電圧はそのさらに時間変化です。回路の電圧のつり合いから \\(\\omega^2=1/(LC)\\) となり、周期は \\(2\\pi/\\omega\\) です。抵抗がないので電場・磁場のエネルギーの和は一定です。",
     "example": "\\(L=0.10\\,\\mathrm H,\\ C=100\\,\\mu\\mathrm F\\) なら\n\\[T=2\\pi\\sqrt{0.10\\cdot100\\times10^{-6}}\\simeq0.020\\,\\mathrm s\\]",
     "misuse": "抵抗がある回路ではエネルギーが保存されず、振動が減衰します。",
     "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
-        "prompt": "LC回路の電気振動の関係式は？"
+        "prompt": "抵抗のないLC回路の電気振動の周期とエネルギー保存の式は？"
       },
       {
         "type": "condition",
