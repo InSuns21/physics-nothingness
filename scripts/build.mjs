@@ -15,6 +15,7 @@ write('index.html',renderHome(formal,formulas));write('about.html',renderAbout()
 write('extra.html',renderListing(formal,{extra:true}));write('formulas.html',renderFormulaPage(formulas));
 if(formulas.some(f=>f.category==='MATH'))write('formulas-math.html',renderFormulaPage(formulas.filter(f=>f.category==='MATH'),{title:'数学・近似の公式集',mathPage:true}));
 if(formulas.some(f=>f.category==='THM'))write('formulas-thm.html',renderFormulaPage(formulas.filter(f=>f.category==='THM'),{title:'熱力学の公式集',subjectPage:true}));
+if(formulas.some(f=>f.category==='ATM'))write('formulas-atm.html',renderFormulaPage(formulas.filter(f=>f.category==='ATM'),{title:'原子物理の公式集',subjectPage:true}));
 for(const id of Object.keys(categories))write('categories/'+id.toLowerCase()+'.html',renderListing(formal,{base:'../',category:id}));
 for(const p of formal)write('problems/'+p.id+'.html',renderProblem(p,formal));
 write('.nojekyll','');write('manifest.json',JSON.stringify({problems:formal.map(p=>p.id),formulas:formulas.map(f=>f.id),formats:formatStats(formal)},null,2)+'\n');
