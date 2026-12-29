@@ -83,6 +83,8 @@ const gradientTarget=problems.find(p=>p.id==='MEC-013');
 if(scope?.problems?.includes('MEC-013')&&gradientTarget&&!problemTargets.includes(gradientTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(gradientTarget);}
 const springDropTarget=problems.find(p=>p.id==='MEC-011');
 if(scope?.problems?.includes('MEC-011')&&springDropTarget&&!problemTargets.includes(springDropTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(springDropTarget);}
+const orbitTarget=problems.find(p=>p.id==='MEC-003');
+if(scope?.problems?.includes('MEC-003')&&orbitTarget&&!problemTargets.includes(orbitTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(orbitTarget);}
 const defocusTarget=problems.find(p=>p.id==='OPT-012');
 if(scope?.problems?.includes('OPT-012')&&defocusTarget&&!problemTargets.includes(defocusTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(defocusTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -236,6 +238,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await player.locator('[data-time]').inputValue())).toBeGreaterThan(0);await play.click();
       }
       await player.locator('[data-peak]').click();await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('spring-drop-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-003'){
+      const player=page.locator('[data-animation-kind="orbit-shift"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),trial=player.locator('[data-orbit-trial]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await trial.selectOption({index:0});await slider.fill('0.5');await expect(out).toContainText('24.00 × 10⁶ m');await expect(out).toContainText('3.46 km/s');
+        await trial.selectOption({index:1});await slider.fill('0.5');await expect(out).toContainText('6.00 × 10⁶ m');await expect(out).toContainText('9.80 km/s');
+        await trial.selectOption({index:2});await slider.fill('0.5');await expect(out).toContainText('18.00 × 10⁶ m');await player.screenshot({path:info.outputPath('orbit-'+width+'.png')});
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-004'){
       const player=page.locator('[data-animation-kind="flux-loop"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
