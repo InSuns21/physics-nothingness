@@ -919,5 +919,15 @@
       "REV-VISUAL"
     ],
     "detail": "理念・キャッチコピーをはじめにへ集約し、共通ナビ・フッター・トップを教材導線中心にする。"
+  },
+  {
+    "id": "REV-TABLET-LAYOUT",
+    "kind": "revision",
+    "title": "トップの2カラム化とタブレット縦向きのPC同等表示",
+    "asset": "src/render.mjs, src/web/styles.css, src/web/site.mjs, DESIGN.md, tests/",
+    "dependencies": [
+      "REV-INTRO"
+    ],
+    "detail": "トップを共通左目次・右本文構造へ変更し、768 CSS px以上で2カラムを維持。CSS・JSの閾値を統一し、スマホ・印刷・タブレット・PCの表示と操作を検証する。"
   }
 ]
