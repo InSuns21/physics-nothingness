@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 export const categories={MEC:'力学',SHM:'単振動',THM:'熱力学',WAV:'波動',OPT:'光学',EM:'電磁気学',ATM:'原子物理',MIX:'横断'};
-export const formulaCategories={...categories,MATH:'数学・近似（付録）'};
+export const formulaCategories={...categories,MATH:'数学・近似'};
 export const tags='運動方程式、力のつり合い、摩擦、拘束条件、相対運動、保存則、運動量、重心、衝突、円運動、剛体、万有引力、浮力、流体、変質量系、単振動、連成振動、共振、減衰、断熱、熱機関、気体分子運動論、定常波、ドップラー、干渉、回折、屈折、レンズ、電場、電位、コンデンサー、直流回路、交流回路、磁場、電磁誘導、荷電粒子、加速器、光電効果、物質波、放射性崩壊、微積分、近似、全微分、場合分け、グラフ、数値計算、誤差'.split('、');
 export const difficultyLabels={D1:'基礎',D2:'標準',D3:'難関',D4:'最難関'};
 export const levels={'high-school':'高校標準','guided':'入試誘導','advanced':'発展'};

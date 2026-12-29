@@ -65,3 +65,15 @@ main :is(h1,h2,h3,h4){text-wrap:balance}
 /* Listing anchors and mobile navigation share the existing TOC shell. */
 .listing-page [data-listing-group],.listing-page #listing-filters,.listing-page #listing-results{scroll-margin-top:1rem}
 @media screen and (width < 768px){.listing-page .toc ol{columns:1}}
+
+/* Formula index: no hidden full reference tree on the landing page. */
+.formula-page .toc details[data-formula-unit]>summary{cursor:pointer;font-weight:600}
+.formula-page .toc details[data-formula-unit]>ol{margin-left:.2rem}
+.formula-index-unit{margin:1.35rem 0 1.8rem}
+.formula-index-unit h2{margin-bottom:.4rem}
+.formula-index-list{padding-left:1.35rem}
+.formula-index-list li{margin:.35rem 0}
+.formula-index-detail{list-style:none;margin-left:-1.35rem!important}
+.formula-index-detail article{padding:.2rem 0 1rem}
+.formula-print-link{font-size:.9rem}
+@media print{.formula-print-link{display:none!important}}

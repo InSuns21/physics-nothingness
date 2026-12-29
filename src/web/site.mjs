@@ -27,15 +27,49 @@ if(toc){
   syncToc();
   narrowLayout.addEventListener('change',syncToc);
 }
-function revealAnchor(hash){
+const detailRequests=new Map();
+async function loadFormula(el){
+  if(!el.dataset.formulaSource)return el;
+  const id=el.id;
+  if(!detailRequests.has(id))detailRequests.set(id,(async()=>{
+    try{
+      const response=await fetch(el.dataset.formulaSource);
+      if(!response.ok)throw Error('HTTP '+response.status);
+      const template=document.createElement('template');
+      template.innerHTML=await response.json();
+      const article=template.content.firstElementChild;
+      if(article?.id!==id||!article.classList.contains('formula'))throw Error('invalid formula detail');
+      const wrapper=document.createElement('li');wrapper.className='formula-index-detail';
+      wrapper.append(article);el.replaceWith(wrapper);
+      await window.MathJax?.startup?.promise;
+      await window.MathJax?.typesetPromise?.([article]);
+      return article;
+    }catch(error){
+      console.error(error);
+      // The permanent subject-page link remains available if lazy loading fails.
+      return el;
+    }finally{detailRequests.delete(id);}
+  })());
+  return detailRequests.get(id);
+}
+async function revealAnchor(hash){
   let id;
   try{id=decodeURIComponent(hash.slice(1));}catch{return;}
-  const el=byId(id);
+  let el=byId(id);
   if(!el)return;
   if(el.closest('#formula-reference'))showReference();
+  if(toc){
+    const link=qa(toc,'[data-formula-unit] a').find(a=>a.getAttribute('href')==='#'+id);
+    const group=link?.closest('details[data-formula-unit]');
+    if(group)group.open=true;
+  }
   if(el.tagName==='DETAILS')el.open=true;
   for(let node=el.parentElement;node;node=node.parentElement)
     if(node.tagName==='DETAILS')node.open=true;
+  if(el.dataset.formulaSource){
+    el=await loadFormula(el);
+    if(location.hash===hash)el.scrollIntoView();
+  }
 }
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[href^="#"]');
@@ -158,8 +192,7 @@ const reference=byId('formula-reference'),flash=byId('flashcards');
 function showReference(){
   if(reference&&flash){reference.hidden=false;flash.hidden=true;}
 }
-if(reference&&flash){
-  const formulas=JSON.parse(byId('formula-data').textContent);
+function initCards(formulas){
   const key='kyn-formula-progress-v1';
   let learned={};
   try{const data=JSON.parse(localStorage.getItem(key)||'{}');if(data&&typeof data==='object'&&!Array.isArray(data))learned=data;}catch{}
@@ -262,12 +295,25 @@ if(reference&&flash){
   get('[data-f-learned]').addEventListener('click',()=>mark('learned'));
   get('[data-f-review]').addEventListener('click',()=>mark('review'));
   get('[data-f-reset]').addEventListener('click',()=>{learned={};save();refresh();});
-  for(const btn of qa(document,'[data-mode]'))btn.addEventListener('click',()=>{
-    if(btn.dataset.mode==='cards'){reference.hidden=true;flash.hidden=false;refresh();}
-    else showReference();
-  });
   get('[data-f-link]').addEventListener('click',showReference);
-  refresh();
+  return refresh;
+}
+if(reference&&flash){
+  const data=byId('formula-data');
+  let refreshCards,loading;
+  const openCards=q(reference,'[data-mode="cards"]');
+  openCards.addEventListener('click',async()=>{
+    if(!refreshCards){
+      openCards.disabled=true;
+      try{
+        loading??=data.dataset.src?fetch(data.dataset.src).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}):Promise.resolve(JSON.parse(data.textContent));
+        refreshCards=initCards(await loading);
+      }catch(error){console.error(error);loading=null;openCards.textContent='読み込みに失敗しました。再試行';return;}
+      finally{openCards.disabled=false;}
+    }
+    reference.hidden=true;flash.hidden=false;refreshCards();
+  });
+  q(flash,'[data-mode="reference"]').addEventListener('click',showReference);
 }
 for(const button of qa(document,'[data-open-answers],[data-close-answers]'))button.addEventListener('click',()=>qa(document,'main details.answer').forEach(el=>el.open=button.hasAttribute('data-open-answers')));
 revealAnchor(location.hash);
