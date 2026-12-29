@@ -29,6 +29,10 @@ const slideTarget=problems.find(p=>p.id==='MEC-009');
 if(scope?.problems?.includes('MEC-009')&&slideTarget&&!problemTargets.includes(slideTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slideTarget);}
 const diffractionTarget=problems.find(p=>p.id==='ATM-003');
 if(scope?.problems?.includes('ATM-003')&&diffractionTarget&&!problemTargets.includes(diffractionTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(diffractionTarget);}
+const diskTarget=problems.find(p=>p.id==='MEC-006');
+if(scope?.problems?.includes('MEC-006')&&diskTarget&&!problemTargets.includes(diskTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(diskTarget);}
+const imagingTarget=problems.find(p=>p.id==='OPT-002');
+if(scope?.problems?.includes('OPT-002')&&imagingTarget&&!problemTargets.includes(imagingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(imagingTarget);}
 const reversalTarget=problems.find(p=>p.id==='EM-003');
 if(scope?.problems?.includes('EM-003')&&reversalTarget&&!problemTargets.includes(reversalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(reversalTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -76,6 +80,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='OPT-002'){
+      const player=page.locator('[data-animation-kind="fringe-imaging"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        for(const [i,v] of [[0,'B = 9.600 mm'],[2,'B = 2.400 mm'],[4,'B = 0.600 mm']]){
+          await slider.fill(String(i));await expect(out).toContainText(v);
+        }
+        await player.screenshot({path:info.outputPath('imaging-'+width+'.png')});await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='OPT-003'){
       const player=page.locator('[data-animation-kind="layered-refraction"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
@@ -101,6 +116,15 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-001')await checkImmersedCart(page,info,ready);
+    if(p.id==='MEC-006'){
+      const player=page.locator('[data-animation-kind="disk-balance"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await slider.fill('8');await expect(out).toContainText('重心 X = 0.000 cm');await expect(player.locator('[data-disk-com]')).toHaveAttribute('cx','190.000');
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('7');await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(7);await play.click();
+        await player.screenshot({path:info.outputPath('disk-'+width+'.png')});
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='MEC-009'){
       const player=page.locator('[data-animation-kind="sliding-load"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
