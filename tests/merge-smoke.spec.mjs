@@ -67,6 +67,8 @@ const gratingTarget=problems.find(p=>p.id==='OPT-010');
 if(scope?.problems?.includes('OPT-010')&&gratingTarget&&!problemTargets.includes(gratingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(gratingTarget);}
 const mirrorTarget=problems.find(p=>p.id==='OPT-009');
 if(scope?.problems?.includes('OPT-009')&&mirrorTarget&&!problemTargets.includes(mirrorTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mirrorTarget);}
+const rlcTarget=problems.find(p=>p.id==='EM-012');
+if(scope?.problems?.includes('EM-012')&&rlcTarget&&!problemTargets.includes(rlcTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rlcTarget);}
 const releaseTarget=problems.find(p=>p.id==='MEC-004');
 if(scope?.problems?.includes('MEC-004')&&releaseTarget&&!problemTargets.includes(releaseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(releaseTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -144,6 +146,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='EM-012'){
+      const player=page.locator('[data-animation-kind="rlc-half-power"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-resistance]').selectOption('30');await player.locator('[data-frequency]').selectOption('100');await expect(out).toContainText('平均電力 = 0.60 W');await expect(out).toContainText('-45.0°');
+        await player.locator('[data-frequency]').selectOption('400');await expect(out).toContainText('平均電力 = 0.60 W');await expect(out).toContainText('45.0°');
+        await player.locator('[data-frequency]').selectOption('200');await expect(out).toContainText('平均電力 = 1.20 W');await player.locator('[data-resistance]').selectOption('15');await expect(out).toContainText('平均電力 = 2.40 W');
+        await slider.fill('0.25');await expect(out).toContainText('t = 7.9 ms');await player.screenshot({path:info.outputPath('rlc-'+width+'.png')});
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='MEC-004'){
       const player=page.locator('[data-animation-kind="pendulum-release"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,768,390]){
