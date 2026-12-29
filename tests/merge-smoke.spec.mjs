@@ -73,6 +73,8 @@ const ringTarget=problems.find(p=>p.id==='OPT-008');
 if(scope?.problems?.includes('OPT-008')&&ringTarget&&!problemTargets.includes(ringTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(ringTarget);}
 const turntableTarget=problems.find(p=>p.id==='MEC-012');
 if(scope?.problems?.includes('MEC-012')&&turntableTarget&&!problemTargets.includes(turntableTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(turntableTarget);}
+const releaseTarget=problems.find(p=>p.id==='MEC-004');
+if(scope?.problems?.includes('MEC-004')&&releaseTarget&&!problemTargets.includes(releaseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(releaseTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -174,6 +176,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await player.scrollIntoViewIfNeeded();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await slider.fill('1');await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('turntable-print.png')});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-004'){
+      const player=page.locator('[data-animation-kind="pendulum-release"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-release]').click();await expect(out).toContainText('解除後');await expect(out).toContainText('13.33 N');
+        const releaseTime=Number(await slider.inputValue());await slider.fill(String(releaseTime-.001));await expect(out).toContainText('固定中');await expect(out).toContainText('30.00 N');
+        await player.locator('[data-release]').click();await player.screenshot({path:info.outputPath('pendulum-release-'+width+'.png')});
+        await player.locator('[data-reset]').click();await expect(out).toContainText('固定中');await expect(out).toContainText('0.00 N');
+        await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await player.locator('[data-release]').click();
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('pendulum-release-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-004'){
       const player=page.locator('[data-animation-kind="flux-loop"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
