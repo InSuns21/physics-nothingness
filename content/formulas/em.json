@@ -648,7 +648,8 @@
     "relatedProblemIds": [
       "EM-001",
       "EM-004",
-      "EM-007"
+      "EM-007",
+      "EM-013"
     ],
     "cards": [
       {
@@ -1055,7 +1056,8 @@
     "misuse": "磁場と電流が平行なら力は0です。",
     "relatedProblemIds": [
       "EM-002",
-      "EM-004"
+      "EM-004",
+      "EM-013"
     ],
     "cards": [
       {
@@ -1303,7 +1305,8 @@
     "example": "\\(B=0.50\\,\\mathrm T\\)、\\(l=0.40\\,\\mathrm m\\)、\\(v=3.0\\,\\mathrm{m/s}\\) なら\n\\[\\mathcal E=0.50\\cdot0.40\\cdot3.0=0.60\\,\\mathrm V\\]",
     "misuse": "磁場と平行に動くとこの起電力は生じません。",
     "relatedProblemIds": [
-      "EM-002"
+      "EM-002",
+      "EM-013"
     ],
     "cards": [
       {
