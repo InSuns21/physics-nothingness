@@ -1,3 +1,4 @@
+import {wedgeParams} from '../src/physics/wedge-fringes.mjs';
 import {rainbowParams} from '../src/physics/rainbow-ray.mjs';
 import {floatParams} from '../src/physics/accelerating-float.mjs';
 import {rectifierParams} from '../src/physics/rectifier-wave.mjs';
@@ -49,3 +50,5 @@ for(const p of problems)if(p.animation.kind==='prism-deviation')prismParams(p.an
 for(const p of problems)if(p.animation.kind==='rectifier-wave')rectifierParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='rainbow-ray')rainbowParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='wedge-fringes')wedgeParams(p.animation.params);

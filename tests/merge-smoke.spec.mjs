@@ -55,6 +55,8 @@ const floatTarget=problems.find(p=>p.id==='MEC-002');
 if(scope?.problems?.includes('MEC-002')&&floatTarget&&!problemTargets.includes(floatTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(floatTarget);}
 const rainbowTarget=problems.find(p=>p.id==='OPT-005');
 if(scope?.problems?.includes('OPT-005')&&rainbowTarget&&!problemTargets.includes(rainbowTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rainbowTarget);}
+const wedgeTarget=problems.find(p=>p.id==='OPT-007');
+if(scope?.problems?.includes('OPT-007')&&wedgeTarget&&!problemTargets.includes(wedgeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(wedgeTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -143,6 +145,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('flux-loop-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='OPT-007'){
+      const player=page.locator('[data-animation-kind="wedge-fringes"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await slider.fill('2');await expect(out).toContainText('3.00 mm / 暗線 14 本');
+        await player.locator('[data-medium]').selectOption('1.2');await expect(out).toContainText('2.50 mm / 暗線 17 本');
+        await expect(player.locator('[data-dark-order="24"]')).toBeVisible();
+        await player.screenshot({path:info.outputPath('wedge-'+width+'.png')});
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='OPT-005'){
       const player=page.locator('[data-animation-kind="rainbow-ray"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
