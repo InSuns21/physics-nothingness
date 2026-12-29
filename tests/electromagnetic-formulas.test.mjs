@@ -8,7 +8,8 @@ test('EM formula records and page',()=>{
  assert.equal(rows.length,31);assert.equal(new Set(rows.map(x=>x.id)).size,31);
  assert.equal(rows.filter(x=>x.figures).length,27);
  for(const x of rows){assert.deepEqual(x.cards.map(c=>c.type),['equation','condition']);assert.ok(x.cards[1].answer&&x.units.length&&x.derivation&&x.example);}
- const html=renderFormulaPage(rows,[],{title:'電磁気の公式集',subjectPage:true});
+ const problems=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url),'utf8'));
+ const html=renderFormulaPage(rows,problems,{title:'電磁気の公式集',subjectPage:true});
  for(const x of rows)assert.ok(html.includes('id="'+x.id+'"'));
 });
 test('electrostatics, capacitors, DC examples',()=>{
