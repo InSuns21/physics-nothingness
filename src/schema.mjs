@@ -38,7 +38,7 @@ export function validate(problems,formulas){
     if(!p.questionFormats.includes('numerical'))assert.ok(nonempty(p.numericalExceptionReason),msg+'numerical exception');
     assert.ok(p.column&&['おじさん','おばさん'].includes(p.column.person)&&nonempty(p.column.html),msg+'column');
     assert.ok(p.title.endsWith(p.column.person),msg+'title/column person mismatch: '+p.title+' / '+p.column.person);
-    assert.ok(p.animation&&(['shm-gates','immersed-cart','resistor-contacts','vapor-transfer','reflection-beat','thermal-compression','polarizer-angle','settling-drag','sliding-load','layered-refraction','disk-balance','electron-diffraction','fringe-imaging','electric-reversal','flux-loop','em-002-charge'].includes(p.animation.kind)?(p.questions.some(q=>q.id===p.animation.afterQuestion)&&nonempty(p.animation.learningGoal)):nonempty(p.animation.omissionReason)&&nonempty(p.animation.staticAlternative)),msg+'animation');
+    assert.ok(p.animation&&(['shm-gates','immersed-cart','resistor-contacts','vapor-transfer','reflection-beat','thermal-compression','polarizer-angle','settling-drag','sliding-load','layered-refraction','disk-balance','electron-diffraction','fringe-imaging','electric-reversal','flux-loop','em-002-charge','photoelectron-filter'].includes(p.animation.kind)?(p.questions.some(q=>q.id===p.animation.afterQuestion)&&nonempty(p.animation.learningGoal)):nonempty(p.animation.omissionReason)&&nonempty(p.animation.staticAlternative)),msg+'animation');
     assert.ok(Array.isArray(p.sources)&&p.sources.length>0&&p.sources.every(s=>nonempty(s.title)&&/^https?:\/\//.test(s.url)&&nonempty(s.scope)),msg+'sources');
     if(p.lecture)assert.ok(nonempty(p.lecture.title)&&nonempty(p.lecture.html),msg+'lecture');
   }
