@@ -515,5 +515,116 @@
     ],
     "rightsReview": "公開入試の一般的な論点と独立教科書の法則のみを参照。原問題は断熱変化と特殊な気体のサイクル、本問題は排除体積の逆推定と等温圧縮。装置図・測定値・文章・誘導・解答は独自設計。転載・翻案なし。",
     "verification": "自己試解・別経路の数値検算と自動テスト。人間の高校生・教員による試解は未実施。docs/audits/Q-THM-001.md 参照。"
+  },
+  {
+    "id": "OPT-001",
+    "title": "偏光板の角度を不均等に並べるおじさん",
+    "category": "OPT",
+    "track": "normal",
+    "status": "formal",
+    "tags": [
+      "場合分け",
+      "グラフ",
+      "数値計算"
+    ],
+    "difficulty": "D2",
+    "estimatedMinutes": 18,
+    "mathLevel": "high-school",
+    "formulaIds": [
+      "OPT-POLARIZATION-01"
+    ],
+    "prerequisites": [
+      "横波",
+      "三角比と三角関数"
+    ],
+    "assumptions": [
+      "3枚の偏光板の面は互いに平行で、光はそれらに垂直に入射する。",
+      "偏光板は理想的で、透過軸に平行な電場成分だけを通す。反射・散乱やそれ以外の損失は無視する。",
+      "偏光板Bの角度は光の進行方向と同じ向きに見た鉛直線から時計回りに測り、180°周期で扱う。"
+    ],
+    "problem": "<p>おじさんは光源と検出器の間に3枚の偏光板A、B、Cを順に並べた。光は電場が進行方向と垂直に振動する横波である。その振動方向が一定の直線に沿っている光を直線偏光と呼ぶ。偏光板を通過すると、光の偏光方向はその板の透過軸に一致する（光が完全に遮られる場合を除く）。</p><p>直線偏光の入射強度を \\(J\\)、その偏光方向と板の透過軸のなす角を \\(\\alpha\\) とすると、透過強度は \\(J\\cos^2\\alpha\\) である。強度とは単位面積を単位時間に通過する光のエネルギーである。</p><p>AとCの透過軸は鉛直に固定した。Bの透過軸の角度を \\(\\theta\\)（\\(0^\\circ\\leq\\theta&lt;180^\\circ\\)）とする。Aを出た光の強度は \\(I_0=160\\,\\mathrm{W/m^2}\\) であり、BとCの後の強度をそれぞれ \\(I_B,I_C\\) とする。</p>",
+    "diagram": {
+      "kind": "svg",
+      "caption": "図1　光源、偏光板A・B・C、検出器の配置。下段は光の進行方向に見た各透過軸。",
+      "svg": "<svg viewBox=\"0 0 440 240\" role=\"img\" aria-label=\"同じ光路に順に置いた3枚の偏光板A、B、Cと検出器。AとCの透過軸は鉛直でBの角度は可変。\"><path d=\"M20 112H420\" stroke=\"#435462\" stroke-width=\"2\"/><g fill=\"#dcebf7\" stroke=\"#435462\" stroke-width=\"1.6\"><rect x=\"23\" y=\"48\" width=\"53\" height=\"64\"/><rect x=\"112\" y=\"26\" width=\"8\" height=\"86\"/><rect x=\"216\" y=\"26\" width=\"8\" height=\"86\"/><rect x=\"320\" y=\"26\" width=\"8\" height=\"86\"/><rect x=\"377\" y=\"48\" width=\"40\" height=\"64\"/></g><path d=\"M76 70H377m-14-5 10 5-10 5\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><g text-anchor=\"middle\"><text x=\"49\" y=\"42\">光源</text><text x=\"116\" y=\"20\">A</text><text x=\"220\" y=\"20\">B</text><text x=\"324\" y=\"20\">C</text><text x=\"397\" y=\"42\">検出器</text><text x=\"116\" y=\"135\">0°</text><text x=\"220\" y=\"135\">θ</text><text x=\"324\" y=\"135\">0°</text></g><g fill=\"#f0f4f7\" stroke=\"#435462\"><circle cx=\"116\" cy=\"183\" r=\"29\"/><circle cx=\"220\" cy=\"183\" r=\"29\"/><circle cx=\"324\" cy=\"183\" r=\"29\"/></g><g stroke=\"#195f99\" stroke-width=\"3\"><path d=\"M116 160V206M324 160V206\"/><path d=\"M220 154V212\" stroke=\"#777\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><path d=\"M204 167L236 199\" stroke=\"#a4521c\"/></g><path d=\"M220 170A13 13 0 0 1 229.2 173.8\" stroke=\"#a4521c\" fill=\"none\"/><text x=\"239\" y=\"169\">θ</text><text x=\"220\" y=\"232\" text-anchor=\"middle\">透過軸の向き（Bは回転可能）</text></svg>"
+    },
+    "questions": [
+      {
+        "id": 1,
+        "html": "\\(I_B,I_C\\) を \\(I_0,\\theta\\) で表せ。"
+      },
+      {
+        "id": 2,
+        "html": "横軸を \\(\\theta\\)（0°〜180°）、縦軸を \\(I_C\\)（W/m²）とするグラフの概形を描け。0°、45°、90°、135°、180°の値を示せ。"
+      },
+      {
+        "id": 3,
+        "html": "角度の目盛が隠れた状態で \\(I_C=10\\,\\mathrm{W/m^2}\\) を測定した。可能な \\(\\theta\\) をすべて求めよ。Bだけを時計回りに30°回すと \\(I_C=90\\,\\mathrm{W/m^2}\\) になった。最初の角度を確定せよ。"
+      },
+      {
+        "id": 4,
+        "html": "Bを最初の角度に戻し、反時計回りに75°回した。\\(I_B,I_C\\) を有効数字2桁で求めよ。"
+      }
+    ],
+    "solution": [
+      {
+        "id": 1,
+        "html": "<p>Aの後の光は鉛直方向の直線偏光なので、Bへの入射光の偏光方向とBの透過軸の角度差は \\(\\theta\\) である。与えられた関係を適用すると、</p>\\[I_B=I_0\\cos^2\\theta.\\]<p>Bを出た光はBの軸に沿って偏光する。したがってCでも同じ大きさの角度差が生じる。</p>\\[I_C=I_B\\cos^2\\theta=I_0\\cos^4\\theta.\\]<p>90°ではBの後の光がなくなり、Cの後も0となる。</p>"
+      },
+      {
+        "id": 2,
+        "html": "<p>\\(\\cos\\theta\\) は0°から90°で1から0へ減り、90°から180°で0から−1へ減る。その4乗は前半で減少し、後半で増加する。90°を中心として対称である。</p><table><thead><tr><th>角度 (°)</th><th>0</th><th>45</th><th>90</th><th>135</th><th>180</th></tr></thead><tbody><tr><th>強度 (W/m²)</th><td>160</td><td>40</td><td>0</td><td>40</td><td>160</td></tr></tbody></table><p>曲線は上の5点を滑らかに通る。180°は同じ透過軸に戻る端点として示した。</p>"
+      },
+      {
+        "id": 3,
+        "html": "<p>最初の測定を式に代入する。</p>\\[\\cos^4\\theta=\\frac{10}{160}=\\frac1{16},\\qquad \\cos^2\\theta=\\frac14.\\]\\[\\cos\\theta=\\pm\\frac12.\\]<p>指定範囲での候補は60°と120°である。Bを時計回りに30°回した場合を個別に検算する。</p>\\[\\begin{aligned}\\theta=60^\\circ:\\quad I_C(90^\\circ)&=0,\\\\ \\theta=120^\\circ:\\quad I_C(150^\\circ)&=160\\left(\\frac{\\sqrt3}{2}\\right)^4=90\\,\\mathrm{W/m^2}.\\end{aligned}\\]<p>実際の測定は90 W/m²だから、最初の角度は120°である。</p>"
+      },
+      {
+        "id": 4,
+        "html": "<p>反時計回りなので角度は120°−75°=45°となる。各板の直後の値を順に求める。</p>\\[\\begin{aligned}I_B&=160\\cos^245^\\circ=80\\,\\mathrm{W/m^2},\\\\ I_C&=80\\cos^245^\\circ=40\\,\\mathrm{W/m^2}.\\end{aligned}\\]<p>有効数字2桁では \\(8.0\\times10^1\\,\\mathrm{W/m^2}\\)、\\(4.0\\times10^1\\,\\mathrm{W/m^2}\\) である。</p>"
+      }
+    ],
+    "numericalResult": "最初の角度 \\(120^\\circ\\)、反時計回り75°回転後 \\(I_B=8.0\\times10^1\\,\\mathrm{W/m^2},\\ I_C=4.0\\times10^1\\,\\mathrm{W/m^2}\\)。",
+    "questionFormats": [
+      "numerical",
+      "graph"
+    ],
+    "formatEvidence": {
+      "numerical": [
+        3,
+        4
+      ],
+      "graph": [
+        2
+      ]
+    },
+    "animation": {
+      "kind": "polarizer-angle",
+      "afterQuestion": 2,
+      "params": {
+        "I0": 160,
+        "angle": 120
+      },
+      "caption": "図2　透過軸の向きとB・C通過後の光強度。曲線は検出器の強度、点は現在の角度。",
+      "learningGoal": "Bで偏光方向が変わり、Cで再び強度が減少すること、および同じ強度に対応する角度が複数あることを確認する。"
+    },
+    "column": {
+      "person": "おじさん",
+      "html": "<p>おじさんは角度目盛が読めない回転台の向きを、光の強さだけから決めたかったらしい。偏光の向きを検出する考え方は偏光計に通じる。例えば旋光性を持つ試料による偏光方向の変化を測定し、条件を校正して溶液の濃度を推定する方法がある。本問の回転偏光板は試料の旋光とは異なり、光を選択的に減衰させて偏光方向を変える。</p>"
+    },
+    "sources": [
+      {
+        "title": "OpenStax University Physics Volume 3 §1.7 Polarization",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization",
+        "scope": "マリュスの法則、旋光による濃度測定を照合（2026-12-29）。"
+      },
+      {
+        "title": "京都大学2023年前期物理第3問（第三者掲載）",
+        "url": "https://kgkrkgk.com/phys/kup23f.htm",
+        "scope": "偏光板を用いた入試誘導のテーマのみ参照。本文、数値、図、設問配列は利用しない。大学公式原典は未確認。"
+      }
+    ],
+    "rightsReview": "標準的な偏光の法則のみを用い、外側の軸が平行な配置、2回測定による角度の識別、数値、設問、図、解答は独自に設計。元問の多板極限・複屈折は扱わない。",
+    "verification": "高校範囲の自己試解と別計算による検算、モデルの単体試験とブラウザ操作試験を用意。人間の試解・独立担当レビューは未実施。"
   }
 ]
