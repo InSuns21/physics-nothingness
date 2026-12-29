@@ -862,5 +862,15 @@
       "EX-FORM-MAT"
     ],
     "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
+  },
+  {
+    "id": "REV-CI-SPEED",
+    "kind": "revision",
+    "title": "差分CI・ブラウザ環境・公開処理の高速化",
+    "asset": ".github/workflows/site.yml, scripts/select-browser-tests.mjs, tests/, docs/audits/REV-CI-SPEED.md",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "19世紀科学とAWS SAPのCIを参考に、JSON単位差分・影響ページ・安全な全体フォールバック・headless shell・定期全体検証・公開整合性を整備。"
   }
 ]
