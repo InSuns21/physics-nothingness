@@ -2,14 +2,16 @@ import {scope} from './ci-scope.mjs';
 import {test,expect} from '@playwright/test';
 
 const pages=['/','/problems/SHM-003.html','/formulas.html','/formulas-math.html'];
-for(const [width,height] of [[390,844],[767,1024],[768,1024],[810,1080],[1024,768],[1440,900]]){
-  test('shared responsive layout at '+width+'x'+height,async({page},info)=>{
+const viewports=[[390,844],[767,1024],[768,1024],[810,1080],[1024,768],[1440,900]];
+for(const url of pages){
+  test('shared responsive layout on '+url,async({page},info)=>{
     test.skip(!!scope,'shared layout unchanged; target pages checked separately');
     test.setTimeout(120000);
-    await page.setViewportSize({width,height});
-    for(const url of pages){
-      await page.goto(url);
-      await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
+    await page.setViewportSize({width:viewports[0][0],height:viewports[0][1]});
+    await page.goto(url);
+    await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
+    for(const [width,height] of viewports){
+      await page.setViewportSize({width,height});
       const sidebar=page.locator('.toc-wrap'),toc=sidebar.locator('details'),nav=toc.locator('nav'),main=page.locator('main');
       if(width>=768){
         await expect(toc).toHaveAttribute('open','');
