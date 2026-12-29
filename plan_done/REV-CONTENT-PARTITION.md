@@ -1,6 +1,7 @@
 # REV-CONTENT-PARTITION — 公式・問題の正本を分野別ファイルへ分割
 
-状態: 作業中
+状態: 完了（マージで確定）
+PR: #140（claim #138）
 担当: chatgpt-batch-20261229-200927-2
 着手: 2026-12-29T20:09:27+09:00
 共同移行: REV-FORMULA-INDEX / REV-CONTENT-PARTITION（同一実装PR、同一担当によるユーザー指定の一体作業。担当IDは計画別）
@@ -18,3 +19,6 @@
 - 2026-12-29時点で問題執筆claimが進行中（Q-MEC-010等）。着手前に最新mainの全claim、未マージPR、旧JSONへの書き込みを確認し、並行執筆が旧パスに依存している間は破壊的移行しない。既存PRを先に取り込み、最新mainを基準に一括移行する。必要なら移行PRと新規執筆のclaimを調整し、他担当のclaimを奪わない。
 - 旧JSONを自動的に分割して値の変更を避ける。旧データと集約後の各IDの深い同値、件数、参照整合、カードID、生成URL・アンカー、manifestを比較し、データ削除・重複なしを証明する。旧パスは全参照移行後に削除。
 - CIの単体・静的・差分スモーク、実ページ検証、追加問題/公式の変更例で動作を確認。規約更新後、移行のマージをもって完了。未確認事項を監査に記録。
+
+## 実装・検証結果
+監査: [docs/audits/REV-CONTENT-PARTITION.md](../docs/audits/REV-CONTENT-PARTITION.md)。実装head 27e6c131e3b516cb29141dc829f9b11ad33c1506 のSite quality・Plan ledger成功。最新headの必須CI成功後にマージし、完了を確定する。

@@ -297,6 +297,16 @@ test('@merge-smoke affected formula pages and one card per page',async({page})=>
       expect(requested.filter(u=>u.includes('/formula-details/')).length).toBe(1);
       await page.emulateMedia({media:'print'});await expect(page.locator('#'+f.id+' .formula-equation')).toBeVisible();await expect(toc).toBeHidden();await page.emulateMedia({media:'screen'});
       await page.reload();await expect(page.locator('#'+f.id+' .formula-equation mjx-container').first()).toBeVisible();
+      if(width===1440){
+        const second=formulas.find(x=>x.category===f.category&&x.id!==f.id);
+        if(second){
+          await toc.locator('a[href="#'+second.id+'"]').click();
+          await expect(page.locator('#'+second.id+' .formula-equation mjx-container').first()).toBeVisible();
+          await page.goBack();
+          expect(new URL(page.url()).hash).toBe('#'+f.id);
+          await expect(page.locator('#'+f.id+' .formula-equation mjx-container').first()).toBeVisible();
+        }
+      }
       await page.locator('[data-mode="cards"]').click();
       await expect(page.locator('#flashcards')).toBeVisible();
       await page.locator('[data-f-category]').selectOption(f.category);
