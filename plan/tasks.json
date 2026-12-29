@@ -90,7 +90,10 @@
       "Q-MEC-009",
       "Q-MEC-010",
       "REF-UTOKYO",
-      "Q-MEC-011"
+      "Q-MEC-011",
+      "Q-MEC-012",
+      "Q-MEC-013",
+      "REF-UTOKYO-OLDER"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -103,7 +106,8 @@
       "FORM-MEC",
       "Q-SHM-002",
       "REF-UTOKYO",
-      "Q-SHM-004"
+      "Q-SHM-004",
+      "REF-UTOKYO-OLDER"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -174,7 +178,8 @@
       "Q-EM-009",
       "Q-EM-010",
       "Q-EM-011",
-      "Q-EM-012"
+      "Q-EM-012",
+      "Q-EM-013"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -302,7 +307,8 @@
       "REV-E2E-SCOPE",
       "REF-MEDICAL",
       "REV-STANDARD-SOLUTIONS",
-      "REF-UTOKYO"
+      "REF-UTOKYO",
+      "REF-UTOKYO-OLDER"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -970,7 +976,8 @@
       "REF-CENTER",
       "REF-CHATGPT-MATH",
       "REF-MEDICAL",
-      "REF-UTOKYO"
+      "REF-UTOKYO",
+      "REF-UTOKYO-OLDER"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -1751,5 +1758,49 @@
       "REF-MEDICAL"
     ],
     "detail": "可視光が一部吸収・一部鏡面反射される板の力の2成分から光束と反射率を逆算、反対側の光で法線力だけ打ち消す。 原典の再現・翻案ではない。"
+  },
+  {
+    "id": "Q-MEC-012",
+    "kind": "problem",
+    "title": "回転台に置いた二つの物体が滑り出す速さを比べるおじさん",
+    "asset": "content/problems/mec/MEC-012.json, docs/audits/Q-MEC-012.md",
+    "dependencies": [
+      "FORM-MEC",
+      "REF-UTOKYO"
+    ],
+    "detail": "水平回転台の異なる半径で、半径方向・接線方向の加速度を合成し静止摩擦限界と逆問題を扱う。点状物体で転倒なし。独立作問。"
+  },
+  {
+    "id": "Q-MEC-013",
+    "kind": "problem",
+    "title": "二つの小球の間隔が変わる様子を記録するおばさん",
+    "asset": "content/problems/mec/MEC-013.json, docs/audits/Q-MEC-013.md",
+    "dependencies": [
+      "FORM-MEC",
+      "REF-UTOKYO"
+    ],
+    "detail": "一様加速度と距離依存の万有引力を相対加速度で識別し、二位置の初期加速度差から引力源の位置・質量を逆算。独立作問。"
+  },
+  {
+    "id": "Q-EM-013",
+    "kind": "problem",
+    "title": "導体棒を上下させて電圧と電流を記録するおじさん",
+    "asset": "content/problems/em/EM-013.json, docs/audits/Q-EM-013.md",
+    "dependencies": [
+      "FORM-EM",
+      "FORM-MEC",
+      "REF-UTOKYO"
+    ],
+    "detail": "鉛直レールの導体棒を使う二モードの力・起電力測定、電圧のゼロ点補正、磁場係数の消去と抵抗校正。キッブルばかり・現行SIとの接続はコラム。独立作問。"
+  },
+  {
+    "id": "REF-UTOKYO-OLDER",
+    "kind": "research",
+    "title": "東京大学物理過去問の追加調査（1997〜2021年度と直近の補完）",
+    "asset": "docs/audits/REF-UTOKYO-OLDER.md、独自作問候補・採用子計画",
+    "dependencies": [
+      "REF-UTOKYO"
+    ],
+    "detail": "1997〜2021年度の25年を力学優先で調査し、2022〜2023年度の原典取得と2024〜2026年度の部分確認大問を補完する。取得不能を明記し、独立候補を追加する。"
   }
 ]
