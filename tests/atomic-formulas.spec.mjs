@@ -7,8 +7,10 @@ test('atomic reference, actual equations, figures, cards and print',async({page}
   test.setTimeout(120000);
   for(const width of [1280,768,390]){
     await page.setViewportSize({width,height:844});
-    await page.goto('/formulas.html');
-    await page.getByRole('link',{name:'原子物理の公式集（独立ページ）'}).click();
+    if(width===1280){
+      await page.goto('/formulas.html');
+      await page.getByRole('link',{name:'原子物理の公式集（独立ページ）'}).click();
+    }else await page.goto('/formulas-atm.html');
     await expect(page.getByRole('heading',{name:'原子物理の公式集',exact:true})).toBeVisible();
     await expect(page.locator('.formula')).toHaveCount(formulas.length);
     await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
@@ -22,7 +24,7 @@ test('atomic reference, actual equations, figures, cards and print',async({page}
       await expect(a.locator('.formula-symbols tbody tr')).toHaveCount(f.units.length);
       for(let i=0;i<(f.figures||[]).length;i++){
         const fig=a.locator('[data-teaching-figure]').nth(i);await expect(fig).toBeVisible();
-        if(width!==768)await fig.screenshot({path:info.outputPath(f.id+'-'+i+'-'+width+'.png')});
+        // Per-formula screenshots are produced by target-pages.spec on the canonical page.
       }
     }
     const peakGaps=await page.locator('#ATM-XRAY-01 [data-teaching-figure] svg').evaluate(svg=>{
@@ -36,18 +38,15 @@ test('atomic reference, actual equations, figures, cards and print',async({page}
     await page.locator('[data-mode="cards"]').click();
     await expect(page.locator('[data-f-answer]')).toBeEmpty();
     await page.locator('[data-f-category]').selectOption('ATM');
-    const deck=formulas.flatMap(f=>f.cards);
-    for(const [index,c] of deck.entries()){
-        const target=!scope||wantsFormula(formulas.find(f=>f.cards.includes(c)).id);
-        if(target){
-        await expect(page.locator('[data-f-question]')).toContainText(c.prompt);
-        await page.locator('[data-f-reveal]').click();
-        await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
-        await expect(page.locator('mjx-merror')).toHaveCount(0);
-        }
-        if(index<deck.length-1)await page.locator('[data-f-next]').click();
-        else await expect(page.locator('[data-f-next]')).toBeDisabled();
-    }
+    // All cards are exercised once in target-pages.spec; retain a real
+    // responsive card interaction in this domain-specific geometry test.
+    const first=formulas[0],card=first.cards[0];
+    await expect(page.locator('[data-f-link]')).toHaveAttribute('href','#'+first.id);
+    await expect(page.locator('[data-f-question]')).toHaveText(card.prompt);
+    await page.locator('[data-f-reveal]').click();
+    await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
+    await expect(page.locator('mjx-merror')).toHaveCount(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     await page.emulateMedia({media:'print'});
     await expect(page.locator('#flashcards')).not.toBeVisible();
     await expect(page.locator('#formula-reference')).toBeVisible();
