@@ -262,7 +262,8 @@
       "MEC-010",
       "THM-002",
       "MEC-012",
-      "MEC-004"
+      "MEC-004",
+      "EM-013"
     ],
     "cards": [
       {
@@ -747,7 +748,9 @@
     "derivation": "重力がする仕事は位置エネルギーの減少に等しくなります。ばねも力と変位のグラフの三角形の面積より、自然長からの変位に対応する位置エネルギーは\n\\[U_s=\\frac12kx^2\\]\nとなります。",
     "example": "質量1 kgの物体を高さ2 mで静かに放すと、重力加速度10 m/s²、空気抵抗なしとして地面直前では\n\\[\\tfrac12\\times1\\times v^2=1\\times10\\times2\\]\n\\[v=\\sqrt{40}\\simeq6.3\\,\\mathrm{m/s}\\]",
     "misuse": "摩擦が仕事をする場合、力学的エネルギーだけが保存するとは限りません。",
-    "relatedProblemIds": ["MEC-004"],
+    "relatedProblemIds": [
+      "MEC-004"
+    ],
     "cards": [
       {
         "type": "equation",
