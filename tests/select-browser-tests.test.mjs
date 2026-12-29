@@ -47,3 +47,16 @@ test('reciprocal link addition to a formula shared by 100 problems stays local',
   const s=select({paths:['content/problems.json','content/formulas.json'],oldProblems:p,newProblems:[...p,added],oldFormulas:oldF,newFormulas:f});
   assert.equal(s.mode,'selected');assert.deepEqual(s.problems,['MEC-100','MEC-101']);assert.deepEqual(s.formulas,['MEC-X']);
 });
+
+test('content-only unit tests do not expand formula data diff to full',()=>{
+  const f=structuredClone(formulas);f[1].meaning='revised';
+  const expected={mode:'selected',reason:'ID-level data diff',problems:[],formulas:['ATM-X'],categories:['ATM'],listings:['index.html']};
+  for(const path of ['tests/thermal-formulas.test.mjs','tests/atomic-formulas.test.mjs']){
+    assert.deepEqual(select({paths:['content/formulas.json',path,'plan_progress/X.md'],newFormulas:f}),expected);
+    assert.equal(select({paths:[path]}).mode,'none');
+    assert.equal(select({paths:['content/formulas.json',path,'tests/atomic-formulas.spec.mjs'],newFormulas:f}).mode,'full');
+  }
+  for(const path of ['tests/select-browser-tests.test.mjs','tests/unknown-formulas.test.mjs','tests/ci-scope.mjs','scripts/select-browser-tests.mjs','src/render.mjs']){
+    assert.equal(select({paths:['content/formulas.json',path],newFormulas:f}).mode,'full');
+  }
+});
