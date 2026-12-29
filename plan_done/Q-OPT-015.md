@@ -1,6 +1,6 @@
 # Q-OPT-015 — 細長い隙間を狭めて暗い線の間隔を測るおばさん
 
-状態: 作業中
+状態: 完了（マージで確定）
 担当: chatgpt-opt015-20261230T005830JST
 着手: 2026-12-30T00:58:30+09:00
 成果物パス: content/problems/opt/OPT-015.json、単スリット回折モデル・プレイヤー・検証、docs/audits/Q-OPT-015.md
@@ -24,3 +24,10 @@ OPT-010の回折格子の主極大、OPT-011の有限個スリットの干渉と
 ## 完了条件
 
 AGENTS.md、DESIGN.md、関連promptに従い、全小問の高校範囲試解、独立検算、外部標準資料・権利の直接確認、既存題との重複、数式・図・アニメーション・表示・CI・PRマージを確認する。大学初年級の導出は任意の発展に分離し、未確認事項は監査に記録する。
+
+## 完了記録
+
+- 実装PR: #249（claim #246）
+- 成果物: `content/problems/opt/OPT-015.json`、`src/physics/single-slit.mjs`、`src/web/single-slit-player.mjs`、`tests/single-slit.test.mjs`、`docs/audits/Q-OPT-015.md`。
+- 文字式優先、全小問の高校範囲自己試解、独立式と離散振幅和による検算、大学入門、差分ブラウザ検査を追加。
+- 実装PRのCI成功をマージ条件とする。独立した人間の試解、実画面の目視、本番確認、日次全E2Eは未実施。
