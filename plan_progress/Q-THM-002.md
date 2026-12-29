@@ -1,6 +1,9 @@
 # Q-THM-002 — 二つの気体でばね付きピストンを動かすおじさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-q-thm-002-20261229-203959
+着手: 2026-12-29T20:57:47+09:00
+成果物: content/problems/thm/THM-002.json, src/physics/two-gas-piston.mjs, src/web/two-gas-piston-player.mjs, tests/two-gas-piston.test.mjs, docs/audits/Q-THM-002.md
 
 ## 設計
 水平シリンダーをばね付き可動ピストンで二室に分ける。片側を準静的に加熱し、他側を熱浴で等温に保つ。左右の圧力・ばね力・状態方程式から変位と仕事・熱を求める。ストッパーに達すると定積過程に変わる。仕事の積分は高校数学で扱える設定にする。

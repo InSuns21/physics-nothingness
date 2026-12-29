@@ -515,7 +515,7 @@
     "id": "Q-THM-002",
     "kind": "problem",
     "title": "二つの気体でばね付きピストンを動かすおじさん",
-    "asset": "問題 THM-002（具体パスはclaim時に確定）",
+    "asset": "content/problems/thm/THM-002.json, src/physics/two-gas-piston.mjs, src/web/two-gas-piston-player.mjs, tests/two-gas-piston.test.mjs, docs/audits/Q-THM-002.md",
     "dependencies": [
       "FORM-THM",
       "FORM-MEC"
