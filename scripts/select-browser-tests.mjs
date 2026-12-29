@@ -1,11 +1,15 @@
 import {execFileSync} from 'node:child_process';
-import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,appendFileSync,existsSync} from 'node:fs';
 import {isDeepStrictEqual} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 
 const dataPaths=['content/problems.json','content/formulas.json'];
 const docsOnly=p=>/^(?:plan(?:_progress|_done)?\/|docs\/|drafts\/|prompts\/)/.test(p)||/^(?:AGENTS|DESIGN|PLAN|README)\.md$/.test(p);
+// These files contain content-only Node tests, not browser fixtures or site code.
+// New names must be explicitly reviewed here. npm test runs every *.test.mjs regardless of scope.
+const contentUnitOnly=p=>['tests/thermal-formulas.test.mjs','tests/atomic-formulas.test.mjs'].includes(p);
+const browserNeutral=p=>docsOnly(p)||contentUnitOnly(p);
 const full=reason=>({mode:'full',reason,problems:[],formulas:[],categories:[],listings:[]});
 const none=reason=>({...full(reason),mode:'none'});
 function index(rows){
@@ -32,8 +36,8 @@ function nav(rows){
 export function selectScope({paths,oldProblems,newProblems,oldFormulas,newFormulas,force=false}){
   if(force)return full('manual or scheduled / no verified base');
   if(!Array.isArray(paths))return full('unknown diff');
-  if(paths.every(docsOnly))return none('documentation only');
-  if(paths.some(p=>!docsOnly(p)&&!dataPaths.includes(p)))return full('shared or unknown path');
+  if(paths.every(browserNeutral))return none(paths.some(contentUnitOnly)?'documentation / content unit tests only':'documentation only');
+  if(paths.some(p=>!browserNeutral(p)&&!dataPaths.includes(p)))return full('shared or unknown path');
   try{
     const p=index(newProblems),f=index(newFormulas),oldP=index(oldProblems),oldF=index(oldFormulas);
     const ps=changed(oldProblems,newProblems),fs=changed(oldFormulas,newFormulas);
@@ -79,8 +83,9 @@ export function fromGit(base){
   try{
     git(['merge-base','--is-ancestor',base,'HEAD']);
     const paths=git(['diff','--name-only','--no-renames','-z',base,'HEAD']).split('\0').filter(Boolean);
-    if(paths.every(docsOnly))return none('documentation only');
-    if(paths.some(p=>!docsOnly(p)&&!dataPaths.includes(p)))return full('shared or unknown path');
+    if(paths.some(p=>contentUnitOnly(p)&&!existsSync(p)))return full('deleted content unit test');
+    if(paths.every(browserNeutral))return none(paths.some(contentUnitOnly)?'documentation / content unit tests only':'documentation only');
+    if(paths.some(p=>!browserNeutral(p)&&!dataPaths.includes(p)))return full('shared or unknown path');
     const old=dataPaths.map(path=>JSON.parse(git(['show',base+':'+path])));
     const now=dataPaths.map(path=>JSON.parse(readFileSync(path,'utf8')));
     return selectScope({paths,oldProblems:old[0],oldFormulas:old[1],newProblems:now[0],newFormulas:now[1]});
