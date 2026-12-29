@@ -92,6 +92,8 @@ if(scope?.problems?.includes('MEC-005')&&coneTarget&&!problemTargets.includes(co
 const sectorTarget=problems.find(p=>p.id==='EM-006');
 if(scope?.problems?.includes('EM-006')&&sectorTarget&&!problemTargets.includes(sectorTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(sectorTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
+const steppedTarget=problems.find(p=>p.id==='SHM-004');
+if(scope?.problems?.includes('SHM-004')&&steppedTarget&&!problemTargets.includes(steppedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(steppedTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
@@ -176,6 +178,22 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='SHM-004'){
+      const player=page.locator('[data-animation-kind="stepped-float"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('x = 0.100 m');
+        const initial=await player.locator('[data-float-body]').getAttribute('d');
+        await slider.fill('0.5');await expect(out).not.toContainText('t = 0.000 s');
+        expect(await player.locator('[data-float-body]').getAttribute('d')).not.toBe(initial);
+        const rects=await player.evaluate(el=>['[data-float-motion]','.controls','[data-float-graph]'].map(s=>{const r=el.querySelector(s).getBoundingClientRect();return {top:r.top,bottom:r.bottom};}));
+        expect(rects[0].bottom).toBeLessThanOrEqual(rects[1].top+1);
+        expect(rects[1].bottom).toBeLessThanOrEqual(rects[2].top+1);
+        await player.screenshot({path:info.outputPath('stepped-float-'+width+'.png')});
+      }
+      await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+      await page.emulateMedia({media:'print'});await expect(player.locator('.controls')).toBeHidden();await expect(player.locator('[data-float-body]')).toBeVisible();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='EM-012'){
       const player=page.locator('[data-animation-kind="rlc-half-power"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,768,390]){
