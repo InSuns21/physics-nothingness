@@ -31,6 +31,21 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   await page.goto('/');await expect(page.locator('main h1')).toBeVisible();
   await expect(page.locator('header').getByRole('link',{name:'公式集'})).toHaveAttribute('href','formulas.html');
   await page.setViewportSize({width:390,height:844});await ready(page);
+  await page.goto('/problems/THM-001.html');
+  await page.locator('.crumb').getByRole('link',{name:'熱力学'}).click();
+  await expect(page).toHaveURL(/\/categories\/thm\.html$/);
+  await expect(page.locator('[data-category-filter]')).toHaveValue('THM');
+  await page.locator('[data-category-filter]').selectOption('SHM');
+  await expect(page).toHaveURL(/\/categories\/shm\.html$/);
+  await expect(page.locator('[data-id="SHM-003"]')).toBeVisible();
+  await page.locator('[data-category-filter]').selectOption('MIX');
+  await expect(page).toHaveURL(/\/categories\/mix\.html$/);
+  await page.locator('[data-category-filter]').selectOption('');
+  await expect(page).toHaveURL(/\/problems\.html$/);
+  await page.locator('[data-category-filter]').selectOption('THM');
+  await expect(page).toHaveURL(/\/problems\.html$/);
+  await expect(page.locator('[data-id="THM-001"]')).toBeVisible();
+  await expect(page.locator('[data-id="SHM-003"]')).toBeHidden();
 });
 test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
   test.setTimeout(90000);
