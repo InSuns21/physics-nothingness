@@ -98,3 +98,17 @@ test('mobile cards and all-answer controls',async({page},info)=>{
   await page.locator('[data-f-review]').click();
   await page.locator('[data-f-link]').click();await expect(page.locator('#formula-reference')).toBeVisible();
 });
+
+test('math subject page and advanced cards',async({page},info)=>{
+  await page.setViewportSize({width:390,height:844});await page.goto('/formulas.html');
+  await page.getByRole('link',{name:'数学・近似の公式集（独立ページ）'}).click();
+  await expect(page.getByRole('heading',{name:'数学・近似の公式集'})).toBeVisible();
+  await expect(page.locator('.formula')).toHaveCount(14);
+  await expect(page.locator('.formula mjx-container').first()).toBeVisible();
+  await page.evaluate(async()=>{await window.MathJax.startup.promise;});
+  await expect(page.locator('mjx-merror')).toHaveCount(0);
+  await page.locator('[data-mode="cards"]').click();await page.locator('[data-f-level]').selectOption('advanced');
+  await page.locator('[data-f-reveal]').click();await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
+  await expect(page.locator('mjx-merror')).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('math-mobile-card.png'),fullPage:true});
+});

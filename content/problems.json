@@ -19,7 +19,9 @@
       "MEC-HOOKE-01",
       "SHM-PERIOD-01",
       "SHM-TIME-01",
-      "SHM-ENERGY-01"
+      "SHM-ENERGY-01",
+      "MATH-DIFF-01",
+      "MATH-GRAPH-01"
     ],
     "prerequisites": [
       "フックの法則",
