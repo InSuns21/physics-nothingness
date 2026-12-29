@@ -294,7 +294,8 @@
       "REV-CONTACT",
       "REV-FORMULA-HIGH-SCHOOL",
       "REV-E2E-SCOPE",
-      "REF-MEDICAL"
+      "REF-MEDICAL",
+      "REV-STANDARD-SOLUTIONS"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -1679,5 +1680,15 @@
       "FORM-WAV"
     ],
     "detail": "同位相・同振幅の少数スリットの振幅を三角関数の加法定理で合成し、塞ぐ場所による極大・極小と強度を比較する。強度と振幅の二乗関係を与え、格子の主極大位置だけを問うOPT-010とは区別。"
+  },
+  {
+    "id": "REV-STANDARD-SOLUTIONS",
+    "kind": "revision",
+    "title": "通常問題の高校物理標準解法・微積分必要性の横断監査と改訂",
+    "asset": "content/problems/, docs/audits/REV-STANDARD-SOLUTIONS.md, 必要な問題別テスト",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "新規作問より優先して通常編と番外編の高校段階を小問単位で再試解。ATM-001、EM-004、EM-007、THM-001、THM-002、OPT-004、OPT-005を優先。不要な微積分・非標準時間関数を除き、本質的な使用は根拠を記録。改訂・検算・表示・CI・マージまで。"
   }
 ]
