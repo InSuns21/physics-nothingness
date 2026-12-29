@@ -293,7 +293,7 @@
     "id": "Q-MEC-001",
     "kind": "problem",
     "title": "液体を替えて台車を坂の上へ動かすおじさん",
-    "asset": "問題 MEC-001（具体パスはclaim時に確定）",
+    "asset": "content/problems.json (MEC-001), src/physics/immersed-cart.mjs, src/web/immersed-cart-player.mjs, tests/immersed-cart.test.mjs, docs/audits/Q-MEC-001.md",
     "dependencies": [
       "FORM-MEC"
     ],

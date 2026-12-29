@@ -1,6 +1,9 @@
 # Q-MEC-001 — 液体を替えて台車を坂の上へ動かすおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-mec001-20261229T191528JST
+着手: 2026-12-29T19:15:28+09:00
+成果物: content/problems.json (MEC-001), src/physics/immersed-cart.mjs, src/web/immersed-cart-player.mjs, tests/immersed-cart.test.mjs, docs/audits/Q-MEC-001.md
 
 問題ID: MEC-001 / 主分野: MEC
 
