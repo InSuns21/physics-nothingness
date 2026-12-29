@@ -184,3 +184,30 @@ test('instructional figures are present, bounded and printable on desktop and mo
   }
   await page.goto('/formulas-math.html');await expect(page.locator('#MATH-VEC-01 [data-teaching-figure]')).toHaveCount(2);
 });
+
+test('introduction is separate from study pages and accessible at both viewport sizes',async({page},info)=>{
+  const copy='問題としては虚無。物理としては本気。';
+  const files=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html')&&!f.startsWith('assets/'));
+  for(const file of files){
+    const html=readFileSync(join('dist',file),'utf8');
+    expect(html.split(copy).length-1,file).toBe(file==='about.html'?1:0);
+  }
+  for(const width of [1280,390]){
+    await page.setViewportSize({width,height:844});
+    for(const url of ['/','/problems.html','/formulas.html','/formulas-math.html','/extra.html','/categories/shm.html',problem]){
+      await page.goto(url);
+      const nav=page.getByRole('navigation',{name:'共通ナビ'});
+      const link=nav.getByRole('link',{name:'はじめに',exact:true});
+      await expect(link).toBeVisible();
+      await expect(page.getByText(copy,{exact:true})).toHaveCount(0);
+      const bounds=await nav.evaluate(el=>Array.from(el.querySelectorAll('a'),a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1;}));
+      expect(bounds.every(Boolean)).toBe(true);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      await link.click();
+      await expect(page).toHaveURL(/\/about\.html$/);
+      await expect(page.getByRole('heading',{name:'はじめに',exact:true})).toBeVisible();
+      await expect(page.getByText(copy,{exact:true})).toBeVisible();
+    }
+    await page.screenshot({path:info.outputPath('about-'+width+'.png'),fullPage:true});
+  }
+});

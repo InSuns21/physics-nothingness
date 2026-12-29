@@ -3,7 +3,7 @@ import {fileURLToPath} from 'node:url';
 import {join,dirname} from 'node:path';
 import {createRequire} from 'node:module';
 import {validate,categories,formatStats} from '../src/schema.mjs';
-import {renderProblem,renderListing,renderFormulaPage,renderHome} from '../src/render.mjs';
+import {renderProblem,renderListing,renderFormulaPage,renderHome,renderAbout} from '../src/render.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),out=join(root,'dist');
 const problems=JSON.parse(readFileSync(join(root,'content/problems.json'),'utf8')),formulas=JSON.parse(readFileSync(join(root,'content/formulas.json'),'utf8'));
 validate(problems,formulas);
@@ -11,7 +11,7 @@ const formal=problems.filter(p=>p.status==='formal').sort((a,b)=>a.id.localeComp
 const require=createRequire(import.meta.url),mathjax=dirname(require.resolve('mathjax-full/package.json'));
 rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
 function write(path,content){const dst=join(out,path);mkdirSync(dirname(dst),{recursive:true});writeFileSync(dst,content);}
-write('index.html',renderHome(formal,formulas));write('problems.html',renderListing(formal));
+write('index.html',renderHome(formal,formulas));write('about.html',renderAbout());write('problems.html',renderListing(formal));
 write('extra.html',renderListing(formal,{extra:true}));write('formulas.html',renderFormulaPage(formulas));
 if(formulas.some(f=>f.category==='MATH'))write('formulas-math.html',renderFormulaPage(formulas.filter(f=>f.category==='MATH'),{title:'数学・近似の公式集',mathPage:true}));
 for(const id of Object.keys(categories))write('categories/'+id.toLowerCase()+'.html',renderListing(formal,{base:'../',category:id}));
