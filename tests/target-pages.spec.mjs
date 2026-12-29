@@ -131,3 +131,16 @@ test('affected catalog and search smoke',async({page})=>{
     }
   }
 });
+
+test('MEC-009 sliding model controls and fixed contact',async({page})=>{
+  await page.goto('/problems/MEC-009.html');
+  await page.locator('[data-open-answers]').click();
+  const player=page.locator('[data-animation-kind="sliding-load"]'),slider=player.locator('[data-time]');
+  for(const width of [1280,390]){
+    await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();
+    await slider.fill('1');
+    await expect(player.locator('[data-state]')).toContainText('相対変位 = 3.00 m / 内部エネルギー増加 = 12.00 J');
+    await slider.fill('2');await expect(player.locator('[data-state]')).toContainText('荷物 v = 2.00 m/s / 台車 v = 2.00 m/s');
+    await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+  }
+});
