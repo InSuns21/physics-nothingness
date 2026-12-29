@@ -1,4 +1,5 @@
 import {attachReversalPlayer} from './reversal-player.mjs';
+import {attachContactPlayer} from './resistor-contacts-player.mjs';
 import {attachImagingPlayer} from './imaging-player.mjs';
 import {attachDiskPlayer} from './disk-player.mjs';
 import {attachDiffractionPlayer} from './diffraction-player.mjs';
@@ -79,6 +80,7 @@ for(const form of qa(document,'[data-problem-filter]')){
   category.disabled=false;
 }
 
+for(const root of qa(document,'[data-animation-kind="resistor-contacts"]'))players.push(attachContactPlayer(root));
 for(const root of qa(document,'[data-animation-kind="immersed-cart"]'))players.push(attachCartPlayer(root));
 for(const root of qa(document,'[data-animation-kind="vapor-transfer"]'))players.push(attachVaporPlayer(root));
 for(const root of qa(document,'[data-animation-kind="reflection-beat"]'))players.push(attachBeatPlayer(root));
@@ -89,7 +91,7 @@ for(const root of qa(document,'[data-animation-kind="layered-refraction"]'))play
 for(const root of qa(document,'[data-animation-kind="electron-diffraction"]'))players.push(attachDiffractionPlayer(root));
 for(const root of qa(document,'[data-animation-kind="fringe-imaging"]'))players.push(attachImagingPlayer(root));
 for(const root of qa(document,'[data-animation-kind="electric-reversal"]'))players.push(attachReversalPlayer(root));
-for(const root of qa(document,'[data-animation]:not([data-animation-kind="fringe-imaging"]):not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"]):not([data-animation-kind="electric-reversal"])')){
+for(const root of qa(document,'[data-animation]:not([data-animation-kind="fringe-imaging"]):not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"]):not([data-animation-kind="resistor-contacts"]):not([data-animation-kind="electric-reversal"])')){
   const initial=fromMeasurements(JSON.parse(root.dataset.animation));
   let p=initial,t=0,playing=false,prev=null,raf=0;
   const slider=q(root,'[data-time]'),button=q(root,'[data-play]');

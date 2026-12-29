@@ -1,4 +1,5 @@
 import {reversalParams} from '../src/physics/electric-reversal.mjs';
+import {contactParams} from '../src/physics/resistor-contacts.mjs';
 import {diskParams} from '../src/physics/disk-balance.mjs';
 import {diffractionParams} from '../src/physics/electron-diffraction.mjs';
 import {slidingParams} from '../src/physics/sliding-load.mjs';
@@ -21,6 +22,7 @@ for(const p of problems)if(p.animation.kind==='settling-drag')settlingParams(p.a
 for(const p of problems)if(p.animation.kind==='sliding-load')slidingParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='immersed-cart')cartParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='disk-balance')diskParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='resistor-contacts')contactParams(p.animation.params);
 console.log('PASS: problem/formula schema and reciprocal links');
 console.log(JSON.stringify(formatStats(problems),null,2));
 
