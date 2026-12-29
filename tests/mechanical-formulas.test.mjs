@@ -1,10 +1,10 @@
+import {loadFormulas,loadProblems} from '../src/content.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {validate} from '../src/schema.mjs';
 import {renderFormulaPage} from '../src/render.mjs';
-const formulas=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url),'utf8'));
-const problems=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url),'utf8'));
+const formulas=loadFormulas();
+const problems=loadProblems();
 const ids=[
   "MEC-RELATIVE-01",
   "MEC-ACCEL-01",

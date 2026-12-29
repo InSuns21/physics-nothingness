@@ -1,6 +1,6 @@
+import {loadFormulas} from '../src/content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 const near=(a,b,tol=.003)=>assert.ok(Math.abs(a-b)<=Math.abs(b)*tol+1e-40, a+' != '+b);
 test('atomic formulas numerical checks',()=>{
   const h=6.63e-34,c=3e8,e=1.60e-19,m=9.11e-31;
@@ -15,7 +15,7 @@ test('atomic formulas numerical checks',()=>{
   near(2e-30*c*c,1.8e-13);
 });
 test('atomic scope, ids, cards and diagrams',()=>{
-  const f=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url),'utf8')).filter(x=>x.category==='ATM');
+  const f=loadFormulas().filter(x=>x.category==='ATM');
   assert.deepEqual(f.map(x=>x.id),['PHOTON','ACCEL','PHOTO','DEBROGLIE','LEVEL','XRAY','BRAGG','COMPTON','DECAY','BINDING','REACTION'].map(x=>'ATM-'+x+'-01'));
   assert.equal(f.reduce((n,x)=>n+x.cards.length,0),22);
   assert.equal(f.reduce((n,x)=>n+(x.figures?.length||0),0),6);

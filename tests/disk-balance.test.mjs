@@ -1,8 +1,8 @@
+import {loadProblems} from '../src/content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {diskParams,diskState,diskGraphic} from '../src/physics/disk-balance.mjs';
-const data=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url)));
+const data=loadProblems();
 const p=diskParams(data.find(x=>x.id==='MEC-006').animation.params);
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10,a+' != '+b);
 test('disk mass moments, permitted interval and support',()=>{

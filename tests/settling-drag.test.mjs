@@ -1,8 +1,8 @@
+import {loadProblems} from '../src/content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {settlingParams,settlingState,settlingGraphic} from '../src/physics/settling-drag.mjs';
-const problem=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url))).find(p=>p.id==='MEC-010');
+const problem=loadProblems().find(p=>p.id==='MEC-010');
 const p=settlingParams(problem.animation.params),near=(a,b,tol=1e-10)=>assert.ok(Math.abs(a-b)<=tol,a+' != '+b);
 test('settling: independent force balance, terminal speeds and inverse measurement',()=>{
   for(const [i,m] of p.masses.entries()){const s=settlingState(p,m,0);near(s.buoyancy,0.1);near(s.weight,m*10);near(s.v,0);near(s.x,0);near(s.terminal,[0.2,0.4,0.6][i]);near(s.a0,[.04/.014,.16/.026,.36/.046][i]);}

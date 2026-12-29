@@ -1,8 +1,8 @@
+import {loadProblems} from '../src/content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {reversalParams,reversalTrial,reversalState,reversalGraphic} from '../src/physics/electric-reversal.mjs';
-const problem=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url))).find(p=>p.id==='EM-003');
+const problem=loadProblems().find(p=>p.id==='EM-003');
 const p=reversalParams(problem.animation.params),near=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<=tol,a+' != '+b);
 test('reversal: inverse measurement, turning position, return and work',()=>{
   near(2*.04/20e-6,p.initialSpeed);near(p.initialSpeed/(200*20e-6),p.ratio);near(p.initialSpeed/(200*10e-6+100*20e-6),p.ratio);

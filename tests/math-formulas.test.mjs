@@ -1,6 +1,6 @@
+import {loadFormulas} from '../src/content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 const near=(a,b,e=1e-10)=>assert.ok(Math.abs(a-b)<e, a+' != '+b);
 test('FORM-MATH independent numerical checks',()=>{
   near(3*2+4*0,6);
@@ -19,7 +19,7 @@ test('FORM-MATH independent numerical checks',()=>{
   near(2*3-1*2,4);near(2*3+1*2,8);
 });
 test('FORM-MATH coverage and scope',()=>{
-  const f=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url),'utf8')).filter(x=>x.category==='MATH');
+  const f=loadFormulas().filter(x=>x.category==='MATH');
   assert.equal(f.length,14);assert.equal(f.reduce((n,x)=>n+x.cards.length,0),28);
   for(const id of ['ODE','TAYLOR','PARTIAL','TOTAL','ERR'])assert.equal(f.find(x=>x.id==='MATH-'+id+'-01').level,'advanced');
 });

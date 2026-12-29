@@ -1,8 +1,8 @@
+import {loadProblems} from '../src/content.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {thermalParams,thermalState,thermalGeometry,thermalSvg} from '../src/physics/thermal-compression.mjs';
-const problem=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url))).find(p=>p.id==='THM-001');
+const problem=loadProblems().find(p=>p.id==='THM-001');
 const p=problem.animation.params;
 const near=(a,b,tol=1e-8)=>assert.ok(Math.abs(a-b)<=tol,a+' != '+b);
 test('THM-001 inverse model, exact endpoints and work',()=>{

@@ -1,8 +1,8 @@
+import {loadProblems} from '../src/content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {cartParams,cartAcceleration,cartEnd,cartState,cartGeometry,cartGraphic} from '../src/physics/immersed-cart.mjs';
-const data=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url)));
+const data=loadProblems();
 const p=cartParams(data.find(x=>x.id==='MEC-001').animation.params);
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' != '+b);
 test('calibration, unknown density, neutral acceleration and stopping',()=>{
