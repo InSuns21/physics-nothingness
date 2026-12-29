@@ -19,3 +19,16 @@ test('EM-002: heat independently from the integral of RI² and power balance',()
   for(let i=0;i<=100;i++){const s=chargeState(p,p.end*i/100);near(s.W,s.U+s.H1+s.H2);assert.ok(s.U>=0&&s.H1>=0&&s.H2>=0);if(s.charging)near(s.F*p.v,p.E*s.I);}
   assert.throws(()=>chargeParams({...p,R:0}));assert.throws(()=>chargeState(p,-1));assert.throws(()=>chargeState(p,p.end+1));assert.match(chargeGraphic(p,0),/data-em002-rod/);assert.doesNotMatch(chargeGraphic(p,p.T),/data-em002-rod/);
 });
+
+test('EM-002: ordinary questions and solutions use charge states, not RC time laws',()=>{
+  const problem=loadProblems().find(x=>x.id==='EM-002');
+  const ordinary=[problem.problem,...problem.questions.map(q=>q.html),...problem.solution.map(q=>q.html)].join('\n');
+  assert.doesNotMatch(ordinary,/\\frac\{dq\}|\\int|e\^\{|\\log|時定数|微分方程式/);
+  assert.ok(!problem.tags.includes('微積分'));
+  assert.match(problem.solution[0].html,/\\mathcal E=RI\+\\frac\{q\}\{C\}/);
+  assert.match(problem.solution[1].html,/\\bar I=\\frac\{q_1\}\{T\}/);
+  assert.match(problem.solution[1].html,/W=\\mathcal E q_1/);
+  const atSwitch=chargeState(p,p.T);
+  near(p.B*p.length*(p.E-atSwitch.q/p.C)/p.R,.032);
+  near(atSwitch.W,p.E*atSwitch.q);
+});
