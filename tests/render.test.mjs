@@ -1,21 +1,21 @@
+import {loadProblems,loadFormulas} from '../src/content.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {validate,formatStats,categories} from '../src/schema.mjs';
 import {renderProblem,renderListing,renderFormulaPage,renderHome,renderAbout} from '../src/render.mjs';
-const problems=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url)));
-const formulas=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url)));
+const problems=loadProblems();
+const formulas=loadFormulas();
 test('schema and format accounting',()=>{
   validate(problems,formulas);
   const p=problems[0];
   const s=formatStats([...problems,{...p,status:'fixture'},{...p,track:'extra'}]);
   assert.equal(s.total,problems.filter(p=>p.track==='normal'&&p.status==='formal').length);
   for(const kind of p.questionFormats)assert.ok(s[kind].count>=1);
-  const bad=structuredClone(problems);bad[0].formatEvidence.numerical=[999];assert.throws(()=>validate(bad,formulas));
+  const bad=structuredClone(problems);bad.find(p=>p.id==='SHM-003').formatEvidence.numerical=[999];assert.throws(()=>validate(bad,formulas));
   const bad2=structuredClone(problems);bad2[0].formulaIds.push('MISSING');assert.throws(()=>validate(bad2,formulas));
 });
 test('stable anchors and optional lecture',()=>{
-  const p=problems[0],html=renderProblem(p,problems,formulas);
+  const p=problems.find(p=>p.id==='SHM-003'),html=renderProblem(p,problems,formulas);
   for(const question of p.questions){
     assert.ok(html.includes('id="q-'+question.id+'"'));assert.ok(html.includes('id="answer-'+question.id+'"'));
     assert.ok(html.includes('href="#answer-'+question.id+'"'));

@@ -1,3 +1,4 @@
+import {loadProblems,loadFormulas} from '../src/content.mjs';
 import {checkResistorContacts} from './resistor-contacts-browser.mjs';
 import {checkImmersedCart} from './immersed-cart-browser.mjs';
 import {test,expect} from '@playwright/test';
@@ -5,8 +6,8 @@ import {readFileSync,existsSync} from 'node:fs';
 // Only these three tests run on ordinary PR/main changes. Exhaustive tests remain daily.
 const enabled=process.env.CI_SCOPE==='smoke';
 const scope=enabled?JSON.parse(readFileSync('.ci-scope.json','utf8')):null;
-const problems=JSON.parse(readFileSync('content/problems.json','utf8')).filter(p=>p.status==='formal');
-const formulas=JSON.parse(readFileSync('content/formulas.json','utf8'));
+const problems=loadProblems().filter(p=>p.status==='formal');
+const formulas=loadFormulas();
 const sample=rows=>rows.length<=2?rows:[rows[0],rows.at(-1)];
 const selected=scope?.selection==='selected';
 const problemTargets=selected?sample(problems.filter(p=>scope.problems.includes(p.id))):problems.slice(0,1);

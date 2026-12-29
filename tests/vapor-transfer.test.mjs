@@ -1,8 +1,8 @@
+import {loadProblems} from '../src/content.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {vaporParams,vaporState,boundaryTemperature,vaporGraphic} from '../src/physics/vapor-transfer.mjs';
-const p=vaporParams(JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url))).find(x=>x.id==='THM-004').animation.params);
+const p=vaporParams(loadProblems().find(x=>x.id==='THM-004').animation.params);
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,a+' != '+b);
 test('vapor: endpoints, phase threshold and second measurement',()=>{
  close(boundaryTemperature(p),400);
