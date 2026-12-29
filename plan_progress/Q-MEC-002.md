@@ -1,6 +1,9 @@
 # Q-MEC-002 — 加速する水槽の浮体を眺め続けるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-q-mec-002-20261229-203959
+着手: 2026-12-29T21:06:54+09:00
+成果物: content/problems/mec/MEC-002.json, src/physics/accelerating-float.mjs, src/web/accelerating-float-player.mjs, tests/accelerating-float.test.mjs, docs/audits/Q-MEC-002.md
 
 問題ID: MEC-002 / 主分野: MEC
 
