@@ -243,9 +243,13 @@
       "EX-02",
       "EX-03",
       "EX-04",
-      "EX-ENG"
+      "EX-ENG",
+      "EX-FLUID",
+      "EX-CTRL",
+      "EX-THERMO",
+      "EX-MAT"
     ],
-    "detail": "番外編の導入順・教材依存、通常編との分離、公開ナビ、数学・物理・数値シミュレーションの横断監査記録。 機械工学番外編と共通数学の正本・差分・導入順も監査。"
+    "detail": "番外編の導入順・教材依存、通常編との分離、公開ナビ、数学・物理・数値シミュレーションの横断監査記録。 機械工学番外編と共通数学の正本・差分・導入順も監査。 流体・制御・工業熱力学・材料工学の出典、共有数学、専門前提、重複、数値モデルを横断監査。"
   },
   {
     "id": "AUDIT",
@@ -712,5 +716,140 @@
     "asset": "全国大学・教材・虚無装置候補の調査台帳と数学前提対応表（具体パスはclaim時に確定）",
     "dependencies": [],
     "detail": "全国8地域の国公私立大学の公開教材を横断探索。山口大学REF-ENGと調査台帳を共有し、出典・閲覧範囲・利用条件・装置の物理・数学ID・既存題との重複を記録。独自作問候補をEX-ENGの網羅性監査へ接続。"
+  },
+  {
+    "id": "EX-MATH-CONT",
+    "kind": "formula",
+    "title": "工学番外編共通数学の連続体・場・輸送現象への差分講",
+    "asset": "番外編 EX-MATH-CONT（具体パスはclaim時に確定）",
+    "dependencies": [
+      "EX-MATH-ENG"
+    ],
+    "detail": "流体・熱・材料で使うベクトル解析、多重積分、テンソル、輸送・拡散、無次元化・数値離散化を共通正本へ差分追加。"
+  },
+  {
+    "id": "REF-ENG-FLUID",
+    "kind": "research",
+    "title": "全国大学の流体力学・流体工学・水理学・連続体力学公開教材調査",
+    "asset": "番外編 REF-ENG-FLUID（具体パスはclaim時に確定）",
+    "dependencies": [],
+    "detail": "虚無流体力学編の原典調査・科目網羅性・独自作問候補と必要数学の差分監査。"
+  },
+  {
+    "id": "EX-FORM-FLUID",
+    "kind": "formula",
+    "title": "虚無流体力学編の数学差分・専門基礎",
+    "asset": "番外編 EX-FORM-FLUID（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-MATH-CONT",
+      "FORM-MEC"
+    ],
+    "detail": "既存共通数学を再利用し、虚無流体力学編の不足数学と物理固有の前提を事前教材として整備。"
+  },
+  {
+    "id": "EX-FLUID",
+    "kind": "collection",
+    "title": "虚無流体力学編",
+    "asset": "番外編 EX-FLUID（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
+  },
+  {
+    "id": "REF-ENG-CTRL",
+    "kind": "research",
+    "title": "全国大学の古典制御・現代制御・システム制御・計測制御公開教材調査",
+    "asset": "番外編 REF-ENG-CTRL（具体パスはclaim時に確定）",
+    "dependencies": [],
+    "detail": "虚無制御工学編の原典調査・科目網羅性・独自作問候補と必要数学の差分監査。"
+  },
+  {
+    "id": "EX-FORM-CTRL",
+    "kind": "formula",
+    "title": "虚無制御工学編の数学差分・専門基礎",
+    "asset": "番外編 EX-FORM-CTRL（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-MATH-ENG"
+    ],
+    "detail": "既存共通数学を再利用し、虚無制御工学編の不足数学と物理固有の前提を事前教材として整備。"
+  },
+  {
+    "id": "EX-CTRL",
+    "kind": "collection",
+    "title": "虚無制御工学編",
+    "asset": "番外編 EX-CTRL（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-CTRL",
+      "EX-FORM-CTRL",
+      "EX-ENG-03",
+      "EX-ENG-09"
+    ],
+    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
+  },
+  {
+    "id": "REF-ENG-THERMO",
+    "kind": "research",
+    "title": "全国大学の工業熱力学・熱工学・熱機関・冷凍・伝熱工学公開教材調査",
+    "asset": "番外編 REF-ENG-THERMO（具体パスはclaim時に確定）",
+    "dependencies": [],
+    "detail": "虚無工業熱力学編の原典調査・科目網羅性・独自作問候補と必要数学の差分監査。"
+  },
+  {
+    "id": "EX-FORM-THERMO",
+    "kind": "formula",
+    "title": "虚無工業熱力学編の数学差分・専門基礎",
+    "asset": "番外編 EX-FORM-THERMO（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-THERMO",
+      "EX-MATH-CONT",
+      "FORM-THM"
+    ],
+    "detail": "既存共通数学を再利用し、虚無工業熱力学編の不足数学と物理固有の前提を事前教材として整備。"
+  },
+  {
+    "id": "EX-THERMO",
+    "kind": "collection",
+    "title": "虚無工業熱力学編",
+    "asset": "番外編 EX-THERMO（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-THERMO",
+      "EX-FORM-THERMO"
+    ],
+    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
+  },
+  {
+    "id": "REF-ENG-MAT",
+    "kind": "research",
+    "title": "全国大学の材料力学・固体力学・材料科学・金属材料・結晶・強度公開教材調査",
+    "asset": "番外編 REF-ENG-MAT（具体パスはclaim時に確定）",
+    "dependencies": [],
+    "detail": "虚無材料工学編の原典調査・科目網羅性・独自作問候補と必要数学の差分監査。"
+  },
+  {
+    "id": "EX-FORM-MAT",
+    "kind": "formula",
+    "title": "虚無材料工学編の数学差分・専門基礎",
+    "asset": "番外編 EX-FORM-MAT（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-MATH-CONT",
+      "FORM-THM"
+    ],
+    "detail": "既存共通数学を再利用し、虚無材料工学編の不足数学と物理固有の前提を事前教材として整備。"
+  },
+  {
+    "id": "EX-MAT",
+    "kind": "collection",
+    "title": "虚無材料工学編",
+    "asset": "番外編 EX-MAT（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-MAT",
+      "EX-FORM-MAT"
+    ],
+    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
   }
 ]

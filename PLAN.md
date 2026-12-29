@@ -97,3 +97,16 @@ Q-EM-004〜006を登録。長方形・三角形の直線通過、円形回路の
 ## 全国大学の公開機械工学教材調査（追加）
 
 [REF-ENG-NATIONAL](plan/REF-ENG-NATIONAL.md) を登録。全国8地域の国公私立大学の機械力学・振動工学・制御工学の公開教材を横断探索する。初回40校程度は探索の暫定目安。山口大学の REF-ENG と共通台帳で資料・装置の重複を避け、共通数学 EX-MATH / EX-MATH-ENG への対応と独自作問候補を記録。既存9題は並行制作可能とし、EX-ENGの完了前に調査と追加候補の反映を監査する。
+
+## 虚無工学演習の4分野拡張（番外編）
+
+工学的用途を問題文では伏せ、物理・数学の厳密な演習にする。用途は解説コラムで明かす。通常編約100題・古典力学4題・機械工学9題は別枠を維持する。全国8地域の大学公開教材調査を正式作問の先行条件とし、各分野の調査・専門基礎・演習親計画を登録する。
+
+| シリーズ | 全国調査 | 数学差分・専門基礎 | 演習親計画 |
+|---|---|---|---|
+| 虚無流体力学編 | [REF-ENG-FLUID](plan/REF-ENG-FLUID.md) | [EX-FORM-FLUID](plan/EX-FORM-FLUID.md) | [EX-FLUID](plan/EX-FLUID.md) |
+| 虚無制御工学編 | [REF-ENG-CTRL](plan/REF-ENG-CTRL.md) | [EX-FORM-CTRL](plan/EX-FORM-CTRL.md) | [EX-CTRL](plan/EX-CTRL.md) |
+| 虚無工業熱力学編 | [REF-ENG-THERMO](plan/REF-ENG-THERMO.md) | [EX-FORM-THERMO](plan/EX-FORM-THERMO.md) | [EX-THERMO](plan/EX-THERMO.md) |
+| 虚無材料工学編 | [REF-ENG-MAT](plan/REF-ENG-MAT.md) | [EX-FORM-MAT](plan/EX-FORM-MAT.md) | [EX-MAT](plan/EX-MAT.md) |
+
+共通数学は EX-MATH → EX-MATH-ENG → EX-MATH-CONT（連続体・場・輸送現象）を必要に応じ参照。制御は既存E04を優先し、倒立振子と電動機は既存EX-ENG-03/09を再利用。流体・熱・材料のベクトル解析、テンソル、拡散は正本を共通化する。旧番外編の依存は増やさない。暫定題材は各親計画に記載し、調査後に正式な問題計画として登録する。親計画の完了は子計画の完了と網羅性・独自性・数学前提・公開品質の監査後とし、EX-AUDITへ接続する。全国調査の初期40校は共通母集団の探索目安で、分野ごとの教材確認件数ではない。初期探索URLは確認の入口であり、全文・許諾の確認済みとはしない。追加の伝熱・計測等は既存分野との重複を点検してから拡張する。
