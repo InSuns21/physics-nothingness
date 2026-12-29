@@ -445,7 +445,8 @@
     "example": "波長 \\(600\\,\\mathrm{nm}\\)、距離 \\(1.5\\,\\mathrm m\\)、間隔 \\(0.30\\,\\mathrm{mm}\\) なら、\n\\[\\Delta x\\simeq\\frac{1.5\\times600\\times10^{-9}}{0.30\\times10^{-3}}\\]\n\\[=3.0\\times10^{-3}\\,\\mathrm m=3.0\\,\\mathrm{mm}\\]",
     "misuse": "大きな角度では明線位置が等間隔になる近似が崩れます。暗線は明線の中間です（小角近似）。",
     "relatedProblemIds": [
-      "OPT-002"
+      "OPT-002",
+      "OPT-011"
     ],
     "cards": [
       {
@@ -501,7 +502,8 @@
     "misuse": "次数は \\(|m|\\lambda\\le d\\) を満たす必要があります。明線はスクリーン上で一般には等間隔になりません。",
     "relatedProblemIds": [
       "ATM-003",
-      "OPT-010"
+      "OPT-010",
+      "OPT-011"
     ],
     "cards": [
       {
