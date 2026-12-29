@@ -20,5 +20,6 @@ test('sliding: momentum, energy, contact and continuity',()=>{
   }
   const a=slidingState(p,1-1e-7),b=slidingState(p,1+1e-7);
   for(const k of ['vm','vM','xm','xM','heat'])assert.ok(Math.abs(a[k]-b[k])<1e-5,k);
-  assert.match(slidingGraphic(p,1),/data-slide-load/);
+  const graphic=slidingGraphic(p,1);
+  assert.match(graphic,/data-slide-load/);assert.match(graphic,/>2\.0<\/text>/);assert.match(graphic,/stroke-dasharray="9 4"/);
 });

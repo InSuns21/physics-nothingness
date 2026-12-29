@@ -53,7 +53,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       for(const width of [1280,390]){
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
         await player.locator('[data-reset]').click();await expect(out).toContainText('荷物 v = 6.00 m/s');
-        await slider.fill('1');await expect(out).toContainText('荷物 v = 2.00 m/s / 台車 v = 2.00 m/s / 相対変位 = 3.00 m / 内部エネルギー増加 = 12.00 J');
+        await slider.fill('1');await expect(out).toContainText('荷物 v = 2.00 m/s / 台車 v = 2.00 m/s / 相対変位 = 3.00 m / 内部エネルギー増加 = 12.00 J / 荷物変位 = 4.00 m / 台車変位 = 1.00 m');
         await slider.fill('2');await expect(out).toContainText('内部エネルギー増加 = 12.00 J');
         expect(await player.locator('svg').first().evaluate(svg=>{
           const n=(s,a)=>Number(svg.querySelector(s).getAttribute(a));
