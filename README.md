@@ -8,7 +8,7 @@
 
 問題の最後は原則として数値計算。解答では立式と図、現象を理解するアニメーション、実際の科学技術や科学史との接続を提供する。
 
-- [制作計画](PLAN.md)
+- [制作計画](PLAN.md)・[計画運用](plan/README.md)・[未着手](plan/)・[進行中](plan_progress/)・[完了](plan_done/)
 - [作問・検証規約](AGENTS.md)
 - [デザイン規約](DESIGN.md)
 - [問題文方針](prompts/problem-writing.md)

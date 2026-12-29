@@ -1,66 +1,82 @@
 [
   {
     "id": "BASE",
+    "kind": "infrastructure",
     "title": "静的サイト基盤",
+    "asset": "静的サイト・共通部品・テスト・CI（具体パスはclaim時に確定）",
     "dependencies": [],
-    "detail": "plan/BASE.md"
+    "detail": "サイト基盤、共通テンプレート、分類検索、数式・アニメーション、パイロット問題を整備。"
   },
   {
     "id": "FORM-MATH",
+    "kind": "formula",
     "title": "数学・近似・全微分",
+    "asset": "公式集 FORM-MATH（具体パスはclaim時に確定）",
     "dependencies": [
       "BASE"
     ],
-    "detail": "plan/FORM-MATH.md"
+    "detail": "数学・近似・全微分の定義・単位・成立条件・根拠・計算例を独立ページとして整備。"
   },
   {
     "id": "FORM-MEC",
+    "kind": "formula",
     "title": "力学・単振動公式集",
+    "asset": "公式集 FORM-MEC（具体パスはclaim時に確定）",
     "dependencies": [
       "BASE",
       "FORM-MATH"
     ],
-    "detail": "plan/FORM-MEC.md"
+    "detail": "力学・単振動公式集の定義・単位・成立条件・根拠・計算例を独立ページとして整備。"
   },
   {
     "id": "FORM-THM",
+    "kind": "formula",
     "title": "熱公式集",
+    "asset": "公式集 FORM-THM（具体パスはclaim時に確定）",
     "dependencies": [
       "BASE",
       "FORM-MATH"
     ],
-    "detail": "plan/FORM-THM.md"
+    "detail": "熱公式集の定義・単位・成立条件・根拠・計算例を独立ページとして整備。"
   },
   {
     "id": "FORM-WAV",
+    "kind": "formula",
     "title": "波動・光学公式集",
+    "asset": "公式集 FORM-WAV（具体パスはclaim時に確定）",
     "dependencies": [
       "BASE",
       "FORM-MATH"
     ],
-    "detail": "plan/FORM-WAV.md"
+    "detail": "波動・光学公式集の定義・単位・成立条件・根拠・計算例を独立ページとして整備。"
   },
   {
     "id": "FORM-EM",
+    "kind": "formula",
     "title": "電磁気公式集",
+    "asset": "公式集 FORM-EM（具体パスはclaim時に確定）",
     "dependencies": [
       "BASE",
       "FORM-MATH"
     ],
-    "detail": "plan/FORM-EM.md"
+    "detail": "電磁気公式集の定義・単位・成立条件・根拠・計算例を独立ページとして整備。"
   },
   {
     "id": "FORM-ATM",
+    "kind": "formula",
     "title": "原子公式集",
+    "asset": "公式集 FORM-ATM（具体パスはclaim時に確定）",
     "dependencies": [
       "BASE",
       "FORM-MATH"
     ],
-    "detail": "plan/FORM-ATM.md"
+    "detail": "原子公式集の定義・単位・成立条件・根拠・計算例を独立ページとして整備。"
   },
   {
     "id": "MEC",
+    "kind": "collection",
     "title": "力学演習",
+    "asset": "力学演習の個別問題群・網羅性監査",
     "dependencies": [
       "FORM-MEC",
       "Q-MEC-001",
@@ -68,68 +84,82 @@
       "Q-MEC-003",
       "Q-MEC-004"
     ],
-    "detail": "plan/MEC.md"
+    "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
   {
     "id": "SHM",
+    "kind": "collection",
     "title": "単振動演習",
+    "asset": "単振動演習の個別問題群・網羅性監査",
     "dependencies": [
       "FORM-MEC",
       "Q-SHM-002"
     ],
-    "detail": "plan/SHM.md"
+    "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
   {
     "id": "THM",
+    "kind": "collection",
     "title": "熱演習",
+    "asset": "熱演習の個別問題群・網羅性監査",
     "dependencies": [
       "FORM-THM",
       "Q-THM-001"
     ],
-    "detail": "plan/THM.md"
+    "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
   {
     "id": "WAV",
+    "kind": "collection",
     "title": "波動演習",
+    "asset": "波動演習の個別問題群・網羅性監査",
     "dependencies": [
       "FORM-WAV",
       "Q-WAV-001"
     ],
-    "detail": "plan/WAV.md"
+    "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
   {
     "id": "OPT",
+    "kind": "collection",
     "title": "光学演習",
+    "asset": "光学演習の個別問題群・網羅性監査",
     "dependencies": [
       "FORM-WAV",
       "Q-OPT-001",
       "Q-OPT-002"
     ],
-    "detail": "plan/OPT.md"
+    "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
   {
     "id": "EM",
+    "kind": "collection",
     "title": "電磁気演習",
+    "asset": "電磁気演習の個別問題群・網羅性監査",
     "dependencies": [
       "FORM-EM",
       "Q-EM-001",
       "Q-EM-002",
       "Q-EM-003"
     ],
-    "detail": "plan/EM.md"
+    "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
   {
     "id": "ATM",
+    "kind": "collection",
     "title": "原子演習",
+    "asset": "原子演習の個別問題群・網羅性監査",
     "dependencies": [
       "FORM-ATM",
       "Q-ATM-001"
     ],
-    "detail": "plan/ATM.md"
+    "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
   {
     "id": "MIX",
+    "kind": "collection",
     "title": "横断演習",
+    "asset": "横断演習の個別問題群・網羅性監査",
     "dependencies": [
       "FORM-MEC",
       "FORM-THM",
@@ -137,11 +167,13 @@
       "FORM-EM",
       "FORM-ATM"
     ],
-    "detail": "plan/MIX.md"
+    "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
   {
     "id": "AUDIT",
+    "kind": "audit",
     "title": "公開品質監査",
+    "asset": "全教材・検証記録・公開導線",
     "dependencies": [
       "MEC",
       "SHM",
@@ -154,123 +186,153 @@
       "REF-WASEDA",
       "REF-ISCT"
     ],
-    "detail": "plan/AUDIT.md"
+    "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
   {
     "id": "Q-MEC-001",
+    "kind": "problem",
     "title": "液体を替えるたびに坂を上る台車",
+    "asset": "問題 MEC-001（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-MEC"
     ],
-    "detail": "plan/Q-MEC-001.md"
+    "detail": "液体を替えるたびに坂を上る台車の独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-MEC-002",
+    "kind": "problem",
     "title": "加速する水槽の浮体を眺め続けるおじさん",
+    "asset": "問題 MEC-002（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-MEC"
     ],
-    "detail": "plan/Q-MEC-002.md"
+    "detail": "加速する水槽の浮体を眺め続けるおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-MEC-003",
+    "kind": "problem",
     "title": "人工衛星を円軌道から少しずらすおじさん",
+    "asset": "問題 MEC-003（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-MEC"
     ],
-    "detail": "plan/Q-MEC-003.md"
+    "detail": "人工衛星を円軌道から少しずらすおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-SHM-002",
+    "kind": "problem",
     "title": "並進する直列ばねの片側に撃力を与えるおじさん",
+    "asset": "問題 SHM-002（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-MEC"
     ],
-    "detail": "plan/Q-SHM-002.md"
+    "detail": "並進する直列ばねの片側に撃力を与えるおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-EM-001",
+    "kind": "problem",
     "title": "抵抗線の上で接点を動かすおじさん",
+    "asset": "問題 EM-001（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-EM"
     ],
-    "detail": "plan/Q-EM-001.md"
+    "detail": "抵抗線の上で接点を動かすおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-EM-002",
+    "kind": "problem",
     "title": "導体棒を引いてからコンデンサーを放電するおじさん",
+    "asset": "問題 EM-002（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-EM"
     ],
-    "detail": "plan/Q-EM-002.md"
+    "detail": "導体棒を引いてからコンデンサーを放電するおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-EM-003",
+    "kind": "problem",
     "title": "電場で荷電粒子を引き返させるおじさん",
+    "asset": "問題 EM-003（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-EM"
     ],
-    "detail": "plan/Q-EM-003.md"
+    "detail": "電場で荷電粒子を引き返させるおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-OPT-001",
+    "kind": "problem",
     "title": "偏光板の角度を不均等に並べるおじさん",
+    "asset": "問題 OPT-001（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-WAV"
     ],
-    "detail": "plan/Q-OPT-001.md"
+    "detail": "偏光板の角度を不均等に並べるおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-OPT-002",
+    "kind": "problem",
     "title": "干渉縞をレンズで拡大するおじさん",
+    "asset": "問題 OPT-002（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-WAV"
     ],
-    "detail": "plan/Q-OPT-002.md"
+    "detail": "干渉縞をレンズで拡大するおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-THM-001",
+    "kind": "problem",
     "title": "理想的ではない気体をゆっくり圧縮するおじさん",
+    "asset": "問題 THM-001（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-THM"
     ],
-    "detail": "plan/Q-THM-001.md"
+    "detail": "理想的ではない気体をゆっくり圧縮するおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-WAV-001",
+    "kind": "problem",
     "title": "共鳴管の近くで音源を移動させるおじさん",
+    "asset": "問題 WAV-001（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-WAV"
     ],
-    "detail": "plan/Q-WAV-001.md"
+    "detail": "共鳴管の近くで音源を移動させるおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-ATM-001",
+    "kind": "problem",
     "title": "光電子を電圧で選別するおじさん",
+    "asset": "問題 ATM-001（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-ATM",
       "FORM-EM"
     ],
-    "detail": "plan/Q-ATM-001.md"
+    "detail": "光電子を電圧で選別するおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "Q-MEC-004",
+    "kind": "problem",
     "title": "振り子の最下点で固定を解除するおじさん",
+    "asset": "問題 MEC-004（具体パスはclaim時に確定）",
     "dependencies": [
       "FORM-MEC"
     ],
-    "detail": "plan/Q-MEC-004.md"
+    "detail": "振り子の最下点で固定を解除するおじさんの独自問題・設定図・通常解答・数値計算・アニメーション・技術コラムを制作。"
   },
   {
     "id": "REF-WASEDA",
+    "kind": "research",
     "title": "早稲田理工の装置型過去問重点調査",
+    "asset": "出典調査記録・独自作問候補（具体パスはclaim時に確定）",
     "dependencies": [],
-    "detail": "plan/REF-WASEDA.md"
+    "detail": "早稲田理工の装置型過去問重点調査。2007〜2026年度を目標に確認範囲・出典・重複・作問案を記録。"
   },
   {
     "id": "REF-ISCT",
+    "kind": "research",
     "title": "東京科学大・旧東工大の数理型過去問重点調査",
+    "asset": "出典調査記録・独自作問候補（具体パスはclaim時に確定）",
     "dependencies": [],
-    "detail": "plan/REF-ISCT.md"
+    "detail": "東京科学大・旧東工大の数理型過去問重点調査。2007〜2026年度を目標に確認範囲・出典・重複・作問案を記録。"
   }
 ]
