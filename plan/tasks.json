@@ -139,7 +139,15 @@
       "FORM-WAV",
       "Q-OPT-001",
       "Q-OPT-002",
-      "Q-OPT-003"
+      "Q-OPT-003",
+      "Q-OPT-004",
+      "Q-OPT-005",
+      "Q-OPT-006",
+      "Q-OPT-007",
+      "Q-OPT-008",
+      "Q-OPT-009",
+      "Q-OPT-010",
+      "Q-OPT-011"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -1591,5 +1599,85 @@
       "BASE"
     ],
     "detail": "通常編は分野別、番外編はコース別に一覧を整理し、共通左目次とモバイル折り畳みを実装。既存検索・難度・タグ・URLを維持し、絞り込みと目次の整合、空一覧、768px境界、印刷を検証する。"
+  },
+  {
+    "id": "Q-OPT-004",
+    "kind": "problem",
+    "title": "プリズムを回して最も小さい偏角を探すおばさん",
+    "asset": "content/problems/opt/OPT-004.json, docs/audits/Q-OPT-004.md",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "プリズムの頂角と入射・出射角の幾何、スネルの法則、最小偏角の条件を扱う。対称入射の条件を導出または明示し、測定した最小偏角から屈折率を逆算、二つの色の偏角を比較する。偏角と入射角のグラフを含む。"
+  },
+  {
+    "id": "Q-OPT-005",
+    "kind": "problem",
+    "title": "透明な球に光を当てて出てくる角度を測るおじさん",
+    "asset": "content/problems/opt/OPT-005.json, docs/audits/Q-OPT-005.md",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "球内で1回反射する光の偏角を角度関係から導く。スネルの法則と、与えた角度関数または高校数学の微分で偏角の極値を求め、二色の出射方向を比較する。プリズムの平面界面と異なり球の内部反射・観察方向を中心とする。"
+  },
+  {
+    "id": "Q-OPT-006",
+    "kind": "problem",
+    "title": "二枚のレンズの間隔を変え続けるおばさん",
+    "asset": "content/problems/opt/OPT-006.json, docs/audits/Q-OPT-006.md",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "先のレンズが作る像が後のレンズの実物体または虚物体になる条件を図示し、符号付き薄レンズ式を問題内で定義する。間隔と最終像位置の区分・無限遠条件・倍率を求める。OPT-002の一枚レンズによる干渉像投影とは区別。"
+  },
+  {
+    "id": "Q-OPT-007",
+    "kind": "problem",
+    "title": "二枚のガラス板の片端を少し持ち上げるおじさん",
+    "asset": "content/problems/opt/OPT-007.json, docs/audits/Q-OPT-007.md",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "くさび形空気層に微小な厚さ変化を与え、反射位相と暗線の間隔から傾き・端の厚さを求める。液体を挟む場合や接触位置がずれる場合を比較し、位置対暗線次数のグラフから厚さを逆算する。"
+  },
+  {
+    "id": "Q-OPT-008",
+    "kind": "problem",
+    "title": "曲面のガラスを置いて同心円を数えるおばさん",
+    "asset": "content/problems/opt/OPT-008.json, docs/audits/Q-OPT-008.md",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "曲率のある面と平面の間の薄層の厚さを幾何で近似し、反射暗輪の半径の二乗と次数の関係を求める。中心に隙間がある場合も扱い、二つの波長の測定で曲率・中心隙間を識別する。くさびの直線縞とは測定量と幾何が異なる。"
+  },
+  {
+    "id": "Q-OPT-009",
+    "kind": "problem",
+    "title": "鏡を少しずつ動かして縞を数えるおじさん",
+    "asset": "content/problems/opt/OPT-009.json, docs/audits/Q-OPT-009.md",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "半透鏡で分けた二つの光の往復経路差を図示し、鏡の移動と縞の通過数の関係を求める。一方の経路に透明板を入れた場合との比較から屈折率を逆算する。位相の一定オフセットと移動による変化を区別。"
+  },
+  {
+    "id": "Q-OPT-010",
+    "kind": "problem",
+    "title": "回折格子の前で光の色を入れ替えるおばさん",
+    "asset": "content/problems/opt/OPT-010.json, docs/audits/Q-OPT-010.md",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "複数波長の回折次数の重複、存在できる次数の上限、スクリーン上の位置を求める。近軸近似を用いない角度での計算を含み、観測できる明線の数と波長の識別を問う。"
+  },
+  {
+    "id": "Q-OPT-011",
+    "kind": "problem",
+    "title": "スリットを一つずつ塞いで明るさを比べるおじさん",
+    "asset": "content/problems/opt/OPT-011.json, docs/audits/Q-OPT-011.md",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "同位相・同振幅の少数スリットの振幅を三角関数の加法定理で合成し、塞ぐ場所による極大・極小と強度を比較する。強度と振幅の二乗関係を与え、格子の主極大位置だけを問うOPT-010とは区別。"
   }
 ]

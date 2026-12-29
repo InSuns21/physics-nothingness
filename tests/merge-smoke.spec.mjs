@@ -39,6 +39,8 @@ const contactTarget=problems.find(p=>p.id==='EM-001');
 if(scope?.problems?.includes('EM-001')&&contactTarget&&!problemTargets.includes(contactTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(contactTarget);}
 const reversalTarget=problems.find(p=>p.id==='EM-003');
 if(scope?.problems?.includes('EM-003')&&reversalTarget&&!problemTargets.includes(reversalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(reversalTarget);}
+const loopTarget=problems.find(p=>p.id==='EM-004');
+if(scope?.problems?.includes('EM-004')&&loopTarget&&!problemTargets.includes(loopTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(loopTarget);}
 const chargeTarget=problems.find(p=>p.id==='EM-002');
 if(scope?.problems?.includes('EM-002')&&chargeTarget&&!problemTargets.includes(chargeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(chargeTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -49,8 +51,7 @@ const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'
 async function ready(page){
   await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
   await expect(page.locator('mjx-merror')).toHaveCount(0);
-  const layout=await page.evaluate(()=>({ok:document.documentElement.scrollWidth<=innerWidth+1,width:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('main *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&!el.closest('mjx-container[display="true"]');}).slice(0,12).map(el=>({tag:el.tagName,cls:el.getAttribute('class'),text:el.textContent.slice(0,150),right:el.getBoundingClientRect().right}))}));
-  expect(layout.ok, page.url()+' '+JSON.stringify(layout)).toBe(true);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),await page.evaluate(()=>JSON.stringify([...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>[e.tagName,e.className?.baseVal??e.className,e.getBoundingClientRect().right])))).toBe(true);
 }
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
@@ -117,6 +118,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='EM-004'){
+      const player=page.locator('[data-animation-kind="flux-loop"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-trial]').selectOption('rect');await slider.fill('0.2');await expect(out).toContainText('I = -0.150 A');
+        await slider.fill('0.8');await expect(out).toContainText('I = 0.000 A');
+        await slider.fill('1.6');await expect(out).toContainText('熱 = 7.20 mJ');
+        await player.locator('[data-trial]').selectOption('tri');await slider.fill('1.5');await expect(out).toContainText('I = 0.225 A');
+        await slider.fill('1.6');await expect(out).toContainText('熱 = 9.60 mJ');
+        await slider.fill('0.3');await player.screenshot({path:info.outputPath('flux-loop-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('flux-loop-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='OPT-002'){
       const player=page.locator('[data-animation-kind="fringe-imaging"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
