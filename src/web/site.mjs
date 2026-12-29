@@ -58,7 +58,7 @@ for(const root of qa(document,'[data-animation]')){
   function draw(){
     const s=stateAt(p,t),x=G.origin+G.scale*s.x;
     attr(q(root,'[data-cart]'),'transform','translate('+x+' 0)');
-    attr(q(root,'[data-spring]'),'d',spring(x));
+    attr(q(root,'[data-spring]'),'d',spring(35,x-25));
     const [gx,gy]=graphPoint(p,t,s.x);
     attr(q(root,'[data-cursor]'),'d','M '+gx+' '+G.top+' V '+G.bottom);
     attr(q(root,'[data-point]'),'cx',gx);
@@ -128,7 +128,7 @@ if(reference&&flash){
   function save(){try{localStorage.setItem(key,JSON.stringify(learned));}catch{}}
   function refresh(){
     deck=all.filter(({f,c,id})=>(!category.value||f.category===category.value)
-      &&(level.value==='standard'?f.level!=='advanced':!level.value||f.level===level.value)
+      &&(level.value==='standard'?f.level!=='advanced':level.value==='all'||!level.value||f.level===level.value)
       &&(!type.value||c.type===type.value)&&(!unlearned.checked||learned[id]!=='learned'));
     if(order.value==='shuffle')for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
     index=0;render();

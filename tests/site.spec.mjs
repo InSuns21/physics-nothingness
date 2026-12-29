@@ -1,0 +1,76 @@
+import {test,expect} from '@playwright/test';
+import {readdirSync,readFileSync,existsSync} from 'node:fs';
+import {resolve,dirname,join} from 'node:path';
+const problem='/problems/SHM-003.html';
+test('all generated pages and local anchors exist',async({page})=>{
+  const files=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html'));
+  for(const file of files){
+    const path=join('dist',file),html=readFileSync(path,'utf8');
+    for(const m of html.matchAll(/href="([^"]+)"/g)){
+      const href=m[1];if(/^(https?:|mailto:)/.test(href))continue;
+      const [target,hash]=href.split('#');const dest=target?resolve(dirname(path),target):resolve(path);
+      expect(existsSync(dest),file+' -> '+href).toBe(true);
+      if(hash)expect(readFileSync(dest,'utf8')).toContain('id="'+hash+'"');
+    }
+  }
+  await page.goto('/');await expect(page.getByRole('heading',{name:'きょむ物理演習'})).toBeVisible();
+  await page.goto('/extra.html');await expect(page.locator('.problem-row')).toHaveCount(0);
+});
+test('desktop problem and analytical animation',async({page},info)=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(problem);await expect(page.locator('#setup mjx-container').first()).toBeVisible();
+  await expect(page.locator('#solutions')).not.toHaveAttribute('open','');
+  await page.locator('.toc a[href="#answer-3"]').click();
+  await expect(page.locator('#solutions')).toHaveAttribute('open','');
+  const player=page.locator('[data-animation]');await player.scrollIntoViewIfNeeded();
+  const slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+  await slider.fill('0.3');await expect(out).toContainText('x = 0.000');
+  const spring=await player.locator('[data-spring]').getAttribute('d');expect(spring).not.toContain('NaN');
+  await player.locator('[data-trial]').selectOption('second');await expect(slider).toHaveAttribute('max','1.8');
+  await slider.fill('0.45');await expect(out).toContainText('t = 0.450');
+  await player.locator('[data-reset]').click();await expect(out).toContainText('t = 0.000');
+  await player.locator('[data-play]').click();await expect(player.locator('[data-play]')).toHaveText('停止');
+  await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(.02);
+  await page.locator('#solutions > summary').click();await expect(player.locator('[data-play]')).toHaveText('再生');
+  await page.locator('#solutions > summary').click();await player.locator('[data-reset]').click();await player.scrollIntoViewIfNeeded();
+  await expect(page.locator('mjx-merror')).toHaveCount(0);
+  await page.screenshot({path:info.outputPath('desktop.png'),fullPage:true});
+  expect(errors).toEqual([]);
+});
+test('mobile layout, anchors, reduced motion and print',async({page},info)=>{
+  await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(problem);await expect(page.locator('.toc')).not.toHaveAttribute('open','');
+  await page.locator('.toc summary').click();await page.locator('.toc a[href="#answer-3"]').click();
+  await expect(page.locator('#solutions')).toHaveAttribute('open','');
+  await expect(page.locator('[data-play]')).toHaveText('再生');
+  await expect(page.locator('#setup mjx-container').first()).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  const bad=await page.locator('svg text').evaluateAll(es=>es.filter(e=>{
+    const r=e.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();
+    return r.width>0&&(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1);
+  }).map(e=>e.textContent));expect(bad).toEqual([]);
+  await page.screenshot({path:info.outputPath('mobile.png'),fullPage:true});
+  await page.emulateMedia({media:'print'});await expect(page.locator('[data-play]')).not.toBeVisible();
+});
+test('tag filtering and search',async({page})=>{
+  await page.goto('/problems.html');await expect(page.locator('.problem-row:visible')).toHaveCount(1);
+  await page.locator('[data-query]').fill('不存在');await expect(page.locator('[data-empty]')).toBeVisible();
+  await page.locator('button[type="reset"]').click();await expect(page.locator('.problem-row:visible')).toHaveCount(1);
+  await page.locator('[data-tag]').first().check();await expect(page.locator('.problem-row:visible')).toHaveCount(1);
+  await page.locator('[data-difficulty-filter]').selectOption('D4');await expect(page.locator('[data-empty]')).toBeVisible();
+});
+test('formula cards, persistence, filtering and print',async({page},info)=>{
+  await page.goto('/formulas.html');await expect(page.locator('.formula mjx-container').first()).toBeVisible();
+  await page.locator('[data-mode="cards"]').click();
+  const answer=page.locator('[data-f-answer]');await expect(answer).toBeHidden();await expect(answer).toBeEmpty();
+  await page.locator('[data-f-reveal]').click();await expect(answer).toBeVisible();await expect(answer.locator('mjx-container').first()).toBeVisible();
+  await page.screenshot({path:info.outputPath('cards.png'),fullPage:true});
+  await page.locator('[data-f-learned]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 1 / 8');
+  await expect(answer).toBeEmpty();
+  await page.reload();await page.locator('[data-mode="cards"]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 1 / 8');
+  await page.locator('[data-f-unlearned]').check();await expect(page.locator('[data-f-progress]')).toContainText('/ 7');
+  await page.locator('[data-f-category]').selectOption('ATM');await expect(page.locator('[data-f-empty]')).toBeVisible();
+  await page.locator('[data-f-category]').selectOption('');await page.locator('[data-f-level]').selectOption('all');await expect(page.locator('[data-f-empty]')).not.toBeVisible();
+  await page.locator('[data-f-reset]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 0 / 8');
+  await page.emulateMedia({media:'print'});await expect(page.locator('#flashcards')).not.toBeVisible();await expect(page.locator('#formula-reference')).toBeVisible();
+});
