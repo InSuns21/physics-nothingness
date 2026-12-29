@@ -3221,7 +3221,9 @@
     "derivation": "相対位相は1秒あたり \\(2\\pi(f_1-f_2)\\) ずつ変わります。同位相になる間隔は \\(1/|f_1-f_2|\\) 秒です。",
     "example": "振動数 \\(440\\,\\mathrm{Hz}\\) と \\(444\\,\\mathrm{Hz}\\) の2音なら、\n\\[f_{\\mathrm b}=|440-444|=4\\,\\mathrm{Hz}\\]\n強い音の間隔は \\(0.25\\,\\mathrm s\\) です。",
     "misuse": "平均振動数はうなりの振動数ではありません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "WAV-002"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -3284,7 +3286,9 @@
     "derivation": "音源が1周期に進む距離を考えると前方の波長は、\n\\[\\lambda=\\frac{V-v_{\\mathrm s}}{f_0}\\]\n観測者に対する波面の速さは \\(V-v_{\\mathrm o}\\) なので、その速さを波長で割ります。",
     "example": "音速 \\(340\\,\\mathrm{m/s}\\)、音源が観測者へ \\(20\\,\\mathrm{m/s}\\)、観測者静止、音源振動数 \\(480\\,\\mathrm{Hz}\\) なら、\n\\[f=\\frac{340}{340-20}\\times480=510\\,\\mathrm{Hz}\\]",
     "misuse": "音源へ近づく観測者の速度は、この符号規約では負です。近づく速さを両方とも正として同じ符号に入れないでください。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "WAV-002"
+    ],
     "cards": [
       {
         "type": "equation",
