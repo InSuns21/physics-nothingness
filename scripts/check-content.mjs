@@ -1,3 +1,4 @@
+import {gratingParams} from '../src/physics/grating-screen.mjs';
 import {overlapParams} from '../src/physics/capacitor-overlap.mjs';
 import {wedgeParams} from '../src/physics/wedge-fringes.mjs';
 import {xrayParams} from '../src/physics/xray-spectrum.mjs';
@@ -58,3 +59,5 @@ for(const p of problems)if(p.animation.kind==='xray-spectrum')xrayParams(p.anima
 for(const p of problems)if(p.animation.kind==='wedge-fringes')wedgeParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='capacitor-overlap')overlapParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='grating-screen')gratingParams(p.animation.params);
