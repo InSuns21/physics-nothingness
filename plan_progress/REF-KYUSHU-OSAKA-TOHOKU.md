@@ -1,6 +1,9 @@
 # REF-KYUSHU-OSAKA-TOHOKU 九州大学・大阪大学・東北大学の装置型過去問重点調査
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261229-203947-kyushu-osaka-tohoku
+着手: 2026-12-29T20:39:47+09:00
+成果物: docs/audits/REF-KYUSHU-OSAKA-TOHOKU.md、plan/tasks.json、重複しない新規子計画
 
 ## 目的・完了条件
 - 2007〜2026年度を目標に3大学の公開入試資料を調査。年度・大問・方式・公式URL・確認範囲・権利を記録し、未取得年度を明記する。
