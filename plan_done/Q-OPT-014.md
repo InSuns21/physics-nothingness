@@ -1,6 +1,6 @@
 # Q-OPT-014 — へこんだ鏡の前で紙を動かし続けるおじさん
 
-状態: 作業中
+状態: 完了（マージで確定）
 担当: chatgpt-opt014-20261230-003938
 着手: 2026-12-30T00:39:38+09:00
 成果物パス: content/problems/opt/OPT-014.json、対応光線モデル・プレイヤー・検証、docs/audits/Q-OPT-014.md
@@ -24,3 +24,11 @@ OPT-002・006・012の透過レンズ、OPT-009の平面鏡干渉とは異なる
 ## 完了条件
 
 AGENTS.md、DESIGN.md、関連promptに従い、全小問の高校範囲試解、独立検算、外部標準資料・権利の直接確認、既存題との重複、数式・図・アニメーション・表示・CI・PRマージを確認する。大学初年級の導出は任意の発展に分離し、未確認事項は監査に記録する。
+
+## 完了記録
+
+PR: #242（claim #239）
+
+- 成果物: `content/problems/opt/OPT-014.json`、`src/physics/concave-mirror.mjs`、`src/web/concave-mirror-player.mjs`、`tests/concave-mirror.test.mjs`、`docs/audits/Q-OPT-014.md`。
+- 文字式優先、全小問の高校範囲自己試解、別式による交点・符号・倍率・閾値・有限差分の検算、発展の球面収差を収録。
+- 実装PRのCI成功をマージ条件とする。独立した人間の試解、実画面の目視、本番確認、日次全E2Eは未実施。
