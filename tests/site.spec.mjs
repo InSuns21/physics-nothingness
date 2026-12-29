@@ -215,3 +215,32 @@ test('introduction is separate from study pages and accessible at both viewport 
     await page.screenshot({path:info.outputPath('about-'+width+'.png'),fullPage:true});
   }
 });
+
+test('Hooke and SHM contact geometry in actual rendering',async({page},info)=>{
+  test.setTimeout(90000);
+  const verifyCart=async svg=>{
+    const result=await svg.evaluate(el=>{
+      const q=s=>el.querySelector(s),num=(e,a)=>Number(e.getAttribute(a));
+      const cart=q('[data-shm-cart]'),body=q('[data-shm-body]'),rail=q('[data-shm-rail]'),spring=q('[data-shm-spring]');
+      const X=cart.transform.baseVal.getItem(0).matrix.e,railY=num(rail,'y1'),bottom=num(body,'y')+num(body,'height'),left=X+num(body,'x');
+      const end=spring.getPointAtLength(spring.getTotalLength()),start=spring.getPointAtLength(0);
+      return {wheelGaps:[...el.querySelectorAll('[data-shm-wheel]')].map(w=>[railY-num(w,'cy')-num(w,'r'),num(w,'cy')-num(w,'r')-bottom]),springGap:end.x-left,startGap:start.x-num(rail,'x1'),yGap:end.y-84};
+    });
+    for(const value of [...result.wheelGaps.flat(),result.springGap,result.startGap,result.yGap])expect(Math.abs(value)).toBeLessThan(.002);
+  };
+  for(const width of [1280,390]){
+    await page.setViewportSize({width,height:844});await page.goto('/formulas.html#MEC-HOOKE-01');await page.evaluate(()=>document.fonts.ready);
+    const hook=page.locator('#MEC-HOOKE-01 [data-teaching-figure] svg');
+    const gaps=await hook.evaluate(el=>{const q=s=>el.querySelector(s),n=(e,a)=>Number(e.getAttribute(a));const b=q('[data-hooke-body]'),floor=q('[data-hooke-floor]'),s=q('[data-hooke-spring]'),ref=q('[data-hooke-ref]'),d=q('[data-hooke-displacement]'),f=q('[data-hooke-force]'),fb=q('[data-hooke-force-body]');const end=s.getPointAtLength(s.getTotalLength());return [n(b,'y')+n(b,'height')-n(floor,'y1'),end.x-n(b,'x'),end.y-(n(b,'y')+n(b,'height')/2),n(d,'x1')-n(ref,'x1'),n(d,'x2')-n(b,'x'),n(f,'x1')-n(fb,'x'),n(f,'y1')-(n(fb,'y')+n(fb,'height')/2)];});
+    for(const v of gaps)expect(Math.abs(v)).toBeLessThan(.002);
+    await hook.screenshot({path:info.outputPath('contact-hooke-'+width+'.png')});
+    await page.emulateMedia({media:'print'});await hook.screenshot({path:info.outputPath('contact-hooke-print-'+width+'.png')});await page.emulateMedia({media:'screen'});
+    await page.goto(problem);await page.evaluate(()=>document.fonts.ready);const setup=page.locator('#setup svg');await verifyCart(setup);await setup.screenshot({path:info.outputPath('contact-setup-'+width+'.png')});
+    await page.locator('[data-open-answers]').click();const player=page.locator('[data-animation]'),svg=player.locator('svg');
+    for(const [trial,times] of [['first',[0,.2,.3,.6,.9,1.2]],['second',[0,.3,.45,.9,1.35,1.8]]]){
+      await player.locator('[data-trial]').selectOption(trial);
+      for(const t of times){await player.locator('[data-time]').fill(String(t));await verifyCart(svg);if(t===0||t===times[3])await svg.screenshot({path:info.outputPath('contact-'+trial+'-'+t+'-'+width+'.png')});}
+    }
+    await page.emulateMedia({media:'print'});await verifyCart(setup);await verifyCart(svg);await setup.screenshot({path:info.outputPath('contact-setup-print-'+width+'.png')});await svg.screenshot({path:info.outputPath('contact-animation-print-'+width+'.png')});await page.emulateMedia({media:'screen'});
+  }
+});
