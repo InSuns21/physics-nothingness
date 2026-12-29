@@ -275,7 +275,8 @@
       "REV-VISUAL",
       "HARD-REVIEW",
       "REV-CONTACT",
-      "REV-FORMULA-HIGH-SCHOOL"
+      "REV-FORMULA-HIGH-SCHOOL",
+      "REV-E2E-SCOPE"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -974,5 +975,15 @@
       "FORM-ATM"
     ],
     "detail": "複数の高校物理公式集と照合し、現行公式の高校標準・入試誘導の主公式・図・記号・導出・計算例・カードを監査・改訂。THM-CYCLE-01を優先し、大学的な記法は任意の発展へ分離する。"
+  },
+  {
+    "id": "REV-E2E-SCOPE",
+    "kind": "revision",
+    "title": "差分E2Eの誤全件化と公式カード重複検査を解消",
+    "asset": "scripts/select-browser-tests.mjs, tests/*, docs/audits/REV-E2E-SCOPE.md",
+    "dependencies": [
+      "REV-CI-SPEED"
+    ],
+    "detail": "単体テスト同時変更時の差分維持、公式カード・図の重複検査を削減し、全体・差分の実測と安全なフォールバックを検証。"
   }
 ]
