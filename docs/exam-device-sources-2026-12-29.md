@@ -13,7 +13,7 @@
 | [MEC-001](../plan/Q-MEC-001.md) | 液体を替えるたびに坂を上る台車 | [新潟大学2023年度前期 第1問[1]](https://bouseijuku.sakura.ne.jp/2023nigata-buturi.pdf) | 問題PDF画像4頁・解説1頁確認 | 浮力・間接計測 |
 | [MEC-002](../plan/Q-MEC-002.md) | 加速する水槽の浮体を眺め続けるおじさん | [共通テスト2026年度 物理 第1問問3](https://bouseijuku.sakura.ne.jp/2026kyotu-buturi.pdf) | 問題PDF画像5頁・解説1頁確認 | 加速系の圧力場・傾斜計 |
 | [MEC-003](../plan/Q-MEC-003.md) | 人工衛星を円軌道から少しずらすおじさん | [京都大学2023年度 物理 I](https://bouseijuku.sakura.ne.jp/2023kyoto-buturi.pdf) | 解説1頁でテーマ確認。該当問題本文は未照合 | 軌道設計・安定性 |
-| [SHM-002](../plan/Q-SHM-002.md) | 二台のばね台車の片方だけを押すおじさん | [共通テスト2026年度 物理 第2問問3・4](https://bouseijuku.sakura.ne.jp/2026kyotu-buturi.pdf) | 解説3頁確認、該当問題本文は未照合 | 等価質量・衝撃吸収 |
+| [SHM-002](../plan/Q-SHM-002.md) | 並進する直列ばねの片側に撃力を与えるおじさん（ユーザー提案で拡張） | [共通テスト2026年度 物理 第2問問3・4](https://bouseijuku.sakura.ne.jp/2026kyotu-buturi.pdf) | 解説3頁確認、該当問題本文は未照合 | 等価質量・衝撃吸収 |
 | [EM-001](../plan/Q-EM-001.md) | 抵抗線の上で接点を動かすおじさん | [新潟大学2023年度前期 第2問（解説3頁）](https://bouseijuku.sakura.ne.jp/2023nigata-buturi.pdf) | 解説3頁の回路図確認。該当問題本文は未照合 | 分圧・零位法・センサー |
 | [EM-002](../plan/Q-EM-002.md) | 導体棒を引いてからコンデンサーを放電するおじさん | [共通テスト2025年度 物理 第4問問1・2](https://bouseijuku.sakura.ne.jp/2025kyotu-buturi.pdf) | 問題PDF画像24頁・解説6頁確認 | 電磁誘導・過渡応答・回生の基礎 |
 | [EM-003](../plan/Q-EM-003.md) | 電場で荷電粒子を引き返させるおじさん | [共通テスト2026年度 物理 第4問](https://bouseijuku.sakura.ne.jp/2026kyotu-buturi.pdf) | 問題PDF画像26頁・解説5頁確認 | 電子光学・エネルギー分析 |

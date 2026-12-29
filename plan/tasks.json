@@ -65,7 +65,8 @@
       "FORM-MEC",
       "Q-MEC-001",
       "Q-MEC-002",
-      "Q-MEC-003"
+      "Q-MEC-003",
+      "Q-MEC-004"
     ],
     "detail": "plan/MEC.md"
   },
@@ -179,7 +180,7 @@
   },
   {
     "id": "Q-SHM-002",
-    "title": "二台のばね台車の片方だけを押すおじさん",
+    "title": "並進する直列ばねの片側に撃力を与えるおじさん",
     "dependencies": [
       "FORM-MEC"
     ],
@@ -249,5 +250,13 @@
       "FORM-EM"
     ],
     "detail": "plan/Q-ATM-001.md"
+  },
+  {
+    "id": "Q-MEC-004",
+    "title": "振り子の最下点で固定を解除するおじさん",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "plan/Q-MEC-004.md"
   }
 ]
