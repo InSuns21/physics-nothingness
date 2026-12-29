@@ -37,6 +37,6 @@ test('cart support and spring attachment are exact throughout both trials',()=>{
     near(c.left,center-G.cartHalf);near(c.right,center+G.cartHalf);
     assert.ok(c.left>G.wall);assert.ok(c.springY>c.bodyTop&&c.springY<c.bodyBottom);
     for(const x of c.wheelXs)assert.ok(x-c.wheelR>=c.left&&x+c.wheelR<=c.right);
-    const nums=cartSpring(center).match(/-?\\d+(?:\\.\\d+)?/g).map(Number);near(nums[0],G.wall);near(nums[1],c.springY);near(nums.at(-2),c.left);near(nums.at(-1),c.springY);
+    const nums=cartSpring(center).split(/[ML ]+/).filter(Boolean).map(Number);near(nums[0],G.wall);near(nums[1],c.springY);near(nums.at(-2),c.left);near(nums.at(-1),c.springY);
   }
 });
