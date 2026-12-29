@@ -25,3 +25,7 @@
 
 
 公式集の `figures` は必要な意味・導出・例を示す `{place,caption,svg}` 配列（place は meaning/derivation/example）。省略は `figureOmissionReason` に理由を記録する。SVGは自作、アクセシビリティ説明付きとし、データと数式を照合する。
+
+## 正本の配置
+
+通常問題の各オブジェクトは `content/problems/<category>/<ID>.json` に保存する。番外編は `content/problems/extra/<course>/<ID>.json`。ファイル名はIDと完全一致し、通常編の分野ディレクトリ名はcategoryの小文字、trackはnormalとする。公式は `content/formulas/<category>.json` の配列。旧集約JSONは使用しない。読み込みと分野・重複検査は `src/content.mjs` に統一する。

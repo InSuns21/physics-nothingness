@@ -19,7 +19,7 @@
 
 ## 開発
 
-Node.js 22 以上で `npm install`、`npm run check`、`npm test`、`npm run build` を実行。`npm run serve` で http://127.0.0.1:4173 を開ける。ブラウザ試験は `npx playwright install chromium` の後 `npm run test:e2e`。生成先は `dist/`（Git管理外）。問題と公式は `content/` のJSON、共有描画は `src/`。MathJaxも生成先に同梱する。サイトの本番公開は次節の手順に従う。
+Node.js 22 以上で `npm install`、`npm run check`、`npm test`、`npm run build` を実行。`npm run serve` で http://127.0.0.1:4173 を開ける。ブラウザ試験は `npx playwright install chromium` の後 `npm run test:e2e`。生成先は `dist/`（Git管理外）。公式は `content/formulas/<category>.json`（分野別配列）、問題は `content/problems/<category>/<ID>.json`（1大問1ファイル、番外編は `content/problems/extra/<course>/<ID>.json`）。共有ローダーは `src/content.mjs`、共有描画は `src/`。旧集約JSONは再作成しない。MathJaxも生成先に同梱する。サイトの本番公開は次節の手順に従う。
 
 ## GitHub Pages 公開
 

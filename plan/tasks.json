@@ -11,7 +11,7 @@
     "id": "FORM-MATH",
     "kind": "formula",
     "title": "数学・近似・全微分",
-    "asset": "content/formulas.json (MATH-*), 数学公式集の分野別ページ、docs/audits/FORM-MATH.md",
+    "asset": "content/formulas/math.json, 数学公式集の分野別ページ、docs/audits/FORM-MATH.md",
     "dependencies": [
       "BASE"
     ],
@@ -32,7 +32,7 @@
     "id": "FORM-THM",
     "kind": "formula",
     "title": "熱公式集",
-    "asset": "content/formulas.json (THM-*), formulas-thm.html (generated), tests/thermal-formulas.test.mjs, tests/thermal-formulas.spec.mjs, docs/audits/FORM-THM.md",
+    "asset": "content/formulas/thm.json, formulas-thm.html (generated), tests/thermal-formulas.test.mjs, tests/thermal-formulas.spec.mjs, docs/audits/FORM-THM.md",
     "dependencies": [
       "BASE",
       "FORM-MATH"
@@ -65,7 +65,7 @@
     "id": "FORM-ATM",
     "kind": "formula",
     "title": "原子公式集",
-    "asset": "content/formulas.json (ATM-*), formulas-atm.html (generated), tests/atomic-formulas.test.mjs, tests/atomic-formulas.spec.mjs, docs/audits/FORM-ATM.md",
+    "asset": "content/formulas/atm.json, formulas-atm.html (generated), tests/atomic-formulas.test.mjs, tests/atomic-formulas.spec.mjs, docs/audits/FORM-ATM.md",
     "dependencies": [
       "BASE",
       "FORM-MATH"
@@ -294,7 +294,7 @@
     "id": "Q-MEC-001",
     "kind": "problem",
     "title": "液体を替えて台車を坂の上へ動かすおじさん",
-    "asset": "content/problems.json (MEC-001), src/physics/immersed-cart.mjs, src/web/immersed-cart-player.mjs, tests/immersed-cart.test.mjs, docs/audits/Q-MEC-001.md",
+    "asset": "content/problems/mec/MEC-001.json, src/physics/immersed-cart.mjs, src/web/immersed-cart-player.mjs, tests/immersed-cart.test.mjs, docs/audits/Q-MEC-001.md",
     "dependencies": [
       "FORM-MEC"
     ],
@@ -334,7 +334,7 @@
     "id": "Q-EM-001",
     "kind": "problem",
     "title": "抵抗線の上で接点を動かすおじさん",
-    "asset": "content/problems.json (EM-001), src/physics/resistor-contacts.mjs, src/web/resistor-contacts-player.mjs, tests/resistor-contacts.test.mjs, docs/audits/Q-EM-001.md",
+    "asset": "content/problems/em/EM-001.json, src/physics/resistor-contacts.mjs, src/web/resistor-contacts-player.mjs, tests/resistor-contacts.test.mjs, docs/audits/Q-EM-001.md",
     "dependencies": [
       "FORM-EM"
     ],
@@ -384,7 +384,7 @@
     "id": "Q-THM-001",
     "kind": "problem",
     "title": "理想的ではない気体をゆっくり圧縮するおじさん",
-    "asset": "content/problems.json (THM-001), src/physics/thermal-compression.mjs, 描画・操作・検証、docs/audits/Q-THM-001.md",
+    "asset": "content/problems/thm/THM-001.json, src/physics/thermal-compression.mjs, 描画・操作・検証、docs/audits/Q-THM-001.md",
     "dependencies": [
       "FORM-THM"
     ],
@@ -935,7 +935,7 @@
     "id": "REV-VISUAL",
     "kind": "revision",
     "title": "公式集の図版とSHM-003の静止解説図の補強",
-    "asset": "content/formulas.json, content/problems.json, src/render.mjs, docs/audits/REV-VISUAL.md, tests/",
+    "asset": "content/formulas/, content/problems/, src/render.mjs, docs/audits/REV-VISUAL.md, tests/",
     "dependencies": [
       "BASE",
       "FORM-MATH"
@@ -992,7 +992,7 @@
     "id": "REV-CONTACT",
     "kind": "revision",
     "title": "フックの法則・単振動の支持面と接続の再点検",
-    "asset": "content/formulas.json, src/physics/shm-geometry.mjs, src/render.mjs, src/web/site.mjs, tests/, docs/audits/REV-CONTACT.md",
+    "asset": "content/formulas/, src/physics/shm-geometry.mjs, src/render.mjs, src/web/site.mjs, tests/, docs/audits/REV-CONTACT.md",
     "dependencies": [
       "REV-VISUAL"
     ],
@@ -1012,7 +1012,7 @@
     "id": "REV-FORMULA-HIGH-SCHOOL",
     "kind": "revision",
     "title": "高校物理公式集としての表記・解説・カード横断改訂",
-    "asset": "content/formulas.json, 必要な共通表示・テスト, docs/audits/REV-FORMULA-HIGH-SCHOOL.md",
+    "asset": "content/formulas/, 必要な共通表示・テスト, docs/audits/REV-FORMULA-HIGH-SCHOOL.md",
     "dependencies": [
       "BASE",
       "FORM-MATH",
@@ -1035,7 +1035,7 @@
     "id": "REV-FLASHCARD-QA",
     "kind": "revision",
     "title": "公式カードの出題・解答・再開閉の修正",
-    "asset": "src/web/site.mjs, src/render.mjs, content/formulas.json, tests/, DESIGN.md, prompts/formula-writing.md",
+    "asset": "src/web/site.mjs, src/render.mjs, content/formulas/, tests/, DESIGN.md, prompts/formula-writing.md",
     "dependencies": [
       "BASE"
     ],
@@ -1120,7 +1120,7 @@
     "id": "Q-THM-004",
     "kind": "problem",
     "title": "温度の違う二容器の液滴を消すおじさん",
-    "asset": "content/problems.json THM-004、熱力学アニメーション、数値検査、docs/audits/THM-004.md",
+    "asset": "content/problems/thm/THM-004.json、熱力学アニメーション、数値検査、docs/audits/THM-004.md",
     "dependencies": [
       "FORM-THM",
       "REF-ISCT"
@@ -1576,13 +1576,12 @@
     "id": "REV-MEC009-FRICTION",
     "kind": "revision",
     "title": "MEC-009の摩擦接触面と床の図版修正",
-    "asset": "content/problems.json, src/physics/sliding-load.mjs, tests/sliding-load.test.mjs, AGENTS.md",
+    "asset": "content/problems/, src/physics/sliding-load.mjs, tests/sliding-load.test.mjs, AGENTS.md",
     "dependencies": [
       "Q-MEC-009"
     ],
     "detail": "床の斜線を除去し水平抵抗なし、荷物と荷台の接触面の摩擦ありを明示。解説アニメーションと規約・回帰検査も整合させる。"
-  }
-,
+  },
   {
     "id": "REV-LISTING-TOC",
     "kind": "revision",
