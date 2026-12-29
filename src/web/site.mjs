@@ -157,7 +157,14 @@ if(reference&&flash){
     if(open||!deck[index])return;
     const {f}=deck[index];
     const eq=document.createElement('div');eq.textContent='\\['+f.equation+'\\]';answer.append(eq);
-    for(const [label,value] of [['意味',f.meaning],['成立条件',f.conditions],['記号の意味と単位',f.units]]){
+    const table=document.createElement('table');table.className='formula-symbols';table.setAttribute('aria-label','記号の意味と単位');
+    const title=document.createElement('p'),heading=document.createElement('strong');heading.textContent='記号の意味と単位';title.append(heading);answer.append(title);
+    const head=table.createTHead().insertRow();
+    for(const label of ['記号','意味','単位']){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}
+    const tbody=table.createTBody();
+    for(const definition of f.units){const row=tbody.insertRow(),symbol=document.createElement('th');symbol.scope='row';symbol.textContent=definition.symbol;row.append(symbol);row.insertCell().textContent=definition.meaning;row.insertCell().textContent=definition.unit;}
+    answer.append(table);
+    for(const [label,value] of [['意味',f.meaning],['成立条件',f.conditions]]){
       if(!value)continue;
       const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=label+'：';p.append(strong);answer.append(p);
       for(const line of String(value).split('\n')){const row=document.createElement('div');row.className='formula-line';row.textContent=line;answer.append(row);}

@@ -31,3 +31,13 @@ main :is(h1,h2,h3,h4){text-wrap:balance}
 .formula-page .toc .sub{padding-left:.6rem;margin:.35rem 0;line-break:strict;overflow-wrap:anywhere}
 .formula-page .formula{scroll-margin-top:1rem}
 @media(max-width:800px){.formula-page .toc ol{columns:1}.formula-page .toc nav{max-height:55vh;overflow-y:auto;padding-right:.3rem}}
+
+/* Symbol definitions: compact, readable three-column reference table. */
+.formula-symbols{margin:.35rem 0 1rem;table-layout:fixed;line-height:1.55;font-size:.94rem}
+.formula-symbols th,.formula-symbols td{padding:.4rem .55rem;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.formula-symbols thead th{background:none;font-size:.88rem;color:#4c5b65}
+.formula-symbols th:first-child{width:20%}
+.formula-symbols th:last-child{width:26%}
+.formula-symbols tbody th{background:none;font-weight:400}
+.formula-symbols tbody mjx-container{max-width:100%;overflow-x:auto;vertical-align:middle}
+@media(max-width:800px){.formula-symbols{font-size:.88rem}.formula-symbols th,.formula-symbols td{padding:.35rem .3rem}.formula-symbols th:first-child{width:24%}.formula-symbols th:last-child{width:25%}}
