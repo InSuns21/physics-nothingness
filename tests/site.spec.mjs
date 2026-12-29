@@ -2,6 +2,8 @@ import {test,expect} from '@playwright/test';
 import {readdirSync,readFileSync,existsSync} from 'node:fs';
 import {resolve,dirname,join} from 'node:path';
 const problem='/problems/SHM-003.html';
+const formulas=JSON.parse(readFileSync('content/formulas.json','utf8'));
+const nCards=formulas.reduce((n,f)=>n+f.cards.length,0),nStandard=formulas.filter(f=>f.level!=='advanced').reduce((n,f)=>n+f.cards.length,0);
 test('all generated pages and local anchors exist',async({page})=>{
   const files=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html'));
   for(const file of files){
@@ -14,7 +16,7 @@ test('all generated pages and local anchors exist',async({page})=>{
     }
   }
   await page.goto('/');await expect(page.getByRole('heading',{name:'きょむ物理演習'})).toBeVisible();
-  await page.goto('/extra.html');await expect(page.locator('.problem-row')).toHaveCount(0);
+  await page.goto('/extra.html');await expect(page.getByRole('heading',{name:'番外編'})).toBeVisible();
 });
 test('desktop problem and analytical animation',async({page},info)=>{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -58,11 +60,12 @@ test('mobile layout, anchors, reduced motion and print',async({page},info)=>{
   await page.emulateMedia({media:'print'});await expect(page.locator('[data-play]')).not.toBeVisible();
 });
 test('tag filtering and search',async({page})=>{
-  await page.goto('/problems.html');await expect(page.locator('.problem-row:visible')).toHaveCount(1);
+  await page.goto('/problems.html');const pilot=page.locator('[data-id="SHM-003"]');await expect(pilot).toBeVisible();
   await page.locator('[data-query]').fill('不存在');await expect(page.locator('[data-empty]')).toBeVisible();
-  await page.locator('button[type="reset"]').click();await expect(page.locator('.problem-row:visible')).toHaveCount(1);
-  await page.locator('[data-tag]').first().check();await expect(page.locator('.problem-row:visible')).toHaveCount(1);
-  await page.locator('[data-difficulty-filter]').selectOption('D4');await expect(page.locator('[data-empty]')).toBeVisible();
+  await page.locator('button[type="reset"]').click();await expect(pilot).toBeVisible();
+  await page.locator('[data-tag][value="単振動"]').check();await expect(pilot).toBeVisible();
+  await page.locator('[data-tag][value="保存則"]').check();await expect(pilot).toBeVisible();
+  await page.locator('[data-difficulty-filter]').selectOption('D4');await expect(pilot).toBeHidden();
 });
 test('formula cards, persistence, filtering and print',async({page},info)=>{
   await page.goto('/formulas.html');await expect(page.locator('.formula mjx-container').first()).toBeVisible();
@@ -71,13 +74,27 @@ test('formula cards, persistence, filtering and print',async({page},info)=>{
   await page.locator('[data-f-reveal]').click();await expect(answer).toBeVisible();await expect(answer.locator('mjx-container').first()).toBeVisible();
   await page.screenshot({path:info.outputPath('cards.png'),fullPage:true});
   await page.locator('[data-f-card]').screenshot({path:info.outputPath('cards-detail.jpg'),type:'jpeg',quality:75});
-  await page.locator('[data-f-learned]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 1 / 8');
+  await page.locator('[data-f-learned]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 1 / '+nCards);
   await expect(answer).toBeEmpty();
-  await page.reload();await page.locator('[data-mode="cards"]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 1 / 8');
-  await page.locator('[data-f-unlearned]').check();await expect(page.locator('[data-f-progress]')).toContainText('/ 7');
-  await page.locator('[data-f-category]').selectOption('ATM');await expect(page.locator('[data-f-empty]')).toBeVisible();
+  await page.reload();await page.locator('[data-mode="cards"]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 1 / '+nCards);
+  await page.locator('[data-f-unlearned]').check();await expect(page.locator('[data-f-progress]')).toContainText('/ '+(nStandard-1));
+  const emptyCat=['MATH','MEC','SHM','THM','WAV','OPT','EM','ATM','MIX'].find(c=>!formulas.some(f=>f.category===c));if(emptyCat){await page.locator('[data-f-category]').selectOption(emptyCat);await expect(page.locator('[data-f-empty]')).toBeVisible();}
   await page.locator('[data-f-category]').selectOption('');await page.locator('[data-f-level]').selectOption('all');await expect(page.locator('[data-f-empty]')).not.toBeVisible();
   await page.locator('[data-f-order]').selectOption('shuffle');await page.locator('[data-f-next]').click();await page.locator('[data-f-prev]').click();
-  await page.locator('[data-f-reset]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 0 / 8');
+  await page.locator('[data-f-reset]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 0 / '+nCards);
   await page.emulateMedia({media:'print'});await expect(page.locator('#flashcards')).not.toBeVisible();await expect(page.locator('#formula-reference')).toBeVisible();
+});
+
+test('mobile cards and all-answer controls',async({page},info)=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto(problem);
+  await page.locator('[data-open-answers]').click();await expect(page.locator('details.answer[open]')).toHaveCount(3);
+  await page.locator('[data-close-answers]').click();await expect(page.locator('details.answer[open]')).toHaveCount(0);
+  await page.goto('/formulas.html');await page.locator('[data-mode="cards"]').click();
+  await page.locator('[data-f-reveal]').focus();await page.keyboard.press('Enter');
+  await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  await page.screenshot({path:info.outputPath('mobile-cards.png'),fullPage:true});
+  await page.locator('[data-f-review]').click();
+  await page.locator('[data-f-link]').click();await expect(page.locator('#formula-reference')).toBeVisible();
 });

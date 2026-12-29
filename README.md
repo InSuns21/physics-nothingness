@@ -17,4 +17,6 @@
 - [出典と権利](docs/source-policy.md)
 - [問題データ規約](docs/problem-schema.md)
 
-初期段階は仕様と計画の整備。公式集・演習の公開状態は実装後に確認する。GitHub Pages 用の静的サイトを予定。
+## 開発
+
+Node.js 22 以上で `npm install`、`npm run check`、`npm test`、`npm run build` を実行。`npm run serve` で http://127.0.0.1:4173 を開ける。ブラウザ試験は `npx playwright install chromium` の後 `npm run test:e2e`。生成先は `dist/`（Git管理外）。問題と公式は `content/` のJSON、共有描画は `src/`。MathJaxも生成先に同梱する。サイトの本番公開は別途確認する。
