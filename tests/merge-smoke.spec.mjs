@@ -313,7 +313,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
         await slider.fill('0.2');await expect(out).toContainText('I = 0.000 A');
         await slider.fill('0.6');await expect(out).toContainText('I = 0.200 A');
-        await slider.fill('1.0');await expect(out).toContainText('I = 0.000 A');
+        await slider.fill('1');await expect(out).toContainText('I = 0.000 A');
         await slider.fill('1.4');await expect(out).toContainText('I = -0.200 A');
         await slider.fill(String(2*Math.PI/4));await expect(out).toContainText('熱 = 6.28 mJ');
         const gap=await player.evaluate(el=>el.querySelector('.controls').getBoundingClientRect().top-el.querySelector('[data-sector-graphic]').getBoundingClientRect().bottom);expect(gap).toBeLessThan(150);
