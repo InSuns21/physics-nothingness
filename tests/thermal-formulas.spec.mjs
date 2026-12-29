@@ -23,6 +23,20 @@ test('thermal reference, actual equations, figures, cards and print',async({page
         if(width!==768)await fig.screenshot({path:info.outputPath(f.id+'-'+i+'-'+width+'.png')});
       }
     }
+    const gaps=await page.locator('#THM-KINETIC-01 svg').evaluate(svg=>{
+      const wall=svg.querySelector('rect'),circle=svg.querySelector('circle');
+      const n=(el,k)=>Number(el.getAttribute(k));
+      const [incoming,outgoing]=Array.from(svg.querySelectorAll('path')).filter(p=>p.getAttribute('stroke-width')==='2.4');
+      const start=outgoing.getPointAtLength(0),end=incoming.getPointAtLength(incoming.getTotalLength());
+      return [n(wall,'x')+n(wall,'width')-n(circle,'cx')-n(circle,'r'),start.x-n(circle,'cx'),start.y-n(circle,'cy'),end.x-n(circle,'cx'),end.y-n(circle,'cy')];
+    });
+    for(const v of gaps)expect(Math.abs(v)).toBeLessThan(.002);
+    const piston=await page.locator('#THM-WORK-01 svg').first().evaluate(svg=>{
+      const [gas,initial,final]=svg.querySelectorAll('rect'),[move,dim1,dim2,dim]=svg.querySelectorAll('line');
+      const n=(el,k)=>Number(el.getAttribute(k));
+      return [n(gas,'x')+n(gas,'width')-n(initial,'x'),n(gas,'y')-n(initial,'y'),n(gas,'height')-n(initial,'height'),n(initial,'x')-n(dim1,'x1'),n(final,'x')-n(dim2,'x1'),n(initial,'y')+n(initial,'height')-n(dim1,'y1'),n(final,'y')+n(final,'height')-n(dim2,'y1'),n(dim,'x1')-n(dim1,'x1'),n(dim,'x2')-n(dim2,'x1')];
+    });
+    for(const v of piston)expect(Math.abs(v)).toBeLessThan(.002);
     await page.locator('[data-mode="cards"]').click();
     await expect(page.locator('[data-f-answer]')).toBeEmpty();
     await page.locator('[data-f-category]').selectOption('THM');
