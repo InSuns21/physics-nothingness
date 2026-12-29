@@ -127,3 +127,20 @@ test('math subject page and advanced cards',async({page},info)=>{
     await lecture.screenshot({path:info.outputPath('lecture-'+width+'.png')});
   }
 });
+
+test('Japanese prose wraps naturally and equations remain readable',async({page},info)=>{
+  for(const width of [1280,768,390]){
+    await page.setViewportSize({width,height:844});await page.goto(problem);
+    await page.locator('[data-open-answers]').click();
+    await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
+    const setup=page.locator('#setup');
+    await expect(setup.locator('p')).toHaveCount(4);
+    expect(await setup.locator('p').first().evaluate(el=>getComputedStyle(el).lineBreak)).toBe('strict');
+    expect(await setup.locator('p').first().evaluate(el=>getComputedStyle(el).textWrap)).toContain('pretty');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await expect(page.locator('mjx-merror')).toHaveCount(0);
+    for(const id of ['setup','answer-2','lecture']){
+      const section=page.locator('#'+id);await section.screenshot({path:info.outputPath(id+'-'+width+'.png')});
+    }
+  }
+});
