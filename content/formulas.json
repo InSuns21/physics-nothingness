@@ -3358,7 +3358,9 @@
     "derivation": "媒質が変わっても境界面で振動数 \\(f\\) は変わりません。\n\\[c=f\\lambda_0,\\quad v=f\\lambda\\]\n二式の比を取り、屈折率の定義を使います。",
     "example": "真空中の波長 \\(600\\,\\mathrm{nm}\\) の光が屈折率1.50の媒質に入ると、\n\\[v=\\frac{3.00\\times10^8}{1.50}=2.00\\times10^8\\,\\mathrm{m/s}\\]\n\\[\\lambda=600/1.50=400\\,\\mathrm{nm}\\]",
     "misuse": "媒質で波長が変わっても振動数は変わりません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-003"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -3454,7 +3456,9 @@
     "derivation": "境界に沿った波面の到達間隔は両側で等しく、幾何学的に \\(\\sin i/\\sin r=v_1/v_2\\) になります。光速と屈折率は反比例し、振動数は境界の両側で同じです。",
     "example": "屈折率1.00から1.50へ入射角 \\(30^\\circ\\) で入ると、\n\\[\\sin r=\\frac{1.00}{1.50}\\sin30^\\circ=\\frac13\\]\n\\[r\\simeq19.5^\\circ\\]",
     "misuse": "屈折率の比を逆にしないでください。入射側より屈折率が大きければ屈折角は小さくなります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-003"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -3502,7 +3506,9 @@
     "derivation": "屈折角が90°になる入射角を臨界角とします。屈折の法則に代入すると、\n\\[n_1\\sin i_{\\mathrm c}=n_2\\sin90^\\circ=n_2\\]\nこれを超える入射角では実数の屈折角が存在しません。",
     "example": "屈折率1.50のガラスから空気（1.00）へ進むとき、\n\\[\\sin i_{\\mathrm c}=1.00/1.50=2/3\\]\n\\[i_{\\mathrm c}\\simeq41.8^\\circ\\]\n入射角50°なら全反射します。",
     "misuse": "低屈折率側から高屈折率側へ入射しても全反射は起こりません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-003"
+    ],
     "cards": [
       {
         "type": "equation",
