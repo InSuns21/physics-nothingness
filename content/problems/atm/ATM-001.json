@@ -1,0 +1,133 @@
+{
+  "id": "ATM-001",
+  "title": "光電子を電圧で選別するおじさん",
+  "category": "ATM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "光電効果",
+    "荷電粒子",
+    "電位",
+    "保存則",
+    "微積分",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "ATM-PHOTON-01",
+    "ATM-ACCEL-01",
+    "ATM-PHOTO-01"
+  ],
+  "prerequisites": [
+    "光電効果と仕事関数",
+    "電位と電気的位置エネルギー",
+    "一次関数・二次関数の積分"
+  ],
+  "assumptions": [
+    "光電子はすべて試料面に垂直に検出板へ向けて出る。接触電位差・電子間相互作用・散乱を無視する。",
+    "試料AとBの電流は別々に測定でき、合計は二つの測定値の和とする。光の強度は一定。"
+  ],
+  "problem": "<p>あるおじさんは、二種類の金属試料A、Bに同じ単色光を当て、検出板に届く光電子の数を調べた。試料の電位を0、検出板の電位を \\(-V\\) とし、\\(V\\ge0\\) を少しずつ変える。</p><p>光子1個のエネルギーは \\(5.0\\,\\mathrm{eV}\\) で、仕事関数はAが \\(2.0\\,\\mathrm{eV}\\)、Bが \\(3.0\\,\\mathrm{eV}\\) である。電子の電荷は \\(-e\\)、\\(e=1.60\\times10^{-19}\\,\\mathrm C\\) とする。各試料から出た電子の最大運動エネルギーをそれぞれ \\(E_{\\mathrm A},E_{\\mathrm B}\\) とする。</p><p>初めの運動エネルギーを \\(K\\) とする。Aでは \\(K=0\\) から \\(E_{\\mathrm A}\\) まで一様に分布し、Bでは \\(K=0\\) から \\(E_{\\mathrm B}\\) まで、単位エネルギー当たりの放出数が \\(K\\) に比例する。両者とも範囲外では放出数は0である。</p><p>減速電圧が0のときの電流の大きさを \\(J_{\\mathrm A},J_{\\mathrm B}\\) とする。おじさんが別々の測定から求めた合計電流は、電圧0 Vでは10.0 μA、1.0 Vでは7.0 μAであった。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 235\" role=\"img\" aria-label=\"金属試料から右へ出た電子が、負の電位にある検出板まで進む。試料AとBは別々に測る。\"><rect x=\"42\" y=\"30\" width=\"315\" height=\"152\" rx=\"8\" fill=\"#f5f8fa\" stroke=\"#64748b\"/><text x=\"200\" y=\"20\" text-anchor=\"middle\">真空</text><rect x=\"89\" y=\"50\" width=\"13\" height=\"109\" fill=\"#d2dce5\" stroke=\"#293941\"/><rect x=\"302\" y=\"50\" width=\"13\" height=\"109\" fill=\"#d2dce5\" stroke=\"#293941\"/><path d=\"M55 40L89 75l-10-3m10 3-3-10\" stroke=\"#9b4d19\" stroke-width=\"2\" fill=\"none\"/><text x=\"25\" y=\"28\">単色光</text><path d=\"M104 91H202l-8-5m8 5-8 5M104 125H202l-8-5m8 5-8 5\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"130\" cy=\"91\" r=\"4\" fill=\"#195f99\"/><circle cx=\"150\" cy=\"125\" r=\"4\" fill=\"#195f99\"/><text x=\"175\" y=\"79\" text-anchor=\"middle\">光電子</text><text x=\"95\" y=\"173\" text-anchor=\"middle\">試料</text><text x=\"308\" y=\"173\" text-anchor=\"middle\">検出板</text><path d=\"M95 159V202H177M223 202H308V159\" stroke=\"#293941\" fill=\"none\"/><rect x=\"177\" y=\"190\" width=\"46\" height=\"24\" fill=\"white\" stroke=\"#293941\"/><text x=\"200\" y=\"207\" text-anchor=\"middle\">V</text><text x=\"165\" y=\"195\">+</text><text x=\"232\" y=\"195\">−</text><text x=\"200\" y=\"231\" text-anchor=\"middle\">減速電圧（検出板を負にする）</text><text x=\"95\" y=\"45\" text-anchor=\"middle\">0 V</text><text x=\"308\" y=\"45\" text-anchor=\"middle\">−V</text></svg>",
+    "caption": "図1　試料AまたはBに対する同一の測定配置。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "両試料の最大運動エネルギーと阻止電圧を求めよ。初めの運動エネルギーが \\(K\\) の光電子が検出板に達する条件を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "A、Bの検出電流の大きさを、それぞれ減速電圧 \\(V\\) と \\(J_{\\mathrm A},J_{\\mathrm B}\\) で表せ。阻止電圧以上の場合も含めること。"
+    },
+    {
+      "id": 3,
+      "html": "二つの合計電流の測定値から \\(J_{\\mathrm A},J_{\\mathrm B}\\) を求め、各試料および合計の電流と電圧の関係をグラフに描け。"
+    },
+    {
+      "id": 4,
+      "html": "減速電圧を2.5 Vにすると、どちらの試料からの電子が検出されるか。1秒当たりに検出される電子の個数と、電圧0 Vのときに比べた合計検出電流の割合を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>光電効果の式 \\(E_{\\max}=h\\nu-W\\) より、</p>\\[E_{\\mathrm A}=5.0-2.0=3.0\\,\\mathrm{eV}\\]\\[E_{\\mathrm B}=5.0-3.0=2.0\\,\\mathrm{eV}\\]<p>電子の電気的位置エネルギーは検出板までに \\(eV\\) 増えます。したがって到達条件は \\(K\\gt eV\\) です。等号の電子は速度0となる境界であり、連続分布では個数の積分に影響しません。阻止電圧はAが3.0 V、Bが2.0 Vです。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>検出電流は、到達する電子の1秒当たりの個数に比例します。Aの分布は一定なので、通過する割合は区間の長さの比です。</p>\\[\\frac{E_{\\mathrm A}-eV}{E_{\\mathrm A}}\\]<p>Bの分布は \\(K\\) に比例するので、通過する割合は分布の面積の比です。</p>\\[\\frac{\\int_{eV}^{E_{\\mathrm B}}K\\,dK}{\\int_0^{E_{\\mathrm B}}K\\,dK}\\]\\[=1-\\left(\\frac{eV}{E_{\\mathrm B}}\\right)^2\\]<p>電子ボルトで表したエネルギーの数値とボルトで表した電圧の数値を対応させます。以下では \\(V\\) の数値をボルト単位で表します。</p>\\[I_{\\mathrm A}=\\begin{cases}J_{\\mathrm A}(1-V/3)&0\\le V\\lt3\\\\0&V\\ge3\\end{cases}\\]\\[I_{\\mathrm B}=\\begin{cases}J_{\\mathrm B}(1-V^2/4)&0\\le V\\lt2\\\\0&V\\ge2\\end{cases}\\]<p>最大エネルギーが同じでないだけでなく、分布の形の違いが電流曲線の形にも表れます。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>電流を μA 単位で計算します。電圧0 Vでは</p>\\[J_{\\mathrm A}+J_{\\mathrm B}=10\\]<p>電圧1 Vでは</p>\\[\\frac23J_{\\mathrm A}+\\frac34J_{\\mathrm B}=7\\]<p>第1式の \\(2/3\\) 倍を第2式から引くと、\\(J_{\\mathrm B}/12=1/3\\) です。</p>\\[J_{\\mathrm B}=4.0\\,\\mathrm{\\mu A}\\]\\[J_{\\mathrm A}=6.0\\,\\mathrm{\\mu A}\\]<p>合計電流を \\(I\\) とすると、0〜2 Vでは \\(I=10-2V-V^2\\)、2〜3 Vでは \\(I=6-2V\\) です（電流は μA 単位）。3 V以上では0になります。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 260\" role=\"img\" aria-label=\"電流グラフ。試料Aは6から0まで直線、Bは4から0まで放物線、合計は10から0。V=1で7、2で2、3で0。\"><path d=\"M55 24V210H365\" stroke=\"#435462\" fill=\"none\"/><path d=\"M55 84H355M55 168H355M155 24V210M255 24V210M355 24V210\" stroke=\"#c4cdd3\" stroke-dasharray=\"4 4\" fill=\"none\"/><path d=\"M55 102L355 210\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M55 138Q155 138 255 210H355\" stroke=\"#9b4d19\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"7 3\"/><path d=\"M55 30Q155 66 255 174L355 210\" stroke=\"#166534\" stroke-width=\"3\" fill=\"none\"/><g fill=\"#166534\"><circle cx=\"155\" cy=\"84\" r=\"4\"/><circle cx=\"255\" cy=\"174\" r=\"4\"/></g><g text-anchor=\"end\"><text x=\"46\" y=\"34\">10</text><text x=\"46\" y=\"88\">7</text><text x=\"46\" y=\"106\">6</text><text x=\"46\" y=\"142\">4</text><text x=\"46\" y=\"178\">2</text><text x=\"46\" y=\"214\">0</text></g><g text-anchor=\"middle\"><text x=\"55\" y=\"228\">0</text><text x=\"155\" y=\"228\">1</text><text x=\"255\" y=\"228\">2</text><text x=\"355\" y=\"228\">3</text></g><text x=\"52\" y=\"16\">I (μA)</text><text x=\"390\" y=\"249\" text-anchor=\"end\">V (V)</text><text x=\"178\" y=\"59\" fill=\"#166534\">合計</text><text x=\"186\" y=\"141\" fill=\"#195f99\">A</text><text x=\"130\" y=\"181\" fill=\"#9b4d19\">B</text></svg><figcaption>図2　検出電流の大きさ。合計曲線は両者を足した値です。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>2.5 VはBの阻止電圧を上回り、Aの阻止電圧より小さいので、Aからの電子だけが届きます。検出電流は</p>\\[I=6.0(1-2.5/3)=1.0\\,\\mathrm{\\mu A}\\]<p>1秒当たりの検出電子数は</p>\\[\\frac Ie=\\frac{1.0\\times10^{-6}}{1.60\\times10^{-19}}\\]\\[=6.25\\times10^{12}\\,\\mathrm{s^{-1}}\\]<p>0 Vでの合計は10.0 μAですから、割合は \\(1.0/10.0=0.10\\)、すなわち10%です。この条件ではBの電子を除けますが、Aの電子も一部しか検出できません。</p>"
+    }
+  ],
+  "numericalResult": "阻止電圧 A: 3.0 V、B: 2.0 V。0 Vでの電流はAが6.0 μA、Bが4.0 μA。2.5 VではAのみ1.0 μA、毎秒 \\(6.25\\times10^{12}\\) 個、合計の10%。",
+  "questionFormats": [
+    "numerical",
+    "graph"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      1,
+      3,
+      4
+    ],
+    "graph": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "photoelectron-filter",
+    "afterQuestion": 3,
+    "params": {
+      "photon": 5,
+      "workA": 2,
+      "workB": 3,
+      "satA": 6,
+      "satB": 4,
+      "max": 3.5,
+      "duration": 8
+    },
+    "caption": "図3　上段は電流に換算したエネルギー分布（色の付いた部分が検出される）。下段は検出電流の合計と現在の電圧。",
+    "learningGoal": "エネルギー分布の面積が電流に対応し、電圧を変えると選別される割合が変化することを理解する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、光電子を減速電圧で選別し、電流の測定から電子のエネルギー分布を知りたかったのです。実際にも阻止電場型分析器を用いた光電子分光が研究されています。電流を減速電圧で微分すると、理想モデルではエネルギーごとの分布を取り出せます。実際には電子の進行方向や接触電位差なども考慮する必要があります。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 3, 6.2 Photoelectric Effect",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect",
+      "scope": "光電効果・阻止電圧・光電流の原理。2026-12-29確認。"
+    },
+    {
+      "title": "京都大学2023年度前期 物理 第II問（第三者掲載）",
+      "url": "https://bouseijuku.sakura.ne.jp/2023kyoto-buturi-mondai.pdf",
+      "scope": "冊子11・12頁（PDF14・15頁）の図と設問の光電子エネルギー分布という論点のみ。2026-12-29確認。大学公式原本は取得未確認。"
+    },
+    {
+      "title": "Z会 2023年度 京大物理 徹底分析",
+      "url": "https://www.zkai.co.jp/kyodai-exam/bunseki/butsuri-2023/",
+      "scope": "最大エネルギー以外の光電子を扱う出題論点の確認。"
+    },
+    {
+      "title": "Spectroscopic Methods to Measure Low-energy Photoelectron from Solids in Medium Vacuum Using a Classic Retarding Field Analyzer",
+      "url": "https://www.jstage.jst.go.jp/article/ejssnt/23/2/23_2025-025/_article/-char/en",
+      "scope": "阻止電場型分析器と光電子エネルギー分布の実際の研究。2026-12-29確認。"
+    }
+  ],
+  "rightsReview": "京都大学2023年度の第三者掲載原本11・12頁と分析を確認。元問の球電極・金属内部準位・選択肢を使わず、二試料の異なる連続分布・合計電流の逆算を独立設計。公式原本は取得できず、転載許可は前提としない。図・数値・誘導・解説は自作。",
+  "verification": "自己試解と別経路の積分・差分による検算、電流の単調性・端点・比を単体テスト化。人間・独立エージェントの試解は未実施。"
+}
