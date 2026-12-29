@@ -271,7 +271,8 @@
       "EM-013",
       "MEC-013",
       "MEC-011",
-      "MEC-005"
+      "MEC-005",
+      "SHM-004"
     ],
     "cards": [
       {
@@ -459,7 +460,8 @@
     "relatedProblemIds": [
       "MEC-001",
       "MEC-002",
-      "MEC-010"
+      "MEC-010",
+      "SHM-004"
     ],
     "cards": [
       {
@@ -691,7 +693,8 @@
     "misuse": "一つの力の仕事を、他の力を無視して運動エネルギー変化と等置しません。",
     "relatedProblemIds": [
       "MEC-009",
-      "MEC-011"
+      "MEC-011",
+      "SHM-004"
     ],
     "cards": [
       {
