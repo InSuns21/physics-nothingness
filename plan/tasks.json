@@ -11,7 +11,7 @@
     "id": "FORM-MATH",
     "kind": "formula",
     "title": "数学・近似・全微分",
-    "asset": "公式集 FORM-MATH（具体パスはclaim時に確定）",
+    "asset": "content/formulas.json (MATH-*), 数学公式集の分野別ページ、docs/audits/FORM-MATH.md",
     "dependencies": [
       "BASE"
     ],
