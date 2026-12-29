@@ -45,7 +45,7 @@ for(const form of qa(document,'[data-problem-filter]')){
   form.addEventListener('input',filter);
   form.addEventListener('change',filter);
   form.addEventListener('submit',e=>{e.preventDefault();filter();});
-  form.addEventListener('reset',()=>queueMicrotask(filter));
+  form.addEventListener('reset',()=>setTimeout(filter,0));
   filter();
 }
 

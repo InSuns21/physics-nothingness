@@ -36,6 +36,8 @@ test('desktop problem and analytical animation',async({page},info)=>{
   await page.locator('#solutions > summary').click();await player.locator('[data-reset]').click();await player.scrollIntoViewIfNeeded();
   await expect(page.locator('mjx-merror')).toHaveCount(0);
   await page.screenshot({path:info.outputPath('desktop.png'),fullPage:true});
+  await player.locator('svg').screenshot({path:info.outputPath('desktop-diagram.jpg'),type:'jpeg',quality:75});
+  await page.locator('#setup svg').screenshot({path:info.outputPath('desktop-setup.jpg'),type:'jpeg',quality:75});
   expect(errors).toEqual([]);
 });
 test('mobile layout, anchors, reduced motion and print',async({page},info)=>{
@@ -51,6 +53,8 @@ test('mobile layout, anchors, reduced motion and print',async({page},info)=>{
     return r.width>0&&(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1);
   }).map(e=>e.textContent));expect(bad).toEqual([]);
   await page.screenshot({path:info.outputPath('mobile.png'),fullPage:true});
+  await page.locator('[data-animation] svg').screenshot({path:info.outputPath('mobile-diagram.jpg'),type:'jpeg',quality:75});
+  await page.locator('#setup svg').screenshot({path:info.outputPath('mobile-setup.jpg'),type:'jpeg',quality:75});
   await page.emulateMedia({media:'print'});await expect(page.locator('[data-play]')).not.toBeVisible();
 });
 test('tag filtering and search',async({page})=>{
@@ -66,6 +70,7 @@ test('formula cards, persistence, filtering and print',async({page},info)=>{
   const answer=page.locator('[data-f-answer]');await expect(answer).toBeHidden();await expect(answer).toBeEmpty();
   await page.locator('[data-f-reveal]').click();await expect(answer).toBeVisible();await expect(answer.locator('mjx-container').first()).toBeVisible();
   await page.screenshot({path:info.outputPath('cards.png'),fullPage:true});
+  await page.locator('[data-f-card]').screenshot({path:info.outputPath('cards-detail.jpg'),type:'jpeg',quality:75});
   await page.locator('[data-f-learned]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 1 / 8');
   await expect(answer).toBeEmpty();
   await page.reload();await page.locator('[data-mode="cards"]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 1 / 8');
