@@ -1,3 +1,4 @@
+import {attachSteppedFloatPlayer} from './stepped-float-player.mjs';
 import {attachTwoLensPlayer} from './two-lens-player.mjs';
 import {attachDefocusPlayer} from './defocus-circle-player.mjs';
 import {attachOrbitPlayer} from './orbit-player.mjs';
@@ -19,6 +20,7 @@ import {attachPistonPlayer} from './two-gas-piston-player.mjs';
 import {attachPrismPlayer} from './prism-player.mjs';
 import {attachPhotoPlayer} from './photoelectron-player.mjs';
 import {attachChargePlayer} from './em-002-player.mjs';
+import {attachSectorPlayer} from './sector-flux-player.mjs';
 import {attachLoopPlayer} from './loop-player.mjs';
 import {attachReversalPlayer} from './reversal-player.mjs';
 import {attachContactPlayer} from './resistor-contacts-player.mjs';
@@ -166,6 +168,7 @@ for(const root of qa(document,'[data-animation-kind="layered-refraction"]'))play
 for(const root of qa(document,'[data-animation-kind="electron-diffraction"]'))players.push(attachDiffractionPlayer(root));
 for(const root of qa(document,'[data-animation-kind="fringe-imaging"]'))players.push(attachImagingPlayer(root));
 for(const root of qa(document,'[data-animation-kind="electric-reversal"]'))players.push(attachReversalPlayer(root));
+for(const root of qa(document,'[data-animation-kind="sector-flux"]'))players.push(attachSectorPlayer(root));
 for(const root of qa(document,'[data-animation-kind="flux-loop"]'))players.push(attachLoopPlayer(root));
 for(const root of qa(document,'[data-animation-kind="em-002-charge"]'))players.push(attachChargePlayer(root));
 for(const root of qa(document,'[data-animation-kind="photoelectron-filter"]'))players.push(attachPhotoPlayer(root));
@@ -184,7 +187,8 @@ for(const root of qa(document,'[data-animation-kind="newton-rings"]'))players.pu
 for(const root of qa(document,'[data-animation-kind="slit-masks"]'))players.push(attachMaskPlayer(root));
 for(const root of qa(document,'[data-animation-kind="defocus-circle"]'))players.push(attachDefocusPlayer(root));
 for(const root of qa(document,'[data-animation-kind="two-lens"]'))players.push(attachTwoLensPlayer(root));
-for(const root of qa(document,'[data-animation]:not([data-animation-kind="two-lens"]):not([data-animation-kind="defocus-circle"]):not([data-animation-kind="orbit-shift"]):not([data-animation-kind="spring-drop"]):not([data-animation-kind="gravity-gradient"]):not([data-animation-kind="cone-motion"]):not([data-animation-kind="water-cart"]):not([data-animation-kind="slit-masks"]):not([data-animation-kind="balance-calibration"]):not([data-animation-kind="pendulum-release"]):not([data-animation-kind="turntable-friction"]):not([data-animation-kind="newton-rings"]):not([data-animation-kind="rlc-half-power"]):not([data-animation-kind="mirror-fringes"]):not([data-animation-kind="radiation-pressure"]):not([data-animation-kind="grating-screen"]):not([data-animation-kind="capacitor-overlap"]):not([data-animation-kind="wedge-fringes"]):not([data-animation-kind="xray-spectrum"]):not([data-animation-kind="rainbow-ray"]):not([data-animation-kind="accelerating-float"]):not([data-animation-kind="rectifier-wave"]):not([data-animation-kind="two-gas-piston"]):not([data-animation-kind="prism-deviation"]):not([data-animation-kind="photoelectron-filter"]):not([data-animation-kind="em-002-charge"]):not([data-animation-kind="flux-loop"]):not([data-animation-kind="fringe-imaging"]):not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"]):not([data-animation-kind="resistor-contacts"]):not([data-animation-kind="electric-reversal"])')){
+for(const root of qa(document,'[data-animation-kind="stepped-float"]'))players.push(attachSteppedFloatPlayer(root));
+for(const root of qa(document,'[data-animation]:not([data-animation-kind="stepped-float"]):not([data-animation-kind="two-lens"]):not([data-animation-kind="defocus-circle"]):not([data-animation-kind="orbit-shift"]):not([data-animation-kind="spring-drop"]):not([data-animation-kind="gravity-gradient"]):not([data-animation-kind="cone-motion"]):not([data-animation-kind="water-cart"]):not([data-animation-kind="slit-masks"]):not([data-animation-kind="balance-calibration"]):not([data-animation-kind="pendulum-release"]):not([data-animation-kind="turntable-friction"]):not([data-animation-kind="newton-rings"]):not([data-animation-kind="rlc-half-power"]):not([data-animation-kind="mirror-fringes"]):not([data-animation-kind="radiation-pressure"]):not([data-animation-kind="grating-screen"]):not([data-animation-kind="capacitor-overlap"]):not([data-animation-kind="wedge-fringes"]):not([data-animation-kind="xray-spectrum"]):not([data-animation-kind="rainbow-ray"]):not([data-animation-kind="accelerating-float"]):not([data-animation-kind="rectifier-wave"]):not([data-animation-kind="two-gas-piston"]):not([data-animation-kind="prism-deviation"]):not([data-animation-kind="photoelectron-filter"]):not([data-animation-kind="em-002-charge"]):not([data-animation-kind="sector-flux"]):not([data-animation-kind="flux-loop"]):not([data-animation-kind="fringe-imaging"]):not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"]):not([data-animation-kind="resistor-contacts"]):not([data-animation-kind="electric-reversal"])')){
   const initial=fromMeasurements(JSON.parse(root.dataset.animation));
   let p=initial,t=0,playing=false,prev=null,raf=0;
   const slider=q(root,'[data-time]'),button=q(root,'[data-play]');

@@ -1,0 +1,137 @@
+{
+  "id": "SHM-004",
+  "title": "段のある浮きを押し込んで振動を比べるおばさん",
+  "category": "SHM",
+  "track": "normal",
+  "status": "formal",
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "tags": [
+    "浮力",
+    "運動方程式",
+    "単振動",
+    "場合分け",
+    "保存則",
+    "グラフ",
+    "数値計算"
+  ],
+  "formulaIds": [
+    "MEC-BUOYANCY-01",
+    "MEC-NEWTON-01",
+    "MEC-ENERGY-01",
+    "SHM-RESTORING-01",
+    "SHM-PERIOD-01"
+  ],
+  "prerequisites": [
+    "アルキメデスの原理",
+    "運動方程式と単振動の周期",
+    "仕事と運動エネルギー"
+  ],
+  "assumptions": [
+    "水の密度を一定とし、水面の高さは変わらないとする。",
+    "ガイドは鉛直運動を妨げず、浮体の傾き、流体抵抗、水の運動に伴う慣性、表面張力、空気の浮力は無視する。",
+    "浮体の底面と頂面は全運動を通じて水面を横切らない。"
+  ],
+  "problem": "<p>あるおばさんは、図1のように断面積が途中で変わる浮体を水槽に入れ、上下に振動させる装置を準備した。</p><p>下段は水平断面積 \\(A_1\\)、高さ \\(h\\)、上段は水平断面積 \\(A_2\\)、高さ \\(H\\) の直柱で、\\(A_2\\gt A_1\\) とする。浮体は鉛直ガイドに沿って上下に動く。水面から底面までの深さを \\(x\\) とし、鉛直下向きを正とする。水の密度を \\(\\rho\\)、重力加速度の大きさを \\(g\\) とする。浮体の質量は \\(m\\) で、静止させたときは下段だけが水中にある。</p>",
+  "diagram": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"上段が太い浮体が水槽内で鉛直ガイドに沿って上下する。水面から底までの深さが x、下段の高さが h。\"><path d=\"M30 45V229H345V45\" fill=\"none\" stroke=\"#344454\" stroke-width=\"2.5\"/><path d=\"M31 110H344V228H31Z\" fill=\"#e0eff8\"/><path d=\"M31 110H344\" stroke=\"#397eaa\" stroke-width=\"2\"/><path d=\"M120 25V215M230 25V215\" stroke=\"#65798a\" stroke-width=\"3\"/><path d=\"M120 38H230V90H214V170H136V90H120Z\" fill=\"#f5e4ce\" stroke=\"#344454\" stroke-width=\"2\"/><path d=\"M230 38H273M230 90H273M214 170H312M230 110H312\" stroke=\"#65798a\" stroke-dasharray=\"4 3\" fill=\"none\"/><path d=\"M260 38V90M253 38H267M253 90H267M260 90V170M253 170H267M298 110V170M291 110H305M291 170H305\" stroke=\"#344454\" fill=\"none\"/><path d=\"M80 134V181L75 174M80 181L85 174\" stroke=\"#344454\" fill=\"none\"/><g font-size=\"15\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"175\" y=\"65\" text-anchor=\"middle\">上段 A₂</text><text x=\"175\" y=\"143\" text-anchor=\"middle\">下段 A₁</text><text x=\"271\" y=\"67\">H</text><text x=\"271\" y=\"132\">h</text><text x=\"308\" y=\"145\">x</text><text x=\"43\" y=\"100\">水面</text><text x=\"42\" y=\"155\">正</text><text x=\"175\" y=\"18\" text-anchor=\"middle\">鉛直ガイド</text><text x=\"47\" y=\"220\">水</text></g></svg>",
+    "caption": "図1　浮体の形状と深さ \\(x\\) の定義（模式図）。ガイドと接する上段は鉛直方向に自由に動く。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "浮力の大きさ \\(B\\) と、浮体にはたらく鉛直方向の合力 \\(F\\) を、\\(0\\lt x\\le h\\) と \\(h\\lt x\\lt h+H\\) のそれぞれの場合について表せ。横軸を \\(x\\) (m)、縦軸を \\(F\\) (N) とするグラフを描き、零点、段差に対応する折点、各区間の傾きを示せ。"
+    },
+    {
+      "id": 2,
+      "html": "浮体だけの場合のつり合いの深さ \\(x_1\\) と、その付近で段差を横切らない単振動の周期 \\(T_1\\) を求めよ。次に、おもりを浮体に固定し、全質量を \\(M\\) とした。今度はつり合いの深さ \\(x_2\\) が上段にある。このときの \\(x_2\\)、段差を横切らない単振動の周期 \\(T_2\\)、それぞれの単振動が成立する振幅の範囲を求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "おもりを取り外し、もとの質量 \\(m\\) の浮体を押し込んだ。段差が水面に達する \\(x=h\\) で下向きの速さが \\(v_0\\) であった。その後、外力を加えない。最も深く沈んだ位置を \\(h+y\\) とし、\\(y\\) を求める関係式を仕事と運動エネルギーから導け。また、段差を横切る振動全体を単一の単振動として扱えない理由を述べよ。"
+    },
+    {
+      "id": 4,
+      "html": "\\(A_1=2.0\\times10^{-3}\\,\\mathrm{m^2}\\)、\\(A_2=4.0\\times10^{-3}\\,\\mathrm{m^2}\\)、\\(h=0.10\\,\\mathrm m\\)、\\(H=0.15\\,\\mathrm m\\)、\\(\\rho=1.0\\times10^3\\,\\mathrm{kg/m^3}\\)、\\(g=10\\,\\mathrm{m/s^2}\\) とする。\\(m=0.16\\,\\mathrm{kg}\\)、\\(M=0.28\\,\\mathrm{kg}\\) のとき、\\(x_1,x_2,T_1,T_2\\) を数値で求めよ。さらに、問(3)の段差通過時の運動エネルギーが \\(0.030\\,\\mathrm J\\) のときの最大深さを求めよ。周期は有効数字2桁で答えよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>浮力は水中にある体積だけで決まります。底面から水面までの深さが \\(h\\) 以下なら、下段の水中部分は底面積 \\(A_1\\)、高さ \\(x\\) の直柱です。段差が水中に入れば下段全体に加えて上段の高さ \\(x-h\\) の部分が水を押しのけます。</p>\\[V=\\begin{cases}A_1x&(0\\lt x\\le h),\\\\ A_1h+A_2(x-h)&(h\\lt x\\lt h+H).\\end{cases}\\]<p>アルキメデスの原理により、浮力の大きさは \\(B=\\rho gV\\) です。浮体を一つの物体として取り出し、下向きを正にとります。ガイドは鉛直方向の力を及ぼしません。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 205\" role=\"img\" aria-label=\"浮体への鉛直力は上向きの浮力と下向きの重力。下向きを正とする。\"><rect x=\"149\" y=\"82\" width=\"52\" height=\"42\" rx=\"2\" fill=\"#f5e4ce\" stroke=\"#344454\"/><path d=\"M175 102V35L170 43M175 35L180 43\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M175 102V173L170 165M175 173L180 165\" stroke=\"#a4521c\" stroke-width=\"2\" fill=\"none\"/><path d=\"M275 82V142L270 134M275 142L280 134\" stroke=\"#344454\" stroke-width=\"1.5\" fill=\"none\"/><g font-size=\"15\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"185\" y=\"29\">B</text><text x=\"185\" y=\"190\">mg</text><text x=\"285\" y=\"116\">正</text><text x=\"116\" y=\"106\" text-anchor=\"end\">浮体</text></g></svg><figcaption>浮体全体の自由物体図。鉛直方向の力のみを示す。矢印の長さは力の大小を表さない。</figcaption></figure>\\[F=mg-B=\\begin{cases}mg-\\rho gA_1x &(x\\le h),\\\\ mg-\\rho g[A_1h+A_2(x-h)] &(x\\gt h).\\end{cases}\\]<p>左側の直線は \\(x=0\\) への延長で \\(mg\\) をとり、\\(x_1=m/(\\rho A_1)\\) でゼロになります。つり合いでは下段だけが水中にあるので \\(0\\lt x_1\\lt h\\) です。両方の式で \\(x=h\\) とすると \\(F=mg-\\rho gA_1h\\) となり、同じ折点を通ります。傾きはそれぞれ \\(-\\rho g A_1,-\\rho g A_2\\)（単位 N/m）。\\(A_2\\gt A_1\\) より右側が急です。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"下向き合力 F と深さ x のグラフ。切片 mg、零点 x1、段差 h で折れ、右側はより急な負の傾き。\"><path d=\"M55 24V205M46 95H375\" stroke=\"#344454\" stroke-width=\"1.6\" fill=\"none\"/><path d=\"M55 38L235 125L340 202\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M55 125H235V95\" stroke=\"#65798a\" stroke-dasharray=\"4 3\" fill=\"none\"/><circle cx=\"235\" cy=\"125\" r=\"3.5\" fill=\"#195f99\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"10\" y=\"19\">F (N)</text><text x=\"47\" y=\"41\" text-anchor=\"end\">mg</text><text x=\"47\" y=\"100\" text-anchor=\"end\">0</text><text x=\"173\" y=\"87\" text-anchor=\"middle\">x₁</text><text x=\"235\" y=\"87\" text-anchor=\"middle\">h</text><text x=\"372\" y=\"87\" text-anchor=\"end\">x (m)</text><text x=\"112\" y=\"45\">−ρgA₁</text><text x=\"290\" y=\"147\">−ρgA₂</text><text x=\"228\" y=\"145\" text-anchor=\"end\">折点</text></g></svg><figcaption>下段につり合い位置がある場合の合力グラフ（模式図）。段差で合力は連続、傾きだけが変わります。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<p>まず浮体だけの場合は、問(1)で得た下段の式に \\(F=0\\) を代入します。</p>\\[mg=\\rho gA_1x_1,\\qquad x_1=\\frac{m}{\\rho A_1}.\\]<p>つり合い位置からの変位を \\(z=x-x_1\\) とすると、重力とつり合い時の浮力が打ち消し合い、合力には変位に比例する部分だけが残ります。</p>\\[\\begin{aligned}ma&=mg-\\rho gA_1(x_1+z)\\\\&=-\\rho gA_1z,\\\\ a&=-\\frac{\\rho gA_1}{m}z.\\end{aligned}\\]<p>加速度は変位に比例して逆向きですから、単振動の条件を満たします。角振動数の二乗が \\(\\rho gA_1/m\\) なので、周期は</p>\\[T_1=2\\pi\\sqrt{\\frac{m}{\\rho gA_1}}.\\]<p>次に全質量 \\(M\\) の場合は、つり合い位置が上段にあるため、浮力に上段の体積も含めます。</p>\\[\\begin{aligned}Mg&=\\rho g[A_1h+A_2(x_2-h)],\\\\ x_2&=h+\\frac{M/\\rho-A_1h}{A_2}.\\end{aligned}\\]<p>変位を \\(z'=x-x_2\\) とすると、つり合い時の体積を差し引くことで、</p>\\[\\begin{aligned}Ma&=Mg-\\rho g[A_1h+A_2(x_2+z'-h)]\\\\&=-\\rho gA_2z',\\\\ T_2&=2\\pi\\sqrt{\\frac{M}{\\rho gA_2}}.\\end{aligned}\\]<p>振幅を \\(b_1,b_2\\) とします。どちらの折り返し点も同じ区間の内部にあれば、この式を一周期にわたって使えます。各平衡位置から区間の左右端までの距離の小さい方が振幅の上限です。</p>\\[\\begin{aligned}0\\lt b_1&\\lt x_1,\\qquad b_1\\le h-x_1,\\\\0\\lt b_2&\\lt h+H-x_2,\\qquad b_2\\le x_2-h.\\end{aligned}\\]<p>段差にちょうど達して反転する場合も理想モデルでは同じ単振動なので、段差側の等号を認めます。底面・頂面が水面に達する場合は本問の条件から除きます。質量の増加だけで周期が長くなるとは限りません。断面積が同時に大きくなると、復元力の傾きも大きくなるからです。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>もとの質量では \\(x_1\\lt h\\) なので、段差通過時の合力は上向きです。その大きさを \\(C=\\rho gA_1h-mg\\gt0\\)、上段での力の傾きの絶対値を \\(k_2=\\rho gA_2\\) とおきます。段差からさらに \\(s\\) だけ深く沈んだ位置での合力は、問(1)の上段の式から</p>\\[F(h+s)=-C-k_2s.\\]<p>下向きに \\(y\\) 進む間、合力は \\(-C\\) から \\(-C-k_2y\\) まで直線的に変わります。力と変位のグラフの符号付き面積が仕事であるため、長方形と三角形に分けて求められます。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 365 215\" role=\"img\" aria-label=\"段差 h から最大深さ h+y までの負の合力のグラフと、その絶対値の台形面積\"><path d=\"M48 30V185M42 54H345\" stroke=\"#344454\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M126 54H287V162L126 94Z\" fill=\"#e4eff7\" stroke=\"none\"/><path d=\"M126 94L287 162\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M126 54V94M287 54V162M48 94H126M48 162H287\" stroke=\"#65798a\" stroke-dasharray=\"4 3\" fill=\"none\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"8\" y=\"22\">F</text><text x=\"40\" y=\"59\" text-anchor=\"end\">0</text><text x=\"126\" y=\"45\" text-anchor=\"middle\">h</text><text x=\"287\" y=\"45\" text-anchor=\"middle\">h+y</text><text x=\"345\" y=\"45\">x</text><text x=\"40\" y=\"98\" text-anchor=\"end\">−C</text><text x=\"210\" y=\"92\" text-anchor=\"middle\">仕事の大きさ</text><text x=\"210\" y=\"118\" text-anchor=\"middle\">台形の面積</text><text x=\"287\" y=\"180\" text-anchor=\"end\">−C−k₂y</text></g></svg><figcaption>下向きに進む区間では合力が負なので、合力の仕事は台形面積に負号をつけた値です。</figcaption></figure>\\[W=-Cy-\\frac12k_2y^2.\\]<p>段差通過時の運動エネルギーは \\(mv_0^2/2\\)、最も深い位置では速さがゼロです。仕事と運動エネルギーの関係を使うと、</p>\\[\\begin{aligned}0-\\frac12mv_0^2&=-Cy-\\frac12k_2y^2,\\\\Cy+\\frac12k_2y^2&=\\frac12mv_0^2.\\end{aligned}\\]<p>\\(y\\gt0\\) に限るので、必要なら二次方程式の正の解 \\(y=(\\sqrt{C^2+k_2mv_0^2}-C)/k_2\\) を選びます。ただし \\(y\\lt H\\) が成立する場合です。</p><p>単振動では、全運動にわたり同一のつり合い位置からの変位と合力が一つの比例関係を満たす必要があります。本問は段差で傾きが \\(-\\rho gA_1\\) から \\(-\\rho gA_2\\) へ変わるため、全区間に共通する比例定数は存在しません。力は段差で連続ですが、その変位に対する変化率が異なります。したがって一つの正弦・余弦曲線で振動全体を表すことはできません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>まず問(2)の一般式に数値を入れます。下段の力の傾きの絶対値は \\(k_1=\\rho gA_1=20\\,\\mathrm{N/m}\\)、上段では \\(k_2=\\rho gA_2=40\\,\\mathrm{N/m}\\) です。</p>\\[\\begin{aligned}x_1&=\\frac{0.16}{1000\\times0.0020}\\\\&=0.080\\,\\mathrm m,\\\\ x_2&=0.10+\\frac{0.28/1000-0.0020\\times0.10}{0.0040}\\\\&=0.120\\,\\mathrm m.\\end{aligned}\\]<p>実際に \\(x_1\\lt h\\lt x_2\\lt h+H\\) が成立し、つり合いの区分が正しいと確認できます。</p>\\[\\begin{aligned}T_1&=2\\pi\\sqrt{0.16/20}\\\\&\\simeq0.56\\,\\mathrm s,\\\\ T_2&=2\\pi\\sqrt{0.28/40}\\\\&\\simeq0.53\\,\\mathrm s.\\end{aligned}\\]<p>質量は増えましたが復元力の傾きの大きさが2倍になり、周期は短くなります。段差を横切らない振幅は両方とも \\(0.020\\,\\mathrm m\\) 以下です。</p><p>問(3)では、浮体の質量は \\(m\\) に戻っています。段差での合力の大きさは</p>\\[C=(1000\\times0.0020\\times0.10-0.16)\\times10=0.40\\,\\mathrm N.\\]<p>段差での運動エネルギーを \\(E_0=0.030\\,\\mathrm J\\) として、問(3)の式を用います。</p>\\[\\begin{aligned}0.40y+20y^2&=0.030,\\\\ y^2+0.020y-0.0015&=0,\\\\ (y-0.030)(y+0.050)&=0.\\end{aligned}\\]<p>深くなる距離 \\(y\\) は正なので \\(y=0.030\\,\\mathrm m\\)。最大深さは</p>\\[\\boxed{x_{\\max}=h+y=0.130\\,\\mathrm m}.\\]<p>これは \\(h+H=0.25\\,\\mathrm m\\) 未満です。仕事の大きさを逆算すると、長方形 \\(0.40\\times0.030=0.012\\,\\mathrm J\\) と三角形 \\(20(0.030)^2=0.018\\,\\mathrm J\\) の和が確かに \\(0.030\\,\\mathrm J\\) になります。浅い側の折り返し点も、つり合い位置から見たエネルギー \\(0.030+20(0.020)^2/2=0.034\\,\\mathrm J\\) を用いると \\(0.080-\\sqrt{2(0.034)/20}\\simeq0.022\\,\\mathrm m\\) であり、底面は水面を越えません。</p>"
+    }
+  ],
+  "numericalResult": "\\(x_1=0.080\\,\\mathrm m,\\ x_2=0.120\\,\\mathrm m,\\ T_1\\simeq0.56\\,\\mathrm s,\\ T_2\\simeq0.53\\,\\mathrm s,\\ x_{\\max}=0.130\\,\\mathrm m\\)",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      1
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "stepped-float",
+    "afterQuestion": 4,
+    "params": {
+      "rho": 1000,
+      "g": 10,
+      "A1": 0.002,
+      "A2": 0.004,
+      "h": 0.1,
+      "H": 0.15,
+      "m": 0.16,
+      "E0": 0.03
+    },
+    "caption": "図2　段差通過時から一周期の解析解。水槽・浮体は鉛直方向を同一尺度で描き、横幅は断面積の大小を表す模式図。",
+    "learningGoal": "段差の通過で位置・速度・合力が連続していても、復元力の傾きが変わることを確認します。"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>浮体の沈み方から液体の密度を求める比重計では、押しのける体積と水面を横切る断面積が重要です。また、浮体の上下振動を設計するときには、断面積による復元力と、周囲の水も動くことによる慣性や抵抗を考慮します。段差を横切ると、単一の振動周期の公式だけでは運動を予測できません。</p><p>おばさんは、おもりを載せた場合と取り外した場合の振動を比べました。比べ終えた後、何をするつもりだったのかは分かりません。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：区分的な振動の接続と周期",
+    "html": "<p>問(3)では、段差を越えると一つの単振動ではなくなると説明しました。しかし各区間の合力は一次式なので、区間ごとに運動方程式を解き、境界でつなげれば一周期の運動を正確に求められます。ここではもとの質量 \\(m\\) で、問(3)のように段差を下向きに通過する運動を考えます。</p><h4>1. 区間ごとの中心と角振動数</h4><p>下段では平衡位置 \\(e_1=x_1\\)、力の傾きの絶対値 \\(k_1=\\rho gA_1\\) です。上段では \\(F=-C-k_2(x-h)\\) なので、これを \\(-k_2(x-e_2)\\) と書き直します。</p>\\[e_2=h-\\frac{C}{k_2},\\qquad \\omega_i=\\sqrt{\\frac{k_i}{m}}\\quad(i=1,2).\\]<p>ここで \\(e_2\\lt h\\) なので、\\(e_2\\) は上段の力の式を外挿した仮想的な中心であり、実際のつり合い位置ではありません。各区間で速度は \\(x'=dx/dt\\)、加速度は \\(x''=d^2x/dt^2\\) と表され、ニュートンの運動方程式は</p>\\[x''+\\omega_i^2(x-e_i)=0.\\]<p>正弦・余弦の2回微分が元の関数の \\(-\\omega_i^2\\) 倍となるため、この式の解は \\(x=e_i+D_i\\cos(\\omega_i t)+S_i\\sin(\\omega_i t)\\) です。初期位置と初速度の2条件から係数が定まります。<a href=\"SHM-003.html\">光を遮る時刻だけ記録するおばさん</a>の大学入門で一般解を導出しています。</p><h4>2. 上段を往復する時間</h4><p>段差を下向きに通過する瞬間を \\(t=0\\) とします。上段での初期条件は \\(x(0)=h,\\ x'(0)=v_0\\) です。代入して係数を求めます。</p>\\[\\begin{aligned}D_2&=h-e_2,\\\\ S_2&=\\frac{v_0}{\\omega_2},\\\\ x(t)&=e_2+D_2\\cos(\\omega_2 t)+S_2\\sin(\\omega_2 t).\\end{aligned}\\]<p>\\(D_2,S_2\\gt0\\) なので、振幅 \\(R_2=\\sqrt{D_2^2+S_2^2}\\)、角 \\(\\phi_2\\) を \\(R_2\\cos\\phi_2=D_2,\\ R_2\\sin\\phi_2=S_2\\) で定めます。余弦の加法定理から</p>\\[x(t)=e_2+R_2\\cos(\\omega_2t-\\phi_2).\\]<p>角度が \\(-\\phi_2\\) から0に達したとき最大深さとなり、\\(+\\phi_2\\) に達したとき再び段差に戻ります。したがって上段での往復時間は \\(\\tau_2=2\\phi_2/\\omega_2\\)。戻ったときの速度は \\(-v_0\\) です。</p><h4>3. 下段への接続と一周期</h4><p>段差で合力が有限かつ連続なので、瞬間的に速度を変える力積はありません。時刻を下段への進入から測り直して \\(u=t-\\tau_2\\) とし、\\(x(0)=h,\\ dx/du=-v_0\\) を使います。</p>\\[\\begin{aligned}D_1&=h-e_1,\\quad S_1=\\frac{v_0}{\\omega_1},\\\\R_1&=\\sqrt{D_1^2+S_1^2},\\\\ x(u)&=e_1+R_1\\cos(\\omega_1u+\\phi_1),\\end{aligned}\\]<p>ただし \\(R_1\\cos\\phi_1=D_1,\\ R_1\\sin\\phi_1=S_1\\) です。角度が \\(\\pi\\) になったとき最も浅くなり、\\(2\\pi-\\phi_1\\) で再び下向きに段差を通過します。下段の往復時間は \\(\\tau_1=(2\\pi-2\\phi_1)/\\omega_1\\) です。こうして位置と速度が初期値に戻る一周期が得られます。</p>\\[T=\\frac{2\\phi_2}{\\omega_2}+\\frac{2\\pi-2\\phi_1}{\\omega_1}.\\]<p>問(4)の値では \\(v_0=\\sqrt{2E_0/m}\\simeq0.612\\,\\mathrm{m/s}\\)、\\(e_1=0.080\\,\\mathrm m,\\ e_2=0.090\\,\\mathrm m\\) です。\\(R_2=0.040\\,\\mathrm m\\) なので最大深さ \\(e_2+R_2=0.130\\,\\mathrm m\\) は通常解答と一致します。角振動数はそれぞれ約 \\(11.18,15.81\\,\\mathrm{rad/s}\\)、\\(\\phi_1\\simeq1.22,\\ \\phi_2\\simeq1.32\\,\\mathrm{rad}\\) より、一周期は約 \\(0.51\\,\\mathrm s\\) です。アニメーションはこれらの式を用いています。</p><p>この周期は初速度、すなわち振幅に依存します。もし断面積が同じなら \\(e_1=e_2,\\omega_1=\\omega_2,\\phi_1=\\phi_2\\) となり、通常の \\(2\\pi/\\omega_1\\) に戻ります。実際の浮体では、水の運動や抵抗によるエネルギー損失も考慮する必要があります。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax College Physics §11.7 Archimedes’ Principle",
+      "url": "https://openstax.org/books/college-physics/pages/11-7-archimedes-principle",
+      "scope": "2026-12-30、押しのけた流体の重さに等しい浮力の法則を本文で照合。図・例は不使用。"
+    },
+    {
+      "title": "OpenStax Physics §5.5 Simple Harmonic Motion",
+      "url": "https://openstax.org/books/physics/pages/5-5-simple-harmonic-motion",
+      "scope": "2026-12-30、復元力の比例関係、平衡位置と振動周期の説明を本文で照合。"
+    },
+    {
+      "title": "順天堂大学 2025年度 一般選抜A方式 物理の出題意図",
+      "url": "https://www.juntendo.ac.jp/assets/8d77af621cc829d04341f901189cdc57.pdf",
+      "scope": "REF-MEDICAL 監査で出題意図を確認した浮体振動の一般論を着想とした。原問の本文・図・数値・誘導は使用せず、本問制作時の原典全文再照合は未実施。"
+    }
+  ],
+  "rightsReview": "既存REF-MEDICALの着想履歴を明記。一般法則の照合のみを行い、段差で断面積が変化する形状、二つの質量、仕事面積と境界接続、数値、全図・解説は独自設計。原問全文との比較・独立第三者レビューは未実施。",
+  "verification": "一般式・数値・仕事・折り返し点を自己検算。区分解析解とエネルギー保存の自動検証を追加。人間の高校生・教員による試解は未実施。docs/audits/Q-SHM-004.md 参照。"
+}
