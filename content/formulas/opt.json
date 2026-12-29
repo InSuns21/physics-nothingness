@@ -771,7 +771,9 @@
     "derivation": "第1暗線の方向では開口の上半分と下半分の対応する点の経路差が半波長になり、対ごとに打ち消します。開口全幅での経路差は \\(a\\sin\\theta=\\lambda\\)。第m暗線では開口を2m等分して同じように打ち消す対を作れます。",
     "example": "幅 \\(0.10\\,\\mathrm{mm}\\)、波長 \\(500\\,\\mathrm{nm}\\) なら第1暗線は、\n\\[\\sin\\theta=\\frac{500\\times10^{-9}}{0.10\\times10^{-3}}=0.0050\\]\n\\[\\theta\\simeq0.0050\\,\\mathrm{rad}\\]",
     "misuse": "中央は明線なので次数0は暗線に含めません。回折格子の明線条件と区別します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-015"
+    ],
     "cards": [
       {
         "type": "equation",

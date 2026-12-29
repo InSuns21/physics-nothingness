@@ -1,0 +1,116 @@
+{
+  "id": "OPT-015",
+  "title": "細長い隙間を狭めて暗い線の間隔を測るおばさん",
+  "category": "OPT",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "回折",
+    "干渉",
+    "近似",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "OPT-SLIT-01",
+    "WAV-PHASE-01"
+  ],
+  "prerequisites": [
+    "波の重ね合わせ",
+    "経路差と位相差",
+    "三角比"
+  ],
+  "assumptions": [
+    "単色平行光がスリットに垂直入射し、開口の照明は一様である。",
+    "受光面は十分遠く、各開口点から観測点へ向かう光の方向は平行とみなせる。スリットの長手方向の端の影響を無視する。"
+  ],
+  "problem": "<p>あるおばさんは、2枚の板の間に細長い隙間を作り、単色の平行光を垂直に入射させた。隙間（単スリット）の幅を \\(a\\)、光の波長を \\(\\lambda\\)、隙間から受光面までの距離を \\(L\\) とする。</p><p>図1の断面内で正面の点をOとする。Oからの変位の大きさを \\(y\\)、正面からの角度の大きさを \\(\\theta\\) とする。\\(a\\gt\\lambda\\) とする。おばさんはOの両側で、最もOに近い暗線の位置を記録し、隙間の幅を変えながら測定を続けた。</p>",
+  "diagram": {
+    "caption": "図1　開口と遠方の受光面。角度と幅は見やすく誇張している。",
+    "svg": "<svg viewBox=\"0 0 440 205\" role=\"img\" aria-label=\"左から平行光が一つの縦長の開口へ入射し、距離Lの受光面の中心Oと点Pを示す。\"><path d=\"M15 95H411\" stroke=\"#9aa7ae\" stroke-dasharray=\"4 4\"/><path d=\"M128 18V69M128 121V174M380 18V174\" stroke=\"#344652\" stroke-width=\"4\"/><path d=\"M18 79H125M18 95H125M18 111H125\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M117 75l8 4-8 4M117 91l8 4-8 4M117 107l8 4-8 4\" stroke=\"#195f99\" fill=\"none\"/><path d=\"M128 95L380 43\" stroke=\"#52616b\" stroke-width=\"1.5\" stroke-dasharray=\"5 3\"/><path d=\"M164 95A36 36 0 0 0 163.25 87.73\" fill=\"none\" stroke=\"#52616b\"/><text x=\"174\" y=\"85\">θ</text><circle cx=\"380\" cy=\"95\" r=\"3\" fill=\"#344652\"/><circle cx=\"380\" cy=\"43\" r=\"3\" fill=\"#344652\"/><text x=\"391\" y=\"99\">O</text><text x=\"391\" y=\"47\">P</text><path d=\"M405 43V95M400 43H410M400 95H410\" stroke=\"#52616b\"/><text x=\"416\" y=\"73\">y</text><path d=\"M106 69V121M101 69H111M101 121H111\" stroke=\"#52616b\"/><text x=\"91\" y=\"99\">a</text><path d=\"M128 185H380M128 180V190M380 180V190\" stroke=\"#52616b\"/><text x=\"254\" y=\"201\" text-anchor=\"middle\">L</text><text x=\"18\" y=\"53\">平行光</text><text x=\"128\" y=\"13\" text-anchor=\"middle\">単スリット</text><text x=\"380\" y=\"13\" text-anchor=\"middle\">受光面</text></svg>"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "開口を上下2等分し、上半分の各点と下半分の対応点を組にする。第1暗線の方向で各組の経路差が半波長になることを利用し、暗線条件を求めよ。さらに開口を \\(2m\\) 等分することで、第 \\(m\\) 暗線の条件を示せ。"
+    },
+    {
+      "id": 2,
+      "html": "第 \\(m\\) 暗線のOからの距離 \\(y_m\\) を \\(a,\\lambda,L,m\\) で表せ。ただし \\(m\\lambda\\lt a\\) とする。Oに最も近い左右の暗線間の距離を中央明部幅 \\(W\\) として求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "小さい角度の範囲で \\(W\\) の近似式を求めよ。\\(L,\\lambda\\) を一定にして \\(a\\) を半分にすると、中央明部幅はどう変わるか説明せよ。また、測定した \\(W\\) から \\(a\\) を求める式を、角度の小ささを仮定せずに導け。"
+    },
+    {
+      "id": 4,
+      "html": "波長 \\(\\lambda=600\\,\\mathrm{nm}\\)、距離 \\(L=1.50\\,\\mathrm{m}\\) とする。幅 \\(a=0.300\\,\\mathrm{mm}\\) と \\(0.150\\,\\mathrm{mm}\\) のときの中央明部幅を、それぞれ近軸近似を用いて有効数字3桁で求めよ。また、中央明部幅 \\(9.00\\,\\mathrm{mm}\\) を測定した場合の開口幅を同じ近似で求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>開口上半分の任意の点と、それより下に \\(a/2\\) だけ離れた点を選びます。遠方へ向かう方向への距離の射影から、経路差の大きさは</p>\\[\\delta=\\frac{a}{2}\\sin\\theta.\\]<p>両点からの光は同じ振幅です。経路差が \\(\\lambda/2\\) なら位相差は \\(\\pi\\) で、組ごとに打ち消し合います。開口全体で光が弱め合うので、第1暗線は</p>\\[a\\sin\\theta_1=\\lambda.\\]<figure><svg viewBox=\"0 0 400 170\" role=\"img\" aria-label=\"開口上半分と下半分の対応する点から平行に進む光。下側の経路が半波長長い。\"><path d=\"M90 25V145\" stroke=\"#52616b\" stroke-dasharray=\"3 3\"/><path d=\"M90 45L310 15M90 65L310 35\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M90 105L310 75M90 125L310 95\" stroke=\"#a4521c\" stroke-width=\"2\"/><path d=\"M90 45L98.03 103.91\" stroke=\"#52616b\" stroke-dasharray=\"4 3\"/><path d=\"M90 105L98.03 103.91\" stroke=\"#a4521c\" stroke-width=\"3\"/><path d=\"M65 45V105M60 45H70M60 105H70\" stroke=\"#52616b\"/><text x=\"35\" y=\"79\">a/2</text><text x=\"114\" y=\"102\">経路差</text><text x=\"245\" y=\"145\">遠方へ（同じ方向）</text></svg><figcaption>図2　上下半分の対応する点を組にする。経路差は縦の間隔そのものではなく、光の進行方向への射影です。</figcaption></figure><p>同様に開口を幅 \\(a/(2m)\\) の細い領域 \\(2m\\) 個に分けます。隣接する領域を2個ずつ組にして、対応点の経路差を \\(\\lambda/2\\) とすれば、すべての組が打ち消し合います。</p>\\[\\frac{a}{2m}\\sin\\theta_m=\\frac{\\lambda}{2}\\quad\\Longrightarrow\\quad\\boxed{a\\sin\\theta_m=m\\lambda}.\\]<p>正面では経路差が0で強め合います。したがって \\(m=0\\) は暗線ではありません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>受光面までの距離と暗線の変位から、直角三角形の関係は \\(y_m=L\\tan\\theta_m\\) です。第1問の条件を使い、</p>\\[\\sin\\theta_m=\\frac{m\\lambda}{a},\\qquad\\cos\\theta_m=\\frac{\\sqrt{a^2-m^2\\lambda^2}}{a}.\\]\\[\\boxed{y_m=\\frac{Lm\\lambda}{\\sqrt{a^2-m^2\\lambda^2}}}.\\]<p>Oの両側に同じ距離の第1暗線があります。中央明部の幅は片側の距離の2倍なので、</p>\\[\\boxed{W=\\frac{2L\\lambda}{\\sqrt{a^2-\\lambda^2}}}.\\]<p>ここでの式は遠方回折の暗線条件を用い、角度の小ささについては近似していません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(\\lambda/a\\ll1\\) のとき、\\(\\sqrt{a^2-\\lambda^2}\\simeq a\\) です。したがって</p>\\[\\boxed{W\\simeq\\frac{2L\\lambda}{a}}.\\]<p>中央明部幅は開口幅に反比例します。開口幅が半分になれば、近似が成り立つ範囲で中央明部幅は2倍になります。開口を狭くすると光が直進しにくくなり、広い方向に回折します。</p><p>近軸近似を用いずに逆算すると、</p>\\[\\begin{aligned}W\\sqrt{a^2-\\lambda^2}&=2L\\lambda,\\\\a^2&=\\lambda^2+\\frac{4L^2\\lambda^2}{W^2},\\\\\\boxed{a}&=\\boxed{\\lambda\\sqrt{1+\\left(\\frac{2L}{W}\\right)^2}}.\\end{aligned}\\]<p>幅は正なので正の平方根を取ります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>波長を \\(6.00\\times10^{-7}\\,\\mathrm m\\) として、先に得た近似式に代入します。</p>\\[\\begin{aligned}W_1&=\\frac{2(1.50)(6.00\\times10^{-7})}{3.00\\times10^{-4}}\\\\&=6.00\\times10^{-3}\\,\\mathrm m=\\boxed{6.00\\,\\mathrm{mm}},\\\\W_2&=\\frac{2(1.50)(6.00\\times10^{-7})}{1.50\\times10^{-4}}\\\\&=1.20\\times10^{-2}\\,\\mathrm m=\\boxed{12.0\\,\\mathrm{mm}}.\\end{aligned}\\]<p>逆算には \\(a\\simeq 2L\\lambda/W\\) を使います。</p>\\[a\\simeq\\frac{2(1.50)(6.00\\times10^{-7})}{9.00\\times10^{-3}}=\\boxed{0.200\\,\\mathrm{mm}}.\\]<p>3例で \\(\\lambda/a\\) は0.004以下です。角度の近似による幅の相対誤差は \\(10^{-5}\\) 未満なので、指定の桁数では無視できます。</p>"
+    }
+  ],
+  "numericalResult": "中央明部幅 \\(6.00\\,\\mathrm{mm},12.0\\,\\mathrm{mm}\\)、逆算した開口幅 \\(0.200\\,\\mathrm{mm}\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "single-slit",
+    "afterQuestion": 4,
+    "params": {
+      "lambda": 6e-7,
+      "L": 1.5,
+      "initialWidth": 0.3
+    },
+    "caption": "図3　開口幅と回折強度分布。受光面の帯と下のグラフは位置が対応する。明るさは各開口幅の中央強度を1として規格化している。",
+    "learningGoal": "開口を狭めると第1暗線が外へ移動し、中央明部幅が広がることを確認する。"
+  },
+  "lecture": {
+    "title": "連続開口の振幅と回折強度",
+    "html": "<p>暗線だけでなく、その間の強度も求めてみます。開口の中心を原点とする幅方向の座標を \\(u\\) とし、\\(-a/2\\le u\\le a/2\\) とします。開口の微小部分から遠方へ向かう光の位相は、中心からの光と比べて \\(ku\\sin\\theta\\) だけずれます。ただし \\(k=2\\pi/\\lambda\\) です。</p><p>一様な開口の左右対称な点では正弦成分が打ち消し合うため、中心方向の振幅 \\(A_0\\) で規格化した合成振幅は、余弦成分の積分で求められます。</p>\\[\\frac{A(\\theta)}{A_0}=\\frac1a\\int_{-a/2}^{a/2}\\cos(ku\\sin\\theta)\\,du.\\]<p>\\(\\theta\\ne0\\) なら積分して</p>\\[\\begin{aligned}\\frac{A(\\theta)}{A_0}&=\\frac{2\\sin(ka\\sin\\theta/2)}{ak\\sin\\theta}\\\\&=\\frac{\\sin\\beta}{\\beta},\\\\\\beta&=\\frac{\\pi a\\sin\\theta}{\\lambda}.\\end{aligned}\\]<p>強度は振幅の2乗に比例するので、</p>\\[\\frac{I(\\theta)}{I(0)}=\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2.\\]<p>\\(\\beta=0\\) では極限値は1です。暗線は \\(\\beta=m\\pi\\)（0以外の整数）に現れ、第1問の条件を再現します。アニメーションでは \\(\\sin\\theta=y/\\sqrt{L^2+y^2}\\) を用いて、観測位置に対するこの規格化分布を表示しています。開口幅の異なる場合の絶対強度は同じとは限りません。</p><p>この遠方近似では開口の各点から観測点までの経路差を一次の項で扱います。開口端での二次の経路補正の目安は \\(a^2/(8L)\\) であり、これが波長に比べ小さいことが必要です。受光面が近い場合はフレネル回折の扱いが必要になります。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは、隙間を狭めると光の模様も狭くなるかどうか確かめたかったらしい。顕微鏡やカメラの絞りでは、回折による広がりが細かい像の識別を制限します。OPT-012で扱った幾何光学のぼけは回折を無視したものであり、絞りを際限なく狭めればよいとは限りません。おばさんは暗線の間隔を記録し終えたものの、その先に何かを観察する予定はなかったようです。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 3 §4.1 Single-Slit Diffraction",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/4-1-single-slit-diffraction",
+      "scope": "2026-12-30本文確認。開口の組分けと暗線条件。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 3 §4.2 Intensity in Single-Slit Diffraction",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/4-2-intensity-in-single-slit-diffraction",
+      "scope": "2026-12-30本文確認。規格化強度と連続開口の重ね合わせ。"
+    }
+  ],
+  "rightsReview": "一般的な回折法則を参照し、測定場面・数値・設問・図・モデルは独自に構成。参照先の図・文章は転載しない。",
+  "verification": "高校生役の自己試解は経路差・三角比・代数のみ。別式の数値検算と分割開口の振幅和で確認。人間による試解・別担当レビューは未実施。"
+}
