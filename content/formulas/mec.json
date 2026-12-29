@@ -627,7 +627,9 @@
     "derivation": "変位方向の力の成分は\n\\[F_{\\parallel}=F\\cos\\theta\\]\n仕事はこの成分と変位の積です。",
     "example": "10 Nの力と変位が60°をなし、2 m移動したとき、\n\\[W=10\\times2\\times\\tfrac12=10\\,\\mathrm J\\]",
     "misuse": "力があっても変位に垂直なら仕事は0です。逆向きの力の仕事は負になります。",
-    "relatedProblemIds": ["MEC-011"],
+    "relatedProblemIds": [
+      "MEC-011"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1042,7 +1044,8 @@
     "misuse": "向心力という新しい力を足しません。実在する力の中心向き成分の合計が必要な向心力です。",
     "relatedProblemIds": [
       "MEC-012",
-      "MEC-004"
+      "MEC-004",
+      "MEC-003"
     ],
     "cards": [
       {
@@ -1167,7 +1170,8 @@
     "example": "ある天体の表面半径をR、そこでのgを8 m/s²とすると、中心から2Rでは\n\\[g'=8/2^2=2\\,\\mathrm{m/s^2}\\]",
     "misuse": "地表からの高度をrとして代入しません。中心からの距離はRと高度の和です。",
     "relatedProblemIds": [
-      "MEC-013"
+      "MEC-013",
+      "MEC-003"
     ],
     "cards": [
       {
@@ -1288,7 +1292,9 @@
     "derivation": "万有引力に逆らって無限遠へ運ぶ仕事はGMm/rです。脱出ぎりぎりでは無限遠の運動エネルギーも0なので、\n\\[\\frac12mv_{\\mathrm{esc}}^2-\\frac{GMm}{r}=0\\]",
     "example": "同じ地点で円軌道の速さが5 km/sなら、\n\\[v_{\\mathrm{esc}}=\\sqrt2\\times5\\simeq7.1\\,\\mathrm{km/s}\\]",
     "misuse": "地表付近だけのmghを無限遠まで適用しません。位置エネルギーの基準も統一します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-003"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1345,7 +1351,9 @@
     "derivation": "中心向きの力は中心まわりの回転の効果を持たないため、面積速度は一定になります。第3法則は円軌道では\n\\[T=2\\pi\\sqrt{a^3/(GM)}\\]\nから確かめられます。楕円軌道については法則として用います。",
     "example": "同じ天体を回る二つの衛星で長半径が4倍なら、\n\\[\\frac{T_2}{T_1}=4^{3/2}=8\\]\n公転周期は8倍です。",
     "misuse": "楕円の長半径は瞬間の中心距離とは異なります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-003"
+    ],
     "cards": [
       {
         "type": "equation",
