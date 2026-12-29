@@ -173,7 +173,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
         await player.locator('[data-reset]').click();await expect(out).toContainText('I = 0.1600 A');
         await player.locator('[data-switch]').click();await expect(out).toContainText('放電中');await expect(out).toContainText('U = 0.0800 J / H₁ = 0.2400 J');
-        await slider.fill(String(3*Math.log(2)));await expect(out).toContainText('H₂ = 0.0600 J');
+        await slider.fill((3*Math.log(2)).toFixed(5));await expect(out).toContainText('H₂ = 0.0600 J');
         await player.screenshot({path:info.outputPath('em002-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
