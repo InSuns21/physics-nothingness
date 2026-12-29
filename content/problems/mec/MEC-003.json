@@ -39,11 +39,11 @@
   "questions": [
     {
       "id": 1,
-      "html": "円軌道の速さ \\(v_c\\) と衛星の単位質量あたりの力学的エネルギーを求めよ。速度変更直後の単位質量あたりの力学的エネルギー \\(\\varepsilon\\) を \\(q,\\mu,r_0\\) で表せ。エネルギーが負となる \\(q>0\\) の範囲を求めよ。"
+      "html": "円軌道の速さ \\(v_c\\) と衛星の単位質量あたりの力学的エネルギーを求めよ。速度変更直後の単位質量あたりの力学的エネルギー \\(\\varepsilon\\) を \\(q,\\mu,r_0\\) で表せ。エネルギーが負となる \\(q\\gt 0\\) の範囲を求めよ。"
     },
     {
       "id": 2,
-      "html": "\\(0<q<2,\\ q\\ne1\\) とし、惑星外部で楕円軌道が実現するものとする。P とは反対側にあるもう一つの転回点の中心距離を \\(r_1\\)、その速さを \\(v_1\\) とする。ケプラーの第2法則と力学的エネルギー保存から \\(r_1/r_0\\) を \\(q\\) の式で表せ。P が近点または遠点になる条件も述べよ。"
+      "html": "\\(0\\lt q\\lt 2,\\ q\\ne1\\) とし、惑星外部で楕円軌道が実現するものとする。P とは反対側にあるもう一つの転回点の中心距離を \\(r_1\\)、その速さを \\(v_1\\) とする。ケプラーの第2法則と力学的エネルギー保存から \\(r_1/r_0\\) を \\(q\\) の式で表せ。P が近点または遠点になる条件も述べよ。"
     },
     {
       "id": 3,
@@ -57,11 +57,11 @@
   "solution": [
     {
       "id": 1,
-      "html": "<figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 250\" role=\"img\" aria-label=\"速度変更終了後、衛星には中心向きの万有引力だけが働く。\"><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><circle cx=\"85\" cy=\"125\" r=\"35\" fill=\"#dce8d9\" stroke=\"#45684a\"/><text x=\"85\" y=\"130\" text-anchor=\"middle\">O</text><rect x=\"320\" y=\"116\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#195f99\"/><path d=\"M316 125H190l11-7m-11 7 11 7\" stroke=\"#a64b21\" stroke-width=\"3\" fill=\"none\"/><text x=\"250\" y=\"109\" text-anchor=\"middle\">GMm/r²</text><path d=\"M329 110V42l-6 10m6-10 6 10\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"341\" y=\"51\">速度</text><text x=\"220\" y=\"225\" text-anchor=\"middle\">橙：力　青：速度（転回点の例）</text></g></svg><figcaption>図2　推力を加え終えた後の力。転回点では速度と万有引力が垂直。</figcaption></figure><p>円運動では万有引力が向心力となるので</p>\\[\\frac{mv_c^2}{r_0}=\\frac{GMm}{r_0^2},\\qquad v_c=\\sqrt{\\frac{\\mu}{r_0}}\\]\\[v_c=\\sqrt{3.60\\times10^7}=6.00\\times10^3\\,\\mathrm{m/s}\\]<p>無限遠を位置エネルギーの基準に取ると、単位質量あたりの力学的エネルギーは</p>\\[\\varepsilon_c=\\frac{v_c^2}{2}-\\frac{\\mu}{r_0}=-\\frac{\\mu}{2r_0}=-1.80\\times10^7\\,\\mathrm{J/kg}\\]<p>速度変更直後からは万有引力だけが働くため、エネルギーは一定です。\\(v_0^2=q\\mu/r_0\\) を代入すると</p>\\[\\varepsilon=\\frac{v_0^2}{2}-\\frac{\\mu}{r_0}=\\frac{\\mu}{r_0}\\left(\\frac q2-1\\right)\\]<p>\\(0<q<2\\) で負となります。ただし、エネルギーが負でも惑星に衝突する場合があるので、軌道が表面より外にあるか別に調べます。</p>"
+      "html": "<figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 250\" role=\"img\" aria-label=\"速度変更終了後、衛星には中心向きの万有引力だけが働く。\"><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><circle cx=\"85\" cy=\"125\" r=\"35\" fill=\"#dce8d9\" stroke=\"#45684a\"/><text x=\"85\" y=\"130\" text-anchor=\"middle\">O</text><rect x=\"320\" y=\"116\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#195f99\"/><path d=\"M316 125H190l11-7m-11 7 11 7\" stroke=\"#a64b21\" stroke-width=\"3\" fill=\"none\"/><text x=\"250\" y=\"109\" text-anchor=\"middle\">GMm/r²</text><path d=\"M329 110V42l-6 10m6-10 6 10\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"341\" y=\"51\">速度</text><text x=\"220\" y=\"225\" text-anchor=\"middle\">橙：力　青：速度（転回点の例）</text></g></svg><figcaption>図2　推力を加え終えた後の力。転回点では速度と万有引力が垂直。</figcaption></figure><p>円運動では万有引力が向心力となるので</p>\\[\\frac{mv_c^2}{r_0}=\\frac{GMm}{r_0^2},\\qquad v_c=\\sqrt{\\frac{\\mu}{r_0}}\\]\\[v_c=\\sqrt{3.60\\times10^7}=6.00\\times10^3\\,\\mathrm{m/s}\\]<p>無限遠を位置エネルギーの基準に取ると、単位質量あたりの力学的エネルギーは</p>\\[\\varepsilon_c=\\frac{v_c^2}{2}-\\frac{\\mu}{r_0}=-\\frac{\\mu}{2r_0}=-1.80\\times10^7\\,\\mathrm{J/kg}\\]<p>速度変更直後からは万有引力だけが働くため、エネルギーは一定です。\\(v_0^2=q\\mu/r_0\\) を代入すると</p>\\[\\varepsilon=\\frac{v_0^2}{2}-\\frac{\\mu}{r_0}=\\frac{\\mu}{r_0}\\left(\\frac q2-1\\right)\\]<p>\\(0\\lt q\\lt 2\\) で負となります。ただし、エネルギーが負でも惑星に衝突する場合があるので、軌道が表面より外にあるか別に調べます。</p>"
     },
     {
       "id": 2,
-      "html": "<p>二つの転回点では速度が動径に垂直です。面積速度一定より</p>\\[\\frac12r_0v_0=\\frac12r_1v_1,\\qquad v_1=\\frac{r_0}{r_1}v_0\\]<p>また、力学的エネルギー保存より</p>\\[\\frac{v_0^2}{2}-\\frac{\\mu}{r_0}=\\frac{v_1^2}{2}-\\frac{\\mu}{r_1}\\]<p>\\(x=r_1/r_0>0\\) とおき、\\(\\mu/r_0\\) で割ると</p>\\[\\frac q2-1=\\frac{q}{2x^2}-\\frac1x\\]\\[(q-2)x^2+2x-q=0\\]\\[(x-1)\\{(q-2)x+q\\}=0\\]<p>最初の根は P 自身です。\\(q\\ne1\\) のもう一つの根を取ると</p>\\[\\boxed{\\frac{r_1}{r_0}=\\frac{q}{2-q}}\\]<p>\\(1<q<2\\) なら \\(r_1>r_0\\) なので P が近点、\\(0<q<1\\) なら \\(r_1<r_0\\) なので P が遠点です。\\(q=1\\) の極限では二つの根が一致し、円軌道になります。\\(q\\) が2に近づくと遠点は無限に遠ざかります。</p>"
+      "html": "<p>二つの転回点では速度が動径に垂直です。面積速度一定より</p>\\[\\frac12r_0v_0=\\frac12r_1v_1,\\qquad v_1=\\frac{r_0}{r_1}v_0\\]<p>また、力学的エネルギー保存より</p>\\[\\frac{v_0^2}{2}-\\frac{\\mu}{r_0}=\\frac{v_1^2}{2}-\\frac{\\mu}{r_1}\\]<p>\\(x=r_1/r_0\\gt 0\\) とおき、\\(\\mu/r_0\\) で割ると</p>\\[\\frac q2-1=\\frac{q}{2x^2}-\\frac1x\\]\\[(q-2)x^2+2x-q=0\\]\\[(x-1)\\{(q-2)x+q\\}=0\\]<p>最初の根は P 自身です。\\(q\\ne1\\) のもう一つの根を取ると</p>\\[\\boxed{\\frac{r_1}{r_0}=\\frac{q}{2-q}}\\]<p>\\(1\\lt q\\lt 2\\) なら \\(r_1\\gt r_0\\) なので P が近点、\\(0\\lt q\\lt 1\\) なら \\(r_1\\lt r_0\\) なので P が遠点です。\\(q=1\\) の極限では二つの根が一致し、円軌道になります。\\(q\\) が2に近づくと遠点は無限に遠ざかります。</p>"
     },
     {
       "id": 3,

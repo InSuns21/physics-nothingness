@@ -266,6 +266,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       await player.locator('[data-peak]').click();await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('spring-drop-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-003'){
+      // A raw '<' in TeX can swallow the rest of a question as an HTML tag
+      // without producing mjx-merror. Check actual rendered formula counts and prose.
+      for(const [prefix,items] of [['q',p.questions.slice(0,2)],['answer',p.solution.slice(0,2)]]){
+        for(const item of items){
+          const section=page.locator('#'+prefix+'-'+item.id);
+          const expected=(item.html.match(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g)||[]).length;
+          await expect(section.locator('mjx-container')).toHaveCount(expected);
+          await expect(section).not.toContainText(/\\[([]/);
+        }
+      }
+      await expect(page.locator('#q-2')).toContainText('とし、惑星外部で楕円軌道が実現するものとする。');
+      await expect(page.locator('#q-2')).toContainText('P が近点または遠点になる条件も述べよ。');
       const player=page.locator('[data-animation-kind="orbit-shift"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),trial=player.locator('[data-orbit-trial]');
       for(const width of [1280,768,390]){
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
