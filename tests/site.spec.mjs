@@ -269,3 +269,50 @@ test('Hooke and SHM contact geometry in actual rendering',async({page},info)=>{
     await page.emulateMedia({media:'print'});await verifyCart(setup);await verifyCart(svg);await setup.screenshot({path:info.outputPath('contact-setup-print-'+width+'.png')});await svg.screenshot({path:info.outputPath('contact-animation-print-'+width+'.png')});await page.emulateMedia({media:'screen'});
   }
 });
+
+test('SHM card supplies its question context and can hide and reveal the answer repeatedly',async({page})=>{
+  test.skip(!(!scope||wantsFormula('SHM-TIME-01')),'unaffected by selected data diff');
+  for(const width of [390,768,1280]){
+    await page.setViewportSize({width,height:844});await page.goto('/formulas.html');
+    await page.locator('[data-mode="cards"]').click();
+    await page.locator('[data-f-category]').selectOption('SHM');
+    await page.locator('[data-f-type]').selectOption('condition');
+    const link=page.locator('[data-f-link]'),next=page.locator('[data-f-next]');
+    const card=page.locator('[data-f-card]'),answer=page.locator('[data-f-answer]'),front=page.locator('[data-f-front-equation]'),button=page.locator('[data-f-reveal]');
+    const deck=formulas.filter(f=>f.category==='SHM'&&f.level!=='advanced').flatMap(f=>f.cards.filter(c=>c.type==='condition').map(c=>({f,c})));
+    const target=deck.findIndex(({f})=>f.id==='SHM-TIME-01');expect(target).toBeGreaterThanOrEqual(0);
+    for(let i=0;i<target;i++)await next.click();
+    await expect(link).toHaveAttribute('href','#SHM-TIME-01');
+    await expect(front.locator('mjx-container')).toBeVisible();
+    await expect(answer).toBeHidden();await expect(answer).toBeEmpty();
+    await expect(button).toHaveText('答えを表示');
+    const position=()=>button.evaluate(el=>{
+      const r=el.getBoundingClientRect(),c=el.closest('[data-f-card]').getBoundingClientRect();
+      return [r.x-c.x,r.y-c.y,r.width,r.height];
+    });
+    await page.evaluate(()=>document.fonts.ready);
+    const closedPosition=await position();
+    await button.focus();await page.keyboard.press('Enter');
+    await expect(button).toHaveText('答えを閉じる');await expect(button).toBeEnabled();await expect(button).toHaveAttribute('aria-expanded','true');
+    await expect(answer.locator('[data-f-direct-answer]')).toContainText('正の折り返し点');
+    await expect(answer.locator('.formula-symbols tbody tr')).toHaveCount(6);
+    await expect(answer.locator('mjx-container').first()).toBeVisible();
+    expect(await position()).toEqual(closedPosition);
+    expect((await button.boundingBox()).y+(await button.boundingBox()).height).toBeLessThanOrEqual((await answer.boundingBox()).y);
+    await button.click();await expect(answer).toBeHidden();await expect(answer).toBeEmpty();await expect(button).toHaveAttribute('aria-expanded','false');
+    expect(await position()).toEqual(closedPosition);
+    await expect(card.locator('[data-f-learned]')).toBeDisabled();
+    await button.click();await expect(answer.locator('[data-f-direct-answer]')).toBeVisible();
+    await button.click();await expect(answer).toBeEmpty();
+    await page.locator('[data-f-type]').selectOption('equation');
+    const equations=formulas.filter(f=>f.category==='SHM'&&f.level!=='advanced');
+    const eqIndex=equations.findIndex(f=>f.id==='SHM-TIME-01');expect(eqIndex).toBeGreaterThanOrEqual(0);
+    for(let i=0;i<eqIndex;i++)await next.click();
+    await expect(link).toHaveAttribute('href','#SHM-TIME-01');
+    await expect(front).toBeHidden();await expect(front).toBeEmpty();await expect(answer).toBeEmpty();
+    await expect(card.locator('[data-f-question]')).toContainText('加速度');
+    await button.click();await expect(answer.locator('mjx-container[display="true"]')).toBeVisible();
+    await expect(page.locator('mjx-merror')).toHaveCount(0);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  }
+});

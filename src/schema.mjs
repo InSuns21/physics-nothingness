@@ -32,7 +32,7 @@ export function validate(problems,formulas){
     for(const ns of Object.values(p.formatEvidence))assert.ok(unique(ns)&&ns.length>0&&ns.every(n=>p.questions.some(q=>q.id===n)),msg+'format evidence questions');
     if(!p.questionFormats.includes('numerical'))assert.ok(nonempty(p.numericalExceptionReason),msg+'numerical exception');
     assert.ok(p.column&&['おじさん','おばさん'].includes(p.column.person)&&nonempty(p.column.html),msg+'column');
-    assert.ok(p.animation&&(p.animation.kind==='shm-gates'?(p.questions.some(q=>q.id===p.animation.afterQuestion)&&nonempty(p.animation.learningGoal)):nonempty(p.animation.omissionReason)&&nonempty(p.animation.staticAlternative)),msg+'animation');
+    assert.ok(p.animation&&(['shm-gates','vapor-transfer','reflection-beat','thermal-compression'].includes(p.animation.kind)?(p.questions.some(q=>q.id===p.animation.afterQuestion)&&nonempty(p.animation.learningGoal)):nonempty(p.animation.omissionReason)&&nonempty(p.animation.staticAlternative)),msg+'animation');
     assert.ok(Array.isArray(p.sources)&&p.sources.length>0&&p.sources.every(s=>nonempty(s.title)&&/^https?:\/\//.test(s.url)&&nonempty(s.scope)),msg+'sources');
     if(p.lecture)assert.ok(nonempty(p.lecture.title)&&nonempty(p.lecture.html),msg+'lecture');
   }
@@ -44,6 +44,7 @@ export function validate(problems,formulas){
     assert.ok(unique(f.relatedProblemIds)&&f.relatedProblemIds.every(id=>pids.has(id)),f.id+' related problem');
     for(const id of f.relatedProblemIds)assert.ok(problems.find(p=>p.id===id).formulaIds.includes(f.id),f.id+' reciprocal link');
     assert.ok(Array.isArray(f.cards)&&f.cards.length>=2&&unique(f.cards.map(c=>c.type))&&f.cards.every(c=>Object.hasOwn(cardTypes,c.type)&&nonempty(c.prompt)),f.id+' cards');
+    assert.ok(f.cards.every(c=>c.type==='equation'||nonempty(c.answer)),f.id+' direct card answer');
     assert.ok(f.cards.some(c=>c.type==='equation')&&f.cards.some(c=>['condition','meaning'].includes(c.type)),f.id+' card coverage');
   }
   for(const p of problems)for(const id of p.formulaIds)assert.ok(formulas.find(f=>f.id===id).relatedProblemIds.includes(p.id),p.id+' reciprocal formula link');

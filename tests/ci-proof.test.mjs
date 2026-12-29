@@ -13,3 +13,10 @@ test('reuse only the identical verified PR tree and matching selected base',()=>
   assert.equal(canReuse({...proof,version:2},context),false);
   assert.equal(canReuse(null,context),false);
 });
+
+test('smoke proof requires identical tree and base and is never represented as full',()=>{
+  const smoke={...proof,mode:'smoke'};
+  assert.equal(canReuse(smoke,context),true);
+  assert.equal(canReuse(smoke,{...context,baseTree:other}),false);
+  assert.equal(canReuse(smoke,{...context,tree:other}),false);
+});

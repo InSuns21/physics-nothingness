@@ -1,3 +1,6 @@
+import {attachThermalPlayer} from './thermal-player.mjs';
+import {attachBeatPlayer} from './beat-player.mjs';
+import {attachVaporPlayer} from './vapor-player.mjs';
 import {fromMeasurements,withPeriod,stateAt} from './physics/shm.mjs';
 import {G,graphPoint,cartSpring,curve,markers} from './physics/shm-geometry.mjs';
 
@@ -57,7 +60,10 @@ for(const form of qa(document,'[data-problem-filter]')){
   filter();
 }
 
-for(const root of qa(document,'[data-animation]')){
+for(const root of qa(document,'[data-animation-kind="vapor-transfer"]'))players.push(attachVaporPlayer(root));
+for(const root of qa(document,'[data-animation-kind="reflection-beat"]'))players.push(attachBeatPlayer(root));
+for(const root of qa(document,'[data-animation-kind="thermal-compression"]'))players.push(attachThermalPlayer(root));
+for(const root of qa(document,'[data-animation]:not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"])')){
   const initial=fromMeasurements(JSON.parse(root.dataset.animation));
   let p=initial,t=0,playing=false,prev=null,raf=0;
   const slider=q(root,'[data-time]'),button=q(root,'[data-play]');
@@ -128,10 +134,29 @@ if(reference&&flash){
   let deck=[],index=0,open=false;
   const get=s=>q(flash,s);
   const category=get('[data-f-category]'),level=get('[data-f-level]'),type=get('[data-f-type]'),order=get('[data-f-order]'),unlearned=get('[data-f-unlearned]');
-  const answer=get('[data-f-answer]');
+  const answer=get('[data-f-answer]'),front=get('[data-f-front-equation]'),revealButton=get('[data-f-reveal]');
+  // Serialize dynamic MathJax jobs; ignore nodes from earlier card renders.
+  let mathQueue=Promise.resolve();
+  function clearMath(root){
+    if(window.MathJax?.typesetClear)window.MathJax.typesetClear([root]);
+    root.replaceChildren();root.hidden=true;
+  }
+  function typeset(node){
+    mathQueue=mathQueue.catch(console.error).then(async()=>{
+      await window.MathJax?.startup?.promise;
+      if(node.isConnected&&window.MathJax?.typesetPromise)await window.MathJax.typesetPromise([node]);
+      if(!node.isConnected)window.MathJax?.typesetClear?.([node]);
+    }).catch(console.error);
+  }
   function clearAnswer(){
-    if(window.MathJax?.typesetClear)window.MathJax.typesetClear([answer]);
-    answer.replaceChildren();answer.hidden=true;open=false;
+    clearMath(answer);open=false;
+    revealButton.textContent='答えを表示';
+    revealButton.setAttribute('aria-expanded','false');
+    get('[data-f-learned]').disabled=true;
+    get('[data-f-review]').disabled=true;
+  }
+  function equationNode(f){
+    const eq=document.createElement('div');eq.textContent='\\['+f.equation+'\\]';return eq;
   }
   function save(){try{localStorage.setItem(key,JSON.stringify(learned));}catch{}}
   function refresh(){
@@ -142,42 +167,50 @@ if(reference&&flash){
     index=0;render();
   }
   function render(){
-    clearAnswer();
+    clearAnswer();clearMath(front);
     const card=deck[index];
     get('[data-f-card]').hidden=!card;
     get('[data-f-empty]').hidden=!!card;
     const done=all.filter(c=>learned[c.id]==='learned').length;
     get('[data-f-progress]').textContent='学習済み '+done+' / '+all.length+' 枚'+(card?'　表示 '+(index+1)+' / '+deck.length:'');
     if(!card)return;
-    get('[data-f-meta]').textContent=card.f.id+' / '+(learned[card.id]==='learned'?'学習済み':learned[card.id]==='review'?'要復習':'未学習');
+    get('[data-f-meta]').textContent=(learned[card.id]==='learned'?'学習済み':learned[card.id]==='review'?'要復習':'未学習');
     get('[data-f-question]').textContent=card.c.prompt;
+    if(['condition','meaning'].includes(card.c.type)){
+      const eq=equationNode(card.f);front.append(eq);front.hidden=false;typeset(eq);
+    }
     get('[data-f-link]').href='#'+card.f.id;
-    get('[data-f-reveal]').disabled=false;
+    revealButton.disabled=false;
     get('[data-f-prev]').disabled=index===0;
     get('[data-f-next]').disabled=index>=deck.length-1;
     get('[data-f-learned]').disabled=true;
     get('[data-f-review]').disabled=true;
   }
   function reveal(){
-    if(open||!deck[index])return;
-    const {f}=deck[index];
-    const eq=document.createElement('div');eq.textContent='\\['+f.equation+'\\]';answer.append(eq);
+    if(!deck[index])return;
+    if(open){clearAnswer();return;}
+    const {f,c}=deck[index],body=document.createElement('div');
+    answer.append(body);
+    if(c.answer){
+      const direct=document.createElement('p');direct.className='flashcard-direct-answer';direct.dataset.fDirectAnswer='';direct.textContent=c.answer;body.append(direct);
+    }
+    if(!['condition','meaning'].includes(c.type))body.append(equationNode(f));
     const table=document.createElement('table');table.className='formula-symbols';table.setAttribute('aria-label','記号の意味と単位');
-    const title=document.createElement('p'),heading=document.createElement('strong');heading.textContent='記号の意味と単位';title.append(heading);answer.append(title);
+    const title=document.createElement('p'),heading=document.createElement('strong');heading.textContent='記号の意味と単位';title.append(heading);body.append(title);
     const head=table.createTHead().insertRow();
     for(const label of ['記号','意味','単位']){const th=document.createElement('th');th.scope='col';th.textContent=label;head.append(th);}
     const tbody=table.createTBody();
     for(const definition of f.units){const row=tbody.insertRow(),symbol=document.createElement('th');symbol.scope='row';symbol.textContent=definition.symbol;row.append(symbol);row.insertCell().textContent=definition.meaning;row.insertCell().textContent=definition.unit;}
-    answer.append(table);
+    body.append(table);
     for(const [label,value] of [['意味',f.meaning],['成立条件',f.conditions]]){
       if(!value)continue;
-      const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=label+'：';p.append(strong);answer.append(p);
-      for(const line of String(value).split('\n')){const row=document.createElement('div');row.className='formula-line';row.textContent=line;answer.append(row);}
+      const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=label+'：';p.append(strong);body.append(p);
+      for(const line of String(value).split('\n')){const row=document.createElement('div');row.className='formula-line';row.textContent=line;body.append(row);}
     }
     answer.hidden=false;open=true;
-    get('[data-f-reveal]').disabled=true;
+    revealButton.textContent='答えを閉じる';revealButton.setAttribute('aria-expanded','true');
     get('[data-f-learned]').disabled=false;get('[data-f-review]').disabled=false;
-    window.MathJax?.startup?.promise?.then(()=>{if(open&&!answer.hidden)return window.MathJax.typesetPromise([answer]);}).catch(console.error);
+    typeset(body);
   }
   function mark(status){
     if(!open||!deck[index])return;
