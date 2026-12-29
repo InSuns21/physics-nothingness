@@ -1,11 +1,12 @@
-import {readFileSync,writeFileSync,mkdirSync,rmSync,cpSync} from 'node:fs';
+import {writeFileSync,mkdirSync,rmSync,cpSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join,dirname} from 'node:path';
 import {createRequire} from 'node:module';
+import {loadContent} from '../src/content.mjs';
 import {validate,categories,formatStats} from '../src/schema.mjs';
 import {renderProblem,renderListing,renderFormulaPage,renderHome,renderAbout} from '../src/render.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),out=join(root,'dist');
-const problems=JSON.parse(readFileSync(join(root,'content/problems.json'),'utf8')),formulas=JSON.parse(readFileSync(join(root,'content/formulas.json'),'utf8'));
+const {problems,formulas}=loadContent(root);
 validate(problems,formulas);
 const formal=problems.filter(p=>p.status==='formal').sort((a,b)=>a.id.localeCompare(b.id));
 const require=createRequire(import.meta.url),mathjax=dirname(require.resolve('mathjax-full/package.json'));
