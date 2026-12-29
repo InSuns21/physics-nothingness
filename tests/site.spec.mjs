@@ -188,7 +188,7 @@ test('instructional figures are present, bounded and printable on desktop and mo
   for(const width of [1280,390]){
     await page.setViewportSize({width,height:844});await page.goto('about:blank');await page.goto('/formulas.html');await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
     const figs=page.locator('[data-teaching-figure]');await expect(figs).toHaveCount(formulas.reduce((n,f)=>n+(f.figures?.length||0),0));
-    for(const f of formulas.filter(f=>wantsFormula(f.id)))for(let i=0;i<(f.figures||[]).length;i++)await page.locator('#'+f.id+' [data-teaching-figure]').nth(i).screenshot({path:info.outputPath(f.id+'-'+i+'-'+width+'.png')});
+    // Individual formula screenshots are captured once on the canonical page in target-pages.spec.
     const bounds=async()=>page.locator('[data-teaching-figure] svg text').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();return r.width>0&&(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1)}).map(e=>e.textContent));expect(await bounds()).toEqual([]);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
     await page.goto(problem);await expect(page.locator('main > .meta').first()).toContainText('標準');await page.locator('[data-open-answers]').click();await expect(page.locator('#solutions [data-teaching-figure]')).toHaveCount(3);await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});expect(await bounds()).toEqual([]);
@@ -217,6 +217,8 @@ test('introduction is separate from study pages and accessible at both viewport 
       const bounds=await nav.evaluate(el=>Array.from(el.querySelectorAll('a'),a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1;}));
       expect(bounds.every(Boolean)).toBe(true);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      await expect(link).toHaveAttribute('href',(url===problem||url.startsWith('/categories/'))?'../about.html':'about.html');
+      if(url!==problem)continue;
       await link.click();
       await expect(page).toHaveURL(/\/about\.html$/);
       await expect(page.getByRole('heading',{name:'はじめに',exact:true})).toBeVisible();
