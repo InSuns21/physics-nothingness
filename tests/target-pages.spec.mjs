@@ -9,6 +9,14 @@ const ready=async page=>{
   await expect(page.locator('mjx-merror')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 };
+async function layout(page,width){
+  const sidebar=page.locator('.toc-wrap'),toc=sidebar.locator('details'),main=page.locator('main');
+  if(width>=768){
+    await expect(toc).toHaveAttribute('open','');
+    const [left,right]=await Promise.all([sidebar.boundingBox(),main.boundingBox()]);
+    expect(left.x+left.width).toBeLessThan(right.x);
+  }else await expect(toc).not.toHaveAttribute('open','');
+}
 async function bounded(root){
   const bad=await root.locator('svg text').evaluateAll(es=>es.filter(e=>{
     const r=e.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();
@@ -27,7 +35,7 @@ for(const p of problems)test('target problem '+p.id,async({page},info)=>{
     await page.locator('[data-open-answers]').click();
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     for(const q of p.questions)await expect(page.locator('#answer-'+q.id)).toBeVisible();
-    await ready(page);await bounded(page.locator('main'));
+    await ready(page);await layout(page,width);await bounded(page.locator('main'));
     if(p.animation.kind!=='none'){
       const player=page.locator('[data-animation]');await expect(player).toBeVisible();
       const slider=player.locator('[data-time]'),button=player.locator('[data-play]');
@@ -53,7 +61,7 @@ for(const url of pages){
   test('target formulas '+url,async({page},info)=>{
     test.setTimeout(Math.max(120000,selected.length*10000));
     for(const width of widths){
-      await page.setViewportSize({width,height:844});await page.goto('/'+url);await ready(page);
+      await page.setViewportSize({width,height:844});await page.goto('/'+url);await ready(page);await layout(page,width);
       for(const f of selected){
         const a=page.locator('#'+f.id);
         await expect(a.locator('h2')).toHaveText(f.title);

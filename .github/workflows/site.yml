@@ -1,30 +1,15 @@
 name: Site quality
 on:
   pull_request:
-    paths:
-      - 'src/**'
-      - 'content/**'
-      - 'scripts/**'
-      - 'tests/**'
-      - 'package*.json'
-      - 'playwright.config.mjs'
-      - '.github/workflows/site.yml'
   push:
     branches: [main]
-    paths:
-      - 'src/**'
-      - 'content/**'
-      - 'scripts/**'
-      - 'tests/**'
-      - 'package*.json'
-      - 'playwright.config.mjs'
-      - '.github/workflows/site.yml'
   workflow_dispatch:
   schedule:
     - cron: '17 18 * * *'
 permissions:
   contents: read
   actions: read
+  pull-requests: read
 concurrency:
   group: site-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || (github.event_name == 'schedule' && format('nightly-{0}', github.run_id) || github.ref) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -32,6 +17,8 @@ jobs:
   site:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    outputs:
+      mode: ${{ steps.scope.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -59,6 +46,17 @@ jobs:
         env:
           CI_BASE_SHA: ${{ steps.base.outputs.sha }}
         run: node scripts/select-browser-tests.mjs
+      - name: Reuse verified PR browser result
+        id: reuse
+        if: github.event_name == 'push' && steps.scope.outputs.mode != 'none'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if bash scripts/reuse-pr-browser.sh "${{ steps.base.outputs.sha }}"; then
+            echo 'reused=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'reused=false' >> "$GITHUB_OUTPUT"
+          fi
       - name: Install Node dependencies
         run: |
           if [ -f package-lock.json ]; then
@@ -74,18 +72,31 @@ jobs:
       - run: npm run build
       - run: node scripts/check-generated-links.mjs
       - name: Install Chromium headless shell
-        if: steps.scope.outputs.mode != 'none'
+        if: steps.scope.outputs.mode != 'none' && steps.reuse.outputs.reused != 'true'
         run: npx playwright install --with-deps --only-shell chromium
       - name: Install Japanese fonts
-        if: steps.scope.outputs.mode != 'none'
+        if: steps.scope.outputs.mode != 'none' && steps.reuse.outputs.reused != 'true'
         run: sudo apt-get install -y fonts-noto-cjk
       - name: Browser regression
-        if: steps.scope.outputs.mode != 'none'
+        if: steps.scope.outputs.mode != 'none' && steps.reuse.outputs.reused != 'true'
         env:
           CI_SCOPE: ${{ steps.scope.outputs.mode }}
         run: npm run test:e2e
+      - name: Record verified PR tree
+        if: github.event_name == 'pull_request' && steps.scope.outputs.mode != 'none'
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/ci-proof.mjs write "$RUNNER_TEMP/ci-proof.json" "$PR_HEAD" "$PR_NUMBER" "$PR_BASE"
       - uses: actions/upload-artifact@v4
-        if: always() && steps.scope.outputs.mode != 'none'
+        if: github.event_name == 'pull_request' && steps.scope.outputs.mode != 'none'
+        with:
+          name: verified-site-tree
+          path: ${{ runner.temp }}/ci-proof.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.scope.outputs.mode != 'none' && steps.reuse.outputs.reused != 'true'
         with:
           name: site-quality-evidence
           path: |
@@ -94,13 +105,13 @@ jobs:
             playwright-report/
           if-no-files-found: ignore
       - name: Upload verified site for Pages
-        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.scope.outputs.mode != 'none'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist/
   deploy:
     name: Deploy GitHub Pages
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.site.outputs.mode != 'none'
     needs: site
     runs-on: ubuntu-24.04
     timeout-minutes: 10

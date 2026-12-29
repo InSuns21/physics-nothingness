@@ -43,9 +43,18 @@ export function selectScope({paths,oldProblems,newProblems,oldFormulas,newFormul
     const listings=new Set(['index.html']);
     // Content dependencies are one hop: formula references and reciprocal links.
     for(const id of fs){
-      const row=f.get(id);
-      for(const pid of [...(row.relatedProblemIds||[]),...(oldF.get(id)?.relatedProblemIds||[])]){if(!p.has(pid))throw Error('unknown related problem');ps.add(pid);}
-      for(const problem of p.values())if(problem.formulaIds?.includes(id))ps.add(problem.id);
+      const row=f.get(id), before=oldF.get(id);
+      const {relatedProblemIds:afterLinks,...afterBody}=row;
+      const {relatedProblemIds:beforeLinks,...beforeBody}=before||{};
+      if(!Array.isArray(afterLinks)||(before&&!Array.isArray(beforeLinks)))throw Error('unknown formula links');
+      const linksChanged=new Set([...afterLinks,...(beforeLinks||[])]);
+      const bodyChanged=!before||!isDeepStrictEqual(beforeBody,afterBody);
+      // Adding a problem's reciprocal link to a popular formula must not select all its existing users.
+      for(const pid of linksChanged){
+        if(!p.has(pid))throw Error('unknown related problem');
+        if(bodyChanged||afterLinks.includes(pid)!==(beforeLinks||[]).includes(pid))ps.add(pid);
+      }
+      if(bodyChanged)for(const problem of p.values())if(problem.formulaIds?.includes(id))ps.add(problem.id);
     }
     // Only navigation neighbours whose actual prev/next changed.
     const oldNav=nav(oldProblems),newNav=nav(newProblems);

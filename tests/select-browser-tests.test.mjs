@@ -38,3 +38,12 @@ test('removal, rename, reorder, duplicate, category/status change and bad depend
   assert.equal(select({newFormulas:[{...formulas[0],category:'SHM'},formulas[1]]}).mode,'full');
   assert.equal(select({newProblems:null}).mode,'full');
 });
+
+test('reciprocal link addition to a formula shared by 100 problems stays local',()=>{
+  const p=problems.map(x=>({...x,formulaIds:['MEC-X']}));
+  const oldF=[{...formulas[0],relatedProblemIds:p.map(x=>x.id)},formulas[1]];
+  const added={...p[99],id:'MEC-101'};
+  const f=[{...oldF[0],relatedProblemIds:[...oldF[0].relatedProblemIds,added.id]},oldF[1]];
+  const s=select({paths:['content/problems.json','content/formulas.json'],oldProblems:p,newProblems:[...p,added],oldFormulas:oldF,newFormulas:f});
+  assert.equal(s.mode,'selected');assert.deepEqual(s.problems,['MEC-100','MEC-101']);assert.deepEqual(s.formulas,['MEC-X']);
+});
