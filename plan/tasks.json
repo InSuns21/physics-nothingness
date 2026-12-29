@@ -417,7 +417,7 @@
     "id": "REF-WASEDA",
     "kind": "research",
     "title": "早稲田理工の装置型過去問重点調査",
-    "asset": "出典調査記録・独自作問候補（具体パスはclaim時に確定）",
+    "asset": "docs/audits/REF-WASEDA.md・通常編の新規子計画",
     "dependencies": [],
     "detail": "早稲田理工の装置型過去問重点調査。2007〜2026年度を目標に確認範囲・出典・重複・作問案を記録。"
   },
@@ -732,7 +732,8 @@
       "EX-ENG-07",
       "EX-ENG-08",
       "EX-ENG-09",
-      "REF-ENG-NATIONAL"
+      "REF-ENG-NATIONAL",
+      "EX-ENG-10"
     ],
     "detail": "機械工学の独立問題群、共通数学への導線、原典・重複・網羅性監査。通常編とは別集計。 全国大学の調査結果と未確認範囲・追加候補の反映状況も監査。"
   },
@@ -997,6 +998,27 @@
       "BASE"
     ],
     "detail": "式→条件・意味の表面に式を提示し、問別の明示解答を表示。答えの再開閉と単振動の変位・速度・加速度を整備。既存カードID維持、全種別監査。"
+  },
+  {
+    "id": "EX-ENG-10",
+    "kind": "problem",
+    "title": "軸の両端におもりを置いて回し続けるおばさん",
+    "asset": "番外編 EX-ENG-10（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG",
+      "EX-MATH-ENG"
+    ],
+    "detail": "剛体の回転軸に離れた二面の偏心質量を置き、重心が軸上でも回転偶力・支持反力が残ることを調べ、二面の補正をベクトル連立で設計する。静的重心調整、歳差、一定外力の振動とは別の問い。紙上モデル。"
+  },
+  {
+    "id": "REV-E2E-DAILY",
+    "kind": "revision",
+    "title": "全体E2Eを日次に分離しマージ前は限定スモーク",
+    "asset": ".github/workflows/site.yml, tests/merge-smoke.spec.mjs, scripts/select-browser-tests.mjs, scripts/ci-proof.mjs, docs/audits/REV-E2E-DAILY.md",
+    "dependencies": [
+      "REV-CI-SPEED"
+    ],
+    "detail": "ユーザー指定により全件ブラウザ回帰は日次・明示手動のみ。PRとmain公開は静的検査と差分・代表スモーク。検証証跡の範囲を区別。"
   },
   {
     "id": "Q-MEC-009",
