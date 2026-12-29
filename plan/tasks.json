@@ -767,7 +767,7 @@
     "id": "REF-ENG-FLUID",
     "kind": "research",
     "title": "全国大学の流体力学・流体工学・水理学・連続体力学公開教材調査",
-    "asset": "番外編 REF-ENG-FLUID（具体パスはclaim時に確定）",
+    "asset": "docs/audits/REF-ENG-FLUID.md",
     "dependencies": [],
     "detail": "虚無流体力学編の原典調査・科目網羅性・独自作問候補と必要数学の差分監査。"
   },
@@ -790,9 +790,17 @@
     "asset": "番外編 EX-FLUID（具体パスはclaim時に確定）",
     "dependencies": [
       "REF-ENG-FLUID",
-      "EX-FORM-FLUID"
+      "EX-FORM-FLUID",
+      "EX-FLUID-01",
+      "EX-FLUID-02",
+      "EX-FLUID-03",
+      "EX-FLUID-04",
+      "EX-FLUID-05",
+      "EX-FLUID-06",
+      "EX-FLUID-07",
+      "EX-FLUID-08"
     ],
-    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。"
+    "detail": "全国資料調査後に独自作問を登録し、分野別網羅性・数学再利用・通常編との分離を監査。 独立8題を登録済み。"
   },
   {
     "id": "REF-ENG-CTRL",
@@ -1331,5 +1339,93 @@
       "EX-MATH-ENG"
     ],
     "detail": "ばね質点の二つの同方向撃力の時間差と強さを逆設計して残留振動を消す。無減衰の高校導入から粘性減衰・インパルス応答の重ね合わせ・時刻誤差による残留エネルギーへ進む。正体：入力整形による制振。周期入力、動吸振器、閉ループ位置制御とは異なる。"
+  },
+  {
+    "id": "EX-FLUID-01",
+    "kind": "problem",
+    "title": "太さの違う管をつないで水を流し続けるおじさん",
+    "asset": "番外編 EX-FLUID-01（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "水密度1000 kg/m³、水平、断面8/2 cm²、圧力差7500 Pa、理想モデル。v1=1、v2=4 m/s、Q=0.0008 m³/s。損失を別途与えたときの推定差を問う"
+  },
+  {
+    "id": "EX-FLUID-02",
+    "kind": "problem",
+    "title": "容器に穴を開けて液面を眺め続けるおばさん",
+    "asset": "番外編 EX-FLUID-02（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "タンク面積0.20 m²、孔1e-4 m²、初期水位0.80 m、g=10 m/s²。準定常理想流出、流入なし、流出係数1。初速4 m/s、空になる800 s、400 sで0.20 m。hと平方根hのグラフ"
+  },
+  {
+    "id": "EX-FLUID-03",
+    "kind": "problem",
+    "title": "噴流を曲がった板に当て続けるおじさん",
+    "asset": "番外編 EX-FLUID-03（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "水流量0.0015 m³/s、入口速度6 m/sをx正、水平120度へ同速で曲げる理想板。ゲージ圧0、重力の水平成分0。板の反力（流体から板）=(13.5,−7.794) N、合力15.588 N"
+  },
+  {
+    "id": "EX-FLUID-04",
+    "kind": "problem",
+    "title": "液体を挟んだ板をずらし続けるおばさん",
+    "asset": "番外編 EX-FLUID-04（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "すき間4 mm、上板0.20 m/s、粘度0.60 Pa s、面積0.03 m²。無滑り・定常・圧力勾配なし。せん断30 Pa、力0.90 N、仕事率0.18 W。速度勾配と散逸"
+  },
+  {
+    "id": "EX-FLUID-05",
+    "kind": "problem",
+    "title": "細い管を交換して液体を流すおじさん",
+    "asset": "番外編 EX-FLUID-05（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "R=1 mm、L=0.50 m、粘度0.010 Pa s、圧力差4000 Pa、密度1000 kg/m³。Q=3.1416e-7 m³/s、平均0.10 m/s、Re=20。R倍でQ16倍、Re8倍（160）、入口影響・層流条件の点検"
+  },
+  {
+    "id": "EX-FLUID-06",
+    "kind": "problem",
+    "title": "水槽の中に円柱を置いて流線を眺めるおばさん",
+    "asset": "番外編 EX-FLUID-06（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "2D無限領域の定常非粘性・非圧縮・渦なし・循環なし、U=1.5 m/s、R=0.10 m、密度1000 kg/m³。表面速度−2U sinθ、圧力差前後+1125 Pa・側面−3375 Pa、正味力ゼロ"
+  },
+  {
+    "id": "EX-FLUID-07",
+    "kind": "problem",
+    "title": "液面を回して形が変わるのを眺めるおじさん",
+    "asset": "番外編 EX-FLUID-07（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "円筒半径0.20 m、角速度4 rad/s、平均液深0.08 m、容器高さ0.12 m、g=10。定常剛体回転、液面高差0.032 m、中央0.064 m・外縁0.096 m、体積保存"
+  },
+  {
+    "id": "EX-FLUID-08",
+    "kind": "problem",
+    "title": "流路を細かく区切って色の濃さを数え続けるおばさん",
+    "asset": "番外編 EX-FLUID-08（具体パスはclaim時に確定）",
+    "dependencies": [
+      "REF-ENG-FLUID",
+      "EX-FORM-FLUID"
+    ],
+    "detail": "周期1 m、一定流速1 m/sの受動トレーサ。初期濃度1は0〜0.25 m、それ以外0。4セル、CFL 0.5で0.25 s後(0.25,0.5,0.25,0)、真値(0,1,0,0)。積分0.25保存、L1誤差0.25。8/16/32/64セルで0.1875/0.13672/0.09819/0.06997"
   }
 ]

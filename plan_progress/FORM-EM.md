@@ -1,6 +1,10 @@
 # FORM-EM — 電磁気公式集
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-form-em-20261229T182700JST
+着手: 2026-12-29T18:27:00+09:00
+
+成果物パス: content/formulas.json (EM)、formulas-em.html、tests/electromagnetic-formulas.test.mjs、docs/audits/FORM-EM.md
 
 依存: BASE、FORM-MATH
 
