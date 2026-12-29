@@ -98,6 +98,8 @@ const steppedTarget=problems.find(p=>p.id==='SHM-004');
 if(scope?.problems?.includes('SHM-004')&&steppedTarget&&!problemTargets.includes(steppedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(steppedTarget);}
 const vesselTarget=problems.find(p=>p.id==='THM-003');
 if(scope?.problems?.includes('THM-003')&&vesselTarget&&!problemTargets.includes(vesselTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vesselTarget);}
+const concaveTarget=problems.find(p=>p.id==='OPT-014');
+if(scope?.problems?.includes('OPT-014')&&concaveTarget&&!problemTargets.includes(concaveTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(concaveTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
@@ -182,6 +184,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='OPT-014'){
+      const player=page.locator('[data-animation-kind="concave-mirror"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      await expect(out).toContainText('b = 60.0 cm');
+      await slider.fill('20');await expect(out).toContainText('平行光');
+      await slider.fill('15');await expect(out).toContainText('正立虚像');
+      await expect(player.locator('[data-mirror-paper]')).toHaveCount(0);
+      await slider.fill('25');await expect(out).toContainText('紙の可動範囲外');
+      await player.locator('[data-reset]').click();await expect(out).toContainText('b = 60.0 cm');
+      await expect(player.locator('[data-mirror-paper]')).toHaveCount(1);
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='SHM-004'){
       const player=page.locator('[data-animation-kind="stepped-float"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,768,390]){

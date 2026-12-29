@@ -1,0 +1,116 @@
+{
+  "id": "OPT-014",
+  "title": "へこんだ鏡の前で紙を動かし続けるおじさん",
+  "category": "OPT",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "近似",
+    "場合分け",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "OPT-MIRROR-01",
+    "OPT-REFLECT-01"
+  ],
+  "prerequisites": [
+    "光の反射の法則",
+    "三角形の相似",
+    "分数式と不等式"
+  ],
+  "assumptions": [
+    "物体の高さと鏡の開口は曲率半径に比べ十分小さい。光軸に近い光線を考え、収差を無視する。",
+    "紙は戻る光の一部を受け、物体から鏡への光路をすべて遮らない。"
+  ],
+  "problem": "<p>あるおじさんは、球面の一部を反射面とする凹面鏡を固定し、その前に小さな矢印形の物体と白い紙を置いた。物体は光軸に沿って移動でき、紙は光軸に垂直に保ったまま鏡の前方の距離 \\(0\\lt x\\le L\\) の範囲で動かせる。</p><p>鏡の頂点をV、焦点をF、曲率中心をCとする。焦点距離を \\(f\\gt0\\)、物体距離を \\(a\\gt0\\)、物体の高さを \\(h\\) とする。像距離 \\(b\\) は鏡の手前で正、裏側で負とする。像の高さ \\(h'\\) は上向きを正とする。近軸光線について、次の鏡公式を用いてよい。</p>\\[\\frac1a+\\frac1b=\\frac1f,\\qquad VC=2f.\\]",
+  "diagram": {
+    "caption": "図1　鏡と可動物体、白い紙。紙の可動範囲の端までの距離を L とする。",
+    "svg": "<svg viewBox=\"0 0 440 200\" role=\"img\" aria-label=\"光軸に沿って移動できる矢印物体と紙、右側の凹面鏡。\"><path d=\"M25 95H415\" stroke=\"#768591\" stroke-dasharray=\"4 3\"/><path d=\"M340 35Q358 95 340 155\" stroke=\"#344652\" stroke-width=\"3\" fill=\"none\"/><path d=\"M349 32V158\" stroke=\"#768591\" stroke-dasharray=\"2 4\"/><path d=\"M92 95V65m-5 8 5-8 5 8\" fill=\"none\" stroke=\"#344652\" stroke-width=\"2\"/><path d=\"M150 100V155\" stroke=\"#52616b\" stroke-width=\"3\"/><path d=\"M65 171H349M65 166V176M349 166V176M92 183H349M92 178V188\" stroke=\"#52616b\" fill=\"none\"/><circle cx=\"349\" cy=\"95\" r=\"3\" fill=\"#344652\"/><text x=\"92\" y=\"53\" text-anchor=\"middle\">物体</text><text x=\"150\" y=\"150\" text-anchor=\"end\">紙　</text><text x=\"349\" y=\"25\" text-anchor=\"middle\">凹面鏡</text><text x=\"361\" y=\"99\">V</text><text x=\"207\" y=\"166\" text-anchor=\"middle\">L</text><text x=\"220\" y=\"197\" text-anchor=\"middle\">a</text><path d=\"M45 40H135m-6-4 6 4-6 4M135 40l-6 4m-84-4 6-4m-6 4 6 4\" stroke=\"#52616b\" fill=\"none\"/></svg>"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "物体が曲率中心Cより遠い場合と、焦点Fより鏡に近い場合のそれぞれについて、物体の先端から光軸に平行に出る光線と、曲率中心Cを通る直線上の光線を用いて像を作図せよ。実像・虚像のどちらになるかも示せ。"
+    },
+    {
+      "id": 2,
+      "html": "鏡公式から \\(b\\) を \\(a,f\\) で表せ。頂点Vで反射する光線に着目し、倍率 \\(m=h'/h\\) を求めよ。\\(a\\gt f,\\ a=f,\\ 0\\lt a\\lt f\\) の三つの場合について、像の向きと紙に像を結べるかどうか（紙の可動範囲は考えなくてよい）を答えよ。"
+    },
+    {
+      "id": 3,
+      "html": "\\(L\\gt f\\) とする。紙の可動範囲内に実像を結べる物体距離 \\(a\\) の条件を求めよ。また、物体が \\(a\\gt f\\) から \\(a+\\Delta a\\) に移動したときの像距離の変化 \\(\\Delta b\\) を求めよ。ただし \\(\\Delta a\\gt0\\) とする。焦点近くで物体の位置をわずかに変えたとき、像の位置がどう変わるか説明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "\\(f=20.0\\,\\mathrm{cm},\\ h=1.00\\,\\mathrm{cm},\\ L=80.0\\,\\mathrm{cm}\\) とする。物体距離が \\(30.0,\\ 60.0,\\ 15.0\\,\\mathrm{cm}\\) の各場合の像距離と像の高さを求めよ。また、\\(a=25.0\\,\\mathrm{cm}\\) で紙に像を結べるか答え、物体を鏡からさらに \\(1.00\\,\\mathrm{cm}\\) 遠ざけたときの像距離の変化を有効数字3桁で求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>光軸に平行な入射光は反射後にFを通ります。Cを通る直線は球面の法線なので、その直線上を進む光は同じ道筋を戻ります。物体の先端からこの二本を描き、反射光が交わる点を探します。</p><figure><svg viewBox=\"0 0 440 180\" role=\"img\" aria-label=\"倒立実像。平行入射光と曲率中心を通る直線上の光の反射。\"><path d=\"M30 94H430\" stroke=\"#768591\" stroke-dasharray=\"4 3\"/><path d=\"M236 25Q244 94 236 163\" stroke=\"#344652\" stroke-width=\"3\" fill=\"none\"/><path d=\"M90 82L240 82\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M240 82L50 127.6\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M90 82L240 118\" stroke=\"#52616b\" stroke-width=\"2\" fill=\"none\"/><path d=\"M240 118L50 72.4\" stroke=\"#52616b\" stroke-width=\"2\" fill=\"none\"/><path d=\"M90 94L90 82\" stroke=\"#344652\" stroke-width=\"2\" fill=\"none\"/><path d=\"M90 82L94.5 85.6\" stroke=\"#344652\" stroke-width=\"2\" fill=\"none\"/><path d=\"M90 82L85.5 85.6\" stroke=\"#344652\" stroke-width=\"2\" fill=\"none\"/><path d=\"M165 94L165 100\" stroke=\"#7b3f94\" stroke-width=\"2\" fill=\"none\"/><path d=\"M165 100L169.5 96.4\" stroke=\"#7b3f94\" stroke-width=\"2\" fill=\"none\"/><path d=\"M165 100L160.5 96.4\" stroke=\"#7b3f94\" stroke-width=\"2\" fill=\"none\"/><text x=\"140\" y=\"110\" text-anchor=\"middle\">C</text><text x=\"190\" y=\"110\" text-anchor=\"middle\">F</text><text x=\"240\" y=\"110\" text-anchor=\"middle\">V</text><text x=\"12\" y=\"18\">黒：物体　紫：像</text><text x=\"12\" y=\"35\">青：平行入射　灰：Cを通る直線</text></svg><figcaption>物体がCより外側：反射光が鏡の手前で交わる。</figcaption></figure><p>Cより外側では二本の反射光が鏡の手前で交差します。先端が光軸より下にあるので倒立実像です。Fより内側では反射光が広がります。Cを通る直線は物体から鏡へ向かう向きに延ばして使います。</p><figure><svg viewBox=\"0 0 440 180\" role=\"img\" aria-label=\"正立虚像。平行入射光と曲率中心を通る直線上の光の反射。\"><path d=\"M30 94H430\" stroke=\"#768591\" stroke-dasharray=\"4 3\"/><path d=\"M236 25Q244 94 236 163\" stroke=\"#344652\" stroke-width=\"3\" fill=\"none\"/><path d=\"M202.5 82L240 82\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M240 82L50 127.6\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M202.5 82L240 74.8\" stroke=\"#52616b\" stroke-width=\"2\" fill=\"none\"/><path d=\"M240 74.8L50 111.28\" stroke=\"#52616b\" stroke-width=\"2\" fill=\"none\"/><path d=\"M240 82L390 46\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 3\"/><path d=\"M240 74.8L390 46\" stroke=\"#52616b\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 3\"/><path d=\"M202.5 94L202.5 82\" stroke=\"#344652\" stroke-width=\"2\" fill=\"none\"/><path d=\"M202.5 82L207 85.6\" stroke=\"#344652\" stroke-width=\"2\" fill=\"none\"/><path d=\"M202.5 82L198 85.6\" stroke=\"#344652\" stroke-width=\"2\" fill=\"none\"/><path d=\"M390 94L390 46\" stroke=\"#7b3f94\" stroke-width=\"2\" fill=\"none\"/><path d=\"M390 46L394.5 49.599999999999994\" stroke=\"#7b3f94\" stroke-width=\"2\" fill=\"none\"/><path d=\"M390 46L385.5 49.599999999999994\" stroke=\"#7b3f94\" stroke-width=\"2\" fill=\"none\"/><text x=\"140\" y=\"110\" text-anchor=\"middle\">C</text><text x=\"190\" y=\"110\" text-anchor=\"middle\">F</text><text x=\"240\" y=\"110\" text-anchor=\"middle\">V</text><text x=\"12\" y=\"18\">黒：物体　紫：像</text><text x=\"12\" y=\"35\">青：平行入射　灰：Cを通る直線</text></svg><figcaption>物体がFより内側：反射光の逆向きの延長線（破線）が鏡の裏で交わる。</figcaption></figure><p>反射光の逆向きの延長線だけが鏡の裏側で交差します。実際の光はその位置を通らないため、正立虚像です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>像距離について未知なのは \\(b\\) だけです。鏡公式の右辺から物体距離の逆数を引き、逆数をとります。</p>\\[\\frac1b=\\frac1f-\\frac1a=\\frac{a-f}{af}.\\]\\[\\boxed{b=\\frac{af}{a-f}}\\quad(a\\ne f).\\]<p>次に頂点Vを通る光線を考えます。頂点での法線は光軸なので、入射光と反射光は光軸に関して対称です。鏡の手前を正の座標 \\(x\\)、上を正の座標 \\(y\\) とすると、Vを通る反射光（またはその延長）の直線は \\(y=-hx/a\\) です。したがって \\(x=b\\) で \\(h'=-hb/a\\) となり、</p>\\[\\boxed{m=-\\frac ba=-\\frac f{a-f}}.\\]<table><thead><tr><th>物体距離</th><th>像</th><th>紙への投影</th></tr></thead><tbody><tr><td>\\(a\\gt f\\)</td><td>\\(b\\gt0,\\ m\\lt0\\)：倒立実像</td><td>可能</td></tr><tr><td>\\(a=f\\)</td><td>有限位置に像なし</td><td>不可</td></tr><tr><td>\\(0\\lt a\\lt f\\)</td><td>\\(b\\lt0,\\ m\\gt0\\)：正立虚像</td><td>不可</td></tr></tbody></table><p>\\(a=f\\) では二本の反射光の傾きが同じになり、交わりません。鏡公式でも \\(1/b=0\\) となるので、有限の像距離は存在しません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>白い紙で実像を受けるには \\(a\\gt f\\) かつ \\(0\\lt b\\le L\\) です。\\(a-f\\) は正なので、不等式の向きを変えずに両辺に掛けられます。</p>\\[\\frac{af}{a-f}\\le L\\]\\[af\\le La-Lf\\]\\[(L-f)a\\ge Lf.\\]<p>\\(L-f\\gt0\\) であり、右辺から得られる下限は \\(f\\) より大きいので、条件は一つにまとまります。</p>\\[\\boxed{a\\ge\\frac{Lf}{L-f}}.\\]<p>像距離を \\(b=f+f^2/(a-f)\\) と書き換えると、移動前後の差が計算しやすくなります。</p>\\[\\begin{aligned}\\Delta b&=\\frac{f^2}{a+\\Delta a-f}-\\frac{f^2}{a-f}\\\\&=-\\frac{f^2\\Delta a}{(a-f)(a+\\Delta a-f)}.\\end{aligned}\\]<p>負号は像が鏡に近づくことを表します。物体が焦点のすぐ外側にあり、移動量も小さいときは分母の二つの距離が小さく、物体の移動に比べて像の移動が大きくなります。したがって、紙の可動範囲が有限なら、焦点近くの物体の実像を受けられない場合があります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>一般式 \\(b=af/(a-f),\\ h'=-bh/a\\) に同じ単位 cm で代入します。</p>\\[\\begin{aligned}a=30.0:\\quad b&=\\frac{30.0\\times20.0}{30.0-20.0}=60.0,\\\\ h'&=-\\frac{60.0}{30.0}\\times1.00=-2.00.\\end{aligned}\\]\\[\\begin{aligned}a=60.0:\\quad b&=\\frac{60.0\\times20.0}{60.0-20.0}=30.0,\\\\ h'&=-\\frac{30.0}{60.0}\\times1.00=-0.500.\\end{aligned}\\]\\[\\begin{aligned}a=15.0:\\quad b&=\\frac{15.0\\times20.0}{15.0-20.0}=-60.0,\\\\ h'&=-\\frac{-60.0}{15.0}\\times1.00=4.00.\\end{aligned}\\]<p>各数値の単位は cm です。前二者は倒立実像、最後は正立虚像です。</p><p>可動範囲から求まる物体距離の下限は \\(80.0\\times20.0/(80.0-20.0)=26.7\\,\\mathrm{cm}\\)（丸め値）です。\\(25.0\\,\\mathrm{cm}\\) はこの下限より小さいので、紙には実像を結べません。実際に \\(b=100\\,\\mathrm{cm}\\) です。物体をさらに遠ざけたときは、</p>\\[\\Delta b=-\\frac{(20.0)^2\\times1.00}{(25.0-20.0)(26.0-20.0)}\\]\\[\\boxed{\\Delta b=-13.3\\,\\mathrm{cm}}.\\]<p>像は鏡に13.3 cm近づきますが、移動後も \\(b=86.7\\,\\mathrm{cm}\\) なので紙の可動範囲外です。</p>"
+    }
+  ],
+  "numericalResult": "像距離と像の高さ（cm）：\\((60.0,-2.00),(30.0,-0.500),(-60.0,4.00)\\)。紙に投影可能な物体距離の下限は約26.7 cm。\\(a=25.0\\,\\mathrm{cm}\\) では投影不可、移動による \\(\\Delta b=-13.3\\,\\mathrm{cm}\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "concave-mirror",
+    "afterQuestion": 4,
+    "params": {
+      "f": 20,
+      "h": 1,
+      "maxPaper": 80,
+      "initialA": 30
+    },
+    "caption": "図4　近軸モデルで物体位置を変更する。紫の矢印が像、破線は虚像の延長または紙の位置。鏡の頂点面で反射する近似図であり、縦横の縮尺は異なる。",
+    "learningGoal": "焦点を横切ると実像・平行光・虚像が切り替わることと、紙の可動範囲を確かめる。"
+  },
+  "lecture": {
+    "title": "球面鏡の近軸近似と球面収差",
+    "html": "<p>鏡公式の \\(f=R/2\\) は球面鏡の任意の光線に対する厳密な法則ではありません。曲率半径を \\(R\\) とし、頂点Vを原点、鏡の手前を正の \\(x\\) 方向に取ります。軸に平行な光が、軸から高さ \\(u=R\\sin\\theta\\) の位置Pで反射するとします。ここで \\(\\theta\\) は曲率中心からPに向かう半径と光軸のなす小さい角です。</p><figure><svg viewBox=\"0 0 380 190\" role=\"img\" aria-label=\"中心Cと球面上のPを結ぶ法線、軸に平行な入射光、軸上の交点Bへの反射光。\"><path d=\"M20 124H355\" stroke=\"#768591\" stroke-dasharray=\"4 3\"/><path d=\"M284 41.5379A180 180 0 0 1 304 124\" stroke=\"#344652\" stroke-width=\"2\" fill=\"none\"/><path d=\"M124 124L284 41.5379\" stroke=\"#52616b\" stroke-dasharray=\"4 3\"/><path d=\"M30 41.5379H284L202.75 124\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M164 124A40 40 0 0 0 159.6 105.8\" stroke=\"#a4521c\" fill=\"none\"/><text x=\"166\" y=\"110\">θ</text><circle cx=\"124\" cy=\"124\" r=\"3\"/><circle cx=\"202.75\" cy=\"124\" r=\"3\"/><text x=\"124\" y=\"142\" text-anchor=\"middle\">C</text><text x=\"202.75\" y=\"142\" text-anchor=\"middle\">B</text><text x=\"304\" y=\"142\" text-anchor=\"middle\">V</text><text x=\"288\" y=\"31\">P</text></svg><figcaption>図5　球面上で反射する平行光。入射光と法線の角から反射光の傾きが決まる。</figcaption></figure><p>円の幾何からPの座標は \\(x_P=R(1-\\cos\\theta),\\ y_P=R\\sin\\theta\\) です。反射光は手前へ進む向きに対して下向きに角 \\(2\\theta\\) をなします（反射の法則）。軸との交点Bの座標は、\\(0\\lt\\theta\\lt\\pi/4\\) で</p>\\[x_B=x_P+\\frac{y_P}{\\tan2\\theta}.\\]<p>倍角の公式を使えば、</p>\\[\\begin{aligned}x_B&=R(1-\\cos\\theta)+R\\frac{\\cos2\\theta}{2\\cos\\theta}\\\\&=R\\left(1-\\frac1{2\\cos\\theta}\\right).\\end{aligned}\\]<p>\\(\\theta\\to0\\) の極限では \\(\\cos\\theta\\to1\\) なので \\(x_B\\to R/2\\) となります。一方、\\(\\theta\\) が大きくなると \\(\\cos\\theta\\) は小さくなり、交点は頂点側へ移動します。これが球面収差の一つの現れです。本問の \\(f=20.0\\,\\mathrm{cm}\\) に対応する \\(R=40.0\\,\\mathrm{cm}\\) で、例えば \\(\\cos\\theta=0.98\\) の光線なら \\(x_B\\approx19.6\\,\\mathrm{cm}\\) です。近軸焦点より約0.4 cm手前に交点が移ります。</p><p>通常解答で一つの像距離を求められるのは、軸に近い光線だけに限定したためです。広い開口では単に紙を移動するだけで全光線を一か所に集めることはできません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、紙を動かしても像が結べない位置を探したかったらしい。凹面鏡は反射望遠鏡や反射光学系で用いられ、遠方の物体から届く光を焦点付近に集めます。実際の光学機器では球面収差を抑える形状や補正光学系を選び、検出器を所定の位置に置きます。ところで、おじさんが結像させたいものは、最初から矢印一つだけでした。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 3 §2.2 Spherical Mirrors",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/2-2-spherical-mirrors",
+      "scope": "2026-12-30 本文照合。球面鏡の近軸条件・主光線・鏡公式・球面収差。"
+    },
+    {
+      "title": "OpenStax Physics §16.1 Reflection",
+      "url": "https://openstax.org/books/physics/pages/16-1-reflection",
+      "scope": "2026-12-30 本文照合。符号規約、倍率、焦点付近の像位置。"
+    }
+  ],
+  "rightsReview": "一般的な反射法則と球面鏡の公式のみを参照し、可動範囲・有限差分・数値・図を独自に構成。資料の図・文章は転載しない。",
+  "verification": "同一担当の高校生役試解と教員役検算。相似・分数式・不等式・有限差分で通常解答を完結。別の光線交点計算で符号と倍率を検算。人間による試解・別担当レビューは未実施。"
+}
