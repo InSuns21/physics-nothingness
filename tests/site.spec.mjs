@@ -28,6 +28,7 @@ test('desktop problem and analytical animation',async({page},info)=>{
   const spring=await player.locator('[data-spring]').getAttribute('d');expect(spring).not.toContain('NaN');
   await player.locator('[data-trial]').selectOption('second');await expect(slider).toHaveAttribute('max','1.8');
   await slider.fill('0.45');await expect(out).toContainText('t = 0.450');
+  await slider.focus();await page.keyboard.press('ArrowRight');await expect(out).toContainText('t = 0.451');
   await player.locator('[data-reset]').click();await expect(out).toContainText('t = 0.000');
   await player.locator('[data-play]').click();await expect(player.locator('[data-play]')).toHaveText('停止');
   await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(.02);
@@ -71,6 +72,7 @@ test('formula cards, persistence, filtering and print',async({page},info)=>{
   await page.locator('[data-f-unlearned]').check();await expect(page.locator('[data-f-progress]')).toContainText('/ 7');
   await page.locator('[data-f-category]').selectOption('ATM');await expect(page.locator('[data-f-empty]')).toBeVisible();
   await page.locator('[data-f-category]').selectOption('');await page.locator('[data-f-level]').selectOption('all');await expect(page.locator('[data-f-empty]')).not.toBeVisible();
+  await page.locator('[data-f-order]').selectOption('shuffle');await page.locator('[data-f-next]').click();await page.locator('[data-f-prev]').click();
   await page.locator('[data-f-reset]').click();await expect(page.locator('[data-f-progress]')).toContainText('学習済み 0 / 8');
   await page.emulateMedia({media:'print'});await expect(page.locator('#flashcards')).not.toBeVisible();await expect(page.locator('#formula-reference')).toBeVisible();
 });

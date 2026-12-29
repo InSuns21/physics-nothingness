@@ -11,7 +11,7 @@ export function withPeriod(p,T){
 }
 export function stateAt(p,t){
   const x=p.A*Math.cos(p.omega*t),v=-p.A*p.omega*Math.sin(p.omega*t),K=p.mass*v*v/2,U=p.k*x*x/2;
-  return {t,x,v,K,U,E:K+U,a:-p.omega**2*x};
+  return {t,x,v,K,U,E:K+U,a:-(p.omega**2)*x};
 }
 export function sample(p,n=160){return Array.from({length:n+1},(_,i)=>stateAt(p,p.T*i/n));}
 export function crossingTimes(p){

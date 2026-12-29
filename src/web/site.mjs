@@ -184,6 +184,7 @@ if(reference&&flash){
   get('[data-f-link]').addEventListener('click',showReference);
   refresh();
 }
+for(const button of qa(document,'[data-open-answers],[data-close-answers]'))button.addEventListener('click',()=>qa(document,'main details.answer').forEach(el=>el.open=button.hasAttribute('data-open-answers')));
 revealAnchor(location.hash);
 let printState=[];
 window.addEventListener('beforeprint',()=>{
