@@ -1,0 +1,194 @@
+import {fromMeasurements,withPeriod,stateAt} from './physics/shm.mjs';
+import {G,graphPoint,spring,curve,markers} from './physics/shm-geometry.mjs';
+
+const q=(root,s)=>root.querySelector(s);
+const qa=(root,s)=>Array.from(root.querySelectorAll(s));
+const byId=id=>document.getElementById(id);
+const players=[];
+const toc=q(document,'.toc');
+if(toc && matchMedia('(max-width: 800px)').matches) toc.open=false;
+function revealAnchor(hash){
+  let id;
+  try{id=decodeURIComponent(hash.slice(1));}catch{return;}
+  const el=byId(id);
+  if(!el)return;
+  if(el.closest('#formula-reference'))showReference();
+  if(el.tagName==='DETAILS')el.open=true;
+  for(let node=el.parentElement;node;node=node.parentElement)
+    if(node.tagName==='DETAILS')node.open=true;
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a)revealAnchor(a.hash);
+});
+window.addEventListener('hashchange',()=>revealAnchor(location.hash));
+
+for(const form of qa(document,'[data-problem-filter]')){
+  const list=q(document,'[data-problem-list]');
+  const rows=qa(list,'.problem-row');
+  const normalize=s=>s.normalize('NFKC').toLocaleLowerCase();
+  function filter(){
+    const search=normalize(q(form,'[data-query]').value.trim());
+    const cat=q(form,'[data-category-filter]').value;
+    const level=q(form,'[data-difficulty-filter]').value;
+    const tags=qa(form,'[data-tag]:checked').map(el=>el.value);
+    let n=0;
+    for(const row of rows){
+      const ok=(!search||search.split(/\s+/).every(s=>normalize(row.dataset.search).includes(s)))
+        &&(!cat||row.dataset.category===cat)&&(!level||row.dataset.difficulty===level)
+        &&tags.every(tag=>JSON.parse(row.dataset.tags).includes(tag));
+      row.hidden=!ok;if(ok)n++;
+    }
+    q(document,'[data-count]').textContent=n+' 件';
+    q(document,'[data-empty]').hidden=n!==0;
+  }
+  form.addEventListener('input',filter);
+  form.addEventListener('change',filter);
+  form.addEventListener('submit',e=>{e.preventDefault();filter();});
+  form.addEventListener('reset',()=>queueMicrotask(filter));
+  filter();
+}
+
+for(const root of qa(document,'[data-animation]')){
+  const initial=fromMeasurements(JSON.parse(root.dataset.animation));
+  let p=initial,t=0,playing=false,prev=null,raf=0;
+  const slider=q(root,'[data-time]'),button=q(root,'[data-play]');
+  const output=q(root,'[data-state]'),trial=q(root,'[data-trial]');
+  const attr=(el,name,value)=>el.setAttribute(name,String(value));
+  function draw(){
+    const s=stateAt(p,t),x=G.origin+G.scale*s.x;
+    attr(q(root,'[data-cart]'),'transform','translate('+x+' 0)');
+    attr(q(root,'[data-spring]'),'d',spring(x));
+    const [gx,gy]=graphPoint(p,t,s.x);
+    attr(q(root,'[data-cursor]'),'d','M '+gx+' '+G.top+' V '+G.bottom);
+    attr(q(root,'[data-point]'),'cx',gx);
+    attr(q(root,'[data-point]'),'cy',gy);
+    slider.value=String(t);
+    output.textContent='t = '+t.toFixed(3)+' s / x = '+s.x.toFixed(3)+' m / v = '+s.v.toFixed(3)+' m/s / K = '+s.K.toFixed(3)+' J / U = '+s.U.toFixed(3)+' J / E = '+s.E.toFixed(3)+' J';
+  }
+  function stop(){
+    playing=false;prev=null;cancelAnimationFrame(raf);
+    button.textContent='再生';button.setAttribute('aria-pressed','false');
+  }
+  function frame(now){
+    if(!playing)return;
+    if(prev!==null)t=(t+Math.min((now-prev)/1000,0.1))%p.T;
+    prev=now;draw();raf=requestAnimationFrame(frame);
+  }
+  function updateTrial(){
+    stop();p=trial.value==='second'?withPeriod(initial,initial.secondPeriod):initial;
+    t=0;slider.max=String(p.T);
+    attr(q(root,'[data-curve]'),'d',curve(p));
+    qa(root,'[data-cross]').forEach((el,i)=>{
+      const [x,y]=markers(p)[i];
+      attr(el,'cx',x);attr(el,'cy',y);
+    });
+    qa(root,'[data-tick]').forEach(el=>{
+      el.textContent=(Number(el.dataset.tick)*p.T/4).toFixed(2);
+    });
+    draw();
+  }
+  button.addEventListener('click',()=>{
+    if(playing){stop();return;}
+    if(t>=p.T)t=0;
+    playing=true;prev=null;button.textContent='停止';button.setAttribute('aria-pressed','true');raf=requestAnimationFrame(frame);
+  });
+  q(root,'[data-reset]').addEventListener('click',()=>{stop();t=0;draw();});
+  slider.addEventListener('input',()=>{stop();t=Math.min(p.T,Math.max(0,Number(slider.value)));draw();});
+  trial.addEventListener('change',updateTrial);
+  const details=root.closest('details');
+  if(details)details.addEventListener('toggle',()=>{if(!details.open)stop();});
+  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+    if(!entries[0].isIntersecting)stop();
+  }).observe(root);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{if(e.matches)stop();});
+  players.push(stop);
+  updateTrial();
+}
+
+const reference=byId('formula-reference'),flash=byId('flashcards');
+function showReference(){
+  if(reference&&flash){reference.hidden=false;flash.hidden=true;}
+}
+if(reference&&flash){
+  const formulas=JSON.parse(byId('formula-data').textContent);
+  const key='kyn-formula-progress-v1';
+  let learned={};
+  try{const data=JSON.parse(localStorage.getItem(key)||'{}');if(data&&typeof data==='object'&&!Array.isArray(data))learned=data;}catch{}
+  const all=formulas.flatMap(f=>f.cards.map(c=>({f,c,id:f.id+':'+c.type})));
+  let deck=[],index=0,open=false;
+  const get=s=>q(flash,s);
+  const category=get('[data-f-category]'),level=get('[data-f-level]'),type=get('[data-f-type]'),order=get('[data-f-order]'),unlearned=get('[data-f-unlearned]');
+  const answer=get('[data-f-answer]');
+  function clearAnswer(){
+    if(window.MathJax?.typesetClear)window.MathJax.typesetClear([answer]);
+    answer.replaceChildren();answer.hidden=true;open=false;
+  }
+  function save(){try{localStorage.setItem(key,JSON.stringify(learned));}catch{}}
+  function refresh(){
+    deck=all.filter(({f,c,id})=>(!category.value||f.category===category.value)
+      &&(level.value==='standard'?f.level!=='advanced':!level.value||f.level===level.value)
+      &&(!type.value||c.type===type.value)&&(!unlearned.checked||learned[id]!=='learned'));
+    if(order.value==='shuffle')for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+    index=0;render();
+  }
+  function render(){
+    clearAnswer();
+    const card=deck[index];
+    get('[data-f-card]').hidden=!card;
+    get('[data-f-empty]').hidden=!!card;
+    const done=all.filter(c=>learned[c.id]==='learned').length;
+    get('[data-f-progress]').textContent='学習済み '+done+' / '+all.length+' 枚'+(card?'　表示 '+(index+1)+' / '+deck.length:'');
+    if(!card)return;
+    get('[data-f-meta]').textContent=card.f.id+' / '+(learned[card.id]==='learned'?'学習済み':learned[card.id]==='review'?'要復習':'未学習');
+    get('[data-f-question]').textContent=card.c.prompt;
+    get('[data-f-link]').href='#'+card.f.id;
+    get('[data-f-reveal]').disabled=false;
+    get('[data-f-prev]').disabled=index===0;
+    get('[data-f-next]').disabled=index>=deck.length-1;
+    get('[data-f-learned]').disabled=true;
+    get('[data-f-review]').disabled=true;
+  }
+  function reveal(){
+    if(open||!deck[index])return;
+    const {f}=deck[index];
+    const eq=document.createElement('div');eq.textContent='\\['+f.equation+'\\]';answer.append(eq);
+    for(const [label,value] of [['意味',f.meaning],['成立条件',f.conditions],['単位',f.units]]){
+      if(!value)continue;
+      const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=label+'：';p.append(strong,document.createTextNode(Array.isArray(value)?value.join('、'):String(value)));answer.append(p);
+    }
+    answer.hidden=false;open=true;
+    get('[data-f-reveal]').disabled=true;
+    get('[data-f-learned]').disabled=false;get('[data-f-review]').disabled=false;
+    window.MathJax?.startup?.promise?.then(()=>{if(open&&!answer.hidden)return window.MathJax.typesetPromise([answer]);}).catch(console.error);
+  }
+  function mark(status){
+    if(!open||!deck[index])return;
+    learned[deck[index].id]=status;save();
+    if(unlearned.checked&&status==='learned'){deck.splice(index,1);index=Math.min(index,Math.max(0,deck.length-1));}
+    else if(index<deck.length-1)index++;
+    render();
+  }
+  for(const el of [category,level,type,order,unlearned])el.addEventListener('change',refresh);
+  get('[data-f-reveal]').addEventListener('click',reveal);
+  get('[data-f-prev]').addEventListener('click',()=>{if(index>0){index--;render();}});
+  get('[data-f-next]').addEventListener('click',()=>{if(index<deck.length-1){index++;render();}});
+  get('[data-f-learned]').addEventListener('click',()=>mark('learned'));
+  get('[data-f-review]').addEventListener('click',()=>mark('review'));
+  get('[data-f-reset]').addEventListener('click',()=>{learned={};save();refresh();});
+  for(const btn of qa(document,'[data-mode]'))btn.addEventListener('click',()=>{
+    if(btn.dataset.mode==='cards'){reference.hidden=true;flash.hidden=false;refresh();}
+    else showReference();
+  });
+  get('[data-f-link]').addEventListener('click',showReference);
+  refresh();
+}
+revealAnchor(location.hash);
+let printState=[];
+window.addEventListener('beforeprint',()=>{
+  players.forEach(stop=>stop());
+  printState=qa(document,'main details').map(el=>[el,el.open]);
+  printState.forEach(([el])=>el.open=true);
+});
+window.addEventListener('afterprint',()=>{printState.forEach(([el,open])=>el.open=open);printState=[];});
