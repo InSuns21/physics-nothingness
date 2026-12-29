@@ -1,6 +1,9 @@
 # Q-WAV-003 — 三種類の弦をつないで波を送り返すおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-wav003-20261230T010649JST
+着手: 2026-12-30T01:06:49+09:00
+成果物パス: content/problems/wav/WAV-003.json、波束モデル・プレイヤー・検証、docs/audits/Q-WAV-003.md
 依存: FORM-WAV, REF-WASEDA
 
 ## 設計
