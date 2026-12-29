@@ -1378,15 +1378,15 @@
   {
     "id": "THM-WORK-01",
     "category": "THM",
-    "level": "guided",
+    "level": "high-school",
     "title": "気体の仕事と p–V グラフ",
-    "equation": "\\begin{gathered}W=\\int_{V_1}^{V_2}p\\,dV\\\\W=p(V_2-V_1)\\quad(\\text{圧力一定})\\end{gathered}",
-    "meaning": "気体が外部へした仕事を正とします。準静的変化では p–V グラフの符号付き面積が仕事になります。",
-    "conditions": "閉じた系の体積仕事。境界で外圧と気体圧力が等しいとみなせる準静的変化。積の形は圧力一定の場合に限ります。",
+    "equation": "\\begin{gathered}W=p\\Delta V\\quad(\\text{圧力一定})\\\\\\Delta V=V_2-V_1\\\\W=0\\quad(\\text{体積一定})\\end{gathered}",
+    "meaning": "気体が膨張すると外部に仕事をするので W は正、圧縮されると負になります。圧力が変化する場合は、p–V 図の曲線と体積軸の間の面積から仕事を求めます。膨張では面積を正、圧縮では負として計算します。",
+    "conditions": "気体の圧力とピストンにかかる外圧が等しいとみなせるほどゆっくりした変化を考えます。W=pΔV は圧力が一定の場合に使えます。",
     "units": [
       {
         "symbol": "\\(W\\)",
-        "meaning": "気体が外部へした仕事",
+        "meaning": "気体が外部にする仕事",
         "unit": "J"
       },
       {
@@ -1395,33 +1395,28 @@
         "unit": "Pa"
       },
       {
-        "symbol": "\\(V\\)",
-        "meaning": "体積",
+        "symbol": "\\(\\Delta V\\)",
+        "meaning": "体積の変化",
         "unit": "m³"
       },
       {
         "symbol": "\\(V_1,V_2\\)",
-        "meaning": "初めと終わりの体積",
-        "unit": "m³"
-      },
-      {
-        "symbol": "\\(dV\\)",
-        "meaning": "微小な体積変化",
+        "meaning": "変化前と変化後の体積",
         "unit": "m³"
       }
     ],
-    "derivation": "断面積 A のピストンに働く力は pA。距離 \\(\\Delta x\\) だけ動くと仕事は \\(pA\\Delta x=p\\Delta V\\) です。圧力が変わる場合は小さな区間の仕事を足し合わせます。",
-    "example": "100 kPa のまま2.0 Lから5.0 Lへ膨張すると、\n\\[W=100\\times(5.0-2.0)=300\\,\\mathrm J\\]\n1 kPa·L = 1 J です。逆の変化なら −300 J となります。",
-    "misuse": "圧縮の仕事を正として第一法則にそのまま代入しない。圧力が変化するとき終状態の圧力と体積差の積で求めない。",
+    "derivation": "断面積 \\(A\\) のピストンを押す力は \\(pA\\) です。ピストンが \\(\\Delta x\\) だけ移動すると、体積変化は \\(A\\Delta x\\) なので、\n\\[W=pA\\Delta x=p\\Delta V\\]\nとなります。圧力が変わるときも、細かい区間に分けてそれぞれの仕事を足すと、グラフの面積に対応します。",
+    "example": "100 kPa のまま 2.0 L から 5.0 L に膨張すると、\n\\[\\Delta V=(5.0-2.0)\\times10^{-3}\\,\\mathrm{m^3}\\]\n\\[W=1.00\\times10^5\\times3.0\\times10^{-3}=300\\,\\mathrm J\\]\n圧縮で同じ経路を逆に進むと −300 J になります。p を kPa、V を L で表したグラフでは、1 kPa·L = 1 J です。",
+    "misuse": "圧力が変化する場合、最後の圧力と体積変化をそのまま掛けない。圧縮では W が負になることに注意します。",
     "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
-        "prompt": "準静的変化において気体が外部へする仕事の一般式と定圧の場合の式は？"
+        "prompt": "定圧変化で気体が外部にする仕事と、定積変化での仕事は？"
       },
       {
         "type": "condition",
-        "prompt": "p–V グラフの面積が仕事に等しいとみなせる条件は？"
+        "prompt": "圧力が変わるとき、p–V 図から仕事をどのように求める？ 膨張・圧縮の符号は？"
       }
     ],
     "figures": [
@@ -1662,20 +1657,20 @@
   {
     "id": "THM-ISOTHERMAL-01",
     "category": "THM",
-    "level": "guided",
+    "level": "high-school",
     "title": "等温変化",
-    "equation": "\\begin{gathered}p_1V_1=p_2V_2\\\\\\Delta U=0,\\quad Q=W\\\\W=nRT\\log\\frac{V_2}{V_1}\\end{gathered}",
-    "meaning": "理想気体の温度が一定なら内部エネルギーは変わりません。膨張仕事をした分だけ熱が流入します。",
-    "conditions": "物質量一定の理想気体で温度一定。対数で表す仕事の式は準静的変化で成り立ち、log は自然対数です。",
+    "equation": "\\begin{gathered}p_1V_1=p_2V_2\\\\\\Delta U=0\\\\Q=W\\end{gathered}",
+    "meaning": "温度を一定に保ったまま気体の状態を変えることを等温変化といいます。理想気体の内部エネルギーは変化しません。膨張では気体が仕事をする分だけ熱を受け取り、圧縮では仕事をされた分だけ熱を放出します。",
+    "conditions": "物質量が一定の理想気体で、温度が一定であること。p–V 図の面積から仕事を求める場合は、気体の圧力と外圧がほぼ等しいゆっくりした変化を考えます。",
     "units": [
       {
         "symbol": "\\(p_1,p_2\\)",
-        "meaning": "初めと終わりの圧力",
+        "meaning": "変化前と変化後の圧力",
         "unit": "Pa"
       },
       {
         "symbol": "\\(V_1,V_2\\)",
-        "meaning": "初めと終わりの体積",
+        "meaning": "変化前と変化後の体積",
         "unit": "m³"
       },
       {
@@ -1685,47 +1680,27 @@
       },
       {
         "symbol": "\\(Q\\)",
-        "meaning": "気体が受け取った熱量",
+        "meaning": "気体が受け取る熱量（放熱は負）",
         "unit": "J"
       },
       {
         "symbol": "\\(W\\)",
-        "meaning": "気体が外部へした仕事",
+        "meaning": "気体が外部にする仕事（圧縮は負）",
         "unit": "J"
-      },
-      {
-        "symbol": "\\(n\\)",
-        "meaning": "物質量",
-        "unit": "mol"
-      },
-      {
-        "symbol": "\\(R\\)",
-        "meaning": "気体定数",
-        "unit": "J/(mol·K)"
-      },
-      {
-        "symbol": "\\(T\\)",
-        "meaning": "絶対温度",
-        "unit": "K"
-      },
-      {
-        "symbol": "\\(\\log\\)",
-        "meaning": "自然対数（引数は無次元）",
-        "unit": "なし"
       }
     ],
-    "derivation": "温度が一定なので pV=nRT は一定です。理想気体の内部エネルギーは温度だけで決まり、ΔU=0。圧力を体積で積分すると、\n\\[W=\\int_{V_1}^{V_2}\\frac{nRT}{V}\\,dV=nRT\\log\\frac{V_2}{V_1}\\]",
-    "example": "初め200 kPa、2.0 Lの気体を等温で4.0 Lにすると、\n\\[p_2=100\\,\\mathrm{kPa}\\]\n\\[Q=W=400\\log 2\\simeq277\\,\\mathrm J\\]",
-    "misuse": "等温と断熱を混同しない。膨張時に熱が入ることを忘れない。",
+    "derivation": "温度と物質量が一定なので、気体の状態方程式 \\(pV=nRT\\) から \\(pV\\) は一定です。理想気体の内部エネルギーは温度だけで決まるため、\\(\\Delta U=0\\) です。熱力学第一法則より、\n\\[0=Q-W\\]\n\\[Q=W\\]\nとなります。仕事は p–V 図の面積で考えます。等温曲線は反比例のグラフなので、長方形の面積の公式をそのまま使うことはできません。",
+    "example": "200 kPa、2.0 L の気体を等温で 4.0 L まで膨張させると、\n\\[p_2=\\frac{200\\times2.0}{4.0}=100\\,\\mathrm{kPa}\\]\nとなります。例えば、この区間の p–V 図の面積が 277 J と与えられていれば、\n\\[W=277\\,\\mathrm J,\\quad Q=277\\,\\mathrm J\\]\nと求められます。",
+    "misuse": "等温変化と断熱変化を混同しない。等温膨張で温度を保つには、外部にした仕事の分だけ吸熱する必要があります。",
     "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
-        "prompt": "理想気体の等温変化における状態関係、熱量と仕事の関係、準静的仕事の式は？"
+        "prompt": "理想気体の等温変化における圧力と体積、内部エネルギー変化、熱量と仕事の関係は？"
       },
       {
         "type": "condition",
-        "prompt": "対数で表した仕事の式はどのような変化に適用できる？"
+        "prompt": "等温膨張で気体は熱を受け取るか、放出するか？"
       }
     ],
     "figures": [
@@ -1811,61 +1786,61 @@
   {
     "id": "THM-CYCLE-01",
     "category": "THM",
-    "level": "guided",
+    "level": "high-school",
     "title": "熱サイクルと p–V 図",
-    "equation": "\\begin{gathered}\\Delta U_{\\mathrm{cycle}}=0\\\\W_{\\mathrm{net}}=Q_{\\mathrm{net}}=\\oint p\\,dV\\end{gathered}",
-    "meaning": "初めの状態に戻る一巡では内部エネルギーの変化が0です。p–V 図の囲まれた面積が一巡の正味仕事を表します。",
-    "conditions": "物質量一定の閉じた系の準静的なサイクル。図の横軸は体積、縦軸は圧力。時計回りを正とします。",
+    "equation": "\\begin{gathered}\\Delta U=0\\\\W=Q_1-Q_2\\end{gathered}",
+    "meaning": "気体がいくつかの状態変化を経て初めの状態に戻る過程を熱サイクルといいます。1サイクルで気体が外部にする正味の仕事は、吸収した熱量と放出した熱量の差です。p–V 図では一巡の仕事の大きさが囲まれた部分の面積に等しくなります。",
+    "conditions": "気体が初めと同じ状態に戻り、体積の変化によって外部と仕事をやり取りする場合。p–V 図で仕事を求めるときは、気体の圧力と外圧がほぼ等しいゆっくりした変化を考えます。単純な閉じた経路では、時計回りが正、反時計回りが負です。",
     "units": [
       {
-        "symbol": "\\(\\Delta U_{\\mathrm{cycle}}\\)",
-        "meaning": "一巡の内部エネルギー変化",
+        "symbol": "\\(\\Delta U\\)",
+        "meaning": "1サイクルの内部エネルギー変化",
         "unit": "J"
       },
       {
-        "symbol": "\\(W_{\\mathrm{net}}\\)",
-        "meaning": "一巡の正味仕事（気体が外部にする向きを正）",
+        "symbol": "\\(W\\)",
+        "meaning": "1サイクルで気体が外部にする正味の仕事",
         "unit": "J"
       },
       {
-        "symbol": "\\(Q_{\\mathrm{net}}\\)",
-        "meaning": "一巡の正味吸熱量",
+        "symbol": "\\(Q_1\\)",
+        "meaning": "1サイクルで気体が吸収した熱量の合計（正の大きさ）",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(Q_2\\)",
+        "meaning": "1サイクルで気体が放出した熱量の合計（正の大きさ）",
         "unit": "J"
       },
       {
         "symbol": "\\(p\\)",
-        "meaning": "気体の圧力",
+        "meaning": "気体の圧力（グラフの縦軸）",
         "unit": "Pa"
       },
       {
         "symbol": "\\(V\\)",
-        "meaning": "体積",
+        "meaning": "気体の体積（グラフの横軸）",
         "unit": "m³"
-      },
-      {
-        "symbol": "\\(\\oint\\)",
-        "meaning": "閉じた経路に沿って一巡する積分",
-        "unit": "なし"
       }
     ],
-    "derivation": "内部エネルギーは状態で決まるので一巡で変化は0。膨張する区間の仕事から圧縮する区間の仕事の大きさを引くと、閉じた曲線の符号付き面積になります。",
-    "example": "100 kPaと200 kPa、2.0 Lと4.0 Lで囲まれた長方形を時計回りに一巡すると、\n\\[W_{\\mathrm{net}}=(200-100)(4.0-2.0)=200\\,\\mathrm J\\]\n\\[Q_{\\mathrm{net}}=200\\,\\mathrm J\\]",
-    "misuse": "正味吸熱量と、高温側から受け取った総熱量を混同しない。反時計回りなら仕事は負になります。",
+    "derivation": "1サイクルでは初めと終わりの内部エネルギーが同じなので、熱力学第一法則より、\n\\[0=(Q_1-Q_2)-W\\]\n\\[W=Q_1-Q_2\\]\nとなります。p–V 図では膨張する区間の面積から圧縮する区間の面積を引きます。定積変化の仕事は 0 なので、図の長方形では\n\\[W=(p_2-p_1)(V_2-V_1)\\]\nです。ただし \\(p_2>p_1\\)、\\(V_2>V_1\\) で、時計回りに進むとします。",
+    "example": "図のように 100 kPa と 200 kPa、2.0 L と 4.0 L で囲まれた長方形を時計回りに一巡します。膨張の仕事は、\n\\[W_{2\\to3}=200\\times(4.0-2.0)=400\\,\\mathrm J\\]\n圧縮の仕事は、\n\\[W_{4\\to1}=100\\times(2.0-4.0)=-200\\,\\mathrm J\\]\nです。1 kPa·L = 1 J なので、正味の仕事は\n\\[W=400-200=200\\,\\mathrm J\\]\n\\[Q_1-Q_2=200\\,\\mathrm J\\]\nとなります。",
+    "misuse": "吸収した熱量 Q₁ と正味の熱量 Q₁−Q₂ を混同しない。反時計回りなら正味の仕事は負になります。",
     "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
-        "prompt": "熱サイクル一巡の内部エネルギー変化と正味仕事・正味吸熱量の関係は？"
+        "prompt": "熱サイクル1周の内部エネルギー変化と、吸熱・放熱から求める正味の仕事は？"
       },
       {
         "type": "condition",
-        "prompt": "p–V 図の囲まれた面積が正の仕事になる回り方は？"
+        "prompt": "p–V 図の囲まれた面積から正味の仕事を求めるとき、時計回り・反時計回りの符号は？"
       }
     ],
     "figures": [
       {
         "place": "example",
-        "caption": "縦線では体積仕事がなく、上側の膨張と下側の圧縮の差が200 Jになります。",
+        "caption": "上側の膨張は400 J、下側の圧縮は−200 J、縦の区間の仕事は0 Jです。色のついた長方形の面積が正味の仕事200 Jを表します。",
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"100〜200 kPa、2〜4 Lの時計回り長方形サイクル。\"><line x1=\"60\" y1=\"207\" x2=\"375\" y2=\"207\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"60\" y1=\"207\" x2=\"60\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.5\" /><path d=\"M366 203 L375 207 L366 211 M56 29 L60 20 L64 29\" fill=\"none\" stroke=\"#293941\" stroke-width=\"1.5\"/><text x=\"378\" y=\"241\" text-anchor=\"end\" style=\"font-size:14px\">V [L]</text><text x=\"14\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\">p [kPa]</text><text x=\"52\" y=\"222\" text-anchor=\"end\" style=\"font-size:13px\">0</text><line x1=\"180\" y1=\"203\" x2=\"180\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"180\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">2</text><line x1=\"300\" y1=\"203\" x2=\"300\" y2=\"211\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"300\" y=\"225\" text-anchor=\"middle\" style=\"font-size:13px\">4</text><line x1=\"56\" y1=\"137.39999999999998\" x2=\"64\" y2=\"137.39999999999998\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"141.39999999999998\" text-anchor=\"end\" style=\"font-size:13px\">100</text><line x1=\"56\" y1=\"67.79999999999998\" x2=\"64\" y2=\"67.79999999999998\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"71.79999999999998\" text-anchor=\"end\" style=\"font-size:13px\">200</text><polygon points=\"180.00,137.40 180.00,67.80 300.00,67.80 300.00,137.40\" fill=\"#dceaf3\" stroke=\"none\"/><polyline points=\"180.00,137.40 180.00,67.80\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M184 110.59999999999998 L180 102.59999999999998 L176 110.59999999999998\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><polyline points=\"180.00,67.80 300.00,67.80\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M232 71.79999999999998 L240 67.79999999999998 L232 63.79999999999998\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><polyline points=\"300.00,67.80 300.00,137.40\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M296 94.59999999999998 L300 102.59999999999998 L304 94.59999999999998\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><polyline points=\"300.00,137.40 180.00,137.40\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M248 133.39999999999998 L240 137.39999999999998 L248 141.39999999999998\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"180\" cy=\"137.39999999999998\" r=\"3.4\" fill=\"#293941\"/><text x=\"171\" y=\"153.39999999999998\" text-anchor=\"end\" style=\"font-size:13px\">1</text><circle cx=\"180\" cy=\"67.79999999999998\" r=\"3.4\" fill=\"#293941\"/><text x=\"171\" y=\"60.79999999999998\" text-anchor=\"end\" style=\"font-size:13px\">2</text><circle cx=\"300\" cy=\"67.79999999999998\" r=\"3.4\" fill=\"#293941\"/><text x=\"309\" y=\"60.79999999999998\" text-anchor=\"start\" style=\"font-size:13px\">3</text><circle cx=\"300\" cy=\"137.39999999999998\" r=\"3.4\" fill=\"#293941\"/><text x=\"309\" y=\"153.39999999999998\" text-anchor=\"start\" style=\"font-size:13px\">4</text><text x=\"240\" y=\"102.60000000000001\" text-anchor=\"middle\" fill=\"#293941\" style=\"font-size:14px\">200 J</text></svg>"
       }
     ]
