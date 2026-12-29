@@ -150,7 +150,9 @@
       "OPT",
       "EM",
       "ATM",
-      "MIX"
+      "MIX",
+      "REF-WASEDA",
+      "REF-ISCT"
     ],
     "detail": "plan/AUDIT.md"
   },
@@ -258,5 +260,17 @@
       "FORM-MEC"
     ],
     "detail": "plan/Q-MEC-004.md"
+  },
+  {
+    "id": "REF-WASEDA",
+    "title": "早稲田理工の装置型過去問重点調査",
+    "dependencies": [],
+    "detail": "plan/REF-WASEDA.md"
+  },
+  {
+    "id": "REF-ISCT",
+    "title": "東京科学大・旧東工大の数理型過去問重点調査",
+    "dependencies": [],
+    "detail": "plan/REF-ISCT.md"
   }
 ]
