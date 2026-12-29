@@ -71,3 +71,6 @@
 
 ## REF-ENG-CTRL 初回調査
 [全国探索母集団](../docs/engineering-university-pool.md) と [資料・独自モデル・重複監査](../docs/audits/REF-ENG-CTRL.md) を参照。EX-CTRL-01〜07の7件を正式登録したため候補として重複加算しない。EX-ENG-01、03、09は参照再利用、入力上限位置決めは03へ統合。カルマンフィルタ、H∞、非線形制御は追加調査後の候補であり正式登録しない。
+
+## REF-ENG-MAT 初回調査
+[調査・数値検算](../docs/audits/REF-ENG-MAT.md) に基づき EX-MAT-01〜08 の8題を正式登録した。静的FEM独立題・破壊靭性・複合材料は追加調査まで保留。通常編や既存振動FEMには重複加算しない。
