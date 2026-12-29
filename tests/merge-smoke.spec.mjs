@@ -293,44 +293,7 @@ test('@merge-smoke affected formula pages and one card per page',async({page})=>
       await unit.locator('a[href="#'+f.id+'"]').click();
       await expect(page.locator('#'+f.id+' .formula-equation mjx-container').first()).toBeVisible();
       await expect(page.locator('#formula-reference .formula')).toHaveCount(1);
-      await expect(page).toHaveURL(new RegExp('#'+f.id+'{const url=pageFor(f);if(!groups.has(url))groups.set(url,[]);groups.get(url).push(f);}
-  for(const [url,rows] of groups){
-    await page.goto(url);await ready(page);
-    for(const f of sample(rows)){
-      const article=page.locator('#'+f.id);
-      await expect(article.locator('h2')).toHaveText(f.title);
-      await expect(article.locator('mjx-container').first()).toBeVisible();
-      await expect(article.locator('.formula-symbols tbody tr')).toHaveCount(f.units.length);
-    }
-    await page.locator('[data-mode="cards"]').click();
-    await page.locator('[data-f-level]').selectOption('all');
-    await page.locator('[data-f-category]').selectOption(rows[0].category);
-    const question=page.locator('[data-f-question]');
-    const firstPrompt=formulas.find(f=>f.category===rows[0].category).cards[0].prompt;
-    const inlineMathCount=(firstPrompt.match(/\\\(/g)||[]).length;
-    await expect(question.locator('mjx-container')).toHaveCount(inlineMathCount);
-    await expect(question).not.toContainText('\\\\(');
-    const answer=page.locator('[data-f-answer]'),button=page.locator('[data-f-reveal]');
-    const position=()=>button.evaluate(el=>{
-      const r=el.getBoundingClientRect(),c=el.closest('[data-f-card]').getBoundingClientRect();
-      return [r.x-c.x,r.y-c.y,r.width,r.height];
-    });
-    await expect(answer).toBeHidden();
-    await button.scrollIntoViewIfNeeded();
-    const before=await position();
-    await button.click();
-    await expect(answer.locator('mjx-container').first()).toBeVisible();
-    await expect(button).toHaveText('答えを閉じる');
-    expect(await position()).toEqual(before);
-    expect((await button.boundingBox()).y+(await button.boundingBox()).height).toBeLessThanOrEqual((await answer.boundingBox()).y);
-    await button.click();
-    await expect(answer).toBeHidden();
-    await expect(button).toHaveText('答えを表示');
-    expect(await position()).toEqual(before);
-    await expect(page.locator('mjx-merror')).toHaveCount(0);
-  }
-});
-));
+      expect(new URL(page.url()).hash).toBe('#'+f.id);
       expect(requested.filter(u=>u.includes('/formula-details/')).length).toBe(1);
       await page.emulateMedia({media:'print'});await expect(page.locator('#'+f.id+' .formula-equation')).toBeVisible();await expect(toc).toBeHidden();await page.emulateMedia({media:'screen'});
       await page.reload();await expect(page.locator('#'+f.id+' .formula-equation mjx-container').first()).toBeVisible();
