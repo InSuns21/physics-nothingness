@@ -1,6 +1,7 @@
 # Q-MEC-001 — 液体を替えて台車を坂の上へ動かすおじさん
 
-状態: 作業中
+状態: 完了（マージで確定）
+PR: #116（claim #110）
 担当: chatgpt-mec001-20261229T191528JST
 着手: 2026-12-29T19:15:28+09:00
 成果物: content/problems.json (MEC-001), src/physics/immersed-cart.mjs, src/web/immersed-cart-player.mjs, tests/immersed-cart.test.mjs, docs/audits/Q-MEC-001.md
@@ -25,3 +26,7 @@
 ## 完了条件
 
 AGENTS.md・DESIGN.md・各promptに従い、既存候補・問題との重複、原典・利用条件、全小問の高校範囲での試解、独立検算、図・数式実描画、アニメーションの物理・操作性、CI、PRを確認。mainマージ後に完了を記録する。
+
+## 実装結果
+
+MEC-001の4小問、詳細解答、密度切替と停止のアニメーション、図の幾何・力学・仕事エネルギー検算、ブラウザ回帰テストを実装。難度D3、目安20分。監査: docs/audits/Q-MEC-001.md。原典PDF再取得・独立の人間試解・コンポーネント単体の手動目視は実施、統合サイトの手動目視は未実施。CI結果はPRの最新headを確認し、マージで完了を確定する。
