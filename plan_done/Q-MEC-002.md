@@ -1,6 +1,7 @@
 # Q-MEC-002 — 加速する水槽の浮体を眺め続けるおじさん
 
-状態: 作業中
+状態: 完了（マージで確定）
+PR: #158（実装）、#157（claim）
 担当: agent-q-mec-002-20261229-203959
 着手: 2026-12-29T21:06:54+09:00
 成果物: content/problems/mec/MEC-002.json, src/physics/accelerating-float.mjs, src/web/accelerating-float-player.mjs, tests/accelerating-float.test.mjs, docs/audits/Q-MEC-002.md
@@ -26,3 +27,8 @@
 ## 完了条件
 
 AGENTS.md・DESIGN.md・各promptに従い、既存候補・問題との重複、原典・利用条件、全小問の高校範囲での試解、独立検算、図・数式実描画、アニメーションの物理・操作性、CI、PRを確認。mainマージ後に完了を記録する。
+
+## 成果物・検証
+
+- 正式問題、自由物体図、定常比較プレイヤー、単体・ブラウザ検査、公式相互リンク。
+- [制作監査](../docs/audits/Q-MEC-002.md)。人間試解・別担当レビュー・画像目視は未実施。CIは実装PRを参照。
