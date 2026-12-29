@@ -1,0 +1,144 @@
+[
+  {
+    "id": "BASE",
+    "title": "静的サイト基盤",
+    "dependencies": [],
+    "detail": "plan/BASE.md"
+  },
+  {
+    "id": "FORM-MATH",
+    "title": "数学・近似・全微分",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "plan/FORM-MATH.md"
+  },
+  {
+    "id": "FORM-MEC",
+    "title": "力学・単振動公式集",
+    "dependencies": [
+      "BASE",
+      "FORM-MATH"
+    ],
+    "detail": "plan/FORM-MEC.md"
+  },
+  {
+    "id": "FORM-THM",
+    "title": "熱公式集",
+    "dependencies": [
+      "BASE",
+      "FORM-MATH"
+    ],
+    "detail": "plan/FORM-THM.md"
+  },
+  {
+    "id": "FORM-WAV",
+    "title": "波動・光学公式集",
+    "dependencies": [
+      "BASE",
+      "FORM-MATH"
+    ],
+    "detail": "plan/FORM-WAV.md"
+  },
+  {
+    "id": "FORM-EM",
+    "title": "電磁気公式集",
+    "dependencies": [
+      "BASE",
+      "FORM-MATH"
+    ],
+    "detail": "plan/FORM-EM.md"
+  },
+  {
+    "id": "FORM-ATM",
+    "title": "原子公式集",
+    "dependencies": [
+      "BASE",
+      "FORM-MATH"
+    ],
+    "detail": "plan/FORM-ATM.md"
+  },
+  {
+    "id": "MEC",
+    "title": "力学演習",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "plan/MEC.md"
+  },
+  {
+    "id": "SHM",
+    "title": "単振動演習",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "plan/SHM.md"
+  },
+  {
+    "id": "THM",
+    "title": "熱演習",
+    "dependencies": [
+      "FORM-THM"
+    ],
+    "detail": "plan/THM.md"
+  },
+  {
+    "id": "WAV",
+    "title": "波動演習",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "plan/WAV.md"
+  },
+  {
+    "id": "OPT",
+    "title": "光学演習",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "plan/OPT.md"
+  },
+  {
+    "id": "EM",
+    "title": "電磁気演習",
+    "dependencies": [
+      "FORM-EM"
+    ],
+    "detail": "plan/EM.md"
+  },
+  {
+    "id": "ATM",
+    "title": "原子演習",
+    "dependencies": [
+      "FORM-ATM"
+    ],
+    "detail": "plan/ATM.md"
+  },
+  {
+    "id": "MIX",
+    "title": "横断演習",
+    "dependencies": [
+      "FORM-MEC",
+      "FORM-THM",
+      "FORM-WAV",
+      "FORM-EM",
+      "FORM-ATM"
+    ],
+    "detail": "plan/MIX.md"
+  },
+  {
+    "id": "AUDIT",
+    "title": "公開品質監査",
+    "dependencies": [
+      "MEC",
+      "SHM",
+      "THM",
+      "WAV",
+      "OPT",
+      "EM",
+      "ATM",
+      "MIX"
+    ],
+    "detail": "plan/AUDIT.md"
+  }
+]
