@@ -1,10 +1,12 @@
 # REV-CI-SPEED — 差分CI・ブラウザ環境・公開処理の高速化
 
-状態: 作業中
+状態: 完了（マージで確定）
 担当: ci-speed-20261229-1531
 着手: 2026-12-29T15:31:28+09:00
 
 依存: BASE
+
+PR: #52（claim #51）
 
 ## 参照（2026-12-29のmainで確認）
 - [19世紀科学 MathJax CI](https://github.com/InSuns21/19c_science_comprehensive_question/blob/main/.github/workflows/mathjax.yml) (blob e9ff108c5d9dfcf9c620ab925739b84dea8f9dcd): 差分選択、none時のChromium未導入、--only-shell、PR世代キャンセル、日次全体、2シャード。
@@ -22,3 +24,7 @@
 
 ## 完了条件
 選択器単体試験（文書のみ、追加/変更/削除、複数ID、公式依存、一覧、共有変更、未知、比較失敗、手動/定期）、E2E対象選択の実行試験、PR/mainのCIログで時間・対象件数を比較。検証の取りこぼしを回帰テストで防ぐ。公開成功と本番表示は別記録。改善前後の実測・コールド/ウォーム差・未検証事項を docs/audits/REV-CI-SPEED.md に記録し、CI・必要承認・マージ後に完了とする。計画の登録だけで高速化を完了としない。
+
+## 実装・検証記録
+
+[docs/audits/REV-CI-SPEED.md](../docs/audits/REV-CI-SPEED.md) を参照。初回全件29件成功、単一公式差分5件成功・21件対象外（39.1秒）。100題の選択器試験、lockfile、Chromiumキャッシュcold/warm比較、PR tree一致時の再利用判定を整備。最終headのCI成功後にマージして確定する。

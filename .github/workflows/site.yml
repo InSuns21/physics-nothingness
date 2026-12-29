@@ -98,6 +98,7 @@ jobs:
             test-results/
             playwright-report/
           if-no-files-found: ignore
+          include-hidden-files: true
       - name: Upload verified site for Pages
         if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && steps.scope.outputs.mode != 'none'
         uses: actions/upload-pages-artifact@v3

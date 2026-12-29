@@ -121,7 +121,7 @@ Q-EM-004〜006を登録。長方形・三角形の直線通過、円形回路の
 
 ## CI高速化（追加）
 
-[REV-CI-SPEED](plan/REV-CI-SPEED.md) を登録。19世紀科学の差分ブラウザ選択・headless shell・日次全体回帰、AWS SAPの軽量検証/ブラウザ検証分離を参照し、集約JSONのID差分と依存ページ検証に適応する。全体静的検査、未知時のfull、mainの公開品質ゲートを維持する。BASEの完了記録は変更しない。
+[REV-CI-SPEED](plan_done/REV-CI-SPEED.md) を実装（実測は監査記録参照）。19世紀科学の差分ブラウザ選択・headless shell・日次全体回帰、AWS SAPの軽量検証/ブラウザ検証分離を参照し、集約JSONのID差分と依存ページ検証に適応する。全体静的検査、未知時のfull、mainの公開品質ゲートを維持する。BASEの完了記録は変更しない。
 
 ## 図版の補強・難関水準の校正
 
