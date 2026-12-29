@@ -1,3 +1,4 @@
+import {mirrorParams} from '../src/physics/mirror-fringes.mjs';
 import {pressureParams} from '../src/physics/radiation-pressure.mjs';
 import {gratingParams} from '../src/physics/grating-screen.mjs';
 import {overlapParams} from '../src/physics/capacitor-overlap.mjs';
@@ -63,3 +64,5 @@ for(const p of problems)if(p.animation.kind==='wedge-fringes')wedgeParams(p.anim
 for(const p of problems)if(p.animation.kind==='capacitor-overlap')overlapParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='grating-screen')gratingParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='mirror-fringes')mirrorParams(p.animation.params);
