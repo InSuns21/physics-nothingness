@@ -1,6 +1,7 @@
 // Adapted from 19c_science_comprehensive_question/scripts/check-plans.mjs
 // Reference commit: 1ffb75b24240914d13d3fc87b79c77b66bb16e4f
 import assert from 'node:assert/strict';
+import {isProblemTitle} from '../src/schema.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
@@ -14,6 +15,7 @@ for (const t of tasks) {
   assert.match(t.id,/^[A-Z][A-Z0-9-]+$/);
   assert.ok(!byId.has(t.id),'duplicate ID: '+t.id);
   for (const key of ['kind','title','asset','detail']) assert.ok(typeof t[key]==='string' && t[key].trim(),t.id+': '+key);
+  if(t.kind==='problem')assert.ok(isProblemTitle(t.title),t.id+': problem title must end with an action verb + おじさん or おばさん: '+t.title);
   assert.ok(Array.isArray(t.dependencies) && new Set(t.dependencies).size===t.dependencies.length,t.id+': dependencies');
   byId.set(t.id,t);
 }
