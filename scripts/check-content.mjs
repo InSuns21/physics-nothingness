@@ -1,3 +1,4 @@
+import {rainbowParams} from '../src/physics/rainbow-ray.mjs';
 import {floatParams} from '../src/physics/accelerating-float.mjs';
 import {rectifierParams} from '../src/physics/rectifier-wave.mjs';
 import {pistonParams} from '../src/physics/two-gas-piston.mjs';
@@ -46,3 +47,5 @@ for(const p of problems)if(p.animation.kind==='photoelectron-filter')photoParams
 for(const p of problems)if(p.animation.kind==='prism-deviation')prismParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='rectifier-wave')rectifierParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='rainbow-ray')rainbowParams(p.animation.params);

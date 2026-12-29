@@ -53,6 +53,8 @@ const rectifierTarget=problems.find(p=>p.id==='EM-007');
 if(scope?.problems?.includes('EM-007')&&rectifierTarget&&!problemTargets.includes(rectifierTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rectifierTarget);}
 const floatTarget=problems.find(p=>p.id==='MEC-002');
 if(scope?.problems?.includes('MEC-002')&&floatTarget&&!problemTargets.includes(floatTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(floatTarget);}
+const rainbowTarget=problems.find(p=>p.id==='OPT-005');
+if(scope?.problems?.includes('OPT-005')&&rainbowTarget&&!problemTargets.includes(rainbowTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rainbowTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -141,6 +143,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('flux-loop-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='OPT-005'){
+      const player=page.locator('[data-animation-kind="rainbow-ray"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await slider.fill('86');await expect(out).toContainText('赤 θ = 42.03°');await expect(player.locator('[data-rainbow-ray]')).toBeVisible();
+        await player.screenshot({path:info.outputPath('rainbow-'+width+'.png')});
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('70');
+        await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(70);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='OPT-004'){
       const player=page.locator('[data-animation-kind="prism-deviation"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
