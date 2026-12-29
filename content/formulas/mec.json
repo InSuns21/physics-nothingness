@@ -81,7 +81,8 @@
     "misuse": "速さだけを引かず、向きの符号を含めます。",
     "relatedProblemIds": [
       "MEC-009",
-      "MEC-004"
+      "MEC-004",
+      "MEC-013"
     ],
     "cards": [
       {
@@ -145,6 +146,7 @@
       "MEC-009",
       "EM-003",
       "MEC-004",
+      "MEC-013",
       "MEC-011"
     ],
     "cards": [
@@ -266,6 +268,7 @@
       "MEC-012",
       "MEC-004",
       "EM-013",
+      "MEC-013",
       "MEC-011"
     ],
     "cards": [
@@ -1163,7 +1166,9 @@
     "derivation": "万有引力の法則を質量mの物体の運動方程式に代入すると\n\\[mg=GMm/r^2\\]\n質量mが消えます。",
     "example": "ある天体の表面半径をR、そこでのgを8 m/s²とすると、中心から2Rでは\n\\[g'=8/2^2=2\\,\\mathrm{m/s^2}\\]",
     "misuse": "地表からの高度をrとして代入しません。中心からの距離はRと高度の和です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-013"
+    ],
     "cards": [
       {
         "type": "equation",
