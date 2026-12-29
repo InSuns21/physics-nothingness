@@ -1,3 +1,4 @@
+import {attachImagingPlayer} from './imaging-player.mjs';
 import {attachDiskPlayer} from './disk-player.mjs';
 import {attachDiffractionPlayer} from './diffraction-player.mjs';
 import {attachLayeredPlayer} from './layered-player.mjs';
@@ -83,7 +84,8 @@ for(const root of qa(document,'[data-animation-kind="polarizer-angle"]'))players
 for(const root of qa(document,'[data-animation-kind="settling-drag"]'))players.push(attachSettlingPlayer(root));
 for(const root of qa(document,'[data-animation-kind="layered-refraction"]'))players.push(attachLayeredPlayer(root));
 for(const root of qa(document,'[data-animation-kind="electron-diffraction"]'))players.push(attachDiffractionPlayer(root));
-for(const root of qa(document,'[data-animation]:not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"])')){
+for(const root of qa(document,'[data-animation-kind="fringe-imaging"]'))players.push(attachImagingPlayer(root));
+for(const root of qa(document,'[data-animation]:not([data-animation-kind="fringe-imaging"]):not([data-animation-kind="layered-refraction"]):not([data-animation-kind="vapor-transfer"]):not([data-animation-kind="reflection-beat"]):not([data-animation-kind="thermal-compression"]):not([data-animation-kind="polarizer-angle"]):not([data-animation-kind="sliding-load"]):not([data-animation-kind="disk-balance"]):not([data-animation-kind="settling-drag"]):not([data-animation-kind="immersed-cart"]):not([data-animation-kind="electron-diffraction"])')){
   const initial=fromMeasurements(JSON.parse(root.dataset.animation));
   let p=initial,t=0,playing=false,prev=null,raf=0;
   const slider=q(root,'[data-time]'),button=q(root,'[data-play]');
