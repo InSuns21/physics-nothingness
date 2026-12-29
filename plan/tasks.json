@@ -32,7 +32,7 @@
     "id": "FORM-THM",
     "kind": "formula",
     "title": "熱公式集",
-    "asset": "公式集 FORM-THM（具体パスはclaim時に確定）",
+    "asset": "content/formulas.json (THM-*), tests/thermal-formulas.test.mjs, docs/audits/FORM-THM.md",
     "dependencies": [
       "BASE",
       "FORM-MATH"
