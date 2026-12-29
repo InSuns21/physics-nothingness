@@ -98,6 +98,8 @@ const steppedTarget=problems.find(p=>p.id==='SHM-004');
 if(scope?.problems?.includes('SHM-004')&&steppedTarget&&!problemTargets.includes(steppedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(steppedTarget);}
 const vesselTarget=problems.find(p=>p.id==='THM-003');
 if(scope?.problems?.includes('THM-003')&&vesselTarget&&!problemTargets.includes(vesselTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vesselTarget);}
+const pipeTarget=problems.find(p=>p.id==='WAV-001');
+if(scope?.problems?.includes('WAV-001')&&pipeTarget&&!problemTargets.includes(pipeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pipeTarget);}
 const depthTarget=problems.find(p=>p.id==='OPT-013');
 if(scope?.problems?.includes('OPT-013')&&depthTarget&&!problemTargets.includes(depthTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(depthTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
@@ -543,6 +545,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.screenshot({path:info.outputPath('vapor-'+width+'.png')});
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.screenshot({path:info.outputPath('vapor-print.png'),fullPage:true});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='WAV-001'){
+      const player=page.locator('[data-animation-kind="doppler-pipe"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await slider.fill('17');await expect(out).toContainText('37.0 cm');await expect(out).toContainText('41.0 cm');
+        await player.locator('[data-reset]').click();await expect(out).toContainText('u = 0.0 m/s');
+        await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+        await player.screenshot({path:info.outputPath('doppler-pipe-'+width+'.png')});
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='WAV-002'){
       const player=page.locator('[data-animation-kind="reflection-beat"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
