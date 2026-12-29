@@ -24,7 +24,7 @@ export function diffractionGraphic(p,V,j){
     +(s.forward?ray(s.angle)+ray(-s.angle):s.grazing?'<path data-diffraction-grazing d="M195 145V45M195 145V245" stroke="#9b4d19" stroke-dasharray="5 4" stroke-width="2"/>':'')
     +'<text x="38" y="130">入射</text><text x="195" y="27" text-anchor="middle">格子</text><text x="305" y="151">法線</text><text x="195" y="273" text-anchor="middle">'+(s.forward?'選択した±'+j+'次の方向':s.grazing?'90°：前方に含まない':'選択次数の方向なし')+'</text>'
     +'<path d="M55 282V400H355" stroke="#435462" fill="none" stroke-width="1.5"/><path d="M55 '+Y(p.slope*(p.min+p.offset))+'L345 '+Y(maxY)+'" stroke="#195f99" stroke-width="2.5" fill="none"/>'
-    +(j*j<=maxY?'<path d="M55 '+Y(j*j)+'H345" stroke="#9b4d19" stroke-dasharray="4 3"/><text x="52" y="'+(Y(j*j)-4)+'" text-anchor="end" fill="#9b4d19">j²</text>':'')
+    +(j*j<=maxY?'<path d="M55 '+Y(j*j)+'H345" stroke="#9b4d19" stroke-dasharray="4 3"/><text x="235" y="'+(Y(j*j)-4)+'" text-anchor="middle" fill="#9b4d19">j²</text>':'')
     +'<path d="M'+X(V)+' 282V400" stroke="#64748b" stroke-dasharray="3 3"/><circle data-diffraction-point cx="'+X(V)+'" cy="'+Y(s.Y)+'" r="4.5" fill="#195f99" stroke="white"/><text x="55" y="280">Y</text><text x="47" y="289" text-anchor="end">'+maxY.toFixed(0)+'</text><text x="47" y="405" text-anchor="end">0</text><text x="55" y="421" text-anchor="middle">'+p.min+'</text><text x="345" y="421" text-anchor="middle">'+p.max+'</text><text x="355" y="443" text-anchor="end">V (V)</text></svg>';
 }
 export function diffractionAnimation(a){

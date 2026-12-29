@@ -1,3 +1,4 @@
+import {checkImmersedCart} from './immersed-cart-browser.mjs';
 import {test,expect} from '@playwright/test';
 import {readFileSync,existsSync} from 'node:fs';
 // Only these three tests run on ordinary PR/main changes. Exhaustive tests remain daily.
@@ -19,6 +20,10 @@ const polarizerTarget=problems.find(p=>p.id==='OPT-001');
 if(scope?.problems?.includes('OPT-001')&&polarizerTarget&&!problemTargets.includes(polarizerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(polarizerTarget);}
 const settlingTarget=problems.find(p=>p.id==='MEC-010');
 if(scope?.problems?.includes('MEC-010')&&settlingTarget&&!problemTargets.includes(settlingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(settlingTarget);}
+const cartTarget=problems.find(p=>p.id==='MEC-001');
+if(scope?.problems?.includes('MEC-001')&&cartTarget&&!problemTargets.includes(cartTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cartTarget);}
+const layeredTarget=problems.find(p=>p.id==='OPT-003');
+if(scope?.problems?.includes('OPT-003')&&layeredTarget&&!problemTargets.includes(layeredTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(layeredTarget);}
 const diffractionTarget=problems.find(p=>p.id==='ATM-003');
 if(scope?.problems?.includes('ATM-003')&&diffractionTarget&&!problemTargets.includes(diffractionTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(diffractionTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
@@ -66,6 +71,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='OPT-003'){
+      const player=page.locator('[data-animation-kind="layered-refraction"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        for(const [i,value] of [[1,'x = 26.2 mm / t = 0.198 ns'],[3,'液体・空気境界：臨界'],[5,'x = 216.0 mm / t = 0.983 ns'],[6,'ガラス・液体境界：臨界'],[8,'x = 43.2 mm / t = 0.234 ns']]){
+          await slider.fill(String(i));await expect(out).toContainText(value);
+        }
+        await slider.fill('5');await player.screenshot({path:info.outputPath('layered-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='OPT-001'){
       const player=page.locator('[data-animation-kind="polarizer-angle"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
@@ -78,6 +95,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
+    if(p.id==='MEC-001')await checkImmersedCart(page,info,ready);
     if(p.id==='THM-001'){
       const player=page.locator('[data-animation-kind="thermal-compression"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
