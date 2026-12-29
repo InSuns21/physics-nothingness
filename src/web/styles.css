@@ -7,7 +7,7 @@ main{min-width:0}h1{font-size:1.7rem;line-height:1.35;margin:.6rem 0 1rem}h2{fon
 figure{margin:1rem 0 1.3rem}svg{display:block;width:100%;height:auto;max-height:32rem}svg .line{stroke:#293941;stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}svg .thin{stroke-width:1.3}svg .gate{stroke:#677a87;stroke-width:1.4;stroke-dasharray:5 4;fill:none}svg .cart{fill:#e4edf3;stroke:#293941;stroke-width:2}svg .wheel{fill:white;stroke:#293941;stroke-width:2}svg text{font-family:inherit;fill:#20262b;font-size:15px;paint-order:stroke fill;stroke:white;stroke-width:2.5;stroke-linejoin:round}svg .curve{fill:none;stroke:#195f99;stroke-width:2.5}svg .cross{fill:#fff;stroke:#374a58;stroke-width:2}svg .cursor{stroke:#9b4d19;stroke-width:1.6;stroke-dasharray:4 3}svg .point{fill:#9b4d19;stroke:white;stroke-width:1.5}
 .conditions{margin-bottom:1.6rem}.question-list{list-style:none;padding:0}.question-list li{display:grid;grid-template-columns:2.3rem minmax(0,1fr);gap:.15rem;margin:.9rem 0}.q-number{font-weight:600}.answer{border-top:1px solid var(--border);padding:.5rem 0;margin:1.3rem 0}.answer>summary{font-weight:700;cursor:pointer;min-height:44px;padding:.55rem .15rem}.answer>section,.solution-body{padding:.3rem 0 1rem}.solution-body>section{scroll-margin-top:1rem}.solution-body h3{border-bottom:1px solid var(--border);padding-bottom:.25rem}.animation{border:1px solid var(--border);border-radius:5px;padding:1rem;margin:1.5rem 0}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}.slider-label{display:flex;flex:1;align-items:center;gap:.4rem;min-width:10rem}.slider-label input{flex:1;width:100%}output{display:block;font-size:.9rem;font-variant-numeric:tabular-nums;margin:.5rem 0;overflow-wrap:anywhere}.sources li{margin:.65rem 0;overflow-wrap:anywhere}.sources span{display:block;font-size:.88rem;color:#4c5b65}.prev-next{display:flex;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--border);padding:1rem 0}.footer{border-top:1px solid var(--border);font-size:.85rem;padding:1rem 1.25rem;text-align:center;color:#4c5b65}
 table{border-collapse:collapse;width:100%;margin:.9rem 0}th,td{border-bottom:1px solid var(--border);padding:.4rem .7rem;text-align:left}th{background:var(--soft)}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:.3rem 0;max-width:100%}.formula{border-bottom:1px solid var(--border);padding:0 0 1rem}.formula-equation{background:var(--soft);padding:.3rem .65rem}.formula dl,.flashcard dl{margin:1rem 0}.formula dt,.flashcard dt{font-weight:600;margin-top:.6rem}.formula dd,.flashcard dd{margin:0 0 .55rem}.flashcard{border:1px solid var(--border);border-radius:5px;padding:1rem;margin:.8rem 0 1.2rem}.flashcard [data-f-question]{font-weight:600;margin:.65rem 0 1rem}.flashcard [data-f-answer]{border-top:1px solid var(--border);margin:1rem 0;padding:.5rem 0}.flashcard .controls{margin-top:1rem}
-@media(max-width:800px){:root{font-size:16px}.header-inner{gap:.4rem 1rem;padding:.7rem 1rem}.site-header nav{gap:.8rem}.page,.page.with-toc{display:block;padding:1rem 1rem 2rem}.toc-wrap{position:static;max-height:none;overflow:visible;margin-bottom:1rem}.toc{border:1px solid var(--border);border-radius:4px;padding:.5rem .75rem}.toc summary{min-height:36px;cursor:pointer}.toc ol{columns:2}.animation{padding:.55rem}.controls{gap:.4rem}.slider-label{flex-basis:100%}.filters input[type=search]{width:100%}h1{font-size:1.48rem}svg text{font-size:18px}}
+@media screen and (width < 768px){:root{font-size:16px}.header-inner{gap:.4rem 1rem;padding:.7rem 1rem}.site-header nav{gap:.8rem}.page,.page.with-toc{display:block;padding:1rem 1rem 2rem}.toc-wrap{position:static;max-height:none;overflow:visible;margin-bottom:1rem}.toc{border:1px solid var(--border);border-radius:4px;padding:.5rem .75rem}.toc summary{min-height:36px;cursor:pointer}.toc ol{columns:2}.animation{padding:.55rem}.controls{gap:.4rem}.slider-label{flex-basis:100%}.filters input[type=search]{width:100%}h1{font-size:1.48rem}svg text{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media print{:root{font-size:11pt}.site-header,.footer,.toc-wrap,.controls,.filters,.prev-next,.skip,[data-mode],#flashcards{display:none!important}.page,.page.with-toc{display:block;max-width:none;margin:0;padding:0}.answer{break-inside:auto}details:not([open])> :not(summary){display:block!important}#formula-reference{display:block!important}figure,.formula-equation,table{break-inside:avoid}a{color:inherit;text-decoration:none}.animation{border:0;padding:0}h1,h2,h3{break-after:avoid}svg{max-height:18cm}}
 
@@ -30,7 +30,7 @@ main :is(h1,h2,h3,h4){text-wrap:balance}
 .formula-page .toc-group:first-child{margin-top:.6rem}
 .formula-page .toc .sub{padding-left:.6rem;margin:.35rem 0;line-break:strict;overflow-wrap:anywhere}
 .formula-page .formula{scroll-margin-top:1rem}
-@media(max-width:800px){.formula-page .toc ol{columns:1}.formula-page .toc nav{max-height:55vh;overflow-y:auto;padding-right:.3rem}}
+@media screen and (width < 768px){.formula-page .toc ol{columns:1}.formula-page .toc nav{max-height:55vh;overflow-y:auto;padding-right:.3rem}}
 
 /* Symbol definitions: compact, readable three-column reference table. */
 .formula-symbols{margin:.35rem 0 1rem;table-layout:fixed;line-height:1.55;font-size:.94rem}
@@ -40,9 +40,21 @@ main :is(h1,h2,h3,h4){text-wrap:balance}
 .formula-symbols th:last-child{width:26%}
 .formula-symbols tbody th{background:none;font-weight:400}
 .formula-symbols tbody mjx-container{max-width:100%;overflow-x:auto;vertical-align:middle}
-@media(max-width:800px){.formula-symbols{font-size:.88rem}.formula-symbols th,.formula-symbols td{padding:.35rem .3rem}.formula-symbols th:first-child{width:24%}.formula-symbols th:last-child{width:25%}}
+@media screen and (width < 768px){.formula-symbols{font-size:.88rem}.formula-symbols th,.formula-symbols td{padding:.35rem .3rem}.formula-symbols th:first-child{width:24%}.formula-symbols th:last-child{width:25%}}
 
 .teaching-figure{max-width:32rem;margin:1rem auto 1.4rem;break-inside:avoid}
 .teaching-figure svg{max-height:none;width:100%;height:auto}
 .teaching-figure figcaption{line-height:1.6;margin-top:.4rem;text-wrap:pretty}
 @media print{.teaching-figure{max-width:26rem;break-inside:avoid}}
+
+/* Keep the shared desktop navigation at 9.7-inch tablet portrait width. */
+.home-page .toc-group{font-weight:600;margin:1rem 0 .35rem}
+.home-page .toc-group:first-child{margin-top:.4rem}
+.toc-wrap{min-width:0;overflow-wrap:anywhere}
+@media screen and (768px <= width < 1024px){
+  .page.with-toc{grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:1rem;padding:1rem 1rem 2rem}
+  .toc{padding-right:.65rem}
+}
+@media screen and (width < 768px){
+  .home-page .toc ol{columns:1}
+}
