@@ -100,6 +100,8 @@ const vesselTarget=problems.find(p=>p.id==='THM-003');
 if(scope?.problems?.includes('THM-003')&&vesselTarget&&!problemTargets.includes(vesselTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vesselTarget);}
 const pipeTarget=problems.find(p=>p.id==='WAV-001');
 if(scope?.problems?.includes('WAV-001')&&pipeTarget&&!problemTargets.includes(pipeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pipeTarget);}
+const depthTarget=problems.find(p=>p.id==='OPT-013');
+if(scope?.problems?.includes('OPT-013')&&depthTarget&&!problemTargets.includes(depthTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(depthTarget);}
 const concaveTarget=problems.find(p=>p.id==='OPT-014');
 if(scope?.problems?.includes('OPT-014')&&concaveTarget&&!problemTargets.includes(concaveTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(concaveTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
@@ -434,6 +436,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
           await slider.fill(String(i));await expect(out).toContainText(v);
         }
         await player.screenshot({path:info.outputPath('imaging-'+width+'.png')});await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='OPT-013'){
+      const player=page.locator('[data-animation-kind="apparent-depth"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        for(const [i,v] of [[0,'D = 18.00 cm'],[80,'D = 13.50 cm'],[100,'臨界方向'],[108,'全反射']]){
+          await slider.fill(String(i));await expect(out).toContainText(v);
+        }
+        await slider.fill('80');await player.screenshot({path:info.outputPath('apparent-depth-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
