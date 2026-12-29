@@ -1,3 +1,4 @@
+import {ringParams} from '../src/physics/newton-rings.mjs';
 import {mirrorParams} from '../src/physics/mirror-fringes.mjs';
 import {pressureParams} from '../src/physics/radiation-pressure.mjs';
 import {gratingParams} from '../src/physics/grating-screen.mjs';
@@ -68,3 +69,5 @@ for(const p of problems)if(p.animation.kind==='capacitor-overlap')overlapParams(
 for(const p of problems)if(p.animation.kind==='grating-screen')gratingParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='mirror-fringes')mirrorParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='newton-rings')ringParams(p.animation.params);

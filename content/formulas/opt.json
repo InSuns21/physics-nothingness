@@ -571,7 +571,8 @@
     "example": "空気中に屈折率1.50の膜を置き、波長 \\(600\\,\\mathrm{nm}\\) の光を垂直入射させます。最小の正の明線厚さは、\n\\[2nd=\\lambda_0/2\\]\n\\[d=\\frac{600}{4\\times1.50}=100\\,\\mathrm{nm}\\]",
     "misuse": "反射で両光線が同じ位相変化を受ける場合は明暗条件が逆になります。膜内波長と真空波長を混用しないでください。",
     "relatedProblemIds": [
-      "OPT-007"
+      "OPT-007",
+      "OPT-008"
     ],
     "cards": [
       {
@@ -705,7 +706,9 @@
     "derivation": "空気層の厚さを \\(d\\) とすると、球面の幾何から\n\\[r^2+(R-d)^2=R^2\\]\n\\[r^2=2Rd-d^2\\simeq2Rd\\]\n暗環条件 \\(2d=m\\lambda\\) を代入します。",
     "example": "曲率半径 \\(1.0\\,\\mathrm m\\)、波長 \\(500\\,\\mathrm{nm}\\) の第4次暗環は、\n\\[r_4\\simeq\\sqrt{4\\times1.0\\times500\\times10^{-9}}\\]\n\\[\\simeq1.41\\times10^{-3}\\,\\mathrm m=1.41\\,\\mathrm{mm}\\]",
     "misuse": "暗環半径ではなく半径の二乗が次数に比例します。接触していない場合、中心が暗いとは限りません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "OPT-008"
+    ],
     "cards": [
       {
         "type": "equation",
