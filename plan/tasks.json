@@ -1093,7 +1093,7 @@
     "id": "Q-THM-004",
     "kind": "problem",
     "title": "温度の違う二容器の液滴を消すおじさん",
-    "asset": "独自演習 THM-004（設定図・解説・アニメーション・検証）",
+    "asset": "content/problems.json THM-004、熱力学アニメーション、数値検査、docs/audits/THM-004.md",
     "dependencies": [
       "FORM-THM",
       "REF-ISCT"

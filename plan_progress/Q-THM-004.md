@@ -1,6 +1,9 @@
 # Q-THM-004 — 温度の違う二容器の液滴を消すおじさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-ref-eng-ctrl-20261229-180431
+着手: 2026-12-29T18:19:12+09:00
+成果物: content/problems.json THM-004、熱力学アニメーション、数値検査、docs/audits/THM-004.md
 依存: FORM-THM, REF-ISCT
 
 ## 設計
