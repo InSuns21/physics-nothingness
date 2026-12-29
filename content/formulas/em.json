@@ -283,7 +283,8 @@
     "example": "空気中で \\(\\varepsilon=8.85\\times10^{-12}\\,\\mathrm{F/m}\\)、\\(S=0.020\\,\\mathrm{m^2}\\)、\\(d=1.0\\,\\mathrm{mm}\\) なら\n\\[\\begin{gathered}C=8.85\\times10^{-12}\\frac{0.020}{0.0010}\\\\ C=1.77\\times10^{-10}\\,\\mathrm F\\end{gathered}\\]\n\\(100\\,\\mathrm V\\) で \\(Q=1.77\\times10^{-8}\\,\\mathrm C\\) です。",
     "misuse": "極板面積は片側の向かい合う面積です。",
     "relatedProblemIds": [
-      "EM-001"
+      "EM-001",
+      "EM-002"
     ],
     "cards": [
       {
@@ -449,7 +450,8 @@
     "example": "\\(C=4.0\\,\\mu\\mathrm F\\)、\\(V=10\\,\\mathrm V\\) のとき\n\\[\\begin{gathered}U=\\frac12\\cdot4.0\\times10^{-6}\\cdot10^2\\\\ U=2.0\\times10^{-4}\\,\\mathrm J\\end{gathered}\\]",
     "misuse": "一定の電圧の電池が供給するエネルギーと静電エネルギーを混同しません。",
     "relatedProblemIds": [
-      "EM-001"
+      "EM-001",
+      "EM-002"
     ],
     "cards": [
       {
@@ -576,7 +578,9 @@
     "derivation": "時間 \\(t\\) に断面を通る電子は、長さ \\(vt\\) の柱状部分に含まれる \\(nSvt\\) 個です。電気量の大きさを時間で割ります。",
     "example": "\\(n=5.0\\times10^{28}\\,\\mathrm{m^{-3}}\\)、\\(e=1.6\\times10^{-19}\\,\\mathrm C\\)、\\(S=1.0\\times10^{-6}\\,\\mathrm{m^2}\\)、\\(v=2.0\\times10^{-4}\\,\\mathrm{m/s}\\) なら\n\\[\\begin{aligned}I&=5.0\\times10^{28}\\cdot1.6\\times10^{-19}\\\\ &\\quad{}\\cdot1.0\\times10^{-6}\\cdot2.0\\times10^{-4}\\\\ &=1.6\\,\\mathrm A\\end{aligned}\\]",
     "misuse": "電子の移動方向と電流の向きは逆です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-002"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -812,7 +816,9 @@
     "derivation": "時間 \\(t\\) に電荷 \\(It\\) が電位差 \\(V\\) を通過するので \\(W=VIt\\)。時間で割りオームの法則を代入します。",
     "example": "\\(R=8.0\\,\\Omega\\)、\\(I=0.50\\,\\mathrm A\\)、\\(t=30\\,\\mathrm s\\) なら\n\\[P=0.50^2\\cdot8.0=2.0\\,\\mathrm W\\]\n\\[W=2.0\\cdot30=60\\,\\mathrm J\\]",
     "misuse": "電力の単位Wと電力量の単位Jを区別します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-002"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -912,7 +918,9 @@
     "derivation": "節点に電荷が蓄積しないので流入量と流出量は等しくなります。電位変化を符号付きで足すと閉路で0です。",
     "example": "節点へ \\(1.2\\,\\mathrm A\\) が流入し、一方へ \\(0.7\\,\\mathrm A\\) が流出するとき他方は\n\\[1.2-0.7=0.5\\,\\mathrm A\\]\nです。",
     "misuse": "抵抗の電圧降下の符号は回路をたどる向きと電流の向きで決まります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-002"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1038,7 +1046,9 @@
     "derivation": "導線を流れる荷電粒子一つ一つに働く磁力を合計すると、電流に比例する力になります。向きはフレミングの左手の法則で決めます。",
     "example": "\\(I=3.0\\,\\mathrm A\\)、\\(B=0.40\\,\\mathrm T\\)、\\(l=0.20\\,\\mathrm m\\)、\\(\\theta=90^\\circ\\) では\n\\[F=3.0\\cdot0.40\\cdot0.20=0.24\\,\\mathrm N\\]",
     "misuse": "磁場と電流が平行なら力は0です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-002"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1280,7 +1290,9 @@
     "derivation": "荷電粒子に働く磁力と電気力がつり合うと \\(|q|vB=|q|E\\)。棒の両端の電圧は \\(El=Blv\\) です。閉回路なら磁束の変化からも同じ値を得ます。",
     "example": "\\(B=0.50\\,\\mathrm T\\)、\\(l=0.40\\,\\mathrm m\\)、\\(v=3.0\\,\\mathrm{m/s}\\) なら\n\\[\\mathcal E=0.50\\cdot0.40\\cdot3.0=0.60\\,\\mathrm V\\]",
     "misuse": "磁場と平行に動くとこの起電力は生じません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-002"
+    ],
     "cards": [
       {
         "type": "equation",

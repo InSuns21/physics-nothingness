@@ -39,6 +39,8 @@ const contactTarget=problems.find(p=>p.id==='EM-001');
 if(scope?.problems?.includes('EM-001')&&contactTarget&&!problemTargets.includes(contactTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(contactTarget);}
 const reversalTarget=problems.find(p=>p.id==='EM-003');
 if(scope?.problems?.includes('EM-003')&&reversalTarget&&!problemTargets.includes(reversalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(reversalTarget);}
+const chargeTarget=problems.find(p=>p.id==='EM-002');
+if(scope?.problems?.includes('EM-002')&&chargeTarget&&!problemTargets.includes(chargeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(chargeTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -145,6 +147,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
           await slider.fill(String(a));await expect(out).toContainText(value);
         }
         await player.screenshot({path:info.outputPath('polarizer-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-002'){
+      const player=page.locator('[data-animation-kind="em-002-charge"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('I = 0.1600 A');
+        await player.locator('[data-switch]').click();await expect(out).toContainText('放電中');await expect(out).toContainText('U = 0.0800 J / H₁ = 0.2400 J');
+        await slider.fill(String(3*Math.log(2)));await expect(out).toContainText('H₂ = 0.0600 J');
+        await player.screenshot({path:info.outputPath('em002-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
