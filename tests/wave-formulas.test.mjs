@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {renderFormulaPage} from '../src/render.mjs';
 const all=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url),'utf8'));
+const problems=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url),'utf8'));
 const ids=['WAV-BASIC','WAV-SIN','WAV-PHASE','WAV-SUPER','WAV-INTERF','WAV-REFLECT','WAV-STANDING','WAV-STRING','WAV-PIPE-OPEN','WAV-PIPE-CLOSED','WAV-SOUND','WAV-BEAT','WAV-DOPPLER','OPT-SPEED','OPT-REFLECT','OPT-SNELL','OPT-TIR','OPT-DEPTH','OPT-LENS','OPT-MIRROR','OPT-YOUNG','OPT-GRATING','OPT-FILM','OPT-WEDGE','OPT-NEWTON','OPT-SLIT'].map(s=>s+'-01');
 const rows=all.filter(x=>ids.includes(x.id));
 const near=(x,y,tol=1e-10)=>assert.ok(Math.abs(x-y)<=tol*Math.max(1,Math.abs(y)),x+' != '+y);
@@ -13,7 +14,7 @@ test('wave and optics reference records and independent pages',()=>{
   assert.equal(rows.reduce((n,x)=>n+(x.figures||[]).length,0),25);
   for(const category of ['WAV','OPT']){
     const selected=rows.filter(x=>x.category===category);assert.equal(selected.length,13);
-    const html=renderFormulaPage(selected,[],{title:category,subjectPage:true});
+    const html=renderFormulaPage(selected,problems,{title:category,subjectPage:true});
     for(const x of selected)assert.ok(html.includes('id="'+x.id+'"'));
   }
 });
