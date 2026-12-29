@@ -17,6 +17,8 @@ const thermalTarget=problems.find(p=>p.id==='THM-001');
 if(scope?.problems?.includes('THM-001')&&thermalTarget&&!problemTargets.includes(thermalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(thermalTarget);}
 const polarizerTarget=problems.find(p=>p.id==='OPT-001');
 if(scope?.problems?.includes('OPT-001')&&polarizerTarget&&!problemTargets.includes(polarizerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(polarizerTarget);}
+const settlingTarget=problems.find(p=>p.id==='MEC-010');
+if(scope?.problems?.includes('MEC-010')&&settlingTarget&&!problemTargets.includes(settlingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(settlingTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -108,6 +110,26 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.screenshot({path:info.outputPath('beat-'+width+'.png')});
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-010'){
+      const player=page.locator('[data-animation-kind="settling-drag"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),trial=player.locator('[data-mass]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await trial.selectOption('0.014');await player.locator('[data-reset]').click();
+        await expect(out).toContainText('v = 0.000 m/s');await expect(out).toContainText('a = 2.857 m/s²');
+        await slider.fill('2');await expect(out).toContainText('v = 0.200 m/s');
+        await expect(player.locator('[data-settling-point]')).toBeVisible();
+        await trial.selectOption('0.046');await expect(out).toContainText('a = 7.826 m/s²');
+        await slider.fill('2');await expect(out).toContainText('v = 0.600 m/s');await expect(out).toContainText('抵抗 = 0.360 N');
+        expect(await player.locator('[data-settling-body]').evaluate(el=>Number(el.getAttribute('y'))+Number(el.getAttribute('height'))<222)).toBe(true);
+        await player.screenshot({path:info.outputPath('settling-'+width+'.png')});
+        await page.locator('#setup figure').first().screenshot({path:info.outputPath('settling-setup-'+width+'.png')});
+        await page.locator('#answer-3 figure').first().screenshot({path:info.outputPath('settling-graph-'+width+'.png')});
+        expect(await page.locator('#setup svg text,#answer-3 svg text').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),s=e.ownerSVGElement.getBoundingClientRect();return r.width>0&&(r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1);}).map(e=>e.textContent))).toEqual([]);
+        await player.scrollIntoViewIfNeeded();
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await slider.fill('2');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('m = 46.0 g');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('settling-print.png')});await page.emulateMedia({media:'screen'});
     }
     await page.locator('[data-close-answers]').click();
     await expect(page.locator('#solutions')).not.toHaveAttribute('open','');

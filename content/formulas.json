@@ -6085,7 +6085,9 @@
     "derivation": "運動の第2法則そのものです。加速度は合力と同方向で、質量が大きいほど同じ力に対する加速度は小さくなります。",
     "example": "水平な床上の2 kgの物体に右向き10 N、左向き4 Nの水平力がはたらくと、\n\\[a=\\frac{10-4}{2}=3\\,\\mathrm{m/s^2}\\]",
     "misuse": "作用・反作用は異なる物体にはたらくため、一つの物体の合力として相殺しません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-010"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -6264,7 +6266,9 @@
     "derivation": "上面より下面の圧力が大きいため上向きの合力が生じます。断面積S、高さhの直方体なら\n\\[F_B=(\\rho gh)S=\\rho gV\\]",
     "example": "水中に完全に沈んだ物体の体積が0.002 m³、重力加速度10 m/s²なら\n\\[F_B=1000\\times10\\times0.002=20\\,\\mathrm N\\]",
     "misuse": "一部だけ水に入っていれば水中の体積を使います。物体の密度ではなく流体の密度です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-010"
+    ],
     "cards": [
       {
         "type": "equation",
