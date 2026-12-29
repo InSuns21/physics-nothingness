@@ -89,6 +89,8 @@ const defocusTarget=problems.find(p=>p.id==='OPT-012');
 if(scope?.problems?.includes('OPT-012')&&defocusTarget&&!problemTargets.includes(defocusTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(defocusTarget);}
 const coneTarget=problems.find(p=>p.id==='MEC-005');
 if(scope?.problems?.includes('MEC-005')&&coneTarget&&!problemTargets.includes(coneTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(coneTarget);}
+const waterCartTarget=problems.find(p=>p.id==='MEC-007');
+if(scope?.problems?.includes('MEC-007')&&waterCartTarget&&!problemTargets.includes(waterCartTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(waterCartTarget);}
 // Use a prompt with inline TeX as the representative shared-change card.
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -183,6 +185,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-frequency]').selectOption('200');await expect(out).toContainText('平均電力 = 1.20 W');await player.locator('[data-resistance]').selectOption('15');await expect(out).toContainText('平均電力 = 2.40 W');
         await slider.fill('0.25');await expect(out).toContainText('t = 7.9 ms');await player.screenshot({path:info.outputPath('rlc-'+width+'.png')});
         await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-007'){
+      const player=page.locator('[data-animation-kind="water-cart"]'),slider=player.locator('[data-time]'),trial=player.locator('[data-water-trial]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await trial.selectOption('single');await slider.fill('2.5');await expect(out).toContainText('台車速度 = 3.00 m/s');await expect(out).toContainText('18.00 J');
+        await trial.selectOption('double');await slider.fill('1');await expect(out).toContainText('台車速度 = 1.50 m/s');
+        await slider.fill('2.5');await expect(out).toContainText('台車速度 = 3.50 m/s');await expect(out).toContainText('25.50 J');await expect(out).toContainText('全運動量 = 0.00');
+        await expect(player.locator('[data-water-packet]')).toHaveCount(2);
+        await player.screenshot({path:info.outputPath('water-cart-'+width+'.png')});
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.scrollIntoViewIfNeeded();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
