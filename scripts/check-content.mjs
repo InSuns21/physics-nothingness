@@ -1,3 +1,4 @@
+import {loopParams} from '../src/physics/flux-loop.mjs';
 import {reversalParams} from '../src/physics/electric-reversal.mjs';
 import {contactParams} from '../src/physics/resistor-contacts.mjs';
 import {diskParams} from '../src/physics/disk-balance.mjs';
@@ -28,3 +29,5 @@ console.log(JSON.stringify(formatStats(problems),null,2));
 for(const p of problems)if(p.animation.kind==='electron-diffraction')diffractionParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='electric-reversal')reversalParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='flux-loop')loopParams(p.animation.params);

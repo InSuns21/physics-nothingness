@@ -49,7 +49,7 @@ const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'
 async function ready(page){
   await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
   await expect(page.locator('mjx-merror')).toHaveCount(0);
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),await page.evaluate(()=>JSON.stringify([...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>[e.tagName,e.className?.baseVal??e.className,e.getBoundingClientRect().right])))).toBe(true);
 }
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
