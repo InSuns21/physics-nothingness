@@ -5974,7 +5974,9 @@
     "derivation": "速度と時刻のグラフは直線です。変位は符号付き面積なので、\n\\[x=\\frac{v_0+v}{2}t\\]\n速度の式を代入すると第2式が得られます。時間を消去すると第3式になります。",
     "example": "初速度2 m/s、加速度3 m/s²で4 s進むと、\n\\[\\begin{aligned}v&=2+3\\times4=14\\,\\mathrm{m/s}\\\\x&=2\\times4+\\tfrac12\\times3\\times4^2\\\\&=32\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "加速度が変わる運動にそのまま使いません。変位と道のりも区別します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-001"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -6085,7 +6087,9 @@
     "derivation": "運動の第2法則そのものです。加速度は合力と同方向で、質量が大きいほど同じ力に対する加速度は小さくなります。",
     "example": "水平な床上の2 kgの物体に右向き10 N、左向き4 Nの水平力がはたらくと、\n\\[a=\\frac{10-4}{2}=3\\,\\mathrm{m/s^2}\\]",
     "misuse": "作用・反作用は異なる物体にはたらくため、一つの物体の合力として相殺しません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-001"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -6264,7 +6268,9 @@
     "derivation": "上面より下面の圧力が大きいため上向きの合力が生じます。断面積S、高さhの直方体なら\n\\[F_B=(\\rho gh)S=\\rho gV\\]",
     "example": "水中に完全に沈んだ物体の体積が0.002 m³、重力加速度10 m/s²なら\n\\[F_B=1000\\times10\\times0.002=20\\,\\mathrm N\\]",
     "misuse": "一部だけ水に入っていれば水中の体積を使います。物体の密度ではなく流体の密度です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-001"
+    ],
     "cards": [
       {
         "type": "equation",

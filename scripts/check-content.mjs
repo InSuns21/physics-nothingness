@@ -1,3 +1,4 @@
+import {cartParams} from '../src/physics/immersed-cart.mjs';
 import {thermalParams} from '../src/physics/thermal-compression.mjs';
 import {reflectionBeat} from '../src/physics/reflection-beat.mjs';
 import {vaporParams} from '../src/physics/vapor-transfer.mjs';
@@ -11,5 +12,6 @@ for(const p of problems)if(p.animation.kind==='shm-gates')fromMeasurements(p.ani
 for(const p of problems)if(p.animation.kind==='vapor-transfer')vaporParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='reflection-beat'){const {f,c,u}=p.animation.params;if(!(c>0&&u>0&&u/c<=0.1))throw Error('beat params');reflectionBeat(f,u/c);}
 for(const p of problems)if(p.animation.kind==='thermal-compression')thermalParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='immersed-cart')cartParams(p.animation.params);
 console.log('PASS: problem/formula schema and reciprocal links');
 console.log(JSON.stringify(formatStats(problems),null,2));
