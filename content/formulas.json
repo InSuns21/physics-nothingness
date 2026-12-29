@@ -1078,7 +1078,7 @@
     "figures": [
       {
         "place": "meaning",
-        "caption": "状態が変化しない斜めの区間では、加熱量が温度変化に対応します。",
+        "caption": "状態が変化しない斜めの区間では、加熱量が温度変化に対応します。 概念図（横軸の数値は特定の物質に対応させていません）。",
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"加熱に伴う温度変化。固体、融解、液体の順で温度が変化する。\"><line x1=\"60\" y1=\"205\" x2=\"375\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"60\" y1=\"205\" x2=\"60\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"14\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\">T [℃]</text><text x=\"375\" y=\"238\" text-anchor=\"end\" style=\"font-size:14px\">加えた熱量 [J]</text><line x1=\"56\" y1=\"118\" x2=\"64\" y2=\"118\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"123\" text-anchor=\"end\" style=\"font-size:13px\">0</text><polyline points=\"60,180 125,118 275,118 350,40\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"/><text x=\"97\" y=\"170\" text-anchor=\"middle\" style=\"font-size:14px\">固体</text><text x=\"200\" y=\"104\" text-anchor=\"middle\" style=\"font-size:14px\">融解</text><text x=\"319\" y=\"87\" text-anchor=\"middle\" style=\"font-size:14px\">液体</text><line x1=\"125\" y1=\"118\" x2=\"125\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"275\" y1=\"118\" x2=\"275\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"200\" y=\"195\" text-anchor=\"middle\" style=\"font-size:14px\">潜熱</text></svg>"
       }
     ]
@@ -1125,7 +1125,7 @@
     "figures": [
       {
         "place": "meaning",
-        "caption": "融解中は加熱しても温度が変わらず、熱は状態変化に使われます。",
+        "caption": "融解中は加熱しても温度が変わらず、熱は状態変化に使われます。 概念図（横軸の数値は特定の物質に対応させていません）。",
         "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"加熱に伴う温度変化。固体、融解、液体の順で温度が変化する。\"><line x1=\"60\" y1=\"205\" x2=\"375\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" /><line x1=\"60\" y1=\"205\" x2=\"60\" y2=\"20\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"14\" y=\"16\" text-anchor=\"start\" style=\"font-size:14px\">T [℃]</text><text x=\"375\" y=\"238\" text-anchor=\"end\" style=\"font-size:14px\">加えた熱量 [J]</text><line x1=\"56\" y1=\"118\" x2=\"64\" y2=\"118\" stroke=\"#293941\" stroke-width=\"1.5\" /><text x=\"50\" y=\"123\" text-anchor=\"end\" style=\"font-size:13px\">0</text><polyline points=\"60,180 125,118 275,118 350,40\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"/><text x=\"97\" y=\"170\" text-anchor=\"middle\" style=\"font-size:14px\">固体</text><text x=\"200\" y=\"104\" text-anchor=\"middle\" style=\"font-size:14px\">融解</text><text x=\"319\" y=\"87\" text-anchor=\"middle\" style=\"font-size:14px\">液体</text><line x1=\"125\" y1=\"118\" x2=\"125\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"275\" y1=\"118\" x2=\"275\" y2=\"205\" stroke=\"#293941\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"200\" y=\"195\" text-anchor=\"middle\" style=\"font-size:14px\">潜熱</text></svg>"
       }
     ]
@@ -1742,7 +1742,7 @@
     "level": "guided",
     "title": "準静的断熱変化・ポアソンの関係",
     "equation": "\\begin{gathered}Q=0,\\quad \\Delta U=-W\\\\p_1V_1^\\gamma=p_2V_2^\\gamma\\\\T_1V_1^{\\gamma-1}=T_2V_2^{\\gamma-1}\\\\\\gamma=\\frac{C_p}{C_V}\\end{gathered}",
-    "meaning": "外部との熱のやり取りがない状態で膨張すると、理想気体は仕事をする分だけ温度が下がります。",
+    "meaning": "外部との熱のやり取りがなく、気体が外部に仕事をする膨張では、理想気体の温度が下がります。",
     "conditions": "ポアソンの関係は物質量と比熱比が一定の理想気体の可逆・準静的断熱変化。自由膨張など不可逆な断熱変化には一般に使えません。",
     "units": [
       {
@@ -1786,7 +1786,7 @@
         "unit": "J/(mol·K)"
       }
     ],
-    "derivation": "断熱条件と第一法則から ΔU=−W が成り立ちます。準静的変化の微小区間では \\(nC_V\\Delta T\\simeq-p\\Delta V\\)。状態方程式とマイヤーの関係を用いると \\(T V^{\\gamma-1}\\) が一定になります。これを状態方程式に代入すると \\(pV^\\gamma\\) が一定となります。入試でこの関係を使うときは、問題で与えられた式・条件に従います。",
+    "derivation": "断熱条件と第一法則から ΔU=−W が成り立ちます。ポアソンの関係は入試で与えられる場合に使用します。以下はその根拠です。準静的な経路に沿って体積 V を変数とし、内部エネルギーの変化率と仕事の変化率を等置します。\n\\[nC_V\\frac{dT}{dV}=-p=-\\frac{nRT}{V}\\]\nマイヤーの関係から \\(R/C_V=\\gamma-1\\) です。積の微分を使って確認すると、\n\\[\\begin{aligned}\\frac{d}{dV}(TV^{\\gamma-1})&=V^{\\gamma-1}\\frac{dT}{dV}\\\\&\\quad+(\\gamma-1)TV^{\\gamma-2}\\\\&=0\\end{aligned}\\]\nしたがって \\(TV^{\\gamma-1}\\) は一定です。状態方程式を使って \\(T=pV/(nR)\\) を代入すると \\(pV^\\gamma\\) も一定になります。",
     "example": "単原子分子理想気体（γ=5/3）を320 kPa、1.0 Lから8.0 Lへ準静的に断熱膨張させると、\n\\[p_2=320(1/8)^{5/3}=10\\,\\mathrm{kPa}\\]\n\\[\\frac{T_2}{T_1}=(1/8)^{2/3}=\\frac14\\]\n\\[W=\\frac32(320\\times1.0-10\\times8.0)=360\\,\\mathrm J\\]",
     "misuse": "熱の出入りがないだけでポアソンの関係を適用しない。等温曲線と同じ形だと考えない。",
     "relatedProblemIds": [],

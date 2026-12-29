@@ -26,14 +26,14 @@ test('thermal reference, actual equations, figures, cards and print',async({page
     await page.locator('[data-mode="cards"]').click();
     await expect(page.locator('[data-f-answer]')).toBeEmpty();
     await page.locator('[data-f-category]').selectOption('THM');
-    for(const f of formulas){
-      for(const c of f.cards){
+    const deck=formulas.flatMap(f=>f.cards);
+    for(const [index,c] of deck.entries()){
         await expect(page.locator('[data-f-question]')).toContainText(c.prompt);
         await page.locator('[data-f-reveal]').click();
         await expect(page.locator('[data-f-answer] mjx-container').first()).toBeVisible();
         await expect(page.locator('mjx-merror')).toHaveCount(0);
-        await page.locator('[data-f-next]').click();
-      }
+        if(index<deck.length-1)await page.locator('[data-f-next]').click();
+        else await expect(page.locator('[data-f-next]')).toBeDisabled();
     }
     await page.emulateMedia({media:'print'});
     await expect(page.locator('#flashcards')).not.toBeVisible();
