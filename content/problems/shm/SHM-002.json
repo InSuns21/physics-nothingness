@@ -1,0 +1,150 @@
+{
+  "id": "SHM-002",
+  "title": "並進する直列ばねの片側に撃力を与えるおじさん",
+  "category": "SHM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "単振動",
+    "運動方程式",
+    "重心",
+    "相対運動",
+    "保存則",
+    "数値計算",
+    "運動量"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-HOOKE-01",
+    "MEC-IMPULSE-01",
+    "MEC-COM-01",
+    "MEC-MOMENTUM-01",
+    "MEC-NEWTON-01",
+    "SHM-SPRINGS-01",
+    "SHM-PERIOD-01",
+    "SHM-ENERGY-01"
+  ],
+  "prerequisites": [
+    "フックの法則",
+    "運動量と力積",
+    "重心の速度",
+    "単振動"
+  ],
+  "assumptions": [
+    "水平面の摩擦と空気抵抗、2本のばねと中間の接続点の質量を無視する。",
+    "ばねは伸縮ともにフックの法則に従う。台車同士の接触はなく、ばねの弾性限界も超えない。",
+    "撃力を与える時間は十分短く、その間のばねの力積と位置の変化を無視する。"
+  ],
+  "problem": "<p>あるおじさんは、水平なレール上を走る質量 \\(m_1,m_2\\) の台車を、ばね定数 \\(k_1,k_2\\) の軽いばね2本で直列につないだ。左から台車1、ばね1、質量を無視する接続点、ばね2、台車2の順である。</p><p>初め両ばねは自然長で、両台車は右向きに速さ \\(V_0\\) で進む。時刻 \\(t=0\\) に右の台車2だけに右向きの力積 \\(J\\) を与える。その後は水平外力がはたらかない。右向きを正とし、ばね1、2の自然長からの伸びをそれぞれ \\(x_1,x_2\\)、全伸びを \\(x=x_1+x_2\\) とする。縮みは負で表す。</p><p>以下、\\(J\\gt0\\)、\\(V_0\\ge0\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "caption": "図1　撃力を与える直前の台車とばね（模式図）。茶色の矢印は力積の向き。",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 500 165\" role=\"img\" aria-label=\"右向きに並進する二台車と直列ばね。右の台車に右向きの力積。\"><path d=\"M20 121H480\" stroke=\"#293941\" stroke-width=\"2\"/><g fill=\"#e4edf3\" stroke=\"#293941\"><rect x=\"55\" y=\"80\" width=\"72\" height=\"29\"/><rect x=\"355\" y=\"80\" width=\"72\" height=\"29\"/><circle cx=\"70\" cy=\"115\" r=\"6\"/><circle cx=\"112\" cy=\"115\" r=\"6\"/><circle cx=\"370\" cy=\"115\" r=\"6\"/><circle cx=\"412\" cy=\"115\" r=\"6\"/></g><g fill=\"none\" stroke=\"#293941\" stroke-width=\"2\"><path d=\"M127 94H139L151 86 163 102 175 86 187 102 199 86 211 102 223 94H241\"/><path d=\"M241 94H253L265 86 277 102 289 86 301 102 313 86 325 102 337 94H355\"/></g><circle cx=\"241\" cy=\"94\" r=\"4\" fill=\"#293941\"/><g fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"><path d=\"M55 57H124l-7-5m7 5-7 5\"/><path d=\"M355 57H424l-7-5m7 5-7 5\"/></g><path d=\"M427 94H476l-7-5m7 5-7 5\" stroke=\"#a4521c\" stroke-width=\"2.5\" fill=\"none\"/><g text-anchor=\"middle\" style=\"font-size:15px\"><text x=\"91\" y=\"99\">m₁</text><text x=\"391\" y=\"99\">m₂</text><text x=\"90\" y=\"49\">V₀</text><text x=\"390\" y=\"49\">V₀</text><text x=\"180\" y=\"79\">k₁</text><text x=\"300\" y=\"79\">k₂</text><text x=\"241\" y=\"145\">軽い接続部</text><text x=\"455\" y=\"82\" fill=\"#a4521c\">J</text></g><path d=\"M241 100V130\" stroke=\"#74818a\" stroke-dasharray=\"3 3\"/></svg>"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "接続点にはたらく力から、各ばねの伸び \\(x_1,x_2\\) を \\(x,k_1,k_2\\) で表せ。また、両端から見た等価ばね定数 \\(K\\) を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "撃力直後の台車1、2の速度、およびその後の重心速度 \\(V\\) を求めよ。時刻 \\(t\\) までの重心の移動距離も表せ。"
+    },
+    {
+      "id": 3,
+      "html": "両台車の運動方程式から全伸び \\(x\\) が単振動をすることを示し、角振動数 \\(\\omega\\) と周期 \\(T\\) を求めよ。直後の相対速度を用いて \\(x(t)\\) を表せ。"
+    },
+    {
+      "id": 4,
+      "html": "全伸びの最大値 \\(A\\)、そのときの各ばねの伸び、初めて最大となる時刻を求めよ。また撃力による全運動エネルギーの増加 \\(\\Delta E\\) と、最大伸びのときに2本のばねが蓄える弾性エネルギーの和 \\(U_{\\max}\\) を求めよ。同じ力積 \\(J\\) を与えるとき、\\(V_0\\) を変えると \\(A,\\Delta E,U_{\\max}\\) のどれが変わるか、理由を述べよ。"
+    },
+    {
+      "id": 5,
+      "html": "\\(m_1=1.0\\,\\mathrm{kg}\\)、\\(m_2=3.0\\,\\mathrm{kg}\\)、\\(k_1=18\\,\\mathrm{N/m}\\)、\\(k_2=36\\,\\mathrm{N/m}\\)、\\(V_0=1.0\\,\\mathrm{m/s}\\)、\\(J=3.0\\,\\mathrm{N\\,s}\\) とする。\\(K\\)、撃力直後の各速度、\\(V,\\omega,T,A\\)、最大伸び時の各ばねの伸びと時刻、\\(\\Delta E,U_{\\max}\\) を求めよ。数値は有効数字2桁を目安とし、\\(\\pi=3.14\\) を使ってよい。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>接続点は質量を無視するため、有限の加速度に対して力の和は0でなければなりません。伸びているとき、左のばねは接続点を左に、右のばねは右に引きます。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 95\" role=\"img\" aria-label=\"軽い接続点に左ばねと右ばねから互いに逆向きの力が働く。\"><circle cx=\"160\" cy=\"47\" r=\"5\" fill=\"#293941\"/><g stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"><path d=\"M155 47H45l8-5m-8 5 8 5M165 47H275l-8-5m8 5-8 5\"/></g><g text-anchor=\"middle\" style=\"font-size:15px\"><text x=\"95\" y=\"34\">k₁x₁</text><text x=\"225\" y=\"34\">k₂x₂</text><text x=\"160\" y=\"78\">質量を無視する接続点</text></g></svg><figcaption>図　両ばねが伸びているときの接続点にはたらく力。</figcaption></figure>\\[k_1x_1=k_2x_2,\\qquad x_1+x_2=x.\\]<p>符号付きの伸びで書いているので、縮んでいる場合にも同じ等式が成立します。連立すると</p>\\[x_1=\\frac{k_2}{k_1+k_2}x,\\qquad x_2=\\frac{k_1}{k_1+k_2}x.\\]<p>どちらのばねも力の符号付き大きさは \\(k_1x_1=k_2x_2=Kx\\) となるので、</p>\\[K=\\frac{k_1k_2}{k_1+k_2},\\qquad \\frac1K=\\frac1{k_1}+\\frac1{k_2}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>撃力の作用中は台車1に力積が伝わらないという理想化です。運動量変化 \\(J=m_2(v_2-V_0)\\) より、</p>\\[v_1(0)=V_0,\\qquad v_2(0)=V_0+\\frac{J}{m_2}.\\]<p>以後、水平外力がないため2台車の全運動量 \\((m_1+m_2)V_0+J\\) は保存します。\\(M=m_1+m_2\\) とおけば、</p>\\[V=V_0+\\frac{J}{M},\\qquad \\Delta X=Vt.\\]<p>接続点・ばねの質量を無視しているため、重心は2台車だけから求められます。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>台車1、2の位置を \\(q_1,q_2\\) とします。両ばねが自然長のときの台車間距離を \\(D\\) とすれば \\(x=q_2-q_1-D\\) です。したがって相対速度は \\(v_2-v_1\\)、相対加速度は \\(a_2-a_1\\) です。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 200\" role=\"img\" aria-label=\"伸びているときの両台車の自由物体図。ばねの力は互いに向き合い、重力と垂直抗力はつり合う。\"><g fill=\"#e4edf3\" stroke=\"#293941\"><rect x=\"64\" y=\"79\" width=\"62\" height=\"42\"/><rect x=\"334\" y=\"79\" width=\"62\" height=\"42\"/></g><g stroke=\"#293941\" stroke-width=\"2\" fill=\"none\"><path d=\"M95 100V32l-4 7m4-7 4 7M95 100V168l-4-7m4 7 4-7M365 100V32l-4 7m4-7 4 7M365 100V168l-4-7m4 7 4-7\"/></g><g stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M95 100H192l-7-4m7 4-7 4M365 100H268l7-4m-7 4 7 4\"/></g><g text-anchor=\"middle\" style=\"font-size:15px\"><text x=\"95\" y=\"22\">N₁</text><text x=\"365\" y=\"22\">N₂</text><text x=\"95\" y=\"190\">m₁g</text><text x=\"365\" y=\"190\">m₂g</text><text x=\"158\" y=\"88\">Kx</text><text x=\"302\" y=\"88\">−Kx</text><text x=\"230\" y=\"25\">右向きが正 →</text></g></svg><figcaption>図　全伸びが正のとき。縮んでいる場合は水平力の向きが逆になる。</figcaption></figure><p>伸びているとき台車1は右、台車2は左に引かれるので、</p>\\[m_1a_1=Kx,\\qquad m_2a_2=-Kx.\\]<p>引き算して、</p>\\[a_2-a_1=-K\\left(\\frac1{m_1}+\\frac1{m_2}\\right)x=-\\omega^2 x.\\]<p>相対運動は自然長の状態を中心とする単振動です。</p>\\[\\begin{aligned}\\omega&=\\sqrt{K\\left(\\frac1{m_1}+\\frac1{m_2}\\right)},\\\\T&=\\frac{2\\pi}{\\omega}.\\end{aligned}\\]<p>初め \\(x=0\\) から正の向きに動き、相対速度は \\(J/m_2\\) です。単振動の原点通過時の速さ \\(A\\omega\\) を使えば、</p>\\[A=\\frac{J}{m_2\\omega},\\qquad x(t)=A\\sin(\\omega t).\\]"
+    },
+    {
+      "id": 4,
+      "html": "<p>(3)より \\(A=J/(m_2\\omega)\\) です。接続点の関係から各ばねの最大伸びと時刻は</p>\\[\\begin{aligned}x_{1,\\max}&=\\frac{K}{k_1}A,\\\\x_{2,\\max}&=\\frac{K}{k_2}A,\\\\t_{\\max}&=\\frac{T}{4}.\\end{aligned}\\]<p>撃力直前と直後の台車2の運動エネルギーを引き算します。台車1の速度は変わらず、ばねもまだ自然長です。</p>\\[\\begin{aligned}\\Delta E&=\\frac12m_2\\left(V_0+\\frac{J}{m_2}\\right)^2-\\frac12m_2V_0^2\\\\&=V_0J+\\frac{J^2}{2m_2}.\\end{aligned}\\]<p>最大伸びでは相対速度が0であり、両台車の速度はともに \\(V\\) です。弾性エネルギーの和は</p>\\[\\begin{aligned}U_{\\max}&=\\frac12k_1x_{1,\\max}^2+\\frac12k_2x_{2,\\max}^2\\\\&=\\frac12KA^2\\\\&=\\frac{m_1J^2}{2m_2M}.\\end{aligned}\\]<p>同じ \\(J\\) なら相対速度 \\(J/m_2\\) が不変なので、\\(A,U_{\\max}\\) は変わりません。一方、\\(\\Delta E\\) は \\(V_0J\\) を含むため変わります。重心の運動エネルギーの増分は \\(V_0J+J^2/(2M)\\) であり、これと \\(U_{\\max}\\) の和は \\(\\Delta E\\) に一致します。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>前問までの文字式に代入します。</p>\\[\\begin{aligned}K&=\\frac{18\\times36}{18+36}=12\\,\\mathrm{N/m},\\\\ v_1(0)&=1.0\\,\\mathrm{m/s},\\\\v_2(0)&=2.0\\,\\mathrm{m/s},\\\\ V&=1.0+\\frac{3.0}{4.0}=1.75\\,\\mathrm{m/s},\\\\\\omega&=\\sqrt{12(1+1/3)}=4.0\\,\\mathrm{rad/s},\\\\T&=\\frac{2\\pi}{4.0}\\simeq1.57\\,\\mathrm s.\\end{aligned}\\]\\[\\begin{aligned}A&=\\frac{3.0}{3.0\\times4.0}=0.25\\,\\mathrm m,\\\\x_{1,\\max}&=\\frac{12}{18}\\times0.25\\simeq0.167\\,\\mathrm m,\\\\x_{2,\\max}&=\\frac{12}{36}\\times0.25\\simeq0.0833\\,\\mathrm m,\\\\t_{\\max}&=\\frac{\\pi}{8}\\simeq0.393\\,\\mathrm s.\\end{aligned}\\]\\[\\begin{aligned}\\Delta E&=1.0\\times3.0+\\frac{3.0^2}{2\\times3.0}\\\\&=4.5\\,\\mathrm J,\\\\ U_{\\max}&=\\frac12\\times12\\times0.25^2\\\\&=0.375\\,\\mathrm J.\\end{aligned}\\]<p>有効数字2桁では、\\(V\\simeq1.8\\,\\mathrm{m/s}\\)、\\(T\\simeq1.6\\,\\mathrm s\\)、\\(x_{1,\\max}\\simeq0.17\\,\\mathrm m\\)、\\(x_{2,\\max}\\simeq0.083\\,\\mathrm m\\)、\\(t_{\\max}\\simeq0.39\\,\\mathrm s\\)、\\(U_{\\max}\\simeq0.38\\,\\mathrm J\\) です。計算途中では丸めずに扱いました。</p>"
+    }
+  ],
+  "numericalResult": "\\(K=12\\,\\mathrm{N/m}\\)、\\(V=1.75\\,\\mathrm{m/s}\\)、\\(\\omega=4.0\\,\\mathrm{rad/s}\\)、\\(T\\simeq1.57\\,\\mathrm s\\)、\\(A=0.25\\,\\mathrm m\\)、\\(\\Delta E=4.5\\,\\mathrm J\\)、\\(U_{\\max}=0.375\\,\\mathrm J\\)",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "series-impulse",
+    "afterQuestion": 5,
+    "params": {
+      "m1": 1,
+      "m2": 3,
+      "k1": 18,
+      "k2": 36,
+      "V0": 1,
+      "J": 3,
+      "D": 1.2
+    },
+    "caption": "図2　撃力直後から1周期の解析解。車体と接続点の位置は共通の尺度で描き、ばねの横幅のみ模式的。",
+    "learningGoal": "地上から見ると並進と振動が重なるが、重心とともに進む座標系では内部振動だけが見えることを確認する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>鉄道車両などの連結部では、車両間の相対運動と列車全体の並進運動を区別して考えます。衝撃吸収用の装置はばねや減衰機構を備えることがあり、実際には非線形な力、摩擦、車両の多数連結なども考慮します。この問題は減衰しない理想的な2台車に限ったモデルです。</p><p>おじさんは、両台車を並進させておいてから、わざわざ片方を一瞬だけ押しました。</p>"
+  },
+  "lecture": {
+    "title": "換算質量と重心系への分離",
+    "html": "<p>重心座標 \\(X=(m_1q_1+m_2q_2)/M\\)、相対座標 \\(r=q_2-q_1=D+x\\) を導入すると、</p>\\[q_1=X-\\frac{m_2}{M}r,\\qquad q_2=X+\\frac{m_1}{M}r.\\]<p>時間微分した速度を運動エネルギーに代入して展開すると、重心速度と相対速度の交差項が消えます。</p>\\[\\begin{gathered}\\frac12m_1v_1^2+\\frac12m_2v_2^2\\\\=\\frac12MV^2+\\frac12\\mu\\dot x^2,\\\\\\mu=\\frac{m_1m_2}{M}.\\end{gathered}\\]<p>\\(\\mu\\) は換算質量と呼ばれます。相対座標について \\(\\mu\\ddot x=-Kx\\) となるため、内部運動のエネルギーは</p>\\[E_{\\mathrm{int}}=\\frac12\\mu\\dot x^2+\\frac12Kx^2.\\]<p>これが時間によらず一定なのは、時間微分すると \\(\\dot x(\\mu\\ddot x+Kx)=0\\) となることからも確認できます。数値例では \\(\\mu=0.75\\,\\mathrm{kg}\\)、直後の相対速度が \\(1\\,\\mathrm{m/s}\\) なので \\(E_{\\mathrm{int}}=0.375\\,\\mathrm J\\) です。</p><p>速さ \\(u\\) で移動する別の慣性系では各速度から \\(u\\) を引きます。相対速度は不変ですが、撃力前後の全運動エネルギー変化は</p>\\[\\Delta E'=\\Delta E-uJ.\\]<p>エネルギーの増加は座標系に依存し、内部エネルギーはガリレイ変換に対して不変です。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 1 §15.1 Simple Harmonic Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion",
+      "scope": "復元力と単振動の一般則（2026-12-30確認）"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §9.6 Center of Mass",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/9-6-center-of-mass",
+      "scope": "重心運動（2026-12-30確認）"
+    },
+    {
+      "title": "河合塾 2026年度共通テスト 物理 分析",
+      "url": "https://kaisoku.kawai-juku.ac.jp/nyushi/kyotsutest/26/analysis/4210/index.html",
+      "scope": "ばね・重心に関する出題分野のみ照合。公式問題本文は未確認。設定・誘導は独自。"
+    },
+    {
+      "title": "Railway coupler and draft gear research, Railway Engineering Science",
+      "url": "https://link.springer.com/article/10.1007/s40534-021-00237-y",
+      "scope": "連結装置と衝撃・縦方向運動の技術的背景（2026-12-30検索確認）"
+    }
+  ],
+  "rightsReview": "ユーザー提案を独自の装置・数値・設問・図・解答にした。参考資料の一般法則と出題分野のみ参照し、第三者の問題文・図は使用しない。",
+  "verification": "解析解と数値テストで力・運動量・内部エネルギー・極限・座標切替を検算。別担当・人間による試解は未実施。docs/audits/Q-SHM-002.md参照。"
+}
