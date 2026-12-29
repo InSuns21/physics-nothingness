@@ -7,7 +7,23 @@
     "equation": "F=-kx",
     "meaning": "ばねが伸びたり縮んだりすると、自然長に戻る向きに力がはたらきます。力の大きさは伸び・縮みの大きさに比例します。",
     "conditions": "ばねがフックの法則に従う範囲で使います。変位と力の正の向きをそろえます。",
-    "units": "\\(F\\)：ばねが物体に及ぼす力 [N]\n\\(k\\)：ばね定数 [N/m]\n\\(x\\)：ばねの自然長からの変位 [m]",
+    "units": [
+      {
+        "symbol": "\\(F\\)",
+        "meaning": "ばねが物体に及ぼす力",
+        "unit": "N"
+      },
+      {
+        "symbol": "\\(k\\)",
+        "meaning": "ばね定数",
+        "unit": "N/m"
+      },
+      {
+        "symbol": "\\(x\\)",
+        "meaning": "ばねの自然長からの変位",
+        "unit": "m"
+      }
+    ],
     "derivation": "力の大きさは伸び・縮みの大きさに比例します。\n\\[|F|=k|x|\\]\nばねの力は変位と逆向きなので、符号を含めると \\(F=-kx\\) となります。",
     "example": "ばね定数が \\(20\\,\\mathrm{N/m}\\)、自然長からの変位が \\(0.10\\,\\mathrm m\\) のとき、\n\\[\\begin{aligned}F&=-20\\times0.10\\\\&=-2.0\\,\\mathrm N\\end{aligned}\\]\n力は負の向きにはたらきます。",
     "misuse": "負号は力の向きを表します。力の大きさを聞かれた場合は正の値で答えます。",
@@ -33,7 +49,38 @@
     "equation": "\\begin{gathered}\\omega=\\sqrt{\\frac{k}{m}}\\\\ T=\\frac{2\\pi}{\\omega}=2\\pi\\sqrt{\\frac{m}{k}}\\end{gathered}",
     "meaning": "ばね定数が大きいほど周期は短く、質量が大きいほど周期は長くなります。",
     "conditions": "水平なばね振り子で摩擦・空気抵抗を無視し、ばねがフックの法則に従う場合。",
-    "units": "\\(\\omega\\)：角振動数 [rad/s]\n\\(T\\)：周期 [s]\n\\(k\\)：ばね定数 [N/m]\n\\(m\\)：物体の質量 [kg]\n\\(a\\)：加速度 [m/s²]\n\\(x\\)：平衡位置からの変位 [m]",
+    "units": [
+      {
+        "symbol": "\\(\\omega\\)",
+        "meaning": "角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "周期",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(k\\)",
+        "meaning": "ばね定数",
+        "unit": "N/m"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "物体の質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(a\\)",
+        "meaning": "加速度",
+        "unit": "m/s²"
+      },
+      {
+        "symbol": "\\(x\\)",
+        "meaning": "平衡位置からの変位",
+        "unit": "m"
+      }
+    ],
     "derivation": "運動方程式より、\n\\[\\begin{aligned}ma&=-kx\\\\a&=-\\frac{k}{m}x\\end{aligned}\\]\n単振動の加速度 \\(a=-\\omega^2x\\) と比較します。\n\\[\\omega^2=\\frac{k}{m}\\]\n角振動数は正なので、\n\\[\\omega=\\sqrt{\\frac{k}{m}}\\]\n1周期で角度が \\(2\\pi\\) 進むため、周期は \\(T=2\\pi/\\omega\\) です。",
     "example": "\\(m=2.0\\,\\mathrm{kg}\\)、\\(k=8.0\\,\\mathrm{N/m}\\) のとき、\n\\[\\omega=\\sqrt{\\frac{8.0}{2.0}}=2.0\\,\\mathrm{rad/s}\\]\n\\[T=\\frac{2\\pi}{2.0}\\simeq3.1\\,\\mathrm s\\]",
     "misuse": "角振動数 \\(\\omega\\) と振動数 \\(f=1/T\\) は異なります。",
@@ -59,7 +106,33 @@
     "equation": "\\begin{gathered}x=A\\cos(\\omega t)\\\\v=-A\\omega\\sin(\\omega t)\\end{gathered}",
     "meaning": "正の折り返し点から静かに放した物体の変位と速度を表します。",
     "conditions": "単振動する物体を \\(x=A\\) の位置で静止させ、\\(t=0\\) に放します。",
-    "units": "\\(x\\)：平衡位置からの変位 [m]\n\\(v\\)：速度 [m/s]\n\\(A\\)：振幅 [m]\n\\(\\omega\\)：角振動数 [rad/s]\n\\(t\\)：放してからの時間 [s]",
+    "units": [
+      {
+        "symbol": "\\(x\\)",
+        "meaning": "平衡位置からの変位",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(v\\)",
+        "meaning": "速度",
+        "unit": "m/s"
+      },
+      {
+        "symbol": "\\(A\\)",
+        "meaning": "振幅",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(\\omega\\)",
+        "meaning": "角振動数",
+        "unit": "rad/s"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "放してからの時間",
+        "unit": "s"
+      }
+    ],
     "derivation": "\\(t=0\\) では \\(\\cos 0=1\\)、\\(\\sin 0=0\\) なので、位置は \\(A\\)、速度は0です。\n位置を時間で微分すると速度が求まります。\n\\[\\begin{aligned}v&=\\frac{dx}{dt}\\\\&=-A\\omega\\sin(\\omega t)\\end{aligned}\\]",
     "example": "\\(A=0.10\\,\\mathrm m\\)、\\(\\omega=2.0\\,\\mathrm{rad/s}\\) のとき、最初に原点を通過するのは\n\\[\\omega t=\\frac{\\pi}{2}\\]\n\\[t=\\frac{\\pi}{4}\\simeq0.79\\,\\mathrm s\\]\nそのときの速度は\n\\[v=-0.10\\times2.0=-0.20\\,\\mathrm{m/s}\\]",
     "misuse": "原点から動き始める場合には、この位置の式をそのまま使えません。速さは速度の絶対値です。",
@@ -85,7 +158,38 @@
     "equation": "\\begin{aligned}E&=\\frac12mv^2+\\frac12kx^2\\\\&=\\frac12kA^2\\end{aligned}",
     "meaning": "運動エネルギーとばねの弾性エネルギーの和は一定です。",
     "conditions": "水平なばね振り子で摩擦・空気抵抗を無視し、ばねがフックの法則に従う場合。",
-    "units": "\\(E\\)：力学的エネルギー [J]\n\\(m\\)：物体の質量 [kg]\n\\(v\\)：速度 [m/s]\n\\(k\\)：ばね定数 [N/m]\n\\(x\\)：ばねの自然長からの変位 [m]\n\\(A\\)：振幅 [m]",
+    "units": [
+      {
+        "symbol": "\\(E\\)",
+        "meaning": "力学的エネルギー",
+        "unit": "J"
+      },
+      {
+        "symbol": "\\(m\\)",
+        "meaning": "物体の質量",
+        "unit": "kg"
+      },
+      {
+        "symbol": "\\(v\\)",
+        "meaning": "速度",
+        "unit": "m/s"
+      },
+      {
+        "symbol": "\\(k\\)",
+        "meaning": "ばね定数",
+        "unit": "N/m"
+      },
+      {
+        "symbol": "\\(x\\)",
+        "meaning": "ばねの自然長からの変位",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(A\\)",
+        "meaning": "振幅",
+        "unit": "m"
+      }
+    ],
     "derivation": "折り返し点では \\(x=\\pm A\\)、\\(v=0\\) です。\n\\[\\begin{aligned}E&=\\frac12m\\cdot0^2+\\frac12kA^2\\\\&=\\frac12kA^2\\end{aligned}\\]\n力学的エネルギーは保存されるので、運動中のどの位置でも同じ値です。",
     "example": "\\(k=8.0\\,\\mathrm{N/m}\\)、\\(A=0.10\\,\\mathrm m\\) のとき、\n\\[\\begin{aligned}E&=\\frac12\\times8.0\\times(0.10)^2\\\\&=0.040\\,\\mathrm J\\end{aligned}\\]",
     "misuse": "原点で弾性エネルギーは0になりますが、力学的エネルギーは0になりません。",
@@ -111,7 +215,33 @@
     "equation": "\\begin{gathered}|\\mathbf a|=\\sqrt{a_x^2+a_y^2}\\\\\\mathbf a\\cdot\\mathbf b=|\\mathbf a||\\mathbf b|\\cos\\theta\\\\=a_xb_x+a_yb_y\\end{gathered}",
     "meaning": "直交座標におけるベクトルの長さと、二つのベクトルの向きの関係。内積は成分積の和 \\(a_xb_x+a_yb_y\\)。",
     "conditions": "直交座標を使用。角度は両ベクトルが非零の場合に定義される。",
-    "units": "\\(\\mathbf a,\\mathbf b\\)：平面上のベクトル\n\\(a_x,a_y\\)：ベクトル \\(\\mathbf a\\) の成分\n\\(b_x,b_y\\)：ベクトル \\(\\mathbf b\\) の成分\n\\(\\theta\\)：2つのベクトルのなす角\n成分の単位は元の物理量と同じ。力と変位の内積の単位は J。",
+    "units": [
+      {
+        "symbol": "\\(\\mathbf a,\\mathbf b\\)",
+        "meaning": "平面上のベクトル",
+        "unit": "元の物理量と同じ"
+      },
+      {
+        "symbol": "\\(a_x,a_y\\)",
+        "meaning": "ベクトル \\(\\mathbf a\\) の成分",
+        "unit": "元の物理量と同じ"
+      },
+      {
+        "symbol": "\\(b_x,b_y\\)",
+        "meaning": "ベクトル \\(\\mathbf b\\) の成分",
+        "unit": "元の物理量と同じ"
+      },
+      {
+        "symbol": "\\(\\theta\\)",
+        "meaning": "2つのベクトルのなす角",
+        "unit": "rad または °"
+      },
+      {
+        "symbol": "\\(\\mathbf a\\cdot\\mathbf b\\)",
+        "meaning": "内積",
+        "unit": "2つの量の単位の積（力と変位なら J）"
+      }
+    ],
     "derivation": "ベクトルの大きさは三平方の定理から求められます。内積の成分表示は余弦定理から得られます。",
     "example": "力 \\((3,4)\\,\\mathrm N\\) と変位 \\((2,0)\\,\\mathrm m\\) の内積は\n\\[3\\times2+4\\times0=6\\,\\mathrm J\\]",
     "misuse": "内積を大きさの積と混同しない。垂直なら零、逆向きなら負。",
@@ -135,7 +265,28 @@
     "equation": "\\begin{gathered}\\sin\\theta=\\frac{y}{r}\\\\\\cos\\theta=\\frac{x}{r}\\\\\\tan\\theta=\\frac{y}{x}\\end{gathered}",
     "meaning": "ベクトルの大きさと角度から横・縦成分を求められます。",
     "conditions": "\\(r=\\sqrt{x^2+y^2}>0\\)、正接は \\(x\\ne0\\)。",
-    "units": "\\(x,y\\)：ベクトルの横・縦成分\n\\(r\\)：ベクトルの大きさ（成分と同じ単位）\n\\(\\theta\\)：正の \\(x\\) 軸から反時計回りに測った角度\n三角比には単位がない。",
+    "units": [
+      {
+        "symbol": "\\(x,y\\)",
+        "meaning": "ベクトルの横・縦成分",
+        "unit": "元の物理量と同じ"
+      },
+      {
+        "symbol": "\\(r\\)",
+        "meaning": "ベクトルの大きさ",
+        "unit": "成分と同じ"
+      },
+      {
+        "symbol": "\\(\\theta\\)",
+        "meaning": "正の \\(x\\) 軸から反時計回りに測った角度",
+        "unit": "rad または °"
+      },
+      {
+        "symbol": "\\(\\sin\\theta,\\cos\\theta,\\tan\\theta\\)",
+        "meaning": "三角比",
+        "unit": "なし"
+      }
+    ],
     "derivation": "単位円上の座標の定義から、任意の大きさのベクトルへ拡張する。",
     "example": "大きさ \\(10\\,\\mathrm N\\) の力が正の \\(x\\) 軸と \\(30^\\circ\\) をなすとき、\n\\[\\begin{aligned}F_x&=10\\cos30^\\circ\\\\&=5\\sqrt3\\simeq8.7\\,\\mathrm N\\\\F_y&=10\\sin30^\\circ=5.0\\,\\mathrm N\\end{aligned}\\]",
     "misuse": "角度をどの軸から測るか確認します。成分の符号はベクトルの向きで決まります。",
@@ -159,7 +310,33 @@
     "equation": "\\begin{gathered}f'(t)=\\lim_{h\\to0}\\frac{f(t+h)-f(t)}h\\\\(g\\circ f)'(t)=g'(f(t))f'(t)\\end{gathered}",
     "meaning": "微分は瞬間の変化の割合を表します。位置を時間で微分すると速度、速度を時間で微分すると加速度になります。",
     "conditions": "対象点で微分可能。合成関数では内側と外側が必要な点で微分可能。",
-    "units": "\\(t\\)：独立変数（時間なら s）\n\\(f(t),g(t)\\)：関数\n\\(h\\)：独立変数の微小な変化\n\\(f'(t)\\)：関数の微分係数（関数値の単位を独立変数の単位で割ったもの）\n\\(g\\circ f\\)：合成関数 \\(g(f(t))\\)",
+    "units": [
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "独立変数",
+        "unit": "時間なら s"
+      },
+      {
+        "symbol": "\\(f(t),g(t)\\)",
+        "meaning": "関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "独立変数の微小な変化",
+        "unit": "\\(t\\) と同じ"
+      },
+      {
+        "symbol": "\\(f'(t)\\)",
+        "meaning": "微分係数",
+        "unit": "関数値の単位 ÷ 独立変数の単位"
+      },
+      {
+        "symbol": "\\(g\\circ f\\)",
+        "meaning": "合成関数 \\(g(f(t))\\)",
+        "unit": "外側の関数による"
+      }
+    ],
     "derivation": "微分係数は、変化の割合の極限として定義します。合成関数では外側の関数と内側の関数の微分を掛けます。",
     "example": "位置が \\(x=0.20\\cos(2t)\\,\\mathrm m\\)（\\(t\\) は秒）のとき、\n\\[v=-0.40\\sin(2t)\\,\\mathrm{m/s}\\]\n\\(t=\\pi/4\\,\\mathrm s\\) では \\(v=-0.40\\,\\mathrm{m/s}\\) です。",
     "misuse": "合成関数の微分で内側の係数を落とさない。瞬間変化率と区間平均を区別。",
@@ -185,7 +362,28 @@
     "equation": "\\begin{gathered}\\int_a^b f(t)\\,dt=F(b)-F(a)\\\\F'(t)=f(t)\\end{gathered}",
     "meaning": "変化率を区間で積み上げた符号付きの変化量。",
     "conditions": "積分区間で連続な関数を想定。原始関数が存在する場合に端点差で計算。",
-    "units": "\\(t\\)：積分変数\n\\(a,b\\)：積分区間の下端・上端\n\\(f(t)\\)：積分する関数\n\\(F(t)\\)：\\(F'(t)=f(t)\\) を満たす関数\n積分の単位は関数値の単位と積分変数の単位の積。",
+    "units": [
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "積分変数",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(a,b\\)",
+        "meaning": "積分区間の下端・上端",
+        "unit": "\\(t\\) と同じ"
+      },
+      {
+        "symbol": "\\(f(t)\\)",
+        "meaning": "積分する関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(F(t)\\)",
+        "meaning": "\\(F'(t)=f(t)\\) を満たす関数",
+        "unit": "関数値の単位 × 積分変数の単位"
+      }
+    ],
     "derivation": "変化の割合を区間全体で積分すると、その区間での変化量になります。",
     "example": "速度が \\(v=2t\\,\\mathrm{m/s}\\)（\\(t\\) は秒）のとき、0秒から3秒までの変位は\n\\[\\begin{aligned}\\int_0^3 2t\\,dt&=[t^2]_0^3\\\\&=9\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "変位は符号付き。道のりには速さの積分が必要。積分定数は定積分で相殺される。",
@@ -209,7 +407,28 @@
     "equation": "\\begin{gathered}\\frac{dy}{dt}=g(t)h(y)\\\\\\int\\frac{dy}{h(y)}=\\int g(t)\\,dt+C\\end{gathered}",
     "meaning": "未知関数の変数と独立変数を別々にまとめて積分する。",
     "conditions": "\\(h(y)\\ne0\\) の区間で使用。零点に対応する定数解を別途検討し、初期条件で定数を決める。",
-    "units": "\\(t\\)：独立変数\n\\(y(t)\\)：求める関数\n\\(g(t),h(y)\\)：与えられた関数\n\\(C\\)：積分定数\n両辺の積分の単位をそろえる。",
+    "units": [
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "独立変数",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(y(t)\\)",
+        "meaning": "求める関数",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(g(t),h(y)\\)",
+        "meaning": "与えられた関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(C\\)",
+        "meaning": "積分定数",
+        "unit": "積分値と同じ"
+      }
+    ],
     "derivation": "合成関数の微分則により、左辺の原始関数を時間微分すると右辺に等しくなる。",
     "example": "\\(k=2\\,\\mathrm{s^{-1}}\\)、\\(y(0)=3\\,\\mathrm m\\) のとき、\n\\[\\frac{dy}{dt}=-ky\\]\n\\[\\begin{aligned}y(t)&=3e^{-kt}\\,\\mathrm m\\\\y(1)&=3e^{-2}\\simeq0.406\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "零解を割り算で失わない。分離できない方程式にはそのまま適用しない。",
@@ -233,7 +452,33 @@
     "equation": "\\frac{d}{dt}\\ln\\frac{y}{y_0}=\\frac{1}{y}\\frac{dy}{dt}",
     "meaning": "正の量の相対変化率。\\(y_0\\) は固定された正の基準量。",
     "conditions": "\\(y\\gt0\\) で微分可能であり、\\(y_0\\) は時間に依存しない正の定数です。",
-    "units": "\\(y\\)：時間 \\(t\\) によって変わる正の量\n\\(y_0\\)：\\(y\\) と同じ単位の正の定数\n\\(t\\)：時間 [s]\n\\(\\ln\\)：自然対数\n相対変化率の単位は s⁻¹。",
+    "units": [
+      {
+        "symbol": "\\(y\\)",
+        "meaning": "時間 \\(t\\) によって変わる正の量",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(y_0\\)",
+        "meaning": "正の基準量",
+        "unit": "\\(y\\) と同じ"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "時間",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(\\ln\\)",
+        "meaning": "自然対数",
+        "unit": "引数・値とも単位なし"
+      },
+      {
+        "symbol": "\\(\\frac1y\\frac{dy}{dt}\\)",
+        "meaning": "相対変化率",
+        "unit": "s⁻¹"
+      }
+    ],
     "derivation": "自然対数の微分と合成関数の微分則を用いる。",
     "example": "\\(y=y_0e^{kt}\\)、\\(k=0.5\\,\\mathrm{s^{-1}}\\) のとき、\n\\[\\frac{1}{y}\\frac{dy}{dt}=k=0.5\\,\\mathrm{s^{-1}}\\]",
     "misuse": "次元のある量を無条件に対数へ入れない。絶対変化率と相対変化率を区別。",
@@ -257,7 +502,33 @@
     "equation": "\\begin{aligned}f(a+h)&=f(a)+f'(a)h\\\\&+\\frac{f''(a)}2h^2+O(h^3)\\end{aligned}",
     "meaning": "展開点近くで関数を多項式に近似する。",
     "conditions": "無次元変数について、基準点の近くで3階微分が連続である場合。\\(h\\) は十分小さい変化です。",
-    "units": "\\(f\\)：近似する関数\n\\(a\\)：展開の基準となる点\n\\(h\\)：基準点からの変化（ここでは無次元）\n\\(f',f''\\)：1階・2階微分\n\\(O(h^3)\\)：\\(h\\) が0に近づくとき、絶対値が定数倍の \\(|h|^3\\) 以下に抑えられる残りの項",
+    "units": [
+      {
+        "symbol": "\\(f\\)",
+        "meaning": "近似する関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(a\\)",
+        "meaning": "展開の基準となる点",
+        "unit": "なし（この式では無次元）"
+      },
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "基準点からの変化",
+        "unit": "なし（この式では無次元）"
+      },
+      {
+        "symbol": "\\(f',f''\\)",
+        "meaning": "1階・2階微分",
+        "unit": "ここでは \\(f\\) と同じ"
+      },
+      {
+        "symbol": "\\(O(h^3)\\)",
+        "meaning": "\\(h\\) が0に近づくとき、絶対値が定数倍の \\(|h|^3\\) 以下に抑えられる残りの項",
+        "unit": "\\(f\\) と同じ"
+      }
+    ],
     "derivation": "テイラーの定理。定数項・1次項・2次項を残し、残差を3次のオーダーで評価する。",
     "example": "\\[\\begin{aligned}e^{0.1}&\\simeq1+0.1+\\frac{0.1^2}{2}\\\\&=1.105\\end{aligned}\\]\n真値は約1.10517、絶対誤差は約0.00017です。",
     "misuse": "離れた点では精度を保証しない。無限級数と有限次数の近似を区別。",
@@ -281,7 +552,18 @@
     "equation": "(1+\\varepsilon)^\\alpha\\simeq1+\\alpha\\varepsilon",
     "meaning": "基準値からの相対変化が小さいべき乗を一次式で扱う。",
     "conditions": "固定された実数 \\(\\alpha\\)、\\(1+\\varepsilon>0,\\ |\\varepsilon|\\ll1\\)。\\(\\varepsilon\\) は無次元。",
-    "units": "\\(\\varepsilon\\)：基準値からの小さな相対変化（無次元）\n\\(\\alpha\\)：一定の指数（無次元）",
+    "units": [
+      {
+        "symbol": "\\(\\varepsilon\\)",
+        "meaning": "基準値からの小さな相対変化",
+        "unit": "なし"
+      },
+      {
+        "symbol": "\\(\\alpha\\)",
+        "meaning": "一定の指数",
+        "unit": "なし"
+      }
+    ],
     "derivation": "関数 \\(f(\\varepsilon)=(1+\\varepsilon)^\\alpha\\) は \\(\\varepsilon=0\\) で値が1、微分係数が \\(\\alpha\\) です。グラフを接線で近似するとこの式になります。",
     "example": "\\[\\begin{aligned}(1.02)^2&\\simeq1+2\\times0.02\\\\&=1.04\\end{aligned}\\]\n正確な値は1.0404です。",
     "misuse": "\\(|\\varepsilon|\\) が小さい場合の近似です。正確な等式ではありません。",
@@ -305,7 +587,18 @@
     "equation": "\\begin{gathered}\\sin\\theta\\simeq\\theta\\\\\\cos\\theta\\simeq1-\\frac{\\theta^2}{2}\\\\\\tan\\theta\\simeq\\theta\\end{gathered}",
     "meaning": "小さい角度に対する三角関数の近似。",
     "conditions": "\\(\\theta\\) はラジアンで表し、絶対値が1より十分小さい場合に使います。",
-    "units": "\\(\\theta\\)：角度 [rad]\n三角関数の値には単位がない。",
+    "units": [
+      {
+        "symbol": "\\(\\theta\\)",
+        "meaning": "角度",
+        "unit": "rad"
+      },
+      {
+        "symbol": "\\(\\sin\\theta,\\cos\\theta,\\tan\\theta\\)",
+        "meaning": "三角関数の値",
+        "unit": "なし"
+      }
+    ],
     "derivation": "単位円から \\(\\theta\\) が0に近づくとき、\\(\\sin\\theta/\\theta\\) と \\(\\tan\\theta/\\theta\\) は1に近づきます。\\(\\cos\\theta\\) は半角の公式から近似できます。\n\\[\\begin{aligned}\\cos\\theta&=1-2\\sin^2\\frac{\\theta}{2}\\\\&\\simeq1-\\frac{\\theta^2}{2}\\end{aligned}\\]",
     "example": "\\(\\theta=0.10\\,\\mathrm{rad}\\) のとき、\n\\[\\sin\\theta\\simeq0.10\\]\n\\[\\cos\\theta\\simeq1-\\frac{0.10^2}{2}=0.995\\]\n正確な値に近い値が得られます。",
     "misuse": "角度を度で表した数値をそのまま代入しないようにします。",
@@ -329,7 +622,28 @@
     "equation": "\\begin{aligned}f_x(x,y)&=\\left(\\frac{\\partial f}{\\partial x}\\right)_y\\\\&=\\lim_{h\\to0}\\frac{f(x+h,y)-f(x,y)}h\\end{aligned}",
     "meaning": "多変数関数で一つの独立変数だけを変えた瞬間変化率。",
     "conditions": "他の独立変数を固定し、対象の偏微分が存在する。",
-    "units": "\\(f(x,y)\\)：2つの変数の関数\n\\(x,y\\)：独立変数\n\\(h\\)：\\(x\\) の微小な変化\n\\(f_x\\)：\\(y\\) を固定した \\(x\\) による偏微分（単位は \\(f\\) の単位を \\(x\\) の単位で割ったもの）",
+    "units": [
+      {
+        "symbol": "\\(f(x,y)\\)",
+        "meaning": "2つの変数の関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(x,y\\)",
+        "meaning": "独立変数",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(h\\)",
+        "meaning": "\\(x\\) の微小な変化",
+        "unit": "\\(x\\) と同じ"
+      },
+      {
+        "symbol": "\\(f_x\\)",
+        "meaning": "\\(y\\) を固定した \\(x\\) による偏微分",
+        "unit": "\\(f\\) の単位 ÷ \\(x\\) の単位"
+      }
+    ],
     "derivation": "固定した変数を定数として通常の微分を行う。",
     "example": "\\(V=xy^2\\)、\\(x=2\\,\\mathrm m\\)、\\(y=3\\,\\mathrm m\\) のとき、\n\\[V_x=y^2=9\\,\\mathrm{m^2}\\]\n\\[V_y=2xy=12\\,\\mathrm{m^2}\\]",
     "misuse": "\\(y\\) も同時に変わるときの変化率とは異なります。",
@@ -353,7 +667,38 @@
     "equation": "\\begin{gathered}df=f_x\\,dx+f_y\\,dy\\\\\\Delta f\\simeq f_x\\Delta x+f_y\\Delta y\\end{gathered}",
     "meaning": "独立な複数の変数の微小変化を足し合わせた一次変化。",
     "conditions": "展開点で全微分可能。有限差分への適用は各変化が十分小さい場合。",
-    "units": "\\(f(x,y)\\)：2変数の関数\n\\(x,y\\)：独立変数\n\\(f_x,f_y\\)：それぞれの偏微分\n\\(dx,dy\\)：各変数の微分\n\\(df\\)：全微分\n\\(\\Delta x,\\Delta y,\\Delta f\\)：有限の変化量\n\\(df,\\Delta f\\) の単位は \\(f\\) と同じ。",
+    "units": [
+      {
+        "symbol": "\\(f(x,y)\\)",
+        "meaning": "2変数の関数",
+        "unit": "関数による"
+      },
+      {
+        "symbol": "\\(x,y\\)",
+        "meaning": "独立変数",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(f_x,f_y\\)",
+        "meaning": "それぞれの偏微分",
+        "unit": "\\(f\\) の単位 ÷ 各変数の単位"
+      },
+      {
+        "symbol": "\\(dx,dy\\)",
+        "meaning": "各変数の微分",
+        "unit": "各変数と同じ"
+      },
+      {
+        "symbol": "\\(df\\)",
+        "meaning": "全微分",
+        "unit": "\\(f\\) と同じ"
+      },
+      {
+        "symbol": "\\(\\Delta x,\\Delta y,\\Delta f\\)",
+        "meaning": "有限の変化量",
+        "unit": "各量と同じ"
+      }
+    ],
     "derivation": "多変数関数の一次近似。偏微分は残りの独立変数を固定して評価する。",
     "example": "\\(A=xy\\)、\\(x=2\\,\\mathrm m\\)、\\(y=3\\,\\mathrm m\\)、\\(\\Delta x=\\Delta y=0.01\\,\\mathrm m\\) のとき、\n\\[\\begin{aligned}\\Delta A&\\simeq3\\times0.01+2\\times0.01\\\\&=0.05\\,\\mathrm{m^2}\\end{aligned}\\]\n正確な変化量は \\(0.0501\\,\\mathrm{m^2}\\) です。",
     "misuse": "有限変化で交差項を無視できるか確認する。独立変数が拘束されるときは拘束式も用いる。",
@@ -377,7 +722,33 @@
     "equation": "u_f^2\\approx\\sum_i\\left(\\frac{\\partial f}{\\partial x_i}\\right)^2u_i^2",
     "meaning": "入力の標準不確かさから出力の標準不確かさを一次近似する。",
     "conditions": "入力の共分散が零で、一次近似が妥当。相関がある場合は共分散項が必要。",
-    "units": "\\(f\\)：複数の入力から計算する量\n\\(x_i\\)：\\(i\\) 番目の入力\n\\(u_i\\)：入力 \\(x_i\\) の標準不確かさ（\\(x_i\\) と同じ単位）\n\\(u_f\\)：出力の標準不確かさ（\\(f\\) と同じ単位）\n\\(\\sum_i\\)：全入力についての和",
+    "units": [
+      {
+        "symbol": "\\(f\\)",
+        "meaning": "複数の入力から計算する量",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(x_i\\)",
+        "meaning": "\\(i\\) 番目の入力",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(u_i\\)",
+        "meaning": "入力 \\(x_i\\) の標準不確かさ",
+        "unit": "\\(x_i\\) と同じ"
+      },
+      {
+        "symbol": "\\(u_f\\)",
+        "meaning": "出力の標準不確かさ",
+        "unit": "\\(f\\) と同じ"
+      },
+      {
+        "symbol": "\\(\\sum_i\\)",
+        "meaning": "全入力についての和",
+        "unit": "—"
+      }
+    ],
     "derivation": "一次変化の分散を取ると、無相関の場合に分散の和になる。",
     "example": "\\(L=x+y\\)、\\(u_x=0.03\\,\\mathrm m\\)、\\(u_y=0.04\\,\\mathrm m\\) で入力が無相関なら、\n\\[\\begin{aligned}u_L&=\\sqrt{0.03^2+0.04^2}\\\\&=0.05\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "最大誤差の上限と標準不確かさを混同しない。絶対誤差の最大値なら条件次第で和を用いる。",
@@ -401,7 +772,33 @@
     "equation": "\\begin{gathered}X=\\frac{x}{L},\\quad \\tau=\\frac{t}{T}\\\\x=LX,\\quad t=T\\tau\\end{gathered}",
     "meaning": "長さや時間を基準となる量で割ることで、装置の大きさによらない比を使って運動を表します。",
     "conditions": "\\(L,T\\) は正の定数で、位置・時間と同じ単位を持ちます。",
-    "units": "\\(x\\)：位置 [m]\n\\(L\\)：基準となる長さ [m]\n\\(t\\)：時間 [s]\n\\(T\\)：基準となる時間 [s]\n\\(X,\\tau\\)：無次元の位置・時間",
+    "units": [
+      {
+        "symbol": "\\(x\\)",
+        "meaning": "位置",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(L\\)",
+        "meaning": "基準となる長さ",
+        "unit": "m"
+      },
+      {
+        "symbol": "\\(t\\)",
+        "meaning": "時間",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(T\\)",
+        "meaning": "基準となる時間",
+        "unit": "s"
+      },
+      {
+        "symbol": "\\(X,\\tau\\)",
+        "meaning": "無次元の位置・時間",
+        "unit": "なし"
+      }
+    ],
     "derivation": "単位を持つ量同士の比で次元が相殺される。逆変換で元の量を復元する。",
     "example": "\\(L=0.20\\,\\mathrm m\\)、\\(T=1.20\\,\\mathrm s\\)、\\(x=0.10\\,\\mathrm m\\)、\\(t=0.30\\,\\mathrm s\\) のとき、\n\\[X=\\frac{0.10}{0.20}=0.50\\]\n\\[\\tau=\\frac{0.30}{1.20}=0.25\\]",
     "misuse": "数値を単にSI単位に直す操作ではない。基準量を途中で変えない。",
@@ -425,7 +822,28 @@
     "equation": "\\begin{gathered}\\text{傾き}=\\frac{dy}{dx}\\\\\\text{符号付き面積}=\\int_a^b y(x)\\,dx\\end{gathered}",
     "meaning": "グラフの傾きは変化率、面積は積み上げ量を表す。",
     "conditions": "接線の傾きは微分可能な点で定義。面積には横軸より下の負の領域も含める。",
-    "units": "\\(x,y\\)：横軸・縦軸の量\n\\(a,b\\)：横軸上の区間の端\n傾きの単位は縦軸の単位÷横軸の単位。面積の単位は縦軸の単位×横軸の単位。",
+    "units": [
+      {
+        "symbol": "\\(x,y\\)",
+        "meaning": "横軸・縦軸の量",
+        "unit": "量による"
+      },
+      {
+        "symbol": "\\(a,b\\)",
+        "meaning": "横軸上の区間の端",
+        "unit": "\\(x\\) と同じ"
+      },
+      {
+        "symbol": "\\(\\frac{dy}{dx}\\)",
+        "meaning": "傾き",
+        "unit": "縦軸の単位 ÷ 横軸の単位"
+      },
+      {
+        "symbol": "\\(\\int_a^b y(x)\\,dx\\)",
+        "meaning": "符号付き面積",
+        "unit": "縦軸の単位 × 横軸の単位"
+      }
+    ],
     "derivation": "曲線の接線の傾きは微分係数です。横軸とグラフで囲まれた面積は積分で計算できます。",
     "example": "速度が \\(2\\,\\mathrm{m/s}\\) で3秒続き、その後 \\(-1\\,\\mathrm{m/s}\\) で2秒続くとき、変位は\n\\[2\\times3+(-1)\\times2=4\\,\\mathrm m\\]\n道のりは\n\\[2\\times3+1\\times2=8\\,\\mathrm m\\]",
     "misuse": "曲線の接線と原点からの傾きを混同しない。面積の符号と軸の単位を確認する。",

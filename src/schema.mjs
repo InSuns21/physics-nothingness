@@ -37,7 +37,8 @@ export function validate(problems,formulas){
   }
   for(const f of formulas){
     assert.ok(/^[A-Z][A-Z0-9-]+$/.test(f.id)&&Object.hasOwn(formulaCategories,f.category)&&Object.hasOwn(levels,f.level),f.id+' metadata');
-    for(const key of ['title','equation','meaning','conditions','units','derivation','example','misuse'])assert.ok(nonempty(f[key]),f.id+' '+key);
+    for(const key of ['title','equation','meaning','conditions','derivation','example','misuse'])assert.ok(nonempty(f[key]),f.id+' '+key);
+    assert.ok(Array.isArray(f.units)&&f.units.length>0&&f.units.every(row=>row&&['symbol','meaning','unit'].every(key=>nonempty(row[key])))&&unique(f.units.map(row=>row.symbol)),f.id+' symbol table');
     assert.ok(unique(f.relatedProblemIds)&&f.relatedProblemIds.every(id=>pids.has(id)),f.id+' related problem');
     for(const id of f.relatedProblemIds)assert.ok(problems.find(p=>p.id===id).formulaIds.includes(f.id),f.id+' reciprocal link');
     assert.ok(Array.isArray(f.cards)&&f.cards.length>=2&&unique(f.cards.map(c=>c.type))&&f.cards.every(c=>Object.hasOwn(cardTypes,c.type)&&nonempty(c.prompt)),f.id+' cards');

@@ -34,8 +34,8 @@ test('formula source is shared',()=>{
 });
 
 test('formula definitions and display lines are shared',()=>{
-  for(const f of formulas){assert.ok(f.units.includes('\\('),f.id);assert.ok(f.units.includes('\n'),f.id);}
-  const html=renderFormulaPage(formulas);assert.ok(html.includes('記号の意味と単位'));assert.ok(html.includes('ばね定数 [N/m]'));assert.ok(html.includes('class="formula-line"'));assert.ok(!html.includes('関連問題は制作に合わせて追加'));
+  for(const f of formulas){assert.ok(Array.isArray(f.units)&&f.units.length>0,f.id);for(const row of f.units){assert.ok(row.symbol.includes('\\(')&&row.meaning&&row.unit,f.id);}}
+  const html=renderFormulaPage(formulas);assert.ok(html.includes('記号の意味と単位'));assert.ok(html.includes('<td>ばね定数</td><td>N/m</td>'));assert.equal(html.match(/class="formula-symbols"/g).length,formulas.length);assert.ok(html.includes('class="formula-line"'));assert.ok(!html.includes('関連問題は制作に合わせて追加'));
 });
 
 test('formula reference uses shared sidebar without duplicated table of contents',()=>{
@@ -44,3 +44,5 @@ test('formula reference uses shared sidebar without duplicated table of contents
     assert.ok(html.indexOf('aria-label="公式集目次"')<html.indexOf('<main id="main">'));for(const f of fs){assert.equal(html.split('href="#'+f.id+'"').length-1,1);}
   }
 });
+
+test('formula symbol table schema rejects incomplete definitions',()=>{const bad=structuredClone(formulas);bad[0].units[0].meaning='';assert.throws(()=>validate(problems,bad));});
