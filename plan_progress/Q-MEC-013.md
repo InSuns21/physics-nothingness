@@ -1,6 +1,9 @@
 # Q-MEC-013 — 二つの小球の間隔が変わる様子を記録するおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-mec013-20261229T224209JST
+着手: 2026-12-29T22:42:09+09:00
+成果物: content/problems/mec/MEC-013.json、src/physics/mec-013.mjs、src/web/gravity-gradient-player.mjs、tests/mec-013.test.mjs、docs/audits/Q-MEC-013.md、関連登録・差分スモーク
 
 依存: FORM-MEC、REF-UTOKYO（台帳を正とする）
 
