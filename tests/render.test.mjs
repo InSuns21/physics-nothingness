@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {validate,formatStats} from '../src/schema.mjs';
-import {renderProblem,renderListing,renderFormulaPage} from '../src/render.mjs';
+import {renderProblem,renderListing,renderFormulaPage,renderHome,renderAbout} from '../src/render.mjs';
 const problems=JSON.parse(readFileSync(new URL('../content/problems.json',import.meta.url)));
 const formulas=JSON.parse(readFileSync(new URL('../content/formulas.json',import.meta.url)));
 test('schema and format accounting',()=>{
@@ -51,4 +51,17 @@ test('formula figures and human-readable problem difficulty',()=>{
   const html=renderFormulaPage(formulas);for(const f of formulas){assert.ok(f.figures?.length||f.figureOmissionReason,f.id);for(const d of f.figures||[]){assert.ok(d.svg.includes('role="img"')&&d.svg.includes('aria-label='));}}
   assert.equal(html.match(/data-teaching-figure/g).length,formulas.reduce((n,f)=>n+(f.figures?.length||0),0));
   const p=problems.find(p=>p.id==='SHM-003');assert.equal(p.difficulty,'D2');assert.ok(renderProblem(p,problems).includes(' / 標準 / '));assert.ok(renderListing(problems).includes('<option value="D4">最難関</option>'));assert.ok(renderListing(problems).includes('・標準・'));
+});
+
+test('editorial copy appears only on the introduction page',()=>{
+  const copy='問題としては虚無。物理としては本気。';
+  const about=renderAbout();
+  assert.equal(about.split(copy).length-1,1);
+  assert.ok(about.includes('<h1>はじめに</h1>'));
+  assert.ok(about.includes('href="about.html">はじめに</a>'));
+  const root=[renderHome(problems,formulas),renderListing(problems),renderListing(problems,{extra:true}),renderFormulaPage(formulas),renderFormulaPage(formulas.filter(f=>f.category==='MATH'),{mathPage:true})];
+  const nested=[renderListing(problems,{base:'../',category:problems[0].category}),...problems.filter(p=>p.status==='formal').map(p=>renderProblem(p,problems))];
+  for(const html of [...root,...nested]){assert.ok(!html.includes(copy));assert.ok(!html.includes('<footer'));assert.ok(!html.includes('目的不明の装置を、物理法則で解き明かします。'));}
+  for(const html of root)assert.ok(html.includes('href="about.html">はじめに</a>'));
+  for(const html of nested)assert.ok(html.includes('href="../about.html">はじめに</a>'));
 });
