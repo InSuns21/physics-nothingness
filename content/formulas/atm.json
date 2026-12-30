@@ -48,7 +48,8 @@
       "ATM-004",
       "ATM-007",
       "ATM-008",
-      "ATM-012"
+      "ATM-012",
+      "ATM-009"
     ],
     "cards": [
       {
@@ -477,7 +478,9 @@
     "derivation": "光子と電子のエネルギー・運動量保存を連立し、電子の相対論的エネルギーと運動量の関係を用いると得られます。ここではその結果を使います。",
     "example": "散乱角90°では、\n\\[\\Delta\\lambda=\\frac{6.63\\times10^{-34}}{9.11\\times10^{-31}\\times3.00\\times10^8}\\]\n\\[\\Delta\\lambda=2.43\\times10^{-12}\\,\\mathrm m\\]\n0°で0、180°でこの値の2倍になります。",
     "misuse": "θは反跳電子の角度ではありません。古典力学だけで厳密に導出できると考えない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-009"
+    ],
     "cards": [
       {
         "type": "equation",
