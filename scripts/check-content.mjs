@@ -1,3 +1,4 @@
+import {wallParams} from '../src/physics/orthogonal-wall.mjs';
 import {weighParams} from '../src/physics/weigh-immersion.mjs';
 import {radialParams} from '../src/physics/radial-pull.mjs';
 import {phaseParams} from '../src/physics/phase-sensor-wave.mjs';
@@ -147,3 +148,5 @@ for(const p of problems)if(p.animation.kind==='phase-sensor-wave')phaseParams(p.
 for(const p of problems)if(p.animation.kind==='radial-pull')radialParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='weigh-immersion')weighParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='orthogonal-wall')wallParams(p.animation.params);
