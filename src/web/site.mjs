@@ -30,6 +30,7 @@ import {attachRingPlayer} from './newton-rings-player.mjs';
 import {attachMirrorPlayer} from './mirror-player.mjs';
 import {attachPressurePlayer} from './pressure-player.mjs';
 import {attachGratingPlayer} from './grating-player.mjs';
+import {attachDielectricPlayer} from './dielectric-player.mjs';
 import {attachOverlapPlayer} from './overlap-player.mjs';
 import {attachWedgePlayer} from './wedge-player.mjs';
 import {attachXrayPlayer} from './xray-player.mjs';
@@ -224,6 +225,7 @@ for(const root of qa(document,'[data-animation-kind="flux-loop"]'))players.push(
 for(const root of qa(document,'[data-animation-kind="em-002-charge"]'))players.push(attachChargePlayer(root));
 for(const root of qa(document,'[data-animation-kind="photoelectron-filter"]'))players.push(attachPhotoPlayer(root));
 for(const root of qa(document,'[data-animation-kind="xray-spectrum"]'))players.push(attachXrayPlayer(root));
+for(const root of qa(document,'[data-animation-kind="dielectric-configurations"]'))players.push(attachDielectricPlayer(root));
 for(const root of qa(document,'[data-animation-kind="capacitor-overlap"]'))players.push(attachOverlapPlayer(root));
 for(const root of qa(document,'[data-animation-kind="mirror-fringes"]'))players.push(attachMirrorPlayer(root));
 for(const root of qa(document,'[data-animation-kind="prism-deviation"]'))players.push(attachPrismPlayer(root));

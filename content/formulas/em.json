@@ -290,7 +290,8 @@
       "EM-001",
       "EM-002",
       "EM-009",
-      "ATM-014"
+      "ATM-014",
+      "EM-015"
     ],
     "cards": [
       {
@@ -344,7 +345,9 @@
     "derivation": "各電圧を足すので \\(V=Q/C_1+Q/C_2\\)。合成容量を \\(Q/V\\) とすれば式が得られます。",
     "example": "\\(C_1=3.0\\,\\mu\\mathrm F\\)、\\(C_2=6.0\\,\\mu\\mathrm F\\) なら\n\\[C=\\frac{3.0\\cdot6.0}{3.0+6.0}=2.0\\,\\mu\\mathrm F\\]",
     "misuse": "合成容量はどちらの容量よりも小さくなります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-015"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -403,7 +406,8 @@
     "example": "\\(C_1=3.0\\,\\mu\\mathrm F\\)、\\(C_2=6.0\\,\\mu\\mathrm F\\) なら\n\\[C=3.0+6.0=9.0\\,\\mu\\mathrm F\\]",
     "misuse": "並列では電荷の分担が容量に比例します。",
     "relatedProblemIds": [
-      "EM-010"
+      "EM-010",
+      "EM-015"
     ],
     "cards": [
       {
@@ -462,7 +466,8 @@
       "EM-002",
       "EM-009",
       "EM-010",
-      "ATM-014"
+      "ATM-014",
+      "EM-015"
     ],
     "cards": [
       {
