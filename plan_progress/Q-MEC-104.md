@@ -1,6 +1,8 @@
 # Q-MEC-104 — 斜面に向かって小球を飛ばすおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-em026-20261230-172727
+着手: 2026-12-30T17:47:48+09:00
 
 依存: FORM-MEC, FORM-MATH（台帳を正とする）
 成果物: content/problems/mec/MEC-104.json, docs/audits/Q-MEC-104.md, tests/q-mec-104.test.mjs（必要な固有検査）
