@@ -1,0 +1,133 @@
+{
+  "id": "MEC-125",
+  "title": "細い管を液体に挿して液面の高さを測るおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "静水圧",
+    "表面張力",
+    "毛細管現象",
+    "力のつり合い",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-PRESSURE-01"
+  ],
+  "prerequisites": [
+    "力の鉛直成分",
+    "液体の静水圧",
+    "比例と三角比"
+  ],
+  "assumptions": [
+    "上下に開いた円形断面の細管を十分深く挿す。",
+    "槽の液面は一定で、液面曲率による体積補正、蒸発、温度変化を無視する。"
+  ],
+  "problem": "<p>おじさんは、広い槽の液体に内半径 \\(r\\) の細い管を鉛直に挿し、管内の液面の位置を記録している。管の上下は開放され、下端は十分深く液体に浸かっている。槽の液面を基準とし、管内液面の高さを \\(h\\) とする。槽より高ければ正、低ければ負とする。</p><p>液面と管壁が接する線に沿って、単位長さ当たり \\(\\gamma\\) の大きさの表面張力が働く。接触角 \\(\\theta\\) は液体側で測った管壁と液面の接線のなす角で、表面張力の上向き成分は単位長さ当たり \\(\\gamma\\cos\\theta\\) とする。液体の密度を \\(\\rho\\)、重力加速度を \\(g\\) とする。</p><p>静止時、表面張力による力とつり合う静水圧差に対応する鉛直方向の力は、上向きを正として \\(-\\pi r^2\\rho gh\\) である。この関係を用いてよい。槽の液面は変化しないとし、曲面の体積補正は無視する。以下は理想化した観測値である。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"広い槽に挿した二本の開放細管。左は液面が上昇し右は下降する。\"><path d=\"M30 116H370V190H30Z\" fill=\"#dceaf3\"/><path d=\"M30 68V190H370V68\" stroke=\"#526474\" stroke-width=\"2\" fill=\"none\"/><path d=\"M30 116H370\" stroke=\"#195f99\" stroke-dasharray=\"5 4\"/><path d=\"M97 36V177M123 36V177M262 36V177M300 36V177\" stroke=\"#526474\" stroke-width=\"2\" fill=\"none\"/><path d=\"M97 59Q110 75 123 59V177H97Z\" fill=\"#83b5d8\"/><path d=\"M262 116H300V139Q281 125 262 139Z\" fill=\"white\"/><path d=\"M262 139Q281 125 300 139V177H262Z\" fill=\"#83b5d8\"/><g stroke=\"#263746\" fill=\"none\"><path d=\"M142 59V116m-5 -57h10m-10 57h10M320 116V139m-5 -23h10m-10 23h10\"/><path d=\"M97 27H123m-26 -4v8m26 -8v8\"/></g><g fill=\"#263746\" font-size=\"14\" stroke=\"white\" stroke-width=\"2.5\" paint-order=\"stroke fill\"><text x=\"100\" y=\"19\">2r</text><text x=\"150\" y=\"85\">h &gt; 0</text><text x=\"319\" y=\"157\">h &lt; 0</text><text x=\"46\" y=\"108\">基準面</text><text x=\"88\" y=\"210\">材質A</text><text x=\"258\" y=\"210\">材質B</text><text x=\"165\" y=\"181\">同じ液体</text></g></svg>",
+    "caption": "図1　上下開放の細管。管内液面の高さは模式的に表示し、曲面の体積は無視する。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>接触線から液体に働く鉛直方向の力を考え、符号付き高さ \\(h\\) を \\(\\gamma,\\rho,g,r,\\theta\\) で表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>密度 \\(\\rho=1.0\\times10^3\\,\\mathrm{kg/m^3}\\)、重力加速度 \\(g=10\\,\\mathrm{m/s^2}\\) とする。材質Aの接触角は \\(0^\\circ\\) であり、\\(r=0.50\\,\\mathrm{mm}\\) で \\(h=24\\,\\mathrm{mm}\\)、\\(r=1.00\\,\\mathrm{mm}\\) で \\(h=12\\,\\mathrm{mm}\\) だった。表面張力を求め、二つの測定値が矛盾しないことを確認せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>同じ液体に材質Bの管を挿したところ、\\(r=1.00\\,\\mathrm{mm}\\) で \\(h=-6.0\\,\\mathrm{mm}\\) だった。接触角を求めよ。また \\(r=0.50\\,\\mathrm{mm}\\) なら高さはいくらか。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>横軸を \\(1/r\\)（mm⁻¹）、縦軸を \\(h\\)（mm）としてA・Bのグラフを描け。それぞれの傾きを求め、半径を小さくしたときの上昇・下降の違いを説明せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>別の液体と材質の組で、密度のみ既知であり、接触角と表面張力はどちらも未知とする。何本の管で高さを測っても、両者をそれぞれ決めることができない理由を説明せよ。高さがすべて0の場合も考えよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>接触線は半径 \\(r\\) の円で、長さは \\(2\\pi r\\) です。表面張力の鉛直成分の総和は \\(2\\pi r\\gamma\\cos\\theta\\) になります。上向きを正として、静水圧差に対応する反対向きの項とつり合わせます。</p>\\[2\\pi r\\gamma\\cos\\theta-\\pi r^2\\rho gh=0.\\]\\[\\boxed{h=\\frac{2\\gamma\\cos\\theta}{\\rho gr}}.\\]<p>接触角が90°より大きいと、余弦は負なので \\(h\\) も負です。下降を「負の重さ」と解釈する必要はありません。基準面を使った圧力差の符号が逆転しています。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>問1を \\(\\gamma=\\rho grh/2\\) と変形します。長さはmに換算します。</p>\\[\\begin{aligned}\\gamma&=\\frac{1000\\cdot10}{2}\\\\&\\quad{}\\times0.00050\\cdot0.024\\\\&=\\boxed{0.060\\,\\mathrm{N/m}}.\\end{aligned}\\]<p>もう一方も \\(rh=0.00100\\cdot0.012\\) で、積はどちらも \\(1.2\\times10^{-5}\\,\\mathrm{m^2}\\)。同じ表面張力を与えます。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>表面張力は変わらないので、問1から</p>\\[\\cos\\theta=\\frac{\\rho grh}{2\\gamma}.\\]\\[\\begin{aligned}\\cos\\theta&=\\frac{1000\\cdot10}{0.120}\\\\&\\quad{}\\times0.00100\\cdot(-0.0060)\\\\&=-\\frac12.\\end{aligned}\\]<p>接触角は0°から180°の範囲なので、答えは \\(\\boxed{120^\\circ}\\) です。半径を半分にすれば高さは2倍になり、\\(\\boxed{-12\\,\\mathrm{mm}}\\) です。基準面より12 mm低くなります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問1から、\\(h\\) と \\(1/r\\) は原点を通る比例関係です。mmを使う場合の傾きは \\(rh\\) であり、単位はmm²です。</p>\\[s_A=0.50\\cdot24=12\\,\\mathrm{mm^2}.\\]\\[s_B=1.00\\cdot(-6.0)=-6.0\\,\\mathrm{mm^2}.\\]<figure><svg viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"横軸逆半径、縦軸高さ。Aは正の傾き12、Bは負の傾き6。\"><g fill=\"none\" stroke=\"#526474\"><path d=\"M52 22V219M52 120H371\"/><path d=\"M52 24H352M52 72H352M52 168H352M52 216H352\" stroke-dasharray=\"3 4\" opacity=\".5\"/></g><path d=\"M52 120L352 24\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M52 120L352 168\" stroke=\"#a05a1b\" stroke-width=\"2.5\" stroke-dasharray=\"6 3\"/><g fill=\"#195f99\"><circle cx=\"202\" cy=\"72\" r=\"4\"/><circle cx=\"352\" cy=\"24\" r=\"4\"/></g><g fill=\"#a05a1b\"><circle cx=\"202\" cy=\"144\" r=\"4\"/></g><g fill=\"#263746\" font-size=\"14\" stroke=\"white\" stroke-width=\"2.5\" paint-order=\"stroke fill\"><text x=\"10\" y=\"15\">h (mm)</text><text x=\"22\" y=\"28\">24</text><text x=\"22\" y=\"76\">12</text><text x=\"32\" y=\"124\">0</text><text x=\"16\" y=\"172\">−12</text><text x=\"16\" y=\"220\">−24</text><text x=\"198\" y=\"237\">1</text><text x=\"348\" y=\"237\">2</text><text x=\"258\" y=\"249\">1/r (mm⁻¹)</text><text x=\"315\" y=\"17\">A</text><text x=\"354\" y=\"187\">B</text></g></svg><figcaption>図2　逆半径に対する高さ。実線がA、破線がB。Bは1点から推定したモデル直線。</figcaption></figure><p>細いほどAは上昇し、Bは下降します。どちらも半径の逆数に比例して基準面からの距離が大きくなります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>グラフの傾きはSI単位では \\(s=2\\gamma\\cos\\theta/(\\rho g)\\) です。観測によって決まるのは</p>\\[\\boxed{\\gamma\\cos\\theta=\\rho gs/2}\\]<p>だけです。例えば正の傾きでは、接触角を0°とした表面張力と、接触角を60°とした2倍の表面張力が同じ結果を与えます。異なる半径の測定を増やしても傾きの推定精度が上がるだけで、二つの未知量は分離できません。表面張力が正で高さが0なら、接触角は90°と分かりますが、表面張力の値は不明です。</p>"
+    }
+  ],
+  "numericalResult": "表面張力0.060 N/m、接触角120°、Bの半径0.50 mmで高さ−12 mm。傾きA：12 mm²、B：−6.0 mm²。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      2,
+      3
+    ],
+    "graph": [
+      4
+    ],
+    "qualitative": [
+      4,
+      5
+    ]
+  },
+  "animation": {
+    "kind": "capillary-rise",
+    "afterQuestion": 5,
+    "params": {
+      "rho": 1000,
+      "g": 10,
+      "gamma": 0.06
+    },
+    "caption": "図3　半径と接触角を変えた静止状態の比較。時間発展ではない。",
+    "learningGoal": "接触角90°を境に液面と圧力差の符号が反転し、細いほど高さの絶対値が増すことを確認する。"
+  },
+  "lecture": {
+    "title": "毛細管と圧力差",
+    "html": "<p>同じ深さでは連続した静止液体の圧力は等しくなります。管内液面が基準面より \\(h\\) 高ければ、その高さの液体圧力は外気圧より \\(\\rho gh\\) 小さくなります。曲がった液面の両側で圧力が異なることが表面張力による上昇・下降と対応します。符号を含めると</p>\\[p_{\\rm air}-p_{\\rm liquid}=\\rho gh=\\frac{2\\gamma\\cos\\theta}{r}.\\]<p>実際には接触角が表面の状態や液面の進退で変化することもあり、単一の接触角で記述できない場合があります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>毛細管現象は、吸水材、細い流路を用いた検査器具、微小流体デバイスなどで利用されます。表面の材質を変えると同じ液体でも移動方向が変わるため、流体を運ぶには濡れやすさが重要です。おじさんは半径の違う管を並べてから、どれも一定の高さで止まることを眺めていたそうです。</p>"
+  },
+  "sources": [
+    {
+      "title": "物理チャレンジ2016 第2チャレンジ実験問題",
+      "url": "https://www.jpho.jp/challenge/media-download/805/df7a579224321ede/PDF/",
+      "scope": "先行監査 REF-JPHO-2016-2021 の毛管・表面張力の一般テーマ。原問の器材列・手順・文章・数値は不使用。"
+    },
+    {
+      "title": "OpenStax College Physics 2e 11.8 Cohesion and Adhesion in Liquids",
+      "url": "https://openstax.org/books/college-physics-2e/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action",
+      "scope": "2026-12-30検索結果で接触角と毛細管高さの一般法則を確認。図・文章は不使用。"
+    }
+  ],
+  "rightsReview": "一般法則と円形細管・液体槽のみ参考。原典の文章・図・数値・器材操作・特徴的な誘導は使わず、符号付き逆推定を独立作問。第三者素材なし。",
+  "verification": "力・静水圧・比例による自己試解、符号・単位・逆算・零点を検算。独立人間試解と手元目視は未実施。"
+}
