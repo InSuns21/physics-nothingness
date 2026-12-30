@@ -61,7 +61,7 @@ import {attachOilPlayer} from './oil-drop-player.mjs';
 import {attachPhotonArrivalPlayer} from './photon-arrival-player.mjs';
 import {attachDecayPlayer} from './mixed-decay-player.mjs';
 import {attachBraggPlayer} from './bragg-reflection-player.mjs';
-import {attachPipePlayer} from './closed-pipe-modes-player.mjs';
+import {attachPipePlayer as attachClosedPipePlayer} from './closed-pipe-modes-player.mjs';
 import {attachModePlayer} from './string-modes-player.mjs';
 import {attachRatioPlayer} from './electron-em-ratio-player.mjs';
 import {attachCascadePlayer} from './hydrogen-cascade-player.mjs';
@@ -93,7 +93,7 @@ for(const root of qa(document,'[data-animation-kind="oil-drop"]'))players.push(a
 for(const root of qa(document,'[data-animation-kind="photon-arrival"]'))players.push(attachPhotonArrivalPlayer(root));
 for(const root of qa(document,'[data-animation-kind="mixed-decay"]'))players.push(attachDecayPlayer(root));
 for(const root of qa(document,'[data-animation-kind="bragg-reflection"]'))players.push(attachBraggPlayer(root));
-for(const root of qa(document,'[data-animation-kind="closed-pipe-modes"]'))players.push(attachPipePlayer(root));
+for(const root of qa(document,'[data-animation-kind="closed-pipe-modes"]'))players.push(attachClosedPipePlayer(root));
 for(const root of qa(document,'[data-animation-kind="string-modes"]'))players.push(attachModePlayer(root));
 for(const root of qa(document,'[data-animation-kind="electron-em-ratio"]'))players.push(attachRatioPlayer(root));
 for(const root of qa(document,'[data-animation-kind="hydrogen-cascade"]'))players.push(attachCascadePlayer(root));
