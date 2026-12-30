@@ -668,7 +668,8 @@
       "EM-008",
       "EM-013",
       "EM-016",
-      "EM-019"
+      "EM-019",
+      "MIX-001"
     ],
     "cards": [
       {
@@ -723,7 +724,8 @@
     "example": "\\(R_1=4.0\\,\\Omega\\)、\\(R_2=6.0\\,\\Omega\\) なら\n\\[R=10\\,\\Omega\\]\n\\(5.0\\,\\mathrm V\\) で \\(I=0.50\\,\\mathrm A\\) です。",
     "misuse": "抵抗にかかる電圧は必ずしも等しくありません。",
     "relatedProblemIds": [
-      "EM-001"
+      "EM-001",
+      "MIX-001"
     ],
     "cards": [
       {
@@ -777,7 +779,9 @@
     "derivation": "\\(I=V/R_1+V/R_2\\) を \\(I=V/R\\) と比較します。",
     "example": "\\(R_1=4.0\\,\\Omega\\)、\\(R_2=6.0\\,\\Omega\\) なら\n\\[R=\\frac{4.0\\cdot6.0}{4.0+6.0}=2.4\\,\\Omega\\]",
     "misuse": "合成抵抗は各抵抗より小さくなります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MIX-001"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -848,7 +852,8 @@
       "EM-007",
       "EM-008",
       "EM-012",
-      "EM-016"
+      "EM-016",
+      "MIX-001"
     ],
     "cards": [
       {
@@ -902,7 +907,8 @@
     "example": "\\(E=6.0\\,\\mathrm V\\)、\\(r=1.0\\,\\Omega\\)、\\(R=5.0\\,\\Omega\\) なら\n\\[I=\\frac{6.0}{5.0+1.0}=1.0\\,\\mathrm A\\]\n\\[V=6.0-1.0\\cdot1.0=5.0\\,\\mathrm V\\]",
     "misuse": "充電時は電流の符号が変わります。",
     "relatedProblemIds": [
-      "EM-016"
+      "EM-016",
+      "MIX-001"
     ],
     "cards": [
       {

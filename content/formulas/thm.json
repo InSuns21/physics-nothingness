@@ -89,7 +89,8 @@
     "misuse": "熱容量と比熱を混同しない。相変化の途中に適用しない。",
     "relatedProblemIds": [
       "THM-005",
-      "THM-007"
+      "THM-007",
+      "MIX-001"
     ],
     "cards": [
       {
