@@ -1,6 +1,8 @@
 # Q-MEC-106 — 動く三角台の上から小球を滑らせるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-202112-mec106
+着手: 2026-12-30T20:21:12+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-106.json, docs/audits/Q-MEC-106.md, tests/q-mec-106.test.mjs（必要な固有検査）
