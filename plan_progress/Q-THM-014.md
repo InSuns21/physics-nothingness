@@ -1,6 +1,8 @@
 # Q-THM-014 — 二つの容器をつないで最後の温度を比べるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-130753-qthm014
+着手: 2026-12-30T13:07:53+09:00
 
 依存: FORM-THM
 成果物: content/problems/thm/THM-014.json、docs/audits/Q-THM-014.md、対応アニメーション・検査
