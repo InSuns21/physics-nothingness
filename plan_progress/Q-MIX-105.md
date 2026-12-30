@@ -1,9 +1,11 @@
 # Q-MIX-105 — 二つの熱電対を逆向きにつないで電圧を測るおばさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-waseda1519-20261230-225544
+着手: 2026-12-30T23:12:08+09:00
 
 依存: FORM-THM, FORM-EM, REF-WASEDA-2015-2019
-成果物: content/problems/mix/MIX-105.json, docs/audits/Q-MIX-105.md, 固有テスト・設定図・操作図
+成果物: content/problems/mix/MIX-105.json, docs/audits/Q-MIX-105.md, src/physics/thermocouple-circuit.mjs, src/animations/thermocouple-circuit.mjs, src/web/thermocouple-circuit-player.mjs, tests/thermocouple-circuit.test.mjs, tests/browser-problems/MIX-105.mjs, 設定図・操作図
 
 独立作問。一定温度差を保つ二つの熱電対を逆極性並列にして負荷抵抗を接続。与えた線形熱起電力E=SΔT・内部抵抗・キルヒホッフ則から端子電圧、負荷ゼロ点と内部循環電流を区別。S=40 μV/K,ΔT1=30 K,ΔT2=10 K,r1=2 Ω,r2=1 Ω,R=2 Ωで端子0.10 mV、負荷0.05 mA、内部発熱0.855 μW、負荷0.005 μW。ΔT2=15 Kで端子ゼロでも内部0.60 mA。2016 IIIの一般物理論点から独立設計（原典の古典電子モデルを再現しない）。D3、数値・グラフ・定性。
 
