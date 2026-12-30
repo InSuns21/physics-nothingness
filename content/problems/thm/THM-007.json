@@ -1,0 +1,124 @@
+{
+  "id": "THM-007",
+  "title": "同じ温度まで二通りの方法で温めるおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "保存則",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 22,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "THM-HEAT-01",
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-WORK-01",
+    "THM-FIRST-01",
+    "THM-CVCP-01",
+    "THM-ISOCHORIC-01",
+    "THM-ISOBARIC-01"
+  ],
+  "prerequisites": [
+    "理想気体の状態方程式",
+    "単原子分子理想気体の内部エネルギー",
+    "熱力学第一法則",
+    "熱容量"
+  ],
+  "assumptions": [
+    "気体の物質量は一定で、外部への熱損失・摩擦・容器の体積変化を無視する。",
+    "容器・加熱器・温度計など気体以外の部分の合計熱容量 K は一定で、両試行で等しい。",
+    "加熱は十分ゆっくり行い、気体と容器の温度は常に等しい。"
+  ],
+  "problem": "<p>あるおじさんは、図1のシリンダーに単原子分子理想気体を \\(n\\) mol 封入し、ピストンを固定できるピンと加熱器を取り付けた。気体と容器を共通の初期温度 \\(T_0\\)、気体の初期圧力 \\(p_0\\)、初期体積 \\(V_0\\) にそろえ、次の二通りの方法で温度を \\(\\Delta T\\) だけ上げた。</p><p>試行Aではピストンを固定したまま加熱し、試行Bでは初期状態に戻してからピンを外し、一定の外圧 \\(p_0\\) のもとでピストンを自由に動かして加熱した。加熱器の供給エネルギーをそれぞれ \\(Q_A,Q_B\\) とする。気体以外の装置部分の熱容量を \\(K\\)、気体定数を \\(R\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"断熱されたシリンダー、固定ピン、可動ピストン、加熱器、温度計\"><rect x=\"100\" y=\"44\" width=\"200\" height=\"142\" rx=\"6\" fill=\"#e2e8ef\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M112 47V174H288V47\" fill=\"white\" stroke=\"#344658\" stroke-width=\"2\"/><rect x=\"114\" y=\"91\" width=\"172\" height=\"81\" fill=\"#d1ebfc\"/><rect x=\"112\" y=\"77\" width=\"176\" height=\"14\" fill=\"#8899aa\" stroke=\"#344658\"/><path d=\"M200 77V39\" stroke=\"#344658\" stroke-width=\"8\"/><rect x=\"166\" y=\"24\" width=\"68\" height=\"16\" fill=\"#bbc6d0\" stroke=\"#344658\"/><path d=\"M300 84H274\" stroke=\"#a64b21\" stroke-width=\"5\"/><path d=\"M167 174V156h12l8-7 10 14 10-14 10 14 8-7h12v18\" fill=\"none\" stroke=\"#a64b21\" stroke-width=\"2\"/><path d=\"M136 56V133\" stroke=\"#a64b21\" stroke-width=\"4\"/><circle cx=\"136\" cy=\"137\" r=\"5\" fill=\"#a64b21\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"240\" y=\"19\">一定の荷重</text><text x=\"300\" y=\"69\">固定ピン</text><text x=\"305\" y=\"104\">ピストン</text><text x=\"18\" y=\"56\">温度計</text><path d=\"M81 52H132\" stroke=\"#344658\" fill=\"none\"/><text x=\"204\" y=\"121\" text-anchor=\"middle\">気体 n mol</text><text x=\"204\" y=\"202\" text-anchor=\"middle\">加熱器・容器の熱容量 K</text></g></svg>",
+    "caption": "図1　同じ容器を固定・可動の二通りで使用する。可動時の外圧は大気圧と荷重による圧力の和。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "試行A、Bにおける気体の内部エネルギーの増加 \\(\\Delta U\\) と、気体が外部にする仕事 \\(W_A,W_B\\) を求めよ。また、試行Bの体積増加 \\(\\Delta V_B\\) を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "容器などの吸収エネルギーを考慮し、\\(Q_A,Q_B\\) を \\(n,R,K,\\Delta T\\) で表せ。さらに、観測量 \\(Q_A,Q_B,\\Delta T\\) と定数 \\(R\\) から \\(n,K\\) をそれぞれ求める式を導け。"
+    },
+    {
+      "id": 3,
+      "html": "ここで \\(R=8.31\\,\\mathrm{J/(mol\\,K)}\\)、\\(T_0=300\\,\\mathrm K\\)、\\(p_0=1.00\\times10^5\\,\\mathrm{Pa}\\)、\\(\\Delta T=10.00\\,\\mathrm K\\) とする。測定値は \\(Q_A=39.93\\,\\mathrm J,\\ Q_B=56.55\\,\\mathrm J\\) であった。\\(n,K,\\Delta V_B\\) および初期体積 \\(V_0\\) を求めよ。数値の答えは有効数字3桁とする。"
+    },
+    {
+      "id": 4,
+      "html": "気体だけの定積モル比熱 \\(C_V\\) と定圧モル比熱 \\(C_p\\)、およびその比 \\(C_p/C_V\\) を求めよ。一方、装置全体への供給エネルギーから計算した比 \\(Q_B/Q_A\\) はいくらか。また、試行Bで \\(Q_A=39.93\\,\\mathrm J\\) と同じエネルギーだけを供給したときの温度上昇を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>単原子分子理想気体の内部エネルギーは \\(U=\\frac32nRT\\) です。体積や圧力が違っても、同じ物質量・同じ温度なら内部エネルギーは等しくなります。両試行で温度上昇が同じなので</p>\\[\\Delta U=\\frac32nR(T_0+\\Delta T)-\\frac32nRT_0=\\frac32nR\\Delta T\\]<p>試行Aでは体積が変化しないため、気体のする仕事は \\(W_A=0\\) です。試行Bでは気体の圧力が \\(p_0\\) に保たれます。初めと終わりの状態方程式を引き算すると</p>\\[p_0V_0=nRT_0\\]\\[p_0(V_0+\\Delta V_B)=nR(T_0+\\Delta T)\\]\\[p_0\\Delta V_B=nR\\Delta T\\]\\[\\boxed{\\Delta V_B=\\frac{nR\\Delta T}{p_0}}\\]<p>定圧変化の仕事は圧力と体積変化の積なので、</p>\\[\\boxed{W_B=p_0\\Delta V_B=nR\\Delta T}\\]<p>定圧側だけが外部に正の仕事をします。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>供給されたエネルギーは気体だけに入るわけではありません。容器なども同じ温度だけ上昇し、\\(K\\Delta T\\) のエネルギーを受け取ります。気体への熱を \\(Q_{\\rm gas}\\) とすれば、気体に対する第一法則は \\(Q_{\\rm gas}=\\Delta U+W\\) です。装置全体では</p>\\[Q=\\Delta U+W+K\\Delta T\\]<p>これに問(1)の結果を代入します。</p>\\[Q_A=\\left(\\frac32nR+K\\right)\\Delta T\\]\\[Q_B=\\left(\\frac52nR+K\\right)\\Delta T\\]<p>同じ温度まで加熱しているので、内部エネルギーの増加と容器への熱は二つの試行で等しくなります。差を取ると未知の \\(K\\) が消え、仕事だけが残ります。</p>\\[Q_B-Q_A=nR\\Delta T\\]\\[\\boxed{n=\\frac{Q_B-Q_A}{R\\Delta T}}\\]<p>この \\(n\\) を試行Aの式に戻します。</p>\\[K=\\frac{Q_A}{\\Delta T}-\\frac32nR\\]\\[K=\\frac{Q_A-\\frac32(Q_B-Q_A)}{\\Delta T}\\]\\[\\boxed{K=\\frac{5Q_A-3Q_B}{2\\Delta T}}\\]<p>正の物質量・非負の熱容量をもつモデルでは \\(Q_A\\lt Q_B\\leq5Q_A/3\\) が必要です。観測値が範囲から外れれば仮定や測定を見直す必要があります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>二つの供給エネルギーの差は \\(56.55-39.93=16.62\\,\\mathrm J\\) です。問(2)の一般式から</p>\\[n=\\frac{16.62}{8.31\\times10.00}=0.200\\,\\mathrm{mol}\\]\\[K=\\frac{39.93}{10.00}-\\frac32\\times0.200\\times8.31\\]\\[=3.993-2.493=\\boxed{1.50\\,\\mathrm{J/K}}\\]<p>定圧側の体積増加は問(1)の式を使います。</p>\\[\\Delta V_B=\\frac{16.62}{1.00\\times10^5}\\]\\[=1.662\\times10^{-4}\\,\\mathrm{m^3}\\]\\[\\boxed{\\Delta V_B=0.166\\,\\mathrm L}\\]<p>初期体積も状態方程式で確認します。</p>\\[V_0=\\frac{nRT_0}{p_0}=\\frac{0.200\\times8.31\\times300}{1.00\\times10^5}\\]\\[\\boxed{V_0=4.99\\,\\mathrm L}\\]<p>検算として気体の内部エネルギー増加は \\(24.93\\,\\mathrm J\\)、容器の吸収は \\(15.00\\,\\mathrm J\\) です。和は \\(39.93\\,\\mathrm J\\) となり、さらに仕事 \\(16.62\\,\\mathrm J\\) を加えると \\(56.55\\,\\mathrm J\\) となります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>モル比熱は、指定された条件で1 molの気体の温度を1 K上げるのに必要な熱量です。容器への熱は除きます。問(1)と第一法則から、定積では \\(\\Delta U=nC_V\\Delta T\\)、定圧では \\(\\Delta U+W_B=nC_p\\Delta T\\) なので</p>\\[C_V=\\frac32R=12.5\\,\\mathrm{J/(mol\\,K)}\\]\\[C_p=\\frac52R=20.8\\,\\mathrm{J/(mol\\,K)}\\]\\[\\frac{C_p}{C_V}=\\frac53\\simeq1.67\\]<p>装置全体の比では、分子・分母の両方に容器の熱容量が加わります。</p>\\[\\frac{Q_B}{Q_A}=\\frac{nC_p+K}{nC_V+K}=\\frac{56.55}{39.93}\\simeq1.42\\]<p>この値を気体の比熱比として使うことはできません。最後に定圧側に \\(Q_A\\) だけを供給したときの温度上昇を \\(\\Delta T'\\) とおきます。</p>\\[Q_A=(nC_p+K)\\Delta T'\\]\\[\\Delta T'=\\frac{39.93}{\\frac52\\times0.200\\times8.31+1.50}\\]\\[\\boxed{\\Delta T'=7.06\\,\\mathrm K}\\]<p>定圧側は外部への仕事にもエネルギーを使うため、同じ供給エネルギーでは温度上昇が小さくなります。</p>"
+    }
+  ],
+  "numericalResult": "\\(n=0.200\\,\\mathrm{mol}, K=1.50\\,\\mathrm{J/K},\\Delta V_B=0.166\\,\\mathrm L, V_0=4.99\\,\\mathrm L\\)。気体の比熱比は1.67、装置の供給エネルギー比は1.42、同一供給エネルギーでは定圧側の温度上昇7.06 K。",
+  "questionFormats": [
+    "numerical"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "heat-capacity-comparison",
+    "afterQuestion": 4,
+    "params": {
+      "n": 0.2,
+      "R": 8.31,
+      "K": 1.5,
+      "T0": 300,
+      "p0": 100000,
+      "maxDeltaT": 30,
+      "duration": 8
+    },
+    "caption": "図2　同じ装置の二試行を並べ、温度上昇をそろえて比較する。ピストンの変位は見やすく拡大しており、時間経過ではなく準静的な状態の比較。",
+    "learningGoal": "内部エネルギーと容器の吸収エネルギーは両試行で同じであり、定圧側の差は外部への仕事となることを確認する。"
+  },
+  "lecture": {
+    "title": "エンタルピーと装置の熱容量",
+    "html": "<p>定圧加熱で気体に入る熱は内部エネルギーの変化だけでは決まりません。外圧に逆らって体積を増やす仕事も含まれます。そこで大学の熱力学では、圧力 \\(p\\) と体積 \\(V\\) を用いて、状態量であるエンタルピー \\(H=U+pV\\) を定義します。単位は J です。</p><p>定圧の準静的過程では、体積仕事以外を無視して \\(Q_{\\rm gas}=\\Delta U+p\\Delta V\\) です。一方、圧力一定なら \\(\\Delta(pV)=p\\Delta V\\) なので</p>\\[\\Delta H=\\Delta U+p\\Delta V=Q_{\\rm gas}\\]<p>理想気体の状態方程式を代入すると</p>\\[H=U+nRT=\\frac52nRT\\]<p>大学では定積・定圧モル比熱を、それぞれ体積・圧力を固定した温度変化の割合として</p>\\[C_V=\\frac1n\\left(\\frac{\\partial U}{\\partial T}\\right)_V,\\quad C_p=\\frac1n\\left(\\frac{\\partial H}{\\partial T}\\right)_p\\]<p>と定義します。偏微分は指定した変数を固定し、温度だけを変えたときの変化率を表します。本問では物質量も一定です。上の二つの状態量は温度の一次式なので、\\(C_V=3R/2,\\ C_p=5R/2\\) が得られます。</p><p>装置の内部エネルギー増加を \\(K\\Delta T\\) とモデル化したので、測定された定圧側の増加率は \\(nC_p+K\\) です。数値を入れると \\(5.655\\,\\mathrm{J/K}\\)、気体だけなら \\(4.155\\,\\mathrm{J/K}\\) であり、差が容器の熱容量です。実際の熱量測定では容器の熱容量が温度で変わることや、熱損失・平衡に達するまでの遅れも補正する必要があります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、容器の熱容量を差し引いて気体の物質量を測りたかったらしい。熱量測定では容器や温度計に移るエネルギーを補正しないと、試料の熱容量を過大評価します。定圧・定積モル比熱の差は理想気体では気体定数に等しく、その比は断熱変化や音速の計算にも使われます。</p><p>おじさんは気体が何 mol 入っているのかを測り終えました。次に何をするのかは決めていません。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2, 3.5 Heat Capacities of an Ideal Gas",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-5-heat-capacities-of-an-ideal-gas",
+      "scope": "2026-12-30、定積・定圧の第一法則とマイヤーの関係を確認。物理法則のみ参照。"
+    },
+    {
+      "title": "Georgia State University HyperPhysics, Specific Heats of Gases",
+      "url": "https://hyperphysics.gsu.edu/hbase/Kinetic/shegas.html",
+      "scope": "2026-12-30、単原子分子のモル比熱と比熱比を確認。"
+    }
+  ],
+  "rightsReview": "一般的物理法則のみ参照。未知容器熱容量を含む同一装置の逆算・数値・図・設問・解答を独立に設計。参照資料の本文・図・演習を転載しない。",
+  "verification": "高校生役の自己試解と、別のエネルギー収支・比の検算。人間の試解、実測は未実施。"
+}

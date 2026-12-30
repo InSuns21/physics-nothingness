@@ -87,7 +87,8 @@
     "example": "0.20 kg の水（比熱 4200 J/(kg·K)）を5.0 K温めると、\n\\[Q=0.20\\times4200\\times5.0=4.2\\times10^3\\,\\mathrm J\\]",
     "misuse": "熱容量と比熱を混同しない。相変化の途中に適用しない。",
     "relatedProblemIds": [
-      "THM-005"
+      "THM-005",
+      "THM-007"
     ],
     "cards": [
       {
@@ -265,6 +266,7 @@
       "THM-002",
       "THM-004",
       "THM-003",
+      "THM-007",
       "THM-009"
     ],
     "cards": [
@@ -403,6 +405,7 @@
     "misuse": "二原子分子などに3/2を無条件で用いない。内部エネルギー変化と受け取った熱量が常に等しいわけではない。",
     "relatedProblemIds": [
       "THM-002",
+      "THM-007",
       "THM-009"
     ],
     "cards": [
@@ -454,6 +457,7 @@
     "relatedProblemIds": [
       "THM-001",
       "THM-002",
+      "THM-007",
       "THM-009"
     ],
     "cards": [
@@ -511,6 +515,7 @@
     "relatedProblemIds": [
       "THM-001",
       "THM-002",
+      "THM-007",
       "THM-009"
     ],
     "cards": [
@@ -575,7 +580,9 @@
     "derivation": "定積変化では仕事が0なので受け取った熱は内部エネルギーの増加に等しく、単原子分子では \\(C_V=3R/2\\)。定圧変化では状態方程式から仕事は \\(p\\Delta V=nR\\Delta T\\)。第一法則に代入して、\n\\[nC_p\\Delta T=nC_V\\Delta T+nR\\Delta T\\]",
     "example": "2.0 molの単原子分子理想気体を10 K温めると、\n\\[Q_V=2.0\\times\\frac32\\times8.31\\times10=249.3\\,\\mathrm J\\]\n\\[Q_p=2.0\\times\\frac52\\times8.31\\times10=415.5\\,\\mathrm J\\]\n差166.2 Jは定圧膨張の仕事です。",
     "misuse": "定圧モル比熱を内部エネルギー変化の計算に使わない。物質の種類による自由度の違いを無視しない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "THM-007"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -629,6 +636,7 @@
     "misuse": "圧力が変わっても体積変化がなければ体積仕事は0。",
     "relatedProblemIds": [
       "THM-002",
+      "THM-007",
       "THM-009"
     ],
     "cards": [
@@ -694,6 +702,7 @@
     "example": "単原子分子理想気体が100 kPaのまま2.0 Lから5.0 Lへ膨張すると、\n\\[W=300\\,\\mathrm J,\\quad \\Delta U=\\frac32W=450\\,\\mathrm J\\]\n\\[Q=450+300=750\\,\\mathrm J\\]",
     "misuse": "定圧変化で内部エネルギーと熱量を同一視しない。",
     "relatedProblemIds": [
+      "THM-007",
       "THM-009"
     ],
     "cards": [
