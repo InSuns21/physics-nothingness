@@ -258,7 +258,7 @@
     "id": "EX-MATH",
     "kind": "formula",
     "title": "番外編の数学・解析力学・数値解析入門",
-    "asset": "番外編 EX-MATH（具体パスはclaim時に確定）",
+    "asset": "content/lessons/extra-math.json, src/extra-math.mjs, extra-math.html, tests/extra-math.test.mjs, docs/audits/EX-MATH.md",
     "dependencies": [
       "FORM-MATH",
       "FORM-MEC"
