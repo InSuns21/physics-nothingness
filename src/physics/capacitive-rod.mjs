@@ -8,7 +8,7 @@ export function rodState(p,C,t){
  p=rodParams(p);
  if(!Number.isFinite(C)||C<0||!Number.isFinite(t)||t<0)throw Error('invalid state');
  const {m,B,ell,k,A}=p,added=C*(B*ell)**2,M=m+added,omega=Math.sqrt(k/M),T=2*Math.PI/omega;
- const x=A*Math.cos(omega*t),v=-A*omega*Math.sin(omega*t),a=-omega**2*x;
+ const x=A*Math.cos(omega*t),v=-A*omega*Math.sin(omega*t),a=-(omega**2)*x;
  const q=C*B*ell*v,I=C*B*ell*a,F=-B*ell*I,K=m*v*v/2,Uc=added*v*v/2,Us=k*x*x/2,E=k*A*A/2;
  return {C,t,M,omega,T,x,v,a,q,I,F,K,Uc,Us,E};
 }
@@ -17,7 +17,7 @@ export function rodGraphic(p,h){
  const x=200+65*h.x/p.A;
  const spring=Array.from({length:9},(_,i)=>[x+(345-x)*(i+1)/10,82+(i%2===0?-6:6)].join(',')).join(' ');
  const charge=Math.abs(h.q)<1e-9?'0':h.q>0?'+':'−',op=charge==='0'?'0':charge==='+'?'−':'+';
- return '<svg viewBox="0 0 400 156" role="img" aria-label="導体棒の位置とコンデンサーの電荷の符号"><g fill="none" stroke="#526474" stroke-width="2"><path d="M42 36H358M42 128H358M42 36V74M42 90V128M25 74H59M25 90H59M200 26V138" stroke-dasharray="0"/><path d="M200 22V142" stroke="white" stroke-width="3"/><path d="M200 22V142" stroke-dasharray="3 4"/><path d="M345 60V104M345 82H358" stroke="#835321"/><polyline points="'+x+',82 '+spring+' 345,82" stroke="#835321"/></g><rect data-rod-bar x="'+(x-5)+'" y="36" width="10" height="92" rx="2" fill="#195f99"/><g '+st+'><text x="12" y="67">'+op+'</text><text x="12" y="107">'+charge+'</text><text x="67" y="86">C</text><text x="93" y="25">⊙ B</text><text x="190" y="154">O</text><text x="288" y="24">ばね</text></g></svg>';
+ return '<svg viewBox="0 0 400 156" role="img" aria-label="導体棒の位置とコンデンサーの電荷の符号"><g fill="none" stroke="#526474" stroke-width="2"><path d="M42 36H358M42 128H358M42 36V74M42 90V128M25 74H59M25 90H59" stroke-dasharray="0"/><path d="M200 22V142" stroke-dasharray="3 4"/><path d="M345 60V104M345 82H358" stroke="#835321"/><polyline points="'+x+',82 '+spring+' 345,82" stroke="#835321"/></g><rect data-rod-bar x="'+(x-5)+'" y="36" width="10" height="92" rx="2" fill="#195f99"/><g '+st+'><text x="12" y="67">'+op+'</text><text x="12" y="107">'+charge+'</text><text x="67" y="86">C</text><text x="93" y="25">⊙ B</text><text x="190" y="154">O</text><text x="288" y="24">ばね</text></g></svg>';
 }
 export function rodGraph(p,h){
  const gx=49,gy=80,w=320,amp=49,span=4;
