@@ -1,6 +1,8 @@
 # Q-ATM-006 — 小さな油滴を上げたり下げたりするおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-atm006-20261230-113426
+着手: 2026-12-30T11:34:26+09:00
 
 依存: FORM-ATM、FORM-EM、FORM-MEC
 成果物: content/problems/atm/ATM-006.json、docs/audits/Q-ATM-006.md、必要な解析・表示・テスト
