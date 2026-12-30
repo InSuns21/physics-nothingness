@@ -1,6 +1,6 @@
 # Q-WAV-005 — 二つの音源の間で受音器を移動するおばさん
 
-状態: 作業中
+状態: 完了（マージで確定）
 担当: chatgpt-thm007-20261230-104150
 着手: 2026-12-30T11:01:08+09:00
 成果物: content/problems/wav/WAV-005.json、src/physics/dual-source-pressure.mjs、docs/audits/Q-WAV-005.md
@@ -23,3 +23,10 @@
 ## 完了条件
 
 AGENTS.md・DESIGN.md・関連promptに従い、問題・設定図・全小問の詳細解答・検算・必要な発展解説・アニメーション・技術コラム・出典を整備。高校範囲を優先し、図と数式をPC・モバイル・印刷で確認。単体・差分スモーク・CI成功後にPRをマージし完了する。
+
+## 完了記録
+
+PR: #287（claim #285）
+
+- 成果物: `content/problems/wav/WAV-005.json`、`src/physics/dual-source-pressure.mjs`、`src/web/dual-source-pressure-player.mjs`、`tests/dual-source-pressure.test.mjs`、`docs/audits/Q-WAV-005.md`。
+- 全4小問の高校範囲自己試解、位相差の符号・極値位置・振幅二乗・正味流の独立検算、公式リンク、独自図と操作モデル。CIは #287 最新headで確認する。人間の独立試解・実測・教育効果検証は未実施。
