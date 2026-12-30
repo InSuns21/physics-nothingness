@@ -1,8 +1,9 @@
 # Q-MEC-117 — 台車の上で二つの荷物を逆向きに滑らせるおばさん
 
-状態: 作業中
+状態: 完了（マージで確定）
 担当: agent-221606-mec117
 着手: 2026-12-30T22:16:06+09:00
+PR: claim #529 / 実装 #538
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-117.json, docs/audits/Q-MEC-117.md, 必要な固有テスト・操作図
@@ -22,3 +23,7 @@
 ## 完了条件
 
 AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、prompts/solution-explanation.mdに従い、高校範囲の全小問の試解、検算、符号・次元・極限、図・詳細解説・コラム・必要な大学入門・アニメーション、出典・独自性、PC/モバイル/印刷を検証。claim PRと実装PRの必須CI・マージを完了し、未確認事項を明示する。
+
+## 実施記録
+
+MEC-117をD3・4小問、設定図、自由物体図、速度グラフ、解説アニメーション、発展解説、固有単体・ブラウザ検査で実装。詳細は [監査](../docs/audits/Q-MEC-117.md)。人間による試解・印刷実物は未実施。CI・マージで確定。

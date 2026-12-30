@@ -1,0 +1,137 @@
+{
+  "id": "MEC-117",
+  "title": "台車の上で二つの荷物を逆向きに滑らせるおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "摩擦",
+    "運動方程式",
+    "相対運動",
+    "拘束条件",
+    "運動量",
+    "保存則",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-FRICTION-01",
+    "MEC-NEWTON-01",
+    "MEC-RELATIVE-01",
+    "MEC-ACCEL-01",
+    "MEC-MOMENTUM-01",
+    "MEC-ENERGY-01"
+  ],
+  "prerequisites": [
+    "運動方程式",
+    "静止摩擦と動摩擦",
+    "等加速度直線運動",
+    "運動量保存",
+    "運動エネルギー"
+  ],
+  "assumptions": [
+    "床と台車との間の水平抵抗および車輪の回転エネルギーは無視する。",
+    "二本の水平なガイドは十分長く、荷物は落下・転倒・衝突しない。ガイドは横方向の位置だけを制限する。",
+    "荷物と荷台の間の動摩擦係数は一定である。各荷物の最大静止摩擦力は必要な場合に別途考える。"
+  ],
+  "problem": "<p>あるおばさんは、台車の荷台に互いに平行な二本の直線ガイドを設け、それぞれに同じ質量 \\(m\\) の荷物 A、B を置いた。台車の質量は \\(M\\) で、初め床に対して静止している。おばさんは A を右向き、B を左向きに滑らせ、両方から手が離れた瞬間を \\(t=0\\) とした。</p><p>右向きを正とし、A、B の初速度をそれぞれ \\(u,-w\\)（\\(u,w\\gt0\\)）、荷台との動摩擦係数を \\(\\mu_A,\\mu_B\\) とする。重力加速度の大きさは \\(g\\) である。動摩擦力の大きさを \\(f_A=\\mu_A mg\\)、\\(f_B=\\mu_B mg\\) とする。初めは両方とも台車との相対速度の大きさが減少する条件にある。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 200\" role=\"img\" aria-label=\"台車の上面図。別々の平行ガイドにある荷物 A は右、B は左向きの初速度。\"><rect x=\"16\" y=\"22\" width=\"368\" height=\"146\" rx=\"8\" class=\"cart\"/><rect x=\"30\" y=\"39\" width=\"340\" height=\"52\" rx=\"3\" fill=\"#f6f5ef\" stroke=\"#64748b\"/><rect x=\"30\" y=\"99\" width=\"340\" height=\"52\" rx=\"3\" fill=\"#f6f5ef\" stroke=\"#64748b\"/><rect x=\"65\" y=\"47\" width=\"40\" height=\"36\" fill=\"#bdd8ee\" stroke=\"#263746\" stroke-width=\"2\"/><rect x=\"290\" y=\"107\" width=\"40\" height=\"36\" fill=\"#efd2aa\" stroke=\"#263746\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#263746\" stroke-width=\"2\"><path d=\"M110 65H173l-9-5m9 5-9 5\"/><path d=\"M285 125H222l9-5m-9 5 9 5\"/><path d=\"M280 184H370l-8-5m8 5-8 5\"/></g><g text-anchor=\"middle\" font-size=\"14\"><text x=\"85\" y=\"70\">A</text><text x=\"310\" y=\"130\">B</text><text x=\"141\" y=\"57\">u</text><text x=\"252\" y=\"116\">w</text><text x=\"200\" y=\"17\">上から見た台車 M（初め静止）</text><text x=\"322\" y=\"198\">正方向</text></g></svg>",
+    "caption": "図1　上面図。A と B は別々の平行ガイドを滑り、互いに接触しない。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "両方が滑っている間の A、B、台車の加速度を求めよ。この加速度が続くと仮定したときの、各荷物が台車と同速になる時刻を文字式で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "<p>\\(M=4.0\\,\\mathrm{kg}\\)、\\(m=1.0\\,\\mathrm{kg}\\)、\\(u=4.0\\,\\mathrm{m/s}\\)、\\(w=1.0\\,\\mathrm{m/s}\\)、\\(\\mu_A=0.20\\)、\\(\\mu_B=0.40\\)、\\(g=10\\,\\mathrm{m/s^2}\\) とする。先に台車と同速になる荷物を判定し、その時刻 \\(t_1\\) と三物体の速度を求めよ。</p><p>同速になった荷物が台車に対して静止し続けるために必要な静止摩擦力を、文字式と数値で求めよ。この荷物の静止摩擦係数は 0.50 とする。</p>"
+    },
+    {
+      "id": 3,
+      "html": "すべての荷物が台車と同速になる時刻 \\(t_2\\) と共通速度 \\(V\\) を求めよ。横軸を時刻（s）、縦軸を床に対する速度（m/s）として、\\(0\\leq t\\leq2.0\\,\\mathrm{s}\\) の A、B、台車の速度グラフを描け。折れ曲がる時刻と速度を記せ。"
+    },
+    {
+      "id": 4,
+      "html": "\\(t=0\\) から \\(t_2\\) までに A、B が荷台に対して滑った距離をそれぞれ求めよ。動摩擦により増加した内部エネルギーを求め、三物体の運動エネルギーの変化からも検算せよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>摩擦の向きは床に対する速度ではなく、接触している二物体の相対速度で決まります。初め A は台車に対して右、B は左に滑るので、A への動摩擦は左、B への動摩擦は右です。台車はその反作用を受けます。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 205\" role=\"img\" aria-label=\"荷物A、Bと台車それぞれの自由物体図。鉛直力と水平摩擦力。\"><g stroke=\"#263746\" fill=\"#e8eef4\" stroke-width=\"1.5\"><rect x=\"45\" y=\"75\" width=\"40\" height=\"40\"/><rect x=\"174\" y=\"75\" width=\"40\" height=\"40\"/><rect x=\"305\" y=\"75\" width=\"55\" height=\"40\"/></g><path d=\"M65 75L65 20M61 27L65 20L69 27\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"65\" y=\"15\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">N_A</text><path d=\"M65 95L65 154M69 147L65 154L61 147\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"65\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">mg</text><path d=\"M45 95L6 95M13 99L6 95L13 91\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"25\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">f_A</text><path d=\"M194 75L194 20M190 27L194 20L198 27\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"194\" y=\"15\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">N_B</text><path d=\"M194 95L194 154M198 147L194 154L190 147\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"194\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">mg</text><path d=\"M214 95L253 95M246 91L253 95L246 99\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"234\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">f_B</text><path d=\"M333 115L333 20M329 27L333 20L337 27\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"333\" y=\"15\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">N床</text><path d=\"M308 95L308 144M312 137L308 144L304 137\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"300\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">N_A</text><path d=\"M333 95L333 169M337 162L333 169L329 162\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"333\" y=\"183\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">Mg</text><path d=\"M358 95L358 144M362 137L358 144L354 137\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"363\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">N_B</text><path d=\"M350 80L394 80M387 76L394 80L387 84\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"375\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">f_A</text><path d=\"M305 110L264 110M271 114L264 110L271 106\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"284\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">f_B</text><text x=\"65\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">荷物 A</text><text x=\"194\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">荷物 B</text><text x=\"333\" y=\"200\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">台車 M</text></svg><figcaption>自由物体図（両方が滑っている区間）。鉛直方向はつり合い、右向きを正とします。 矢印の長さは模式的です。</figcaption></figure><p>鉛直方向はつり合い、各荷物の垂直抗力は \\(mg\\)、床が台車を支える力は \\((M+2m)g\\) です。水平方向の運動方程式を立てます。</p>\\[\\begin{aligned}ma_A&=-f_A,\\\\ma_B&=f_B,\\\\Ma_C&=f_A-f_B.\\end{aligned}\\]<p>台車の加速度を \\(a_C=(f_A-f_B)/M\\) と置くと、両荷物が滑っている間の速度は</p>\\[\\begin{aligned}v_A&=u-\\frac{f_A}{m}t,\\\\v_B&=-w+\\frac{f_B}{m}t,\\\\v_C&=a_Ct.\\end{aligned}\\]<p>これらの式で \\(v_A=v_C\\)、\\(v_B=v_C\\) をそれぞれ解きます。</p>\\[t_A^*=\\frac{u}{f_A/m+a_C},\\qquad t_B^*=\\frac{w}{f_B/m-a_C}.\\]<p>両分母は条件より正です。実際に使えるのは早い方の時刻までです。先に滑りが止まると、台車に作用する摩擦力が変わるからです。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>動摩擦力は \\(f_A=2.0\\,\\mathrm N\\)、\\(f_B=4.0\\,\\mathrm N\\) です。台車は左向きに加速します。</p>\\[a_C=\\frac{2-4}{4}=-0.50\\,\\mathrm{m/s^2}.\\]\\[t_A^*=\\frac{4}{2-0.5}=\\frac83\\,\\mathrm s,\\qquad t_B^*=\\frac{1}{4+0.5}=\\frac29\\,\\mathrm s.\\]<p>したがって B が先に台車と同速になります。\\(t_1=2/9\\,\\mathrm s\\) を前問の速度式に代入します。</p>\\[\\begin{aligned}v_A(t_1)&=4-2\\frac29=\\frac{32}{9}\\,\\mathrm{m/s},\\\\v_B(t_1)&=v_C(t_1)=-\\frac19\\,\\mathrm{m/s}.\\end{aligned}\\]<p>次の区間で B が台車と一体運動すると仮定し、その仮定を検査します。A はまだ右に滑るので、A から台車への摩擦力は右向きの \\(f_A\\) です。B と台車を一つの系とみなすと、両者間の静止摩擦は内力です。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 205\" role=\"img\" aria-label=\"荷物A、Bと台車それぞれの自由物体図。鉛直力と水平摩擦力。\"><g stroke=\"#263746\" fill=\"#e8eef4\" stroke-width=\"1.5\"><rect x=\"45\" y=\"75\" width=\"40\" height=\"40\"/><rect x=\"174\" y=\"75\" width=\"40\" height=\"40\"/><rect x=\"305\" y=\"75\" width=\"55\" height=\"40\"/></g><path d=\"M65 75L65 20M61 27L65 20L69 27\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"65\" y=\"15\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">N_A</text><path d=\"M65 95L65 154M69 147L65 154L61 147\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"65\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">mg</text><path d=\"M45 95L6 95M13 99L6 95L13 91\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"25\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">f_A</text><path d=\"M194 75L194 20M190 27L194 20L198 27\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"194\" y=\"15\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">N_B</text><path d=\"M194 95L194 154M198 147L194 154L190 147\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"194\" y=\"168\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">mg</text><path d=\"M214 95L253 95M246 91L253 95L246 99\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"234\" y=\"84\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">F_s</text><path d=\"M333 115L333 20M329 27L333 20L337 27\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"333\" y=\"15\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">N床</text><path d=\"M308 95L308 144M312 137L308 144L304 137\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"300\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">N_A</text><path d=\"M333 95L333 169M337 162L333 169L329 162\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"333\" y=\"183\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">Mg</text><path d=\"M358 95L358 144M362 137L358 144L354 137\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"363\" y=\"156\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">N_B</text><path d=\"M350 80L394 80M387 76L394 80L387 84\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"375\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">f_A</text><path d=\"M305 110L264 110M271 114L264 110L271 106\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"284\" y=\"124\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">F_s</text><text x=\"65\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">荷物 A</text><text x=\"194\" y=\"195\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">荷物 B</text><text x=\"333\" y=\"200\" text-anchor=\"middle\" font-size=\"12\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\">台車 M</text></svg><figcaption>自由物体図（B が台車と一体運動）。鉛直方向はつり合い、右向きを正とします。B の静止摩擦は右向き、台車への反作用は左向きです。 矢印の長さは模式的です。</figcaption></figure>\\[(M+m)b=f_A,\\qquad b=\\frac{f_A}{M+m}.\\]<p>B を右向きに加速するには、B 自身に右向きの静止摩擦力が必要です。</p>\\[F_s=mb=\\frac{mf_A}{M+m}=0.40\\,\\mathrm N.\\]<p>最大静止摩擦力は \\(0.50mg=5.0\\,\\mathrm N\\) です。必要な \\(0.40\\,\\mathrm N\\) はこれを下回るので、一体運動の仮定が成立します。B が床に対して左向きに動いていても、この力は右向きです。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>時刻 \\(t_1\\) からの経過時間を \\(\\tau=t-t_1\\) とします。A は加速度 \\(-2.0\\,\\mathrm{m/s^2}\\)、B と台車は加速度 \\(b=0.40\\,\\mathrm{m/s^2}\\) です。</p>\\[\\begin{aligned}v_A&=\\frac{32}{9}-2\\tau,\\\\v_B=v_C&=-\\frac19+\\frac25\\tau.\\end{aligned}\\]<p>A と台車の相対速度は毎秒 \\(12/5\\,\\mathrm{m/s}\\) ずつ減少します。同速条件は</p>\\[0=\\frac{33}{9}-\\frac{12}{5}\\tau,\\qquad \\tau=\\frac{55}{36}\\,\\mathrm s.\\]\\[t_2=\\frac29+\\frac{55}{36}=\\frac74\\,\\mathrm s=1.75\\,\\mathrm s.\\]<p>水平外力がないので三物体の全運動量は保存されます。したがって最終速度は</p>\\[(M+2m)V=m(u-w),\\qquad V=\\frac{m(u-w)}{M+2m}=0.50\\,\\mathrm{m/s}.\\]<p>この時刻以降は滑りも水平外力もなく、三物体は等速で動きます。次の値を折れ線で結びます。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"速度グラフ。Aは4から減少し1.75秒で0.5。Bは-1から増加、2/9秒で台車と一致。台車は初め減速、同速後増加。\"><path d=\"M52 18V174M52 144H379\" class=\"line thin\"/><path d=\"M88 25V174M331 25V174\" stroke=\"#9ba5ae\" stroke-dasharray=\"3 4\"/><g fill=\"none\" stroke-width=\"3\"><path d=\"M52 28L88 41L331 130H371\" stroke=\"#195f99\"/><path d=\"M52 173L88 147L331 130H371\" stroke=\"#a64b21\" stroke-dasharray=\"7 4\"/><path d=\"M52 144L88 147L331 130H371\" stroke=\"#287b63\" stroke-dasharray=\"2 4\"/></g><g font-size=\"12\" text-anchor=\"end\"><text x=\"46\" y=\"32\">4</text><text x=\"46\" y=\"134\">0.5</text><text x=\"46\" y=\"148\">0</text><text x=\"46\" y=\"177\">−1</text></g><g font-size=\"12\" text-anchor=\"middle\"><text x=\"27\" y=\"14\">v (m/s)</text><text x=\"52\" y=\"190\">0</text><text x=\"88\" y=\"190\">2/9</text><text x=\"331\" y=\"190\">1.75</text><text x=\"371\" y=\"190\">2.0</text><text x=\"380\" y=\"207\">t (s)</text><text x=\"130\" y=\"45\" fill=\"#195f99\">A</text><text x=\"66\" y=\"168\" fill=\"#a64b21\">B</text><text x=\"170\" y=\"163\" fill=\"#287b63\">B・台車</text><text x=\"190\" y=\"218\">台車は最初 0 から −1/9 へ</text></g></svg><figcaption>解答図　折れ点は t₁ = 2/9 s、t₂ = 1.75 s。B と台車は t₁ 以降同じ線上を動きます。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>滑った距離は、床から見た移動距離ではなく、荷台との相対速度の大きさのグラフの面積です。A の相対速度は \\(4\\) から \\(11/3\\) を経て 0 になり、B の相対速度の大きさは \\(1\\) から 0 になった後、0 のままです。</p>\\[\\begin{aligned}d_A&=\\frac{4+11/3}{2}\\frac29\\\\&\\quad+\\frac{11/3}{2}\\frac{55}{36}\\\\&=\\frac{263}{72}\\,\\mathrm m,\\\\d_B&=\\frac12\\cdot1\\cdot\\frac29=\\frac19\\,\\mathrm m.\\end{aligned}\\]<p>各接触面で、動摩擦力と滑った距離の積だけ内部エネルギーが増加します。静止摩擦は物体間で仕事を受け渡しますが、相対変位が0なので、二物体を合わせた仕事は0です。</p>\\[Q=f_Ad_A+f_Bd_B=\\frac{31}{4}\\,\\mathrm J=7.75\\,\\mathrm J.\\]<p>初めと終わりの運動エネルギーを別に求めます。</p>\\[\\begin{aligned}K_0&=\\tfrac12m(u^2+w^2)=8.50\\,\\mathrm J,\\\\K_2&=\\tfrac12(M+2m)V^2=0.75\\,\\mathrm J.\\end{aligned}\\]\\[K_0-K_2=7.75\\,\\mathrm J.\\]<p>二通りの計算が一致します。</p>"
+    }
+  ],
+  "numericalResult": "\\(t_1=2/9\\,\\mathrm s\\)、\\(F_s=0.40\\,\\mathrm N\\)、\\(t_2=1.75\\,\\mathrm s\\)、\\(V=0.50\\,\\mathrm{m/s}\\)、\\(Q=7.75\\,\\mathrm J\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      2,
+      3,
+      4
+    ],
+    "graph": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "opposed-sliding-loads",
+    "afterQuestion": 3,
+    "params": {
+      "M": 4,
+      "m": 1,
+      "u": 4,
+      "w": 1,
+      "muA": 0.2,
+      "muB": 0.4,
+      "muS": 0.5,
+      "g": 10,
+      "duration": 2
+    },
+    "caption": "図3　上面図と速度グラフは同じ時刻を表示します。荷台と荷物の寸法は模式的で、水平変位は共通縮尺です。",
+    "learningGoal": "B の滑りが止まった瞬間に台車の加速度が変わり、静止摩擦によって B と台車が一体で加速することを確かめます。"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは、二つの荷物を逆向きに滑らせ、どちらが先に荷台に対して止まるかを知りたかったようです。搬送装置では、荷物の滑りが止まっても他の荷物の摩擦によって荷台の速度が変化することがあります。物体が一緒に動くために必要な静止摩擦を評価することが重要です。実際の搬送機構では車輪の抵抗や荷物の形状、転倒も考慮します。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax College Physics 2e — Friction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+      "scope": "静止摩擦・動摩擦の一般法則"
+    },
+    {
+      "title": "OpenStax College Physics 2e — Conservation of Momentum",
+      "url": "https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum",
+      "scope": "外力のない系の運動量保存"
+    }
+  ],
+  "rightsReview": "独立した一般的な平行ガイド・摩擦モデル。芝浦工業大学2025年2月4日第1問は論点調査のみ（再利用許諾未確認）。原典の衝突、粗滑面の切替、本文、図、数値、誘導は用いない。",
+  "verification": "高校標準の等加速度運動、作用・反作用、運動量、相対変位の面積とエネルギーによる自己試解。固有単体検査およびブラウザ検査を追加。人間による試解・印刷実物は未実施。",
+  "lecture": {
+    "title": "発展：重心運動と内部運動のエネルギー",
+    "html": "<p>三物体の全質量を \\(M_T=M+2m\\) とし、重心速度を \\(V_G=(mv_A+mv_B+Mv_C)/M_T\\) とします。各物体の重心に対する速度を \\(q_i=v_i-V_G\\) と置きます。定義から \\(\\sum_i m_i q_i=0\\) です。</p>\\[\\begin{aligned}K&=\\sum_i\\frac12m_i(V_G+q_i)^2\\\\&=\\frac12M_TV_G^2+V_G\\sum_i m_iq_i\\\\&\\quad+\\sum_i\\frac12m_iq_i^2\\\\&=\\frac12M_TV_G^2+\\sum_i\\frac12m_iq_i^2.\\end{aligned}\\]<p>第1項は重心の並進エネルギー、第2項は重心から見た内部運動の運動エネルギーです。水平外力がない限り第1項は不変です。本問では初めの内部運動のエネルギーは \\(8.50-0.75=7.75\\,\\mathrm J\\)、最後は三物体の相対速度がすべて0なので第2項も0です。摩擦の詳細な時間変化を知らなくても、最終的にすべてが同速なら散逸の総量は求まります。ただし外部から駆動したり、別の形の内部エネルギーが蓄積されたりする場合はその収支も必要です。</p>"
+  }
+}
