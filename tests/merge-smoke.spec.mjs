@@ -127,6 +127,8 @@ if(scope?.problems?.includes('WAV-006')&&modeTarget&&!problemTargets.includes(mo
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const bankedTarget=problems.find(p=>p.id==='MEC-008');
 if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
+const connectedTarget=problems.find(p=>p.id==='THM-014');
+if(scope?.problems?.includes('THM-014')&&connectedTarget&&!problemTargets.includes(connectedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(connectedTarget);}
 const comparisonTarget=problems.find(p=>p.id==='THM-007');
 if(scope?.problems?.includes('THM-007')&&comparisonTarget&&!problemTargets.includes(comparisonTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(comparisonTarget);}
 const mixedDecayTarget=problems.find(p=>p.id==='ATM-010');
@@ -149,6 +151,8 @@ const meanFreeTarget=problems.find(p=>p.id==='THM-012');
 if(scope?.problems?.includes('THM-012')&&meanFreeTarget&&!problemTargets.includes(meanFreeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(meanFreeTarget);}
 const layerTarget=problems.find(p=>p.id==='THM-011');
 if(scope?.problems?.includes('THM-011')&&layerTarget&&!problemTargets.includes(layerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(layerTarget);}
+const recoilTarget=problems.find(p=>p.id==='ATM-015');
+if(scope?.problems?.includes('ATM-015')&&recoilTarget&&!problemTargets.includes(recoilTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(recoilTarget);}
 const decayTarget=problems.find(p=>p.id==='ATM-011');
 if(scope?.problems?.includes('ATM-011')&&decayTarget&&!problemTargets.includes(decayTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(decayTarget);}
 const mixtureTarget=problems.find(p=>p.id==='THM-006');
@@ -173,6 +177,8 @@ async function ready(page){
   await expect(page.locator('mjx-merror')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),await page.evaluate(()=>JSON.stringify([...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>[e.tagName,e.className?.baseVal??e.className,e.getBoundingClientRect().right,e.closest('mjx-container')?.getAttribute('aria-label')??e.textContent?.slice(0,150),location.pathname])))).toBe(true);
 }
+const dielectricTarget=problems.find(p=>p.id==='EM-015');
+if(scope?.problems?.includes('EM-015')&&dielectricTarget&&!problemTargets.includes(dielectricTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(dielectricTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -274,6 +280,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('[data-kundt-graphic] svg')).toBeVisible();await expect(player.locator('[data-kundt-graph] svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
+    if(p.id==='THM-014'){
+      const player=page.locator('[data-animation-kind="connected-vessels"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]'),trial=player.locator('[data-connected-trial]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await trial.selectOption('I');await player.locator('[data-reset]').click();await expect(out).toContainText('初期状態');await expect(out).toContainText('150.0 kPa');
+        await slider.fill('1');await expect(out).toContainText('A: 360.0 K, 90.0 kPa');await expect(out).toContainText('正味熱量 = 0.0 J');
+        await trial.selectOption('II');await expect(out).toContainText('A: 300.0 K, 107.1 kPa');await expect(out).toContainText('正味熱量 = 257.1 J');
+        await expect(player.locator('[data-connected-graphic] svg')).toBeVisible();await player.screenshot({path:info.outputPath('thm014-'+width+'.png')});
+      }
+      await player.locator('[data-reset]').click();await play.click();await expect(out).toContainText('最終状態',{timeout:5000});await expect(play).toHaveText('再生');
+      await player.locator('[data-reset]').click();await play.click();await play.click();await expect(slider).toHaveValue('0');await expect(play).toHaveText('再生');
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='THM-007'){
       const player=page.locator('[data-animation-kind="heat-capacity-comparison"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');
       for(const width of [1280,768,390]){
@@ -297,6 +316,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0.8');await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(.8);await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
       await player.locator('[data-reset]').click();await page.emulateMedia({media:'print'});await expect(play).toBeHidden();await expect(player.locator('[data-beta-graphic] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='ATM-015'){
+      const player=page.locator('[data-animation-kind="elastic-recoil"]'),slider=player.locator('[data-time]'),mass=player.locator('[data-target-mass]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await mass.selectOption('1');await slider.fill('1');await expect(out).toContainText('100%');
+        await mass.selectOption('4');await slider.fill('1');await expect(out).toContainText('64%');
+        await mass.selectOption('9');await slider.fill('0.5');await expect(out).toContainText('36%');
+        const positions=await player.locator('circle').evaluateAll(es=>es.map(e=>Number(e.getAttribute('cx'))));
+        expect(positions[1]-positions[0]).toBe(26);
+        await slider.fill('1');await expect(out).toContainText('-2.4e+6 m/s');await expect(out).toContainText('6.0e+5 m/s');
+        await player.screenshot({path:info.outputPath('recoil-'+width+'.png')});
+        await player.locator('[data-reset]').click();await expect(out).toContainText('衝突前');await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await slider.fill('1');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='ATM-011'){
       const player=page.locator('[data-animation-kind="two-body-decay"]'),ratio=player.locator('[data-mass-ratio]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
@@ -1084,6 +1118,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await slider.fill('0.15');await expect(out).toContainText('明るさ / 最大値 = 0.000');await slider.fill('0.3');await expect(out).toContainText('明るさ / 最大値 = 1.000');
         await player.locator('[data-reset]').click();await plate.setChecked(true);await expect(out).toContainText('位相の周期数 = 25.00');await color.selectOption('B');await expect(out).toContainText('位相の周期数 = 30.00');
         await player.screenshot({path:info.outputPath('mirror-'+width+'.png')});await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+        await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});
+      }
+    }
+    if(p.id==='EM-015'){
+      const player=page.locator('[data-animation-kind="dielectric-configurations"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),mode=player.locator('[data-dielectric-mode]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await mode.selectOption('isolated');await player.locator('[data-reset]').click();await expect(out).toContainText('体積割合 0.000');
+        await slider.fill('0.25');await expect(out).toContainText('V = 10.00 V');await expect(out).toContainText('V = 8.00 V');
+        expect(Number(await player.locator('[data-dielectric-a]').getAttribute('height'))).toBe(16.5);
+        expect(Number(await player.locator('[data-dielectric-b]').getAttribute('width'))).toBe(35.5);
+        await mode.selectOption('connected');await expect(out).toContainText('Q = 1.44 nC');await expect(out).toContainText('Q = 1.80 nC');
+        await player.screenshot({path:info.outputPath('dielectric-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
         await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});
       }
     }

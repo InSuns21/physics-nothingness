@@ -1,0 +1,131 @@
+{
+  "id": "EM-015",
+  "title": "誘電体を差し込んで二つの電圧を比べるおばさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "コンデンサー",
+    "電位",
+    "電場",
+    "保存則",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-CAPACITANCE-01",
+    "EM-CAP-SERIES-01",
+    "EM-CAP-PARALLEL-01",
+    "EM-CAP-ENERGY-01"
+  ],
+  "prerequisites": [
+    "平行板コンデンサーの電気容量",
+    "コンデンサーの直列・並列接続",
+    "静電エネルギー"
+  ],
+  "assumptions": [
+    "端や二領域の境界付近の電場の広がりを無視する。",
+    "誘電体は線形・一様で漏れ電流はなく、電圧計には電流が流れない。"
+  ],
+  "problem": "<p>あるおばさんは、極板の面積が \\(S\\)、幅が \\(a\\)、間隔が \\(d\\) の同じ平行板コンデンサーを二つ用意した。最初はいずれも極板間が真空であり、電気容量を \\(C_0\\) とする。</p><p>比誘電率が \\(\\varepsilon_r\\)（\\(\\varepsilon_r\\gt1\\)）である誘電体を、図1の二通りの形にして極板間に入れる。どちらも極板間の体積の割合 \\(f\\)（\\(0\\lt f\\lt1\\)）を占める。</p><ul><li>A：極板と同じ面積で、厚さが \\(fd\\) の板を下の極板に接して置く。</li><li>B：厚さが \\(d\\) で、極板の幅のうち \\(fa\\) を占める板を左端から入れる。奥行きは極板と等しい。</li></ul><p>真空の誘電率を \\(\\varepsilon_0\\) とする。端の効果を無視し、誘電体を含む領域の誘電率は \\(\\varepsilon_r\\varepsilon_0\\) とする。Aの二層は同じ大きさの電気量に対応する直列接続、Bの二領域は同じ電圧がかかる並列接続として扱える。誘電体を取り出すたびに、二つのコンデンサーを同じ初期状態に戻してから次の比較を行う。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 234\" role=\"img\" aria-label=\"Aは誘電体が極板全幅の下側を占め、Bは左側で上下の極板間を満たす。両者は同じ体積割合。\"><g fill=\"none\" stroke=\"#435462\"><path d=\"M25 45H173M25 119H173M222 45H370M222 119H370\" stroke-width=\"5\"/><path d=\"M25 48V116M173 48V116M222 48V116M370 48V116\" stroke-dasharray=\"3 3\"/></g><g fill=\"#b9dbe8\" stroke=\"#195f99\"><rect x=\"25\" y=\"82\" width=\"148\" height=\"34\"/><rect x=\"222\" y=\"48\" width=\"74\" height=\"68\"/></g><g fill=\"none\" stroke=\"#435462\"><path d=\"M15 48V116M11 48H19M11 116H19M184 82V116M180 82H188M180 116H188\"/><path d=\"M222 134H296M222 130V138M296 130V138M222 159H370M222 155V163M370 155V163\"/></g><g font-size=\"15\" text-anchor=\"middle\"><text x=\"99\" y=\"23\">配置 A</text><text x=\"296\" y=\"23\">配置 B</text><text x=\"99\" y=\"70\">真空</text><text x=\"99\" y=\"104\">誘電体</text><text x=\"259\" y=\"86\">誘電体</text><text x=\"333\" y=\"86\">真空</text><text x=\"259\" y=\"151\">fa</text><text x=\"296\" y=\"179\">a</text><text x=\"8\" y=\"85\" transform=\"rotate(-90 8 85)\">d</text><text x=\"193\" y=\"99\" transform=\"rotate(-90 193 99)\">fd</text><text x=\"200\" y=\"214\">側面図（縦横比は模式的）</text></g></svg>",
+    "caption": "図1　同じ体積の誘電体を厚さ方向（A）と面積方向（B）に配置する。奥行きは紙面に垂直である。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "\\(C_0\\) を求めよ。さらに配置A、Bの電気容量 \\(C_{\\mathrm A}, C_{\\mathrm B}\\) を、それぞれ \\(C_0,f,\\varepsilon_r\\) を用いて表せ。"
+    },
+    {
+      "id": 2,
+      "html": "真空の状態でそれぞれを電圧 \\(V_0\\) の理想電源につないで充電した後、電源を切り離してから誘電体を入れる。各コンデンサーの電圧 \\(V_{\\mathrm A},V_{\\mathrm B}\\) を求めよ。また両電圧の大小を式で示し、誘電体の体積が等しくても電圧が異なる理由を、二領域の電圧または電気量に着目して説明せよ。"
+    },
+    {
+      "id": 3,
+      "html": "今度は初期状態から電源につないだまま誘電体を入れる。各配置で極板に蓄えられる電気量の大きさと静電エネルギーを求めよ。また電源を切り離した問(2)の場合の静電エネルギーを求め、どちらの操作で配置Bの静電エネルギーが大きくなるか答えよ。"
+    },
+    {
+      "id": 4,
+      "html": "\\(C_0=100\\,\\mathrm{pF}\\)、\\(V_0=12.0\\,\\mathrm V\\)、\\(\\varepsilon_r=3.00\\) とする。問(2)の操作で \\(V_{\\mathrm A}=10.0\\,\\mathrm V\\) を得た。体積割合 \\(f\\) を求め、配置Bの電圧を予測せよ。さらに問(2)、問(3)のそれぞれについて、両配置の電気容量・極板の電気量の大きさ・静電エネルギーを数値で求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>真空の平行板コンデンサーの公式に面積と間隔を代入します。</p>\\[C_0=\\frac{\\varepsilon_0S}{d}\\]<p>Aでは電場の方向に沿って真空と誘電体の二層を通ります。面積はともに \\(S\\) ですが、各層の厚さは \\((1-f)d\\) と \\(fd\\) です。それぞれを一つのコンデンサーとみなした容量は</p>\\[C_{\\mathrm{A0}}=\\frac{C_0}{1-f},\\qquad C_{\\mathrm{Ar}}=\\frac{\\varepsilon_r C_0}{f}.\\]<p>直列なので両層に対応する電気量の大きさは同じで、全体の電圧は二層の電圧の和です。逆数の和を取ります。</p>\\[\\begin{aligned}\\frac1{C_{\\mathrm A}}&=\\frac1{C_{\\mathrm{A0}}}+\\frac1{C_{\\mathrm{Ar}}}\\\\&=\\frac{1-f}{C_0}+\\frac{f}{\\varepsilon_r C_0}\\\\C_{\\mathrm A}&=\\frac{C_0}{1-f+f/\\varepsilon_r}.\\end{aligned}\\]<p>Bではどちらの領域も間隔が \\(d\\) です。真空部分の面積は \\((1-f)S\\)、誘電体部分は \\(fS\\) なので、</p>\\[C_{\\mathrm{B0}}=(1-f)C_0,\\qquad C_{\\mathrm{Br}}=\\varepsilon_rfC_0.\\]<p>二領域は同じ二枚の極板に直接つながっているため、電圧が共通です。電気量を足し合わせると、</p>\\[\\begin{aligned}C_{\\mathrm B}&=C_{\\mathrm{B0}}+C_{\\mathrm{Br}}\\\\&=C_0(1-f+\\varepsilon_rf).\\end{aligned}\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"Aの直列等価回路は縦に二つの容量を接続し、Bの並列等価回路は二つの容量を同じ上下の端子に接続する。\"><g stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"><path d=\"M80 28V47M62 47H98M62 55H98M80 55V87M62 87H98M62 95H98M80 95V130\"/><path d=\"M295 28V36H247V64M229 64H265M229 72H265M247 72V118H295V130M295 36H343V64M325 64H361M325 72H361M343 72V118H295\"/><circle cx=\"80\" cy=\"25\" r=\"3\"/><circle cx=\"80\" cy=\"133\" r=\"3\"/><circle cx=\"295\" cy=\"25\" r=\"3\"/><circle cx=\"295\" cy=\"133\" r=\"3\"/></g><g font-size=\"14\" text-anchor=\"middle\"><text x=\"128\" y=\"53\">C_A0</text><text x=\"128\" y=\"93\">C_Ar</text><text x=\"247\" y=\"92\">C_B0</text><text x=\"343\" y=\"92\">C_Br</text><text x=\"80\" y=\"160\">A：直列</text><text x=\"295\" y=\"160\">B：並列</text></g></svg><figcaption>図2　二通りの等価回路。Aの中間接続は実際の金属板ではなく、層ごとの電圧を加えるためのモデルです。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<p>電源を切り離した時点の電気量の大きさは両方とも \\(Q_0=C_0V_0\\) です。極板間を電荷が移動できないので、誘電体を入れた後もこの値を保ちます。問(1)の容量を \\(V=Q/C\\) に代入します。</p>\\[\\begin{aligned}V_{\\mathrm A}&=\\frac{Q_0}{C_{\\mathrm A}}=V_0(1-f+f/\\varepsilon_r),\\\\ V_{\\mathrm B}&=\\frac{Q_0}{C_{\\mathrm B}}=\\frac{V_0}{1-f+\\varepsilon_rf}.\\end{aligned}\\]<p>大小を調べるため、電圧の比を取ります。</p>\\[\\begin{aligned}\\frac{V_{\\mathrm A}}{V_{\\mathrm B}}&=(1-f+f/\\varepsilon_r)(1-f+\\varepsilon_rf)\\\\&=(1-f)^2+f^2+f(1-f)(\\varepsilon_r+1/\\varepsilon_r)\\\\&=1+\\frac{f(1-f)(\\varepsilon_r-1)^2}{\\varepsilon_r}.\\end{aligned}\\]<p>最後の項は正です。したがって \\(V_{\\mathrm A}\\gt V_{\\mathrm B}\\) です。Aでは真空層と誘電体層を通じて同じ電気量に対応し、真空層の電圧が全体に加わります。Bでは電圧が共通のまま、誘電体側の領域により多くの電荷が分布できます。そのため同じ全電荷に対してBの容量が大きく、電圧が低くなります。</p><p>真空だけの場合の \\(f=0\\)、すべてが誘電体の場合の \\(f=1\\)、誘電率が真空と同じ場合の \\(\\varepsilon_r=1\\) では最後の項が0になり、配置による差はなくなります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>電源接続中は電圧が \\(V_0\\) に保たれます。初めの静電エネルギーを \\(U_0=C_0V_0^2/2\\) と置き、問(1)の容量を \\(Q=CV_0\\)、\\(U=CV_0^2/2\\) に代入します。</p>\\[\\begin{aligned}Q_{\\mathrm A}&=\\frac{C_0V_0}{1-f+f/\\varepsilon_r},\\\\ Q_{\\mathrm B}&=C_0V_0(1-f+\\varepsilon_rf).\\end{aligned}\\]\\[\\begin{aligned}U_{\\mathrm A}&=\\frac{U_0}{1-f+f/\\varepsilon_r},\\\\ U_{\\mathrm B}&=U_0(1-f+\\varepsilon_rf).\\end{aligned}\\]<p>一方、電源を切り離す操作では \\(Q_0=C_0V_0\\) が一定です。静電エネルギーの式を \\(U=Q_0^2/(2C)\\) と書き換えます。</p>\\[\\begin{aligned}U'_{\\mathrm A}&=U_0(1-f+f/\\varepsilon_r),\\\\ U'_{\\mathrm B}&=\\frac{U_0}{1-f+\\varepsilon_rf}.\\end{aligned}\\]<p>問(2)で示した比から \\(C_{\\mathrm B}\\gt C_{\\mathrm A}\\) です。電圧一定なら静電エネルギーは容量に比例するので \\(U_{\\mathrm B}\\gt U_{\\mathrm A}\\)、電荷一定なら反比例するので \\(U'_{\\mathrm B}\\lt U'_{\\mathrm A}\\) となります。配置Bの方が大きくなるのは電源につないだままの場合です。</p><p>電源接続時は追加の電気量が電源から移動します。したがって、二つの操作の静電エネルギーの増減が逆になっても矛盾しません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>まず電源を切り離した状態のAの電圧から、体積割合を逆算します。</p>\\[\\begin{aligned}\\frac{10.0}{12.0}&=1-f+\\frac f3=1-\\frac{2f}{3},\\\\ f&=\\frac32\\left(1-\\frac56\\right)=0.250.\\end{aligned}\\]<p>Bの電圧は</p>\\[V_{\\mathrm B}=\\frac{12.0}{1-0.250+3.00\\times0.250}=8.00\\,\\mathrm V.\\]<p>容量は電源の有無に関係なく、配置によって決まります。</p>\\[\\begin{aligned}C_{\\mathrm A}&=\\frac{100}{5/6}=120\\,\\mathrm{pF},\\\\ C_{\\mathrm B}&=100\\times1.50=150\\,\\mathrm{pF}.\\end{aligned}\\]<p>初期の電気量は \\(100\\times10^{-12}\\times12.0=1.20\\times10^{-9}\\,\\mathrm C\\) です。電源切離し時は両方とも \\(1.20\\,\\mathrm{nC}\\) なので、\\(U'=Q_0V/2\\) から</p>\\[\\begin{aligned}U'_{\\mathrm A}&=\\frac{1.20\\times10.0}{2}=6.00\\,\\mathrm{nJ},\\\\ U'_{\\mathrm B}&=\\frac{1.20\\times8.00}{2}=4.80\\,\\mathrm{nJ}.\\end{aligned}\\]<p>電源接続時は、\\(1\\,\\mathrm{pF}=10^{-12}\\,\\mathrm F\\) に注意して電気量を求めます。</p>\\[\\begin{aligned}Q_{\\mathrm A}&=120\\times10^{-12}\\times12.0=1.44\\,\\mathrm{nC},\\\\ Q_{\\mathrm B}&=150\\times10^{-12}\\times12.0=1.80\\,\\mathrm{nC}.\\end{aligned}\\]<p>電圧はともに12.0 Vですから、静電エネルギーは次のとおりです。</p>\\[\\begin{aligned}U_{\\mathrm A}&=\\frac{1.44\\times12.0}{2}=8.64\\,\\mathrm{nJ},\\\\ U_{\\mathrm B}&=\\frac{1.80\\times12.0}{2}=10.8\\,\\mathrm{nJ}.\\end{aligned}\\]<table><thead><tr><th>操作・配置</th><th>容量 (pF)</th><th>電気量 (nC)</th><th>電圧 (V)</th><th>エネルギー (nJ)</th></tr></thead><tbody><tr><td>切離し A</td><td>120</td><td>1.20</td><td>10.0</td><td>6.00</td></tr><tr><td>切離し B</td><td>150</td><td>1.20</td><td>8.00</td><td>4.80</td></tr><tr><td>接続 A</td><td>120</td><td>1.44</td><td>12.0</td><td>8.64</td></tr><tr><td>接続 B</td><td>150</td><td>1.80</td><td>12.0</td><td>10.8</td></tr></tbody></table><p>切離し時の電圧比は \\(10.0/8.00=1.25\\) であり、容量比 \\(150/120=1.25\\) と一致します。</p>"
+    }
+  ],
+  "numericalResult": "\\(f=0.250,\\ C_{\\mathrm A}=120\\,\\mathrm{pF},\\ C_{\\mathrm B}=150\\,\\mathrm{pF}\\)。切離し：電圧10.0 V、8.00 V、電気量各1.20 nC、エネルギー6.00 nJ、4.80 nJ。接続：電気量1.44 nC、1.80 nC、エネルギー8.64 nJ、10.8 nJ。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      2
+    ]
+  },
+  "animation": {
+    "kind": "dielectric-configurations",
+    "afterQuestion": 4,
+    "params": {
+      "C0": 100,
+      "V0": 12,
+      "er": 3,
+      "duration": 8
+    },
+    "caption": "図3　同じ体積割合で二つの配置を比較する。体積割合を変えた別々の静電状態の比較であり、一つの板を変形させる物理時間の表示ではない。",
+    "learningGoal": "誘電体の配置と、電圧一定・電荷一定という条件の違いから電圧・電気量・エネルギーの変化を読み取る。"
+  },
+  "lecture": {
+    "title": "大学入門：電束密度と誘電体の境界条件",
+    "html": "<p>通常解答では層を直列または並列につないだ等価回路で扱いました。ここでは、その等価回路がなぜ成立するのかを、誘電体内の電場から説明します。</p><h4>1. 分極と電束密度</h4><p>誘電体では電場によって正負の電荷の位置がわずかにずれます。単位体積当たりの電気双極子モーメントを分極 \\(\\mathbf P\\) と呼びます。単位は \\(\\mathrm{C/m^2}\\) です。電場に比例する等方的な材料では、電気感受率 \\(\\chi\\) を用いて</p>\\[\\mathbf P=\\varepsilon_0\\chi\\mathbf E.\\]<p>電束密度 \\(\\mathbf D=\\varepsilon_0\\mathbf E+\\mathbf P\\) を導入すると、</p>\\[\\mathbf D=\\varepsilon_0(1+\\chi)\\mathbf E=\\varepsilon_0\\varepsilon_r\\mathbf E.\\]<p>ここで \\(\\varepsilon_r=1+\\chi\\) です。電束密度は電場とは異なり、単位は \\(\\mathrm{C/m^2}\\) です。極板の自由電荷と分極による束縛電荷を区別するのに役立ちます。</p><h4>2. 境界をまたぐ電場</h4><p>誘電体と真空の境界をまたぐ薄い円筒を考えます。自由電荷に対するガウスの法則は</p>\\[\\oint_{\\partial\\Omega}\\mathbf D\\cdot d\\mathbf S=Q_{\\mathrm{free}}\\]<p>です。左辺は閉曲面の外向き法線成分を面積について足し合わせた量、右辺は内部の自由電荷です。円筒の断面積を \\(A\\)、両側の法線成分を \\(D_1,D_2\\) とします。円筒の厚さを0へ近づけると側面からの寄与が消え、</p>\\[(D_2-D_1)A=\\sigma_{\\mathrm{free}}A.\\]<p>界面に自由電荷がない本問では \\(\\sigma_{\\mathrm{free}}=0\\) なので、法線方向の電束密度は連続です。金属の自由電荷が電場を作る極板では、内部の電場が0であることを使い、極板表面の電束密度が自由電荷の面密度に等しくなります。</p><h4>3. Aの容量を電場から導く</h4><p>極板上の自由電荷の大きさを \\(Q\\) とすると、二層を垂直に貫く電束密度の大きさは \\(D=Q/S\\) です。二層の電場は</p>\\[E_0=\\frac{Q}{\\varepsilon_0S},\\qquad E_r=\\frac{Q}{\\varepsilon_r\\varepsilon_0S}.\\]<p>一様な層ごとに電場と厚さの積を足すと、</p>\\[\\begin{aligned}V_{\\mathrm A}&=E_0(1-f)d+E_rfd\\\\&=\\frac{Qd}{\\varepsilon_0S}(1-f+f/\\varepsilon_r).\\end{aligned}\\]<p>したがって \\(C_{\\mathrm A}=Q/V_{\\mathrm A}\\) は問(1)の直列モデルと一致します。</p><h4>4. Bでは電場が共通になる</h4><p>二つの領域は同じ極板間にあるので、電圧は共通です。端の効果を無視すれば電場はどちらも \\(V/d\\) です。真空側と誘電体側の自由電荷は、各領域の電束密度と面積の積から求まります。</p>\\[\\begin{aligned}Q_0&=\\varepsilon_0\\frac Vd(1-f)S,\\\\ Q_r&=\\varepsilon_0\\varepsilon_r\\frac Vd fS.\\end{aligned}\\]<p>全電荷 \\(Q=Q_0+Q_r\\) を電圧で割れば、問(1)の並列モデル \\(C_{\\mathrm B}=C_0(1-f+\\varepsilon_rf)\\) を得ます。問(4)の配置Aでは誘電体層の電場は真空層の3分の1です。Bでは電場は等しいものの誘電体側の自由電荷面密度は真空側の3倍になります。配置による容量の差はこの境界条件の違いに由来します。</p><p>この導出では一様な線形誘電体と静電場を仮定しました。実際には境界近くの電場、材料の方向依存性、周波数依存性や漏れ電流が影響し、単純な直列・並列だけでは測定値を説明できない場合があります。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは同じ量の材料を二通りの形にして、電圧を二つ記録しました。それ以上の使い道は決めていませんでした。</p><p>一方、実際の材料評価では、電極の間に試料を置いて電気容量を測り、誘電率を求める方法があります。回路基板や絶縁材料を選ぶには、形状や周波数に応じた電気的性質を知る必要があるからです。試料にすき間がある場合は、本問Aのように真空層が直列に加わることも測定値に影響します。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax Physics, 18.5 Capacitors and Dielectrics",
+      "url": "https://openstax.org/books/physics/pages/18-5-capacitors-and-dielectrics",
+      "scope": "平行板容量・誘電体・静電エネルギーの標準法則。"
+    },
+    {
+      "title": "KoKo物理 コンデンサー内への金属板・誘電体挿入について",
+      "url": "https://kokolainen.com/condenser-synthesis/",
+      "scope": "高校範囲の層別等価回路の一般的な扱い。例題・図・文言は使用しない。"
+    },
+    {
+      "title": "OpenStax University Physics Vol. 2, 8.4 Capacitor with a Dielectric",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-4-capacitor-with-a-dielectric",
+      "scope": "電源切離し・分極・エネルギーの物理的背景。"
+    },
+    {
+      "title": "Texas A&M University iEMSL, Dielectric Constant Testing Services",
+      "url": "https://iemsl.engr.tamu.edu/services/material-characterization-services/",
+      "scope": "平行板を用いた材料の誘電率測定という実在の用途。"
+    }
+  ],
+  "rightsReview": "一般法則を参照した独立作問。既存EM-009の極板重なり変化ではなく、同量の誘電体の配置による二電圧比較・体積割合の逆算を中心とする。問題文、設定値、図、解答、アニメーションは独自作成。",
+  "verification": "高校標準の代数・等価回路・電荷保存で全問を試解し、容量比・電場の境界条件・極限・単位と数値を自己検算。独立読者・人間による評価は未実施。"
+}
