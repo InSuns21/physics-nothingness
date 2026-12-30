@@ -1,6 +1,8 @@
 # Q-MIX-001 — 二つの抵抗をつなぎ替えて水の温度を測るおばさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-mix-20261230T133247
+着手: 2026-12-30T13:32:47+09:00
 
 依存: FORM-EM、FORM-THM
 成果物: content/problems/mix/MIX-001.json、docs/audits/Q-MIX-001.md、解析・表示・テスト
