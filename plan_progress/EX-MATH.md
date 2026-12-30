@@ -1,10 +1,14 @@
 # EX-MATH — 番外編の数学・解析力学・数値解析入門
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-exmath-20261230-135856
+着手: 2026-12-30T13:58:56+09:00
 
 依存: FORM-MATH、FORM-MEC（台帳を正とする）
 
 ## 成果物
+正本: `content/lessons/extra-math.json`。生成: `src/extra-math.mjs`・`extra-math.html`。検査: `tests/extra-math.test.mjs`。監査: `docs/audits/EX-MATH.md`。
+
 番外編専用の独立した数学・力学入門ページと関連公式カード。FORM-MATH/FORM-MEC の既存項目を再利用し、発展で不足する導出・例題だけを追加。通常編に未習事項を要求しない。
 ## 講の構成（暫定）
 1. 内積・外積、角運動量の幾何
