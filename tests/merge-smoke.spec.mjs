@@ -127,6 +127,8 @@ const comparisonTarget=problems.find(p=>p.id==='THM-007');
 if(scope?.problems?.includes('THM-007')&&comparisonTarget&&!problemTargets.includes(comparisonTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(comparisonTarget);}
 const mixedDecayTarget=problems.find(p=>p.id==='ATM-010');
 if(scope?.problems?.includes('ATM-010')&&mixedDecayTarget&&!problemTargets.includes(mixedDecayTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mixedDecayTarget);}
+const photonArrivalTarget=problems.find(p=>p.id==='ATM-012');
+if(scope?.problems?.includes('ATM-012')&&photonArrivalTarget&&!problemTargets.includes(photonArrivalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(photonArrivalTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -223,6 +225,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-comparison-ten]').click();await player.screenshot({path:info.outputPath('thm007-'+width+'.png')});
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='ATM-012'){
+      const player=page.locator('[data-animation-kind="photon-arrival"]'),pos=player.locator('[data-position]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await pos.fill('0.12');await expect(out).toContainText('時刻差 A − B = 0.80 ns');
+        await slider.fill('1.10');await expect(player.locator('[data-photon-graphic] svg')).toBeVisible();await expect(out).toContainText('Bへの飛行時間 = 1.10 ns');
+        await pos.fill('-0.12');await expect(out).toContainText('時刻差 A − B = -0.80 ns');await expect(slider).toHaveValue('0');
+      }
+      await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);
+      await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await player.locator('[data-reset]').click();await page.emulateMedia({media:'print'});await expect(play).toBeHidden();await expect(player.locator('[data-photon-graphic] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='ATM-010'){
       const player=page.locator('[data-animation-kind="mixed-decay"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
