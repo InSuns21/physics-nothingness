@@ -1,0 +1,125 @@
+{
+  "id": "SHM-105",
+  "title": "上下する板の上の小球を眺めるおばさん",
+  "category": "SHM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "単振動",
+    "運動方程式",
+    "拘束条件",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-ACCEL-01",
+    "SHM-RESTORING-01",
+    "SHM-INITIAL-01"
+  ],
+  "prerequisites": [
+    "単振動の変位と加速度",
+    "運動方程式",
+    "等加速度運動"
+  ],
+  "assumptions": [
+    "小球の大きさと空気抵抗は無視する。板は水平で鉛直方向にのみ運動する。",
+    "板の運動は装置によって指定され、小球の反作用で変化しない。板は小球を引きつけない。"
+  ],
+  "problem": "<p>あるおばさんは、水平な板を鉛直方向に単振動させる装置を用意し、その上に質量 \\(m\\) の小球を置いた。板の振動中心を原点、上向きを正とする。板の高さは時刻 \\(t\\) において</p>\\[y_{\\mathrm p}=-A\\cos\\omega t\\qquad(A,\\omega>0)\\]<p>である。時刻 \\(t=0\\) に小球は板に接触し、ともに静止している。重力加速度の大きさを \\(g\\) とする。接触している間は小球と板の高さが等しいものとする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 210\" role=\"img\" aria-label=\"鉛直に上下する板とその上の小球。高さの原点と正方向。\"><path d=\"M50 100H310\" stroke=\"#718096\" stroke-dasharray=\"4 4\"/><path d=\"M48 176V24l-5 8m5-8 5 8\" stroke=\"#344658\" fill=\"none\" stroke-width=\"2\"/><path d=\"M90 160H270\" stroke=\"#344658\" stroke-width=\"5\"/><circle cx=\"180\" cy=\"148\" r=\"12\" fill=\"#216b99\" stroke=\"#344658\"/><path d=\"M180 163V184M80 40H280\" stroke=\"#718096\" stroke-dasharray=\"3 4\"/><g font-size=\"14\" fill=\"#263746\"><text x=\"30\" y=\"24\">y</text><text x=\"15\" y=\"104\">0</text><text x=\"15\" y=\"164\">−A</text><text x=\"22\" y=\"45\">A</text><text x=\"199\" y=\"145\">小球 m</text><text x=\"275\" y=\"165\">板</text><text x=\"180\" y=\"202\" text-anchor=\"middle\">t = 0（最下点）</text></g></svg>",
+    "caption": "図1　最下点にある板と小球。板の振動中心を高さの原点とする。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "接触中に小球にはたらく垂直抗力 \\(N\\) を時刻の関数として求めよ。板の運動を1周期続けても小球が離れないための振幅の条件を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "\\(A\\omega^2>g\\) のとき、初めて離れる時刻を \\(t_{\\mathrm d}\\) とする。離脱時の位相 \\(\\omega t_{\\mathrm d}\\) を余弦で表し、離脱時の高さ \\(y_{\\mathrm d}\\) と上向き速度 \\(v_{\\mathrm d}\\) を求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "離脱後、まだ板と再接触していない時間 \\(\\tau=t-t_{\\mathrm d}\\) について、小球の高さと速度を求めよ。離脱時の加速度が板と同じであるにもかかわらず、その直後に小球が板から離れる理由を説明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "\\(g=10\\,\\mathrm{m/s^2}\\)、\\(\\omega=10\\,\\mathrm{rad/s}\\)、\\(A=0.20\\,\\mathrm m\\)、\\(m=0.10\\,\\mathrm{kg}\\) とする。接触維持の限界振幅、最下点での垂直抗力、離脱時刻と速度、離脱後の最高点の高さを求めよ。また最高点まで再接触しないことを確認せよ。 \\(\\pi=3.14,\\sqrt3=1.73\\) としてよい。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 190\" role=\"img\" aria-label=\"接触中（左）と離脱後（右）の小球にはたらく力。\"><g fill=\"#e4edf3\" stroke=\"#344658\"><circle cx=\"90\" cy=\"90\" r=\"17\"/><circle cx=\"270\" cy=\"90\" r=\"17\"/></g><g stroke=\"#236b99\" fill=\"none\" stroke-width=\"2\"><path d=\"M90 90V28l-5 8m5-8 5 8\"/><path d=\"M90 90V155l-5-8m5 8 5-8M270 90V155l-5-8m5 8 5-8\"/></g><g font-size=\"15\" text-anchor=\"middle\"><text x=\"90\" y=\"20\">N</text><text x=\"90\" y=\"174\">mg</text><text x=\"270\" y=\"174\">mg</text><text x=\"270\" y=\"28\">N = 0</text></g></svg><figcaption>接触中（左）と離脱後（右）の小球にはたらく力。</figcaption></figure><p>接触中の小球の加速度は板の加速度と同じで、\\(a_{\\mathrm p}=A\\omega^2\\cos\\omega t\\) です。上向きを正にして運動方程式を立てると</p>\\[N-mg=mA\\omega^2\\cos\\omega t,\\]\\[\\boxed{N=m(g+A\\omega^2\\cos\\omega t)}.\\]<p>垂直抗力は板が小球を押す力なので負にはなれません。最小値は \\(\\cos\\omega t=-1\\) のときの \\(m(g-A\\omega^2)\\) です。よって</p>\\[\\boxed{A\\leq g/\\omega^2}.\\]<p>等号のときは最上点で一瞬 \\(N=0\\) になりますが、その前後で正に戻るので接触を保てます。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>初めて \\(N=0\\) になるのは位相が0から \\(\\pi\\) へ増加する途中です。</p>\\[\\boxed{\\cos(\\omega t_{\\mathrm d})=-g/(A\\omega^2)},\\quad \\frac{\\pi}{2}<\\omega t_{\\mathrm d}<\\pi.\\]<p>高さと速度は板の式から</p>\\[y_{\\mathrm d}=-A\\cos(\\omega t_{\\mathrm d})=\\boxed{g/\\omega^2},\\]\\[v_{\\mathrm d}=A\\omega\\sin(\\omega t_{\\mathrm d})=\\boxed{\\sqrt{A^2\\omega^2-g^2/\\omega^2}}.\\]<p>この区間で正弦は正なので、離脱時は上昇しています。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>離脱後は重力だけがはたらくため、加速度は \\(-g\\) です。離脱時の高さと速度を初期値として</p>\\[\\boxed{y_{\\mathrm b}=y_{\\mathrm d}+v_{\\mathrm d}\\tau-\\frac12g\\tau^2},\\]\\[\\boxed{v_{\\mathrm b}=v_{\\mathrm d}-g\\tau}.\\]<p>離脱瞬間の板の加速度は \\(-g\\) ですが、その後、板が最上点に近づく間は余弦がさらに小さくなり、板の加速度は \\(-g\\) より小さくなります。小球は板より下向き加速度の大きさが小さいので、最初は相対速度が0でも次第に板より上へ離れます。板が引くことはできません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>限界振幅は \\(10/100=\\boxed{0.10\\,\\mathrm m}\\)。最下点では \\(N=0.10(10+20)=\\boxed{3.0\\,\\mathrm N}\\)。</p><p>離脱時の余弦は \\(-1/2\\) なので</p>\\[t_{\\mathrm d}=\\frac{2\\pi}{3\\omega}=\\boxed{0.209\\,\\mathrm s},\\quad v_{\\mathrm d}=\\boxed{\\sqrt3\\,\\mathrm{m/s}}\\simeq1.73\\,\\mathrm{m/s}.\\]<p>離脱時の高さは \\(0.10\\,\\mathrm m\\)。最高点は \\(\\tau=v_{\\mathrm d}/g=\\sqrt3/10\\,\\mathrm s\\) 後なので、</p>\\[y_{\\max}=0.10+\\frac{(\\sqrt3)^2}{2\\times10}=\\boxed{0.25\\,\\mathrm m}.\\]<p>最高点の位相は \\(\\omega(t_{\\mathrm d}+v_{\\mathrm d}/g)=2\\pi/3+\\sqrt3\\simeq3.83\\) です。これは \\(4\\pi/3\\simeq4.19\\) より小さいので、離脱から最高点までの位相は \\(2\\pi/3\\) から \\(4\\pi/3\\) の範囲にあります。この間 \\(\\cos\\omega t\\leq-1/2\\)、すなわち板の加速度は \\(-g\\) 以下です。離脱時の相対速度が0で、その後は小球の板に対する加速度が正なので再接触しません。</p>"
+    }
+  ],
+  "numericalResult": "限界振幅 \\(0.10\\,\\mathrm m\\)、最下点の垂直抗力 \\(3.0\\,\\mathrm N\\)、離脱 \\(0.209\\,\\mathrm s\\)、離脱速度 \\(1.73\\,\\mathrm{m/s}\\)、最高点 \\(0.25\\,\\mathrm m\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "plate-release",
+    "afterQuestion": 4,
+    "params": {
+      "A": 0.2,
+      "omega": 10,
+      "g": 10,
+      "m": 0.1
+    },
+    "caption": "図2　離脱から最初の最高点まで。板と小球の高さを同じ尺度で示す。",
+    "learningGoal": "垂直抗力がゼロになった後、板と小球の運動が異なることを確認する。"
+  },
+  "lecture": {
+    "title": "片側拘束と相補条件",
+    "html": "<p>板との隙間を \\(d=y_{\\mathrm b}-y_{\\mathrm p}\\) とすると、接触条件は \\(d\\geq0,\\ N\\geq0,\\ dN=0\\) です。隙間が正なら力は0、力が正なら隙間は0です。接触中の計算が負の反力を要求したら、その解は物理的に許されず、自由運動へ切り替える必要があります。離脱後の再衝突では衝撃力や反発係数を別にモデル化します。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>振動によって粒子が搬送面から離れる現象は、振動搬送機や粉粒体の振動選別の基本的な考え方に通じます。実機では摩擦、再衝突、粒子間相互作用も重要です。</p><p>おばさんは、板の上で小球が跳ねる境界だけを確かめました。何を選別するつもりかは不明です。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 1 §15.1 Simple Harmonic Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion",
+      "scope": "単振動の一般式を直接確認（2026-12-30）"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §5.4 Mass and Weight",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight",
+      "scope": "運動方程式・重力の一般則を直接確認（2026-12-30）"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §3.5 Free Fall",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall",
+      "scope": "離脱後の自由落下・鉛直投射（2026-12-30直接確認）"
+    }
+  ],
+  "rightsReview": "一般物理法則に基づく独立作問。文章・数値・図を新規作成。特定過去問の翻案ではない。",
+  "verification": "高校範囲自己試解・独立数値検算・固有テスト。実機目視・人間による独立試解は未実施。CI結果はPRで確認。"
+}
