@@ -1,8 +1,6 @@
 # Q-MIX-103 — 管の中の音の間隔を温度ごとに測るおじさん
 
-状態: 作業中
-担当: agent-mix103-20261230-172743
-着手: 2026-12-30T17:40:21+09:00
+状態: 完了（マージで確定）
 
 依存: FORM-WAV, FORM-THM（台帳を正とする）
 成果物: content/problems/mix/MIX-103.json, docs/audits/Q-MIX-103.md, tests/q-mix-103.test.mjs（必要な固有検査）
@@ -22,3 +20,7 @@ WAV-004/007の共鳴、THM-006の分子運動論とは異なる温度依存の�
 ## 完了条件
 
 AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、prompts/solution-explanation.mdに従い、全小問の高校範囲での試解・標準解法、非自明な途中式を含む詳細解説、独立数値検算、必要な自由物体図・設定図・解説アニメーション、科学技術コラム・必要な大学入門を整備。出題形式の集計、出典・権利、類似性、PC/モバイル/印刷の検証を記録。claim PR、単体・静的・台帳・差分ブラウザCIと実装PRのマージを完了する。未実施の検証は明記する。
+
+PR: #442（claim #438）
+
+実装: MIX-103、thermal-resonance 操作図、公式相互参照、単体・ブラウザ検証。監査: docs/audits/Q-MIX-103.md。CI 成功をマージ条件とする。人間による目視は未実施。
