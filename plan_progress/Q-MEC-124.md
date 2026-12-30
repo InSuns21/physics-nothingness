@@ -1,6 +1,8 @@
 # Q-MEC-124 — 輪ゴムを伸ばして元に戻すおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-mec124-20261230T221627JST
+着手: 2026-12-30T22:32:23+09:00
 
 依存: FORM-MEC、FORM-THM、REF-JPHO-2016-2021（台帳を正とする）
 成果物: content/problems/mec/MEC-124.json, docs/audits/Q-MEC-124.md, 固有テスト・図・解説アニメーション
