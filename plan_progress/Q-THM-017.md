@@ -1,6 +1,8 @@
 # Q-THM-017 — 二つのピストンをつないで液面の高さを測るおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-thm-017-20261230-235423
+着手: 2026-12-30T23:58:36+09:00
 
 依存: FORM-THM, FORM-MEC, REF-OSAKA-2007-2026
 成果物: content/problems/thm/THM-017.json, docs/audits/Q-THM-017.md, 固有テスト・図・解説アニメーション
