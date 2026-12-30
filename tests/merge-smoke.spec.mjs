@@ -297,6 +297,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='THM-015'){
+      const player=page.locator('[data-animation-kind="vt-triangle-cycle"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-vt-end]').click();
+        await expect(out).toContainText('累積仕事 = 60.00 J');
+        await expect(out).toContainText('累積放熱 = 660.00 J');
+        await expect(player.locator('[data-vt-point]')).toBeVisible();
+        await expect(player.locator('[data-pv-point]')).toBeVisible();
+        await player.locator('[data-reset]').click();
+        await expect(slider).toHaveValue('0');
+        await expect(out).toContainText('累積仕事 = 0.00 J');
+      }
+    }
     if(p.id==='WAV-011'){
       const player=page.locator('[data-animation-kind="circular-wave-interference"]'),out=player.locator('[data-state]'),time=player.locator('[data-time]'),phase=player.locator('[data-circular-phase]'),x=player.locator('[data-circular-x]'),play=player.locator('[data-play]');
       for(const width of [1280,768,390]){
