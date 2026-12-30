@@ -462,7 +462,10 @@
       "REF-KYUSHU-2022-2025-FOLLOWUP",
       "Q-EM-038",
       "Q-MIX-105",
-      "REF-WASEDA-2015-2019-FOLLOWUP"
+      "REF-WASEDA-2015-2019-FOLLOWUP",
+      "Q-THM-017",
+      "Q-THM-018",
+      "REF-OSAKA-2007-2026-FOLLOWUP"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -3642,5 +3645,38 @@
       "REF-WASEDA-2015-2019"
     ],
     "detail": "2015・2017の問題冊子未取得、2019 I・IIIの本文取得済みだが頁画像取得失敗。正規の閲覧経路・大学窓口等を探索し、2017 I問7公式訂正と照合。2015の二鏡・摩擦振動、2017プリズム列、2018非一様磁場を既存題と比較し採否再評価。未確認を完成扱いしない。"
+  },
+  {
+    "id": "Q-THM-017",
+    "kind": "problem",
+    "title": "二つのピストンをつないで液面の高さを測るおじさん",
+    "asset": "content/problems/thm/THM-017.json, docs/audits/Q-THM-017.md, 固有テスト・図・解説アニメーション",
+    "dependencies": [
+      "FORM-THM",
+      "FORM-MEC",
+      "REF-OSAKA-2007-2026"
+    ],
+    "detail": "阪大2007 IIIの連結二ピストン・液柱吸上げ機構を維持。断面積比と荷重を独立設定し、pB=max(P0−ρgh,0)、pA=P0+Mg/SA+(SB/SA)ρg min(h,H)、H=P0/(ρg)。圧力の傾き・折れ点から条件逆算、仕事と熱を比較。SA=.010 m²,SB=.005 m²,M=20 kg,P0=100 kPa,ρ=1000 kg/m³,g=10 m/s²,V0=.020 m³でH=10 m,pA=170 kPa,W=14.5 kJ,Q=41.5 kJ。THM003/002/011・MEC125と別。D3、数値・グラフ・定性。原文・図・数値・設問を独立制作、権利確認。"
+  },
+  {
+    "id": "Q-THM-018",
+    "kind": "problem",
+    "title": "二つの部屋の弁を交互に開けて圧力を測るおばさん",
+    "asset": "content/problems/thm/THM-018.json, docs/audits/Q-THM-018.md, 固有テスト・図・解説アニメーション",
+    "dependencies": [
+      "FORM-THM",
+      "REF-OSAKA-2007-2026"
+    ],
+    "detail": "阪大2008 IIIの二室可動ピストン・左右吸気弁・連通弁・交互等温圧縮を維持。最小v、最大av、外気P0、圧縮後p_n、連通後q_n=(p_n+aP0)/(a+1)、p_(n+1)=a q_n、極限a²P0。増分比からaを逆算、吸気開始体積q_n v/P0、累積物質量を比較。a=2,P0=100 kPaでp1=200,p2=266.67,p3=311.11,極限400 kPa。THM014/002、EM036と別。D4、数値・グラフ・定性。原文・図・数値・設問を独立制作、権利確認。"
+  },
+  {
+    "id": "REF-OSAKA-2007-2026-FOLLOWUP",
+    "kind": "research",
+    "title": "大阪大学2007〜2026年度一次調査の原典未取得範囲・訂正追加照合",
+    "asset": "docs/audits/REF-OSAKA-2007-2026-FOLLOWUP.md, 必要な採用子計画",
+    "dependencies": [
+      "REF-OSAKA-2007-2026"
+    ],
+    "detail": "2010 II後半・III、2011〜2022全冊子、2023〜25 I続き・II/III、2026問題冊子の原本・図・小問を追加照合。2016資料間不一致、2017 III公式訂正、2021 II送電容量・2022 III三室を優先。2007/08の保留装置も既存題と比較。未確認範囲を明記し、同一装置の重複登録を避ける。"
   }
 ]
