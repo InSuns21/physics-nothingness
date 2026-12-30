@@ -126,6 +126,116 @@ const modeTarget=problems.find(p=>p.id==='WAV-006');
 if(scope?.problems?.includes('WAV-006')&&modeTarget&&!problemTargets.includes(modeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(modeTarget);}
 const photonRecoilTarget=problems.find(p=>p.id==='ATM-016');
 if(scope?.problems?.includes('ATM-016')&&photonRecoilTarget&&!problemTargets.includes(photonRecoilTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(photonRecoilTarget);}
+const eccentricTarget=problems.find(p=>p.id==='MEC-118');
+if(scope?.problems?.includes('MEC-118')&&eccentricTarget&&!problemTargets.includes(eccentricTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(eccentricTarget);}
+const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
+const bankedTarget=problems.find(p=>p.id==='MEC-008');
+if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
+const connectedTarget=problems.find(p=>p.id==='THM-014');
+if(scope?.problems?.includes('THM-014')&&connectedTarget&&!problemTargets.includes(connectedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(connectedTarget);}
+const comparisonTarget=problems.find(p=>p.id==='THM-007');
+if(scope?.problems?.includes('THM-007')&&comparisonTarget&&!problemTargets.includes(comparisonTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(comparisonTarget);}
+const mixedDecayTarget=problems.find(p=>p.id==='ATM-010');
+if(scope?.problems?.includes('ATM-010')&&mixedDecayTarget&&!problemTargets.includes(mixedDecayTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mixedDecayTarget);}
+const kundtTarget=problems.find(p=>p.id==='WAV-004');
+if(scope?.problems?.includes('WAV-004')&&kundtTarget&&!problemTargets.includes(kundtTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(kundtTarget);}
+const cycleTarget=problems.find(p=>p.id==='THM-009');
+if(scope?.problems?.includes('THM-009')&&cycleTarget&&!problemTargets.includes(cycleTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cycleTarget);}
+const comptonTarget=problems.find(p=>p.id==='ATM-009');
+if(scope?.problems?.includes('ATM-009')&&comptonTarget&&!problemTargets.includes(comptonTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(comptonTarget);}
+const oilTarget=problems.find(p=>p.id==='ATM-006');
+if(scope?.problems?.includes('ATM-006')&&oilTarget&&!problemTargets.includes(oilTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(oilTarget);}
+const photonArrivalTarget=problems.find(p=>p.id==='ATM-012');
+if(scope?.problems?.includes('ATM-012')&&photonArrivalTarget&&!problemTargets.includes(photonArrivalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(photonArrivalTarget);}
+const dualTarget=problems.find(p=>p.id==='WAV-005');
+const receiverTarget=problems.find(p=>p.id==='MIX-002');
+if(scope?.problems?.includes('WAV-005')&&dualTarget&&!problemTargets.includes(dualTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(dualTarget);}
+const ratioTarget=problems.find(p=>p.id==='ATM-005');
+if(scope?.problems?.includes('ATM-005')&&ratioTarget&&!problemTargets.includes(ratioTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(ratioTarget);}
+const meanFreeTarget=problems.find(p=>p.id==='THM-012');
+if(scope?.problems?.includes('THM-012')&&meanFreeTarget&&!problemTargets.includes(meanFreeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(meanFreeTarget);}
+const layerTarget=problems.find(p=>p.id==='THM-011');
+if(scope?.problems?.includes('THM-011')&&layerTarget&&!problemTargets.includes(layerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(layerTarget);}
+const recoilTarget=problems.find(p=>p.id==='ATM-015');
+if(scope?.problems?.includes('ATM-015')&&recoilTarget&&!problemTargets.includes(recoilTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(recoilTarget);}
+const decayTarget=problems.find(p=>p.id==='ATM-011');
+if(scope?.problems?.includes('ATM-011')&&decayTarget&&!problemTargets.includes(decayTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(decayTarget);}
+const mixtureTarget=problems.find(p=>p.id==='THM-006');
+if(scope?.problems?.includes('THM-006')&&mixtureTarget&&!problemTargets.includes(mixtureTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mixtureTarget);}
+const gasSpringTarget=problems.find(p=>p.id==='THM-008');
+if(scope?.problems?.includes('THM-008')&&gasSpringTarget&&!problemTargets.includes(gasSpringTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(gasSpringTarget);}
+const betaTarget=problems.find(p=>p.id==='ATM-013');
+if(scope?.problems?.includes('ATM-013')&&betaTarget&&!problemTargets.includes(betaTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(betaTarget);}
+const photoChargeTarget=problems.find(p=>p.id==='ATM-014');
+if(scope?.problems?.includes('ATM-014')&&photoChargeTarget&&!problemTargets.includes(photoChargeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(photoChargeTarget);}
+const membraneTarget=problems.find(p=>p.id==='THM-010');
+if(scope?.problems?.includes('THM-010')&&membraneTarget&&!problemTargets.includes(membraneTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(membraneTarget);}
+const closedPipeTarget=problems.find(p=>p.id==='WAV-007');
+if(scope?.problems?.includes('WAV-007')&&closedPipeTarget&&!problemTargets.includes(closedPipeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(closedPipeTarget);}
+const loadTarget=problems.find(p=>p.id==='EM-016');
+if(scope?.problems?.includes('EM-016')&&loadTarget&&!problemTargets.includes(loadTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(loadTarget);}
+const passTarget=problems.find(p=>p.id==='WAV-009');
+if(scope?.problems?.includes('WAV-009')&&passTarget&&!problemTargets.includes(passTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(passTarget);}
+const mutualTarget=problems.find(p=>p.id==='EM-019');
+if(scope?.problems?.includes('EM-019')&&mutualTarget&&!problemTargets.includes(mutualTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mutualTarget);}
+const wireTarget=problems.find(p=>p.id==='EM-017');
+if(scope?.problems?.includes('EM-017')&&wireTarget&&!problemTargets.includes(wireTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(wireTarget);}
+const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
+if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
+const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
+async function ready(page){
+  await page.evaluate(async()=>{await window.MathJax.startup.promise;await document.fonts.ready;});
+  await expect(page.locator('mjx-merror')).toHaveCount(0);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),await page.evaluate(()=>JSON.stringify([...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>[e.tagName,e.className?.baseVal??e.className,e.getBoundingClientRect().right,e.closest('mjx-container')?.getAttribute('aria-label')??e.textContent?.slice(0,150),location.pathname])))).toBe(true);
+}
+const dielectricTarget=problems.find(p=>p.id==='EM-015');
+if(scope?.problems?.includes('EM-015')&&dielectricTarget&&!problemTargets.includes(dielectricTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(dielectricTarget);}
+const hotAirTarget=problems.find(p=>p.id==='THM-013');
+if(scope?.problems?.includes('THM-013')&&hotAirTarget&&!problemTargets.includes(hotAirTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(hotAirTarget);}
+const transmissionTarget=problems.find(p=>p.id==='EM-020');
+if(scope?.problems?.includes('EM-020')&&transmissionTarget&&!problemTargets.includes(transmissionTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(transmissionTarget);}
+const waterWaveTarget=problems.find(p=>p.id==='WAV-008');
+if(scope?.problems?.includes('WAV-008')&&waterWaveTarget&&!problemTargets.includes(waterWaveTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(waterWaveTarget);}
+const calorimetryTarget=problems.find(p=>p.id==='MIX-001');
+if(scope?.problems?.includes('MIX-001')&&calorimetryTarget&&!problemTargets.includes(calorimetryTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(calorimetryTarget);}
+if(scope?.problems?.includes('MIX-002')&&receiverTarget&&!problemTargets.includes(receiverTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(receiverTarget);}
+const floatingTarget=problems.find(p=>p.id==='EM-021');
+if(scope?.problems?.includes('EM-021')&&floatingTarget&&!problemTargets.includes(floatingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(floatingTarget);}
+const slabTarget=problems.find(p=>p.id==='EM-022');
+if(scope?.problems?.includes('EM-022')&&slabTarget&&!problemTargets.includes(slabTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slabTarget);}
+const crossedTarget=problems.find(p=>p.id==='WAV-010');
+if(scope?.problems?.includes('WAV-010')&&crossedTarget&&!problemTargets.includes(crossedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(crossedTarget);}
+const pulseTarget=problems.find(p=>p.id==='WAV-012');
+if(scope?.problems?.includes('WAV-012')&&pulseTarget&&!problemTargets.includes(pulseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pulseTarget);}
+const windTarget=problems.find(p=>p.id==='WAV-013');
+if(scope?.problems?.includes('WAV-013')&&windTarget&&!problemTargets.includes(windTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(windTarget);}
+const circularWaveTarget=problems.find(p=>p.id==='WAV-011');
+if(scope?.problems?.includes('WAV-011')&&circularWaveTarget&&!problemTargets.includes(circularWaveTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(circularWaveTarget);}
+const pulleyTarget=problems.find(p=>p.id==='MEC-101');
+if(scope?.problems?.includes('MEC-101')&&pulleyTarget&&!problemTargets.includes(pulleyTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pulleyTarget);}
+// Prefer the newly added temperature-volume cycle when it is affected.
+const vtCycleTarget=problems.find(p=>p.id==='THM-015');
+if(scope?.problems?.includes('THM-015')&&vtCycleTarget&&!problemTargets.includes(vtCycleTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vtCycleTarget);}
+const coincidenceTarget=problems.find(p=>p.id==='SHM-104');
+if(scope?.problems?.includes('SHM-104')&&coincidenceTarget&&!problemTargets.includes(coincidenceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(coincidenceTarget);}
+const powerTarget=problems.find(p=>p.id==='EM-024');
+if(scope?.problems?.includes('EM-024')&&powerTarget&&!problemTargets.includes(powerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(powerTarget);}
+const bridgeTarget=problems.find(p=>p.id==='EM-025');
+if(scope?.problems?.includes('EM-025')&&bridgeTarget&&!problemTargets.includes(bridgeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bridgeTarget);}
+const lossTarget=problems.find(p=>p.id==='MIX-104');
+if(scope?.problems?.includes('MIX-104')&&lossTarget&&!problemTargets.includes(lossTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(lossTarget);}
+const rodTarget=problems.find(p=>p.id==='EM-008');
+if(scope?.problems?.includes('EM-008')&&rodTarget&&!problemTargets.includes(rodTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rodTarget);}
+const cascadeTarget=problems.find(p=>p.id==='ATM-007');
+if(scope?.problems?.includes('ATM-007')&&cascadeTarget&&!problemTargets.includes(cascadeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cascadeTarget);}
+const iceTarget=problems.find(p=>p.id==='THM-005');
+if(scope?.problems?.includes('THM-005')&&iceTarget&&!problemTargets.includes(iceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(iceTarget);}
+const braggTarget=problems.find(p=>p.id==='ATM-008');
+if(scope?.problems?.includes('ATM-008')&&braggTarget&&!problemTargets.includes(braggTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(braggTarget);}
+const modeTarget=problems.find(p=>p.id==='WAV-006');
+if(scope?.problems?.includes('WAV-006')&&modeTarget&&!problemTargets.includes(modeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(modeTarget);}
+const photonRecoilTarget=problems.find(p=>p.id==='ATM-016');
+if(scope?.problems?.includes('ATM-016')&&photonRecoilTarget&&!problemTargets.includes(photonRecoilTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(photonRecoilTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const bankedTarget=problems.find(p=>p.id==='MEC-008');
 if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
@@ -1464,6 +1574,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     }
     if(p.id==='EM-001')await checkResistorContacts(page,info,ready);
     if(p.id==='MEC-001')await checkImmersedCart(page,info,ready);
+    if(p.id==='MEC-118'){
+      const player=page.locator('[data-animation-kind="eccentric-disk"]'),ratio=player.locator('[data-eccentric-ratio]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await ratio.selectOption('0.5');await slider.fill('0');await expect(out).toContainText('安定姿勢 0.524 rad');
+        await slider.fill('2');await expect(out).toContainText('φ = 2.000 rad');await ratio.selectOption('0.2');await expect(out).toContainText('安定姿勢なし');
+        await expect(player.locator('[data-eccentric-disk] svg')).toBeVisible();await expect(player.locator('[data-eccentric-energy] svg')).toBeVisible();
+      }
+      await ratio.selectOption('0.5');await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await player.locator('[data-reset]').click();await page.emulateMedia({media:'print'});await expect(play).toBeHidden();await expect(player.locator('[data-eccentric-disk] svg')).toBeVisible();await expect(player.locator('[data-eccentric-energy] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='MEC-006'){
       const player=page.locator('[data-animation-kind="disk-balance"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
