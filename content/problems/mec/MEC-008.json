@@ -1,0 +1,170 @@
+{
+  "id": "MEC-008",
+  "title": "謎の物体を倒さないように運び続けるおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "円運動",
+    "剛体",
+    "力のつり合い",
+    "摩擦",
+    "拘束条件",
+    "グラフ",
+    "数値計算",
+    "場合分け"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 45,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-FRICTION-01",
+    "MEC-MOMENT-01",
+    "MEC-CIRCULAR-01",
+    "MEC-INERTIAL-01"
+  ],
+  "prerequisites": [
+    "等速円運動と遠心力",
+    "剛体の力とモーメントのつり合い",
+    "静止摩擦力",
+    "円周の長さと三角比"
+  ],
+  "assumptions": [
+    "剛体の寸法は軌道半径に比べ十分小さい。回転する座標系で重心に働く遠心力を用い、振動・変形・回転の過渡は無視する。",
+    "二つの支持点は押す力だけを面から受け、面から引かれることはない。面内方向の力の作用線は支持面上にある。",
+    "重力加速度の大きさを g とする。"
+  ],
+  "problem": "<p>あるおじさんは、図1のように二つの支持点を持つ剛体を、一定の速さ \\(v\\) で円軌道に沿って運んでいる。円軌道の半径を \\(R\\)、剛体の質量を \\(m\\) とする。軌道とともに回る断面で、円の中心に近い支持点を A、遠い支持点を B とする。二点の間隔は \\(2b\\) であり、重心 G はその中点から支持面に垂直に高さ \\(h\\) の位置にある。</p><p>まず支持面は水平である。A、B に働く垂直抗力の大きさをそれぞれ \\(N_A,N_B\\) とする。面内の横方向には、支持点の高さに作用するガイドの力が働く。剛体は支持面に対して静止しているものとし、円の中心から遠ざかる向きを外向きとする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 230\" role=\"img\" aria-label=\"曲線上の運搬装置の上面図と水平・傾斜支持面の断面図。Oは円の中心、Aは内側、Bは外側。重心Gの高さhと支持点間隔2b。\"><g font-size=\"15\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><path d=\"M48 145Q80 39 184 27M75 155Q108 70 194 55\" stroke=\"#94a3b8\" stroke-width=\"2\" fill=\"none\" /><path d=\"M61 150L175 41\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 3\"/><circle cx=\"61\" cy=\"150\" r=\"3\" fill=\"#334155\"/><text x=\"41\" y=\"172\" >O</text><text x=\"108\" y=\"85\" >R</text><g transform=\"translate(175 41) rotate(60)\"><rect x=\"-19\" y=\"-13\" width=\"38\" height=\"26\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/></g><text x=\"30\" y=\"20\" >上面図</text><path d=\"M187 54L212 88M210.48348044677758 79.18523009689454L212 88L204.03827234558216 83.92435370071468\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><text x=\"213\" y=\"96\" >v</text><text x=\"265\" y=\"20\" >断面図（水平）</text><path d=\"M240 143H426\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><rect x=\"278\" y=\"57\" width=\"110\" height=\"56\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M291 113V143M375 113V143\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><circle cx=\"333\" cy=\"87\" r=\"3\" fill=\"#334155\"/><text x=\"344\" y=\"82\" >G</text><text x=\"282\" y=\"159\" >A</text><text x=\"369\" y=\"159\" >B</text><path d=\"M291 166V176M375 166V176M291 171H375\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" /><text x=\"333\" y=\"189\" text-anchor=\"middle\">2b</text><path d=\"M404 87V143M399 87H409M399 143H409\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" /><text x=\"411\" y=\"120\" >h</text><text x=\"30\" y=\"207\" >A：内側、B：外側</text><text x=\"265\" y=\"207\" >外向きは右</text></g></svg>",
+    "caption": "図1　円軌道の上面図と水平面の断面。断面では二つの脚が支持面に接する。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>円軌道とともに回る座標系で、剛体に働く遠心力の大きさを求めよ。力と支持点の中点まわりのモーメントのつり合いから \\(N_A,N_B\\) を求めよ。両方の支持点が接触を保つ速さの範囲を示せ。横軸を \\(v^2\\)、縦軸を垂直抗力として二つのグラフを描き、接触の限界を示せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>ガイドを取り除き、面との静止摩擦だけで横方向の力を支える別の装置を考える。A、B の静止摩擦係数はともに \\(\\mu\\) とする。滑り出す条件と支持点が浮き始める条件を比較せよ。</p><p>\\(m=100\\,\\mathrm{kg},\\, b=0.60\\,\\mathrm m,\\, h=1.20\\,\\mathrm m,\\, R=100\\,\\mathrm m,\\,g=10\\,\\mathrm{m/s^2}\\) とする。\\(v=20\\,\\mathrm{m/s}\\) における二つの垂直抗力を求めよ。また、静止状態から速さを徐々に増すとき、\\(\\mu=0.60\\) と \\(\\mu=0.30\\) の各場合について最初に生じる限界の速さと現象を求めよ。必要なら \\(\\sqrt 2=1.41,\\sqrt 3=1.73,\\sqrt 5=2.24\\) を用いよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>おじさんは図2のように外側の支持点 B が高くなるよう、支持面を水平から角 \\(\\theta\\) だけ傾けた。\\(0\\leq\\theta<90^\\circ\\) とする。剛体の重心と支持点の位置関係は面に対して変わらない。遠心加速度の大きさを \\(a=v^2/R\\) とし、重力と遠心力の合力を支持面に沿う外向きの成分と面に押し付ける成分に分解せよ。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 250\" role=\"img\" aria-label=\"外側が高い支持面、重心Gは支持点の中点から面に垂直な方向に高さh。\"><g font-size=\"15\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><g transform=\"translate(220 164) rotate(-18)\"><path d=\"M-150 0H150\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><rect x=\"-72\" y=\"-108\" width=\"144\" height=\"68\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M-52 -40V0M52 -40V0\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><circle cx=\"0\" cy=\"-72\" r=\"4\" fill=\"#334155\"/><text x=\"10\" y=\"-77\" >G</text><text x=\"-60\" y=\"19\" >A</text><text x=\"46\" y=\"19\" >B</text><path d=\"M-52 29V39M52 29V39M-52 34H52\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" /><text x=\"0\" y=\"53\" text-anchor=\"middle\">2b</text><path d=\"M92 -72V0M87 -72H97M87 0H97\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" /><text x=\"102\" y=\"-34\" >h</text></g><path d=\"M220 164H365\" stroke=\"#94a3b8\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 3\"/><path d=\"M263 164A43 43 0 0 0 261 151\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" /><text x=\"273\" y=\"153\" >θ</text><text x=\"18\" y=\"25\" >外側を高くする</text><path d=\"M300 26L362 26M354 22L362 26L354 30\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><text x=\"365\" y=\"31\" >外側</text></g></svg><figcaption>図2　傾いた支持面。間隔と重心高さは面を基準に測る。</figcaption></figure><p>二つの垂直抗力を \\(m,a,g,b,h,\\theta\\) で表せ。両支持点に正の抗力が働く条件、ガイドがなく静止摩擦だけで支える場合の摩擦の条件、二つの抗力が等しくなる速さをそれぞれ求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>小問(2)の数値を用い、\\(\\tan\\theta=1/5\\)、\\(\\mu=0.60\\) とする。\\(v=20\\,\\mathrm{m/s}\\) での二つの垂直抗力と、等荷重になる速さを求めよ。速さをゼロから増していったとき、滑りと浮き上がりのうちどちらが先に生じるか、その限界速度も求めよ。</p><p>また、傾斜を十分大きくした場合には、速さが小さくても支持点 B が浮き始め得る理由を説明せよ。必要なら \\(\\sqrt{26}=5.10,\\sqrt7=2.65,\\sqrt{10}=3.16\\) を用いよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>次におじさんは、別の装置として同じ軸に固定した二つの回転体を用意した。支持面は水平で、各接触点は半径 \\(R-b,R+b\\) の円軌道上を進む。軸が円軌道の半径方向を向いたまま回転するものとする。両回転体が半径 \\(r_0\\) の円柱である場合、同時に滑らずに転がることができない理由を述べよ（\\(b>0\\)）。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 230\" role=\"img\" aria-label=\"二つの回転体は共通軸で結ばれ、接触軌道の半径は内側R−b、外側R+b。基準線からの軸の横変位y。\"><g font-size=\"15\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"15\" y=\"22\" >上面図</text><path d=\"M30 198Q68 40 200 31M64 208Q104 73 211 64\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" /><path d=\"M47 203Q86 56 206 48\" stroke=\"#94a3b8\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"5 4\"/><path d=\"M47 203L141 82\" stroke=\"#94a3b8\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 4\"/><text x=\"67\" y=\"137\" >R</text><g transform=\"translate(140 83) rotate(35)\"><path d=\"M-25 0H25\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><rect x=\"-30\" y=\"-13\" width=\"10\" height=\"26\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"20\" y=\"-13\" width=\"10\" height=\"26\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/></g><text x=\"22\" y=\"221\" >内側の軌道</text><text x=\"128\" y=\"29\" >外側の軌道</text><text x=\"248\" y=\"22\" >断面の模式図</text><path d=\"M245 165H415\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" /><path d=\"M256 92H400\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><path d=\"M263 44L288 50V158L263 165Z M369 48L394 42V165L369 159Z\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M263 92V165M394 92V165\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"3 3\"/><text x=\"250\" y=\"184\" >内側</text><text x=\"368\" y=\"184\" >外側</text><path d=\"M328 60V137\" stroke=\"#94a3b8\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 3\"/><path d=\"M328 125L356 125M348 121L356 125L348 129\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><text x=\"348\" y=\"117\" >y</text><text x=\"244\" y=\"211\" >共通軸・同じ角速度</text></g></svg><figcaption>図3　同軸回転体の模式図。軌道の間隔は一定で、軸の横変位によって接触位置が変わる。</figcaption></figure><p>二つを外側ほど半径が小さくなる円錐台状の回転体に交換した。軌道中心線に対する軸の外向き変位を \\(y\\) とすると、外側と内側の接触点での回転半径は、それぞれ \\(r_B=r_0+\\gamma y,\\;r_A=r_0-\\gamma y\\) である。ここで \\(\\gamma>0\\) は形状を表す無次元定数とする。両回転体が滑らず転がるための \\(y\\) を求めよ。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>\\(r_0=0.40\\,\\mathrm m,\\, b=0.60\\,\\mathrm m,\\,\\gamma=0.050,\\,R=100\\,\\mathrm m\\) とする。必要な軸の横変位と二つの回転半径を求めよ。軸の横変位は \\(|y|\\leq0.060\\,\\mathrm m\\) の範囲に限られるとき、両方が滑らず転がることのできる軌道半径の最小値を求めよ。接触半径が正であることも確かめよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>円運動の加速度の大きさは \\(v^2/R\\) です。剛体とともに回る座標系では重心に外向きの遠心力 \\(ma\\) を加えれば静止状態として扱えます。</p>\\[a=\\frac{v^2}{R}\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 230\" role=\"img\" aria-label=\"水平面の自由物体図。Gに重力mgと外向きの遠心力ma、AとBに法線方向の抗力、支持面の中点に内向きの合成拘束力。\"><g font-size=\"15\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><path d=\"M66 170H374\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" /><rect x=\"140\" y=\"77\" width=\"160\" height=\"45\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M155 122V170M285 122V170\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><circle cx=\"220\" cy=\"99\" r=\"4\" fill=\"#334155\"/><path d=\"M220 99L220 153M224 145L220 153L216 145\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\" /><path d=\"M220 99L311 99M303 95L311 99L303 103\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\" /><path d=\"M155 170L155 102M151 110L155 102L159 110\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\" /><path d=\"M285 170L285 88M281 96L285 88L289 96\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\" /><path d=\"M220 170L155 170M163 174L155 170L163 166\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\" /><text x=\"227\" y=\"149\" >mg</text><text x=\"315\" y=\"101\" >ma</text><text x=\"120\" y=\"100\" >Nₐ</text><text x=\"290\" y=\"78\" >Nᵦ</text><text x=\"182\" y=\"190\" >F</text><text x=\"150\" y=\"188\" >A</text><text x=\"282\" y=\"188\" >B</text><text x=\"225\" y=\"90\" >G</text><path d=\"M155 204H285M155 199V209M285 199V209\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" /><text x=\"220\" y=\"225\" text-anchor=\"middle\">2b</text></g></svg><figcaption>図4　水平面での自由物体図。ガイドによる合成拘束力 F は面の高さで作用する。</figcaption></figure><p>鉛直方向では重力を二つの垂直抗力が支えます。水平方向ではガイドの力が遠心力を打ち消します。</p>\\[N_A+N_B=mg,\\qquad F=ma\\]<p>支持点の中点を基準に、反時計回りを正にしてモーメントを考えます。A、B の抗力の腕の長さはともに \\(b\\)、遠心力の腕は \\(h\\) です。重力の作用線は中点を通り、ガイドの力の作用線は支持面にあるため、どちらも中点まわりのモーメントはゼロです。</p>\\[bN_B-bN_A-hma=0\\]\\[N_B-N_A=\\frac{hma}{b}\\]<p>和と差の二式を加減すると</p>\\[\\begin{aligned}N_A&=\\frac{m}{2}\\left(g-\\frac{h}{b}\\frac{v^2}{R}\\right),\\\\N_B&=\\frac{m}{2}\\left(g+\\frac{h}{b}\\frac{v^2}{R}\\right).\\end{aligned}\\]<p>速度が増すと外側 B の抗力が増え、内側 A の抗力が減ります。\\(N_A=0\\) となる境界は</p>\\[v^2=\\frac{gRb}{h}\\]<p>したがって両点に正の抗力が働く範囲は \\(0\\leq v\\lt\\sqrt{gRb/h}\\) です。等号では A の抗力がゼロになる接触の限界です。これを越えたときに負の抗力を仮定してはなりません。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 240\" role=\"img\" aria-label=\"横軸vの二乗、縦軸垂直抗力。Aはmg/2から0へ、Bはmg/2からmgへ直線的に変化。Aがゼロになるところで接触の限界。\"><g font-size=\"15\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><path d=\"M70 25V183H395\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><path d=\"M70 44H350M70 113H350M350 44V183\" stroke=\"#94a3b8\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 4\"/><path d=\"M70 113L350 183\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\" /><path d=\"M70 113L350 44\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\" /><text x=\"65\" y=\"48\" text-anchor=\"end\">mg</text><text x=\"65\" y=\"118\" text-anchor=\"end\">mg/2</text><text x=\"64\" y=\"199\" text-anchor=\"end\">0</text><text x=\"350\" y=\"202\" text-anchor=\"middle\">gRb/h</text><text x=\"389\" y=\"202\" >v²</text><text x=\"12\" y=\"19\" >N</text><text x=\"255\" y=\"71\" >Nᵦ</text><text x=\"255\" y=\"167\" >Nₐ</text><circle cx=\"350\" cy=\"183\" r=\"4\" fill=\"#195f99\"/><circle cx=\"350\" cy=\"44\" r=\"4\" fill=\"#a64b21\"/><text x=\"290\" y=\"224\" >接触の限界</text></g></svg><figcaption>図5　水平面での抗力と速度の二乗。直線を接触限界より先へ延長した部分は接触状態を表さない。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<p>ガイドがなくても鉛直方向とモーメントの式は同じです。摩擦力の合計として必要な大きさは \\(ma\\) で、二点に分配できる最大値は \\(\\mu N_A+\\mu N_B=\\mu mg\\) です。したがって、両点が接触している範囲で</p>\\[ma\\leq\\mu mg\\quad\\Longleftrightarrow\\quad v^2\\leq\\mu gR\\]<p>滑りの限界は \\(v_s=\\sqrt{\\mu gR}\\)、A が浮く限界は \\(v_t=\\sqrt{gRb/h}\\) です。比較すべきなのは \\(\\mu\\) と \\(b/h\\) であり、質量は関係ありません。</p><p>与えられた速さでは \\(a=20^2/100=4.0\\,\\mathrm{m/s^2}\\)、\\(h/b=2.0\\) です。</p>\\[\\begin{aligned}N_A&=50(10-2\\times4)=100\\,\\mathrm N,\\\\N_B&=50(10+2\\times4)=900\\,\\mathrm N.\\end{aligned}\\]<p>浮き上がりの限界は</p>\\[v_t=\\sqrt{10\\times100\\times0.5}=\\sqrt{500}=22.4\\,\\mathrm{m/s}\\]<p>\\(\\mu=0.60\\) なら \\(v_s=\\sqrt{600}=10\\sqrt2\\sqrt3\\approx24.5\\,\\mathrm{m/s}\\) なので、先に A が浮き始めます。\\(\\mu=0.30\\) なら \\(v_s=\\sqrt{300}=17.3\\,\\mathrm{m/s}\\) なので、先に滑り始めます。後者では \\(20\\,\\mathrm{m/s}\\) の静止接触状態は実現しません。先に求めた抗力はガイドで支える水平モデルの値です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>支持面と平行で外側へ向かう方向を正、面から離れる法線方向を正にします。遠心力 \\(ma\\) の面方向成分は \\(ma\\cos\\theta\\)、重力の面方向成分は \\(-mg\\sin\\theta\\) です。法線方向では両方とも面に向かうので、押付けの加速度を正として</p>\\[\\begin{aligned}a_t&=a\\cos\\theta-g\\sin\\theta,\\\\a_n&=g\\cos\\theta+a\\sin\\theta.\\end{aligned}\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 235\" role=\"img\" aria-label=\"傾斜面の自由物体図。面方向と面法線方向の成分に分解する。面上のA、Bに法線方向の抗力、面方向の拘束力、Gには下向き重力と右向き遠心力。\"><g font-size=\"15\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><g transform=\"translate(220 169) rotate(-18)\"><path d=\"M-145 0H145\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" /><rect x=\"-72\" y=\"-108\" width=\"144\" height=\"58\" rx=\"2\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><path d=\"M-55 -50V0M55 -50V0\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><path d=\"M-55 0L-55 -82M-59 -74L-55 -82L-51 -74\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\" /><path d=\"M55 0L55 -98M51 -90L55 -98L59 -90\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\" /><path d=\"M0 0L-47 0M-39 4L-47 0L-39 -4\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\" /><text x=\"-88\" y=\"-86\" >Nₐ</text><text x=\"65\" y=\"-90\" >Nᵦ</text><text x=\"-36\" y=\"21\" >F（符号付き）</text><text x=\"-65\" y=\"18\" >A</text><text x=\"53\" y=\"18\" >B</text></g><circle cx=\"198\" cy=\"101\" r=\"4\" fill=\"#334155\"/><path d=\"M198 101L198 165M202 157L198 165L194 157\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\" /><path d=\"M198 101L299 101M291 97L299 101L291 105\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\" /><text x=\"205\" y=\"151\" >mg</text><text x=\"304\" y=\"103\" >ma</text><text x=\"181\" y=\"93\" >G</text><path d=\"M220 169H365\" stroke=\"#94a3b8\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 3\"/><path d=\"M263 169A43 43 0 0 0 261 156\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\" /><text x=\"273\" y=\"160\" >θ</text><path d=\"M55 48L108 31M99.16056725030695 29.634559168746605L108 31L101.60398768518145 37.2522817010024\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><path d=\"M55 48L38 -5M36.634559168746605 3.839432749693051L38 -5L44.2522817010024 1.396012314818549\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\" /><text x=\"112\" y=\"32\" >面に沿う正方向</text><text x=\"12\" y=\"17\" >法線の正方向</text></g></svg><figcaption>図6　傾いた支持面での自由物体図。図の拘束力は外向き成分が正の場合を描いている。負の場合は逆向き。</figcaption></figure><p>法線方向のつり合いから \\(N_A+N_B=ma_n\\) です。面に沿う合力 \\(ma_t\\) は重心に作用するため、腕は高さ \\(h\\) です。中点まわりのモーメントのつり合いから</p>\\[b(N_B-N_A)=hma_t.\\]<p>二式を加減して</p>\\[\\begin{aligned}N_A&=\\frac m2(a_n-\\frac hb a_t),\\\\N_B&=\\frac m2(a_n+\\frac hb a_t).\\end{aligned}\\]<p>\\(a_n>0\\) なので両抗力が正である条件は</p>\\[|a_t|\\lt\\frac bh a_n.\\]<p>等号で一方の抗力がゼロです。摩擦だけで支える場合、面方向に必要な摩擦は \\(|ma_t|\\)、最大は \\(\\mu ma_n\\) なので</p>\\[|a_t|\\leq\\mu a_n.\\]<p>二つの抗力が等しいのは \\(a_t=0\\) のときです。\\(\\cos\\theta>0\\) より \\(a=g\\tan\\theta\\) ですから</p>\\[v_{\\mathrm{eq}}=\\sqrt{gR\\tan\\theta}.\\]<p>\\(\\theta=0\\) を代入すると小問(1)の結果に戻ります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(\\tan\\theta=1/5\\) から \\(\\sin\\theta=1/\\sqrt{26}\\)、\\(\\cos\\theta=5/\\sqrt{26}\\) です。\\(v=20\\,\\mathrm{m/s}\\) では \\(a=4.0\\,\\mathrm{m/s^2}\\) なので</p>\\[\\begin{aligned}a_t&=(20-10)/\\sqrt{26},\\\\a_n&=(50+4)/\\sqrt{26}.\\end{aligned}\\]<p>小問(3)の式に代入すると</p>\\[\\begin{aligned}N_A&=\\frac{1700}{\\sqrt{26}}\\approx333\\,\\mathrm N,\\\\N_B&=\\frac{3700}{\\sqrt{26}}\\approx725\\,\\mathrm N.\\end{aligned}\\]<p>等荷重の速さは \\(v_{\\mathrm{eq}}=\\sqrt{200}=14.1\\,\\mathrm{m/s}\\) です。速さの上昇に伴う条件を調べるため \\(u=a/g\\) とおきます。</p>\\[\\frac{a_t}{a_n}=\\frac{5u-1}{5+u}.\\]<p>この比は \\(u=0\\) で \\(-1/5\\) です。\\(u\\) が大きくなると \\(5-26/(5+u)\\) は増加するため、低速側の限界はありません。浮き上がりには比が \\(b/h=1/2\\) に達すればよく、摩擦には比が \\(\\mu=3/5\\) に達する必要があります。</p>\\[\\begin{aligned}5u-1&=(5+u)/2\\\\9u&=7,\\quad u_t=7/9,\\\\5u-1&=3(5+u)/5\\\\22u&=20,\\quad u_s=10/11.\\end{aligned}\\]<p>\\(7/9\\lt10/11\\) なので、先に A が浮き始めます。その速さは</p>\\[v_t=\\sqrt{1000\\times7/9}\\approx27.9\\,\\mathrm{m/s}.\\]<p>傾斜が大きく、\\(v=0\\) で \\(\\tan\\theta>b/h\\) となる場合を考えます。\\(a_t=-g\\sin\\theta\\) なので、重力の面方向成分は内向きです。\\(N_B\\) を求める式に代入すると \\(N_B\\lt0\\) となってしまい、両点接触の仮定が成立しません。つまり外側 B が浮き始め得ます。ただしガイドがない場合は摩擦限界も別に比較しなければなりません。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>軸の向きが円軌道の半径方向を保ったまま、軌道中心のまわりを角 \\(\\phi\\) だけ進むとします。内側と外側が進む距離は</p>\\[s_A=(R-b)\\phi,\\quad s_B=(R+b)\\phi.\\]<p>一方、二つの回転体は同じ軸なので、軸自身の回転角を \\(\\psi\\) とすると滑らずに転がる距離は \\(r_A\\psi,r_B\\psi\\) です。円柱では半径が等しく、距離も等しくなります。\\(b>0\\) のとき軌道の距離は異なるので、両方を同時に満たせません。</p><p>半径の異なる回転体では、滑らないための二式を割ると</p>\\[\\frac{r_B}{r_A}=\\frac{R+b}{R-b}.\\]<p>形状から与えられた半径を代入します。</p>\\[\\frac{r_0+\\gamma y}{r_0-\\gamma y}=\\frac{R+b}{R-b}\\]\\[\\begin{aligned}(r_0+\\gamma y)(R-b)&=(r_0-\\gamma y)(R+b),\\\\2\\gamma Ry&=2r_0b.\\end{aligned}\\]\\[y=\\frac{r_0b}{\\gamma R}.\\]<p>\\(R>b\\) かつ \\(r_A>0\\) の幾何学モデルで、正の \\(y\\) によって外側の半径を大きくできます。曲線が急で \\(R\\) が小さくなるほど必要な変位が大きくなります。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>一般式に数値を代入すると</p>\\[y=\\frac{0.40\\times0.60}{0.050\\times100}=0.048\\,\\mathrm m.\\]<p>このとき \\(\\gamma y=0.0024\\,\\mathrm m\\) なので</p>\\[\\begin{aligned}r_B&=0.4024\\,\\mathrm m,\\\\r_A&=0.3976\\,\\mathrm m.\\end{aligned}\\]<p>どちらも正であり、横変位も許容範囲です。軌道半径を小さくしていくと、必要変位が \\(y_{\\max}=0.060\\,\\mathrm m\\) に達するところが限界です。</p>\\[\\frac{r_0b}{\\gamma R}\\leq y_{\\max}\\]\\[R\\geq\\frac{r_0b}{\\gamma y_{\\max}}\\]\\[\\boxed{R_{\\min}=80\\,\\mathrm m}\\]<p>この限界で \\(r_A=0.397\\,\\mathrm m\\)、\\(r_B=0.403\\,\\mathrm m\\) で、ともに正です。これは純粋転がりの幾何条件であり、転倒・滑り・実際の走行安全性の限界速度ではありません。</p>"
+    }
+  ],
+  "numericalResult": "水平：\\(N_A=100\\,\\mathrm N,N_B=900\\,\\mathrm N\\)、浮き上がり \\(22.4\\,\\mathrm{m/s}\\)、\\(\\mu=0.30\\) なら滑り \\(17.3\\,\\mathrm{m/s}\\)。傾斜：\\(N_A=333\\,\\mathrm N,N_B=725\\,\\mathrm N\\)、等荷重 \\(14.1\\,\\mathrm{m/s}\\)、浮き上がり \\(27.9\\,\\mathrm{m/s}\\)。横変位 \\(0.048\\,\\mathrm m\\)、最小半径 \\(80\\,\\mathrm m\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      2,
+      4,
+      6
+    ],
+    "graph": [
+      1
+    ],
+    "qualitative": [
+      4,
+      5
+    ]
+  },
+  "animation": {
+    "kind": "banked-support",
+    "afterQuestion": 6,
+    "params": {
+      "m": 100,
+      "b": 0.6,
+      "h": 1.2,
+      "g": 10,
+      "R": 100,
+      "mu": 0.6,
+      "slopes": [
+        0,
+        0.2,
+        0.6
+      ],
+      "maxSpeed": 30,
+      "r0": 0.4,
+      "gamma": 0.05,
+      "yMax": 0.06,
+      "minRadius": 60,
+      "maxRadius": 200,
+      "duration": 5
+    },
+    "caption": "図7　条件を連続的に変える準静的な比較。二支持点の抗力または同軸回転体の必要変位を表示する。限界を越えた後の運動は計算しない。",
+    "learningGoal": "速度と傾斜によって荷重が移ること、曲線半径によって必要な回転半径差が変わることを別々に確認する。"
+  },
+  "lecture": {
+    "title": "荷重の作用線と等価重力",
+    "html": "<p>回転座標系では、物体の運動を表すために慣性力を加えます。ここでは軌道の角速度 \\(\\Omega=v/R\\) が一定であり、剛体は回転座標系に対して静止しています。そのため相対速度に比例するコリオリ力はゼロです。剛体内の遠心加速度の位置差を無視したとき、重力と慣性力を一つの等価な重力にまとめられます。</p>\\[\\boldsymbol g_{\\mathrm{eff}}=a_t\\boldsymbol e_t-a_n\\boldsymbol e_n.\\]<p>\\(\\boldsymbol e_t\\) は面に沿って外向き、\\(\\boldsymbol e_n\\) は面から離れる方向の単位ベクトルです。重心は支持点の中点から \\(h\\boldsymbol e_n\\) の位置にあります。重心を通る等価重力の作用線を延ばすと、面に交わる点までの法線方向の変位は \\(-h\\) です。対応する面方向の変位を \\(x\\) とすると</p>\\[\\frac{x}{h}=\\frac{a_t}{a_n},\\qquad x=h\\frac{a_t}{a_n}.\\]<p>二支持点の間にこの交点があれば、押す力だけで等価重力を支えられます。抗力の合力の作用点を \\(x_N\\) とすると、モーメントから</p>\\[x_N(N_A+N_B)=b(N_B-N_A).\\]<p>小問(3)の和と差を代入すれば \\(x_N=x\\) が得られます。したがって \\(|x|\\lt b\\) が両点接触の条件です。この考え方は三次元では支持点を囲む支持多角形へ一般化できます。合力の作用線がその外に出ると、静的な押付け力だけでは姿勢を保てません。</p><p>実際の走行装置では重心位置・横加速度・曲線半径が時間とともに変わり、ばねや車輪の変形、軌道の不整も関与します。その場合、質点の遠心力と二次元の静的モーメントだけでは転倒後の角運動や安全性を評価できません。輪軸の純粋転がり条件は接触点の運動学に関する別の制約です。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、物体が倒れずに曲線を回り、同じ軸についた二つの回転体が滑らず進む条件を比べていました。</p><p>実際の鉄道では、曲線の外側のレールを高くするカントによって横方向の力や荷重の偏りを減らします。左右の車輪が一つの軸で結ばれていても、踏面の形状と軸の横変位によって左右の転がり半径を変えられます。これは曲線通過を助ける仕組みです。</p><p>ただし輪重減少、横圧による乗り上がり脱線、蛇行動はそれぞれ異なる問題です。鉄道総研では実車の輪重・横圧などを測って走行安全性を評価します。本問の数値から実車の許容速度や安全性は決められません。</p><p>おじさんの物体が何を運んでいたのかは、結局分かりません。</p>"
+  },
+  "sources": [
+    {
+      "title": "鉄道総合技術研究所：鉄道車両の走行安全性評価",
+      "url": "https://www.rtri.or.jp/rd/division/rd41/rd4110/rd41100105.html",
+      "scope": "2026-12-30本文確認。輪重・横圧・転覆・脱線の区別と実測による評価。"
+    },
+    {
+      "title": "日本民営鉄道協会：カント",
+      "url": "https://www.mintetsu.or.jp/knowledge/term/16352.html",
+      "scope": "2026-12-30検索結果の本文抜粋を確認。曲線外側を高くする理由。ページ直接取得は不成功。"
+    },
+    {
+      "title": "名城大学 富岡研究室：鉄道車両の走行と曲線通過のダイナミクス",
+      "url": "https://www1.meijo-u.ac.jp/~tomiokat/%E5%AF%8C%E5%B2%A1%E7%A0%94%E7%A9%B6%E5%AE%A4%E7%B4%B9%E4%BB%8B20250418_p1.pdf",
+      "scope": "2026-12-30抽出本文第2・3節を確認。共通軸、踏面勾配、純粋転がり線、蛇行動との相反性。PDF画像取得は不成功。"
+    }
+  ],
+  "rightsReview": "ユーザー提案に基づく独自設定・問題文・数値・図・解答。技術資料の一般的物理原理のみ参照し、図・本文・実測データを転載しない。個別入試候補の公式原本・個別利用条件の再確認は未実施。",
+  "verification": "全6小問の高校範囲の自己試解、別式・次元・符号・極限・数値検算。個別物理モデルと差分ブラウザ検査を追加。独立した人間・別担当の試解、原典画像と画面目視は未実施。"
+}
