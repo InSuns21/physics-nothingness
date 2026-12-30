@@ -20,7 +20,7 @@ export function cellGraphic(s){
   cells+='<path d="M40 '+y+'H288"/>';
   for(let i=0;i<nx;i++){const x=54+i*w;cells+='<rect x="'+x+'" y="'+(y-7)+'" width="'+(w-5)+'" height="14" rx="2" fill="#d9e8f3"/>';}
  }
- return '<svg viewBox="0 0 380 185" role="img" aria-label="直列 '+s.n+' 個、並列 '+s.m+' 本の模式図。頭尾の端子間に外部抵抗。"><g stroke="#344658" fill="none" stroke-width="1.6"><path d="M40 44V143H143M185 143H288V44M40 44V128M288 44V128"/>'+cells+'<rect x="143" y="133" width="42" height="20" fill="#fff"/></g><g font-size="13" fill="#263746" text-anchor="middle" style="paint-order:stroke;stroke:white;stroke-width:2px"><text x="40" y="24">尾側 −</text><text x="288" y="24">頭側 ＋</text><text x="164" y="147">R</text><text x="164" y="169">直列 '+s.n+' 個・並列 '+s.m+' 本</text></g></svg>';
+ return '<svg viewBox="-16 -16 396 201" role="img" aria-label="直列 '+s.n+' 個、並列 '+s.m+' 本の模式図。頭尾の端子間に外部抵抗。"><g stroke="#344658" fill="none" stroke-width="1.6"><path d="M40 44V143H143M185 143H288V44M40 44V128M288 44V128"/>'+cells+'<rect x="143" y="133" width="42" height="20" fill="#fff"/></g><g font-size="13" fill="#263746" text-anchor="middle" style="paint-order:stroke;stroke:white;stroke-width:2px"><text x="40" y="24">尾側 −</text><text x="288" y="24">頭側 ＋</text><text x="164" y="147">R</text><text x="164" y="169">直列 '+s.n+' 個・並列 '+s.m+' 本</text></g></svg>';
 }
 export function cellGraph(s){
  const X=x=>45+74*x,Y=y=>175-135*y;
