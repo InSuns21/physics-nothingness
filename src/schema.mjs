@@ -6,6 +6,8 @@ export const tags='運動方程式、力のつり合い、摩擦、拘束条件�
 export const difficultyLabels={D1:'基礎',D2:'標準',D3:'難関',D4:'最難関'};
 export const levels={'high-school':'高校標準','guided':'入試誘導','advanced':'発展'};
 export const cardTypes={equation:'公式名・現象 → 式',condition:'式 → 条件',meaning:'式 → 意味',phenomenon:'現象 → 法則',graph:'グラフ → 法則'};
+// Published IDs remain stable when a problem is reclassified; new IDs must match their category.
+const reclassifiedProblemIds = Object.freeze({'ATM-015':'MEC'});
 const formats=['numerical','graph','qualitative'];
 const nonempty=x=>typeof x==='string'&&x.trim().length>0;
 const unique=a=>Array.isArray(a)&&new Set(a).size===a.length;
@@ -24,7 +26,7 @@ export function validate(problems,formulas){
     assert.ok(['normal','extra'].includes(p.track)&&['formal','fixture'].includes(p.status),msg+'track/status');
     assert.ok(Object.hasOwn(categories,p.category)&&Object.hasOwn(difficultyLabels,p.difficulty),msg+'category/difficulty');
     assert.ok(Number.isFinite(p.estimatedMinutes)&&p.estimatedMinutes>0,msg+'time');
-    if(p.track==='normal') {assert.equal(p.mathLevel,'high-school',msg+'normal scope');assert.ok(p.id.startsWith(p.category+'-'),msg+'ID prefix');}
+    if(p.track==='normal') {assert.equal(p.mathLevel,'high-school',msg+'normal scope');assert.ok(Object.hasOwn(reclassifiedProblemIds,p.id) ? p.category===reclassifiedProblemIds[p.id] : p.id.startsWith(p.category+'-'),msg+'ID prefix / reclassified category');}
     for(const k of ['title','problem','rightsReview','verification','numericalResult'])assert.ok(nonempty(p[k]),msg+k);
     assert.ok(isProblemTitle(p.title),msg+'title must end with an action verb + おじさん or おばさん: '+p.title);
     for(const k of ['prerequisites','assumptions'])assert.ok(Array.isArray(p[k])&&p[k].every(nonempty),msg+k);

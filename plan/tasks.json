@@ -2407,7 +2407,7 @@
     "id": "Q-ATM-015",
     "kind": "problem",
     "title": "重さの違う粒子をはじき飛ばして速さを比べるおじさん",
-    "asset": "content/problems/atm/ATM-015.json, docs/audits/Q-ATM-015.md",
+    "asset": "content/problems/mec/ATM-015.json, docs/audits/Q-ATM-015.md, docs/audits/REV-ATM-015-CLASSIFICATION.md",
     "dependencies": [
       "FORM-ATM",
       "FORM-MEC"
