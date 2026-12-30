@@ -209,6 +209,9 @@ const circularWaveTarget=problems.find(p=>p.id==='WAV-011');
 if(scope?.problems?.includes('WAV-011')&&circularWaveTarget&&!problemTargets.includes(circularWaveTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(circularWaveTarget);}
 const pulleyTarget=problems.find(p=>p.id==='MEC-101');
 if(scope?.problems?.includes('MEC-101')&&pulleyTarget&&!problemTargets.includes(pulleyTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pulleyTarget);}
+// Prefer the newly added temperature-volume cycle when it is affected.
+const vtCycleTarget=problems.find(p=>p.id==='THM-015');
+if(scope?.problems?.includes('THM-015')&&vtCycleTarget&&!problemTargets.includes(vtCycleTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vtCycleTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
