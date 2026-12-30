@@ -46,7 +46,8 @@
       "SHM-003",
       "SHM-004",
       "SHM-002",
-      "THM-008"
+      "THM-008",
+      "EM-022"
     ],
     "cards": [
       {
@@ -111,7 +112,8 @@
     "example": "\\(A=0.10\\,\\mathrm m\\)、\\(\\omega=2.0\\,\\mathrm{rad/s}\\) のとき、最初に原点を通過するのは\n\\[\\omega t=\\frac{\\pi}{2}\\]\n\\[t=\\frac{\\pi}{4}\\simeq0.79\\,\\mathrm s\\]\nそのときの速度は\n\\[v=-0.10\\times2.0=-0.20\\,\\mathrm{m/s}\\]\n原点での加速度は\n\\[a=-\\omega^2\\times0=0\\,\\mathrm{m/s^2}\\]\n放した直後は\n\\[a(0)=-0.10\\times2.0^2=-0.40\\,\\mathrm{m/s^2}\\]",
     "misuse": "原点から動き始める場合には、この位置の式をそのまま使えません。速さは速度の絶対値です。",
     "relatedProblemIds": [
-      "SHM-003"
+      "SHM-003",
+      "EM-022"
     ],
     "cards": [
       {
