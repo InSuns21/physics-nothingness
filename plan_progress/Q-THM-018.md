@@ -1,6 +1,8 @@
 # Q-THM-018 — 二つの部屋の弁を交互に開けて圧力を測るおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-osaka-20261230-225606
+着手: 2026-12-30T23:19:00+09:00
 
 依存: FORM-THM, REF-OSAKA-2007-2026
 成果物: content/problems/thm/THM-018.json, docs/audits/Q-THM-018.md, 固有テスト・図・解説アニメーション
