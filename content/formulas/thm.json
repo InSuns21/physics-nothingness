@@ -32,7 +32,9 @@
     "derivation": "両目盛の1目盛は同じ大きさで、原点だけが273.15だけ異なります。差をとると原点の違いが消えます。",
     "example": "20 ℃ から80 ℃ まで加熱すると、\n\\[T_1=293.15\\,\\mathrm K,\\quad T_2=353.15\\,\\mathrm K\\]\n\\[\\Delta T=353.15-293.15=60.00\\,\\mathrm K\\]",
     "misuse": "状態方程式の温度に20をそのまま代入しない。温度差に273.15を加えない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "THM-005"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -84,7 +86,9 @@
     "derivation": "単位質量を1 Kだけ温める熱量が比熱です。質量を掛けると物体全体の熱容量になります。",
     "example": "0.20 kg の水（比熱 4200 J/(kg·K)）を5.0 K温めると、\n\\[Q=0.20\\times4200\\times5.0=4.2\\times10^3\\,\\mathrm J\\]",
     "misuse": "熱容量と比熱を混同しない。相変化の途中に適用しない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "THM-005"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -132,7 +136,9 @@
     "derivation": "単位質量の状態変化に必要な熱量が潜熱なので、変化した質量に比例します。",
     "example": "0 ℃ の氷0.050 kgをすべて融かす。融解熱を \\(3.34\\times10^5\\,\\mathrm{J/kg}\\) とすると、\n\\[Q=0.050\\times3.34\\times10^5=1.67\\times10^4\\,\\mathrm J\\]",
     "misuse": "相変化中に比熱を掛けて熱量を0としない。凝固や凝縮では物体から熱が出ます。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "THM-005"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -190,7 +196,9 @@
     "derivation": "各物体が受け取る熱量を符号付きで足し合わせると、外部から熱が入らないため0になります。",
     "example": "同じ比熱の水0.10 kg（80 ℃）と0.30 kg（20 ℃）を混ぜると、\n\\[0.10(t-80)+0.30(t-20)=0\\]\n\\[t=35\\,^\\circ\\mathrm C\\]\n温度差で表した式なのでセルシウス温度を使っても同じ結果になります。",
     "misuse": "質量・比熱が異なる場合に単純平均しない。容器の熱容量を無条件に無視しない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "THM-005"
+    ],
     "cards": [
       {
         "type": "equation",
