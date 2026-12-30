@@ -1,3 +1,4 @@
+import {pulleyParams} from '../src/physics/movable-pulley.mjs';
 import {circularParams as circularWaveParams} from '../src/physics/circular-wave-interference.mjs';
 import {windParams} from '../src/physics/wind-pulse-transit.mjs';
 import {pulseParams} from '../src/physics/accelerating-pulse-source.mjs';
@@ -125,3 +126,4 @@ for(const p of problems)if(p.animation.kind==='oil-drop')oilParams(p.animation.p
 for(const p of problems)if(p.animation.kind==='transformer-transmission')transmissionParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='floating-plate')floatingParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='circular-wave-interference')circularWaveParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='movable-pulley')pulleyParams(p.animation.params);
