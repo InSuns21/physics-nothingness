@@ -118,6 +118,8 @@ const rodTarget=problems.find(p=>p.id==='EM-008');
 if(scope?.problems?.includes('EM-008')&&rodTarget&&!problemTargets.includes(rodTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rodTarget);}
 const cascadeTarget=problems.find(p=>p.id==='ATM-007');
 if(scope?.problems?.includes('ATM-007')&&cascadeTarget&&!problemTargets.includes(cascadeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cascadeTarget);}
+const iceTarget=problems.find(p=>p.id==='THM-005');
+if(scope?.problems?.includes('THM-005')&&iceTarget&&!problemTargets.includes(iceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(iceTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const bankedTarget=problems.find(p=>p.id==='MEC-008');
 if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
@@ -205,6 +207,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='THM-005'){
+      const player=page.locator('[data-animation-kind="ice-calorimetry"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('平衡温度 = 21.00 ℃');
+        await player.locator('[data-ice-limit]').click();await expect(slider).toHaveValue('62.5');await expect(out).toContainText('平衡温度 = 0.00 ℃');await expect(out).toContainText('残氷 = 0.0 g');
+        await slider.evaluate(el=>{el.value='80';el.dispatchEvent(new Event('input',{bubbles:true}));});await expect(out).toContainText('残氷 = 17.5 g');await expect(out).toContainText('放出熱 = 21.00 kJ');
+        await slider.evaluate(el=>{el.value='25';el.dispatchEvent(new Event('input',{bubbles:true}));});await expect(out).toContainText('平衡温度 = 11.40 ℃');
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+      }
+    }
     if(p.id==='EM-010'){
       const player=page.locator('[data-animation-kind="lc-partition"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]');
       for(const width of [1280,768,390]){
