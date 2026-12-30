@@ -3399,5 +3399,15 @@
       "REV-MEC-118-KATANKOTON"
     ],
     "detail": "利用者指摘。Aでは内部おもりが衝突した後、半回転できず戻る例、Bでは半回転して次の衝突に至る例を滑らかに再生。Bの到達は必要条件だけでは保証されないので追加仮定のある模式例とする。接触、角度、端の入替、停止と再生・スクラブの検査を追加。"
+  },
+  {
+    "id": "REV-BROWSER-ENV",
+    "kind": "infrastructure",
+    "title": "CIのブラウザ実行環境の高速化",
+    "asset": ".github/workflows/site.yml, scripts/prepare-ci-browser.sh, scripts/verify-ci-browser.mjs, tests/, docs/audits/REV-BROWSER-ENV.md",
+    "dependencies": [
+      "REV-E2E-DAILY"
+    ],
+    "detail": "既存ランナーの依存ライブラリを再利用し、必要フォントのみ導入、Chromium headless shellの実起動確認と安全な従来方式フォールバック。CI実測で比較。Bun移行なし。"
   }
 ]
