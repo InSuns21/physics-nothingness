@@ -1,6 +1,8 @@
 # Q-WAV-016 — 間隔の違う細い穴に音を通すおじさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261230-2021-mec115
+着手: 2026-12-30T20:49:28+09:00
 
 依存: FORM-WAV
 成果物: content/problems/wav/WAV-016.json, docs/audits/Q-WAV-016.md, 固有テスト・図
