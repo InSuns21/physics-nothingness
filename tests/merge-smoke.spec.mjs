@@ -123,6 +123,8 @@ if(scope?.problems?.includes('THM-005')&&iceTarget&&!problemTargets.includes(ice
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const bankedTarget=problems.find(p=>p.id==='MEC-008');
 if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
+const comparisonTarget=problems.find(p=>p.id==='THM-007');
+if(scope?.problems?.includes('THM-007')&&comparisonTarget&&!problemTargets.includes(comparisonTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(comparisonTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -207,6 +209,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='THM-007'){
+      const player=page.locator('[data-animation-kind="heat-capacity-comparison"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('A 供給 = 0.00 J');
+        const piston=player.locator('[data-comparison-piston="B"]'),initial=Number(await piston.getAttribute('y'));
+        await player.locator('[data-comparison-ten]').click();await expect(out).toContainText('A 供給 = 39.93 J / B 供給 = 56.55 J');await expect(out).toContainText('B 仕事 = 16.62 J');expect(Number(await piston.getAttribute('y'))).toBeLessThan(initial);
+        await slider.fill('30');await expect(out).toContainText('B 仕事 = 49.86 J');
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+        await player.locator('[data-comparison-ten]').click();await player.screenshot({path:info.outputPath('thm007-'+width+'.png')});
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='THM-005'){
       const player=page.locator('[data-animation-kind="ice-calorimetry"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]');
       for(const width of [1280,768,390]){
