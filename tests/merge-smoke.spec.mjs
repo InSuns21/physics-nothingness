@@ -194,12 +194,13 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
   test.skip(!enabled||!problemTargets.length,'no affected problem');
   await page.setViewportSize({width:390,height:844});
   for(const p of problemTargets){
+    console.log('SMOKE problem '+p.id);
     await page.goto('/problems/'+p.id+'.html');
     await expect(page.locator('main h1')).toHaveText(p.title);
     await expect(page.locator('#setup svg').first()).toBeVisible();
     await expect(page.locator('#solutions')).not.toHaveAttribute('open','');
     await page.locator('[data-open-answers]').click();
-    await expect(page.locator('#solutions')).toHaveAttribute('open','');
+    await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
     if(p.id==='EM-010'){
