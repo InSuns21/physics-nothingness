@@ -25,4 +25,6 @@ AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、pro
 
 ## 実装記録
 
-claim: #482。実装PRは関連PRを参照。監査: docs/audits/Q-SHM-105.md。
+PR: #486（実装）、#482（claim）
+
+監査: docs/audits/Q-SHM-105.md。
