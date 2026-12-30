@@ -52,7 +52,8 @@
       "EM-022",
       "SHM-104",
       "SHM-101",
-      "SHM-102"
+      "SHM-102",
+      "SHM-103"
     ],
     "cards": [
       {
@@ -186,7 +187,8 @@
     "relatedProblemIds": [
       "SHM-003",
       "SHM-002",
-      "SHM-101"
+      "SHM-101",
+      "SHM-103"
     ],
     "cards": [
       {
@@ -316,7 +318,8 @@
     "relatedProblemIds": [
       "MIX-002",
       "SHM-104",
-      "SHM-101"
+      "SHM-101",
+      "SHM-103"
     ],
     "cards": [
       {
