@@ -3410,4 +3410,17 @@
     ],
     "detail": "既存ランナーの依存ライブラリを再利用し、必要フォントのみ導入、Chromium headless shellの実起動確認と安全な従来方式フォールバック。CI実測で比較。Bun移行なし。"
   }
+,
+  {
+    "id": "REV-HOME-LISTING-UNIFICATION",
+    "kind": "revision",
+    "title": "トップと全問題一覧の統合",
+    "asset": "src/render.mjs, scripts/build.mjs, src/web/site.mjs, DESIGN.md, tests/, docs/audits/REV-HOME-LISTING-UNIFICATION.md",
+    "dependencies": [
+      "REV-LISTING-TOC",
+      "REV-TABLET-LAYOUT",
+      "REV-BRAND-FONT"
+    ],
+    "detail": "index.htmlを通常編の全問題一覧に統合し、検索・分野・難度・タグ・件数・分野目次を一体化。旧problems.htmlのアンカーを含む互換導線を維持する。"
+  }
 ]
