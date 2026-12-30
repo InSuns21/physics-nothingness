@@ -1,6 +1,8 @@
 # Q-WAV-014 — 厚さの分からない層に音を送り続けるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-mix104-20261230T164731JST
+着手: 2026-12-30T17:15:08+09:00
 
 依存: FORM-WAV、FORM-MATH（台帳を正とする）
 成果物: content/problems/wav/WAV-014.json, docs/audits/Q-WAV-014.md, 必要な固有テスト・操作図
