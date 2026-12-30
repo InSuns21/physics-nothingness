@@ -412,7 +412,19 @@
       "REF-KEIO-2017-2021",
       "REF-KEIO-2012-2016",
       "REF-KEIO-2006-2011",
-      "REF-KEIO-2000-2005"
+      "REF-KEIO-2000-2005",
+      "REF-MEDICAL-SHOTOSHA-NMS",
+      "REF-MEDICAL-SHOTOSHA-JUNTENDO",
+      "REF-MEDICAL-SHOTOSHA-OMPU",
+      "REF-MEDICAL-SHOTOSHA-TOHOKU",
+      "REF-MEDICAL-SHOTOSHA-TOKYO-A",
+      "REF-MEDICAL-SHOTOSHA-TOKYO-B",
+      "REF-MEDICAL-SHOTOSHA-KANTO-A",
+      "REF-MEDICAL-SHOTOSHA-KANTO-B",
+      "REF-MEDICAL-SHOTOSHA-TOKAI",
+      "REF-MEDICAL-SHOTOSHA-KINKI",
+      "REF-MEDICAL-SHOTOSHA-WEST",
+      "REF-MEDICAL-SHOTOSHA-NDA"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -1102,7 +1114,19 @@
       "REF-KEIO-2017-2021",
       "REF-KEIO-2012-2016",
       "REF-KEIO-2006-2011",
-      "REF-KEIO-2000-2005"
+      "REF-KEIO-2000-2005",
+      "REF-MEDICAL-SHOTOSHA-NMS",
+      "REF-MEDICAL-SHOTOSHA-JUNTENDO",
+      "REF-MEDICAL-SHOTOSHA-OMPU",
+      "REF-MEDICAL-SHOTOSHA-TOHOKU",
+      "REF-MEDICAL-SHOTOSHA-TOKYO-A",
+      "REF-MEDICAL-SHOTOSHA-TOKYO-B",
+      "REF-MEDICAL-SHOTOSHA-KANTO-A",
+      "REF-MEDICAL-SHOTOSHA-KANTO-B",
+      "REF-MEDICAL-SHOTOSHA-TOKAI",
+      "REF-MEDICAL-SHOTOSHA-KINKI",
+      "REF-MEDICAL-SHOTOSHA-WEST",
+      "REF-MEDICAL-SHOTOSHA-NDA"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -3016,5 +3040,101 @@
       "FORM-MEC"
     ],
     "detail": "独立作問。面積Aの固定長方形抵抗回路に垂直な一様磁場Bを加え、正のBを異なる時間で直線的に増加・減少させ、途中で保持する。右辺長ℓ、反時計回り正のI=−AΔB/(RΔt)、右辺力Fx=ℓBI。台形の面積で一往復の右辺力積が0、ジュール熱はA²(ΔB)²/R(1/t増+1/t減)>0を求める。全枠合力と辺の力を区別。A=0.020 m²,ℓ=0.10 m,R=2.0 Ω,B=0.10→0.30→0.10 T,t増=0.10 s,t減=0.20 sならI=−0.020,+0.010 A、力積±4.0×10⁻⁵ N s、熱1.2×10⁻⁴ J。EM-004/019/025とは固定回路の局所力積・熱の比較で異なる。九大2026第2問の物理テーマのみ参照。数値・グラフ。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-NMS",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（日本医科大学）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-NMS.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "日本医科大学。重点校・全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-JUNTENDO",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（順天堂大学）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-JUNTENDO.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "順天堂大学。重点校・全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-OMPU",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（大阪医科薬科大学）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-OMPU.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "大阪医科薬科大学（旧大阪医科大学を含む）。重点校・全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-TOHOKU",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（東北地区）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-TOHOKU.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "岩手医科大学、東北医科薬科大学。全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-TOKYO-A",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（東京地区A）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-TOKYO-A.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "昭和医科大学、東京医科大学、東邦大学。全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-TOKYO-B",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（東京地区B）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-TOKYO-B.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "日本大学、杏林大学、帝京大学、東京女子医科大学。全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-KANTO-A",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（関東地区A）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-KANTO-A.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "国際医療福祉大学、自治医科大学、獨協医科大学、埼玉医科大学。全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-KANTO-B",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（関東地区B）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-KANTO-B.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "北里大学、聖マリアンナ医科大学、東海大学。全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-TOKAI",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（北陸・東海地区）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-TOKAI.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "金沢医科大学、愛知医科大学、藤田医科大学。全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-KINKI",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（近畿地区）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-KINKI.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "関西医科大学、近畿大学、兵庫医科大学。全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-WEST",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（中国・九州地区）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-WEST.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "川崎医科大学、産業医科大学、久留米大学、福岡大学。全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-NDA",
+    "kind": "research",
+    "title": "松濤舎ベースの医学部物理追加調査（防衛医科大学校）",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-NDA.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "防衛医科大学校。別枠・全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
   }
 ]
