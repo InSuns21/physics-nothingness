@@ -1,0 +1,146 @@
+{
+  "id": "MEC-123",
+  "title": "膜を二枚張って棒の位置を測るおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "力のつり合い",
+    "単振動",
+    "保存則",
+    "数値計算",
+    "グラフ"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-HOOKE-01",
+    "MEC-ENERGY-01",
+    "MEC-WORK-01"
+  ],
+  "prerequisites": [
+    "力のつり合い",
+    "ばねの弾性力",
+    "単振動",
+    "仕事とエネルギー",
+    "一次関数"
+  ],
+  "assumptions": [
+    "枠は水平。可動棒は長さ \\(\\ell\\) で質量 \\(m\\)。棒の回転やレールの摩擦、液膜の粘性・質量を無視する。ばねは膜と別の高さに置き、伸縮ともフックの法則に従う。",
+    "膜は左右で独立に張り替えられる。表面張力は各膜で一定で、全運動中に膜は破れず、棒は枠に衝突しない。"
+  ],
+  "problem": "<p>あるおばさんは水平な長方形の枠に、左右へ滑らかに移動できる長さ \\(\\ell\\) の棒を取り付けた。棒の左側と右側に独立した薄い液膜を張り、棒をばねにつないだ。ばね定数を \\(k\\)、可動棒の質量を \\(m\\) とする。ばねが自然長のときの棒の位置を原点とし、右向きを正として変位を \\(x\\) とする。左右の膜の表面張力をそれぞれ \\(\\gamma_L,\\gamma_R\\) とする。</p><p>薄い液膜には表と裏の二つの表面がある。各表面は境界の棒を、膜の内側に向けて、単位長さあたり \\(\\gamma\\) の力で引く。したがって一本の膜が棒を引く力の大きさは \\(2\\gamma\\ell\\) である。表裏を合わせた面積の増加 \\(\\Delta S\\) に対して表面エネルギーは \\(\\gamma\\Delta S\\) だけ増加する。膜を外した側の力は零とする。</p><p>ばねは伸びても縮んでもフックの法則に従い、摩擦・粘性・膜の質量は無視する。棒は回転せず、運動中の膜の幅は常に正である。おばさんは膜を張り替え、棒が静止する位置を調べる。静止位置の測定では外力でゆっくり棒を調整してから力を除く。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 360 184\" role=\"img\" aria-label=\"水平な枠を真上から見た図。中央の棒は左右に滑り、左右に独立した液膜、上側にばね\"><g stroke=\"#435565\" stroke-width=\"2\" fill=\"none\"><rect x=\"40\" y=\"55\" width=\"280\" height=\"80\"/><rect x=\"40\" y=\"55\" width=\"140\" height=\"80\" fill=\"#e6f0f8\" stroke=\"none\"/><rect x=\"180\" y=\"55\" width=\"140\" height=\"80\" fill=\"#f4e6d4\" stroke=\"none\"/><path d=\"M40 55H320M40 135H320M40 55V135M320 55V135\"/><path d=\"M180 44V145\" stroke-width=\"5\"/><path d=\"M40 22V43M40 32H65l6 -8 10 16 10 -16 10 16 10 -16 10 16 10 -8H180V44\"/><path d=\"M180 145V163M180 157H249l-8 -5m8 5 -8 5\"/></g><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"110\" y=\"95\" text-anchor=\"middle\">左の液膜</text><text x=\"250\" y=\"95\" text-anchor=\"middle\">右の液膜</text><text x=\"103\" y=\"17\" text-anchor=\"middle\">ばね</text><text x=\"185\" y=\"42\">可動棒</text><text x=\"255\" y=\"161\">x 正方向</text><text x=\"180\" y=\"178\" text-anchor=\"middle\">自然長で x = 0</text><text x=\"30\" y=\"99\" text-anchor=\"end\">ℓ</text></g><path d=\"M35 55V135M31 55H39M31 135H39\" stroke=\"#435565\" fill=\"none\"/></svg>",
+    "caption": "図1　装置を真上から見た模式図。ばねは膜と干渉しない高さに置く。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>両側に膜を張った棒に働く水平方向の力を図示し、合力とつり合い位置 \\(x_*\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>右側だけに膜を張ったときのつり合い位置を \\(x_R\\)、両側の膜を張ったときのつり合い位置を \\(x_B\\) とする。二つの測定値から \\(\\gamma_R,\\gamma_L\\) を求める式を導け。左右の膜を交換したときの位置も答えよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(\\ell=0.20\\,\\mathrm m\\)、\\(k=0.60\\,\\mathrm{N/m}\\)、\\(x_R=3.0\\,\\mathrm{cm}\\)、\\(x_B=1.0\\,\\mathrm{cm}\\) だった。左右の表面張力を求めよ。横軸を表面張力の差（単位 \\(\\mathrm{mN/m}\\)）、縦軸をつり合い位置（単位 \\(\\mathrm{cm}\\)）としてグラフを描け。片側のみ、両側、左右交換の三点を示せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>両側の膜を張った状態で棒を原点に保持し、静かに放す。棒の位置エネルギー（ばねと液膜の合計）の原点からの変化を求めよ。問(3)の数値を使い、初めて再び速さが零になる位置と、その位置におけるばねのエネルギー増加を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問(4)の運動が単振動となる理由を述べよ。質量 \\(m=6.0\\,\\mathrm g\\) とし、振幅、周期、最大速さを求めよ。また二枚の膜の表面張力が等しいとき、原点の棒には膜の力が働かなくなるのか、理由を説明せよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>左の膜は左向き、右の膜は右向きに棒を引きます。ばねの力の右向き成分は変位に反対の \\(-kx\\) です。鉛直方向の重力と支持力はつり合います。</p><figure><svg viewBox=\"0 0 360 115\" role=\"img\" aria-label=\"棒の水平方向の自由物体図。左の膜の張力とばねの力は左向き、右の膜の張力は右向き（x正）\"><g fill=\"none\" stroke-width=\"2.3\"><path d=\"M180 57H69l8 -5m-8 5 8 5\" stroke=\"#286b99\"/><path d=\"M180 57H291l-8 -5m8 5 -8 5\" stroke=\"#a65a23\"/><path d=\"M180 76H115l8 -5m-8 5 8 5\" stroke=\"#496374\"/><path d=\"M180 44V83\" stroke=\"#344454\" stroke-width=\"5\"/></g><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"69\" y=\"48\">2γLℓ</text><text x=\"291\" y=\"48\" text-anchor=\"end\">2γRℓ</text><text x=\"115\" y=\"95\">kx</text><text x=\"180\" y=\"30\" text-anchor=\"middle\">可動棒（x &gt; 0）</text></g></svg><figcaption>図2　右向きに変位した場合の水平方向の力。ばねの力の向きは変位の符号で決まる。</figcaption></figure><p>よって水平方向の合力は</p>\\[F=2\\gamma_R\\ell-2\\gamma_L\\ell-kx.\\]<p>静止時は合力が零なので</p>\\[x_*=\\frac{2\\ell(\\gamma_R-\\gamma_L)}{k}.\\]<p>負の値は原点より左側を意味します。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>右側のみの測定では左側の膜の力が零なので</p>\\[kx_R=2\\ell\\gamma_R.\\]<p>両側を張ると</p>\\[kx_B=2\\ell(\\gamma_R-\\gamma_L).\\]<p>上式から右側の値を求め、二式を引けば左側の値が得られます。</p>\\[\\gamma_R=\\frac{kx_R}{2\\ell}\\]\\[\\gamma_L=\\frac{k(x_R-x_B)}{2\\ell}.\\]<p>左右を交換すれば差の符号のみ逆転するため、静止位置は \\(-x_B\\) です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>長さをメートルに換算して代入すると</p>\\[\\gamma_R=\\frac{0.60\\times0.030}{0.40}=0.045\\,\\mathrm{N/m},\\]\\[\\gamma_L=\\frac{0.60(0.030-0.010)}{0.40}=0.030\\,\\mathrm{N/m}.\\]<p>表面張力の差と位置は比例し、原点を通ります。差を \\(\\mathrm{mN/m}\\)、位置を \\(\\mathrm{cm}\\) で表すと直線の傾きは \\(0.0667\\,\\mathrm{cm/(mN/m)}\\) です。三点は \\((45,3.0),(15,1.0),(-15,-1.0)\\) です。</p><figure><svg viewBox=\"0 0 360 194\" role=\"img\" aria-label=\"表面張力の差と平衡位置のグラフ、原点を通る直線\"><path d=\"M40 95H332M180 13V175\" stroke=\"#344454\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M54 167L306 23\" stroke=\"#286b99\" stroke-width=\"2.7\" fill=\"none\"/><g fill=\"#286b99\"><circle cx=\"138\" cy=\"119\" r=\"4\"/><circle cx=\"222\" cy=\"71\" r=\"4\"/><circle cx=\"306\" cy=\"23\" r=\"4\"/></g><g stroke=\"#8795a0\" stroke-dasharray=\"3 3\" fill=\"none\"><path d=\"M138 95V119H180M222 95V71H180M306 95V23H180\"/></g><g font-size=\"12\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"175\" y=\"12\" text-anchor=\"end\">平衡位置 (cm)</text><text x=\"175\" y=\"27\" text-anchor=\"end\">3</text><text x=\"175\" y=\"75\" text-anchor=\"end\">1</text><text x=\"175\" y=\"123\" text-anchor=\"end\">−1</text><text x=\"175\" y=\"171\" text-anchor=\"end\">−3</text><text x=\"138\" y=\"91\" text-anchor=\"middle\">−15</text><text x=\"175\" y=\"109\" text-anchor=\"end\">0</text><text x=\"222\" y=\"109\" text-anchor=\"middle\">15</text><text x=\"306\" y=\"109\" text-anchor=\"middle\">45</text><text x=\"346\" y=\"188\" text-anchor=\"end\">γR − γL (mN/m)</text></g></svg><figcaption>図3　表面張力の差と平衡位置。負の差では左向きに変位する。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>棒が右へ \\(x\\) 動くと左膜の表裏の合計面積は \\(2\\ell x\\) 増加し、右膜は同じ量だけ減少します。ばねの位置エネルギーは \\(\\frac12kx^2\\) 増加します。したがって原点を基準に</p>\\[\\Delta U=\\tfrac12kx^2+2\\ell(\\gamma_L-\\gamma_R)x\\]\\[=\\tfrac12kx^2-kx_*x.\\]<p>最初は原点で静止しているので力学的エネルギーの変化は零です。次に速さが零の位置では \\(\\Delta U=0\\)。</p>\\[x(\\tfrac12kx-kx_*)=0.\\]<p>原点以外の解は \\(x=2x_*=0.020\\,\\mathrm m\\) です。ばねのエネルギーは</p>\\[\\tfrac12\\times0.60\\times0.020^2=1.2\\times10^{-4}\\,\\mathrm J.\\]<p>この値は二枚の膜の表面エネルギーの合計減少と等しくなります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>合力は \\(F=-k(x-x_*)\\) です。つり合い位置からの変位に比例し、常にその位置へ戻す向きに働くので単振動です。原点で静かに放すから振幅は \\(A=|x_*|=0.010\\,\\mathrm m\\)。角振動数は</p>\\[\\omega=\\sqrt{k/m}=\\sqrt{0.60/0.0060}=10\\,\\mathrm{rad/s}.\\]<p>よって周期は \\(T=2\\pi/\\omega=0.20\\pi\\,\\mathrm s\\simeq0.63\\,\\mathrm s\\)、最大速さは \\(\\omega A=0.10\\,\\mathrm{m/s}\\) です。</p><p>左右が等しくても、それぞれの膜は棒を反対向きに引いています。膜の力の合力が零になるだけで、各膜の張力が消えるわけではありません。原点からずらして放せば、ばねによる単振動が生じます。</p>"
+    }
+  ],
+  "numericalResult": "\\(\\gamma_R=45\\,\\mathrm{mN/m}\\)、\\(\\gamma_L=30\\,\\mathrm{mN/m}\\)、\\(x_*=1.0\\,\\mathrm{cm}\\)、\\(x_{\\max}=2.0\\,\\mathrm{cm}\\)、\\(\\Delta U_{\\mathrm{spring}}=1.2\\times10^{-4}\\,\\mathrm J\\)、\\(T=0.63\\,\\mathrm s\\)、\\(v_{\\max}=0.10\\,\\mathrm{m/s}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4,
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      5
+    ]
+  },
+  "animation": {
+    "kind": "two-film-spring",
+    "afterQuestion": 5,
+    "params": {
+      "ell": 0.2,
+      "k": 0.6,
+      "m": 0.006,
+      "gammaL": 0.03,
+      "gammaR": 0.045,
+      "halfWidth": 0.08,
+      "duration": 8
+    },
+    "caption": "図4　両膜を張って原点から放した棒の単振動。再生は実際の周期より遅く表示する。",
+    "learningGoal": "左右の膜の幅の変化と、ばねの復元力・合力、つり合い位置を対応させる。"
+  },
+  "lecture": {
+    "title": "大学入門：表面エネルギーから力を求める",
+    "html": "<p>表面張力の単位は \\(\\mathrm{N/m}=\\mathrm{J/m^2}\\) です。力の定義と単位面積当たりのエネルギーが同じ量を表すことを、面積が変わる可動枠で確認できます。左・右の膜幅の原点での値を \\(a,b\\) とすると、全表面エネルギーは</p>\\[U_s(x)=2\\ell\\gamma_L(a+x)+2\\ell\\gamma_R(b-x).\\]<p>微小な右向き変位に対して保存力の仕事は位置エネルギー変化の負値です。したがって</p>\\[F_s=-\\frac{dU_s}{dx}=2\\ell(\\gamma_R-\\gamma_L).\\]<p>ばねを含む位置エネルギーは定数項を除いて</p>\\[U=\\tfrac12k(x-x_*)^2-\\tfrac12kx_*^2.\\]<p>極小位置がつり合い、二階微分 \\(k\\gt0\\) が安定性を表します。実際の膜には粘性、液の流出、濃度による表面張力変化があり、この一次・二次式はその効果を無視したモデルです。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>表面張力は液体の境界に沿う力です。可動枠の測定は、界面エネルギーと力の対応を考えるための基本的な装置の一つです。二枚の膜の差から個々の値を推定するには、片側だけの測定も必要になります。</p><p>おばさんは膜を二枚張っては、棒が落ち着く位置を測りました。次はどの液体を使うのでしょうか。</p>"
+  },
+  "sources": [
+    {
+      "title": "物理チャレンジ2013 第2チャレンジ理論問題 1B（PDF p.5–6）",
+      "url": "https://www.jpho.jp/challenge/media-download/815/0fa321bcbb30a655/PDF/",
+      "scope": "2026-12-30 一次調査で表面張力と仕事の本文抽出を確認。原典画像・転載許諾未確認。一般的な可動枠と液膜の機構のみ参考。"
+    },
+    {
+      "title": "OpenStax College Physics, 11.8 Cohesion and Adhesion in Liquids: Surface Tension and Capillary Action",
+      "url": "https://openstax.org/books/college-physics/pages/11-8-cohesion-and-adhesion-in-liquids-surface-tension-and-capillary-action",
+      "scope": "2026-12-30 一次調査で両面の膜の力と表面張力の一般法則を確認。"
+    },
+    {
+      "title": "University of Reading PHYS 7.6",
+      "url": "https://www.met.reading.ac.uk/pplato2/h-flap/phys7_6.html",
+      "scope": "2026-12-30 一次調査で表面エネルギー・力の関係を確認。"
+    }
+  ],
+  "rightsReview": "一般的な可動枠の液膜機構を維持し、独立な左右液膜、ばね、片側と両側の逆測定、左右交換、振動を独自に構成。原文・図・数値・設問列を転載しない。原典画像・利用許諾未確認。",
+  "verification": "高校物理の力のつり合い、仕事・保存則、単振動の式で自己試解。力の符号、面積の増減、折返し、エネルギー、単位、等張力の極限を照合。固有単体・ブラウザ検査を追加。人間による独立初見試解・実機測定なし。"
+}
