@@ -1,6 +1,9 @@
 # Q-MEC-008 — 謎の物体を倒さないように運び続けるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-0927-mec008
+着手: 2026-12-30T09:30:52+09:00
+成果物: content/problems/mec/MEC-008.json, src/physics/banked-support.mjs, src/web/banked-support-player.mjs, tests/banked-support.test.mjs, docs/audits/Q-MEC-008.md
 
 問題ID: MEC-008 / 主分野: MEC
 難度候補: D3〜D4（試解後に確定）。円運動・非慣性系・剛体のつり合い・摩擦・転がり・グラフ・定性記述・数値計算。
