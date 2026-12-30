@@ -212,6 +212,8 @@ if(scope?.problems?.includes('MEC-101')&&pulleyTarget&&!problemTargets.includes(
 // Prefer the newly added temperature-volume cycle when it is affected.
 const vtCycleTarget=problems.find(p=>p.id==='THM-015');
 if(scope?.problems?.includes('THM-015')&&vtCycleTarget&&!problemTargets.includes(vtCycleTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vtCycleTarget);}
+const powerTarget=problems.find(p=>p.id==='EM-024');
+if(scope?.problems?.includes('EM-024')&&powerTarget&&!problemTargets.includes(powerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(powerTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -300,6 +302,23 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='EM-024'){
+      const player=page.locator('[data-animation-kind="load-power"]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-power-low]').click();
+        await expect(out).toContainText('負荷電力 = 9.00 W');
+        await expect(out).toContainText('内部消費電力 = 27.00 W');
+        await expect(out).toContainText('効率 = 25.0%');
+        await player.locator('[data-power-high]').click();
+        await expect(out).toContainText('負荷電力 = 9.00 W');
+        await expect(out).toContainText('内部消費電力 = 3.00 W');
+        await expect(out).toContainText('効率 = 75.0%');
+        await expect(player.locator('[data-power-point]')).toBeVisible();
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('負荷電力 = 12.00 W');
+      }
+    }
     if(p.id==='THM-015'){
       const player=page.locator('[data-animation-kind="vt-triangle-cycle"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]');
       for(const width of [1280,768,390]){
