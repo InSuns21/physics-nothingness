@@ -121,7 +121,15 @@
       "Q-THM-001",
       "Q-THM-002",
       "Q-THM-003",
-      "Q-THM-004"
+      "Q-THM-004",
+      "Q-THM-005",
+      "Q-THM-006",
+      "Q-THM-007",
+      "Q-THM-008",
+      "Q-THM-009",
+      "Q-THM-010",
+      "Q-THM-011",
+      "Q-THM-012"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -1866,5 +1874,88 @@
       "FORM-WAV"
     ],
     "detail": "幅可変の単スリットの暗線条件を、開口内の点の組合せによる打消しから説明する。角度とスクリーン位置の関係、中央明部幅の近軸近似と適用条件、観測から開口幅を逆推定する。"
+  },
+  {
+    "id": "Q-THM-005",
+    "kind": "problem",
+    "title": "氷を少しずつ足して温度を記録するおばさん",
+    "asset": "content/problems/thm/THM-005.json, docs/audits/Q-THM-005.md",
+    "dependencies": [
+      "FORM-THM"
+    ],
+    "detail": "断熱容器内の水と容器の熱容量、0℃の氷の融解。氷の質量に対する平衡温度・残存氷の区分条件を熱収支で求め、二つの測定から容器の熱容量または初期状態を逆算。熱量保存と潜熱を扱い、THM-004の飽和蒸気圧とは区別。"
+  },
+  {
+    "id": "Q-THM-006",
+    "kind": "problem",
+    "title": "重さの違う分子を一つの箱に詰めるおじさん",
+    "asset": "content/problems/thm/THM-006.json, docs/audits/Q-THM-006.md",
+    "dependencies": [
+      "FORM-THM"
+    ],
+    "detail": "二種類の単原子分子理想気体の混合。壁との弾性衝突から圧力への寄与を導き、等温時の平均並進エネルギーと二乗平均平方根速度を比較。圧力・温度・全質量から二種の物質量と分圧を逆算し、圧力だけでは組成が決まらないことを考察。"
+  },
+  {
+    "id": "Q-THM-007",
+    "kind": "problem",
+    "title": "同じ温度まで二通りの方法で温めるおじさん",
+    "asset": "content/problems/thm/THM-007.json, docs/audits/Q-THM-007.md",
+    "dependencies": [
+      "FORM-THM"
+    ],
+    "detail": "同じ単原子分子理想気体を可動ピストンの固定・解除で定積/定圧加熱。容器の未知熱容量を含む熱収支の差で物質量と熱容量を同時推定し、気体だけのモル比熱と装置全体の見かけ比熱を区別。二室ばねのTHM-002と異なり、比較測定が主題。"
+  },
+  {
+    "id": "Q-THM-008",
+    "kind": "problem",
+    "title": "気体にはさまれた板を少しずらすおばさん",
+    "asset": "content/problems/thm/THM-008.json, docs/audits/Q-THM-008.md",
+    "dependencies": [
+      "FORM-THM",
+      "FORM-MEC"
+    ],
+    "detail": "断熱された左右等圧の気体の間に軽量でないピストンを置き、わずかに変位させる。ポアソン関係と必要な一次近似を条件として与え、左右の圧力差・復元力・有効ばね定数・周期を求める。等温近似の場合との比較および小振幅条件。THM-002の準静的加熱と異なり復元力と自由振動が中心。"
+  },
+  {
+    "id": "Q-THM-009",
+    "kind": "problem",
+    "title": "気体を長方形の順序で変化させるおじさん",
+    "asset": "content/problems/thm/THM-009.json, docs/audits/Q-THM-009.md",
+    "dependencies": [
+      "FORM-THM"
+    ],
+    "detail": "単原子分子理想気体の二定積・二定圧の長方形p–Vサイクル。各区間の仕事・内部エネルギー・熱の符号、受熱総量、効率を求め、同じ正味仕事でも圧力・体積比によって効率が異なることを比較。番外編Otto/Dieselの断熱比熱モデルではなく高校標準の図形面積で解く。"
+  },
+  {
+    "id": "Q-THM-010",
+    "kind": "problem",
+    "title": "一種類の気体だけが通る板を押すおばさん",
+    "asset": "content/problems/thm/THM-010.json, docs/audits/Q-THM-010.md",
+    "dependencies": [
+      "FORM-THM",
+      "FORM-MEC"
+    ],
+    "detail": "等温の二室をA分子だけが透過する理想膜で区切り、B分子を一方に閉じ込める。透過種の平衡条件（分圧一致）を与え、全物質量・分圧・膜への力と可動時の平衡体積を求める。圧力差ゼロと透過平衡の違いを考察。THM-004の凝縮境界とは異なる。"
+  },
+  {
+    "id": "Q-THM-011",
+    "kind": "problem",
+    "title": "高さの違う場所で気圧を読み続けるおじさん",
+    "asset": "content/problems/thm/THM-011.json, docs/audits/Q-THM-011.md",
+    "dependencies": [
+      "FORM-THM",
+      "FORM-MEC"
+    ],
+    "detail": "大気を同温・薄い水平層に分け、各層の平均密度を端点密度の平均で近似。静水圧と理想気体から層ごとの圧力比を求め、等温層の等比数列と温度が異なる層を比較。観測圧力比からモデル温度を推定。連続指数モデルは発展で区別し、高校解答は代数と数列。"
+  },
+  {
+    "id": "Q-THM-012",
+    "kind": "problem",
+    "title": "分子がぶつかるまでの距離を比べるおばさん",
+    "asset": "content/problems/thm/THM-012.json, docs/audits/Q-THM-012.md",
+    "dependencies": [
+      "FORM-THM"
+    ],
+    "detail": "希薄気体の硬球分子モデル。分子数密度と衝突断面積、平均自由行程の関係を適用条件付きで与え、等温圧縮・定積加熱で平均自由行程と代表衝突頻度がどう変わるかを比較。測定値から有効分子直径を逆算。THM-006の壁圧力・混合組成と異なり分子間衝突と希薄性が中心。"
   }
 ]
