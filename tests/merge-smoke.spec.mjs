@@ -260,6 +260,18 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   await page.emulateMedia({media:'print'});
   await expect(page.locator('.toc-wrap')).toBeHidden();
   await page.emulateMedia({media:'screen'});
+  await page.getByRole('link',{name:'番外編・共通数学'}).click();
+  await expect(page).toHaveURL(/\/extra-math\.html$/);
+  for(const width of [390,768,1280]){
+    await page.setViewportSize({width,height:844});await ready(page);
+    await expect(page.locator('#EX-MATH-01')).toBeVisible();
+    await expect(page.locator('#EX-MATH-01 svg')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  }
+  await page.locator('#EX-MATH-01 details summary').click();
+  await expect(page.locator('#EX-MATH-01 details')).toHaveAttribute('open','');
+  await page.emulateMedia({media:'print'});await expect(page.locator('.toc-wrap')).toBeHidden();await expect(page.locator('#EX-MATH-01 svg')).toBeVisible();
+  await page.emulateMedia({media:'screen'});
 });
 test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
   test.setTimeout(90000);

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "EX-MATH-01",
+    "title": "内積・外積と角運動量の幾何",
+    "prerequisites": [],
+    "formulaIds": [
+      "MATH-VEC-01"
+    ],
+    "html": "<p>高校数学で学んだベクトルの成分表示と内積から出発します。位置や速度のようなベクトルを扱うとき、成分のうち方向に沿う部分と回転に寄与する部分を分けられると便利です。</p><h3>1. 内積：方向への射影</h3><p>二つのベクトル \\(\\boldsymbol a,\\boldsymbol b\\) のなす角を \\(\\theta\\) とすると、内積は</p>\\[\\boldsymbol a\\cdot\\boldsymbol b=|\\boldsymbol a||\\boldsymbol b|\\cos\\theta.\\]<p>右辺の \\(|\\boldsymbol a|\\cos\\theta\\) は \\(\\boldsymbol b\\) 方向への符号付き射影です。直交座標なら \\(\\boldsymbol a\\cdot\\boldsymbol b=a_xb_x+a_yb_y+a_zb_z\\) です。力 \\(\\boldsymbol F\\) と変位 \\(\\Delta\\boldsymbol r\\) の内積は仕事であり、単位は J です。力が変位に垂直なら仕事はゼロです。</p><h3>2. 外積：向き付きの面積</h3><p>二つのベクトルで張る平行四辺形の面積は \\(|\\boldsymbol a||\\boldsymbol b|\\sin\\theta\\) です。この大きさを持ち、二つのベクトルに垂直で右ねじの向きを向くベクトルを外積 \\(\\boldsymbol a\\times\\boldsymbol b\\) と定義します。平面内で \\(x\\) 軸を右、\\(y\\) 軸を上に取ると、反時計回りは紙面手前（正の \\(z\\) 方向）です。</p><figure><svg viewBox=\"0 0 390 220\" role=\"img\" aria-label=\"位置ベクトルr、運動量p、平行四辺形、正のz方向\"><g fill=\"none\" stroke=\"#435462\" stroke-width=\"1.5\"><path d=\"M45 175H350l-7 -4m7 4-7 4M45 175V22l-4 7m4-7 4 7\"/><path d=\"M45 175L180 175L300 70L165 70Z\" fill=\"#e5edf2\" stroke-dasharray=\"5 4\"/><path d=\"M45 175H180l-8 -5m8 5-8 5\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M180 175L300 70l-12 2m12-2-4 11\" stroke=\"#a65e23\" stroke-width=\"2.5\"/><circle cx=\"65\" cy=\"42\" r=\"9\"/><circle cx=\"65\" cy=\"42\" r=\"2\" fill=\"#435462\"/></g><g font-size=\"13\" fill=\"#263746\"><text x=\"35\" y=\"193\">O</text><text x=\"352\" y=\"180\">x</text><text x=\"38\" y=\"17\">y</text><text x=\"105\" y=\"165\">r</text><text x=\"245\" y=\"111\">p</text><text x=\"80\" y=\"47\">+z（手前）</text><text x=\"122\" y=\"117\">向き付き面積</text></g></svg><figcaption>位置ベクトルと運動量の外積。平行移動した運動量と位置ベクトルが作る面積に相当します（量の単位が異なるので幾何学的な模式図です）。</figcaption></figure><p>平面内の二ベクトルなら、符号付き面積は長方形の差で</p>\\[(\\boldsymbol a\\times\\boldsymbol b)_z=a_xb_y-a_yb_x.\\]<p>これは \\(x,y\\) の向きの組を入れ替えると符号が反転することも示します。3次元では同じ組合せを巡回させて</p>\\[\\boldsymbol a\\times\\boldsymbol b=(a_yb_z-a_zb_y,\\ a_zb_x-a_xb_z,\\ a_xb_y-a_yb_x).\\]<p>内積と違って外積の順序は重要です。平行な二ベクトルの外積はゼロです。</p><h3>3. 角運動量</h3><p>固定した原点 O に対する質点の角運動量を \\(\\boldsymbol L=\\boldsymbol r\\times m\\boldsymbol v\\) と定義します。SI単位は \\(\\mathrm{kg\\,m^2/s}\\) です。運動量を \\(\\boldsymbol p=m\\boldsymbol v\\) とすれば、平面運動では</p>\\[L_z=xp_y-yp_x.\\]<p>原点から運動量の作用線までの垂直距離を \\(d\\) とすれば、大きさは \\(dp\\) です。直線運動でも作用線が原点を通らない限り角運動量を持ちます。質量一定の質点について、積の微分を各成分に適用すると</p>\\[\\begin{aligned}\\frac{d\\boldsymbol L}{dt}&=\\boldsymbol v\\times m\\boldsymbol v+\\boldsymbol r\\times\\frac{d\\boldsymbol p}{dt}\\\\&=\\boldsymbol r\\times\\boldsymbol F.\\end{aligned}\\]<p>最初の項は平行ベクトルの外積なのでゼロです。右辺は原点まわりの合力のモーメントです。力が原点を向く中心力なら外積がゼロとなり、角運動量は保存されます。固定した慣性系の原点を使うことが前提です。</p><h3>確認問題</h3><p>質点の位置が \\((3,2)\\,\\mathrm m\\)、運動量が \\((4,-1)\\,\\mathrm{kg\\,m/s}\\) のとき、原点まわりの角運動量の \\(z\\) 成分を求めよ。次に原点に向かう力だけが働くとき、角運動量が変化するか答えよ。</p><details class=\"answer\"><summary>解答</summary><p>成分式に代入します。</p>\\[\\begin{aligned}L_z&=3(-1)-2(4)\\\\&=-11\\,\\mathrm{kg\\,m^2/s}.\\end{aligned}\\]<p>負の符号は紙面奥向きを表します。力は位置ベクトルと反平行なので \\(\\boldsymbol r\\times\\boldsymbol F=\\boldsymbol0\\) です。したがって角運動量は変化しません。運動量や速さが一定である必要はありません。</p></details>",
+    "sources": [
+      {
+        "title": "OpenStax University Physics Volume 1, 2.4 Products of Vectors",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/2-4-products-of-vectors"
+      },
+      {
+        "title": "OpenStax University Physics Volume 1, 11.2 Angular Momentum",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/11-2-angular-momentum"
+      }
+    ]
+  }
+]
