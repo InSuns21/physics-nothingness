@@ -1,6 +1,8 @@
 # Q-SHM-109 — 曲がったレールから二つの小球を時間差で離すおじさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-225533-kyushu22
+着手: 2026-12-30T23:09:44+09:00
 
 依存: FORM-MEC
 成果物: content/problems/shm/SHM-109.json, docs/audits/Q-SHM-109.md, 固有テスト・設定図・操作図
