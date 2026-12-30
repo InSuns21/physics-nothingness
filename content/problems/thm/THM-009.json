@@ -1,0 +1,149 @@
+{
+  "id": "THM-009",
+  "title": "気体を長方形の順序で変化させるおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "熱機関",
+    "保存則",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-WORK-01",
+    "THM-FIRST-01",
+    "THM-ISOCHORIC-01",
+    "THM-ISOBARIC-01",
+    "THM-CYCLE-01",
+    "THM-ENGINE-01"
+  ],
+  "prerequisites": [
+    "理想気体の状態方程式",
+    "単原子分子理想気体の内部エネルギー",
+    "熱力学第一法則",
+    "相加平均と相乗平均"
+  ],
+  "assumptions": [
+    "一定量の単原子分子理想気体を閉じ込める。漏気、ピストンの摩擦、気体全体の運動エネルギーの変化を無視する。",
+    "十分ゆっくり状態を変え、気体の圧力・温度は各状態で一様とする。体積変化の仕事以外は考えない。",
+    "気体が受け取る熱を正、気体が外部にする仕事を正とする。"
+  ],
+  "problem": "<p>あるおじさんは、水平に置いたシリンダーに一定の物質量 \\(n\\) の単原子分子理想気体を密閉し、なめらかに動くピストンを取り付けた。ピストンを固定する操作と、一定の圧力を保ちながらピストンを移動させる操作ができる。初めの状態 \\(\\mathrm A\\) では圧力が \\(p_0\\)、体積が \\(V_0\\) である。気体定数を \\(R\\) とする。</p><p>おじさんは正の無次元量 \\(x,y\\) を選び、次の操作を十分ゆっくり行った。ピストンを固定して圧力を \\((1+x)p_0\\) まで上げ（状態 \\(\\mathrm B\\)）、この圧力を保ちながら体積を \\((1+y)V_0\\) まで増やす（状態 \\(\\mathrm C\\)）。そこでピストンを固定して圧力を \\(p_0\\) に戻し（状態 \\(\\mathrm D\\)）、圧力を保ちながら体積を \\(V_0\\) に戻す。おじさんは \\(x,y\\) の選び方を変えて同じ操作を繰り返した。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 178\" role=\"img\" aria-label=\"水平シリンダーの内部に気体、右側に可動ピストンと位置調整具。圧力を測る計器。\"><rect x=\"35\" y=\"47\" width=\"205\" height=\"90\" fill=\"#e2eef8\"/><path d=\"M275 47H35V137H275\" fill=\"none\" stroke=\"#344658\" stroke-width=\"3\"/><rect x=\"240\" y=\"47\" width=\"17\" height=\"90\" fill=\"#aab9c7\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M257 92H342\" stroke=\"#344658\" stroke-width=\"8\"/><rect x=\"341\" y=\"74\" width=\"25\" height=\"36\" rx=\"2\" fill=\"#e2e8ef\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M96 47V32\" stroke=\"#344658\" stroke-width=\"2\"/><circle cx=\"96\" cy=\"20\" r=\"13\" fill=\"white\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M96 20l6-5\" stroke=\"#344658\" stroke-width=\"1.5\"/><path d=\"M35 148V161M240 148V161M35 154H240\" stroke=\"#344658\" fill=\"none\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"114\" y=\"23\">圧力計</text><text x=\"136\" y=\"97\" text-anchor=\"middle\">密閉気体</text><text x=\"248\" y=\"38\" text-anchor=\"middle\">ピストン</text><text x=\"350\" y=\"129\" text-anchor=\"middle\">位置調整具</text><text x=\"137\" y=\"174\" text-anchor=\"middle\">体積 V₀ に対応する長さ</text></g></svg>",
+    "caption": "図1　状態Aの水平シリンダー。ピストンの位置と圧力を調整する装置は模式的に示した。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "横軸を体積 \\(V\\)、縦軸を圧力 \\(p\\) として、一連の状態変化をグラフに描け。各状態の絶対温度を \\(T_0=p_0V_0/(nR)\\) と \\(x,y\\) で表し、気体が一周する間に外部にする正味の仕事 \\(W\\) を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "各区間で気体が外部にする仕事、内部エネルギーの変化、気体が受け取る熱を \\(p_0,V_0,x,y\\) で表せ。吸熱する区間だけを合計した熱量を \\(Q_{\\mathrm{in}}\\)、放熱する区間から外部へ出る熱量の合計（正の値）を \\(Q_{\\mathrm{out}}\\) とし、それぞれを求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "おじさんは \\(p_0,V_0\\) を変えず、正味の仕事が同じになるように \\(xy=k\\)（\\(k\\) は正の定数）を保って \\(x,y\\) を変更する。熱効率 \\(\\eta=W/Q_{\\mathrm{in}}\\) が最大となる \\(x,y\\) と、そのときの \\(\\eta\\) を \\(k\\) で表せ。"
+    },
+    {
+      "id": 4,
+      "html": "ここで \\(p_0=1.00\\times10^5\\,\\mathrm{Pa},\\ V_0=1.60\\times10^{-3}\\,\\mathrm{m^3}\\) とし、操作Ⅰでは \\(x=5/4,\\ y=3/4\\)、操作Ⅱでは \\(x=3/4,\\ y=5/4\\) とする。それぞれの \\(W,Q_{\\mathrm{in}},Q_{\\mathrm{out}},\\eta\\) を求め、有効数字3桁程度で答えよ。二つの操作の正味の仕事が同じにもかかわらず熱効率が異なる理由を説明し、どちらが問(3)の条件を満たすか答えよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>定積の区間では横軸の座標は変わらず、定圧の区間では縦軸の座標は変わりません。このため状態 \\(\\mathrm A\\) から上、右、下、左の順に進み、長方形を時計回りに一周します。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"横軸V、縦軸p。AからB、C、Dへ時計回りの長方形。\"><path d=\"M80 18V190H374l-7-4m7 4-7 4M80 18l-4 7m4-7 4 7\" stroke=\"#344658\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M80 136H120M80 55H120M120 136V190M290 136V190\" stroke=\"#93a2af\" stroke-dasharray=\"4 4\" fill=\"none\"/><rect x=\"120\" y=\"55\" width=\"170\" height=\"81\" fill=\"#e0eef8\" stroke=\"#216b99\" stroke-width=\"2.5\"/><path d=\"M120 107V83l-4 7m4-7 4 7M180 55H221l-7-4m7 4-7 4M290 84V107l-4-7m4 7 4-7M225 136H185l7-4m-7 4 7 4\" stroke=\"#216b99\" stroke-width=\"2\" fill=\"none\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"65\" y=\"18\">p</text><text x=\"374\" y=\"211\">V</text><text x=\"73\" y=\"205\">0</text><text x=\"73\" y=\"140\" text-anchor=\"end\">p₀</text><text x=\"73\" y=\"59\" text-anchor=\"end\">(1+x)p₀</text><text x=\"120\" y=\"207\" text-anchor=\"middle\">V₀</text><text x=\"290\" y=\"207\" text-anchor=\"middle\">(1+y)V₀</text><text x=\"109\" y=\"149\">A</text><text x=\"109\" y=\"45\">B</text><text x=\"299\" y=\"45\">C</text><text x=\"299\" y=\"149\">D</text><text x=\"205\" y=\"100\" text-anchor=\"middle\">正味の仕事 W</text></g></svg><figcaption>図2　長方形の面積が時計回りの正味の仕事です。軸の尺度は模式表示です。</figcaption></figure><p>物質量が一定なので、状態方程式 \\(pV=nRT\\) から絶対温度は \\(pV\\) に比例します。状態 \\(\\mathrm A\\) の温度を \\(T_0\\) とすれば</p>\\[\\begin{aligned}T_{\\mathrm A}&=T_0,\\\\T_{\\mathrm B}&=(1+x)T_0,\\\\T_{\\mathrm C}&=(1+x)(1+y)T_0,\\\\T_{\\mathrm D}&=(1+y)T_0.\\end{aligned}\\]<p>定積ではピストンが動かないため仕事はゼロです。定圧では気体がする仕事は \\(p\\Delta V\\) です。膨張する \\(\\mathrm{B\\to C}\\) では正、圧縮する \\(\\mathrm{D\\to A}\\) では負になります。</p>\\[\\begin{aligned}W&=(1+x)p_0(yV_0)+p_0(-yV_0)\\\\&=xy\\,p_0V_0.\\end{aligned}\\]<p>これは図2の縦の長さ \\(xp_0\\) と横の長さ \\(yV_0\\) の積に一致します。圧力×体積の単位は \\(\\mathrm{Pa\\,m^3=J}\\) です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>単原子分子理想気体の内部エネルギーは \\(U=\\frac32nRT=\\frac32pV\\) です。したがって変化量は終状態と始状態の \\(pV\\) の差の \\(3/2\\) 倍です。熱力学第一法則では、気体が受け取った熱の一部が内部エネルギーの増加、残りが外部への仕事になるので、符号を含めて \\(Q=\\Delta U+W_{\\mathrm{区間}}\\) です。</p><p>例えば \\(\\mathrm{B\\to C}\\) は圧力 \\((1+x)p_0\\) のまま体積が \\(yV_0\\) 増える過程です。</p>\\[\\begin{aligned}\\Delta U_{\\mathrm{BC}}&=\\frac32(1+x)y\\,p_0V_0,\\\\W_{\\mathrm{BC}}&=(1+x)y\\,p_0V_0,\\\\Q_{\\mathrm{BC}}&=\\frac52(1+x)y\\,p_0V_0.\\end{aligned}\\]<p>圧力が下がる定積区間では体積を \\((1+y)V_0\\) に固定しているので \\(\\Delta U_{\\mathrm{CD}}=-\\frac32 x(1+y)p_0V_0\\) です。他の区間も同様に計算します。表の各数値は共通因子 \\(p_0V_0\\) を除いた係数です。</p><table><thead><tr><th>区間</th><th>仕事</th><th>\\(\\Delta U\\)</th><th>熱 \\(Q\\)</th></tr></thead><tbody><tr><td>AB</td><td>\\(0\\)</td><td>\\(\\frac32x\\)</td><td>\\(\\frac32x\\)</td></tr><tr><td>BC</td><td>\\((1+x)y\\)</td><td>\\(\\frac32(1+x)y\\)</td><td>\\(\\frac52(1+x)y\\)</td></tr><tr><td>CD</td><td>\\(0\\)</td><td>\\(-\\frac32x(1+y)\\)</td><td>\\(-\\frac32x(1+y)\\)</td></tr><tr><td>DA</td><td>\\(-y\\)</td><td>\\(-\\frac32y\\)</td><td>\\(-\\frac52y\\)</td></tr></tbody></table><p>\\(x,y\\) は正なので、吸熱は AB、BC の二つ、放熱は CD、DA の二つです。放熱量を正の大きさで表すことに注意すると</p>\\[\\begin{aligned}Q_{\\mathrm{in}}&=\\frac{p_0V_0}{2}\\{3x+5(1+x)y\\},\\\\Q_{\\mathrm{out}}&=\\frac{p_0V_0}{2}\\{3x(1+y)+5y\\}.\\end{aligned}\\]<p>両式の差は \\(xy\\,p_0V_0=W\\) になります。一周後に内部エネルギーは元に戻るため、受熱量と放熱量の差が正味仕事に一致するという検算です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>正味仕事は \\(kp_0V_0\\) で一定です。効率を最大にするには、分母である吸熱量を最小にすればよいです。問(2)の式を展開し、\\(xy=k\\) を使います。</p>\\[Q_{\\mathrm{in}}=\\frac{p_0V_0}{2}(3x+5y+5k).\\]<p>変化するのは \\(3x+5y\\) だけです。二つの正の数 \\(3x,5y\\) の積は \\(15k\\) で一定なので、相加平均と相乗平均の関係により</p>\\[3x+5y\\geq2\\sqrt{15xy}=2\\sqrt{15k}.\\]<p>等号は \\(3x=5y\\) の場合だけ成立します。これを \\(xy=k\\) と連立すると</p>\\[x=\\sqrt{\\frac{5k}{3}},\\qquad y=\\sqrt{\\frac{3k}{5}}.\\]<p>正の解がただ一組存在するので最小受熱量と最大熱効率は</p>\\[\\begin{aligned}Q_{\\mathrm{in,min}}&=\\frac{p_0V_0}{2}(2\\sqrt{15k}+5k),\\\\\\eta_{\\max}&=\\frac{2k}{2\\sqrt{15k}+5k}.\\end{aligned}\\]<p>同じ面積の長方形でも縦横比が違うと、定積・定圧の区間に必要な熱量が変わります。最大効率は \\(0\\lt\\eta_{\\max}\\lt2/5\\) であり、熱をすべて仕事に変えるという結果にはなりません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>まず共通のエネルギー尺度を計算します。</p>\\[p_0V_0=(1.00\\times10^5)(1.60\\times10^{-3})=160\\,\\mathrm J.\\]<p>両操作とも \\(xy=15/16\\) なので \\(W=(15/16)\\times160=150\\,\\mathrm J\\) です。操作Ⅰの受熱量は</p>\\[\\begin{aligned}Q_{\\mathrm{in,I}}&=80\\left\\{3\\frac54+5\\frac94\\frac34\\right\\}\\\\&=975\\,\\mathrm J.\\end{aligned}\\]<p>操作Ⅱの受熱量は</p>\\[\\begin{aligned}Q_{\\mathrm{in,II}}&=80\\left\\{3\\frac34+5\\frac74\\frac54\\right\\}\\\\&=1055\\,\\mathrm J.\\end{aligned}\\]<p>それぞれ \\(Q_{\\mathrm{out}}=Q_{\\mathrm{in}}-W\\)、\\(\\eta=W/Q_{\\mathrm{in}}\\) を用い、途中の値を丸めずに計算します。</p><table><thead><tr><th>量</th><th>操作Ⅰ</th><th>操作Ⅱ</th></tr></thead><tbody><tr><td>正味仕事</td><td>\\(1.50\\times10^2\\,\\mathrm J\\)</td><td>\\(1.50\\times10^2\\,\\mathrm J\\)</td></tr><tr><td>受熱量</td><td>\\(975\\,\\mathrm J\\)</td><td>\\(1.06\\times10^3\\,\\mathrm J\\)</td></tr><tr><td>放熱量</td><td>\\(825\\,\\mathrm J\\)</td><td>\\(905\\,\\mathrm J\\)</td></tr><tr><td>熱効率</td><td>\\(2/13\\simeq15.4\\%\\)</td><td>\\(30/211\\simeq14.2\\%\\)</td></tr></tbody></table><p>操作Ⅱでは、定圧膨張の体積幅が大きくなるため、この区間だけで \\(875\\,\\mathrm J\\) の熱を受け取ります。操作Ⅰの \\(675\\,\\mathrm J\\) と比べた増加分は \\(200\\,\\mathrm J\\) です。一方で定積加熱の受熱は \\(300\\,\\mathrm J\\) から \\(180\\,\\mathrm J\\) へ \\(120\\,\\mathrm J\\) 減ります。差し引き \\(80\\,\\mathrm J\\) の余分な受熱は同じ仕事を得るためには不要で、放熱量の増加に対応します。操作Ⅰは \\(3x=15/4=5y\\) を満たすため、固定仕事の条件で最大効率です。</p>"
+    }
+  ],
+  "numericalResult": "操作Ⅰ：\\(W=150\\,\\mathrm J,\\ Q_{\\mathrm{in}}=975\\,\\mathrm J,\\ Q_{\\mathrm{out}}=825\\,\\mathrm J,\\ \\eta=15.4\\%\\)。操作Ⅱ：\\(W=150\\,\\mathrm J,\\ Q_{\\mathrm{in}}\\simeq1.06\\times10^3\\,\\mathrm J,\\ Q_{\\mathrm{out}}=905\\,\\mathrm J,\\ \\eta=14.2\\%\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      1
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "rectangular-cycle",
+    "afterQuestion": 4,
+    "params": {
+      "p0": 100000,
+      "V0": 0.0016,
+      "cycles": [
+        {
+          "x": 1.25,
+          "y": 0.75
+        },
+        {
+          "x": 0.75,
+          "y": 1.25
+        }
+      ],
+      "duration": 8
+    },
+    "caption": "図3　気体の状態とp–V図の状態点を同じ計算で表示。進み具合は準静的な経路の位置であり、実際の時間ではありません。",
+    "learningGoal": "ピストンの体積変化、圧力、吸熱・放熱、累積仕事を同期して比較します。"
+  },
+  "lecture": {
+    "title": "熱と仕事の経路依存性、エントロピーの状態量",
+    "html": "<p>通常解答では仕事を長方形の面積で求めました。大学熱力学では、十分ゆっくり進む体積変化の仕事を微小な仕事 \\(p\\,dV\\) の和として \\(\\int p\\,dV\\) と表します。熱 \\(\\delta Q\\) は経路によって変わるので、状態量の変化 \\(dU\\) と区別して \\(\\delta\\) を使います。第一法則は</p>\\[dU=\\delta Q-p\\,dV.\\]<p>一方、エントロピー \\(S\\) は熱平衡状態に割り当てられる状態量（単位 \\(\\mathrm{J/K}\\)）です。可逆な熱の移動、つまり無限小の温度差で熱をやり取りする理想的な過程に沿うと、\\(dS=\\delta Q_{\\mathrm{rev}}/T\\) が成り立ちます。単原子理想気体では \\(dU=(3/2)nR\\,dT\\)、また \\(p/T=nR/V\\) ですから</p>\\[\\begin{aligned}dS&=\\frac{dU+p\\,dV}{T}\\\\&=\\frac32nR\\frac{dT}{T}+nR\\frac{dV}{V}.\\end{aligned}\\]<p>状態1から状態2まで積分すると</p>\\[\\Delta S=\\frac32nR\\ln\\frac{T_2}{T_1}+nR\\ln\\frac{V_2}{V_1}.\\]<p>本問の定積加熱 AB では体積比が1、温度比が \\(1+x\\) です。定圧膨張 BC では温度比も体積比も \\(1+y\\) になります。よって</p>\\[\\begin{aligned}\\Delta S_{\\mathrm{AB}}&=\\frac32nR\\ln(1+x),\\\\\\Delta S_{\\mathrm{BC}}&=\\frac52nR\\ln(1+y),\\\\\\Delta S_{\\mathrm{CD}}&=-\\frac32nR\\ln(1+x),\\\\\\Delta S_{\\mathrm{DA}}&=-\\frac52nR\\ln(1+y).\\end{aligned}\\]<p>操作Ⅰでは前半に \\(\\{(3/2)\\ln(9/4)+(5/2)\\ln(7/4)\\}nR\\simeq2.62nR\\) 増え、後半に同じ量だけ減ります。気体が元の状態へ戻ると \\(\\Delta S\\) の合計はゼロですが、正味の熱と仕事はともに \\(150\\,\\mathrm J\\) です。状態量が一周で元に戻ることと、経路に沿ったエネルギー移動がゼロであることは別です。</p><p>ここでの可逆経路は気体のエントロピー変化を計算するための理想化です。有限温度差で加熱・冷却する実機では外界を含めたエントロピーは増加します。また四区間で気体温度が変わるため、二つの固定温度の熱源とだけ可逆に熱を交換するカルノーサイクルと同一ではありません。本問の効率は固定仕事かつ長方形経路という制約内の最大値であり、全熱機関の最大効率ではありません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>熱機関の設計では、同じ仕事を取り出すために必要な熱を減らすことが重要です。例えば往復動機関では、膨張中と圧縮中の圧力を異ならせることで正味の仕事を得ます。実際の機関では熱源温度、材料の耐熱性、摩擦、燃焼・伝熱速度、圧力の上限なども設計条件になります。本問の長方形経路は、そのうち仕事と熱量の収支だけを取り出した理想モデルです。</p><p>おじさんは同じ仕事を得られる二つの操作を比較し、吸熱量の少ない方を決めました。ただし、ピストンから得た仕事で動かす物は取り付けられていません。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax College Physics 2e §15.2 The First Law of Thermodynamics and Some Simple Processes",
+      "url": "https://openstax.org/books/college-physics-2e/pages/15-2-the-first-law-of-thermodynamics-and-some-simple-processes",
+      "scope": "2026-12-30、定圧仕事・定積仕事・p–Vサイクルの面積・単原子理想気体内部エネルギーの一般法則を確認。"
+    },
+    {
+      "title": "受験の月：単原子分子理想気体の熱サイクルと熱効率",
+      "url": "https://examist.jp/physics/thermodynamics/netucycle1/",
+      "scope": "2026-12-30、高校標準の状態方程式・第一法則・熱効率の解法を照合。問題の数値や表現・図は不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Vol. 2 §4.6 Entropy",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/4-6-entropy",
+      "scope": "2026-12-30、可逆熱移動とエントロピーの状態量としての扱いを確認。"
+    },
+    {
+      "title": "鶴見大学 2022年度歯学部入試 物理 III",
+      "url": "https://support.tsurumi-u.ac.jp/wp-content/uploads/2022/09/2022_shigaku.pdf#page=33",
+      "scope": "2026-12-30、公開PDFの問題テキストでサイクルの高校入試出題例を確認。画像取得は失敗したため図は未確認、問題・図を不使用。"
+    }
+  ],
+  "rightsReview": "定圧・定積の長方形経路は標準的な物理モデル。先行資料の単一サイクル計算をコピーせず、固定仕事での縦横比の最適化、同面積の二操作比較、数値、図、解答を独自に構成。原典の図・文章・誘導は転載しない。",
+  "verification": "高校生役の自己試解、教員役の熱収支・等号条件・数値検算。人間・別担当の独立試解は未実施。"
+}

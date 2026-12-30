@@ -133,6 +133,8 @@ const mixedDecayTarget=problems.find(p=>p.id==='ATM-010');
 if(scope?.problems?.includes('ATM-010')&&mixedDecayTarget&&!problemTargets.includes(mixedDecayTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mixedDecayTarget);}
 const kundtTarget=problems.find(p=>p.id==='WAV-004');
 if(scope?.problems?.includes('WAV-004')&&kundtTarget&&!problemTargets.includes(kundtTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(kundtTarget);}
+const cycleTarget=problems.find(p=>p.id==='THM-009');
+if(scope?.problems?.includes('THM-009')&&cycleTarget&&!problemTargets.includes(cycleTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cycleTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -269,6 +271,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         expect(gap).toBeLessThan(80);
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='THM-009'){
+      const player=page.locator('[data-animation-kind="rectangular-cycle"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-cycle-choice]').selectOption('0');
+        await player.locator('[data-reset]').click();await expect(out).toContainText('圧力 = 100.0 kPa');
+        await slider.fill('1');await expect(out).toContainText('圧力 = 225.0 kPa');await expect(out).toContainText('体積 = 1.60 L');
+        await slider.fill('2');await expect(out).toContainText('体積 = 2.80 L');await expect(out).toContainText('累積受熱 = 975.0 J');
+        await player.locator('[data-cycle-end]').click();await expect(out).toContainText('累積仕事 = 150.0 J');await expect(out).toContainText('累積放熱 = 825.0 J');
+        await player.locator('[data-cycle-choice]').selectOption('1');await expect(out).toContainText('累積受熱 = 1055.0 J');await expect(out).toContainText('累積放熱 = 905.0 J');
+        await player.screenshot({path:info.outputPath('rectangular-cycle-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='WAV-006'){
       const player=page.locator('[data-animation-kind="string-modes"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
