@@ -1,6 +1,8 @@
 # Q-SHM-108 — 同じばねに重さの違うおもりをつるすおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-202112-shm108
+着手: 2026-12-30T20:46:28+09:00
 
 依存: FORM-MEC
 成果物: content/problems/shm/SHM-108.json, docs/audits/Q-SHM-108.md, 固有テスト・図
