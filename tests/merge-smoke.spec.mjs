@@ -218,6 +218,8 @@ const coincidenceTarget=problems.find(p=>p.id==='SHM-104');
 if(scope?.problems?.includes('SHM-104')&&coincidenceTarget&&!problemTargets.includes(coincidenceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(coincidenceTarget);}
 const powerTarget=problems.find(p=>p.id==='EM-024');
 if(scope?.problems?.includes('EM-024')&&powerTarget&&!problemTargets.includes(powerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(powerTarget);}
+const binaryTarget=problems.find(p=>p.id==='MEC-107');
+if(scope?.problems?.includes('MEC-107')&&binaryTarget&&!problemTargets.includes(binaryTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(binaryTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -1573,6 +1575,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg').first()).toBeVisible();await expect(player.locator('svg').last()).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-107'){
+      const player=page.locator('[data-animation-kind="binary-star-orbit"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('質量比 A:B = 2.00:1');
+        const A=player.locator('[data-binary-star="A"]'),B=player.locator('[data-binary-star="B"]');
+        expect(Number(await A.getAttribute('cx'))).toBeLessThan(210);expect(Number(await B.getAttribute('cx'))).toBeGreaterThan(210);
+        await slider.fill('0.25');expect(Math.abs(Number(await A.getAttribute('cx'))-210)).toBeLessThan(.001);expect(Math.abs(Number(await B.getAttribute('cx'))-210)).toBeLessThan(.001);expect(Number(await A.getAttribute('cy'))).toBeGreaterThan(145);expect(Number(await B.getAttribute('cy'))).toBeLessThan(145);
+        await expect(out).toContainText('時刻 1.57e5 s');await player.screenshot({path:info.outputPath('mec-107-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     await page.locator('[data-close-answers]').click();
     await expect(page.locator('#solutions')).not.toHaveAttribute('open','');
