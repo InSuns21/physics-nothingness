@@ -1,6 +1,8 @@
 # Q-MIX-101 — ばねにつないだ導体棒を磁場の中で往復させるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261230-202109-mix101
+着手: 2026-12-30T20:40:10+09:00
 
 依存: FORM-MEC, FORM-EM（台帳を正とする）
 成果物: content/problems/mix/MIX-101.json, docs/audits/Q-MIX-101.md, tests/q-mix-101.test.mjs（必要な固有検査）
