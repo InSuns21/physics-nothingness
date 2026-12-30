@@ -230,6 +230,8 @@ const rodWall102Target=problems.find(p=>p.id==='MEC-102');
 if(scope?.problems?.includes('MEC-102')&&rodWall102Target&&!problemTargets.includes(rodWall102Target)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rodWall102Target);}
 const phaseTarget=problems.find(p=>p.id==='WAV-015');
 if(scope?.problems?.includes('WAV-015')&&phaseTarget&&!problemTargets.includes(phaseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(phaseTarget);}
+const radialPullTarget=problems.find(p=>p.id==='MEC-105');
+if(scope?.problems?.includes('MEC-105')&&radialPullTarget&&!problemTargets.includes(radialPullTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(radialPullTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
