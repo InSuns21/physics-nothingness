@@ -5,7 +5,7 @@ export default async function check({page,info,ready,p}){
    await page.setViewportSize({width,height:844});await root.scrollIntoViewIfNeeded();await ready(page);
    await root.locator('[data-reset]').click();await expect(out).toContainText('両方滑る');
    const initial=await root.locator('[data-load-a]').getAttribute('x');
-   await slider.fill('0.20');await expect(out).toContainText('両方滑る');
+   await slider.fill('0.2');await expect(out).toContainText('両方滑る');
    await slider.fill('0.23');await expect(out).toContainText('B は静止摩擦で一体');await expect(out).toContainText('B の摩擦 0.40 N');
    expect(await root.locator('[data-load-a]').getAttribute('x')).not.toBe(initial);
    await slider.fill('1.75');await expect(out).toContainText('全員同速');await expect(out).toContainText('内部エネルギー増加 7.75 J');
