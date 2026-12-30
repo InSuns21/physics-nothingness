@@ -1,6 +1,9 @@
 # Q-WAV-004 — 管の中の粉を等間隔に集めるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-thm007-20261230-104150
+着手: 2026-12-30T10:52:19+09:00
+成果物: content/problems/wav/WAV-004.json、src/physics/kundt-tube.mjs、docs/audits/Q-WAV-004.md
 
 依存: FORM-WAV（台帳を正とする）
 
