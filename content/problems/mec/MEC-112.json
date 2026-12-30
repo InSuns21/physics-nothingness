@@ -50,7 +50,7 @@
     },
     {
       "id": 4,
-      "html": "ここで \\(a=0.60\\,\\mathrm m,\\ b=0.40\\,\\mathrm m,\\ M=2.0\\,\\mathrm{kg},\\ m=1.0\\,\\mathrm{kg},\\ g=10\\,\\mathrm{m/s^2}\\) とする。\\(\\theta=0^\\circ,60^\\circ\\) のそれぞれについて張力と反力の2成分を求めよ。さらに反力が水平だけとなるときの \\(\\tan\\theta\\) と張力を求めよ。"
+      "html": "<p>ここで \\(a=0.60\\,\\mathrm m\\)、\\(b=0.40\\,\\mathrm m\\)、\\(M=2.0\\,\\mathrm{kg}\\)、\\(m=1.0\\,\\mathrm{kg}\\)、\\(g=10\\,\\mathrm{m/s^2}\\) とする。</p><p>\\(\\theta=0^\\circ,60^\\circ\\) のそれぞれについて張力と反力の2成分を求めよ。さらに反力が水平だけとなるときの \\(\\tan\\theta\\) と張力を求めよ。</p>"
     }
   ],
   "solution": [
@@ -71,7 +71,7 @@
       "html": "<p>数値を代入すると、\\(F_0=2.0\\cdot10\\cdot0.60/(2\\cdot0.40)=15\\,\\mathrm N\\)、全重力は \\(30\\,\\mathrm N\\) です。</p><table><thead><tr><th>角度</th><th>張力 T (N)</th><th>Rₓ (N)</th><th>Rᵧ (N)</th></tr></thead><tbody><tr><td>0°</td><td>15</td><td>−15</td><td>30</td></tr><tr><td>60°</td><td>30</td><td>−15</td><td>\\(30-15\\sqrt3\\simeq4.0\\)</td></tr></tbody></table><p>水平反力だけとなる条件は \\(\\tan\\theta=30/15=2\\) です。直角三角形の辺の比から \\(\\cos\\theta=1/\\sqrt5\\)。したがって</p>\\[\\boxed{T=15\\sqrt5\\,\\mathrm N\\simeq34\\,\\mathrm N}.\\]<p>このとき張力の鉛直成分は30 Nで全重力を支え、水平成分15 Nを支点の左向き反力が打ち消しています。</p>"
     }
   ],
-  "numericalResult": "\\(\\theta=0^\\circ:(T,R_x,R_y)=(15,-15,30)\\,\\mathrm N\\)、\\(\\theta=60^\\circ:(30,-15,30-15\\sqrt3)\\,\\mathrm N\\)、水平反力条件は \\(\\tan\\theta=2,\\ T=15\\sqrt5\\,\\mathrm N\\)。",
+  "numericalResult": "\\(\\theta=0^\\circ\\)：\\(T=15\\,\\mathrm N\\)、\\(R_x=-15\\,\\mathrm N\\)、\\(R_y=30\\,\\mathrm N\\)。\\(\\theta=60^\\circ\\)：\\(T=30\\,\\mathrm N\\)、\\(R_x=-15\\,\\mathrm N\\)、\\(R_y=(30-15\\sqrt3)\\,\\mathrm N\\)。水平反力条件は \\(\\tan\\theta=2\\)、\\(T=15\\sqrt5\\,\\mathrm N\\)。",
   "questionFormats": [
     "numerical",
     "qualitative"
