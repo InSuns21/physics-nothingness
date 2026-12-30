@@ -1,6 +1,10 @@
 # Q-THM-011 — 高さの違う場所で気圧を読み続けるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: thm011-20261230-110329
+着手: 2026-12-30T11:03:29+09:00
+
+成果物: content/problems/thm/THM-011.json, docs/audits/Q-THM-011.md
 
 依存: FORM-THM、FORM-MEC
 
