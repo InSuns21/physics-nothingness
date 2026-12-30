@@ -626,7 +626,7 @@
     "id": "Q-MEC-008",
     "kind": "problem",
     "title": "謎の物体を倒さないように運び続けるおじさん",
-    "asset": "問題 MEC-008（具体パスはclaim時に確定）",
+    "asset": "content/problems/mec/MEC-008.json, src/physics/banked-support.mjs, src/web/banked-support-player.mjs, tests/banked-support.test.mjs, docs/audits/Q-MEC-008.md",
     "dependencies": [
       "FORM-MEC"
     ],
