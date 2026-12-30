@@ -1,6 +1,8 @@
 # Q-MEC-103 — 丸い台の上から小球を滑らせるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261230-185033-mec103
+着手: 2026-12-30T18:50:33+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-103.json, docs/audits/Q-MEC-103.md, tests/q-mec-103.test.mjs（必要な固有検査）
