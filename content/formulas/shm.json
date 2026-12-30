@@ -43,6 +43,7 @@
     "example": "\\(m=2.0\\,\\mathrm{kg}\\)、\\(k=8.0\\,\\mathrm{N/m}\\) のとき、\n\\[\\omega=\\sqrt{\\frac{8.0}{2.0}}=2.0\\,\\mathrm{rad/s}\\]\n\\[T=\\frac{2\\pi}{2.0}\\simeq3.1\\,\\mathrm s\\]",
     "misuse": "角振動数 \\(\\omega\\) と振動数 \\(f=1/T\\) は異なります。",
     "relatedProblemIds": [
+      "SHM-107",
       "SHM-003",
       "SHM-004",
       "SHM-002",
@@ -245,6 +246,7 @@
     "example": "角振動数3 rad/s、変位+0.2 mのとき、\n\\[a=-3^2\\times0.2=-1.8\\,\\mathrm{m/s^2}\\]",
     "misuse": "変位の原点はつり合い位置です。鉛直ばねでは自然長の位置とは一致しないことがあります。",
     "relatedProblemIds": [
+      "SHM-107",
       "SHM-004",
       "SHM-101",
       "SHM-102"
