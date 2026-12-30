@@ -1,0 +1,152 @@
+{
+  "id": "EM-016",
+  "title": "電圧と電流の曲線が交わる場所を探すおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "直流回路",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-OHM-01",
+    "EM-BATTERY-01",
+    "EM-KIRCHHOFF-01",
+    "EM-POWER-01"
+  ],
+  "prerequisites": [
+    "オームの法則",
+    "キルヒホッフの法則",
+    "電力",
+    "一次関数"
+  ],
+  "assumptions": [
+    "導線の抵抗は無視する。電池の内部抵抗と外部抵抗は電流によらず一定とする。",
+    "素子Xの電圧と電流の関係は測定範囲内で変化せず、回路は各測定で定常状態に達している。"
+  ],
+  "problem": "<p>あるおじさんは、電池と抵抗、二端子の素子Xを直列につなぎ、電圧と電流を調べた。電池の起電力を \\(E\\)、内部抵抗を \\(r\\)、外部抵抗を \\(R\\) とする。素子Xにはオームの法則がそのまま成り立たない。</p><p>図1の向きを電流 \\(I\\) の正方向とし、素子の上端の電位から下端の電位を引いた値を \\(V\\) とする。ここでは \\(I,V\\) がともに0以上の範囲を調べる。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 190\" role=\"img\" aria-label=\"起電力E、内部抵抗r、外部抵抗R、素子Xの直列回路。電流Iは時計回り、素子の上端が正。\"><g stroke=\"#334155\" stroke-width=\"1.8\" fill=\"none\"><path d=\"M45 40H110M155 40H230M275 40H345V75M345 125V155H45V110M45 90V40\"/><path d=\"M27 90H63M34 110H56\"/><rect x=\"110\" y=\"30\" width=\"45\" height=\"20\" fill=\"white\"/><rect x=\"230\" y=\"30\" width=\"45\" height=\"20\" fill=\"white\"/><rect x=\"331\" y=\"75\" width=\"28\" height=\"50\" fill=\"white\"/><path d=\"M175 40H210l-8 -5m8 5 -8 5\" stroke=\"#195f99\"/><rect x=\"12\" y=\"16\" width=\"161\" height=\"115\" rx=\"5\" stroke-dasharray=\"5 4\" stroke=\"#8797a6\"/></g><g font-size=\"15\" fill=\"#263746\"><text x=\"132\" y=\"25\" text-anchor=\"middle\">r</text><text x=\"252\" y=\"25\" text-anchor=\"middle\">R</text><text x=\"22\" y=\"81\">+</text><text x=\"24\" y=\"122\">−</text><text x=\"68\" y=\"104\">E</text><text x=\"191\" y=\"30\" text-anchor=\"middle\" fill=\"#195f99\">I</text><text x=\"345\" y=\"105\" text-anchor=\"middle\">X</text><text x=\"312\" y=\"79\">+</text><text x=\"312\" y=\"130\">−</text><text x=\"305\" y=\"105\">V</text><text x=\"90\" y=\"145\" text-anchor=\"middle\">電池</text></g></svg>",
+    "caption": "図1　電池、外部抵抗、素子Xを直列につないだ回路。破線は電池の内部と外部の境界。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>素子Xの電圧を \\(V\\)、電流を \\(I\\) とする。起電力 \\(E\\)、内部抵抗 \\(r\\)、外部抵抗 \\(R\\) を用いて、\\(V\\) と \\(I\\) が満たす回路の関係式を導け。横軸を \\(V\\)、縦軸を \\(I\\) としたときの直線の傾きと両軸との交点を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>素子Xだけを別に測定し、次の結果を得た。隣り合う測定点の間では直線で近似する。</p><table><thead><tr><th>\\(V\\) (V)</th><th>0</th><th>1.0</th><th>3.0</th><th>6.0</th><th>10.0</th></tr></thead><tbody><tr><th>\\(I\\) (A)</th><td>0</td><td>0.20</td><td>0.40</td><td>0.60</td><td>0.80</td></tr></tbody></table><p>\\(E=9.0\\,\\mathrm V,\\ r=2.0\\,\\Omega,\\ R=8.0\\,\\Omega\\) とした。素子の特性と(1)の直線を同じ座標に描き、交点がどの測定点の間にあるか調べよ。さらに直線の式を用いて \\(I,V\\) を求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>同じ電池と素子のまま \\(R=3.0\\,\\Omega\\) に替えた。新たな電流と素子電圧を求めよ。二つの抵抗の場合について、素子、外部抵抗、内部抵抗の消費電力をそれぞれ求め、素子の消費電力が何倍になったか求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>次に起電力と内部抵抗がともに未知の電池に交換した。電池は二回の測定の間で変化しない。\\(R=13.0\\,\\Omega\\) のとき \\(I=0.40\\,\\mathrm A\\)、\\(R=3.0\\,\\Omega\\) のとき \\(I=0.60\\,\\mathrm A\\) であった。素子Xの表を使って二つの電流に対応する電圧を求め、未知の電池の起電力と内部抵抗を決定せよ。最後に \\(R=8.0\\,\\Omega\\) での電流を予測せよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>直列回路なので、内部抵抗、外部抵抗、素子Xには同じ電流が流れます。電池を負極から正極へ進むと電位が \\(E\\) だけ上がり、各部品を電流の向きに通ると電位が下がります。回路を一周した電位の変化は0です。</p>\\[E-rI-RI-V=0\\]\\[V=E-(r+R)I\\]<p>縦軸の電流について解くと、</p>\\[I=-\\frac{1}{r+R}V+\\frac{E}{r+R}\\]<p>傾きは \\(-1/(r+R)\\)（単位 A/V）、縦軸との交点は \\((0,E/(r+R))\\)、横軸との交点は \\((E,0)\\) です。この直線は回路の電圧関係を表すもので、素子単体の特性ではありません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>回路の電圧関係に数値を代入すると、</p>\\[I=\\frac{9.0-V}{10.0}\\]<p>縦軸との交点は0.90 A、横軸との交点は9.0 Vです。素子の特性は表の5点を順に結んで描きます。\\(V=3.0\\,\\mathrm V\\) では回路の直線の電流が0.60 Aで、素子の0.40 Aより大きくなります。\\(V=6.0\\,\\mathrm V\\) では回路の0.30 Aが素子の0.60 Aより小さいため、交点はこの二点の間です。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 390 260\" role=\"img\" aria-label=\"素子Xの電圧と電流の折れ線と負荷線の交点\"><path d=\"M54 30V218H364\" stroke=\"#374151\" fill=\"none\" stroke-width=\"1.5\"/><text x=\"14\" y=\"20\">I (A)</text><text x=\"364\" y=\"250\" text-anchor=\"end\">V (V)</text><path d=\"M54 218v4\" stroke=\"#374151\"/><text x=\"54\" y=\"238\" text-anchor=\"middle\">0</text><path d=\"M114 218v4\" stroke=\"#374151\"/><text x=\"114\" y=\"238\" text-anchor=\"middle\">2</text><path d=\"M174 218v4\" stroke=\"#374151\"/><text x=\"174\" y=\"238\" text-anchor=\"middle\">4</text><path d=\"M234 218v4\" stroke=\"#374151\"/><text x=\"234\" y=\"238\" text-anchor=\"middle\">6</text><path d=\"M294 218v4\" stroke=\"#374151\"/><text x=\"294\" y=\"238\" text-anchor=\"middle\">8</text><path d=\"M354 218v4\" stroke=\"#374151\"/><text x=\"354\" y=\"238\" text-anchor=\"middle\">10</text><path d=\"M50 198H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"202\" text-anchor=\"end\">0.2</text><path d=\"M50 178H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"182\" text-anchor=\"end\">0.4</text><path d=\"M50 158H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"162\" text-anchor=\"end\">0.6</text><path d=\"M50 138H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"142\" text-anchor=\"end\">0.8</text><path d=\"M50 118H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"122\" text-anchor=\"end\">1.0</text><path d=\"M50 98H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"102\" text-anchor=\"end\">1.2</text><path d=\"M50 78H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"82\" text-anchor=\"end\">1.4</text><path d=\"M50 58H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"62\" text-anchor=\"end\">1.6</text><path d=\"M50 38H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"42\" text-anchor=\"end\">1.8</text><polyline points=\"54,218 84,198 144,178 234,158 354,138\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\"/><circle cx=\"54\" cy=\"218\" r=\"3\" fill=\"#195f99\"/><circle cx=\"84\" cy=\"198\" r=\"3\" fill=\"#195f99\"/><circle cx=\"144\" cy=\"178\" r=\"3\" fill=\"#195f99\"/><circle cx=\"234\" cy=\"158\" r=\"3\" fill=\"#195f99\"/><circle cx=\"354\" cy=\"138\" r=\"3\" fill=\"#195f99\"/><text x=\"355\" y=\"128\" text-anchor=\"end\" fill=\"#195f99\">素子X</text><path d=\"M54 128L324 218\" fill=\"none\" stroke=\"#a64b21\" stroke-width=\"2\"/><path d=\"M54 170H180V218\" stroke=\"#a64b21\" stroke-dasharray=\"4 3\" fill=\"none\"/><circle cx=\"180\" cy=\"170\" r=\"5\" fill=\"#a64b21\" stroke=\"white\"/><text x=\"188\" y=\"190\" fill=\"#a64b21\" style=\"paint-order:stroke;stroke:white;stroke-width:3px\">A</text></svg><figcaption>図2　素子の特性と回路の直線。交点Aが両方の条件を満たす動作点。</figcaption></figure><p>この範囲で電圧は電流0.20 Aの増加に対して3.0 V増加します。傾きは15 Ωなので、点 \\((I,V)=(0.40,3.0)\\) を通る式は</p>\\[V-3.0=15(I-0.40)\\]\\[V=15I-3.0\\]<p>回路の式 \\(V=9.0-10.0I\\) と等しくおいて、</p>\\[15I-3.0=9.0-10.0I\\]\\[25I=12.0\\]\\[I=0.48\\,\\mathrm A,\\qquad V=4.2\\,\\mathrm V\\]<p>電流は0.40〜0.60 Aの範囲内であり、選んだ折れ線の区間と一致します。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>外部抵抗を替えると回路の式は \\(V=9.0-5.0I\\) になります。表の点 \\(I=0.60\\,\\mathrm A\\) では右辺が6.0 Vとなり、素子の電圧と一致します。素子の電圧は電流とともに増加し、回路の直線の電圧は減少するため、交点は一つです。</p>\\[I=0.60\\,\\mathrm A,\\qquad V=6.0\\,\\mathrm V\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 390 260\" role=\"img\" aria-label=\"素子Xの電圧と電流の折れ線と負荷線の交点\"><path d=\"M54 30V218H364\" stroke=\"#374151\" fill=\"none\" stroke-width=\"1.5\"/><text x=\"14\" y=\"20\">I (A)</text><text x=\"364\" y=\"250\" text-anchor=\"end\">V (V)</text><path d=\"M54 218v4\" stroke=\"#374151\"/><text x=\"54\" y=\"238\" text-anchor=\"middle\">0</text><path d=\"M114 218v4\" stroke=\"#374151\"/><text x=\"114\" y=\"238\" text-anchor=\"middle\">2</text><path d=\"M174 218v4\" stroke=\"#374151\"/><text x=\"174\" y=\"238\" text-anchor=\"middle\">4</text><path d=\"M234 218v4\" stroke=\"#374151\"/><text x=\"234\" y=\"238\" text-anchor=\"middle\">6</text><path d=\"M294 218v4\" stroke=\"#374151\"/><text x=\"294\" y=\"238\" text-anchor=\"middle\">8</text><path d=\"M354 218v4\" stroke=\"#374151\"/><text x=\"354\" y=\"238\" text-anchor=\"middle\">10</text><path d=\"M50 198H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"202\" text-anchor=\"end\">0.2</text><path d=\"M50 178H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"182\" text-anchor=\"end\">0.4</text><path d=\"M50 158H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"162\" text-anchor=\"end\">0.6</text><path d=\"M50 138H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"142\" text-anchor=\"end\">0.8</text><path d=\"M50 118H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"122\" text-anchor=\"end\">1.0</text><path d=\"M50 98H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"102\" text-anchor=\"end\">1.2</text><path d=\"M50 78H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"82\" text-anchor=\"end\">1.4</text><path d=\"M50 58H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"62\" text-anchor=\"end\">1.6</text><path d=\"M50 38H354\" stroke=\"#cbd5e1\" stroke-dasharray=\"2 4\"/><text x=\"45\" y=\"42\" text-anchor=\"end\">1.8</text><polyline points=\"54,218 84,198 144,178 234,158 354,138\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.4\"/><circle cx=\"54\" cy=\"218\" r=\"3\" fill=\"#195f99\"/><circle cx=\"84\" cy=\"198\" r=\"3\" fill=\"#195f99\"/><circle cx=\"144\" cy=\"178\" r=\"3\" fill=\"#195f99\"/><circle cx=\"234\" cy=\"158\" r=\"3\" fill=\"#195f99\"/><circle cx=\"354\" cy=\"138\" r=\"3\" fill=\"#195f99\"/><text x=\"355\" y=\"128\" text-anchor=\"end\" fill=\"#195f99\">素子X</text><path d=\"M54 128L324 218\" fill=\"none\" stroke=\"#a64b21\" stroke-width=\"2\"/><path d=\"M54 170H180V218\" stroke=\"#a64b21\" stroke-dasharray=\"4 3\" fill=\"none\"/><circle cx=\"180\" cy=\"170\" r=\"5\" fill=\"#a64b21\" stroke=\"white\"/><text x=\"188\" y=\"190\" fill=\"#a64b21\" style=\"paint-order:stroke;stroke:white;stroke-width:3px\">A</text><path d=\"M54 38L324 218\" fill=\"none\" stroke=\"#18704a\" stroke-width=\"2\"/><path d=\"M54 158H234V218\" stroke=\"#18704a\" stroke-dasharray=\"4 3\" fill=\"none\"/><circle cx=\"234\" cy=\"158\" r=\"5\" fill=\"#18704a\" stroke=\"white\"/><text x=\"242\" y=\"148\" fill=\"#18704a\" style=\"paint-order:stroke;stroke:white;stroke-width:3px\">B</text></svg><figcaption>図3　外部抵抗が小さくなると回路の直線が変わり、動作点がAからBへ移る。</figcaption></figure><p>電力は電圧と電流の積です。素子は \\(VI\\)、外部抵抗と内部抵抗はオームの法則を用いてそれぞれ \\(RI^2,\\ rI^2\\) となります。代入すると次のようになります（表は丸め前の値）。</p><table><thead><tr><th>消費電力 (W)</th><th>8.0 Ω</th><th>3.0 Ω</th></tr></thead><tbody><tr><th>素子 \\(VI\\)</th><td>4.2×0.48=2.016</td><td>6.0×0.60=3.600</td></tr><tr><th>外部 \\(RI^2\\)</th><td>8.0×0.48²=1.8432</td><td>3.0×0.60²=1.080</td></tr><tr><th>内部 \\(rI^2\\)</th><td>2.0×0.48²=0.4608</td><td>2.0×0.60²=0.720</td></tr></tbody></table><p>素子の消費電力の比は</p>\\[\\frac{3.600}{2.016}\\simeq1.79\\]<p>約1.8倍です。また各列の和は4.32 Wと5.40 Wであり、電池の供給電力 \\(EI\\) と一致します。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>未知の起電力を \\(E'\\)、内部抵抗を \\(r'\\) とします。表から \\(I_1=0.40\\,\\mathrm A\\) のとき \\(V_1=3.0\\,\\mathrm V\\)、\\(I_2=0.60\\,\\mathrm A\\) のとき \\(V_2=6.0\\,\\mathrm V\\) です。電池の端子電圧は素子と外部抵抗の電圧の和です。</p>\\[U_1=V_1+R_1I_1,\\quad U_2=V_2+R_2I_2\\]<p>二回で同じ電池なので、\\(U_1=E'-r'I_1,\\ U_2=E'-r'I_2\\) です。差をとると未知の起電力が消去できます。</p>\\[r'=\\frac{U_1-U_2}{I_2-I_1}\\]<p>測定値を代入します。</p>\\[U_1=3.0+13.0\\times0.40=8.2\\,\\mathrm V\\]\\[U_2=6.0+3.0\\times0.60=7.8\\,\\mathrm V\\]\\[r'=\\frac{8.2-7.8}{0.60-0.40}=2.0\\,\\Omega\\]\\[E'=8.2+2.0\\times0.40=9.0\\,\\mathrm V\\]<p>元の電池と同じ起電力・内部抵抗を得たので、\\(R=8.0\\,\\Omega\\) のときは(2)と同じ式になります。予測は \\(I=0.48\\,\\mathrm A\\) です。なお実際に同じ電池であると断定したわけではなく、このモデルの二つのパラメータが一致したという結論です。</p>"
+    }
+  ],
+  "numericalResult": "R=8.0 Ω: I=0.48 A, V=4.2 V。R=3.0 Ω: I=0.60 A, V=6.0 V。逆算 E=9.0 V, r=2.0 Ω。",
+  "questionFormats": [
+    "numerical",
+    "graph"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      2,
+      3,
+      4
+    ],
+    "graph": [
+      2
+    ]
+  },
+  "animation": {
+    "kind": "dc-load-line",
+    "afterQuestion": 3,
+    "params": {
+      "E": 9,
+      "r": 2,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0.2,
+          1
+        ],
+        [
+          0.4,
+          3
+        ],
+        [
+          0.6,
+          6
+        ],
+        [
+          0.8,
+          10
+        ]
+      ],
+      "minR": 3,
+      "maxR": 13,
+      "initialR": 8,
+      "duration": 5
+    },
+    "caption": "図4　外部抵抗の変更に対する定常動作点。時間応答ではなく抵抗値の走査。",
+    "learningGoal": "外部抵抗を変えると直線の傾きと交点が変わることを、電流・電圧・電力とともに確認します。"
+  },
+  "lecture": {
+    "title": "動作点付近の微小変化",
+    "html": "<p>素子の特性を \\(V=f(I)\\) と表します。ある動作点 \\((I_0,V_0)\\) の近くで電流を \\(\\Delta I\\) だけ変えたとき、電圧の変化を直線で近似すると</p>\\[\\Delta V\\simeq r_{\\mathrm d}\\Delta I,\\qquad r_{\\mathrm d}=\\left.\\frac{df}{dI}\\right|_{I=I_0}\\]<p>\\(r_{\\mathrm d}\\) は微分抵抗と呼ばれ、単位はΩです。直流の電圧と電流の比 \\(V_0/I_0\\) とは区別します。本問の(2)の点では \\(r_{\\mathrm d}=15\\,\\Omega\\) ですが、\\(V_0/I_0=4.2/0.48=8.75\\,\\Omega\\) です。</p><p>抵抗を固定したまま起電力だけを小さく変えると、変更前後の電圧関係は</p>\\[E_0=(r+R)I_0+f(I_0)\\]\\[E_0+\\Delta E=(r+R)(I_0+\\Delta I)+f(I_0+\\Delta I)\\]<p>差を取り、素子の微小変化の式を代入すると、</p>\\[\\Delta E=(r+R)\\Delta I+\\Delta V\\]\\[\\Delta I\\simeq\\frac{\\Delta E}{r+R+r_{\\mathrm d}}\\]<p>例えば(2)で起電力だけが0.50 V増えると、電流の増加は0.50/25=0.020 Aです。新しい電流0.50 Aは同じ折れ線区間内にあるので、このモデルでは近似でなく正確な結果になります。折れ線の角では左右の傾きが異なり、区間をまたぐ場合は再び回路の式と特性を照合する必要があります。実素子では温度や時間依存性も考慮します。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは抵抗を替えると交点が動くことを確かめ、別の電池でも同じ場所に戻ることを確認したかったようです。何に電力を供給するつもりだったのかは分かりません。</p><p>電子回路の設計では、電源と抵抗の制約を表す直線を負荷線といい、ダイオードなどの非線形素子の特性との交点から動作点を決めます。適切な電流・電圧を選び、過大な電力を避けるために用いる方法です。本問の素子の折れ線は特定の実在製品の特性を示したものではありません。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax, University Physics Volume 2, 10.1 Electromotive Force",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-1-electromotive-force",
+      "scope": "起電力、内部抵抗、端子電圧、電力の関係。一般法則のみ参照。"
+    },
+    {
+      "title": "OpenStax, University Physics Volume 2, 9.4 Ohm’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law",
+      "scope": "オームの法則に従わない素子の電圧と電流。"
+    },
+    {
+      "title": "James M. Fiore, Semiconductor Devices — Theory and Application, 2.4 Diode Circuit Models",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Semiconductor_Devices_-_Theory_and_Application_(Fiore)/02%3A_PN_Junctions_and_Diodes/2.4%3A_Diode_Circuit_Models",
+      "scope": "動作点、直流抵抗と微分抵抗の区別。一般的な手法のみ参照。"
+    }
+  ],
+  "rightsReview": "独自の素子特性・数値・回路図・設問・解説を作成。一般法則・解析方法のみ参照し、第三者の図や本文・問題を転載しない。",
+  "verification": "高校標準解法で全問を自己試解し、回路電圧・電力収支・折れ線の範囲・逆算を検算。独立読者による試解は未実施。"
+}
