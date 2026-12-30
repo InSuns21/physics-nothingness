@@ -254,6 +254,8 @@ const accelPendTarget=problems.find(p=>p.id==='SHM-102');
 if(scope?.problems?.includes('SHM-102')&&accelPendTarget&&!problemTargets.includes(accelPendTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(accelPendTarget);}
 const bounceTarget=problems.find(p=>p.id==='MEC-116');
 if(scope?.problems?.includes('MEC-116')&&bounceTarget&&!problemTargets.includes(bounceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bounceTarget);}
+const twoBallTarget=problems.find(p=>p.id==='MEC-113');
+if(scope?.problems?.includes('MEC-113')&&twoBallTarget&&!problemTargets.includes(twoBallTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(twoBallTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -358,6 +360,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       await expect(player.locator('[data-accel-pend-graphic] svg')).toBeVisible();
       await page.emulateMedia({media:'screen'});
     }
+    if(p.id==='SHM-107'){
+      const player=page.locator('[data-animation-kind="rotating-spring"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});await player.scrollIntoViewIfNeeded();await player.locator('[data-reset]').click();
+        await expect(out).toContainText('r = 0.550 m');await slider.fill('0.5');await expect(out).toContainText('t = 1.000 s');
+        await expect(player.locator('[data-rotating-block="1"]')).toBeVisible();await expect(player.locator('[data-rotating-graph] svg')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      }
+      await player.locator('[data-reset]').click();await player.locator('[data-play]').click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await player.locator('[data-play]').click();await expect(player.locator('[data-play]')).toHaveText('再生');
+      await page.emulateMedia({media:'print'});await expect(player.locator('[data-rotating-graph] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='SHM-101'){
       const player=page.locator('[data-animation-kind="incline-spring"]'),slider=player.locator('[data-time]'),origin=player.locator('[data-incline-origin]'),out=player.locator('[data-state]');
       for(const width of [1280,768,390]){
@@ -394,6 +407,27 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await page.emulateMedia({media:'print'});
       await expect(player.locator('[data-radial-graphic] svg')).toBeVisible();
+      await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-113'){
+      const player=page.locator('[data-animation-kind="two-ball-rebound"]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-two-floor]').click();
+        await expect(out).toContainText('床反発直後');
+        await expect(out).toContainText('A：3.00 m/s');
+        await player.locator('[data-two-impact]').click();
+        await expect(out).toContainText('球間反発直後');
+        await expect(out).toContainText('B：3.00 m/s');
+        await player.locator('[data-two-apex]').click();
+        await expect(out).toContainText('0.450 m');
+        await expect(player.locator('[data-two-ball="B"]')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('落下');
+      }
+      await page.emulateMedia({media:'print'});
+      await expect(player.locator('svg')).toBeVisible();
       await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-116'){
