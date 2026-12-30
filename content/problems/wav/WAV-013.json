@@ -1,0 +1,117 @@
+{
+  "id": "WAV-013",
+  "title": "風の中で音を往復させるおばさん",
+  "category": "WAV",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "相対運動",
+    "数値計算",
+    "誤差"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "WAV-BASIC-01",
+    "MEC-RELATIVE-01"
+  ],
+  "prerequisites": [
+    "速度の合成",
+    "三平方の定理",
+    "音の伝播時間"
+  ],
+  "assumptions": [
+    "風の速度と空気に対する音速は場所・時刻によらない。風は水平で音速より遅い。",
+    "反射、温度勾配、装置による風の乱れ、送受信の遅延は無視する。"
+  ],
+  "problem": "<p>おばさんは短い音を送信・受信できる器具を二つ、距離 \\(L\\) だけ離して固定します。片方からもう片方へ音を送り、次に送受信の役割を交換して、それぞれの伝播時間を測ります。器具を結ぶ軸を \\(x\\) 軸とし、正方向の伝播時間を \\(t_{x+}\\)、負方向を \\(t_{x-}\\) とします。</p><p>一様な風の速度を地面に対して \\(\\boldsymbol w=(w_x,w_y)\\) とし、空気に対する音速を \\(c\\) とします。空気に対して音は全方向に速さ \\(c\\) で広がります。地面に対しては、これに風の速度が加わります。</p><p>同様の器具の組を \\(y\\) 軸にも距離 \\(L\\) だけ離して設置し、伝播時間を \\(t_{y+},t_{y-}\\) とします。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 420 220\" role=\"img\" aria-label=\"直交する二組の固定送受音器。水平の風が斜めに吹く。各組の間隔はL。\"><rect x=\"20\" y=\"15\" width=\"380\" height=\"190\" rx=\"4\" fill=\"#edf4f8\"/><path d=\"M42 112H384l-8-5m8 5-8 5M210 196V28l-5 8m5-8 5 8\" fill=\"none\" stroke=\"#637888\"/><path d=\"M117 112H303M210 43V181\" stroke=\"#195f99\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><g fill=\"#365a73\"><rect x=\"109\" y=\"104\" width=\"16\" height=\"16\" rx=\"3\"/><rect x=\"295\" y=\"104\" width=\"16\" height=\"16\" rx=\"3\"/><rect x=\"202\" y=\"35\" width=\"16\" height=\"16\" rx=\"3\"/><rect x=\"202\" y=\"173\" width=\"16\" height=\"16\" rx=\"3\"/></g><path d=\"M117 139V145H303V139M229 43H236V181H229\" fill=\"none\" stroke=\"#637888\"/><path d=\"M58 75L111 36l-11 2m11-2-5 10\" fill=\"none\" stroke=\"#a05a1b\" stroke-width=\"2.5\"/><g font-size=\"13\" fill=\"#344652\"><text x=\"44\" y=\"84\">風 w</text><text x=\"365\" y=\"103\">x</text><text x=\"220\" y=\"27\">y</text><text x=\"204\" y=\"160\" text-anchor=\"middle\">L</text><text x=\"245\" y=\"113\">L</text><text x=\"96\" y=\"101\">A</text><text x=\"309\" y=\"101\">B</text><text x=\"180\" y=\"44\">D</text><text x=\"180\" y=\"183\">C</text></g></svg>",
+    "caption": "図1　互いに直交する二組の器具（上から見た模式図）。AからBがx正方向、CからDがy正方向。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>風が \\(x\\) 軸に平行な場合（\\(w_y=0\\)）、伝播時間 \\(t_{x+},t_{x-}\\) を \\(L,c,w_x\\) で表せ。逆に、測定した二つの伝播時間から \\(c,w_x\\) を求める式を導け。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>横風 \\(w_y\\) もある場合、音のうち受音器に届く部分の地面に対する速度は器具を結ぶ軸に平行になる。速度の合成から、正方向・負方向の地面に対する速さ \\(v_{x+},v_{x-}\\) を求めよ。さらに、二つの伝播時間から \\(w_x\\) を求める式は問1と変わるか説明せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(y\\) 軸の測定も行い、次の値を得た。表の値は距離を伝播時間で割った値であり、単位は \\(\\mathrm{m/s}\\) である。</p><table><thead><tr><th>軸</th><th>正方向 \\(L/t_+\\)</th><th>負方向 \\(L/t_-\\)</th></tr></thead><tbody><tr><td>x</td><td>345.906</td><td>333.906</td></tr><tr><td>y</td><td>347.947</td><td>331.947</td></tr></tbody></table><p>風の二成分と風速の大きさを求めよ。次に、問2の結果を用いて、空気に対する音速を \\(x\\) 軸と \\(y\\) 軸の測定からそれぞれ求め、有効数字3桁で答えよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>横風を無視して \\(x\\) 軸の往復の速さの算術平均を音速としたとき、真の音速との差を文字式で表し、問3の条件でその差を \\(\\mathrm{m/s}\\) で求めよ。途中の丸めによる誤差を避けるため、差の式を分母に和が現れる形に変形して計算せよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>地面に対して音は風に運ばれるため、正方向には速さ \\(c+w_x\\)、負方向には速さ \\(c-w_x\\) で進みます。風速は音速より小さいため、両方とも正です。</p>\\[t_{x+}=\\frac L{c+w_x},\\qquad t_{x-}=\\frac L{c-w_x}.\\]<p>時間の逆数に距離をかけると速さになります。</p>\\[\\frac L{t_{x+}}=c+w_x,\\qquad \\frac L{t_{x-}}=c-w_x.\\]<p>和と差をとれば</p>\\[\\boxed{c=\\frac L2\\left(\\frac1{t_{x+}}+\\frac1{t_{x-}}\\right)},\\]\\[\\boxed{w_x=\\frac L2\\left(\\frac1{t_{x+}}-\\frac1{t_{x-}}\\right)}.\\]<p>時間そのものを平均するのではなく、伝播時間の逆数を平均する点に注意します。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>受音器に届く音の地面に対する速度の \\(y\\) 成分は0です。したがって空気に対する音の速度の \\(y\\) 成分は \\(-w_y\\) でなければなりません。空気に対する速さは \\(c\\) なので、三平方の定理からその \\(x\\) 成分は正方向で \\(+\\sqrt{c^2-w_y^2}\\)、負方向で \\(-\\sqrt{c^2-w_y^2}\\) です。</p><figure><svg viewBox=\"0 0 420 190\" role=\"img\" aria-label=\"速度の合成。空気に対する音の速度は横風と反対の成分を持ち、風との合成は水平になる。\"><path d=\"M40 45H365\" stroke=\"#637888\" stroke-dasharray=\"5 4\"/><path d=\"M40 45L270 130l-12-1m12 1-7-9\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M270 130L345 45l-3 12m3-12-12 5\" fill=\"none\" stroke=\"#a05a1b\" stroke-width=\"2.5\"/><path d=\"M40 45H345l-10-5m10 5-10 5\" fill=\"none\" stroke=\"#344652\" stroke-width=\"2.5\"/><path d=\"M270 130V45M40 130H270\" fill=\"none\" stroke=\"#788995\" stroke-dasharray=\"4 3\"/><g font-size=\"13\" fill=\"#344652\"><text x=\"125\" y=\"35\">地面に対する速度</text><text x=\"88\" y=\"104\" fill=\"#195f99\">空気に対する音速 c</text><text x=\"310\" y=\"102\" fill=\"#a05a1b\">風 w</text><text x=\"276\" y=\"90\">wᵧ</text><text x=\"142\" y=\"150\">√(c²−wᵧ²)</text><text x=\"279\" y=\"32\">wₓ</text></g></svg><figcaption>図2　正方向の速度の合成（横風成分は見やすく誇張）。</figcaption></figure><p>風の \\(x\\) 成分を加え、負方向については速さを正の数で書くと</p>\\[\\boxed{v_{x+}=\\sqrt{c^2-w_y^2}+w_x},\\]\\[\\boxed{v_{x-}=\\sqrt{c^2-w_y^2}-w_x}.\\]<p>風速の大きさが \\(c\\) より小さいので、両方向への伝播が可能です。差をとると平方根の項は消えます。</p>\\[w_x=\\frac{v_{x+}-v_{x-}}2=\\boxed{\\frac L2\\left(\\frac1{t_{x+}}-\\frac1{t_{x-}}\\right)}.\\]<p>問1と同じ式です。しかし平均 \\(q_x=(v_{x+}+v_{x-})/2\\) は \\(\\sqrt{c^2-w_y^2}\\) となり、横風があるときは音速そのものより小さくなります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>二軸それぞれの往復の速さの差の半分が風の軸方向成分です。</p>\\[w_x=\\frac{345.906-333.906}{2}=\\boxed{6.00\\,\\mathrm{m/s}},\\]\\[w_y=\\frac{347.947-331.947}{2}=\\boxed{8.00\\,\\mathrm{m/s}}.\\]<p>したがって風速は</p>\\[|\\boldsymbol w|=\\sqrt{6.00^2+8.00^2}=\\boxed{10.0\\,\\mathrm{m/s}}.\\]<p>往復の速さの平均は</p>\\[q_x=\\frac{345.906+333.906}{2}=339.906\\,\\mathrm{m/s},\\]\\[q_y=\\frac{347.947+331.947}{2}=339.947\\,\\mathrm{m/s}.\\]<p>問2の関係 \\(q_x^2=c^2-w_y^2\\) と、軸を入れ替えた \\(q_y^2=c^2-w_x^2\\) より</p>\\[c=\\sqrt{339.906^2+8.00^2}\\simeq\\boxed{340\\,\\mathrm{m/s}},\\]\\[c=\\sqrt{339.947^2+6.00^2}\\simeq\\boxed{340\\,\\mathrm{m/s}}.\\]<p>二つの平均は異なりますが、横風を補正すれば同じ音速が得られます。表の丸めを考慮して有効数字3桁にそろえました。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>横風を無視した値は \\(q_x\\)、真の値は \\(c\\) です。過小評価の大きさは</p>\\[\\begin{aligned}c-q_x&=c-\\sqrt{c^2-w_y^2}\\\\&=\\frac{c^2-(c^2-w_y^2)}{c+\\sqrt{c^2-w_y^2}}\\\\&=\\boxed{\\frac{w_y^2}{c+q_x}}.\\end{aligned}\\]<p>数値を代入すると</p>\\[c-q_x\\simeq\\frac{8.00^2}{340+339.906}=\\boxed{0.0941\\,\\mathrm{m/s}}.\\]<p>二つの近い速さを先に丸めて引くと誤差が大きくなります。この変形により小さな横風の影響を安定して評価できます。なお、この影響がある場合でも、往復の速さの差から求める風の軸方向成分には補正が不要です。</p>"
+    }
+  ],
+  "numericalResult": "wₓ=6.00 m/s、wᵧ=8.00 m/s、風速10.0 m/s、c=340 m/s、x軸平均の過小評価0.0941 m/s。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4
+    ],
+    "qualitative": [
+      2
+    ]
+  },
+  "animation": {
+    "kind": "wind-pulse-transit",
+    "afterQuestion": 4,
+    "params": {
+      "L": 3.4,
+      "c": 340,
+      "wx": 6,
+      "wy": 8
+    },
+    "caption": "図3　各方向を横に回転して表示。青は空気中を広がる波面、茶は風で移動した波面の中心、緑は受音器へ進む音の位置。時刻は到達までの割合に対応する。",
+    "learningGoal": "風が波面の中心を移動させることと、向きを変えると伝播時間が異なることを確認する。"
+  },
+  "lecture": {
+    "title": "音の波面を地面の座標で記述する",
+    "html": "<p>時刻0に原点で出た短い音は、空気とともに移動する座標では半径 \\(ct\\) の円（水平断面）として広がります。一様な風では中心が \\(\\boldsymbol w t\\) だけ移るので、地面の位置 \\(\\boldsymbol r\\) が波面上にある条件は</p>\\[|\\boldsymbol r-\\boldsymbol wt|^2=c^2t^2.\\]<p>受音器を \\(L\\boldsymbol e\\) に置き、\\(\\boldsymbol e\\) を送信器から受音器へ向く単位ベクトルとします。風の平行成分を \\(w_\\parallel\\)、垂直成分を \\(w_\\perp\\) とすると</p>\\[(L-w_\\parallel t)^2+w_\\perp^2t^2=c^2t^2.\\]<p>正の到達時刻に対して \\(L/t=w_\\parallel+\\sqrt{c^2-w_\\perp^2}\\) が得られ、問2と一致します。さらに横風が音速より十分小さいとき、問4の式から \\(c-q_x\\simeq w_y^2/(2c)\\) となります。風が二倍なら小さな横風による速度偏差は約四倍です。実際の空気では風・温度の空間変化や器具の影響も考慮する必要があります。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは音を東西と南北に往復させ、風の向きと速さを数値にできることを確かめました。その日は特に風を測らなければならない用事はありませんでした。</p><p>実際の超音波風速計は、対向する送受音器の間の伝播時間を両方向で測定し、風の成分を求めます。複数の軸を設ければ三次元の風も測定でき、横風による音速の補正は音速から温度を推定するときにも重要です。</p>"
+  },
+  "sources": [
+    {
+      "title": "University of Manchester, Centre for Atmospheric Science: Sonic Anemometers",
+      "url": "https://www.cas.manchester.ac.uk/restools/instruments/meteorology/sonic/",
+      "scope": "対向送受音器の伝播時間差・複数軸の風速計測（本文確認 2026-12-30）。"
+    },
+    {
+      "title": "Recovery of the three-dimensional wind and sonic temperature data from a physically deformed sonic anemometer, Atmospheric Measurement Techniques 11 (2018), 5981–6004",
+      "url": "https://amt.copernicus.org/articles/11/5981/2018/index.html",
+      "scope": "式(18)–(20)、横風による音速補正の符号（本文確認 2026-12-30）。"
+    }
+  ],
+  "rightsReview": "original。一般原理・技術の参照のみ。装置設定、図、数値、設問、解説、コードは独自作成。転載なし。",
+  "verification": "二軸の往復速度と横風補正を自己試解し、波面の到達条件・無風極限・逆方向を単体検査。差分ブラウザ検査を追加。人間の独立試解・公開画面目視は未実施。"
+}

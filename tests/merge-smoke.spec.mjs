@@ -201,6 +201,8 @@ const crossedTarget=problems.find(p=>p.id==='WAV-010');
 if(scope?.problems?.includes('WAV-010')&&crossedTarget&&!problemTargets.includes(crossedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(crossedTarget);}
 const pulseTarget=problems.find(p=>p.id==='WAV-012');
 if(scope?.problems?.includes('WAV-012')&&pulseTarget&&!problemTargets.includes(pulseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pulseTarget);}
+const windTarget=problems.find(p=>p.id==='WAV-013');
+if(scope?.problems?.includes('WAV-013')&&windTarget&&!problemTargets.includes(windTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(windTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -569,6 +571,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='WAV-013'){
+      const player=page.locator('[data-animation-kind="wind-pulse-transit"]'),slider=player.locator('[data-time]'),dir=player.locator('[data-wind-dir]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await dir.selectOption('xp');await slider.fill('1');await expect(out).toContainText('345.906 m/s');await expect(out).toContainText('到着');await expect(player.locator('[data-wind-ray]')).toHaveAttribute('cx','365');
+        await dir.selectOption('xm');await slider.fill('1');await expect(out).toContainText('333.906 m/s');
+        await dir.selectOption('yp');await slider.fill('1');await expect(out).toContainText('347.947 m/s');
+        await dir.selectOption('ym');await slider.fill('1');await expect(out).toContainText('331.947 m/s');
+        await slider.fill('0.5');await expect(out).toContainText('伝播中');
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+        await player.screenshot({path:info.outputPath('wind-pulse-transit-'+width+'.png')});
+      }
+      await play.click();await expect(play).toHaveAttribute('aria-pressed','true');await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(slider).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='WAV-012'){
       const player=page.locator('[data-animation-kind="accelerating-pulse-source"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
