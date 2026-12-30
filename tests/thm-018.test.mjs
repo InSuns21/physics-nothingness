@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {thm018Params,thm018State,thm018Pressure,thm018Graphic,thm018Graph,thm018Animation} from '../src/physics/thm-018.mjs';
+const p=thm018Params({a:2,P0:100000,v:.003,T:300,R:8.31,cycles:6,duration:12});
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8*Math.max(1,Math.abs(b)),a+' != '+b);
+test('THM-018 pressure and intake examples',()=>{near(thm018Pressure(p,1),200000);near(thm018Pressure(p,2),800000/3);near(thm018Pressure(p,3),2800000/9);near(thm018State(p,3).inletV,.004);near(thm018State(p,4).N-thm018State(p,2).N,200/2493);near(thm018Pressure(p,100),400000);});
+test('THM-018 conservation during equalization, positive intake and alternating sides',()=>{for(const a of [1.001,1.5,2,4]){const t=thm018Params({...p,a});for(let n=0;n<6;n++){const s=thm018State(t,2*n),q=thm018State(t,2*n+1),next=thm018State(t,2*n+2);near(s.N,q.N);near(q.pL,q.pR);near(s.VL+s.VR,(a+1)*t.v);near(next.small,a*q.q);near(next.N-q.N,(next.small-s.small)*t.v/(t.R*t.T));assert.ok(next.N>q.N);assert.ok(q.inletV<a*t.v);assert.ok(s.VL!==next.VL);}}});
+test('THM-018 validate and render',()=>{assert.throws(()=>thm018Params({...p,a:1}));assert.throws(()=>thm018State(p,.1));const s=thm018State(p,0);assert.match(thm018Graphic(p,s),/role="img"/);assert.match(thm018Graph(p,s),/圧縮回数/);assert.match(thm018Animation({params:p,caption:'図',learningGoal:'確認'}),/data-animation-kind="thm-018"/);});
