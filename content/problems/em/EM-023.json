@@ -1,0 +1,132 @@
+{
+  "id": "EM-023",
+  "title": "薄い板の左右の電圧を何度も測るおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "電場",
+    "磁場",
+    "荷電粒子",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 22,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-CURRENT-01",
+    "EM-LORENTZ-01",
+    "EM-UNIFORM-01",
+    "EM-FIELD-01"
+  ],
+  "prerequisites": [
+    "電流と電荷の移動",
+    "磁場中の荷電粒子に働く力",
+    "電場と電位差",
+    "力のつり合い"
+  ],
+  "assumptions": [
+    "電流を運ぶ粒子は1種類で、1個の電荷を q（正または負）、単位体積当たりの個数を n とする。粒子以外の背景電荷は動かない。",
+    "板内の電流密度と横電場は一様とし、左右の接点からは電流が流れない。十分時間が経過した定常状態のみを扱う。端の影響は無視する。"
+  ],
+  "problem": "<p>あるおじさんは、幅 \\(w\\)、厚さ \\(t\\) の長方形の薄板の両端から電流を流し、長い辺の左右の接点 L、R の電位差を測った。図1は薄板を正面から見た図である。右向きを \\(x\\) 軸、上向きを \\(y\\) 軸の正方向とし、紙面の手前向きを \\(z\\) 軸の正方向とする。</p><p>電流 \\(I\\) は \\(y\\) 軸正方向を正とし、一様な磁束密度 \\(B\\) は \\(z\\) 軸正方向を正とする。電流を運ぶ粒子の平均速度の \\(y\\) 成分を \\(v_y\\)、横向きの電場の成分を \\(E_x\\) とし、電位差を \\(U=V_{\\mathrm R}-V_{\\mathrm L}\\) と定義する。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 270\" role=\"img\" aria-label=\"長方形薄板の上面。電流は上向き、磁場は手前向き、左右に電圧計の接点。幅w、厚さt。\"><rect x=\"110\" y=\"24\" width=\"154\" height=\"184\" rx=\"2\" fill=\"#e6f0f6\" stroke=\"#354758\" stroke-width=\"2\"/><g fill=\"#354758\"><circle cx=\"110\" cy=\"116\" r=\"4\"/><circle cx=\"264\" cy=\"116\" r=\"4\"/></g><path d=\"M110 116H57V170H165M264 116H318V170H209\" stroke=\"#354758\" fill=\"none\" stroke-width=\"1.6\"/><circle cx=\"187\" cy=\"170\" r=\"22\" fill=\"white\" stroke=\"#354758\" stroke-width=\"1.6\"/><text x=\"187\" y=\"175\" text-anchor=\"middle\" font-size=\"15\">V</text><g fill=\"none\" stroke=\"#216995\" stroke-width=\"2\"><path d=\"M187 83V38m-5 10 5-10 5 10M187 15V3m-5 9 5-9 5 9\"/></g><text x=\"201\" y=\"55\" fill=\"#216995\">I</text><g stroke=\"#64748b\" fill=\"none\"><circle cx=\"137\" cy=\"54\" r=\"9\"/><circle cx=\"238\" cy=\"54\" r=\"9\"/><circle cx=\"137\" cy=\"190\" r=\"9\"/><circle cx=\"238\" cy=\"190\" r=\"9\"/><path d=\"M110 214V239M264 214V239M110 229H264m-154 0 6-4m-6 4 6 4m148-4-6-4m6 4-6 4M297 207H366V215H297Z M373 207V215m-4-8 4 0m-4 8 4 0M325 85H366m-8-4 8 4-8 4M325 85V39m-4 8 4-8 4 8\"/></g><g fill=\"#64748b\"><circle cx=\"137\" cy=\"54\" r=\"2\"/><circle cx=\"238\" cy=\"54\" r=\"2\"/><circle cx=\"137\" cy=\"190\" r=\"2\"/><circle cx=\"238\" cy=\"190\" r=\"2\"/></g><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"96\" y=\"109\" text-anchor=\"end\">L</text><text x=\"276\" y=\"109\">R</text><text x=\"187\" y=\"250\" text-anchor=\"middle\">幅 w</text><text x=\"331\" y=\"199\" text-anchor=\"middle\">側面</text><text x=\"382\" y=\"215\" text-anchor=\"middle\">t</text><text x=\"366\" y=\"101\">x</text><text x=\"334\" y=\"37\">y</text><text x=\"17\" y=\"258\">⊙：紙面の手前向きの磁場</text></g></svg>",
+    "caption": "図1　薄板の正面と側面。L、R は同じ高さの左右の接点。⊙は B が正の例。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "時間 \\(\\Delta t\\) に粒子が電流の向きに垂直な断面を通過することを考え、\\(I\\) を \\(n,q,w,t,v_y\\) で表せ。\\(I\\gt0\\) のとき、\\(q\\gt0\\)、\\(q\\lt0\\) のそれぞれで粒子の速度の向きを答えよ。"
+    },
+    {
+      "id": 2,
+      "html": "\\(I\\gt0,B\\gt0\\) とする。粒子が磁場から受ける力の向きは、\\(q\\) の正負によって変わるか。横方向に粒子が流れない定常状態の力のつり合いから \\(E_x\\) を求め、電位差 \\(U\\) を \\(I,B,n,q,t\\) で表せ。"
+    },
+    {
+      "id": 3,
+      "html": "\\(I=0.80\\,\\mathrm A\\)、\\(t=1.0\\,\\mathrm{mm}\\)、\\(|q|=1.6\\times10^{-19}\\,\\mathrm C\\) とする。次の表は磁場を変えて測定した結果である。<table><thead><tr><th scope=\"col\">\\(B\\) (T)</th><th scope=\"col\">\\(U\\) (V)</th></tr></thead><tbody><tr><td>−0.50</td><td>0.050</td></tr><tr><td>−0.25</td><td>0.025</td></tr><tr><td>0</td><td>0</td></tr><tr><td>0.25</td><td>−0.025</td></tr><tr><td>0.50</td><td>−0.050</td></tr></tbody></table>横軸を \\(B\\)、縦軸を \\(U\\) とするグラフを描き、傾きから \\(q\\) の符号と \\(n\\) を求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "問3の薄板を用いて \\(B=0.50\\,\\mathrm T\\) に固定した。電流を \\(-0.80\\,\\mathrm A\\) にすると \\(U\\) はいくらになるか。さらに電流と磁場の両方を問3の正の値から反転した場合の \\(U\\) を求めよ。また、電流と磁場を変えず板の幅だけを2倍にしたとき、横向きの電場の大きさと電位差の大きさがそれぞれどう変化するか説明せよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>電流の向きに垂直な断面の面積は \\(wt\\) です。時間 \\(\\Delta t\\) に平均して移動する距離の大きさは \\(|v_y|\\Delta t\\) なので、断面を通る粒子数は</p>\\[N=nwt|v_y|\\Delta t.\\]<p>電荷の符号と通過の向きの両方を含め、上向きに正電荷が移動する場合を正の電流とします。よって断面を通る電荷の符号付き流量は \\(nqwtv_y\\Delta t\\) です。これを時間で割れば</p>\\[I=nqwtv_y,\\qquad v_y=\\frac{I}{nqwt}.\\]<p>\\(I\\gt0\\) のとき、正電荷は上向き、負電荷は下向きに移動します。電流の向きと担体の移動方向を区別することが大切です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>正電荷が上向きに移動するとき、手前向きの磁場による磁気力は右向きです。負電荷なら速度が逆になりますが、電荷の符号も反対になるので、やはり右向きです。したがって磁気力の \\(x\\) 成分は符号を含めて</p>\\[F_{\\mathrm m,x}=qv_yB=\\frac{IB}{nwt}.\\]<p>このため右側に担体が偏ります。横方向の電場による電気力が磁気力を打ち消し、定常状態になります。解答図1は負電荷の場合です。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 175\" role=\"img\" aria-label=\"正の電流と手前向き磁場の場合、負の担体の速度は下、磁気力は右、電気力は左、横電場は右。\"><circle cx=\"190\" cy=\"78\" r=\"14\" fill=\"#e1edf5\" stroke=\"#354758\" stroke-width=\"1.5\"/><text x=\"190\" y=\"83\" text-anchor=\"middle\">−</text><g stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M204 78H294m-9-5 9 5-9 5\" stroke=\"#a65b26\"/><path d=\"M176 78H86m9-5-9 5 9 5\" stroke=\"#216995\"/><path d=\"M190 95V139m-5-9 5 9 5-9\" stroke=\"#64748b\" stroke-dasharray=\"5 3\"/><path d=\"M50 30H119m-8-4 8 4-8 4\" stroke=\"#287b63\"/></g><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"52\" y=\"20\" fill=\"#287b63\">横電場 Eₓ</text><text x=\"87\" y=\"65\" fill=\"#216995\">電気力</text><text x=\"251\" y=\"65\" fill=\"#a65b26\">磁気力</text><text x=\"203\" y=\"126\">速度 v</text><text x=\"316\" y=\"30\">B：⊙</text><text x=\"200\" y=\"163\" text-anchor=\"middle\">横方向の2力は等しく反対向き</text></g></svg><figcaption>解答図1　負の担体の横方向の力。速度と電場は力ではありません。長手方向の駆動と散乱はここでは扱いません。</figcaption></figure><p>横方向の力のつり合いは</p>\\[qE_x+qv_yB=0.\\]<p>\\(q\\ne0\\) なので、\\(E_x=-v_yB\\) です。電場の向きには電位が下がるため、右接点と左接点の電位差は \\(U=-E_xw\\) です。よって</p>\\[U=v_yBw=\\boxed{\\frac{IB}{nqt}}.\\]<p>正の担体なら右側が高電位、負の担体なら右側が低電位になります。幅 \\(w\\) は式から消えます。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>各観測点は原点を通る直線上にあります。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"横軸B、縦軸電位差U、原点を通り右下がりの直線。B=−0.50でU=+0.050、B=+0.50でU=−0.050。\"><g stroke=\"#788897\" stroke-width=\"1\" fill=\"none\"><path d=\"M48 112H350m-7-4 7 4-7 4M199 204V22m-4 7 4-7 4 7\"/><path d=\"M70 42H199M70 42V112M328 182H199M328 182V112\" stroke-dasharray=\"4 4\"/></g><path d=\"M70 42L328 182\" fill=\"none\" stroke=\"#216995\" stroke-width=\"2.5\"/><g fill=\"#216995\"><circle cx=\"70\" cy=\"42\" r=\"4\"/><circle cx=\"134.5\" cy=\"77\" r=\"4\"/><circle cx=\"199\" cy=\"112\" r=\"4\"/><circle cx=\"263.5\" cy=\"147\" r=\"4\"/><circle cx=\"328\" cy=\"182\" r=\"4\"/></g><g font-size=\"12\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"210\" y=\"19\">U (V)</text><text x=\"350\" y=\"104\">B (T)</text><text x=\"70\" y=\"126\" text-anchor=\"middle\">−0.50</text><text x=\"328\" y=\"104\" text-anchor=\"middle\">0.50</text><text x=\"185\" y=\"126\">0</text><text x=\"205\" y=\"46\">0.050</text><text x=\"138\" y=\"186\">−0.050</text></g></svg><figcaption>解答図2　磁束密度と横電圧の関係。</figcaption></figure><p>傾き \\(a=U/B\\) を求めます。</p>\\[a=\\frac{-0.050}{0.50}=-0.10\\,\\mathrm{V/T}.\\]<p>問2の式より \\(a=I/(nqt)\\) です。\\(I,n,t\\) はすべて正なので、負の傾きから \\(q\\lt0\\) とわかります。数密度は傾きの絶対値を使って</p>\\[\\begin{aligned}n&=\\frac{I}{|a||q|t}\\\\&=\\frac{0.80}{0.10\\times1.6\\times10^{-19}\\times1.0\\times10^{-3}}\\\\&=5.0\\times10^{22}\\,\\mathrm{m^{-3}}.\\end{aligned}\\]<p>単位も \\(\\mathrm{V/T}=\\mathrm{m^2/s}\\)、\\(\\mathrm{A}=\\mathrm{C/s}\\) より \\(\\mathrm{m^{-3}}\\) になります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>電位差は \\(IB\\) に比例するため、電流のみを反転すると符号が逆になり \\(U=+0.050\\,\\mathrm V\\) です。電流と磁場を両方反転すると積 \\(IB\\) は変わらず、\\(U=-0.050\\,\\mathrm V\\) です。</p><p>幅を2倍にすると、電流に垂直な断面積も2倍になり、同じ電流を流すための平均速度の大きさは半分です。よって磁気力の大きさが半分となり、つり合う横電場の大きさ \\(|E_x|=|v_y B|\\) も半分になります。一方、電場が半分でも接点間距離が2倍なので、\\(|U|=|E_x|w\\) は変化しません。\\(U=IB/(nqt)\\) に幅が含まれないこととも一致します。</p>"
+    }
+  ],
+  "numericalResult": "\\(q\\lt0,\\ n=5.0\\times10^{22}\\,\\mathrm{m^{-3}}\\)。\\(B=0.50\\,\\mathrm T\\) で電流のみ反転すると \\(+0.050\\,\\mathrm V\\)、両方反転すると \\(-0.050\\,\\mathrm V\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      1,
+      2,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "hall-plate",
+    "afterQuestion": 4,
+    "params": {
+      "n": 5e+22,
+      "q": -1.6e-19,
+      "w": 0.02,
+      "t": 0.001,
+      "I": 0.8,
+      "maxB": 0.5
+    },
+    "caption": "定常状態の比較。端の電荷の符号・力の向き・電位差を示す。矢印と電荷数は模式表示で、時間変化や電荷量の実寸を表さない。",
+    "learningGoal": "磁場の向きと電流の向きの反転に伴う横電場・電圧の変化を確かめる。"
+  },
+  "lecture": {
+    "title": "発展：単一担体モデルとホール係数",
+    "html": "<p>電流密度 \\(j_y=I/(wt)\\) とおくと、通常解答の関係は \\(-E_x/(j_yB)=1/(nq)\\) です。この座標の取り方では右辺をホール係数 \\(R_H\\) と定義できます。正負が異なる複数の担体が存在する場合、各担体の移動速度や散乱の影響が異なるため、測定値を単純に \\(1/(nq)\\) と解釈できるとは限りません。通常編では単一種類の担体に限定している理由です。</p><p>半導体の正の担体は正孔として表されることがあります。正孔は電子が欠けた状態の移動を正電荷の運動として扱うモデルです。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、板の中で電流を運んでいるものの符号と数を知りたかったようです。この測定はホール効果を利用したものです。半導体材料の評価や、特性のわかった薄板で磁場を測るホールセンサーに利用されます。物体の位置を磁石とセンサーで調べることもできます。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2 §11.6 The Hall Effect",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-6-the-hall-effect",
+      "scope": "単一担体の横方向の力のつり合い、担体符号・密度、磁場センサー。2026-12-30本文確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2 §9.1 Electrical Current",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/9-1-electrical-current",
+      "scope": "電流の定義、電荷の符号と移動方向。2026-12-30本文確認。"
+    }
+  ],
+  "origin": "original",
+  "rightsReview": "一般物理法則を独立参照し、問題文・座標配置・測定値・図・解説を独自作成。出典の本文・図版・例題は転載・翻案していません。特定大学の入試問題の改題ではありません。",
+  "verification": "高校物理の電流・ローレンツ力・電場と電位差で全問を自己試解し、符号、単位、磁場・電流反転、幅依存性を検算。単一担体モデルの定常解を固有テストで確認。受験生による初見試解は未実施。"
+}
