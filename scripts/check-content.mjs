@@ -1,4 +1,5 @@
 import {transmissionParams} from '../src/physics/transformer-transmission.mjs';
+import {floatingParams} from '../src/physics/floating-plate.mjs';
 import {mutualParams} from '../src/physics/mutual-induction.mjs';
 import {comptonState} from '../src/physics/compton-scattering.mjs';
 import {oilParams} from '../src/physics/oil-drop.mjs';
@@ -115,3 +116,4 @@ for(const p of problems)if(p.animation.kind==='compton-scattering')comptonState(
 for(const p of problems)if(p.animation.kind==='oil-drop')oilParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='transformer-transmission')transmissionParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='floating-plate')floatingParams(p.animation.params);
