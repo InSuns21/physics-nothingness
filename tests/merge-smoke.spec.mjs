@@ -240,6 +240,10 @@ const fieldTarget=problems.find(p=>p.id==='EM-026');
 if(scope?.problems?.includes('EM-026')&&fieldTarget&&!problemTargets.includes(fieldTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(fieldTarget);}
 const resonanceTarget=problems.find(p=>p.id==='MIX-103');
 if(scope?.problems?.includes('MIX-103')&&resonanceTarget&&!problemTargets.includes(resonanceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(resonanceTarget);}
+const treeTarget=problems.find(p=>p.id==='EM-027');
+if(scope?.problems?.includes('EM-027')&&treeTarget&&!problemTargets.includes(treeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(treeTarget);}
+const inclineTarget=problems.find(p=>p.id==='SHM-101');
+if(scope?.problems?.includes('SHM-101')&&inclineTarget&&!problemTargets.includes(inclineTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(inclineTarget);}
 const helixTarget=problems.find(p=>p.id==='EM-028');
 if(scope?.problems?.includes('EM-028')&&helixTarget&&!problemTargets.includes(helixTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(helixTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
@@ -330,6 +334,26 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='SHM-101'){
+      const player=page.locator('[data-animation-kind="incline-spring"]'),slider=player.locator('[data-time]'),origin=player.locator('[data-incline-origin]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await origin.selectOption('natural');
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('x1 = 0.100 m / x2 = 0.100 m');
+        await slider.fill('0.5');
+        await expect(out).toContainText('x1 = 0.000 m / x2 = 0.200 m');
+        await origin.selectOption('equilibrium');
+        await expect(out).toContainText('y1 = -0.050 m / y2 = 0.050 m');
+        await slider.fill('0.25');
+        await expect(out).toContainText('y1 = 0.000 m / y2 = 0.000 m');
+        await expect(player.locator('[data-incline-block="1"]')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      }
+      await page.emulateMedia({media:'print'});
+      await expect(player.locator('[data-incline-graph] svg')).toBeVisible();
+      await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='MEC-105'){
       const player=page.locator('[data-animation-kind="radial-pull"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]');
       for(const width of [1280,768,390]){
@@ -1709,6 +1733,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await slider.fill('0.4');await page.emulateMedia({media:'print'});await expect(player.locator('[data-field-device] svg')).toBeVisible();await expect(player.locator('[data-field-graph] svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-027'){
+      const player=page.locator('[data-animation-kind="resistor-tree"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('I = 0.667 A');
+        await slider.fill('1');await expect(out).toContainText('Uₗ = 3.00 V / Uᵣ = 2.00 V');
+        await slider.press('ArrowRight');await expect(out).toContainText('Uₗ = 2.00 V / Uᵣ = 3.00 V');await expect(out).toContainText('P = 3.50 W');
+        await slider.fill('3');await expect(out).toContainText('I = 0.833 A / Uₗ = 0.00 V');await expect(player.locator('svg')).toHaveAttribute('aria-label',/短絡/);
+        await slider.fill('4');await expect(out).toContainText('Uᵣ = 0.00 V / P = 5.00 W');
+        expect(await page.locator('#setup svg text,#answer-2 svg text,#answer-5 svg text').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),v=e.ownerSVGElement.getBoundingClientRect();return r.width>0&&(r.left<v.left-1||r.right>v.right+1||r.top<v.top-1||r.bottom>v.bottom+1);}).map(e=>e.textContent))).toEqual([]);
+        await player.screenshot({path:info.outputPath('resistor-tree-'+width+'.png')});await page.locator('#setup figure').first().screenshot({path:info.outputPath('resistor-tree-setup-'+width+'.png')});await page.locator('#answer-2 figure').first().screenshot({path:info.outputPath('resistor-tree-graph-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect(play).toHaveText('停止');await expect.poll(async()=>Number(await slider.inputValue()),{timeout:5000}).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+      }
+      await slider.fill('2');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('P = 3.50 W');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('resistor-tree-print.png')});await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-025'){
       const player=page.locator('[data-animation-kind="dual-null-bridge"]'),slider=player.locator('[data-time]'),mode=player.locator('[data-bridge-switch]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
