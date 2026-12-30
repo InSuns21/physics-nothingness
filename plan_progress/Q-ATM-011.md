@@ -1,6 +1,8 @@
 # Q-ATM-011 — 二つの原子核の飛び去る速さを比べるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-atm011-20261230-113344
+着手: 2026-12-30T11:33:44+09:00
 
 依存: FORM-ATM、FORM-MEC
 成果物: content/problems/atm/ATM-011.json、docs/audits/Q-ATM-011.md、必要な解析・表示・テスト
