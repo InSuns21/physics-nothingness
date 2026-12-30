@@ -175,6 +175,8 @@ async function ready(page){
   await expect(page.locator('mjx-merror')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),await page.evaluate(()=>JSON.stringify([...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>[e.tagName,e.className?.baseVal??e.className,e.getBoundingClientRect().right,e.closest('mjx-container')?.getAttribute('aria-label')??e.textContent?.slice(0,150),location.pathname])))).toBe(true);
 }
+const dielectricTarget=problems.find(p=>p.id==='EM-015');
+if(scope?.problems?.includes('EM-015')&&dielectricTarget&&!problemTargets.includes(dielectricTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(dielectricTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -1101,6 +1103,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await slider.fill('0.15');await expect(out).toContainText('明るさ / 最大値 = 0.000');await slider.fill('0.3');await expect(out).toContainText('明るさ / 最大値 = 1.000');
         await player.locator('[data-reset]').click();await plate.setChecked(true);await expect(out).toContainText('位相の周期数 = 25.00');await color.selectOption('B');await expect(out).toContainText('位相の周期数 = 30.00');
         await player.screenshot({path:info.outputPath('mirror-'+width+'.png')});await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+        await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});
+      }
+    }
+    if(p.id==='EM-015'){
+      const player=page.locator('[data-animation-kind="dielectric-configurations"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),mode=player.locator('[data-dielectric-mode]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await mode.selectOption('isolated');await player.locator('[data-reset]').click();await expect(out).toContainText('体積割合 0.000');
+        await slider.fill('0.25');await expect(out).toContainText('V = 10.00 V');await expect(out).toContainText('V = 8.00 V');
+        expect(Number(await player.locator('[data-dielectric-a]').getAttribute('height'))).toBe(16.5);
+        expect(Number(await player.locator('[data-dielectric-b]').getAttribute('width'))).toBe(35.5);
+        await mode.selectOption('connected');await expect(out).toContainText('Q = 1.44 nC');await expect(out).toContainText('Q = 1.80 nC');
+        await player.screenshot({path:info.outputPath('dielectric-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
         await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});
       }
     }
