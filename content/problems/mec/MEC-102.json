@@ -1,0 +1,125 @@
+{
+  "id": "MEC-102",
+  "title": "壁に立てかけた棒の上でおもりをずらすおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "剛体",
+    "力のつり合い",
+    "摩擦",
+    "場合分け",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 23,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-FRICTION-01",
+    "MEC-MOMENT-01",
+    "MEC-COM-01"
+  ],
+  "prerequisites": [
+    "力のつり合い",
+    "力のモーメント",
+    "最大静止摩擦力",
+    "重心"
+  ],
+  "assumptions": [
+    "棒は一様で長さ L、質量 M。おもりは質量 m の質点として扱う。",
+    "壁は滑らかで、床と棒の静止摩擦係数は μ。棒の変形とおもりの固定具の質量を無視する。",
+    "床と棒のなす角 θ は 0° より大きく90° より小さい。M,m,g,L は正。"
+  ],
+  "problem": "<p>あるおばさんは、鉛直な壁と水平な床の間に一様な棒を立てかけた。棒の下端を A、上端を B とし、棒の長さを \\(L\\)、質量を \\(M\\)、床との角度を \\(\\theta\\) とする。質量 \\(m\\) の小さなおもりを、A から棒に沿って距離 \\(s\\) の位置に固定する（図1）。おばさんは \\(0\\leq s\\leq L\\) の範囲でおもりの位置を変えた。</p><p>壁には摩擦がなく、床と棒の静止摩擦係数を \\(\\mu\\)、重力加速度の大きさを \\(g\\) とする。各設定で棒とおもりが静止できる条件を考える。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 340 250\" role=\"img\" aria-label=\"左の滑らかな壁と粗い水平床に棒ABを立てかけ、Aから距離sにおもりを固定。\"><g fill=\"#e3e8ed\"><rect x=\"73\" y=\"24\" width=\"17\" height=\"181\"/><rect x=\"90\" y=\"205\" width=\"230\" height=\"15\"/></g><path d=\"M90 24V205H320\" fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M95 212l8-7m7 7 8-7m7 7 8-7m7 7 8-7m7 7 8-7m7 7 8-7m7 7 8-7m7 7 8-7m7 7 8-7m7 7 8-7m7 7 8-7m7 7 8-7m7 7 8-7m7 7 8-7m7 7 8-7\" stroke=\"#7b8994\"/><path d=\"M245 205L90 50\" stroke=\"#236b99\" stroke-width=\"6\" stroke-linecap=\"butt\"/><circle cx=\"136.5\" cy=\"96.5\" r=\"9\" fill=\"#a64b21\" stroke=\"white\"/><path d=\"M255 195L100 40M250 200L260 190M95 45L105 35M235 215L126.5 106.5M230 220L240 210M121.5 111.5L131.5 101.5\" stroke=\"#697986\" fill=\"none\"/><path d=\"M215 205A30 30 0 0 1 223.8 183.8\" stroke=\"#344658\" fill=\"none\"/><g fill=\"#263746\" font-size=\"14\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"252\" y=\"222\">A</text><text x=\"98\" y=\"49\">B</text><text x=\"187\" y=\"109\">L</text><text x=\"163\" y=\"176\">s</text><text x=\"145\" y=\"88\">m</text><text x=\"173\" y=\"143\">棒 M</text><text x=\"205\" y=\"195\">θ</text><text x=\"6\" y=\"16\">滑らかな壁</text><text x=\"102\" y=\"242\">粗い水平床</text></g></svg>",
+    "caption": "図1　棒ABとおもり。AからBへの棒に沿った距離をsとする。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "棒とおもり全体に働く外力を図示し、A、Bで受ける垂直抗力の大きさ \\(N_A,N_B\\) と床から受ける静止摩擦力の大きさ \\(f\\) を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "棒が静止するために必要な静止摩擦係数の最小値 \\(\\mu_{\\min}\\) を求めよ。与えられた \\(\\mu\\) のもとで、静止できる \\(s/L\\) の範囲を場合分けして示せ。"
+    },
+    {
+      "id": 3,
+      "html": "棒の角度は一定のまま、おもりの質量だけを増やすとする。必要な \\(\\mu_{\\min}\\) が増える場合、減る場合、変わらない場合を、おもりの位置を用いて説明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "ここで \\(M=2.0\\,\\mathrm{kg},\\ m=1.0\\,\\mathrm{kg},\\ \\theta=45^\\circ,\\ g=10\\,\\mathrm{m/s^2}\\) とする。\\(s=L/2\\) での各抗力、摩擦力、必要な \\(\\mu_{\\min}\\) を求めよ。さらに \\(\\mu=0.55\\) の床でおもりを固定できる範囲を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>棒とおもりを一体として考えると固定具が及ぼす内力を考えずに済みます。外力は二つの重力、Aでの上向きの垂直抗力、壁からの右向きの抗力、床からの左向きの摩擦力です。</p><figure><svg viewBox=\"0 0 340 260\" role=\"img\" aria-label=\"棒とおもり全体に働く外力。上端Bで右向き壁抗力、下端Aで上向き床抗力と左向き摩擦、棒の中点とおもり位置に下向き重力。\"><path d=\"M245 200L90 45\" stroke=\"#236b99\" stroke-width=\"5\"/><g fill=\"#344658\"><circle cx=\"245\" cy=\"200\" r=\"3\"/><circle cx=\"90\" cy=\"45\" r=\"3\"/><circle cx=\"167.5\" cy=\"122.5\" r=\"3\"/><circle cx=\"128.75\" cy=\"83.75\" r=\"5\"/></g><g fill=\"none\" stroke=\"#a64b21\" stroke-width=\"2.5\"><path d=\"M90 45H154M145 40L154 45L145 50M245 200V144M240 153L245 144L250 153M245 200H194M203 195L194 200L203 205M167.5 122.5V177M162.5 168L167.5 177L172.5 168M128.75 83.75V132M123.75 123L128.75 132L133.75 123\"/></g><g fill=\"#263746\" font-size=\"14\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"80\" y=\"34\">B</text><text x=\"156\" y=\"50\">Nᵦ</text><text x=\"256\" y=\"205\">A</text><text x=\"250\" y=\"147\">Nₐ</text><text x=\"180\" y=\"218\">f</text><text x=\"173\" y=\"180\">Mg</text><text x=\"98\" y=\"146\">mg</text><text x=\"15\" y=\"242\">力の矢印は模式的（長さは比例しない）</text></g></svg><figcaption>図2　棒とおもり全体の自由物体図。壁が左にあるため摩擦力は壁へ向かう。</figcaption></figure><p>鉛直・水平方向のつり合いは</p>\\[N_A=(M+m)g,\\qquad f=N_B.\\]<p>A を回転軸に取ると床の二力のモーメントは0です。壁の抗力の腕は \\(L\\sin\\theta\\)、棒とおもりの重力の腕はそれぞれ \\((L/2)\\cos\\theta,\\ s\\cos\\theta\\) です。</p>\\[N_BL\\sin\\theta=Mg\\frac L2\\cos\\theta+mg s\\cos\\theta.\\]<p>整理して</p>\\[\\boxed{f=N_B=g\\left(\\frac M2+m\\frac{s}{L}\\right)\\cot\\theta}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>静止摩擦力の大きさは必要に応じて変わりますが、その上限は \\(\\mu N_A\\) です。よって</p>\\[\\boxed{\\mu_{\\min}=\\frac{M/2+ms/L}{M+m}\\cot\\theta}.\\]<p>条件 \\(f\\leq\\mu N_A\\) を \\(s/L\\) について整理します。</p>\\[\\frac{s}{L}\\leq k,\\quad k=\\frac{\\mu(M+m)\\tan\\theta-M/2}{m}.\\]<p>位置のもともとの制約は \\(0\\leq s/L\\leq1\\) です。</p><table><thead><tr><th>条件</th><th>静止可能な範囲</th></tr></thead><tbody><tr><td>\\(k<0\\)</td><td>なし</td></tr><tr><td>\\(0\\leq k<1\\)</td><td>\\(0\\leq s/L\\leq k\\)</td></tr><tr><td>\\(k\\geq1\\)</td><td>\\(0\\leq s/L\\leq1\\)</td></tr></tbody></table><p>等号では静止摩擦の上限に達しているだけで、理想モデルでは静止が可能です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(u=s/L\\) とおき、問(2)の式を次の形に変形します。</p>\\[\\mu_{\\min}=\\left[\\frac12+\\frac{m}{M+m}\\left(u-\\frac12\\right)\\right]\\cot\\theta.\\]<p>質量 \\(m\\) を増やすと \\(m/(M+m)\\) は増えます。また \\(\\cot\\theta\\) は正です。したがって、</p><ul><li>\\(u>1/2\\)：必要な摩擦係数は増える。</li><li>\\(u<1/2\\)：必要な摩擦係数は減る。</li><li>\\(u=1/2\\)：変わらない。</li></ul><p>重いおもりを加えると、床の垂直抗力も増加します。そのため必要な摩擦係数はいつも増えるわけではありません。荷重位置が棒の中点よりどちら側にあるかが重要です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>まず床の垂直抗力は</p>\\[N_A=(2.0+1.0)\\cdot10=30\\,\\mathrm N.\\]<p>\\(\\cot45^\\circ=1\\) なので、中点に固定すると</p>\\[N_B=f=10\\left(1.0+\\frac12\\right)=15\\,\\mathrm N,\\quad\\mu_{\\min}=\\frac{15}{30}=0.50.\\]<p>床の摩擦力上限は \\(0.55\\cdot30=16.5\\,\\mathrm N\\) です。一般式に代入すると</p>\\[10(1+s/L)\\leq16.5,\\]\\[\\boxed{0\\leq s\\leq0.65L}.\\]<p>たとえば \\(s=0\\) なら必要な摩擦力は10 N、\\(s=L\\) なら20 Nです。上限16.5 Nがこの間にあるため、途中に滑り限界が存在します。</p>"
+    }
+  ],
+  "numericalResult": "\\(N_A=30\\,\\mathrm N,\\ N_B=f=15\\,\\mathrm N,\\ \\mu_{\\min}=0.50,\\ 0\\leq s\\leq0.65L\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "rod-wall-limit",
+    "afterQuestion": 4,
+    "params": {
+      "M": 2,
+      "m": 1,
+      "g": 10,
+      "theta": 45,
+      "mu": 0.55,
+      "duration": 8
+    },
+    "caption": "図3　おもりの固定候補を変えたときの静止条件。限界を超えた表示は仮に静止させるための必要値であり、実際に静止している状態や滑り運動ではない。",
+    "learningGoal": "荷重位置を変え、必要な静止摩擦力と最大静止摩擦力を比較する。"
+  },
+  "lecture": {
+    "title": "合成重心と支持反力",
+    "html": "<p>棒とおもりを一体の剛体系として見れば、その重心はAから棒に沿って</p>\\[s_G=\\frac{M L/2+ms}{M+m}\\]<p>の位置にあります。全重力 \\((M+m)g\\) をこの点に作用させれば、Aまわりの重力モーメントは二つの重力を個別に計算した値と一致します。必要な摩擦係数は</p>\\[\\mu_{\\min}=\\frac{s_G}{L}\\cot\\theta\\]<p>となります。これは質量分布の効果を一つの重心座標で表したものです。実際の支持構造では、接触面の広がり、局所変形、棒の曲げも考慮する必要があります。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは荷重位置によって支持点の反力がどれだけ変わるのかを調べていたらしい。静止摩擦の余裕は荷重の総量だけでなく、重心の位置と支持構造によっても変わります。構造物の支持条件を評価する静力学の基礎です。</p><p>おばさんはおもりを棒の長さの65%の位置まで移せると分かりました。おもりをそこまで移す必要があったかどうかは、別の問題です。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 1, 12.1 Conditions for Static Equilibrium",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium",
+      "scope": "2026-12-30 直接閲覧。力とモーメントのつり合いの一般法則。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 6.2 Friction",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+      "scope": "2026-12-30 直接閲覧。静止摩擦力の上限の一般法則。"
+    }
+  ],
+  "rightsReview": "一般的な静力学を用いた original。標準的な二点支持の棒は一般的題材。荷重位置の範囲、質量変化による必要摩擦係数の増減、数値・図・誘導を独立設計。特定大学の原典確認済みとはしない。",
+  "verification": "高校範囲で自己試解し、A・Bの両方を回転軸にしてモーメントを照合。静止条件の両端、質量変化の符号、数値例を検算。"
+}
