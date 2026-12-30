@@ -1,0 +1,142 @@
+{
+  "id": "EM-030",
+  "title": "半径の違う輪で電圧を測り続けるおばさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "磁場",
+    "電磁誘導",
+    "場合分け",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-FLUX-01",
+    "EM-FARADAY-01"
+  ],
+  "prerequisites": [
+    "磁束",
+    "ファラデーの電磁誘導の法則",
+    "円の面積と一次関数"
+  ],
+  "assumptions": [
+    "磁場は面に垂直。二つの領域の境界は明確で、各領域内の磁束密度の変化率は一定とする。",
+    "検出輪は各測定で静止する1巻の理想検出輪。導線間の相互作用、測定電流による磁場、接続線が囲む余分な面積は無視する。"
+  ],
+  "problem": "<p>あるおばさんは、水平面に置いた同心の円盤状領域 I と環状領域 II に、時間とともに変化する磁場をつくった。中心を O、境界の半径をそれぞれ \\(a,2a\\) とする。磁束密度は面に垂直で、面を上から見て手前向きを正とした成分を考える。ある測定時間内に、I では一様な変化率 \\(\\alpha\\)、II では一様な変化率 \\(\\beta\\) で変化し、外側 III では変化しない。 \\(\\alpha,\\beta\\) は符号を含む量である。</p><p>おばさんは中心 O を共有する半径 \\(r\\) の静止した1巻の検出輪を、そのつど取り替えて起電力を測定した。輪を反時計回りに一周する向きを起電力 \\(e(r)\\) の正方向とする。各測定は同じ磁場変化を再現して行い、測定中に輪を動かさない。検出輪の細い切れ目を理想的な電圧計につなぎ、接続線が囲む余分な面積は無視できるとする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 410 220\" role=\"img\" aria-label=\"同心の円盤領域I、環状領域II、外側III。検出輪は中心Oを共有する。\"><g stroke=\"#526474\" stroke-width=\"1.5\"><circle cx=\"110\" cy=\"110\" r=\"64\" fill=\"#f8e9cd\"/><circle cx=\"110\" cy=\"110\" r=\"32\" fill=\"#deebf4\"/></g><circle cx=\"110\" cy=\"110\" r=\"48.000\" fill=\"none\" stroke=\"#8b3867\" stroke-width=\"2.6\" stroke-dasharray=\"6 3\" data-flux-ring=\"true\"/><g fill=\"none\" stroke=\"#526474\" stroke-width=\"1.2\"><path d=\"M110 110H174M142 105V115M174 105V115\"/><path d=\"M110 110L76.059 143.941\" stroke=\"#8b3867\" stroke-dasharray=\"3 3\"/></g><circle cx=\"110\" cy=\"110\" r=\"3\" fill=\"#263746\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"99\" y=\"102\">O</text><text x=\"140\" y=\"100\">a</text><text x=\"171\" y=\"100\">2a</text><text x=\"67.059\" y=\"158.941\" fill=\"#8b3867\">r</text><text x=\"222\" y=\"24\">上から見た図</text><rect x=\"226\" y=\"45\" width=\"18\" height=\"14\" fill=\"#deebf4\" stroke=\"#526474\" stroke-width=\"1\"/><text x=\"253\" y=\"57\">I：円盤（α）</text><rect x=\"226\" y=\"76\" width=\"18\" height=\"14\" fill=\"#f8e9cd\" stroke=\"#526474\" stroke-width=\"1\"/><text x=\"253\" y=\"88\">II：環状（β）</text><rect x=\"226\" y=\"107\" width=\"18\" height=\"14\" fill=\"white\" stroke=\"#526474\" stroke-width=\"1\"/><text x=\"253\" y=\"119\">III：外側（0）</text><path d=\"M226 145H244\" stroke=\"#8b3867\" stroke-width=\"2.6\" stroke-dasharray=\"6 3\"/><text x=\"253\" y=\"150\">検出輪（半径r）</text><text x=\"222\" y=\"181\">⊙ 面の手前が正</text><text x=\"222\" y=\"202\">反時計回りが正</text></g></svg>",
+    "caption": "図1　磁場変化率が異なる三領域と検出輪（破線）。⊙ は磁束の正方向。輪は測定中には静止する。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>検出輪に囲まれた領域 I、II の面積を場合分けして考え、\\(e(r)\\) を \\(\\alpha,\\beta,a,r\\) で表せ。範囲は \\(0\\le r\\le a\\)、\\(a\\le r\\le2a\\)、\\(r\\ge2a\\) とする。境界 \\(r=a,2a\\) で式の値が一致することも確かめよ。なお \\(r=0\\) は形式的な極限として扱う。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>半径 \\(a,2a\\) の輪で測った起電力を \\(e_a,e_{2a}\\) とする。この二つの測定値と \\(a\\) から \\(\\alpha,\\beta\\) をそれぞれ表せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(a=0.10\\,\\mathrm m,\\ e_a=-4.0\\,\\mathrm{mV},\\ e_{2a}=+2.0\\,\\mathrm{mV}\\) であった。横軸を \\(x=r^2/a^2\\)、縦軸を \\(e\\)（単位 mV）とし、\\(0\\le x\\le9\\) のグラフを描け。傾きが変わる点と、原点以外で横軸と交わる点の座標を明示せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問(3)のグラフについて、\\(a&lt;r&lt;2a\\) で \\(e=0\\) となる輪の位置では磁場の変化がない、といえるか。また \\(r&gt;2a\\) では輪の置かれた場所で磁場が変化しないのに、なぜ起電力が生じるのか。さらに、全領域に時間変化しない磁場を重ねた場合、二つの測定値からその磁場の大きさまで求められるか。それぞれ理由を述べよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問(3)の測定値から \\(\\alpha,\\beta\\) を単位付きで求めよ。また、起電力が0となる正の半径 \\(r_0\\) と、半径 \\(3a\\) の輪で測定される起電力を求めよ。半径は有効数字2桁で表してよい。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>反時計回りを正とすると、対応する磁束の正方向は面の手前向きです。固定した検出輪では、磁束の変化率は各領域の磁束密度の変化率と、その領域に含まれる面積との積の和になります。ファラデーの法則ではこの和に負号を付けます。</p>\n<table><thead><tr><th>半径の範囲</th><th>I の面積</th><th>II の面積</th></tr></thead><tbody><tr><td>\\(0\\le r\\le a\\)</td><td>\\(\\pi r^2\\)</td><td>0</td></tr><tr><td>\\(a\\le r\\le2a\\)</td><td>\\(\\pi a^2\\)</td><td>\\(\\pi(r^2-a^2)\\)</td></tr><tr><td>\\(r\\ge2a\\)</td><td>\\(\\pi a^2\\)</td><td>\\(3\\pi a^2\\)</td></tr></tbody></table>\n<p>III の変化率は0なので、その面積は起電力に寄与しません。従って</p>\n\\[\\boxed{e(r)=\\begin{cases}\n-\\pi\\alpha r^2 &amp; (0\\le r\\le a)\\\\\n-\\pi[\\alpha a^2+\\beta(r^2-a^2)] &amp; (a\\le r\\le2a)\\\\\n-\\pi a^2(\\alpha+3\\beta) &amp; (r\\ge2a).\n\\end{cases}}\\]\n<p>\\(r=a\\) では最初の二式とも \\(-\\pi\\alpha a^2\\)、\\(r=2a\\) では後の二式とも \\(-\\pi a^2(\\alpha+3\\beta)\\) です。境界をまたいでも囲まれる面積が連続して変化するため、起電力は連続です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>半径 \\(a\\) の輪は領域 I だけを囲み、半径 \\(2a\\) の輪は I と II を囲みます。問(1)より</p>\n\\[e_a=-\\pi a^2\\alpha,\\qquad e_{2a}=-\\pi a^2(\\alpha+3\\beta).\\]\n<p>最初の式から \\(\\alpha\\) が決まります。二式の差をとると I の寄与が消え、II だけが残ります。</p>\n\\[\\boxed{\\alpha=-\\frac{e_a}{\\pi a^2}},\\qquad\n\\boxed{\\beta=\\frac{e_a-e_{2a}}{3\\pi a^2}}.\\]\n<p>単位は \\(\\mathrm{V/m^2=Wb/(s\\,m^2)=T/s}\\)。一つの測定で得るのは面積全体の磁束変化率ですが、面積を変えた二つの測定を組み合わせることで、二領域の一様な変化率を分離できます。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(x\\) を横軸とすれば、面積の変化は \\(x\\) に比例します。I の範囲では原点と \\((1,-4)\\) を結び、II の範囲では \\((1,-4)\\) と \\((4,2)\\) を結びます。III の変化率は0なので、\\(x=4\\) 以降は水平な直線です。</p>\n<p>起電力を mV で表した数値を \\(y\\) とすると、</p>\n\\[\\boxed{y=\\begin{cases}\n-4x &amp; (0\\le x\\le1)\\\\\n-4+2(x-1)=2x-6 &amp; (1\\le x\\le4)\\\\\n2 &amp; (x\\ge4).\n\\end{cases}}\\]\n<p>折れ曲がる点は \\((1,-4),(4,2)\\)。横軸との交点は原点と \\(\\boxed{(3,0)}\\) です。</p><figure><svg viewBox=\"0 0 410 218\" role=\"img\" aria-label=\"横軸rの二乗をaの二乗で割った値、縦軸誘導起電力mV。領域の境界で傾きが変わる折れ線。\"><g fill=\"none\" stroke=\"#526474\" stroke-width=\"1.4\"><path d=\"M52 169V18m-4 7 4-7 4 7M52 92H390m-7-4 7 4-7 4\"/><path d=\"M86.222 92V169\" stroke=\"#aab8c4\" stroke-dasharray=\"3 4\"/><path d=\"M154.667 92V169\" stroke=\"#aab8c4\" stroke-dasharray=\"3 4\"/><path d=\"M188.889 92V169\" stroke=\"#aab8c4\" stroke-dasharray=\"3 4\"/><path d=\"M360.000 92V169\" stroke=\"#aab8c4\" stroke-dasharray=\"3 4\"/><path d=\"M52 154.000H360\" stroke=\"#aab8c4\" stroke-dasharray=\"3 4\"/><path d=\"M52 61.000H360\" stroke=\"#aab8c4\" stroke-dasharray=\"3 4\"/></g><polyline points=\"52.000,92.000 86.222,154.000 188.889,61.000 360.000,61.000\" fill=\"none\" stroke=\"#236b99\" stroke-width=\"2.8\"/><g fill=\"#236b99\"><circle cx=\"52.000\" cy=\"92.000\" r=\"3.2\"/><circle cx=\"86.222\" cy=\"154.000\" r=\"3.2\"/><circle cx=\"188.889\" cy=\"61.000\" r=\"3.2\"/><circle cx=\"360.000\" cy=\"61.000\" r=\"3.2\"/></g><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"7\" y=\"15\">e (mV)</text><text x=\"44\" y=\"96\" text-anchor=\"end\">0</text><text x=\"44\" y=\"158.000\" text-anchor=\"end\">-4</text><text x=\"44\" y=\"65.000\" text-anchor=\"end\">2</text><text x=\"52.000\" y=\"186\" text-anchor=\"middle\">0</text><text x=\"86.222\" y=\"186\" text-anchor=\"middle\">1</text><text x=\"154.667\" y=\"186\" text-anchor=\"middle\">3</text><text x=\"188.889\" y=\"186\" text-anchor=\"middle\">4</text><text x=\"360.000\" y=\"186\" text-anchor=\"middle\">9</text><text x=\"390\" y=\"208\" text-anchor=\"end\">x = r²/a²</text></g></svg><figcaption>図2　面積比と符号付き起電力。縦軸の単位は mV。境界で値は連続だが傾きが変わる。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(\\boxed{\\text{磁場の変化がないとはいえません。}}\\) この例で I の寄与は負、II の寄与は正で、\\(x=3\\) では両者の大きさが一致して合計が0になります。輪の置かれた環状領域の磁束密度は依然として変化しています。</p><p>外側の輪は、輪そのものが置かれた場所だけでなく、内側の二領域も囲みます。囲まれた磁束の変化率は \\(-2.0\\,\\mathrm{mWb/s}\\) のままです。したがって \\(+2.0\\,\\mathrm{mV}\\) の起電力が生じます。</p><p>時間変化しない磁場を重ねても磁束の変化量は変わりません。従って二つの起電力は同一で、\\(\\boxed{\\text{定常成分の大きさは決められません。}}\\) ここで求まるのは磁場の変化率です。各領域で一様という仮定を外すと、測定値はそれぞれの面積内の平均的な変化率を与えるだけで、詳しい空間分布も一意には決まりません。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問(2)の一般式に代入します。</p>\n\\[\\alpha=-\\frac{-4.0\\times10^{-3}}{\\pi(0.10)^2}=\\frac{0.40}{\\pi}\\,\\mathrm{T/s}\\simeq\\boxed{+0.13\\,\\mathrm{T/s}}.\\]\n\\[\\beta=\\frac{(-4.0-2.0)\\times10^{-3}}{3\\pi(0.10)^2}=-\\frac{0.20}{\\pi}\\,\\mathrm{T/s}\\simeq\\boxed{-0.064\\,\\mathrm{T/s}}.\\]\n<p>問(3)の相殺点は \\(x=3\\) ですから、正の半径は</p>\n\\[\\boxed{r_0=\\sqrt3\\,a=0.10\\sqrt3\\,\\mathrm m\\simeq0.17\\,\\mathrm m}.\\]\n<p>\\(3a&gt;2a\\) なので、半径 \\(3a\\) の輪の起電力は \\(e_{2a}\\) と同じ \\(\\boxed{+2.0\\,\\mathrm{mV}}\\) です。確認として、丸める前の \\(\\alpha,\\beta\\) を用いると、相殺半径の内側では I の寄与 \\(-4.0\\,\\mathrm{mV}\\) と II の寄与 \\(+4.0\\,\\mathrm{mV}\\) が打ち消し合います。</p>"
+    }
+  ],
+  "numericalResult": "問(5)：\\(\\alpha=+0.13\\,\\mathrm{T/s},\\ \\beta=-0.064\\,\\mathrm{T/s},\\ r_0=0.17\\,\\mathrm m,\\ e(3a)=+2.0\\,\\mathrm{mV}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "concentric-flux",
+    "afterQuestion": 5,
+    "params": {
+      "a": 0.1,
+      "eInner": -0.004,
+      "eOuter": 0.002,
+      "duration": 8
+    },
+    "caption": "図3　半径ごとの測定を順に比較する。実時間の運動ではなく、別々の静止輪の測定を切り替えている。x=0 は極限。",
+    "learningGoal": "輪の半径を選び、I・II の寄与と合計起電力、グラフ上の点がどう変わるかを確かめる。"
+  },
+  "lecture": {
+    "title": "誘導電場はどこに生じているのか",
+    "html": "<p>通常解答で求めたのは、輪を一周する向きの起電力です。磁場が時間変化すると導線がなくても電場が生じます。半径 \\(r\\) の円周に沿う電場の接線成分を \\(E_\\theta(r)\\) とし、反時計回りを正とします。軸対称な誘導電場を考え、非対称な静電場の影響はないものとします。</p><p>単位電荷を円周に沿って一周させるときに電場がする仕事が起電力です。一般には円周に沿った線積分であり、ファラデーの法則は</p>\n\\[\\oint_C \\boldsymbol E\\cdot d\\boldsymbol l=-\\frac{d\\Phi}{dt}=e(r)\\]\n<p>となります。軸対称であるため、同じ円周上で接線成分は一定です。円周の長さは \\(2\\pi r\\) なので、\\(r&gt;0\\) に対して</p>\n\\[2\\pi rE_\\theta=e(r),\\qquad\nE_\\theta=\\begin{cases}\n-\\alpha r/2 &amp;(0&lt;r\\le a)\\\\\n-\\{\\alpha a^2+\\beta(r^2-a^2)\\}/(2r)&amp;(a\\le r\\le2a)\\\\\n-a^2(\\alpha+3\\beta)/(2r)&amp;(r\\ge2a).\n\\end{cases}\\]\n<p>問(5)の外側では \\(e=+2.0\\,\\mathrm{mV}\\) が一定ですが、円周が長くなるので電場の接線成分は \\(1/r\\) に比例して小さくなります。半径 \\(3a=0.30\\,\\mathrm m\\) では</p>\n\\[E_\\theta=\\frac{2.0\\times10^{-3}}{2\\pi(0.30)}\\simeq1.1\\times10^{-3}\\,\\mathrm{V/m}.\\]\n<p>一方、相殺半径では \\(E_\\theta=0\\) になります。これは接線成分の話であり、他の電場成分が必ずゼロになるという主張ではありません。静電場と異なり、一般の誘導電場では一周した仕事がゼロとは限らないので、起電力を二点間の経路によらない静電的な電位差と同一視してはいけません。実際の測定には接続線の経路、有限な境界幅、磁場の三次元分布にも注意が必要です。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは、半径の異なる輪を並べるだけで磁場の変化の内訳がわかるか試したようです。少なくともこの理想モデルでは、二つの未知量に対して異なる面積を囲む二つの測定を使えば区別できます。</p><p>実際のサーチコイルも電磁誘導を使う磁気測定の道具です。コイルの面積・巻数を把握し、起電力や磁束変化を測ることで磁場に関する情報を得ます。固定したコイルの起電力だけから定常磁場の値は直接求まりませんが、コイルの向きや位置を変え、磁束変化を積算する測定法もあります。本問は、異なる面積の測定の差で情報を取り出すという考え方に焦点を当てたものです。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2, 13.1 Faraday’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+      "scope": "2026-12-30本文確認。磁束と符号付き誘導起電力の一般原理。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 13.4 Induced Electric Fields",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-4-induced-electric-fields",
+      "scope": "2026-12-30本文確認。誘導電場・線積分と軸対称な円周の関係。"
+    },
+    {
+      "title": "University of Reading PPLATO / FLAP PHYS 4.4, Electromagnetic induction",
+      "url": "https://www.met.reading.ac.uk/pplato2/h-flap/phys4_4.html",
+      "scope": "2026-12-30 §3.1, 3.3 本文確認。独立した一般法則・サーチコイルの応用。"
+    },
+    {
+      "title": "2022年度早稲田理工物理 出題意図・論点調査",
+      "url": "https://www.waseda.jp/fsci/assets/uploads/2022/04/7763e2f8c0ca2453d2648c5e645cde3c.pdf",
+      "scope": "REF-WASEDA-2020-2023の既存調査記録に基づく一般論点のみ。問題原本は未取得であり、原題装置の継承・改題ではない。"
+    }
+  ],
+  "rightsReview": "2022早稲田の原題は未取得。一般的な誘導電場という論点だけを契機とし、同心二領域の面積逆推定を独立設計。原題の装置・本文・図・数値・誘導を採用せず、図・グラフ・数値を自作。一般法則と技術の説明は独立参考2資料から確認。",
+  "verification": "同一担当の高校生役・教員役で有限時間の磁束差、逆代入、境界・符号・次元・零点・外側一定を再検算。固有単体テストとPC/タブレット/390px・印刷・操作のCI検査を追加。人間による初見試解および独立担当レビューは未実施。"
+}
