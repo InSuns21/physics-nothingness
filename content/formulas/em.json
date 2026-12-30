@@ -222,7 +222,8 @@
     "example": "\\(E=2.0\\times10^3\\,\\mathrm{V/m}\\)、\\(d=0.040\\,\\mathrm m\\) なら\n\\[V_A-V_B=2.0\\times10^3\\cdot0.040=80\\,\\mathrm V\\]",
     "misuse": "斜めに移動したときは電場方向の距離を用います。",
     "relatedProblemIds": [
-      "EM-003"
+      "EM-003",
+      "EM-021"
     ],
     "cards": [
       {
@@ -296,7 +297,8 @@
       "EM-002",
       "EM-009",
       "ATM-014",
-      "EM-015"
+      "EM-015",
+      "EM-021"
     ],
     "cards": [
       {
@@ -351,7 +353,8 @@
     "example": "\\(C_1=3.0\\,\\mu\\mathrm F\\)、\\(C_2=6.0\\,\\mu\\mathrm F\\) なら\n\\[C=\\frac{3.0\\cdot6.0}{3.0+6.0}=2.0\\,\\mu\\mathrm F\\]",
     "misuse": "合成容量はどちらの容量よりも小さくなります。",
     "relatedProblemIds": [
-      "EM-015"
+      "EM-015",
+      "EM-021"
     ],
     "cards": [
       {
@@ -472,7 +475,8 @@
       "EM-009",
       "EM-010",
       "ATM-014",
-      "EM-015"
+      "EM-015",
+      "EM-021"
     ],
     "cards": [
       {
