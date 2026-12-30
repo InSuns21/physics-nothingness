@@ -135,6 +135,8 @@ const kundtTarget=problems.find(p=>p.id==='WAV-004');
 if(scope?.problems?.includes('WAV-004')&&kundtTarget&&!problemTargets.includes(kundtTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(kundtTarget);}
 const cycleTarget=problems.find(p=>p.id==='THM-009');
 if(scope?.problems?.includes('THM-009')&&cycleTarget&&!problemTargets.includes(cycleTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cycleTarget);}
+const oilTarget=problems.find(p=>p.id==='ATM-006');
+if(scope?.problems?.includes('ATM-006')&&oilTarget&&!problemTargets.includes(oilTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(oilTarget);}
 const photonArrivalTarget=problems.find(p=>p.id==='ATM-012');
 if(scope?.problems?.includes('ATM-012')&&photonArrivalTarget&&!problemTargets.includes(photonArrivalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(photonArrivalTarget);}
 const dualTarget=problems.find(p=>p.id==='WAV-005');
@@ -149,6 +151,8 @@ const decayTarget=problems.find(p=>p.id==='ATM-011');
 if(scope?.problems?.includes('ATM-011')&&decayTarget&&!problemTargets.includes(decayTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(decayTarget);}
 const mixtureTarget=problems.find(p=>p.id==='THM-006');
 if(scope?.problems?.includes('THM-006')&&mixtureTarget&&!problemTargets.includes(mixtureTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mixtureTarget);}
+const gasSpringTarget=problems.find(p=>p.id==='THM-008');
+if(scope?.problems?.includes('THM-008')&&gasSpringTarget&&!problemTargets.includes(gasSpringTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(gasSpringTarget);}
 const membraneTarget=problems.find(p=>p.id==='THM-010');
 if(scope?.problems?.includes('THM-010')&&membraneTarget&&!problemTargets.includes(membraneTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(membraneTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -283,6 +287,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
       await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await page.emulateMedia({media:'print'});await expect(play).toBeHidden();await expect(player.locator('[data-decay-graphic] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
     }
+    if(p.id==='ATM-006'){
+      const player=page.locator('[data-animation-kind="oil-drop"]'),mode=player.locator('[data-oil-mode]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await mode.selectOption('up');await slider.fill('1');await expect(out).toContainText('速度 = 0.10 mm/s');
+        const up=Number(await player.locator('[data-oil-drop]').getAttribute('cy'));expect(up).toBeLessThan(90);
+        await mode.selectOption('down');await slider.fill('1');await expect(out).toContainText('速度 = -0.30 mm/s');
+        expect(Number(await player.locator('[data-oil-drop]').getAttribute('cy'))).toBeGreaterThan(90);
+        await mode.selectOption('zero');await slider.fill('1');await expect(out).toContainText('速度 = 0.00 mm/s');
+        expect(Number(await player.locator('[data-oil-drop]').getAttribute('cy'))).toBe(90);
+      }
+      await mode.selectOption('up');await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await page.emulateMedia({media:'print'});await expect(play).toBeHidden();await expect(player.locator('svg')).toBeVisible();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='ATM-012'){
       const player=page.locator('[data-animation-kind="photon-arrival"]'),pos=player.locator('[data-position]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,768,390]){
@@ -321,6 +339,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         expect(gap).toBeLessThan(80);
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='THM-008'){
+      const player=page.locator('[data-animation-kind="gas-spring"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:800});await player.scrollIntoViewIfNeeded();
+        await player.locator('[data-reset]').click();await expect(out).toContainText('厳密F=-16.6673 N');
+        await slider.fill('0.034');await expect(out).toContainText('断熱：x=-0.999 mm');await expect(out).toContainText('等温：x=-0.740 mm');
+        await play.click();await expect(play).toHaveText('停止');await expect(out).not.toContainText('時刻 0.0340 s');
+        await play.click();await expect(play).toHaveText('再生');
+        await player.screenshot({path:info.outputPath('gas-spring-'+width+'.png')});
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='THM-012'){
       const player=page.locator('[data-animation-kind="mean-free-path"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');

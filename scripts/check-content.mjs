@@ -1,3 +1,4 @@
+import {oilParams} from '../src/physics/oil-drop.mjs';
 import {iceParams} from '../src/physics/ice-calorimetry.mjs';
 import {bankedParams} from '../src/physics/banked-support.mjs';
 import {lcParams} from '../src/physics/lc-partition.mjs';
@@ -99,3 +100,5 @@ for(const p of problems)if(p.animation.kind==='newton-rings')ringParams(p.animat
 for(const p of problems)if(p.animation.kind==='slit-masks')maskParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='defocus-circle')defocusParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='oil-drop')oilParams(p.animation.params);

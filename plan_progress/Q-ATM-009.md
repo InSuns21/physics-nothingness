@@ -1,6 +1,8 @@
 # Q-ATM-009 — 散乱した光の色と向きを比べるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-atm006-20261230-113426
+着手: 2026-12-30T11:48:50+09:00
 
 依存: FORM-ATM、FORM-MEC
 成果物: content/problems/atm/ATM-009.json、docs/audits/Q-ATM-009.md、必要な解析・表示・テスト
