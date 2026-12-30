@@ -36,7 +36,8 @@
       "WAV-001",
       "WAV-003",
       "WAV-004",
-      "WAV-006"
+      "WAV-006",
+      "WAV-005"
     ],
     "cards": [
       {
@@ -105,7 +106,9 @@
     "derivation": "原点の振動が位置 \\(x\\) に届くまで \\(x/v\\) だけ遅れます。原点の式の時刻を置き換えます。\n\\[y=A\\sin\\frac{2\\pi}{T}\\left(t-\\frac{x}{v}\\right)\\]\n\\(vT=\\lambda\\) を使えば主公式になります。",
     "example": "振幅 \\(0.020\\,\\mathrm m\\)、周期 \\(0.40\\,\\mathrm s\\)、波長 \\(0.80\\,\\mathrm m\\)。位置 \\(0.20\\,\\mathrm m\\)、時刻 \\(0.20\\,\\mathrm s\\) では、\n\\[y=0.020\\sin 2\\pi(0.50-0.25)\\]\n\\[y=0.020\\,\\mathrm m\\]",
     "misuse": "進行方向が逆なら位置の項の符号が変わります。初期位相が違う場合も式をそのまま使えません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "WAV-005"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -166,7 +169,8 @@
     "relatedProblemIds": [
       "OPT-009",
       "OPT-011",
-      "OPT-015"
+      "OPT-015",
+      "WAV-005"
     ],
     "cards": [
       {
@@ -212,7 +216,8 @@
     "misuse": "振幅の大きさだけを足すのではなく、その瞬間の符号付き変位を足します。",
     "relatedProblemIds": [
       "OPT-011",
-      "WAV-003"
+      "WAV-003",
+      "WAV-005"
     ],
     "cards": [
       {
@@ -261,7 +266,9 @@
     "derivation": "距離差が波長の整数倍なら位相差は \\(2\\pi\\) の整数倍、半整数倍なら位相差は奇数倍の \\(\\pi\\) になります。",
     "example": "波長 \\(0.40\\,\\mathrm m\\)、距離 \\(1.2\\,\\mathrm m\\) と \\(1.8\\,\\mathrm m\\) では、\n\\[|1.2-1.8|=0.60\\,\\mathrm m=1.5\\lambda\\]\n逆位相なので弱め合います。",
     "misuse": "波源が逆位相なら強め合いと弱め合いの条件が入れ替わります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "WAV-005"
+    ],
     "cards": [
       {
         "type": "equation",
