@@ -1,0 +1,141 @@
+{
+  "id": "THM-013",
+  "title": "空気を入れた袋の温度と支持力を比べるおばさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "力のつり合い",
+    "浮力",
+    "流体",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "THM-GAS-01",
+    "MEC-BUOYANCY-01",
+    "MEC-NEWTON-01",
+    "MEC-PRESSURE-01"
+  ],
+  "prerequisites": [
+    "理想気体の状態方程式",
+    "浮力",
+    "力のつり合い",
+    "一次関数"
+  ],
+  "assumptions": [
+    "下部開口・一定体積。静止状態を比較し、固体の排除体積、風、流れの運動量を無視。",
+    "内外の密度はそれぞれ一様。状態方程式では開口部の共通圧力を用い、浮力を生む圧力勾配は残す。"
+  ],
+  "problem": "<p>あるおばさんは下部が開いており形を保つ袋を用意した。内部の体積を \\(V\\)、内気を除いた袋と取り付け部品の質量を \\(M\\) とする。外気の絶対温度と密度を \\(T_0,\\rho_0\\)、内気の絶対温度を \\(T\\) とする。内外は同じ理想気体で、モル質量を \\(\\mu\\)、気体定数を \\(R\\) とする。</p><p>開口部の圧力 \\(p\\) は内外で等しい。袋は十分小さく、状態方程式では圧力を \\(p\\) と近似し、密度も各々一様とみなす。ただし浮力を生む鉛直圧力差は残す。固定支持具が袋に及ぼす力を \\(F\\) とし、上向きを正とする。重力加速度の大きさを \\(g\\) とする。静止した状態だけを比較し、風、流出入による力、固体の排除体積は無視する。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 400 185\" role=\"img\" aria-label=\"下部開口の袋。内気温度T、外気温度T0、固定支持具。\"><path d=\"M170 147V130Q112 112 112 69Q112 22 200 22Q288 22 288 69Q288 112 230 130V147\" fill=\"#f5e7cf\" stroke=\"#435462\" stroke-width=\"2\"/><path d=\"M60 28V160M40 160H80M60 92H112\" stroke=\"#435462\" stroke-width=\"5\" fill=\"none\"/><path d=\"M170 150H230\" stroke=\"#435462\" stroke-dasharray=\"4 3\"/><g fill=\"#263746\" font-size=\"14\" text-anchor=\"middle\"><text x=\"200\" y=\"62\">袋＋内気</text><text x=\"200\" y=\"88\">V, T</text><text x=\"330\" y=\"65\">外気</text><text x=\"330\" y=\"88\">T₀, ρ₀</text><text x=\"55\" y=\"17\">支持具</text><text x=\"200\" y=\"171\">下部開口</text></g></svg>",
+    "caption": "図1　固定された一定体積の開口袋。支持具は上下どちら向きにも力を加えられる。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "内気の密度 \\(\\rho\\) を \\(\\rho_0,T_0,T\\) で表せ。温度が上がると一定体積でも内気の質量が減る理由を述べよ。"
+    },
+    {
+      "id": 2,
+      "html": "袋と内気を合わせた系の浮力 \\(B\\)、全重力の大きさ \\(W\\)、符号付き支持力 \\(F\\) を求めよ。支持力の正負の意味を説明せよ。"
+    },
+    {
+      "id": 3,
+      "html": "\\(M\\lt\\rho_0V,\\ T\\ge T_0\\) として横軸 \\(1/T\\)、縦軸 \\(F/g\\) のグラフを描き、傾きと切片を示せ。支持力が0となる温度 \\(T_*\\) を求めよ。また \\(M\\ge\\rho_0V\\) の場合に有限の正温度で支持力が0になるか述べよ。"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(T_0=300\\,\\mathrm K,\\ \\rho_0=1.20\\,\\mathrm{kg/m^3},\\ g=10.0\\,\\mathrm{m/s^2}\\) とする。\\(T=360\\,\\mathrm K\\) で \\(F=+200\\,\\mathrm N\\)、\\(T=400\\,\\mathrm K\\) で \\(F=-300\\,\\mathrm N\\) であった。\\(V,M,T_*\\) を求めよ。</p><p>外気温度は同じまま外気密度が \\(0.960\\,\\mathrm{kg/m^3}\\) の環境で、内気温度の上限を \\(420\\,\\mathrm K\\) とする。支持具を外しても下向きの合力が生じない追加質量の最大値を、この紙上モデルで求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>物質量を \\(n\\) とすると空気の質量は \\(\\mu n\\) です。\\(pV=nRT\\) より</p>\\[\\rho=\\frac{\\mu n}{V}=\\frac{\\mu p}{RT}.\\]<p>外気では同じ \\(p,\\mu\\) を使えるので \\(\\rho_0=\\mu p/(RT_0)\\) です。比をとって</p>\\[\\boxed{\\rho=\\rho_0\\frac{T_0}{T}}.\\]<p>体積と圧力が一定でも \\(n=pV/(RT)\\) は温度が高いほど小さくなります。開口部から空気が出られるため、袋の内気だけの物質量は保存しません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>袋と内気の全体を系に選びます。開口部の仮想面を含む閉じた領域に外気が及ぼす圧力の鉛直合力はアルキメデスの原理から \\(B=\\rho_0Vg\\) です。内気の質量は \\(\\rho V\\) なので、</p>\\[W=(M+\\rho V)g=\\left(M+\\rho_0 V\\frac{T_0}{T}\\right)g.\\]<figure><svg viewBox=\"0 0 400 165\" role=\"img\" aria-label=\"浮力Bと正の支持力Fが上向き、全重力Wが下向き\"><rect x=\"120\" y=\"52\" width=\"160\" height=\"48\" rx=\"5\" fill=\"#f5e7cf\" stroke=\"#435462\"/><path d=\"M155 52V15l-5 8m5-8 5 8M245 52V15l-5 8m5-8 5 8M200 100V143l-5-8m5 8 5-8\" fill=\"none\" stroke=\"#435462\" stroke-width=\"2\"/><g font-size=\"14\" text-anchor=\"middle\"><text x=\"110\" y=\"16\">浮力 B</text><text x=\"292\" y=\"16\">支持力 F</text><text x=\"200\" y=\"80\">袋＋内気</text><text x=\"200\" y=\"159\">全重力 W</text></g></svg><figcaption>図2　支持力が正の例。負なら支持力の矢印を下向きに読む。長さは模式的。</figcaption></figure><p>上向きを正にすると力のつり合いは \\(B+F-W=0\\) です。</p>\\[\\begin{aligned}F&=W-B\\\\&=g\\left[M-\\rho_0V\\left(1-\\frac{T_0}{T}\\right)\\right].\\end{aligned}\\]<p>正なら重量が浮力より大きく上向きに支え、負なら浮力が重量より大きく下向きに押さえます。内気の重量を二重に引いてはいけません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問2の結果を整理すると</p>\\[\\frac Fg=\\rho_0VT_0\\frac1T+(M-\\rho_0V).\\]<p>傾きは \\(\\rho_0VT_0\\)（kg·K）、縦軸切片は \\(M-\\rho_0V\\)（kg）です。\\(T=T_0\\) では \\(F/g=M\\)、温度を上げると横軸の値は小さくなり負の切片に近づきます。</p><figure><svg viewBox=\"0 0 400 200\" role=\"img\" aria-label=\"支持力を重力加速度で割った量は逆温度の増加とともに直線的に増加\"><path d=\"M95 178V20l-5 8m5-8 5 8M95 110H370l-8-5m8 5-8 5\" fill=\"none\" stroke=\"#435462\"/><path d=\"M95 158L320 38\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M95 38H320V110\" stroke=\"#8798a3\" stroke-dasharray=\"4 3\" fill=\"none\"/><g font-size=\"13\" text-anchor=\"middle\"><text x=\"47\" y=\"18\">F/g (kg)</text><text x=\"85\" y=\"107\">0</text><text x=\"85\" y=\"42\">M</text><text x=\"48\" y=\"162\">M−ρ₀V</text><text x=\"185\" y=\"129\">1/T*</text><text x=\"320\" y=\"129\">1/T₀</text><text x=\"340\" y=\"150\">1/T (K⁻¹)</text><text x=\"95\" y=\"193\">0</text></g></svg><figcaption>図3　Mがρ₀Vより小さい場合の概形。縦軸切片は無限高温の数学的極限。</figcaption></figure><p>支持力を0とおくと</p>\\[\\begin{aligned}\\rho_0V\\left(1-\\frac{T_0}{T_*}\\right)&=M\\\\T_*&=\\boxed{\\frac{T_0}{1-M/(\\rho_0V)}}.\\end{aligned}\\]<p>もし \\(M\\ge\\rho_0V\\) なら切片は0以上で、有限の正温度では傾きの項が正なので \\(F\\gt0\\) です。等号の場合も無限高温の数式上の極限でしか0になりません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(A=\\rho_0V\\) と置いて二測定を問2の式に代入します。</p>\\[\\begin{aligned}20.0&=M-A(1-300/360)=M-A/6\\\\-30.0&=M-A(1-300/400)=M-A/4.\\end{aligned}\\]<p>上式から下式を引くと \\(50.0=A/12\\) なので \\(A=600\\,\\mathrm{kg}\\) です。</p>\\[\\begin{aligned}V&=600/1.20=\\boxed{500\\,\\mathrm{m^3}}\\\\M&=20.0+600/6=\\boxed{120\\,\\mathrm{kg}}\\\\T_*&=300/(1-120/600)=\\boxed{375\\,\\mathrm K}.\\end{aligned}\\]<p>独立に内気質量を求めると360 Kでは500 kgで全重力6200 N、400 Kでは450 kgで5700 Nです。浮力は6000 Nなので測定値を再現します。</p><p>新しい外気で排除する質量は \\(A'=0.960\\times500=480\\,\\mathrm{kg}\\) です。追加質量 \\(m\\) を含む重力が浮力以下である条件は</p>\\[\\begin{aligned}A'g&\\ge(M+m+A'T_0/T)g\\\\m&\\le A'(1-T_0/T)-M.\\end{aligned}\\]<p>右辺は \\(T\\) が大きいほど増加するので、上限420 Kで</p>\\[m_{\\max}=480(1-300/420)-120=\\frac{120}{7}\\,\\mathrm{kg}\\simeq\\boxed{17.1\\,\\mathrm{kg}}.\\]<p>理想化した静力学上の境界であって、実際の飛行や安全な搭載量の判定ではありません。</p>"
+    }
+  ],
+  "numericalResult": "V=500 m³、M=120 kg、T*=375 K、追加質量上限120/7 kg ≈17.1 kg。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      1,
+      2,
+      3
+    ]
+  },
+  "animation": {
+    "kind": "hot-air-support",
+    "afterQuestion": 4,
+    "params": {
+      "V": 500,
+      "M": 120,
+      "T0": 300,
+      "rho0": 1.2,
+      "rho1": 0.96,
+      "g": 10,
+      "Tmax": 420,
+      "duration": 8
+    },
+    "caption": "図4　温度と外気密度を変えた静止状態の比較。矢印は模式的。再生速度は実際の加熱速度ではない。追加質量は0。",
+    "learningGoal": "固定体積の内気密度・質量と全重力・浮力・支持力の向きを比較する。"
+  },
+  "lecture": {
+    "title": "大学入門：開口部を含む系に働く圧力",
+    "html": "<p>高さ \\(z\\) の薄い静止流体要素を考えます。断面積 \\(S\\)、厚さ \\(\\Delta z\\) とすると、鉛直方向のつり合いは</p>\\[[p(z)-p(z+\\Delta z)]S-\\rho_0gS\\Delta z=0.\\]<p>厚さを0へ近づけると \\(dp/dz=-\\rho_0g\\) です。状態方程式の圧力を一定と近似しても、浮力を求めるときはこの勾配を残します。</p><p>袋と開口部の仮想面を含む閉曲面を \\(\\partial\\Omega\\)、外向き法線を \\(\\mathbf n\\) とします。静止外気の圧力による鉛直合力は、発散定理（閉曲面の法線成分の積分を体積積分に変換する定理）によって</p>\\[\\begin{aligned}B&=-\\oint_{\\partial\\Omega}pn_z\\,dS\\\\&=-\\int_{\\Omega}\\frac{\\partial p}{\\partial z}\\,dV\\\\&=\\int_\\Omega\\rho_0g\\,dV=\\rho_0gV.\\end{aligned}\\]<p>開口部の流れによる運動量流束は静止近似で無視しています。内気質量は \\(\\rho_0VT_0/T\\) なので温度に対する変化率は \\(-\\rho_0VT_0/T^2\\) ですが、これは時間当たりの流出量ではありません。加熱時間や流速を求めるには開放系の質量・熱・運動量収支が別途必要です。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは袋の温度を変え、上向きと下向きの力を記録しました。袋をどこかへ運ぶ予定はありません。</p><p>熱気球は外気と内気の密度差を利用して外皮や搭載物を含む全体を支えます。外気の密度は気象や高度によって変わるため、温度だけでは浮力や搭載条件を評価できません。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Vol.1 14.4 Archimedes’ Principle and Buoyancy",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy",
+      "scope": "浮力と圧力差（本文確認）。"
+    },
+    {
+      "title": "OpenStax University Physics Vol.2 2.1 Molecular Model of an Ideal Gas",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/2-1-molecular-model-of-an-ideal-gas",
+      "scope": "状態方程式と質量（本文確認）。"
+    },
+    {
+      "title": "NASA Glenn Buoyancy: Archimedes Principle",
+      "url": "https://www.grc.nasa.gov/WWW/K-12/WindTunnel/Activities/buoy_Archimedes",
+      "scope": "熱気球の原理と公開演習の重複確認。転載なし。"
+    },
+    {
+      "title": "NASA Glenn Air Properties Definitions",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/air-properties-definitions/",
+      "scope": "外気密度の環境依存（本文確認）。"
+    }
+  ],
+  "rightsReview": "original。標準原理のみ照合。符号付き支持力の逆問題、逆温度グラフ、設定図・数値・文章は独自。",
+  "verification": "自己試解、次元・符号・極限、数値再代入、独立の全重量と浮力から検算。人間による独立試解なし。"
+}

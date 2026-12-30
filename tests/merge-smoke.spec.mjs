@@ -185,6 +185,8 @@ async function ready(page){
 }
 const dielectricTarget=problems.find(p=>p.id==='EM-015');
 if(scope?.problems?.includes('EM-015')&&dielectricTarget&&!problemTargets.includes(dielectricTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(dielectricTarget);}
+const hotAirTarget=problems.find(p=>p.id==='THM-013');
+if(scope?.problems?.includes('THM-013')&&hotAirTarget&&!problemTargets.includes(hotAirTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(hotAirTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -1158,6 +1160,10 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.screenshot({path:info.outputPath('mirror-'+width+'.png')});await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
         await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});
       }
+    }
+    if(p.id==='THM-013'){
+      const player=page.locator('[data-animation-kind="hot-air-support"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),mode=player.locator('[data-hot-air-mode]');
+      for(const width of [390,768,1280]){await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);await mode.selectOption('first');await player.locator('[data-reset]').click();await expect(out).toContainText('支持力 = +1200.0 N');await slider.fill('360');await expect(out).toContainText('支持力 = +200.0 N');await slider.fill('375');await expect(out).toContainText('支持力 = 0.0 N');await slider.fill('400');await expect(out).toContainText('支持力 = -300.0 N');await expect(player.locator('[data-hot-air-direction]')).toHaveText('下向き');await mode.selectOption('second');await slider.fill('420');await expect(out).toContainText('支持力 = -171.4 N');await player.screenshot({path:info.outputPath('hot-air-'+width+'.png')});await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(300);await play.click();await expect(play).toHaveText('再生');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});}
     }
     if(p.id==='EM-015'){
       const player=page.locator('[data-animation-kind="dielectric-configurations"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),mode=player.locator('[data-dielectric-mode]');

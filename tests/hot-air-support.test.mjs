@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {hotAirParams,hotAirState,hotAirGraphic} from '../src/physics/hot-air-support.mjs';
+const p=hotAirParams({V:500,M:120,T0:300,rho0:1.2,rho1:.96,g:10,Tmax:420,duration:8});const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,a+' != '+b);
+test('two observations and payload',()=>{const A=50/(1/4-1/6);near(A,600);near(A/p.rho0,500);near(20+A/6,120);near(hotAirState(p,360).F,200);near(hotAirState(p,400).F,-300);near(hotAirState(p,375).F,0);near(hotAirState(p,420,'second',120/7).F,0);assert.match(hotAirGraphic(p,hotAirState(p,400)),/data-hot-air-direction[^>]*>下向き/);});
+test('state identities and monotonicity',()=>{for(const mode of ['first','second']){let prev=Infinity;for(let T=300;T<=420;T++){const s=hotAirState(p,T,mode);near(s.B+s.F,s.W);near(s.rho*T,s.ro*p.T0);near(s.F/p.g,p.M-s.ro*p.V+s.ro*p.V*p.T0/T);assert.ok(s.F<prev);prev=s.F;}}assert.throws(()=>hotAirState(p,299));});
