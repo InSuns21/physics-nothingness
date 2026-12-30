@@ -1,6 +1,8 @@
 # REV-MEC-103-TWO-BODY — MEC-103 固定半球と可動半球の二体運動比較
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261230-mec103-two-body
+着手: 2026-12-30T13:27:33.705Z
 
 依存: Q-MEC-103（台帳を正とする）
 成果物: content/problems/mec/MEC-103.json, src/physics/, src/animations/, tests/, docs/audits/REV-MEC-103-TWO-BODY.md
