@@ -24,6 +24,7 @@ import {contactParams} from '../src/physics/resistor-contacts.mjs';
 import {diskParams} from '../src/physics/disk-balance.mjs';
 import {diffractionParams} from '../src/physics/electron-diffraction.mjs';
 import {gradientParams} from '../src/physics/mec-013.mjs';
+import {cascadeParams} from '../src/physics/hydrogen-cascade.mjs';
 import {rodParams} from '../src/physics/em-008.mjs';
 import {turntableParams} from '../src/physics/mec-012.mjs';
 import {slidingParams} from '../src/physics/sliding-load.mjs';
@@ -46,6 +47,7 @@ for(const p of problems)if(p.animation.kind==='vapor-transfer')vaporParams(p.ani
 for(const p of problems)if(p.animation.kind==='reflection-beat'){const {f,c,u}=p.animation.params;if(!(c>0&&u>0&&u/c<=0.1))throw Error('beat params');reflectionBeat(f,u/c);}
 for(const p of problems)if(p.animation.kind==='thermal-compression')thermalParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='settling-drag')settlingParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='hydrogen-cascade')cascadeParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='two-rod-induction')rodParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='gravity-gradient')gradientParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='turntable-friction')turntableParams(p.animation.params);

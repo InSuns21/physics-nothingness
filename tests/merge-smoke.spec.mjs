@@ -116,6 +116,8 @@ const lcTarget=problems.find(p=>p.id==='EM-010');
 if(scope?.problems?.includes('EM-010')&&lcTarget&&!problemTargets.includes(lcTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(lcTarget);}
 const rodTarget=problems.find(p=>p.id==='EM-008');
 if(scope?.problems?.includes('EM-008')&&rodTarget&&!problemTargets.includes(rodTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rodTarget);}
+const cascadeTarget=problems.find(p=>p.id==='ATM-007');
+if(scope?.problems?.includes('ATM-007')&&cascadeTarget&&!problemTargets.includes(cascadeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cascadeTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const bankedTarget=problems.find(p=>p.id==='MEC-008');
 if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
@@ -335,6 +337,12 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.scrollIntoViewIfNeeded();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='ATM-007'){
+      const player=page.locator('[data-animation-kind="hydrogen-cascade"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      await expect(out).toContainText('現在 n=4');
+      for(const [width,height] of [[1280,720],[768,1024],[390,640]]){await page.setViewportSize({width,height});await ready(page);await player.locator('[data-cascade-route]').selectOption('0');await player.locator('[data-reset]').click();await slider.fill('1');await expect(out).toContainText('486.3 nm');await player.locator('[data-cascade-route]').selectOption('1');await slider.fill('2');await expect(out).toContainText('656.5 nm');await slider.fill('3');await expect(out).toContainText('12.750 eV');await player.screenshot({path:info.outputPath('atm-007-'+width+'.png')});}
+      await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveAttribute('aria-pressed','false');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-008'){
       const player=page.locator('[data-animation-kind="two-rod-induction"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
