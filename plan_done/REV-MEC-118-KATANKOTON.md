@@ -1,6 +1,7 @@
 # REV-MEC-118-KATANKOTON — MEC-118 カタンコトン型の転動装置への改訂
 
-状態: 作業中
+状態: 完了（マージで確定）
+PR: #484（claim #478）
 担当: chatgpt-katankoton-20261230T1910JST
 着手: 2026-12-30T19:10:00+09:00
 
@@ -25,3 +26,7 @@
 
 ## 完了条件
 AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、prompts/solution-explanation.mdを遵守。claim、全問試解、独立検算、図・数値・アニメーションの整合、出典・独自性、PC/モバイル/印刷、固有単体・台帳・差分CI、レビューとマージ。装置としての特徴が保持されたかを別途監査する。
+
+## 実装・検証
+- MEC-118恒久ID・URLを維持して移動おもり型の装置に改訂。監査: docs/audits/REV-MEC-118-KATANKOTON.md。
+- 独立検算、固有単体、差分ブラウザ検査を実装。必須CI成功・マージを条件に完了確定。実機測定・人間の目視は未実施。

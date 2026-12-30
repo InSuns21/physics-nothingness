@@ -1,4 +1,4 @@
-import {katankotonParams,katankotonState,katankotonOutput,katankotonGraphic,katankotonGraph} from '../physics/katankoton.mjs';
+import {katankotonParams,katankotonState,katankotonOutput,katankotonGraphic,katankotonGraph} from './physics/katankoton.mjs';
 export function attachKatankotonPlayer(root){
  const p=katankotonParams(JSON.parse(root.dataset.animation)),slider=root.querySelector('[data-time]'),pad=root.querySelector('[data-katankoton-pad]'),play=root.querySelector('[data-play]'),out=root.querySelector('[data-state]'),graphic=root.querySelector('[data-katankoton-graphic]'),graph=root.querySelector('[data-katankoton-graph]');
  let timer=null;
