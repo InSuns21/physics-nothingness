@@ -119,6 +119,8 @@ if(scope?.problems?.includes('EM-008')&&rodTarget&&!problemTargets.includes(rodT
 const cascadeTarget=problems.find(p=>p.id==='ATM-007');
 if(scope?.problems?.includes('ATM-007')&&cascadeTarget&&!problemTargets.includes(cascadeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cascadeTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
+const bankedTarget=problems.find(p=>p.id==='MEC-008');
+if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -194,12 +196,13 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
   test.skip(!enabled||!problemTargets.length,'no affected problem');
   await page.setViewportSize({width:390,height:844});
   for(const p of problemTargets){
+    console.log('SMOKE problem '+p.id);
     await page.goto('/problems/'+p.id+'.html');
     await expect(page.locator('main h1')).toHaveText(p.title);
     await expect(page.locator('#setup svg').first()).toBeVisible();
     await expect(page.locator('#solutions')).not.toHaveAttribute('open','');
     await page.locator('[data-open-answers]').click();
-    await expect(page.locator('#solutions')).toHaveAttribute('open','');
+    await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
     if(p.id==='EM-010'){
@@ -214,6 +217,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-lc-detach]').click();await expect(out).toContainText('v = -1.50 V');await expect(out).toContainText('合計 = 288.00 μJ');
         await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
       }
+    }
+    if(p.id==='MEC-008'){
+      const player=page.locator('[data-animation-kind="banked-support"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);}
+      await slider.fill('20');await expect(out).toContainText('N_A = 100.0 N');await expect(out).toContainText('N_B = 900.0 N');
+      await player.locator('[data-slope]').selectOption('0.2');await expect(out).toContainText('N_A = 333.4 N');
+      await slider.fill('30');await expect(out).toContainText('両点接触不可');
+      await player.locator('[data-mode]').selectOption('wheel');await expect(out).toContainText('変位上限超過');
+      await slider.fill('80');await expect(out).toContainText('変位範囲内');
+      await slider.fill('100');await expect(out).toContainText('48.0 mm');
+      await player.locator('[data-reset]').click();await expect(slider).toHaveValue('60');
+      await player.locator('[data-play]').click();await expect(player.locator('[data-play]')).toHaveAttribute('aria-pressed','true');await player.locator('[data-play]').click();
     }
     if(p.id==='OPT-014'){
       const player=page.locator('[data-animation-kind="concave-mirror"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
