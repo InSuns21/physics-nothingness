@@ -1,0 +1,141 @@
+{
+  "id": "EM-036",
+  "title": "小さいコンデンサーで大きいコンデンサーの電荷を取り出すおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "コンデンサー",
+    "直流回路",
+    "保存則",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-CAPACITANCE-01",
+    "EM-CAP-PARALLEL-01",
+    "EM-CAP-ENERGY-01",
+    "EM-POWER-01"
+  ],
+  "prerequisites": [
+    "電荷保存とコンデンサーの静電エネルギー",
+    "等比数列"
+  ],
+  "assumptions": [
+    "電気容量は一定で、抵抗以外のエネルギー損失、漏れ電流、スイッチの抵抗を無視する。",
+    "スイッチを同時に閉じることはなく、接続・放電の各段階では電流が無視できるまで十分に待つ。"
+  ],
+  "problem": "<p>あるおじさんは、電気容量 \\(C_s\\) の大きいコンデンサーと、電気容量 \\(c\\) の小さいコンデンサーを用意した。 \\(0&lt;c&lt;C_s\\) とする。図1のように下側極板を共通の導線で結び、上側極板間を抵抗 \\(R_1\\) とスイッチ \\(S_1\\) で接続できるようにした。小さいコンデンサーには抵抗 \\(R_2\\) とスイッチ \\(S_2\\) の放電枝を設けた。</p><p>最初は両スイッチが開いており、大きいコンデンサーの上側極板の電位は下側より \\(V_0\\)（正）だけ高く、小さいコンデンサーは帯電していない。電源は接続されていない。おじさんは次の操作を何度も繰り返す。</p><ol><li>\\(S_1\\) を閉じ、両コンデンサーの電圧が等しくなるまで待つ。</li><li>\\(S_1\\) を開いた後に \\(S_2\\) を閉じ、小さいコンデンサーの電荷がなくなるまで待つ。最後に \\(S_2\\) を開く。</li></ol><p>この2段階を合わせて1回の操作とし、 \\(n\\) 回終了後の大きいコンデンサーの電圧を \\(V_n\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 176\" role=\"img\" aria-label=\"二つのコンデンサーと二つの抵抗、切替スイッチ。下側導線は共通。\"><g fill=\"none\" stroke=\"#334155\" stroke-width=\"2.3\" stroke-linejoin=\"round\"><path d=\"M60 76V38H95M115 38H136M136 38l6 -7 8 14 8 -14 8 14 8 -14 8 7H220V76M60 96V144H335V85M220 96V144M40 76H80M40 96H80M200 76H240M200 96H240M220 38H256M276 38H335V57M335 57l-7 6 14 8 -14 8 7 6\" /><path d=\"M95 38L115 21M256 38L276 21\"/><circle cx=\"95\" cy=\"38\" r=\"3\" fill=\"white\"/><circle cx=\"115\" cy=\"38\" r=\"3\" fill=\"white\"/><circle cx=\"256\" cy=\"38\" r=\"3\" fill=\"white\"/><circle cx=\"276\" cy=\"38\" r=\"3\" fill=\"white\"/></g><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"102\" y=\"15\" text-anchor=\"middle\">S₁</text><text x=\"160\" y=\"24\" text-anchor=\"middle\">R₁</text><text x=\"266\" y=\"15\" text-anchor=\"middle\">S₂</text><text x=\"350\" y=\"72\">R₂</text><text x=\"60\" y=\"119\" text-anchor=\"middle\">Cₛ</text><text x=\"220\" y=\"119\" text-anchor=\"middle\">c</text><text x=\"180\" y=\"165\" text-anchor=\"middle\">共通の下側導線</text></g></svg>",
+    "caption": "図1　両コンデンサーの上側極板はスイッチで分離できる。下側導線を共通とする。図は初期状態。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "第 \\(n\\) 回の操作で \\(S_1\\) を閉じた後、電圧が等しくなったときの共通電圧と小さいコンデンサーの上側極板の電荷を \\(V_{n-1},C_s,c\\) で表せ。続いて \\(V_n\\) を \\(V_0,C_s,c,n\\) で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "第 \\(n\\) 回の操作で抵抗 \\(R_1,R_2\\) に発生する熱量をそれぞれ \\(H_n,D_n\\) とする。各熱量を \\(V_{n-1},C_s,c\\) で表し、その比 \\(H_n/D_n\\) を求めよ。 \\(R_1\\) の抵抗値だけを大きくしたとき、十分待った後の \\(H_n\\) が変わるかを理由とともに述べよ。"
+    },
+    {
+      "id": 3,
+      "html": "初期の大きいコンデンサーの静電エネルギーを \\(E_0\\) とする。 \\(n\\) 回の操作で発生した熱量の合計 \\(W_n=\\sum_{j=1}^{n}(H_j+D_j)\\) を求めよ。横軸を \\(n\\)、縦軸を初期値で規格化した \\(V_n/V_0\\) および \\(W_n/E_0\\) とするグラフを同じ座標に描き、それぞれの極限を示せ。"
+    },
+    {
+      "id": 4,
+      "html": "\\(C_s=3.0\\,\\mu\\mathrm F,\\ c=1.0\\,\\mu\\mathrm F,\\ V_0=8.0\\,\\mathrm V\\) とする。1回目の共通電圧、 \\(H_1,D_1\\)、2回終了時までの \\(R_1,R_2\\) の累積発熱量を求めよ。また、大きいコンデンサーの電圧が初めて初期値の半分未満になる操作回数と、そのときの電圧を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>第 \\(n\\) 回の開始時には、小さいコンデンサーの電荷は0です。上側極板の電荷の和は \\(S_2\\) が開いている間に変化しません。共通電圧を \\(v\\) とすると、</p>\\[C_sV_{n-1}=(C_s+c)v\\]\\[v=\\frac{C_s}{C_s+c}V_{n-1},\\qquad q=cv\\]<p>ここで \\(r=C_s/(C_s+c)\\) とおきます。 \\(S_1\\) を開いてから小さいコンデンサーを放電しても、大きいコンデンサーの上側極板は孤立しているのでその電荷は変わりません。</p>\\[V_n=rV_{n-1}=r^nV_0,\\qquad q=crV_{n-1}\\]<p> \\(0&lt;r&lt;1\\) なので、電圧は操作ごとに一定の割合で減ります。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>接続前の静電エネルギーは大きいコンデンサーだけにあり、接続後は両方にあります。その差が \\(R_1\\) のジュール熱になります。</p>\\[H_n=\\frac12C_sV_{n-1}^2-\\frac12(C_s+c)(rV_{n-1})^2\\]\\[=\\frac{C_sc}{2(C_s+c)}V_{n-1}^2\\]<p>次の放電では小さいコンデンサーの静電エネルギーがすべて \\(R_2\\) の熱になります。</p>\\[D_n=\\frac12c(rV_{n-1})^2\\]\\[\\frac{H_n}{D_n}=\\frac{C_s+c}{C_s}=\\frac1r>1\\]<p>抵抗 \\(R_1\\) を大きくしても、電荷保存で決まる接続前後の電圧・エネルギーは同じです。電流や平衡に近づく時間は変わりますが、他の損失がなく十分待つ限り熱量は変わりません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>1回の操作前後には小さいコンデンサーの電荷が0なので、大きいコンデンサーの静電エネルギーの減少分がその回の熱量の和です。</p>\\[E_n=\\frac12 C_sV_n^2=E_0r^{2n}\\]\\[H_n+D_n=E_{n-1}-E_n\\]<p>各回について加えると中間の \\(E_j\\) が打ち消し合います。</p>\\[W_n=E_0-E_n=E_0(1-r^{2n})\\]\\[V_n/V_0=r^n,\\qquad W_n/E_0=1-r^{2n}\\]<p>整数の回数 \\(n\\) に対して点を描きます。電圧比は1から0に近づき、発熱量比は0から1に近づきます。有限回では電圧は正のままです。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 205\" role=\"img\" aria-label=\"操作回数と規格化した電圧、累積発熱。\"><g fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"><path d=\"M48 24V164H366\"/><path d=\"M48 94H366M48 24H366\" stroke=\"#cbd5e1\" stroke-dasharray=\"4 4\"/></g><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"39\" y=\"28\" text-anchor=\"end\">1</text><text x=\"39\" y=\"98\" text-anchor=\"end\">0.5</text><text x=\"39\" y=\"168\" text-anchor=\"end\">0</text><text x=\"366\" y=\"199\" text-anchor=\"end\">操作回数 n</text><text x=\"48\" y=\"181\" text-anchor=\"middle\">0</text><text x=\"126\" y=\"181\" text-anchor=\"middle\">1</text><text x=\"204\" y=\"181\" text-anchor=\"middle\">2</text><text x=\"282\" y=\"181\" text-anchor=\"middle\">3</text><text x=\"360\" y=\"181\" text-anchor=\"middle\">4</text></g><path d=\"M48 24 L126 59 L204 85.25 L282 104.9375 L360 119.703125\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"48\" cy=\"24\" r=\"3\" fill=\"#195f99\"/><circle cx=\"126\" cy=\"59\" r=\"3\" fill=\"#195f99\"/><circle cx=\"204\" cy=\"85.25\" r=\"3\" fill=\"#195f99\"/><circle cx=\"282\" cy=\"104.9375\" r=\"3\" fill=\"#195f99\"/><circle cx=\"360\" cy=\"119.703125\" r=\"3\" fill=\"#195f99\"/><text x=\"75\" y=\"15\" font-size=\"12\" fill=\"#195f99\">電圧比 Vₙ/V₀</text><path d=\"M48 164 L126 102.75 L204 68.296875 L282 48.9169921875 L360 38.01580810546875\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"48\" cy=\"164\" r=\"3\" fill=\"#a64b21\"/><circle cx=\"126\" cy=\"102.75\" r=\"3\" fill=\"#a64b21\"/><circle cx=\"204\" cy=\"68.296875\" r=\"3\" fill=\"#a64b21\"/><circle cx=\"282\" cy=\"48.9169921875\" r=\"3\" fill=\"#a64b21\"/><circle cx=\"360\" cy=\"38.01580810546875\" r=\"3\" fill=\"#a64b21\"/><text x=\"228\" y=\"15\" font-size=\"12\" fill=\"#a64b21\">累積熱 Wₙ/E₀</text></svg><figcaption>図2　例として r=3/4 のときのグラフ。整数の点を見やすく線で結んでいます。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>今回 \\(r=3/4\\) です。1回目の共通電圧は \\(8\\times3/4=6.0\\,\\mathrm V\\) です。容量を \\(\\mu\\mathrm F\\) で代入すると、エネルギーの単位は \\(\\mu\\mathrm J\\) になります。</p>\\[E_0=\\tfrac12(3)(8^2)=96\\,\\mu\\mathrm J\\]\\[H_1=96-\\tfrac12(3+1)(6^2)=24\\,\\mu\\mathrm J\\]\\[D_1=\\tfrac12(1)(6^2)=18\\,\\mu\\mathrm J\\]<p>各回の開始電圧が \\(3/4\\) 倍となるので、熱量は \\((3/4)^2=9/16\\) 倍になります。</p>\\[H_1+H_2=24(1+9/16)=37.5\\,\\mu\\mathrm J\\]\\[D_1+D_2=18(1+9/16)=28.125\\,\\mu\\mathrm J\\]<p>2回後の残存エネルギーは \\(30.375\\,\\mu\\mathrm J\\) で、これに両熱量を足すと \\(96\\,\\mu\\mathrm J\\) となります。半分未満になる条件は \\(r^n&lt;1/2\\) です。</p>\\[r^2=9/16>1/2,\\qquad r^3=27/64&lt;1/2\\]<p>したがって初めて半分未満になるのは3回目、そのときの電圧は</p>\\[V_3=8\\cdot27/64=3.375\\,\\mathrm V\\simeq3.4\\,\\mathrm V\\]"
+    }
+  ],
+  "numericalResult": "\\(V_1=6.0\\,\\mathrm V,\\ H_1=24\\,\\mu\\mathrm J,\\ D_1=18\\,\\mu\\mathrm J\\)。2回の累積熱はそれぞれ約 \\(38\\,\\mu\\mathrm J,\\ 28\\,\\mu\\mathrm J\\)。初めて半分未満は3回、約 \\(3.4\\,\\mathrm V\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      2
+    ]
+  },
+  "animation": {
+    "kind": "em-036",
+    "afterQuestion": 4,
+    "params": {
+      "Cs": 0.000003,
+      "c": 0.000001,
+      "V0": 8,
+      "cycles": 4,
+      "duration": 10
+    },
+    "caption": "図3　接続と放電を交互に表示する。横の操作スライダーは実時間ではなく各段階で移動した電荷の割合を表す。グラフの点は操作終了時の値。",
+    "learningGoal": "電荷を移すときと放電するときの発熱を区別し、電圧とエネルギー収支を確認する。"
+  },
+  "lecture": {
+    "title": "二つのコンデンサーの電圧差と緩和時間",
+    "html": "<p>第1段階での電圧を \\(u_s(t),u_c(t)\\)、大きい方から小さい方に向かう電流を \\(I(t)\\) とします。初期の大きい方の電圧を \\(U\\) とすれば、 \\(I=(u_s-u_c)/R_1\\)、 \\(C_s\\,du_s/dt=-I,\\ c\\,du_c/dt=I\\) です。電圧差 \\(w=u_s-u_c\\) は</p>\\[\\frac{dw}{dt}=-\\frac{1}{R_1}\\left(\\frac1{C_s}+\\frac1c\\right)w=-\\frac{w}{\\tau},\\qquad \\tau=R_1\\frac{C_sc}{C_s+c}\\]<p>初期値 \\(w(0)=U\\) を満たす解は \\(w=Ue^{-t/\\tau}\\) です。電荷保存 \\(C_su_s+cu_c=C_sU\\) と組み合わせると</p>\\[u_s=rU+(1-r)Ue^{-t/\\tau},\\qquad u_c=rU(1-e^{-t/\\tau})\\]<p>これを微分して最初の2つの電荷変化式に代入すると確認できます。抵抗の熱は</p>\\[\\int_0^\\infty R_1I^2\\,dt=\\frac{U^2}{R_1}\\int_0^\\infty e^{-2t/\\tau}\\,dt=\\frac12\\frac{C_sc}{C_s+c}U^2\\]<p>通常解答の式と一致し、抵抗値によらないことが時間変化からも分かります。第2段階は \\(u_c=rUe^{-t/(R_2c)}\\) で、 \\(u_s=rU\\) のままです。アニメーションはそれぞれの指数減衰の進み具合を電荷移動の割合に置き換えています。数学上の完全平衡は無限時間の極限であり、実際の切替周期を表すものではありません。抵抗が厳密に0の場合にはこのモデルは適用できず、寄生インダクタンス等を考える必要があります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、小さなコンデンサーを使って大きなコンデンサーの電荷を少しずつ取り出していました。電子回路ではコンデンサーを切り替えて電荷を運ぶスイッチトキャパシタ回路が用いられます。例えば電荷の移動を制御することで、電源回路や信号処理回路を構成できます。本問の装置には電荷の補給源も有用な負荷もなく、取り出したエネルギーはすべて熱になります。おじさんは電圧が下がったことを確認した後、再充電する予定があるのかは答えてくれませんでした。</p>"
+  },
+  "sources": [
+    {
+      "title": "慶應義塾大学医学部 2022年度物理 第II問（松濤舎掲載原本）",
+      "url": "https://shotosha.com/medical-school/wp-content/uploads/sites/4/2023/03/%E6%85%B6%E6%87%89%E7%BE%A9%E5%A1%BE%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8_%E7%89%A9%E7%90%86%E9%81%8E%E5%8E%BB%E5%95%8F%EF%BC%882022%E5%B9%B4%E5%BA%A6%EF%BC%89.pdf",
+      "scope": "2026-12-30、印刷頁6–7を画像で再確認。切替による反復電荷移動の一般論点のみ。原問は二つの定電圧電源間の移送。本問は独立した有限容量間の移送と散逸を問う。転載・翻案許諾は未確認、本文・図・設問の利用なし。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 8.2 Capacitors in Series and in Parallel",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-2-capacitors-in-series-and-in-parallel",
+      "scope": "2026-12-30確認。並列容量と電荷保存の一般原理。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 8.3 Energy Stored in a Capacitor",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor",
+      "scope": "2026-12-30確認。静電エネルギーの一般式。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 10.5 RC Circuits",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits",
+      "scope": "2026-12-30確認。抵抗と容量による緩和・充放電。"
+    },
+    {
+      "title": "Analog Devices, Practical Design Techniques for Power and Thermal Management, Section 4",
+      "url": "https://www.analog.com/media/en/training-seminars/design-handbooks/power-thermal-mgmt-sect4.pdf",
+      "scope": "電荷再分配とスイッチトキャパシタ電圧変換の一般原理（公開資料の検索結果により確認）。図版・文章は使用しない。"
+    }
+  ],
+  "rightsReview": "原典の切替による反復移送という一般論点のみ着想。定電圧電源の原典装置をそのまま採用したものではなく、有限容量の反復放電と二段階の散逸を独立に設計。原典の図・文章・数値・特徴的な設問配列は使用しない。原典の転載・翻案許諾は未確認。",
+  "verification": "高校生役自己試解・教員役自己検算：電荷保存、エネルギー差、等比数列、単位、抵抗値によらない最終熱量、極限を確認。独立した人間の試解は未実施。"
+}
