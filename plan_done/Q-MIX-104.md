@@ -1,8 +1,9 @@
 # Q-MIX-104 — 水を二通りの電力で温め続けるおばさん
 
-状態: 作業中
+状態: 完了
 担当: chatgpt-mix104-20261230T164731JST
 着手: 2026-12-30T16:47:31+09:00
+PR: #410 (claim #402)
 
 依存: FORM-EM、FORM-THM（台帳を正とする）
 成果物: content/problems/mix/MIX-104.json, docs/audits/Q-MIX-104.md, 必要な固有テスト・操作図
@@ -22,3 +23,7 @@
 ## 完了条件
 
 AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、prompts/solution-explanation.mdに従い、高校範囲の全小問の試解、検算、符号・次元・極限、図・詳細解説・コラム・必要な大学入門・アニメーション、出典・独自性、PC/モバイル/印刷を検証。claim PRと実装PRの必須CI・マージを完了し、未確認事項を明示する。
+
+## 実施結果
+
+MIX-104、固有解析・プレーヤー・テスト・相互公式リンク・監査を実装。数値・図・出典の自己検証済み。最新head CI通過をマージ条件とする。人間の独立試解・実機測定・権利許諾は未確認。
