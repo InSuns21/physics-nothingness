@@ -930,7 +930,8 @@
     "relatedProblemIds": [
       "ATM-004",
       "EM-008",
-      "SHM-002"
+      "SHM-002",
+      "EM-026"
     ],
     "cards": [
       {
