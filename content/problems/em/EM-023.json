@@ -39,11 +39,11 @@
   "questions": [
     {
       "id": 1,
-      "html": "時間 \\(\\Delta t\\) に粒子が電流の向きに垂直な断面を通過することを考え、\\(I\\) を \\(n,q,w,t,v_y\\) で表せ。\\(I>0\\) のとき、\\(q>0\\)、\\(q<0\\) のそれぞれで粒子の速度の向きを答えよ。"
+      "html": "時間 \\(\\Delta t\\) に粒子が電流の向きに垂直な断面を通過することを考え、\\(I\\) を \\(n,q,w,t,v_y\\) で表せ。\\(I\\gt0\\) のとき、\\(q\\gt0\\)、\\(q\\lt0\\) のそれぞれで粒子の速度の向きを答えよ。"
     },
     {
       "id": 2,
-      "html": "\\(I>0,B>0\\) とする。粒子が磁場から受ける力の向きは、\\(q\\) の正負によって変わるか。横方向に粒子が流れない定常状態の力のつり合いから \\(E_x\\) を求め、電位差 \\(U\\) を \\(I,B,n,q,t\\) で表せ。"
+      "html": "\\(I\\gt0,B\\gt0\\) とする。粒子が磁場から受ける力の向きは、\\(q\\) の正負によって変わるか。横方向に粒子が流れない定常状態の力のつり合いから \\(E_x\\) を求め、電位差 \\(U\\) を \\(I,B,n,q,t\\) で表せ。"
     },
     {
       "id": 3,
@@ -57,7 +57,7 @@
   "solution": [
     {
       "id": 1,
-      "html": "<p>電流の向きに垂直な断面の面積は \\(wt\\) です。時間 \\(\\Delta t\\) に平均して移動する距離の大きさは \\(|v_y|\\Delta t\\) なので、断面を通る粒子数は</p>\\[N=nwt|v_y|\\Delta t.\\]<p>電荷の符号と通過の向きの両方を含め、上向きに正電荷が移動する場合を正の電流とします。よって断面を通る電荷の符号付き流量は \\(nqwtv_y\\Delta t\\) です。これを時間で割れば</p>\\[I=nqwtv_y,\\qquad v_y=\\frac{I}{nqwt}.\\]<p>\\(I>0\\) のとき、正電荷は上向き、負電荷は下向きに移動します。電流の向きと担体の移動方向を区別することが大切です。</p>"
+      "html": "<p>電流の向きに垂直な断面の面積は \\(wt\\) です。時間 \\(\\Delta t\\) に平均して移動する距離の大きさは \\(|v_y|\\Delta t\\) なので、断面を通る粒子数は</p>\\[N=nwt|v_y|\\Delta t.\\]<p>電荷の符号と通過の向きの両方を含め、上向きに正電荷が移動する場合を正の電流とします。よって断面を通る電荷の符号付き流量は \\(nqwtv_y\\Delta t\\) です。これを時間で割れば</p>\\[I=nqwtv_y,\\qquad v_y=\\frac{I}{nqwt}.\\]<p>\\(I\\gt0\\) のとき、正電荷は上向き、負電荷は下向きに移動します。電流の向きと担体の移動方向を区別することが大切です。</p>"
     },
     {
       "id": 2,
@@ -65,14 +65,14 @@
     },
     {
       "id": 3,
-      "html": "<p>各観測点は原点を通る直線上にあります。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"横軸B、縦軸電位差U、原点を通り右下がりの直線。B=−0.50でU=+0.050、B=+0.50でU=−0.050。\"><g stroke=\"#788897\" stroke-width=\"1\" fill=\"none\"><path d=\"M48 112H350m-7-4 7 4-7 4M199 204V22m-4 7 4-7 4 7\"/><path d=\"M70 42H199M70 42V112M328 182H199M328 182V112\" stroke-dasharray=\"4 4\"/></g><path d=\"M70 42L328 182\" fill=\"none\" stroke=\"#216995\" stroke-width=\"2.5\"/><g fill=\"#216995\"><circle cx=\"70\" cy=\"42\" r=\"4\"/><circle cx=\"134.5\" cy=\"77\" r=\"4\"/><circle cx=\"199\" cy=\"112\" r=\"4\"/><circle cx=\"263.5\" cy=\"147\" r=\"4\"/><circle cx=\"328\" cy=\"182\" r=\"4\"/></g><g font-size=\"12\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"210\" y=\"19\">U (V)</text><text x=\"350\" y=\"104\">B (T)</text><text x=\"70\" y=\"126\" text-anchor=\"middle\">−0.50</text><text x=\"328\" y=\"104\" text-anchor=\"middle\">0.50</text><text x=\"185\" y=\"126\">0</text><text x=\"205\" y=\"46\">0.050</text><text x=\"138\" y=\"186\">−0.050</text></g></svg><figcaption>解答図2　磁束密度と横電圧の関係。</figcaption></figure><p>傾き \\(a=U/B\\) を求めます。</p>\\[a=\\frac{-0.050}{0.50}=-0.10\\,\\mathrm{V/T}.\\]<p>問2の式より \\(a=I/(nqt)\\) です。\\(I,n,t\\) はすべて正なので、負の傾きから \\(q<0\\) とわかります。数密度は傾きの絶対値を使って</p>\\[\\begin{aligned}n&=\\frac{I}{|a||q|t}\\\\&=\\frac{0.80}{0.10\\times1.6\\times10^{-19}\\times1.0\\times10^{-3}}\\\\&=5.0\\times10^{22}\\,\\mathrm{m^{-3}}.\\end{aligned}\\]<p>単位も \\(\\mathrm{V/T}=\\mathrm{m^2/s}\\)、\\(\\mathrm{A}=\\mathrm{C/s}\\) より \\(\\mathrm{m^{-3}}\\) になります。</p>"
+      "html": "<p>各観測点は原点を通る直線上にあります。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"横軸B、縦軸電位差U、原点を通り右下がりの直線。B=−0.50でU=+0.050、B=+0.50でU=−0.050。\"><g stroke=\"#788897\" stroke-width=\"1\" fill=\"none\"><path d=\"M48 112H350m-7-4 7 4-7 4M199 204V22m-4 7 4-7 4 7\"/><path d=\"M70 42H199M70 42V112M328 182H199M328 182V112\" stroke-dasharray=\"4 4\"/></g><path d=\"M70 42L328 182\" fill=\"none\" stroke=\"#216995\" stroke-width=\"2.5\"/><g fill=\"#216995\"><circle cx=\"70\" cy=\"42\" r=\"4\"/><circle cx=\"134.5\" cy=\"77\" r=\"4\"/><circle cx=\"199\" cy=\"112\" r=\"4\"/><circle cx=\"263.5\" cy=\"147\" r=\"4\"/><circle cx=\"328\" cy=\"182\" r=\"4\"/></g><g font-size=\"12\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"210\" y=\"19\">U (V)</text><text x=\"350\" y=\"104\">B (T)</text><text x=\"70\" y=\"126\" text-anchor=\"middle\">−0.50</text><text x=\"328\" y=\"104\" text-anchor=\"middle\">0.50</text><text x=\"185\" y=\"126\">0</text><text x=\"205\" y=\"46\">0.050</text><text x=\"138\" y=\"186\">−0.050</text></g></svg><figcaption>解答図2　磁束密度と横電圧の関係。</figcaption></figure><p>傾き \\(a=U/B\\) を求めます。</p>\\[a=\\frac{-0.050}{0.50}=-0.10\\,\\mathrm{V/T}.\\]<p>問2の式より \\(a=I/(nqt)\\) です。\\(I,n,t\\) はすべて正なので、負の傾きから \\(q\\lt0\\) とわかります。数密度は傾きの絶対値を使って</p>\\[\\begin{aligned}n&=\\frac{I}{|a||q|t}\\\\&=\\frac{0.80}{0.10\\times1.6\\times10^{-19}\\times1.0\\times10^{-3}}\\\\&=5.0\\times10^{22}\\,\\mathrm{m^{-3}}.\\end{aligned}\\]<p>単位も \\(\\mathrm{V/T}=\\mathrm{m^2/s}\\)、\\(\\mathrm{A}=\\mathrm{C/s}\\) より \\(\\mathrm{m^{-3}}\\) になります。</p>"
     },
     {
       "id": 4,
       "html": "<p>電位差は \\(IB\\) に比例するため、電流のみを反転すると符号が逆になり \\(U=+0.050\\,\\mathrm V\\) です。電流と磁場を両方反転すると積 \\(IB\\) は変わらず、\\(U=-0.050\\,\\mathrm V\\) です。</p><p>幅を2倍にすると、電流に垂直な断面積も2倍になり、同じ電流を流すための平均速度の大きさは半分です。よって磁気力の大きさが半分となり、つり合う横電場の大きさ \\(|E_x|=|v_y B|\\) も半分になります。一方、電場が半分でも接点間距離が2倍なので、\\(|U|=|E_x|w\\) は変化しません。\\(U=IB/(nqt)\\) に幅が含まれないこととも一致します。</p>"
     }
   ],
-  "numericalResult": "\\(q<0,\\ n=5.0\\times10^{22}\\,\\mathrm{m^{-3}}\\)。\\(B=0.50\\,\\mathrm T\\) で電流のみ反転すると \\(+0.050\\,\\mathrm V\\)、両方反転すると \\(-0.050\\,\\mathrm V\\)。",
+  "numericalResult": "\\(q\\lt0,\\ n=5.0\\times10^{22}\\,\\mathrm{m^{-3}}\\)。\\(B=0.50\\,\\mathrm T\\) で電流のみ反転すると \\(+0.050\\,\\mathrm V\\)、両方反転すると \\(-0.050\\,\\mathrm V\\)。",
   "questionFormats": [
     "numerical",
     "graph",
