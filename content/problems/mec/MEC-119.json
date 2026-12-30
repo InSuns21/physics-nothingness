@@ -1,0 +1,144 @@
+{
+  "id": "MEC-119",
+  "title": "二つのくさびで円柱を支えて横から押すおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "力のつり合い",
+    "剛体",
+    "摩擦",
+    "場合分け",
+    "数値計算",
+    "グラフ"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-FRICTION-01",
+    "MEC-MOMENT-01"
+  ],
+  "prerequisites": [
+    "力の分解",
+    "静止摩擦力",
+    "作用反作用",
+    "力のモーメント"
+  ],
+  "assumptions": [
+    "左右のくさびは互いに触れない。円柱との接触面は滑らかで、床との最大静止摩擦係数は左右とも μ。",
+    "円柱の軸に垂直な断面内だけを扱う。外力は円柱中心を通り、回転方向の外力モーメントはない。",
+    "くさびは底面が十分広く転倒しない。図は模式図。静止できないときのその後の運動は求めない。"
+  ],
+  "problem": "<p>あるおばさんは、粗い水平な床に、斜面を向かい合わせた二つのくさびを置いた。その間に質量 \\(m\\) の円柱を載せる。円柱の軸に垂直な断面を図1に示す。左のくさびの質量を \\(M_L\\)、右を \\(M_R\\) とする。左右の斜面は水平面に対して同じ角度 \\(\\theta\\)（\\(0&lt;\\theta&lt;90^\\circ\\)）をなす。くさび同士は直接接触しない。</p><p>円柱と各斜面の接触面は滑らかであり、くさびと床の静止摩擦係数はともに \\(\\mu\\) である。円柱の中心に水平な外力を加える。右向きを正とした外力の成分を \\(F\\) とする。重力加速度の大きさを \\(g\\) とし、くさびの底面は十分広く、転倒しないものとする。</p><p>おばさんは外力を調整し、全体が静止したままでいられるかを調べた。静止候補で左・右斜面が円柱を押す力の大きさを \\(N_L,N_R\\)、床から各くさびが受ける垂直抗力の大きさを \\(V_L,V_R\\)、必要な静止摩擦力の大きさを \\(H_L,H_R\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 200\" role=\"img\" aria-label=\"粗い水平床に離して置いた対向する二つのくさびと、その間の円柱。中心に水平力F。\"><g stroke=\"#435565\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><path d=\"M68 24.5H110L211.5 126H68Z\" fill=\"#dceaf4\"/><path d=\"M372 24.5H330L228.5 126H372Z\" fill=\"#f5e7d1\"/><circle cx=\"220\" cy=\"85\" r=\"35\" fill=\"#f1f4f6\"/><path d=\"M35 126H405\" fill=\"none\"/><path d=\"M45 126l-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8m24-8-8 8\" fill=\"none\" stroke-width=\"1\"/></g><circle cx=\"220\" cy=\"85\" r=\"2.8\" fill=\"#263746\"/><circle cx=\"195.25\" cy=\"109.75\" r=\"3\" fill=\"#286c98\"/><circle cx=\"244.75\" cy=\"109.75\" r=\"3\" fill=\"#9c5e22\"/><path d=\"M220 85L281 85M274.85692206676737 88.35597877022943L281 85L274.85692206676737 81.64402122977057\" stroke=\"#8b3867\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M310 168L393 168M386.85692206676737 171.35597877022943L393 168L386.85692206676737 164.64402122977057\" stroke=\"#263746\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"220\" y=\"42\" text-anchor=\"middle\">円柱 m</text><text x=\"120\" y=\"99\">Mᴸ</text><text x=\"304\" y=\"99\">Mᴿ</text><text x=\"285\" y=\"81\" fill=\"#8b3867\">F</text><text x=\"178\" y=\"121\">θ</text><text x=\"254\" y=\"121\">θ</text><text x=\"220\" y=\"151\" text-anchor=\"middle\">すき間</text><text x=\"40\" y=\"151\">粗い床（μ）</text><text x=\"393\" y=\"185\" text-anchor=\"end\">正方向 x</text></g></svg>",
+    "caption": "図1　対向する二つのくさびと円柱。θは水平面との角度。図は寸法・角度の厳密な縮尺ではない。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>円柱に働く力を図示し、水平・鉛直方向のつり合いから \\(N_L,N_R\\) を求めよ。両方の斜面が円柱を押すか、押す力が0であるための \\(F\\) の範囲も求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>左・右くさびそれぞれに働く力を図示し、床から受ける摩擦力の向きと、\\(H_L,H_R,V_L,V_R\\) を求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(t=\\tan\\theta\\) とする。\\(t&gt;\\mu\\) の場合に、各くさびが滑らないための条件を \\(H_L,H_R\\) の不等式として表せ。問(1)の接触条件と合わせ、\\(F\\) の許容範囲を求めよ。\\(t\\le\\mu\\) の場合についても考えよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(m=2.0\\,\\mathrm{kg}, M_L=3.0\\,\\mathrm{kg}, M_R=2.0\\,\\mathrm{kg},\\theta=45^\\circ,\\mu=0.40,g=10\\,\\mathrm{m/s^2}\\) とする。外力 \\(F\\) を横軸、必要な摩擦力と最大静止摩擦力（単位 N）を縦軸として、接触条件内で左右それぞれの2本の直線を描け。全体が静止できる \\(F\\) の範囲を示し、\\(F=6.0\\,\\mathrm N\\) の右くさびの \\(H_R,V_R\\) を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問(4)の条件で \\(F=0\\) から外力を正側・負側へ別々に増やすと、どの条件が先に限界に達するか、理由とともに説明せよ。また \\(F=0\\) で \\(\\theta\\) を0に近づけるとき、各くさびに必要な摩擦力はどうなるか。角度を0とした別の装置ではなく、極限として考えよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>斜面が円柱を押す力は接触面に垂直で、円柱の中心を通ります。左からの力は右上向き、右からの力は左上向きです。水平外力と重力も中心を通るので円柱の回転のつり合いも満たされます。</p><figure><svg viewBox=\"0 0 440 190\" role=\"img\" aria-label=\"円柱の自由物体図。左右の斜面の法線力、重力、水平外力。\"><circle cx=\"220\" cy=\"90\" r=\"5\" fill=\"#526474\"/><path d=\"M220 90L261.01219330881975 48.98780669118024M259.04141659082086 55.70465410107377L261.01219330881975 48.98780669118024L254.2953458989262 50.95858340917915\" stroke=\"#286c98\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M220 90L178.98780669118025 48.98780669118024M185.7046541010738 50.95858340917914L178.98780669118025 48.98780669118024L180.95858340917917 55.70465410107377\" stroke=\"#9c5e22\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M220 90L220 148M216.64402122977057 141.8569220667674L220 148L223.35597877022943 141.8569220667674\" stroke=\"#263746\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M220 90L265 90M258.85692206676737 93.35597877022943L265 90L258.85692206676737 86.64402122977057\" stroke=\"#8b3867\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"306\" y=\"28\" fill=\"#286c98\">Nᴸ</text><text x=\"10\" y=\"28\" fill=\"#9c5e22\">Nᴿ</text><text x=\"220\" y=\"175\" text-anchor=\"middle\">mg</text><text x=\"220\" y=\"70\" text-anchor=\"middle\" fill=\"#8b3867\">F</text><text x=\"220\" y=\"15\" text-anchor=\"middle\">円柱に働く力</text></g></svg><figcaption>図2　円柱の自由物体図（Fが正の場合）。</figcaption></figure><p>水平方向と鉛直方向のつり合いは</p>\\[\n(N_L-N_R)\\sin\\theta+F=0,\\quad\n(N_L+N_R)\\cos\\theta=mg.\n\\]\n<p>和と差を解いて、</p>\\[\nN_L=\\frac12\\left(\\frac{mg}{\\cos\\theta}-\\frac{F}{\\sin\\theta}\\right),\\quad\nN_R=\\frac12\\left(\\frac{mg}{\\cos\\theta}+\\frac{F}{\\sin\\theta}\\right).\n\\]\n<p>斜面は円柱を引っ張れないので \\(N_L,N_R\\ge0\\)。したがって接触条件は</p>\\[\\boxed{-mg\\tan\\theta\\le F\\le mg\\tan\\theta}.\\]\n<p>等号では片側の法線力が0であり、両側から正の力を受ける範囲は厳密な不等号です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>作用反作用により、円柱は左のくさびを左下へ、右を右下へ押します。床からの摩擦力はそれぞれ右向き、左向きです（法線力が0のときは摩擦力も0）。</p><figure><svg viewBox=\"0 0 440 170\" role=\"img\" aria-label=\"左くさびと右くさびの自由物体図。円柱からの反力、重力、床垂直抗力と内向きの静止摩擦。\"><g fill=\"#dceaf4\" stroke=\"#435565\"><rect x=\"60\" y=\"65\" width=\"100\" height=\"50\" rx=\"3\"/><rect x=\"280\" y=\"65\" width=\"100\" height=\"50\" rx=\"3\" fill=\"#f5e7d1\"/></g><path d=\"M110 90L65 135M66.9707767179989 128.28315259010645L65 135L71.71684740989353 133.02922328200108\" stroke=\"#286c98\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M330 90L375 135M368.28315259010645 133.02922328200108L375 135L373.0292232820011 128.28315259010645\" stroke=\"#9c5e22\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M110 90L110 38M113.35597877022943 44.14307793323261L110 38L106.64402122977057 44.14307793323261\" stroke=\"#263746\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M330 90L330 38M333.3559787702294 44.14307793323261L330 38L326.6440212297706 44.14307793323261\" stroke=\"#263746\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M110 90L110 149M106.64402122977057 142.8569220667674L110 149L113.35597877022943 142.8569220667674\" stroke=\"#263746\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M330 90L330 149M326.6440212297706 142.8569220667674L330 149L333.3559787702294 142.8569220667674\" stroke=\"#263746\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M110 90L185 90M178.8569220667674 93.35597877022943L185 90L178.8569220667674 86.64402122977057\" stroke=\"#286c98\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M330 90L255 90M261.14307793323263 86.64402122977057L255 90L261.14307793323263 93.35597877022943\" stroke=\"#9c5e22\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"110\" y=\"17\" text-anchor=\"middle\">左くさび</text><text x=\"330\" y=\"17\" text-anchor=\"middle\">右くさび</text><text x=\"115\" y=\"38\">Vᴸ</text><text x=\"335\" y=\"38\">Vᴿ</text><text x=\"115\" y=\"157\">Mᴸg</text><text x=\"335\" y=\"157\">Mᴿg</text><text x=\"23\" y=\"145\">Nᴸ</text><text x=\"390\" y=\"145\">Nᴿ</text><text x=\"176\" y=\"81\">Hᴸ</text><text x=\"244\" y=\"81\" text-anchor=\"end\">Hᴿ</text></g></svg><figcaption>図3　各くさびの自由物体図。床からの垂直抗力の作用点は必要に応じて移動できる。</figcaption></figure>\\[\nH_L=N_L\\sin\\theta,\\quad H_R=N_R\\sin\\theta,\n\\]\\[\nV_L=M_Lg+N_L\\cos\\theta,\\quad V_R=M_Rg+N_R\\cos\\theta.\n\\]\n<p>従って \\(t=\\tan\\theta\\) を用いると</p>\\[\n\\boxed{H_L=(mgt-F)/2},\\quad\n\\boxed{H_R=(mgt+F)/2},\n\\]\\[\n\\boxed{V_L=M_Lg+H_L/t},\\quad\n\\boxed{V_R=M_Rg+H_R/t}.\n\\]\n<p>全体を一つの物体系として見ると \\(H_L-H_R+F=0,\\ V_L+V_R=(M_L+M_R+m)g\\)。上の式はこのつり合いも満たします。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>静止摩擦力は必要な大きさだけ生じ、その上限が \\(\\mu V_i\\) です（\\(i=L,R\\)）。問(2)を代入すると</p>\\[\nH_i\\le\\mu(M_i g+H_i/t),\\quad (1-\\mu/t)H_i\\le\\mu M_i g.\n\\]\n<p>\\(t&gt;\\mu\\) なら係数は正で、</p>\\[\n0\\le H_i\\le C_i,\\quad C_i=\\frac{\\mu M_i g}{1-\\mu/t}.\n\\]\n<p>左の条件は \\(F\\ge mgt-2C_L\\)、右は \\(F\\le2C_R-mgt\\)。接触条件と共通部分をとります。</p>\\[\n\\boxed{\\max(-mgt,mgt-2C_L)\\le F}\n\\]\\[\n\\boxed{F\\le\\min(mgt,2C_R-mgt)}.\n\\]\n<p>左端が右端より大きければ静止可能範囲はありません。\\(t\\le\\mu\\) の場合には \\((1-\\mu/t)H_i\\le0\\) なので摩擦の不等式は自動的に満たされます。したがって接触条件 \\(-mgt\\le F\\le mgt\\) だけが残ります。転倒しないという仮定の下での結論です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(t=1\\)、\\(mgt=20\\,\\mathrm N\\) なので、接触条件は \\(-20\\le F\\le20\\)（N）です。以下、各式の力の数値は N で表します。</p>\\[\nH_L=10-F/2,\\quad H_R=10+F/2,\n\\]\\[\n\\mu V_L=0.4(40-F/2)=16-0.2F,\n\\]\\[\n\\mu V_R=0.4(30+F/2)=12+0.2F.\n\\]\n<p>左の不等式 \\(10-F/2\\le16-0.2F\\) から \\(F\\ge-20\\)。右は \\(10+F/2\\le12+0.2F\\) より \\(F\\le20/3\\)。接触条件と重ねると、</p>\\[\\boxed{-20\\,\\mathrm N\\le F\\le\\frac{20}{3}\\,\\mathrm N}.\\]\n<p>\\(F=6.0\\,\\mathrm N\\) では \\(H_R=13\\,\\mathrm N,\\ V_R=20+13=33\\,\\mathrm N\\)。最大摩擦力は \\(0.40\\times33=13.2\\,\\mathrm N\\) なので、右側は限界の手前です。左側は \\(H_L=7.0\\,\\mathrm N,\\ V_L=37\\,\\mathrm N\\) で条件を満たします。</p><figure><svg viewBox=\"0 0 440 238\" role=\"img\" aria-label=\"外力Fに対する左右の必要摩擦力（実線）と最大静止摩擦力（破線）。緑の範囲が静止可能。\"><rect x=\"54\" y=\"39\" width=\"192.00000000000009\" height=\"130\" fill=\"#e1f0e5\"/><g fill=\"none\" stroke=\"#526474\" stroke-width=\"1.4\"><path d=\"M54 169V30m-4 7 4-7 4 7M54 169H368m-7-4 7 4-7 4\"/><path d=\"M198 39V169\" stroke-dasharray=\"3 4\"/><path d=\"M54 111.98245614035088H342\" stroke=\"#b3bec8\" stroke-dasharray=\"3 4\"/><path d=\"M54 54.96491228070174H342\" stroke=\"#b3bec8\" stroke-dasharray=\"3 4\"/></g><path d=\"M54 54.96491228070175L342 169\" stroke=\"#286c98\" stroke-width=\"2.3\"  fill=\"none\"/><path d=\"M54 169L342 54.96491228070175\" stroke=\"#9c5e22\" stroke-width=\"2.3\"  fill=\"none\"/><path d=\"M54 54.96491228070174L342 100.57894736842104\" stroke=\"#286c98\" stroke-width=\"2.3\" stroke-dasharray=\"6 4\" fill=\"none\"/><path d=\"M54 123.3859649122807L342 77.7719298245614\" stroke=\"#9c5e22\" stroke-width=\"2.3\" stroke-dasharray=\"6 4\" fill=\"none\"/><path d=\"M246.00000000000009 39V169\" stroke=\"#3c8053\" stroke-dasharray=\"3 3\"/><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"8\" y=\"20\">力 (N)</text><text x=\"46\" y=\"173\" text-anchor=\"end\">0</text><text x=\"46\" y=\"115.98245614035088\" text-anchor=\"end\">10</text><text x=\"46\" y=\"58.96491228070174\" text-anchor=\"end\">20</text><text x=\"54\" y=\"187\" text-anchor=\"middle\">-20</text><text x=\"198\" y=\"187\" text-anchor=\"middle\">0</text><text x=\"342\" y=\"187\" text-anchor=\"middle\">20</text><text x=\"368\" y=\"187\" text-anchor=\"end\">F (N)</text><text x=\"55\" y=\"209\" fill=\"#286c98\">左（青）</text><text x=\"147\" y=\"209\" fill=\"#9c5e22\">右（茶）</text><text x=\"250\" y=\"209\">実線：必要</text><text x=\"55\" y=\"227\">破線：最大</text><text x=\"190\" y=\"227\" fill=\"#3c8053\">緑：静止可能</text><text x=\"246.00000000000009\" y=\"33\" text-anchor=\"middle\" fill=\"#3c8053\">6.67</text></g></svg><figcaption>図4　必要摩擦力（実線）と最大静止摩擦力（破線）。緑は全条件を満たす範囲。</figcaption></figure>"
+    },
+    {
+      "id": 5,
+      "html": "<p>正側へ増やすと右斜面の負担と右床の必要摩擦力が増えます。\\(F=20/3\\,\\mathrm N\\) で右床の静止摩擦が上限に達し、これを超えると右床の条件を満たせません。その時点では両側の法線力は正です。</p><p>負側へ増やすと左斜面の負担が増えます。\\(F=-20\\,\\mathrm N\\) では左床の摩擦限界と右斜面の法線力が0になる境界が同時に来ます。この値で限界静止は可能ですが、これより負側では接触条件と左床の摩擦条件を満たせません。右斜面の力が0であっても、ただちに有限のすき間が生じるとまではいえません。</p><p>\\(F=0\\) のときは \\(H_L=H_R=mg\\tan\\theta/2\\)。\\(\\theta\\to0\\) でいずれも0に近づきます。一方で各床が支える鉛直荷重はそれぞれ \\(M_Lg+mg/2,\\ M_Rg+mg/2\\) のままです。斜面の法線が鉛直に近づき、横向きの力が小さくなるためです。</p>"
+    }
+  ],
+  "numericalResult": "問4：静止可能範囲 −20 N ≦ F ≦ 20/3 N。F=6.0 N で右床の摩擦力13 N、垂直抗力33 N。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      4
+    ],
+    "qualitative": [
+      5
+    ]
+  },
+  "animation": {
+    "kind": "wedge-support",
+    "afterQuestion": 5,
+    "params": {
+      "m": 2,
+      "ML": 3,
+      "MR": 2,
+      "g": 10,
+      "theta": 45,
+      "mu": 0.4,
+      "duration": 8
+    },
+    "caption": "図5　静止を仮定した候補力の比較。静止不可の場合は実際の運動・力を表さない。",
+    "learningGoal": "外力を変え、法線力と左右の必要摩擦力・上限・静止可能域を比較する。"
+  },
+  "lecture": {
+    "title": "接触力の許容範囲",
+    "html": "<p>床の摩擦条件は \\(|f|\\le\\mu V,\\ V\\ge0\\) です。平面内で横軸を摩擦力 \\(f\\)、縦軸を垂直抗力 \\(V\\) とすると、二本の直線 \\(f=\\pm\\mu V\\) の間が許容範囲になります。力学・ロボット工学では三次元へ拡張したこの範囲を摩擦円すいと呼びます。</p><p>また、接触力は押すことしかできないため、接触面のすき間を \\(d\\ge0\\)、法線力を \\(N\\ge0\\) とすると、理想的な接触では \\(dN=0\\) です。すき間が正なら法線力は0、力が正ならすき間は0です。両方0の境界も許します。本問の \\(N_L,N_R\\) の非負条件はこの考え方の一例です。</p><p>連立一次方程式で候補の力が計算できても、不等式を満たすとは限りません。接触が複数ある構造物の設計では、つり合い式だけでなく許容領域の共通部分を調べます。実際には転倒・変形などの条件も追加されます。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは、円柱を二つの斜面で受けるとき、どちら側の床が先に滑りそうになるかを比較していたようです。V形の支持面は円筒形の部品を位置決めする治具にも使われます。実際の治具では支持部の固定、接触部の摩擦や変形、底面内の荷重分布も考慮します。本問は固定していない二つの支持部の限界を、力のつり合いから調べる理想モデルです。</p>"
+  },
+  "sources": [
+    {
+      "title": "物理チャレンジ2025 第1チャレンジ総合コース理論問題 Q16",
+      "url": "https://www.jpho.jp/challenge/media-download/474/009d75ee42b4f7f0/PDF/",
+      "scope": "2026-12-30 PDF p.12の画像を確認。対向斜面・円柱・床摩擦の機構のみ参照。本文・図・選択肢・誘導を転用しない。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 12.1 Conditions for Static Equilibrium",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/12-1-conditions-for-static-equilibrium",
+      "scope": "2026-12-30本文確認。並進・回転の静止条件。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 6.2 Friction",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/6-2-friction",
+      "scope": "2026-12-30本文確認。静止摩擦力の上限と向き。"
+    }
+  ],
+  "rightsReview": "原典の装置の一般的な機構を維持し、左右非対称質量、くさび間のすき間、円柱中心への外力、静止範囲と左右限界の比較を独自に設計。原文・図・選択肢・設問列は転載しない。利用許諾は未確認。独自図と独立資料に基づく一般法則。",
+  "verification": "同一担当の高校生役・教員役で全小問を試解し、成分・全体系・接触・摩擦・極限を別経路で検算。固有単体とマージ時ブラウザ検査を追加。人間初見試解・別担当レビュー未実施。"
+}
