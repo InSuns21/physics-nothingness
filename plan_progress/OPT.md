@@ -1,6 +1,9 @@
 # OPT — 光学演習
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-opt-20261230-094249
+着手: 2026-12-30T09:42:49+09:00
+成果物: docs/audits/OPT.md（OPT-001〜015と公式集の網羅性監査）
 
 依存: 台帳 plan/tasks.json（FORM-WAV、Q-OPT-001〜015）
 

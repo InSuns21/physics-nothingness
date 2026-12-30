@@ -397,7 +397,9 @@
     "derivation": "全電気量は \\(Q=Q_1+Q_2=(C_1+C_2)V\\) です。",
     "example": "\\(C_1=3.0\\,\\mu\\mathrm F\\)、\\(C_2=6.0\\,\\mu\\mathrm F\\) なら\n\\[C=3.0+6.0=9.0\\,\\mu\\mathrm F\\]",
     "misuse": "並列では電荷の分担が容量に比例します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-010"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -453,7 +455,8 @@
     "relatedProblemIds": [
       "EM-001",
       "EM-002",
-      "EM-009"
+      "EM-009",
+      "EM-010"
     ],
     "cards": [
       {
@@ -1429,7 +1432,9 @@
     "derivation": "自己誘導に逆らって電流を増やすとき、短い時間の間に供給するエネルギーは、電流 \\(I\\) と電圧 \\(L\\Delta I/\\Delta t\\) と時間 \\(\\Delta t\\) の積、つまり \\(LI\\Delta I\\) です。電流を0から最終値まで増やすので、\\(LI\\) と電流のグラフの三角形の面積が \\(LI^2/2\\) になります。",
     "example": "\\(L=0.40\\,\\mathrm H\\)、\\(I=3.0\\,\\mathrm A\\) なら\n\\[U=\\frac12\\cdot0.40\\cdot3.0^2=1.8\\,\\mathrm J\\]",
     "misuse": "電流が2倍ならエネルギーは4倍です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-010"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1857,7 +1862,9 @@
     "derivation": "電荷が最大のとき電流は0、電流が最大のとき電荷は0です。コンデンサーの電圧は \\(Q/C\\)、コイルの電圧は電流の時間変化に比例します。電荷が \\(Q=Q_0\\cos\\omega t\\) と変化すると仮定すると、電流は電荷の時間変化、コイルの電圧はそのさらに時間変化です。回路の電圧のつり合いから \\(\\omega^2=1/(LC)\\) となり、周期は \\(2\\pi/\\omega\\) です。抵抗がないので電場・磁場のエネルギーの和は一定です。",
     "example": "\\(L=0.10\\,\\mathrm H\\)、\\(C=100\\,\\mu\\mathrm F\\) なら\n\\[T=2\\pi\\sqrt{0.10\\cdot100\\times10^{-6}}\\simeq0.020\\,\\mathrm s\\]",
     "misuse": "抵抗がある回路ではエネルギーが保存されず、振動が減衰します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-010"
+    ],
     "cards": [
       {
         "type": "equation",

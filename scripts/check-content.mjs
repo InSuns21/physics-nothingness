@@ -1,4 +1,5 @@
 import {bankedParams} from '../src/physics/banked-support.mjs';
+import {lcParams} from '../src/physics/lc-partition.mjs';
 import {circularParams} from '../src/physics/circular-flux.mjs';
 import {depthParams} from '../src/physics/apparent-depth.mjs';
 import {defocusParams} from '../src/physics/defocus-circle.mjs';
@@ -35,6 +36,7 @@ import {validate,formatStats} from '../src/schema.mjs';
 import {fromMeasurements} from '../src/physics/shm.mjs';
 const {problems,formulas}=loadContent();
 validate(problems,formulas);
+for(const p of problems)if(p.animation.kind==='lc-partition')lcParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='banked-support')bankedParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='apparent-depth')depthParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='circular-flux')circularParams(p.animation.params);

@@ -112,6 +112,8 @@ const seriesTarget=problems.find(p=>p.id==='SHM-002');
 if(scope?.problems?.includes('SHM-002')&&seriesTarget&&!problemTargets.includes(seriesTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(seriesTarget);}
 const packetTarget=problems.find(p=>p.id==='WAV-003');
 if(scope?.problems?.includes('WAV-003')&&packetTarget&&!problemTargets.includes(packetTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(packetTarget);}
+const lcTarget=problems.find(p=>p.id==='EM-010');
+if(scope?.problems?.includes('EM-010')&&lcTarget&&!problemTargets.includes(lcTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(lcTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const bankedTarget=problems.find(p=>p.id==='MEC-008');
 if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
@@ -198,6 +200,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='EM-010'){
+      const player=page.locator('[data-animation-kind="lc-partition"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+        await player.locator('[data-lc-connect]').click();await expect(out).toContainText('第1回・接続');await expect(out).toContainText('I = 48.00 mA');
+        await player.locator('[data-lc-detach]').click();await expect(out).toContainText('第1回・切離し');await expect(out).toContainText('v = -6.00 V');
+        await player.locator('[data-lc-connect]').click();await expect(out).toContainText('第2回・接続');await expect(out).toContainText('I = -24.00 mA');
+        await player.locator('[data-lc-detach]').click();await expect(out).toContainText('v = 3.00 V');
+        await player.locator('[data-lc-detach]').click();await expect(out).toContainText('v = -1.50 V');await expect(out).toContainText('合計 = 288.00 μJ');
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+      }
+    }
     if(p.id==='MEC-008'){
       const player=page.locator('[data-animation-kind="banked-support"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
       for(const width of [1280,768,390]){await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);}
