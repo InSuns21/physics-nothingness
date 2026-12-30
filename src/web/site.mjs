@@ -1,4 +1,4 @@
-import {attachWedgePlayer} from './wedge-support-player.mjs';
+import {attachWedgePlayer as attachWedgeSupportPlayer} from './wedge-support-player.mjs';
 import {attachCellPlayer} from './cell-array-player.mjs';
 import {attachHemispherePlayer} from './hemisphere-release-player.mjs';
 import {attachFluxMeasurementPlayer} from './concentric-flux-player.mjs';
@@ -168,7 +168,7 @@ for(const root of qa(document,'[data-animation-kind="dual-null-bridge"]'))player
 for(const root of qa(document,'[data-animation-kind="cell-array"]'))players.push(attachCellPlayer(root));
 for(const root of qa(document,'[data-animation-kind="resistor-tree"]'))players.push(attachTreePlayer(root));
 for(const root of qa(document,'[data-animation-kind="concentric-flux"]'))players.push(attachFluxMeasurementPlayer(root));
-for(const root of qa(document,'[data-animation-kind="wedge-support"]'))players.push(attachWedgePlayer(root));
+for(const root of qa(document,'[data-animation-kind="wedge-support"]'))players.push(attachWedgeSupportPlayer(root));
 for(const root of qa(document,'[data-animation-kind="transformer-transmission"]'))players.push(attachTransmissionPlayer(root));
 for(const root of qa(document,'[data-animation-kind="weigh-immersion"]'))players.push(attachWeighPlayer(root));
 for(const root of qa(document,'[data-animation-kind="orthogonal-wall"]'))players.push(attachWallPlayer(root));
