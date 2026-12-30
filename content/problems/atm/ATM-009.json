@@ -1,0 +1,137 @@
+{
+  "id": "ATM-009",
+  "title": "散乱した光の色と向きを比べるおじさん",
+  "category": "ATM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "保存則",
+    "運動量",
+    "衝突",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "ATM-PHOTON-01",
+    "ATM-COMPTON-01",
+    "MEC-MOMENTUM-01"
+  ],
+  "prerequisites": [
+    "光子のエネルギーと運動量",
+    "運動量の成分",
+    "エネルギー保存",
+    "三角比"
+  ],
+  "assumptions": [
+    "電子は自由で静止しており、光子1個と電子1個の孤立系を考える。",
+    "散乱後も光子1個と同じ電子1個が存在する。",
+    "模擬測定値は丸めた理想モデルに基づく。実際の実験操作は行わない。"
+  ],
+  "problem": "<p>あるおじさんは、単色の光を静止した電子に当て、散乱した光の色（ここでは波長）と進行方向を記録しています。入射光子の波長を \\(\\lambda\\)、散乱光子の波長を \\(\\lambda'\\)、二つの進行方向のなす角を \\(\\theta\\)（\\(0\\leq\\theta\\leq\\pi\\)）とします。</p><p>図1のような理想的な光子と自由電子の一対一の散乱について、実験と理論から次の関係が成立することが分かっています。</p>\\[\\lambda'-\\lambda=\\Lambda(1-\\cos\\theta)\\]<p>\\(\\Lambda\\) は電子について一定の正の長さです。この関係は導出せずに用いてよいものとします。また、波長 \\(\\ell\\) の光子のエネルギーは \\(hc/\\ell\\)、運動量の大きさは \\(h/\\ell\\) です。\\(h\\) はプランク定数、\\(c\\) は真空中の光速です。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 204\" role=\"img\" aria-label=\"入射光の進行方向を基準に散乱光の方向を測る配置。中心Oに静止電子を置く。\"><defs><marker id=\"arr9\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0 0L7 3.5L0 7Z\" fill=\"#334155\"/></marker></defs><path d=\"M32 116H168\" stroke=\"#24678b\" stroke-width=\"2.5\" marker-end=\"url(#arr9)\"/><path d=\"M180 116H320\" stroke=\"#64748b\" stroke-dasharray=\"4 4\"/><path d=\"M180 116L257 39\" stroke=\"#24678b\" stroke-width=\"2.5\" marker-end=\"url(#arr9)\"/><path d=\"M216 116A36 36 0 0 0 205.5 90.5\" fill=\"none\" stroke=\"#334155\"/><circle cx=\"180\" cy=\"116\" r=\"6\" fill=\"#f2d7a5\" stroke=\"#8f5f24\"/><rect x=\"246\" y=\"21\" width=\"29\" height=\"16\" rx=\"2\" fill=\"#c5d9e9\" stroke=\"#334155\" transform=\"rotate(-45 260.5 29)\"/><g fill=\"#334155\" font-size=\"13\"><text x=\"32\" y=\"100\">入射光</text><text x=\"180\" y=\"136\" text-anchor=\"middle\">O</text><text x=\"180\" y=\"153\" text-anchor=\"middle\">静止電子</text><text x=\"224\" y=\"96\">θ</text><text x=\"282\" y=\"27\">検出器</text><text x=\"315\" y=\"135\">x</text><text x=\"206\" y=\"57\">散乱光</text></g></svg>",
+    "caption": "図1　入射方向を基準に散乱光の向きを測る配置。検出器は散乱角に応じて位置を変えます。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>散乱光の波長 \\(\\lambda'\\)、入射光と散乱光のエネルギー \\(E_0,E'\\)、電子の運動エネルギー \\(K\\) を \\(\\lambda,\\Lambda,\\theta,h,c\\) で表せ。また、\\(\\theta\\) が \\(0\\) から \\(\\pi\\) に増加するとき、\\(\\lambda'\\) と \\(K\\) の増減を説明せよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>入射方向を \\(x\\) 軸正方向とし、散乱光が \\(xy\\) 平面の \\(y\\geq0\\) 側へ進むとする。散乱光および反跳電子の運動量の \\(x,y\\) 成分を \\(\\lambda,\\lambda',h,\\theta\\) で表せ。さらに、反跳電子の運動量の大きさ \\(p_{\\mathrm e}\\) を求めよ。\\(\\theta=0\\) の場合も説明せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>おじさんが記録した散乱波長の模擬測定値を表1に示す。入射波長と \\(\\Lambda\\) は記録されていない。</p><table><caption>表1　散乱角と散乱波長</caption><thead><tr><th scope=\"col\">散乱角</th><th scope=\"col\">散乱波長 (pm)</th></tr></thead><tbody><tr><td>60°</td><td>6.00</td></tr><tr><td>90°</td><td>7.20</td></tr><tr><td>180°</td><td>9.60</td></tr></tbody></table><p>\\(1\\,\\mathrm{pm}=10^{-12}\\,\\mathrm m\\) とする。最初の二測定から \\(\\lambda,\\Lambda\\) を決定し、三番目の測定値を予測して照合せよ。横軸 \\(1-\\cos\\theta\\)、縦軸 \\(\\lambda'\\) のグラフを描き、傾きと切片の意味を示せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問3と同じ条件で、散乱角を90°とする。\\(hc=1.24\\,\\mathrm{MeV\\,pm}\\) として、入射光・散乱光のエネルギーと電子の運動エネルギーを有効数字3桁で求めよ。また、電子の運動量の大きさを \\(\\mathrm{MeV}/c\\) で表し、進行方向が入射方向となす角の正接を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>同じ電子に、問3の入射波長の2倍の波長をもつ光子が90°方向へ散乱される場合を考える。波長の増加量、電子に移るエネルギー、入射エネルギーに対するその割合を問3・4の条件と比較せよ。まず文字式で比較してから、割合の数値を求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>散乱角による波長変化は問題文で与えられています。光子のエネルギーは波長の逆数に比例します。</p>\\[\\boxed{\\lambda'=\\lambda+\\Lambda(1-\\cos\\theta)}\\]\\[\\boxed{E_0=\\frac{hc}{\\lambda},\\quad E'=\\frac{hc}{\\lambda+\\Lambda(1-\\cos\\theta)}}\\]<p>初め電子は静止しており、その静止エネルギーは散乱の前後で変化しません。エネルギー保存から、光子が失った分が電子の運動エネルギーになります。</p>\\[\\begin{aligned}K&=E_0-E'\\\\&=hc\\left(\\frac1\\lambda-\\frac1{\\lambda'}\\right)\\\\&=\\boxed{\\frac{hc\\Lambda(1-\\cos\\theta)}{\\lambda\\{\\lambda+\\Lambda(1-\\cos\\theta)\\}}}.\\end{aligned}\\]<p>\\(0\\leq\\theta\\leq\\pi\\) では \\(\\cos\\theta\\) は1から−1へ単調に減少するので、\\(\\lambda'\\) は増加し、\\(E'\\) は減少します。したがって \\(K\\) は増加し、\\(\\theta=0\\) で0、\\(\\theta=\\pi\\) で最大です。波長の最大増加は \\(2\\Lambda\\) です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>光子の運動量の大きさは \\(h/\\lambda\\) です。電子は衝突前に静止しているため、系の初めの運動量は入射光だけです。</p>\\[\\boldsymbol p_0=\\left(\\frac h\\lambda,0\\right),\\qquad \\boldsymbol p'=\\left(\\frac h{\\lambda'}\\cos\\theta,\\frac h{\\lambda'}\\sin\\theta\\right).\\]<figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 204\" role=\"img\" aria-label=\"光子の入射運動量は右、散乱運動量は右上、電子の反跳運動量は右下。散乱光の矢印先端から入射光の矢印先端に向かう平行移動した電子運動量を破線で示す。\"><defs><marker id=\"mp9b\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0 0L7 3.5L0 7Z\" fill=\"#24678b\"/></marker><marker id=\"mp9r\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0 0L7 3.5L0 7Z\" fill=\"#b45309\"/></marker></defs><path d=\"M46 100H306M70 176V18\" stroke=\"#94a3b8\" stroke-dasharray=\"3 3\"/><path d=\"M70 100H260M70 100L142 37\" stroke=\"#24678b\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#mp9b)\"/><path d=\"M70 100L188 163M142 37L260 100\" stroke=\"#b45309\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#mp9r)\"/><path d=\"M142 37L260 100\" stroke=\"#fff\" stroke-dasharray=\"4 5\" fill=\"none\"/><g fill=\"#334155\" font-size=\"13\"><text x=\"263\" y=\"88\">p₀</text><text x=\"148\" y=\"30\">p′</text><text x=\"195\" y=\"177\">pₑ</text><text x=\"309\" y=\"105\">x</text><text x=\"58\" y=\"16\">y</text><text x=\"57\" y=\"114\">O</text></g></svg><figcaption>図2　運動量のベクトル和。電子の運動量を平行移動すると散乱光の矢印の先端から入射光の矢印の先端へ向かいます。角度・長さは模式的です。</figcaption></figure><p>衝突中に系の外から力積を受けないので、運動量の各成分は保存されます。電子の運動量は入射光の運動量から散乱光の運動量を引いたベクトルです。</p>\\[\\boxed{\\begin{aligned}p_{\\mathrm e,x}&=\\frac h\\lambda-\\frac h{\\lambda'}\\cos\\theta,\\\\p_{\\mathrm e,y}&=-\\frac h{\\lambda'}\\sin\\theta.\\end{aligned}}\\]<p>この2成分は互いに直交するので、その二乗の和から大きさを求めます。</p>\\[\\boxed{p_{\\mathrm e}=h\\sqrt{\\frac1{\\lambda^2}+\\frac1{\\lambda'^2}-\\frac{2\\cos\\theta}{\\lambda\\lambda'}}}\\]<p>\\(0&lt;\\theta&lt;\\pi\\) では \\(p_{\\mathrm e,y}&lt;0\\)、かつ \\(\\lambda'&gt;\\lambda\\) なので \\(p_{\\mathrm e,x}&gt;0\\) です。電子は第4象限へ反跳します。\\(\\theta=0\\) なら \\(\\lambda'=\\lambda\\) で、電子の両成分とも0です。この場合には反跳方向を定義できません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>60°では \\(\\cos60^\\circ=1/2\\)、90°では \\(\\cos90^\\circ=0\\) です。単位を pm にそろえて式を立てます。</p>\\[\\begin{cases}\\lambda+\\Lambda/2=6.00\\\\\\lambda+\\Lambda=7.20\\end{cases}\\]<p>二式の差から入射波長を消去できます。</p>\\[\\frac{\\Lambda}{2}=1.20\\quad\\Longrightarrow\\quad\\boxed{\\Lambda=2.40\\,\\mathrm{pm}}\\]\\[\\boxed{\\lambda=7.20-2.40=4.80\\,\\mathrm{pm}}\\]<p>180°では \\(\\cos180^\\circ=-1\\) です。求めた2定数を代入します。</p>\\[\\lambda'_{180}=4.80+2.40\\times2=\\boxed{9.60\\,\\mathrm{pm}}\\]<p>第三の模擬測定値と一致します。横軸を \\(u=1-\\cos\\theta\\) とすれば \\(\\lambda'=\\lambda+\\Lambda u\\) なので直線です。</p><figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 204\" role=\"img\" aria-label=\"横軸1−cosθ、縦軸散乱波長pmの直線。切片4.80、点0.5で6.00、1で7.20、2で9.60。\"><path d=\"M52 16V164H328\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"/><path d=\"M52 116L312 32\" fill=\"none\" stroke=\"#24678b\" stroke-width=\"2.5\"/><g stroke=\"#94a3b8\" stroke-dasharray=\"3 3\"><path d=\"M52 95H117V164M52 74H182V164M52 32H312V164\"/></g><g fill=\"#24678b\"><circle cx=\"117\" cy=\"95\" r=\"4\"/><circle cx=\"182\" cy=\"74\" r=\"4\"/><circle cx=\"312\" cy=\"32\" r=\"4\"/><circle cx=\"52\" cy=\"116\" r=\"3\"/></g><g fill=\"#334155\" font-size=\"12\"><text x=\"10\" y=\"14\">λ′ (pm)</text><text x=\"45\" y=\"120\" text-anchor=\"end\">4.80</text><text x=\"45\" y=\"99\" text-anchor=\"end\">6.00</text><text x=\"45\" y=\"78\" text-anchor=\"end\">7.20</text><text x=\"45\" y=\"36\" text-anchor=\"end\">9.60</text><text x=\"52\" y=\"179\" text-anchor=\"middle\">0</text><text x=\"117\" y=\"179\" text-anchor=\"middle\">0.5</text><text x=\"182\" y=\"179\" text-anchor=\"middle\">1</text><text x=\"312\" y=\"179\" text-anchor=\"middle\">2</text><text x=\"328\" y=\"198\" text-anchor=\"end\">1−cosθ</text></g></svg><figcaption>図3　測定値を横軸 \\(1-\\cos\\theta\\) に対して描くと直線になります。切片が入射波長、傾きがコンプトン波長です。縦軸は途中から表示しています。</figcaption></figure><p>切片は4.80 pm、傾きは2.40 pmです。横軸は無次元なので、傾きも波長の単位をもちます。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>90°の散乱波長は7.20 pmです。\\(hc\\) を MeV·pm で与えているので、波長を pm のまま代入すればエネルギーを MeV で求められます。</p>\\[\\begin{aligned}E_0&=\\frac{1.24}{4.80}\\,\\mathrm{MeV}=0.258333\\ldots\\,\\mathrm{MeV}\\\\E'&=\\frac{1.24}{7.20}\\,\\mathrm{MeV}=0.172222\\ldots\\,\\mathrm{MeV}\\\\K&=E_0-E'=0.086111\\ldots\\,\\mathrm{MeV}.\\end{aligned}\\]<p>したがって有効数字3桁では</p>\\[\\boxed{E_0=0.258\\,\\mathrm{MeV},\\ E'=0.172\\,\\mathrm{MeV},\\ K=0.0861\\,\\mathrm{MeV}}\\]<p>問2に90°を代入すると、\\(p_{\\mathrm e,x}=E_0/c\\)、\\(p_{\\mathrm e,y}=-E'/c\\) です。入射方向を基準に下向きに測った角を \\(\\varphi\\) とすると、直角三角形の縦横の比から</p>\\[\\boxed{\\tan\\varphi=\\frac{E'}{E_0}=\\frac{4.80}{7.20}=\\frac23}\\]\\[p_{\\mathrm e}=\\frac{\\sqrt{E_0^2+E'^2}}{c}=\\boxed{0.310\\,\\mathrm{MeV}/c}\\]<p>電子の進行方向は入射方向から下側へ約33.7°です。ここでは電子に \\(p=mv\\) や \\(K=mv^2/2\\) を適用していません。光子のエネルギーと運動量および系の保存則だけで求まります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>90°なら \\(\\lambda'-\\lambda=\\Lambda\\) なので、入射波長が2倍でも波長増加量は変化しません。一方、元の入射波長を \\(\\lambda\\) とすれば、問1から電子に移るエネルギーは</p>\\[K_1=\\frac{hc\\Lambda}{\\lambda(\\lambda+\\Lambda)},\\qquad K_2=\\frac{hc\\Lambda}{2\\lambda(2\\lambda+\\Lambda)}.\\]<p>その比は</p>\\[\\boxed{\\frac{K_2}{K_1}=\\frac{\\lambda+\\Lambda}{2(2\\lambda+\\Lambda)}&lt;1}\\]<p>また、入射光エネルギーはそれぞれ \\(hc/\\lambda,\\ hc/(2\\lambda)\\) なので、移る割合は</p>\\[\\frac{K_1}{E_{0,1}}=\\frac{\\Lambda}{\\lambda+\\Lambda},\\qquad \\frac{K_2}{E_{0,2}}=\\frac{\\Lambda}{2\\lambda+\\Lambda}.\\]<p>問3では \\(\\lambda=2\\Lambda\\) です。よって元は \\(1/3\\)（約33.3%）、2倍の波長では \\(1/5\\)（20.0%）となります。エネルギー移動量も元の \\(3/10\\)（約0.0258 MeV）に減ります。波長差が同じでも、光子のエネルギーは波長の逆数なのでエネルギー差は同じになりません。</p>"
+    }
+  ],
+  "numericalResult": "入射波長4.80 pm、コンプトン波長2.40 pm。90°で E₀=0.258 MeV、E′=0.172 MeV、K=0.0861 MeV、電子運動量0.310 MeV/c、tanφ=2/3。波長2倍で移る割合は1/3から1/5に減る。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4,
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      1,
+      2,
+      5
+    ]
+  },
+  "animation": {
+    "kind": "compton-scattering",
+    "afterQuestion": 4,
+    "params": {
+      "lambda": 4.8,
+      "Lambda": 2.4,
+      "hc": 1.24
+    },
+    "caption": "図4　時刻は光子の移動距離を基準とした相対表示。衝突前は電子が静止し、衝突後の光子・電子の速度と方向は相対論的エネルギー・運動量の関係に従います。粒子径・距離は模式表示。",
+    "learningGoal": "散乱角を変え、光子の波長変化と電子に移るエネルギー、反跳方向を同時に確認する。"
+  },
+  "lecture": {
+    "title": "相対論的エネルギーからコンプトン散乱を導く",
+    "html": "<p>通常解答ではコンプトン散乱の波長変化を既知の関係として使いました。特殊相対論では質量 \\(m\\) の粒子の全エネルギー \\(E\\) と運動量の大きさ \\(p\\) に次の関係が成立します。</p>\\[E^2=(mc^2)^2+(pc)^2.\\]<p>初め電子は静止しているため、エネルギー保存から散乱後の電子の全エネルギーは \\(E_{\\mathrm e}=mc^2+E_0-E'\\) です。問2の運動量の式を光子の \\(p=E/c\\) で書き換えると</p>\\[p_{\\mathrm e}^2c^2=E_0^2+E'^2-2E_0E'\\cos\\theta.\\]<p>相対論的エネルギーの式へ代入します。</p>\\[(mc^2+E_0-E')^2=(mc^2)^2+E_0^2+E'^2-2E_0E'\\cos\\theta.\\]<p>両辺から共通の項を消去すると</p>\\[2mc^2(E_0-E')=2E_0E'(1-\\cos\\theta).\\]<p>両辺を \\(2E_0E'mc^2\\) で割ります。</p>\\[\\frac1{E'}-\\frac1{E_0}=\\frac{1-\\cos\\theta}{mc^2}.\\]<p>光子のエネルギーと波長の関係を代入すれば</p>\\[\\boxed{\\lambda'-\\lambda=\\frac{h}{mc}(1-\\cos\\theta)}.\\]<p>問題の \\(\\Lambda\\) は電子のコンプトン波長 \\(h/(mc)\\) です。実際の値は約2.43 pmですが、本問の模擬測定では丸めた2.40 pmを採用しました。電子の速さは \\(v=p_{\\mathrm e}c^2/E_{\\mathrm e}\\) で計算できます。図4の動きにはこの関係を用い、光子と電子を同一時間尺度で表示しています。衝突を瞬間的に扱う模式図であり、量子散乱確率や電子の波動性を描くものではありません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは角度を変えて波長を記録し、次の日も角度を変えました。</p><p>コンプトンはX線を物質に当て、散乱光の波長変化を光子と電子の衝突で説明しました。光が運動量を持つことの重要な証拠となり、1927年のノーベル物理学賞の対象になりました。現在も高エネルギー光子の検出や散乱を利用した画像化に関係します。本問は自由電子1個に限った理想モデルであり、物質中の電子の束縛や散乱強度、実際の装置の放射線安全管理は扱っていません。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 3, 6.3 The Compton Effect",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-3-the-compton-effect",
+      "scope": "波長変化・相対論的保存則・史実（2026-12-30本文確認）"
+    },
+    {
+      "title": "American Physical Society, Arthur Holly Compton Laboratory of Physics",
+      "url": "https://www.aps.org/funding-recognition/historic-sites/compton-laboratory",
+      "scope": "コンプトン散乱の歴史とノーベル賞（2026-12-30検索結果確認）"
+    }
+  ],
+  "rightsReview": "original。一般的な物理法則と史実だけを参照。模擬測定値・問の構成・図・解説を独自制作し、資料の問題・図・文言を転載しない。",
+  "verification": "全5問の符号・極限・次元・数値再代入を自己検算。運動量・エネルギー保存と角度変更を単体・差分ブラウザテストに追加。人間試解・別担当レビュー・公開目視は未実施。"
+}
