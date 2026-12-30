@@ -1,6 +1,8 @@
 # Q-MIX-104 — 水を二通りの電力で温め続けるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-mix104-20261230T164731JST
+着手: 2026-12-30T16:47:31+09:00
 
 依存: FORM-EM、FORM-THM（台帳を正とする）
 成果物: content/problems/mix/MIX-104.json, docs/audits/Q-MIX-104.md, 必要な固有テスト・操作図
