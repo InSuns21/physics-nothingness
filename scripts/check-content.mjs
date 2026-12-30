@@ -1,3 +1,4 @@
+import {comptonState} from '../src/physics/compton-scattering.mjs';
 import {oilParams} from '../src/physics/oil-drop.mjs';
 import {iceParams} from '../src/physics/ice-calorimetry.mjs';
 import {bankedParams} from '../src/physics/banked-support.mjs';
@@ -101,4 +102,5 @@ for(const p of problems)if(p.animation.kind==='slit-masks')maskParams(p.animatio
 
 for(const p of problems)if(p.animation.kind==='defocus-circle')defocusParams(p.animation.params);
 
+for(const p of problems)if(p.animation.kind==='compton-scattering')comptonState(p.animation.params,90,0);
 for(const p of problems)if(p.animation.kind==='oil-drop')oilParams(p.animation.params);
