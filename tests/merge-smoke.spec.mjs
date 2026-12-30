@@ -163,6 +163,8 @@ const membraneTarget=problems.find(p=>p.id==='THM-010');
 if(scope?.problems?.includes('THM-010')&&membraneTarget&&!problemTargets.includes(membraneTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(membraneTarget);}
 const closedPipeTarget=problems.find(p=>p.id==='WAV-007');
 if(scope?.problems?.includes('WAV-007')&&closedPipeTarget&&!problemTargets.includes(closedPipeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(closedPipeTarget);}
+const loadTarget=problems.find(p=>p.id==='EM-016');
+if(scope?.problems?.includes('EM-016')&&loadTarget&&!problemTargets.includes(loadTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(loadTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -616,6 +618,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await slider.fill('1');await page.emulateMedia({media:'print'});await expect(player.locator('[data-vessel-motion] svg')).toBeVisible();await expect(player.locator('[data-vessel-interface]')).toHaveAttribute('d','M124 189H216');await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
+    if(p.id==='EM-016'){
+      const player=page.locator('[data-animation-kind="dc-load-line"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await slider.fill('3');await expect(out).toContainText('I = 0.600 A');await expect(out).toContainText('V = 6.00 V');
+        await slider.fill('13');await expect(out).toContainText('I = 0.400 A');await expect(out).toContainText('V = 3.00 V');
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('8');await expect(out).toContainText('I = 0.480 A');
+        await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
+        await player.screenshot({path:info.outputPath('dc-load-line-'+width+'.png')});
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='EM-012'){
       const player=page.locator('[data-animation-kind="rlc-half-power"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,768,390]){
@@ -629,6 +643,13 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-007'){
+      const setup=page.locator('#setup > p').nth(1);
+      await expect(setup.locator('mjx-container')).toHaveCount(6);
+      await expect(setup).toContainText('の水を噴出した直後、残った台車と水の速度は');
+      await expect(setup).toContainText('噴出した水はこの直後の台車に対して後方へ速さ');
+      await expect(setup).not.toContainText(/\\[([]/);
+      await expect(page.locator('#answer-3')).toContainText('なので正であり');
+      await expect(page.locator('#answer-3')).not.toContainText(/\\[([]/);
       const player=page.locator('[data-animation-kind="water-cart"]'),slider=player.locator('[data-time]'),trial=player.locator('[data-water-trial]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
