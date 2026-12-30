@@ -240,7 +240,8 @@
       "Q-EM-023",
       "Q-EM-024",
       "Q-EM-025",
-      "Q-EM-026"
+      "Q-EM-026",
+      "Q-EM-027"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -3136,5 +3137,15 @@
     "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-NDA.md, plan/candidates.md, plan/tasks.json（採用子計画）",
     "dependencies": [],
     "detail": "防衛医科大学校。別枠・全掲載年度の物理全大問を指定一覧 https://shotosha.com/medical-school/category/kako から原本中心に調査。REF-MEDICALの既存成果を再利用し、慶應・慈恵の独立計画とは重複しない。装置・操作・計測・複合法則・条件変更を重点探索し、原典・権利・高校範囲・重複・予備試解を監査して独立作問を登録。"
+  },
+  {
+    "id": "Q-EM-027",
+    "kind": "problem",
+    "title": "枝分かれした抵抗の途中の電圧を測るおばさん",
+    "asset": "content/problems/em/EM-027.json, docs/audits/Q-EM-027.md, 固有テスト・図",
+    "dependencies": [
+      "FORM-EM"
+    ],
+    "detail": "有限の対称二分岐抵抗網の合成抵抗と末端断線・短絡の識別。直並列・等比数列・電力保存・測定限界。"
   }
 ]
