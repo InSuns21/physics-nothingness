@@ -586,7 +586,7 @@
     "id": "Q-EM-008",
     "kind": "problem",
     "title": "電磁誘導だけで二本の棒の速度をそろえるおじさん",
-    "asset": "問題 EM-008（具体パスはclaim時に確定）",
+    "asset": "content/problems/em/EM-008.json, src/physics/em-008.mjs, src/web/em-008-player.mjs, tests/em-008.test.mjs, docs/audits/Q-EM-008.md",
     "dependencies": [
       "FORM-EM",
       "FORM-MEC"
