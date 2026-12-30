@@ -1,0 +1,137 @@
+{
+  "id": "MEC-103",
+  "title": "丸い台の上から小球を滑らせるおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "運動方程式",
+    "拘束条件",
+    "保存則",
+    "円運動",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 23,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-CIRCULAR-01",
+    "MEC-POTENTIAL-01",
+    "MEC-PROJECTILE-01"
+  ],
+  "prerequisites": [
+    "力学的エネルギー保存",
+    "円運動の加速度",
+    "斜方投射と二次方程式"
+  ],
+  "assumptions": [
+    "半球は固定され、摩擦・空気抵抗を無視する。小球は質点とみなす。",
+    "初速は正で頂点での垂直抗力が正となる範囲とし、小球と床の最初の接触までを扱う。"
+  ],
+  "problem": "<p>あるおじさんは、半径 \\(R\\) の半球を、底面が水平な床に密着するように固定した。頂点Aに置いた質量 \\(m\\) の小球を水平右向きに速さ \\(u\\) で送り出す。小球は半球の外側を滑り、やがて半球から離れる。摩擦と空気抵抗は無視し、重力加速度の大きさは \\(g\\) とする。初速は \\(0\\lt u\\lt\\sqrt{gR}\\) を満たす。</p><p>半球の中心Oを原点に取り、右向きを \\(x\\) 軸、鉛直上向きを \\(y\\) 軸とする。小球は図1の鉛直面内を運動する。接触中の位置Pについて、鉛直上向きと半径OPのなす角を \\(\\theta\\) とする。小球の大きさは無視できるものとする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 245\" role=\"img\" aria-label=\"床に固定した半球、中心O、頂点A、点Pの半径と鉛直方向の角θ。頂点から小球を右向きに発射する。\"><path d=\"M45 190A110 110 0 0 1 265 190Z\" fill=\"#e4edf3\" stroke=\"#344454\" stroke-width=\"2.4\"/><path d=\"M20 190H398\" stroke=\"#344454\" stroke-width=\"2.3\"/><path d=\"M155 190V30M155 190H392\" stroke=\"#617383\" stroke-dasharray=\"5 4\" fill=\"none\"/><path d=\"M155 190L210 94.74\" stroke=\"#617383\" stroke-width=\"1.5\"/><path d=\"M155 151A39 39 0 0 1 174.5 156.23\" fill=\"none\" stroke=\"#617383\"/><path d=\"M155 80H227M217 74L227 80L217 86\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><circle cx=\"155\" cy=\"80\" r=\"4\" fill=\"#195f99\"/><circle cx=\"210\" cy=\"94.74\" r=\"3.5\" fill=\"#263746\"/><circle cx=\"155\" cy=\"190\" r=\"2.7\" fill=\"#263746\"/><g fill=\"#263746\" font-size=\"15\"><text x=\"140\" y=\"70\">A</text><text x=\"218\" y=\"66\">u</text><text x=\"221\" y=\"108\">P</text><text x=\"192\" y=\"149\">R</text><text x=\"167\" y=\"145\">θ</text><text x=\"142\" y=\"211\">O</text><text x=\"165\" y=\"35\">y</text><text x=\"390\" y=\"184\">x</text><text x=\"290\" y=\"211\">床</text></g></svg>",
+    "caption": "図1　半球の断面と角度の定義。小球は点として示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>小球が半球に接している間、速さ \\(v\\) と垂直抗力の大きさ \\(N\\) を \\(u,R,g,m,\\theta\\) の必要なものを用いて表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>小球が離れる位置の角を \\(\\theta_d\\)、その速さを \\(v_d\\) とする。\\(\\cos\\theta_d\\) と \\(v_d\\) を求めよ。さらに \\(\\beta=u^2/(gR)\\) とおいて、横軸を \\(\\cos\\theta\\)、縦軸を \\(N/(mg)\\) とする接触中のグラフの概形を描け。初速を大きくすると離脱位置が頂点に近づくか遠ざかるか、その理由も述べよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>離脱時刻を改めて \\(t=0\\) とする。\\(c=\\cos\\theta_d,\\ s=\\sin\\theta_d\\) とおき、床に達するまでの小球の座標 \\(x(t),y(t)\\) を表せ。\\(x^2+y^2-R^2\\) を展開し、離脱後は床に達するまで再び半球に触れないことを示せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>半径 \\(R=1.2\\,\\mathrm m\\)、重力加速度 \\(g=10\\,\\mathrm{m/s^2}\\) の装置で、離脱位置の床からの高さが \\(0.90\\,\\mathrm m\\) だった。初速 \\(u\\)、離脱時の速さ \\(v_d\\)、離脱してから床に達するまでの時間 \\(T\\)、中心Oから着地点までの水平距離 \\(X\\) を求めよ。有効数字2桁を目安とし、\\(\\sqrt3\\simeq1.73,\\ \\sqrt7\\simeq2.65,\\ \\sqrt{39}\\simeq6.24\\) を用いてよい。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>垂直抗力は常に円の半径方向で、接線方向の変位に垂直です。したがって仕事をせず、力学的エネルギーが保存します。床を位置エネルギーの基準にすると、高さは頂点で \\(R\\)、点Pで \\(R\\cos\\theta\\) です。</p>\\[\\frac12mu^2+mgR=\\frac12mv^2+mgR\\cos\\theta.\\]<p>速さの二乗を取り出します。</p>\\[\\boxed{v^2=u^2+2gR(1-\\cos\\theta).}\\]<figure><svg viewBox=\"0 0 380 210\" role=\"img\" aria-label=\"接触中の小球に鉛直下向きmg、外向き垂直抗力N。中心方向を破線で示す。\"><path d=\"M50 185A125 125 0 0 1 300 185\" fill=\"none\" stroke=\"#8a99a4\" stroke-width=\"2\"/><path d=\"M175 185L250 85\" stroke=\"#64748b\" stroke-dasharray=\"5 4\"/><path d=\"M250 85L295 25M284 29L295 25L294 37\" stroke=\"#a64b21\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M250 85V161M244 151L250 161L256 151\" stroke=\"#a64b21\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M250 85L208 141M209 130L208 141L219 137\" stroke=\"#195f99\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" fill=\"none\"/><circle cx=\"250\" cy=\"85\" r=\"4\" fill=\"#263746\"/><circle cx=\"175\" cy=\"185\" r=\"3\" fill=\"#263746\"/><g fill=\"#263746\" font-size=\"14\"><text x=\"302\" y=\"29\">N</text><text x=\"263\" y=\"155\">mg</text><text x=\"156\" y=\"204\">O</text><text x=\"115\" y=\"137\">中心向き（正）</text><text x=\"260\" y=\"79\">P</text></g></svg><figcaption>図2　接触中の自由物体図。中心向きは成分を取る正方向であり、別の力ではありません。</figcaption></figure><p>中心向きを正に取ります。重力の中心方向成分は \\(mg\\cos\\theta\\)、垂直抗力は中心と逆向きです。速さが変化しても半径方向の加速度は \\(v^2/R\\) なので</p>\\[mg\\cos\\theta-N=m\\frac{v^2}{R}.\\]<p>エネルギーから求めた \\(v^2\\) を代入します。</p>\\[\\begin{aligned}N&=mg\\cos\\theta-\\frac{m}{R}\\{u^2+2gR(1-\\cos\\theta)\\}\\\\&=\\boxed{mg(3\\cos\\theta-2)-\\frac{mu^2}{R}.}\\end{aligned}\\]<p>頂点では \\(N=mg-mu^2/R\\) であり、初速の条件によって正です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>半球は小球を押すことはできても引き寄せられません。したがって接触を保てるのは \\(N\\geq0\\) の範囲に限られます。角度が大きくなると \\(\\cos\\theta\\) は減少し、抗力は単調に減るので、最初の \\(N=0\\) が離脱の境目です。</p>\\[\\begin{aligned}3\\cos\\theta_d-2-\\frac{u^2}{gR}&=0,\\\\\\boxed{\\cos\\theta_d=\\frac{2+\\beta}{3}.}\\end{aligned}\\]<p>離脱時の半径方向の式に \\(N=0\\) を代入します。</p>\\[\\boxed{v_d=\\sqrt{gR\\cos\\theta_d}=\\sqrt{\\frac{2gR+u^2}{3}}.}\\]<p>初速の条件から \\(0\\lt\\beta\\lt1\\) なので、\\(2/3\\lt\\cos\\theta_d\\lt1\\) となり、床より上で離れます。接触中に限って \\(N/(mg)=3\\cos\\theta-2-\\beta\\) です。グラフは傾き3、左端 \\(((2+\\beta)/3,0)\\)、右端 \\((1,1-\\beta)\\) の直線です。</p><figure><svg viewBox=\"0 0 380 190\" role=\"img\" aria-label=\"接触中のN/(mg)とcosθの関係。離脱点c_dから1まで直線、傾き3。\"><path d=\"M54 20V144H360\" stroke=\"#344454\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M221 144L330 47\" stroke=\"#195f99\" stroke-width=\"2.6\" fill=\"none\"/><path d=\"M330 47V144M54 47H330\" stroke=\"#64748b\" stroke-dasharray=\"4 4\" fill=\"none\"/><circle cx=\"221\" cy=\"144\" r=\"4\" fill=\"#195f99\"/><circle cx=\"330\" cy=\"47\" r=\"4\" fill=\"#195f99\"/><g fill=\"#263746\" font-size=\"13\"><text x=\"8\" y=\"16\">N/(mg)</text><text x=\"45\" y=\"148\" text-anchor=\"end\">0</text><text x=\"46\" y=\"51\" text-anchor=\"end\">1−β</text><text x=\"221\" y=\"164\" text-anchor=\"middle\">c_d</text><text x=\"330\" y=\"164\" text-anchor=\"middle\">1</text><text x=\"351\" y=\"180\" text-anchor=\"end\">cos θ</text><text x=\"235\" y=\"94\">傾き3</text><text x=\"110\" y=\"130\">接触なし</text></g></svg><figcaption>図3　接触中の関係だけを実線で描いた概形。β=u²/(gR)。小球の運動は右から左へ進みます。</figcaption></figure><p>初速が大きいほど \\(\\beta\\) が増し、離脱に対応する \\(\\cos\\theta_d\\) が大きくなるため、角度は小さくなります。すなわち頂点に近いところで離れます。初速が大きいと同じ位置で必要な中心向き加速度が大きく、より早く重力の成分だけでは支えきれなくなるためです。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<figure><svg viewBox=\"0 0 390 220\" role=\"img\" aria-label=\"離脱後の小球に鉛直下向きの重力のみが働く。離脱速度は接線方向。\"><path d=\"M24 180A100 100 0 0 1 224 180Z\" fill=\"#e4edf3\" stroke=\"#344454\" stroke-width=\"2\"/><path d=\"M10 180H370\" stroke=\"#344454\" stroke-width=\"2\"/><path d=\"M124 180L204 120\" stroke=\"#617383\" stroke-dasharray=\"5 4\"/><circle cx=\"204\" cy=\"120\" r=\"4\" fill=\"#263746\"/><path d=\"M204 120L240 168M230 164L240 168L241 157\" stroke=\"#195f99\" stroke-width=\"2.3\" fill=\"none\"/><path d=\"M204 120Q223 145 241 180\" stroke=\"#195f99\" stroke-dasharray=\"4 4\" fill=\"none\"/><path d=\"M204 120V174M198 164L204 174L210 164\" stroke=\"#a64b21\" stroke-width=\"2.3\" fill=\"none\"/><g fill=\"#263746\" font-size=\"14\"><text x=\"190\" y=\"109\">D</text><text x=\"242\" y=\"151\">v_d</text><text x=\"180\" y=\"168\">mg</text><text x=\"110\" y=\"200\">O</text><text x=\"272\" y=\"201\">床</text></g></svg><figcaption>図4　離脱の直後に働く力は重力のみ。青い矢印は速度、破線は飛行の方向を表す模式図です。</figcaption></figure><p>離脱点の座標は \\((Rs,Rc)\\) です。接線方向は右下向きなので、速度の成分は \\((v_dc,-v_ds)\\) になります。離脱後は重力だけが働くため</p>\\[\\boxed{\\begin{aligned}x(t)&=Rs+v_dc\\,t,\\\\y(t)&=Rc-v_ds\\,t-\\frac12gt^2.\\end{aligned}}\\]<p>半球に再接触するなら、床より上で中心Oからの距離が再び \\(R\\) になるはずです。そこで距離の二乗を調べます。</p>\\[\\begin{aligned}x^2&=R^2s^2+2Rsv_dc\\,t+v_d^2c^2t^2,\\\\y^2&=R^2c^2-2Rcv_ds\\,t\\\\&\\quad+(v_d^2s^2-gRc)t^2+gv_ds\\,t^3+\\frac{g^2}{4}t^4.\\end{aligned}\\]<p>和を取ると一次の項が打ち消し合い、\\(s^2+c^2=1\\) より</p>\\[x^2+y^2-R^2=(v_d^2-gRc)t^2+gv_ds\\,t^3+\\frac{g^2}{4}t^4.\\]<p>問2から \\(v_d^2=gRc\\) なので二次の項も消えます。</p>\\[\\boxed{x^2+y^2-R^2=gv_ds\\,t^3+\\frac{g^2}{4}t^4.}\\]<p>\\(t\\gt0\\) のとき右辺は正です。つまり小球は半球の外側にあり、床に達するまで再接触しません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>測った高さは \\(Rc\\) です。\\(c=0.90/1.2=3/4\\) なので \\(s=\\sqrt7/4\\) です。問2の関係から \\(u^2=gR(3c-2)\\) と逆算でき、</p>\\[\\begin{aligned}u&=\\sqrt{10\\times1.2(9/4-2)}=\\sqrt3\\,\\mathrm{m/s}\\simeq1.7\\,\\mathrm{m/s},\\\\v_d&=\\sqrt{10\\times1.2\\times3/4}=3.0\\,\\mathrm{m/s}.\\end{aligned}\\]<p>床に達するとき \\(y(T)=0\\) です。問3の鉛直方向の式を整理すると、</p>\\[5T^2+\\frac{3\\sqrt7}{4}T-0.90=0.\\]<p>二次方程式の正の解を選びます。</p>\\[\\begin{aligned}T&=\\frac{-v_ds+\\sqrt{v_d^2s^2+2gRc}}{g}\\\\&=\\frac{3(\\sqrt{39}-\\sqrt7)}{40}\\,\\mathrm s\\\\&\\simeq0.27\\,\\mathrm s.\\end{aligned}\\]<p>水平方向は等速なので、着地点の座標は</p>\\[\\begin{aligned}X&=Rs+v_dcT\\\\&=\\frac{3\\sqrt7}{10}+\\frac94T\\\\&\\simeq1.4\\,\\mathrm m.\\end{aligned}\\]<p>\\(X\\gt R\\) であり、半球の外側に着地することも確かめられます。離脱点からの水平移動距離は約 \\(0.61\\,\\mathrm m\\) です。</p>"
+    }
+  ],
+  "numericalResult": "\\(u\\simeq1.7\\,\\mathrm{m/s},\\ v_d=3.0\\,\\mathrm{m/s},\\ T\\simeq0.27\\,\\mathrm s,\\ X\\simeq1.4\\,\\mathrm m\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      2
+    ],
+    "qualitative": [
+      2,
+      3
+    ]
+  },
+  "animation": {
+    "kind": "hemisphere-release",
+    "afterQuestion": 4,
+    "params": {
+      "R": 1.2,
+      "g": 10,
+      "beta": 0.25,
+      "duration": 6
+    },
+    "caption": "図5　問4の条件を基準に初速を変更できる。実時間は数値積分と解析解を接続して表示し、再生は見やすい速度に調整。破線は離脱後の軌道。",
+    "learningGoal": "接触中の円弧運動と抗力の減少、離脱後の放物運動、再接触しないことを同じ時刻で確かめる。"
+  },
+  "lecture": {
+    "title": "発展：片側拘束と接触時刻",
+    "html": "<p>半球の表面は小球に対して片側の拘束です。表面とのすき間を \\(h=\\sqrt{x^2+y^2}-R\\) とおくと、床に着くまで \\(h\\geq0\\) です。抗力の大きさも \\(N\\geq0\\) であり、離れていれば \\(N=0\\)、抗力が正なら \\(h=0\\) です。この二つの状態は</p>\\[h\\geq0,\\qquad N\\geq0,\\qquad Nh=0\\]<p>とまとめられます。これを相補性条件と呼びます。通常解答ではエネルギーと半径方向の運動方程式から \\(N=0\\) を求めました。続いて距離の二乗の展開により、離脱した状態でも \\(h\\gt0\\) を確認したため、接触・飛行を矛盾なく接続できました。</p><p>接触中に離脱までどれだけ時間がかかるかも考えられます。角度はラジアンで測り、弧の長さを \\(R\\theta\\) とすると、速さは \\(v=R\\,d\\theta/dt\\) です。問1の速度式から</p>\\[\\frac{dt}{d\\theta}=\\frac{R}{\\sqrt{u^2+2gR(1-\\cos\\theta)}}.\\]<p>したがって頂点からの経過時間は、小さな角度区間ごとの所要時間を足し合わせた積分になります。</p>\\[t(\\theta)=\\int_0^\\theta\\frac{R\\,d\\phi}{\\sqrt{u^2+2gR(1-\\cos\\phi)}}.\\]<p>この積分を数値的に求め、離脱時刻の後は問3の解析解を使えば、図5の時刻と軌道が得られます。数値積分では角度の刻みを細かくして時刻が収束するか調べます。なお \\(u=0\\) なら完全な頂点で静止した質点は動かないため、初速ゼロの極限と厳密にゼロの初期条件は別です。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、丸い台のどこまで小球が表面を滑るかを調べ、床に着く位置も測っていました。曲面を通る物体の設計では、指定された軌道を保つための力を実際の接触面が供給できるかどうかが重要です。例えば車両が丘の頂部を通るときの接地力や、部品を曲面で案内する機構の離脱条件にも、同じ中心向きの運動方程式と抗力の制約が現れます。実物では摩擦・回転・形状の違いも考える必要があります。</p><p>おじさんは着地点に印をつけました。次に何をするかは決めていないようです。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax, University Physics Volume 1, 4.4 Uniform and Nonuniform Circular Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion",
+      "scope": "2026-12-30 本文確認。半径方向の加速度と非等速円運動の区別。例題・図は使用しない。"
+    },
+    {
+      "title": "OpenStax, University Physics Volume 1, 7.3 Work-Energy Theorem",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem",
+      "scope": "2026-12-30 本文確認。曲面での抗力の仕事とエネルギー、接触条件。原文・例題・図は使用しない。"
+    },
+    {
+      "title": "Peter Dourmashkin, Classical Mechanics, 8.3 Constraint Forces (Physics LibreTexts)",
+      "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Dourmashkin)/08:_Applications_of_Newtons_Second_Law/8.03:_Constraint_Forces",
+      "scope": "2026-12-30 本文確認。球面上の一般的な接触力と拘束解除。原典例題の翻案ではなく初速逆推定と再接触の独立設問を設計。"
+    },
+    {
+      "title": "OpenStax, University Physics Volume 1, 4.3 Projectile Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+      "scope": "2026-12-30 本文確認。鉛直・水平の等加速度運動。"
+    }
+  ],
+  "rightsReview": "original。標準法則と一般的な球面の接触機構を参照。過去問原文・図・数値・誘導の転載や翻案は行わない。初速を離脱高さから推定し、飛行中の距離二乗で再接触を否定する設問と数値条件、SVG、コードを独立制作。",
+  "verification": "高校既習のエネルギー・運動方程式・三角比・二次方程式・多項式展開で自己試解。独立の座標・距離検算、数値モデルの接触と飛行の連続性・刻み収束・境界・エネルギー・符号・次元を固有テストで検査。別担当・人間の試解は未実施。"
+}

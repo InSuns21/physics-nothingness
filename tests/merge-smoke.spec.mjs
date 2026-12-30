@@ -332,6 +332,8 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   await page.emulateMedia({media:'print'});await expect(page.locator('.toc-wrap')).toBeHidden();await expect(page.locator('#EX-MATH-01 svg')).toBeVisible();
   await page.emulateMedia({media:'screen'});
 });
+const hemisphereTarget=problems.find(p=>p.id==='MEC-103');
+if(scope?.problems?.includes('MEC-103')&&hemisphereTarget&&!problemTargets.includes(hemisphereTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(hemisphereTarget);}
 test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
   test.setTimeout(90000);
   test.skip(!enabled||!problemTargets.length,'no affected problem');
@@ -1803,6 +1805,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.scrollIntoViewIfNeeded();await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(100);await play.click();
       }
       await slider.fill('280');await order.selectOption('14');await expect(out).toContainText('前方最大次数 = 14');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('14 次');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('diffraction-print.png')});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-103'){
+      const player=page.locator('[data-animation-kind="hemisphere-release"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),beta=player.locator('[data-hemisphere-beta]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await beta.selectOption('0.25');await player.locator('[data-reset]').click();await expect(out).toContainText('N/(mg) = 0.75');
+        await player.locator('[data-hemisphere-release]').click();await expect(out).toContainText('y = 0.90 m');await expect(out).toContainText('N/(mg) = 0.00');
+        await slider.fill('1');await expect(out).toContainText('着地');await expect(out).toContainText('x = 1.40 m');
+        await player.screenshot({path:info.outputPath('mec-103-'+width+'.png')});
+        await beta.selectOption('0.60');await expect(out).toContainText('N/(mg) = 0.40');
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('[data-hemisphere-device] svg')).toBeVisible();await expect(player.locator('[data-hemisphere-graph] svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-104'){
       const player=page.locator('[data-animation-kind="inclined-projectile"]'),angle=player.locator('[data-incline-angle]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
