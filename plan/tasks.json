@@ -2104,7 +2104,7 @@
     "id": "Q-WAV-006",
     "kind": "problem",
     "title": "弦の端の固定と解放を繰り返すおじさん",
-    "asset": "問題 WAV-006（具体パスはclaim時に確定）",
+    "asset": "content/problems/wav/WAV-006.json, docs/audits/Q-WAV-006.md, 解析・表示・テスト",
     "dependencies": [
       "FORM-WAV"
     ],
