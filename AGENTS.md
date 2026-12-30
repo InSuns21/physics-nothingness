@@ -271,3 +271,8 @@ PR・mainの通常CIは全件の軽量な単体・静的・リンク検査と、
 - 公式の正本は `content/formulas/<category>.json`（分野ごとの配列、ファイル名は小文字）。問題の正本は `content/problems/<category>/<ID>.json`（1大問1オブジェクト）、番外編は `content/problems/extra/<course>/<ID>.json`。既存のID・category・track・相互参照は維持する。
 - `src/content.mjs` の共通ローダーをビルド・検査・テスト・差分CIで使用する。旧 `content/formulas.json` / `content/problems.json` は廃止。再作成・二重正本は禁止（CIで拒否）。他の問題を編集する必要はない。公式の関連問題参照を更新する場合は該当公式の分野ファイルのみを編集する。
 - 移行前から作業中のブランチは最新mainを取り込み、旧JSONの差分をID単位で該当ファイルに移植して検算する。削除側を選ぶだけで変更を落とさない。過去の完了記録にある旧パスは履歴であり現在の保存先ではない。
+
+
+## アニメーションプラグインの追加
+
+- 新しいアニメーションkindは `src/animations/<kind>.mjs` の独立プラグインで登録する。物理モデル・プレイヤー・問題データ・固有テストは独立ファイルとし、共有render/site/schema/check-contentへの追記は行わない。詳細は [docs/animation-plugins.md](docs/animation-plugins.md)。既存の物理・表示・操作検査を維持し、旧互換経路は増やさない。
