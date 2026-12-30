@@ -682,7 +682,8 @@
       "EM-019",
       "EM-020",
       "MIX-001",
-      "EM-024"
+      "EM-024",
+      "EM-025"
     ],
     "cards": [
       {
@@ -738,7 +739,8 @@
     "misuse": "抵抗にかかる電圧は必ずしも等しくありません。",
     "relatedProblemIds": [
       "EM-001",
-      "MIX-001"
+      "MIX-001",
+      "EM-025"
     ],
     "cards": [
       {
@@ -793,7 +795,8 @@
     "example": "\\(R_1=4.0\\,\\Omega\\)、\\(R_2=6.0\\,\\Omega\\) なら\n\\[R=\\frac{4.0\\cdot6.0}{4.0+6.0}=2.4\\,\\Omega\\]",
     "misuse": "合成抵抗は各抵抗より小さくなります。",
     "relatedProblemIds": [
-      "MIX-001"
+      "MIX-001",
+      "EM-025"
     ],
     "cards": [
       {
@@ -976,7 +979,8 @@
     "relatedProblemIds": [
       "EM-002",
       "EM-016",
-      "EM-024"
+      "EM-024",
+      "EM-025"
     ],
     "cards": [
       {
