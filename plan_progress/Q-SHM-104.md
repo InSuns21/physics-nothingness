@@ -1,6 +1,8 @@
 # Q-SHM-104 — 二つの振動する印が重なる時刻を数えるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-164719-shm104
+着手: 2026-12-30T16:47:19+09:00
 
 依存: FORM-MEC, FORM-MATH（台帳を正とする）
 成果物: content/problems/shm/SHM-104.json, docs/audits/Q-SHM-104.md, tests/q-shm-104.test.mjs（必要な固有検査）
