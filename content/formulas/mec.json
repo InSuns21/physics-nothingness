@@ -291,6 +291,7 @@
       "MEC-107",
       "MEC-102",
       "MEC-112",
+      "MEC-105",
       "MEC-109"
     ],
     "cards": [
@@ -551,7 +552,8 @@
       "MEC-008",
       "MEC-118",
       "MEC-102",
-      "MEC-112"
+      "MEC-112",
+      "MEC-105"
     ],
     "cards": [
       {
@@ -739,7 +741,8 @@
       "MEC-009",
       "MEC-011",
       "SHM-004",
-      "ATM-015"
+      "ATM-015",
+      "MEC-105"
     ],
     "cards": [
       {
@@ -876,7 +879,9 @@
     "derivation": "一定の力と速度では変位がvtなので、\n\\[\\frac{W}{t}=\\frac{Fvt\\cos\\theta}{t}=Fv\\cos\\theta\\]\n変化する場合も短い時間について同じ関係が成り立ちます。",
     "example": "進行方向に30 Nの力を加え、速さ2 m/sの瞬間、\n\\[P=30\\times2=60\\,\\mathrm W\\]",
     "misuse": "仕事率の単位W（ワット）と仕事の記号Wを混同しません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-105"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1111,7 +1116,8 @@
       "MEC-005",
       "MEC-008",
       "MEC-012",
-      "MEC-107"
+      "MEC-107",
+      "MEC-105"
     ],
     "cards": [
       {

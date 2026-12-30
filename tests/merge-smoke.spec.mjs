@@ -232,6 +232,8 @@ const phaseTarget=problems.find(p=>p.id==='WAV-015');
 if(scope?.problems?.includes('WAV-015')&&phaseTarget&&!problemTargets.includes(phaseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(phaseTarget);}
 const bentTarget=problems.find(p=>p.id==='MEC-112');
 if(scope?.problems?.includes('MEC-112')&&bentTarget&&!problemTargets.includes(bentTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bentTarget);}
+const radialPullTarget=problems.find(p=>p.id==='MEC-105');
+if(scope?.problems?.includes('MEC-105')&&radialPullTarget&&!problemTargets.includes(radialPullTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(radialPullTarget);}
 const weighTarget=problems.find(p=>p.id==='MEC-109');
 if(scope?.problems?.includes('MEC-109')&&weighTarget&&!problemTargets.includes(weighTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(weighTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
@@ -322,6 +324,24 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='MEC-105'){
+      const player=page.locator('[data-animation-kind="radial-pull"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('F = 2.00 N');
+        await slider.fill('3');
+        await expect(out).toContainText('引いている途中');
+        await player.locator('[data-radial-end]').click();
+        await expect(out).toContainText('r = 0.400 m');
+        await expect(out).toContainText('F = 6.75 N');
+        await expect(out).toContainText('W = 0.750 J');
+        await expect(player.locator('[data-radial-ball]')).toBeVisible();
+      }
+      await page.emulateMedia({media:'print'});
+      await expect(player.locator('[data-radial-graphic] svg')).toBeVisible();
+      await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='MEC-112'){
       const player=page.locator('[data-animation-kind="bent-rod"]'),out=player.locator('[data-state]');
       for(const width of [1280,768,390]){
