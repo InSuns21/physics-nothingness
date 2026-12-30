@@ -346,6 +346,8 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   await page.emulateMedia({media:'print'});await expect(page.locator('.toc-wrap')).toBeHidden();await expect(page.locator('#EX-MATH-01 svg')).toBeVisible();
   await page.emulateMedia({media:'screen'});
 });
+const eddyTarget=problems.find(p=>p.id==='EM-032');
+if(scope?.problems?.includes('EM-032')&&eddyTarget&&!problemTargets.includes(eddyTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(eddyTarget);}
 const scaleTarget=problems.find(p=>p.id==='MEC-120');
 if(scope?.problems?.includes('MEC-120')&&scaleTarget&&!problemTargets.includes(scaleTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(scaleTarget);}
 const hemisphereTarget=problems.find(p=>p.id==='MEC-103');
@@ -1954,6 +1956,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.scrollIntoViewIfNeeded();await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(100);await play.click();
       }
       await slider.fill('280');await order.selectOption('14');await expect(out).toContainText('前方最大次数 = 14');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('14 次');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('diffraction-print.png')});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-032'){
+      const player=page.locator('[data-animation-kind="eddy-tube"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('通過距離 0.00 m');
+        await slider.fill('0.5');await expect(out).toContainText('A: 2.5 s, 0.036 W, 0.090 J');await expect(out).toContainText('B: 1.0 s, 0.090 W, 0.090 J');
+        await slider.fill('1');await expect(out).toContainText('A: 5.0 s, 0.036 W, 0.180 J');await expect(out).toContainText('B: 2.0 s, 0.090 W, 0.180 J');await expect(out).toContainText('指示値の増分（両筒） 0.30 N');
+        await expect(player.locator('[data-eddy-magnet="A"]')).toBeVisible();await expect(player.locator('[data-eddy-magnet="B"]')).toBeVisible();await player.screenshot({path:info.outputPath('em-032-'+width+'.png')});
+        await player.locator('[data-reset]').click();await slider.press('ArrowRight');await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-120'){
       const player=page.locator('[data-animation-kind="incline-scale"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),angle=player.locator('[data-angle]');
