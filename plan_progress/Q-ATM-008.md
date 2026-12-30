@@ -1,6 +1,8 @@
 # Q-ATM-008 — 結晶の向きを変えて二色の明線を数えるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-atm008-20261230-104313
+着手: 2026-12-30T10:43:13+09:00
 
 依存: FORM-ATM、FORM-WAV
 成果物: content/problems/atm/ATM-008.json、docs/audits/Q-ATM-008.md、必要な解析・表示・テスト
