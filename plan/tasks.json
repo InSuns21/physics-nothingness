@@ -407,7 +407,12 @@
       "REF-TOHOKU-2006-2010",
       "REF-TOHOKU-2001-2005",
       "REF-KYUSHU-2026",
-      "REF-OSAKA-2007-2026"
+      "REF-OSAKA-2007-2026",
+      "REF-KEIO-2022-2026",
+      "REF-KEIO-2017-2021",
+      "REF-KEIO-2012-2016",
+      "REF-KEIO-2006-2011",
+      "REF-KEIO-2000-2005"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -1092,7 +1097,12 @@
       "REF-TOHOKU-2006-2010",
       "REF-TOHOKU-2001-2005",
       "REF-KYUSHU-2026",
-      "REF-OSAKA-2007-2026"
+      "REF-OSAKA-2007-2026",
+      "REF-KEIO-2022-2026",
+      "REF-KEIO-2017-2021",
+      "REF-KEIO-2012-2016",
+      "REF-KEIO-2006-2011",
+      "REF-KEIO-2000-2005"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -2945,6 +2955,46 @@
     "asset": "docs/audits/REF-OSAKA-2007-2026.md, plan/candidates.md, plan/tasks.json（採用子計画）",
     "dependencies": [],
     "detail": "2007〜2026年度の大阪大学一般前期物理全大問。大学公式原本を優先し、プロジェクト内の提供済み過去問（2007〜2009年度）も確認する。提供資料は公開repoに転載しない。 旧合同調査の阪大担当範囲を移管。力学の拘束・摩擦・衝突・単振動、電磁気と熱・波動の複合モデルを重点探索する。 原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-KEIO-2022-2026",
+    "kind": "research",
+    "title": "慶應義塾大学医学部物理の虚無の森追加調査（2022〜2026年度）",
+    "asset": "docs/audits/REF-KEIO-2022-2026.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2022〜2026年度の一般選抜全物理大問。指定入口 https://shotosha.com/medical-school/kako/keio-kako 。既存REF-MEDICALを補完する。2026年度公式問題冊子・訂正・解答を優先し、III問3〜4の容量変化・RC信号変換、IIの反復衝突・荷電粒子・電磁力を重点確認。計測・横断・反復操作・近似・逆問題・性能評価を重点探索。全5調査の初期採用目標20〜30題程度（実査に応じ調整）。原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-KEIO-2017-2021",
+    "kind": "research",
+    "title": "慶應義塾大学医学部物理の虚無の森追加調査（2017〜2021年度）",
+    "asset": "docs/audits/REF-KEIO-2017-2021.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2017〜2021年度の一般選抜全物理大問。指定入口 https://shotosha.com/medical-school/kako/keio-kako 。既存REF-MEDICALを補完する。計測・横断・反復操作・近似・逆問題・性能評価を重点探索。全5調査の初期採用目標20〜30題程度（実査に応じ調整）。原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-KEIO-2012-2016",
+    "kind": "research",
+    "title": "慶應義塾大学医学部物理の虚無の森追加調査（2012〜2016年度）",
+    "asset": "docs/audits/REF-KEIO-2012-2016.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2012〜2016年度の一般選抜全物理大問。指定入口 https://shotosha.com/medical-school/kako/keio-kako 。既存REF-MEDICALを補完する。計測・横断・反復操作・近似・逆問題・性能評価を重点探索。全5調査の初期採用目標20〜30題程度（実査に応じ調整）。原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-KEIO-2006-2011",
+    "kind": "research",
+    "title": "慶應義塾大学医学部物理の虚無の森追加調査（2006〜2011年度）",
+    "asset": "docs/audits/REF-KEIO-2006-2011.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2006〜2011年度の一般選抜全物理大問。指定入口 https://shotosha.com/medical-school/kako/keio-kako 。既存REF-MEDICALを補完する。計測・横断・反復操作・近似・逆問題・性能評価を重点探索。全5調査の初期採用目標20〜30題程度（実査に応じ調整）。原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-KEIO-2000-2005",
+    "kind": "research",
+    "title": "慶應義塾大学医学部物理の虚無の森追加調査（2000〜2005年度）",
+    "asset": "docs/audits/REF-KEIO-2000-2005.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2000〜2005年度の一般選抜全物理大問。指定入口 https://shotosha.com/medical-school/kako/keio-kako 。既存REF-MEDICALを補完する。計測・横断・反復操作・近似・逆問題・性能評価を重点探索。全5調査の初期採用目標20〜30題程度（実査に応じ調整）。原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
   },
   {
     "id": "Q-MEC-118",
