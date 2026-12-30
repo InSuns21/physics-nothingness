@@ -1,6 +1,8 @@
 # Q-MEC-109 — 水に沈めた物体を三通りの方法で量るおじさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261230-172737-mec109
+着手: 2026-12-30T17:29:00+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-109.json, docs/audits/Q-MEC-109.md, tests/q-mec-109.test.mjs（必要な固有検査）
