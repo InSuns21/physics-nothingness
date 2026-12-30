@@ -142,3 +142,7 @@ REV-FORMULA-HIGH-SCHOOL を登録する。既存の通常公式集を高校物�
 - 東京科学大・旧東工大の初回重点調査: [監査](docs/audits/REF-ISCT.md)、独立作問 THM-004・ATM-003 を登録。20年原典精査未達の範囲を明記。
 
 全国機械力学・振動工学調査の結果は[分野別監査](docs/audits/REF-ENG-NATIONAL.md)を参照。
+
+## 東京慈恵会医科大学の虚無装置・理論型過去問追加調査
+
+ユーザー指定の[松濤舎の年度別過去問一覧](https://shotosha.com/medical-school/kako/jikei-kako)から2007〜2026年度の20年分を追加調査する。初回のREF-MEDICAL（完了）を補完し、[REF-JIKEI-RECENT](plan/REF-JIKEI-RECENT.md)（2022〜2026）、[REF-JIKEI-MIDDLE](plan/REF-JIKEI-MIDDLE.md)（2015〜2021）、[REF-JIKEI-OLDER](plan/REF-JIKEI-OLDER.md)（2007〜2014）を互いに独立した着手可能計画とする。理論系虚無・生体モデル・初見装置を探索し、高校範囲での独立作問へつなぐ。原典・権利・重複監査を維持し、HARD-REVIEWとAUDITで反映を確認する。年度一覧の確認は全原本調査を意味しない。

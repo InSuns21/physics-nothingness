@@ -389,7 +389,10 @@
       "Q-THM-015",
       "Q-WAV-014",
       "Q-WAV-015",
-      "Q-MIX-104"
+      "Q-MIX-104",
+      "REF-JIKEI-RECENT",
+      "REF-JIKEI-MIDDLE",
+      "REF-JIKEI-OLDER"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -1058,7 +1061,10 @@
       "REF-CHATGPT-MATH",
       "REF-MEDICAL",
       "REF-UTOKYO",
-      "REF-UTOKYO-OLDER"
+      "REF-UTOKYO-OLDER",
+      "REF-JIKEI-RECENT",
+      "REF-JIKEI-MIDDLE",
+      "REF-JIKEI-OLDER"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -2751,5 +2757,29 @@
       "FORM-THM"
     ],
     "detail": "独立作問。熱量計に同じ量の水を入れ、同じ温度付近の短い測定時間に異なる一定電力を与える。モデルでは熱損失率Hを測定区間内で一定と近似し、総熱容量CとHを二つの温度上昇率s1,s2からC=(P2−P1)/(s2−s1)、H=P1−Cs1と逆算する。電力は測定した電圧・電流から求める。P1=12 W、P2=20 W、s1=0.010 K/s、s2=0.020 K/sならC=800 J/K、H=4 W。水の熱容量が既知600 J/Kなら容器等200 J/K。損失を無視した見かけの比熱の偏り、異なる温度域への外挿が不適切な理由を考察。損失一定は狭い温度範囲の近似であり、長時間の昇温をモデル化しない。 MIX-001の電池内部抵抗と断熱系の熱容量推定とは異なる外部熱損失の分離。原典の混合実験・水当量の誘導・材質選択の組合せを流用しない。 出題形式: 数値計算・グラフ・定性。"
+  },
+  {
+    "id": "REF-JIKEI-RECENT",
+    "kind": "research",
+    "title": "東京慈恵会医科大学物理過去問の追加調査（2022〜2026年度）",
+    "asset": "docs/audits/REF-JIKEI-RECENT.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "指定松濤舎の年度別一覧から2022〜2026年度の全物理大問を確認し、既存REF-MEDICALを補完。原典・権利・重複・高校範囲を監査し、良質な理論・装置型の独立作問を登録。"
+  },
+  {
+    "id": "REF-JIKEI-MIDDLE",
+    "kind": "research",
+    "title": "東京慈恵会医科大学物理過去問の追加調査（2015〜2021年度）",
+    "asset": "docs/audits/REF-JIKEI-MIDDLE.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "指定松濤舎の年度別一覧から2015〜2021年度の全物理大問を確認し、既存REF-MEDICALを補完。原典・権利・重複・高校範囲を監査し、良質な理論・装置型の独立作問を登録。"
+  },
+  {
+    "id": "REF-JIKEI-OLDER",
+    "kind": "research",
+    "title": "東京慈恵会医科大学物理過去問の追加調査（2007〜2014年度）",
+    "asset": "docs/audits/REF-JIKEI-OLDER.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "指定松濤舎の年度別一覧から2007〜2014年度の全物理大問を確認し、既存REF-MEDICALを補完。原典・権利・重複・高校範囲を監査し、良質な理論・装置型の独立作問を登録。"
   }
 ]
