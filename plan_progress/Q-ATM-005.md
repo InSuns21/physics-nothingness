@@ -1,6 +1,8 @@
 # Q-ATM-005 — 電子の曲がり方を電場と磁場で比べるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-atm005-20261230-104313
+着手: 2026-12-30T11:09:20+09:00
 
 依存: FORM-ATM、FORM-EM、FORM-MEC
 成果物: content/problems/atm/ATM-005.json、docs/audits/Q-ATM-005.md、必要な解析・表示・テスト
