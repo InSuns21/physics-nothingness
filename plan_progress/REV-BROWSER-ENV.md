@@ -1,6 +1,8 @@
 # REV-BROWSER-ENV — CIのブラウザ実行環境の高速化
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-ci-browser-env-20261230
+着手: 2026-12-30T12:43:59.531Z
 
 ## 目的
 通常CIのChromium・日本語フォント準備時間を短縮する。Node/npm、Playwrightの固定版、既存ブラウザ検査・フォントの種類・日次full・公開ゲートは維持する。Bunへの移行は行わない。
