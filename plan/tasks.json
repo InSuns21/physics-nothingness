@@ -134,7 +134,8 @@
       "Q-SHM-104",
       "Q-SHM-105",
       "Q-SHM-106",
-      "Q-SHM-107"
+      "Q-SHM-107",
+      "Q-SHM-108"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -247,7 +248,8 @@
       "Q-EM-028",
       "Q-EM-029",
       "Q-EM-030",
-      "Q-EM-031"
+      "Q-EM-031",
+      "Q-EM-032"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -436,7 +438,9 @@
       "REF-JPHO-2016-2021",
       "REF-JPHO-2010-2015",
       "REF-JPHO-2005-2009",
-      "REF-JPHO-2022-2026-FOLLOWUP"
+      "REF-JPHO-2022-2026-FOLLOWUP",
+      "Q-WAV-016",
+      "REF-JPHO-2005-2009-FOLLOWUP"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -3278,5 +3282,46 @@
       "REF-JPHO-2022-2026"
     ],
     "detail": "一次調査で未精査の第1理論・第2理論・第2実験の全年度、特に2025画像PDFを原本と画像で確認。大問別採否と重複、権利、予備試解。確認不能箇所は明示し追加採用は品質を条件とする。"
+  },
+  {
+    "id": "Q-EM-032",
+    "kind": "problem",
+    "title": "導体の筒に磁石を落としてはかりを読むおじさん",
+    "asset": "content/problems/em/EM-032.json, docs/audits/Q-EM-032.md, 固有テスト・図",
+    "dependencies": [
+      "FORM-EM",
+      "FORM-MEC"
+    ],
+    "detail": "2006第2実験・独立教科書資料。固定導体管に磁石が落ちるときの渦電流制動・終端速度・はかりの増分・発熱を比較。定性・数値・グラフ。"
+  },
+  {
+    "id": "Q-SHM-108",
+    "kind": "problem",
+    "title": "同じばねに重さの違うおもりをつるすおばさん",
+    "asset": "content/problems/shm/SHM-108.json, docs/audits/Q-SHM-108.md, 固有テスト・図",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "2009第2実験・独立論文。質量を無視できないばねの有効質量を周期の二乗と負荷質量のグラフの傾き・切片から同定。近似モデルの適用条件・数値・定性。"
+  },
+  {
+    "id": "Q-WAV-016",
+    "kind": "problem",
+    "title": "間隔の違う細い穴に音を通すおじさん",
+    "asset": "content/problems/wav/WAV-016.json, docs/audits/Q-WAV-016.md, 固有テスト・図",
+    "dependencies": [
+      "FORM-WAV"
+    ],
+    "detail": "2008第2実験・独立大学教材。超音波の平面波を不等間隔の対称開口から通し、焦点での経路差と位相、波長変更時の振幅を予測。幾何・干渉・数値。"
+  },
+  {
+    "id": "REF-JPHO-2005-2009-FOLLOWUP",
+    "kind": "research",
+    "title": "物理チャレンジ2005〜2009年の原典図版・未精査設問の追加調査",
+    "asset": "docs/audits/REF-JPHO-2005-2009-FOLLOWUP.md, plan/candidates.md, plan/tasks.json（採用分）",
+    "dependencies": [
+      "REF-JPHO-2005-2009"
+    ],
+    "detail": "一次調査の20枠で画像取得できなかった図版・写真・全小問を公式原典で照合。2007第2理論は旧公式URLを用いる。抽出崩れ・権利・重複・予備試解を確認し、正式採用分のみ登録。"
   }
 ]
