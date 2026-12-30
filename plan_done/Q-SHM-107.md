@@ -25,6 +25,6 @@ AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、pro
 
 ## 実装記録
 
-PR: #465（claim。実装PR番号は追記）
+PR: #473（実装）、#465（claim）
 
 成果物・検算・未実施事項: docs/audits/Q-SHM-107.md。
