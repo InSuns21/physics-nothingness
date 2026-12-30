@@ -97,7 +97,7 @@ import {attachTransmissionPlayer} from './transformer-transmission-player.mjs';
 import {attachWeighPlayer} from './weigh-immersion-player.mjs';
 import {attachInclineScalePlayer} from './incline-scale-player.mjs';
 import {attachRopePlayer} from './rope-over-edge-player.mjs';
-import {attachHelixPlayer} from './helical-friction-player.mjs';
+import {attachHelixPlayer as attachFrictionHelixPlayer} from './helical-friction-player.mjs';
 import {attachWallPlayer} from './orthogonal-wall-player.mjs';
 import {attachFloatingPlayer} from './floating-plate-player.mjs';
 import {attachRlcPlayer} from './rlc-player.mjs';
@@ -186,7 +186,7 @@ for(const root of qa(document,'[data-animation-kind="transformer-transmission"]'
 for(const root of qa(document,'[data-animation-kind="weigh-immersion"]'))players.push(attachWeighPlayer(root));
 for(const root of qa(document,'[data-animation-kind="incline-scale"]'))players.push(attachInclineScalePlayer(root));
 for(const root of qa(document,'[data-animation-kind="rope-over-edge"]'))players.push(attachRopePlayer(root));
-for(const root of qa(document,'[data-animation-kind="helical-friction"]'))players.push(attachHelixPlayer(root));
+for(const root of qa(document,'[data-animation-kind="helical-friction"]'))players.push(attachFrictionHelixPlayer(root));
 for(const root of qa(document,'[data-animation-kind="slack-cords"]'))players.push(attachSlackPlayer(root));
 for(const root of qa(document,'[data-animation-kind="free-wedge"]'))players.push(attachFreeWedgePlayer(root));
 for(const root of qa(document,'[data-animation-kind="orthogonal-wall"]'))players.push(attachWallPlayer(root));
