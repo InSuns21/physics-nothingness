@@ -392,7 +392,13 @@
       "Q-MIX-104",
       "REF-JIKEI-RECENT",
       "REF-JIKEI-MIDDLE",
-      "REF-JIKEI-OLDER"
+      "REF-JIKEI-OLDER",
+      "REF-WASEDA-2024-2026",
+      "REF-WASEDA-2020-2023",
+      "REF-WASEDA-2015-2019",
+      "REF-WASEDA-2010-2014",
+      "REF-WASEDA-2005-2009",
+      "REF-WASEDA-2000-2004"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -1064,7 +1070,13 @@
       "REF-UTOKYO-OLDER",
       "REF-JIKEI-RECENT",
       "REF-JIKEI-MIDDLE",
-      "REF-JIKEI-OLDER"
+      "REF-JIKEI-OLDER",
+      "REF-WASEDA-2024-2026",
+      "REF-WASEDA-2020-2023",
+      "REF-WASEDA-2015-2019",
+      "REF-WASEDA-2010-2014",
+      "REF-WASEDA-2005-2009",
+      "REF-WASEDA-2000-2004"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -2781,5 +2793,53 @@
     "asset": "docs/audits/REF-JIKEI-OLDER.md, plan/candidates.md, plan/tasks.json（採用子計画）",
     "dependencies": [],
     "detail": "指定松濤舎の年度別一覧から2007〜2014年度の全物理大問を確認し、既存REF-MEDICALを補完。原典・権利・重複・高校範囲を監査し、良質な理論・装置型の独立作問を登録。"
+  },
+  {
+    "id": "REF-WASEDA-2024-2026",
+    "kind": "research",
+    "title": "早稲田理工物理過去問の虚無の森追加調査（2024〜2026年度）",
+    "asset": "docs/audits/REF-WASEDA-2024-2026.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "指定松濤舎・公式資料から2024〜2026年度の物理全大問を調査し、初回REF-WASEDAを補完。独立性・権利・重複・高校範囲を監査して良質な虚無の候補を登録。"
+  },
+  {
+    "id": "REF-WASEDA-2020-2023",
+    "kind": "research",
+    "title": "早稲田理工物理過去問の虚無の森追加調査（2020〜2023年度）",
+    "asset": "docs/audits/REF-WASEDA-2020-2023.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "指定松濤舎・公式資料から2020〜2023年度の物理全大問を調査し、初回REF-WASEDAを補完。独立性・権利・重複・高校範囲を監査して良質な虚無の候補を登録。"
+  },
+  {
+    "id": "REF-WASEDA-2015-2019",
+    "kind": "research",
+    "title": "早稲田理工物理過去問の虚無の森追加調査（2015〜2019年度）",
+    "asset": "docs/audits/REF-WASEDA-2015-2019.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "指定松濤舎・公式資料から2015〜2019年度の物理全大問を調査し、初回REF-WASEDAを補完。独立性・権利・重複・高校範囲を監査して良質な虚無の候補を登録。"
+  },
+  {
+    "id": "REF-WASEDA-2010-2014",
+    "kind": "research",
+    "title": "早稲田理工物理過去問の虚無の森追加調査（2010〜2014年度）",
+    "asset": "docs/audits/REF-WASEDA-2010-2014.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "指定松濤舎・公式資料から2010〜2014年度の物理全大問を調査し、初回REF-WASEDAを補完。独立性・権利・重複・高校範囲を監査して良質な虚無の候補を登録。"
+  },
+  {
+    "id": "REF-WASEDA-2005-2009",
+    "kind": "research",
+    "title": "早稲田理工物理過去問の虚無の森追加調査（2005〜2009年度）",
+    "asset": "docs/audits/REF-WASEDA-2005-2009.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "指定松濤舎・公式資料から2005〜2009年度の物理全大問を調査し、初回REF-WASEDAを補完。独立性・権利・重複・高校範囲を監査して良質な虚無の候補を登録。"
+  },
+  {
+    "id": "REF-WASEDA-2000-2004",
+    "kind": "research",
+    "title": "早稲田理工物理過去問の虚無の森追加調査（2000〜2004年度）",
+    "asset": "docs/audits/REF-WASEDA-2000-2004.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "指定松濤舎・公式資料から2000〜2004年度の物理全大問を調査し、初回REF-WASEDAを補完。独立性・権利・重複・高校範囲を監査して良質な虚無の候補を登録。"
   }
 ]

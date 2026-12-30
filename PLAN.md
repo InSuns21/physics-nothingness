@@ -146,3 +146,18 @@ REV-FORMULA-HIGH-SCHOOL を登録する。既存の通常公式集を高校物�
 ## 東京慈恵会医科大学の虚無装置・理論型過去問追加調査
 
 ユーザー指定の[松濤舎の年度別過去問一覧](https://shotosha.com/medical-school/kako/jikei-kako)から2007〜2026年度の20年分を追加調査する。初回のREF-MEDICAL（完了）を補完し、[REF-JIKEI-RECENT](plan/REF-JIKEI-RECENT.md)（2022〜2026）、[REF-JIKEI-MIDDLE](plan/REF-JIKEI-MIDDLE.md)（2015〜2021）、[REF-JIKEI-OLDER](plan/REF-JIKEI-OLDER.md)（2007〜2014）を互いに独立した着手可能計画とする。理論系虚無・生体モデル・初見装置を探索し、高校範囲での独立作問へつなぐ。原典・権利・重複監査を維持し、HARD-REVIEWとAUDITで反映を確認する。年度一覧の確認は全原本調査を意味しない。
+
+## 早稲田理工の虚無の森（追加調査）
+
+ユーザー指定の[松濤舎の年度別過去問一覧](https://shotosha.com/waseda/kako/senshinrikou)および大学公式資料から2000〜2026年度の27年分を対象に、初回REF-WASEDAの原典未照合範囲を補う。以下の6計画は年度範囲が独立し依存なし。既存の完了記録・WAV-003/EM-010の採用結果を維持する。
+
+| ID | 年度 | 優先度 |
+|---|---|---|
+| [REF-WASEDA-2024-2026](plan/REF-WASEDA-2024-2026.md) | 2024〜2026 | 最優先 |
+| [REF-WASEDA-2020-2023](plan/REF-WASEDA-2020-2023.md) | 2020〜2023 | 高 |
+| [REF-WASEDA-2015-2019](plan/REF-WASEDA-2015-2019.md) | 2015〜2019 | 高 |
+| [REF-WASEDA-2010-2014](plan/REF-WASEDA-2010-2014.md) | 2010〜2014 | 高 |
+| [REF-WASEDA-2005-2009](plan/REF-WASEDA-2005-2009.md) | 2005〜2009 | 中 |
+| [REF-WASEDA-2000-2004](plan/REF-WASEDA-2000-2004.md) | 2000〜2004 | 中 |
+
+全年度で3大問と仮定した約81大問、独立作問候補30〜45件、最優先10〜15件は調査上の暫定目安（割当・採用義務ではない）。教育価値、虚無性、新規性、グラフ・定性考察、高校範囲を評価し、原典・権利・重複・予備試解をゲートとする。原題の本文・図・数値・特徴的誘導は再現しない。未入手年度を確認済みとしない。HARD-REVIEWとAUDITに接続し、他の既存作問は並行可能。
