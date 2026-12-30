@@ -1,6 +1,8 @@
 # Q-ATM-007 — 水素の光の線を数えて波長を比べるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-atm007-20261230T095028JST
+着手: 2026-12-30T09:50:28+09:00
 
 依存: FORM-ATM
 成果物: content/problems/atm/ATM-007.json、docs/audits/Q-ATM-007.md、必要な解析・表示・テスト
