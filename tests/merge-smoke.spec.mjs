@@ -22,7 +22,8 @@ async function ready(page){
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),await page.evaluate(()=>JSON.stringify([...document.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,10).map(e=>[e.tagName,e.className?.baseVal??e.className,e.getBoundingClientRect().right,e.closest('mjx-container')?.getAttribute('aria-label')??e.textContent?.slice(0,150),location.pathname])))).toBe(true);
 }
 // Prefer the newly added temperature-volume cycle when it is affected.
-test('@merge-smoke shared navigation and responsive shell',async({page})=>{
+test('@merge-smoke shared navigation and responsive shell',async({page},info)=>{
+  test.setTimeout(90000);
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
   await page.goto('/');await expect(page.locator('main h1')).toBeVisible();
@@ -37,7 +38,40 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   await expect(page.locator('main h1 .kyomu-brand-prefix')).toBeVisible();
   await page.emulateMedia({media:'screen'});
   await expect(page.locator('header').getByRole('link',{name:'公式集'})).toHaveAttribute('href','formulas.html');
-  await page.setViewportSize({width:390,height:844});await ready(page);
+  await expect(page.locator('header').getByRole('link',{name:'問題一覧'})).toHaveAttribute('href','index.html');
+  await expect(page.locator('[data-problem-filter]')).toHaveCount(1);
+  const normal=problems.filter(p=>p.track==='normal');
+  await expect(page.locator('.problem-row')).toHaveCount(normal.length);
+  await page.goto('/problems.html?legacy=1#listing-shm');
+  await expect(page).toHaveURL(/\/index\.html\?legacy=1#listing-shm$/);
+  await expect(page.locator('#listing-shm')).toBeVisible();
+  for(const width of [390,767,768,810,1024,1440]){
+    await page.setViewportSize({width,height:844});
+    await ready(page);
+    if(width<768)await expect(page.locator('.toc')).not.toHaveAttribute('open','');
+    else{
+      await expect(page.locator('.toc')).toHaveAttribute('open','');
+      expect(await page.locator('main').evaluate(el=>el.getBoundingClientRect().left>document.querySelector('.toc-wrap').getBoundingClientRect().right)).toBe(true);
+    }
+    await page.locator('[data-query]').fill('SHM-003');
+    await expect(page.locator('[data-id="SHM-003"]')).toBeVisible();
+    await expect(page.locator('[data-count]')).toHaveText('1 件');
+    await page.locator('[data-difficulty-filter]').selectOption('D4');
+    await expect(page.locator('[data-empty]')).toBeVisible();
+    await page.locator('button[type="reset"]').click();
+    await expect(page.locator('[data-count]')).toHaveText(normal.length+' 件');
+    if(width===390||width===1440)await page.screenshot({path:info.outputPath('unified-home-'+width+'.png')});
+  }
+  const context=await page.context().browser().newContext({javaScriptEnabled:false});
+  try{
+    const fallback=await context.newPage();
+    await fallback.goto(new URL('/problems.html',page.url()).href);
+    await expect(fallback.getByRole('link',{name:'きょむ物理演習の問題一覧へ'})).toBeVisible();
+    await fallback.getByRole('link',{name:'きょむ物理演習の問題一覧へ'}).click();
+    await expect(fallback).toHaveURL(/\/index\.html$/);
+    await expect(fallback.locator('[data-id="SHM-003"]')).toBeVisible();
+  }finally{await context.close();}
+  await page.setViewportSize({width:390,height:844});
   await page.goto('/problems/THM-001.html');
   await page.locator('.crumb').getByRole('link',{name:'熱力学'}).click();
   await expect(page).toHaveURL(/\/categories\/thm\.html$/);
@@ -51,10 +85,10 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   await expect(page).toHaveURL(/\/categories\/mix\.html$/);
   await page.waitForLoadState('load');
   await page.locator('[data-category-filter]').selectOption('');
-  await expect(page).toHaveURL(/\/problems\.html$/);
+  await expect(page).toHaveURL(/\/index\.html$/);
   await page.waitForLoadState('load');
   await page.locator('[data-category-filter]').selectOption('THM');
-  await expect(page).toHaveURL(/\/problems\.html$/);
+  await expect(page).toHaveURL(/\/index\.html$/);
   await expect(page.locator('[data-id="THM-001"]')).toBeVisible();
   await expect(page.locator('[data-id="SHM-003"]')).toBeHidden();
   const toc=page.locator('.toc');
