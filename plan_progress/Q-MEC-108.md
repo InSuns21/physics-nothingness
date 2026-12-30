@@ -1,6 +1,8 @@
 # Q-MEC-108 — 二本の糸で小球をつないで回すおばさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261230-185033-mec108
+着手: 2026-12-30T19:17:24+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-108.json, docs/audits/Q-MEC-108.md, tests/q-mec-108.test.mjs（必要な固有検査）
