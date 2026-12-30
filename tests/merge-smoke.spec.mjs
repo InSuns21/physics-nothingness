@@ -120,6 +120,8 @@ const cascadeTarget=problems.find(p=>p.id==='ATM-007');
 if(scope?.problems?.includes('ATM-007')&&cascadeTarget&&!problemTargets.includes(cascadeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cascadeTarget);}
 const iceTarget=problems.find(p=>p.id==='THM-005');
 if(scope?.problems?.includes('THM-005')&&iceTarget&&!problemTargets.includes(iceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(iceTarget);}
+const braggTarget=problems.find(p=>p.id==='ATM-008');
+if(scope?.problems?.includes('ATM-008')&&braggTarget&&!problemTargets.includes(braggTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(braggTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const bankedTarget=problems.find(p=>p.id==='MEC-008');
 if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
@@ -207,6 +209,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='ATM-008'){
+      const player=page.locator('[data-animation-kind="bragg-reflection"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('A：Δ/λ = 1.000');
+        await slider.fill('0.6');await expect(out).toContainText('A：Δ/λ = 3.000、相対強度 1.000（強め合い）');
+        await expect(out).toContainText('B：Δ/λ = 2.000、相対強度 1.000（強め合い）');
+        await slider.fill('0.1');await expect(out).toContainText('A：Δ/λ = 0.500、相対強度 0.000');
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0.2');
+        const gap=await player.evaluate(el=>el.querySelector('.controls').getBoundingClientRect().top-el.querySelector('svg').getBoundingClientRect().bottom);
+        expect(gap).toBeLessThan(80);
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='THM-005'){
       const player=page.locator('[data-animation-kind="ice-calorimetry"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]');
       for(const width of [1280,768,390]){
