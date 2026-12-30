@@ -45,7 +45,8 @@
       "WAV-010",
       "WAV-012",
       "WAV-013",
-      "WAV-015"
+      "WAV-015",
+      "MIX-103"
     ],
     "cards": [
       {
@@ -588,7 +589,8 @@
     "example": "有効長 \\(0.425\\,\\mathrm m\\)、音速 \\(340\\,\\mathrm{m/s}\\) なら、\n\\[f_1=\\frac{340}{4\\times0.425}=200\\,\\mathrm{Hz}\\]\n次の共鳴は \\(600\\,\\mathrm{Hz}\\) です。",
     "misuse": "第2番目の共鳴は基本振動数の2倍ではなく3倍です。",
     "relatedProblemIds": [
-      "WAV-007"
+      "WAV-007",
+      "MIX-103"
     ],
     "cards": [
       {
