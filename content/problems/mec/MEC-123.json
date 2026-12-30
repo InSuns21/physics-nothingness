@@ -49,7 +49,7 @@
     },
     {
       "id": 3,
-      "html": "<p>\\(\\ell=0.20\\,\\mathrm m,\\ k=0.60\\,\\mathrm{N/m},\\ x_R=3.0\\,\\mathrm{cm},\\ x_B=1.0\\,\\mathrm{cm}\\) だった。左右の表面張力を求めよ。横軸を表面張力の差（単位 \\(\\mathrm{mN/m}\\)）、縦軸をつり合い位置（単位 \\(\\mathrm{cm}\\)）としてグラフを描け。片側のみ、両側、左右交換の三点を示せ。</p>"
+      "html": "<p>\\(\\ell=0.20\\,\\mathrm m\\)、\\(k=0.60\\,\\mathrm{N/m}\\)、\\(x_R=3.0\\,\\mathrm{cm}\\)、\\(x_B=1.0\\,\\mathrm{cm}\\) だった。左右の表面張力を求めよ。横軸を表面張力の差（単位 \\(\\mathrm{mN/m}\\)）、縦軸をつり合い位置（単位 \\(\\mathrm{cm}\\)）としてグラフを描け。片側のみ、両側、左右交換の三点を示せ。</p>"
     },
     {
       "id": 4,
@@ -67,7 +67,7 @@
     },
     {
       "id": 2,
-      "html": "<p>右側のみの測定では左側の膜の力が零なので</p>\\[kx_R=2\\ell\\gamma_R.\\]<p>両側を張ると</p>\\[kx_B=2\\ell(\\gamma_R-\\gamma_L).\\]<p>上式から右側の値を求め、二式を引けば左側の値が得られます。</p>\\[\\gamma_R=\\frac{kx_R}{2\\ell},\\qquad \\gamma_L=\\frac{k(x_R-x_B)}{2\\ell}.\\]<p>左右を交換すれば差の符号のみ逆転するため、静止位置は \\(-x_B\\) です。</p>"
+      "html": "<p>右側のみの測定では左側の膜の力が零なので</p>\\[kx_R=2\\ell\\gamma_R.\\]<p>両側を張ると</p>\\[kx_B=2\\ell(\\gamma_R-\\gamma_L).\\]<p>上式から右側の値を求め、二式を引けば左側の値が得られます。</p>\\[\\gamma_R=\\frac{kx_R}{2\\ell}\\]\\[\\gamma_L=\\frac{k(x_R-x_B)}{2\\ell}.\\]<p>左右を交換すれば差の符号のみ逆転するため、静止位置は \\(-x_B\\) です。</p>"
     },
     {
       "id": 3,
@@ -82,7 +82,7 @@
       "html": "<p>合力は \\(F=-k(x-x_*)\\) です。つり合い位置からの変位に比例し、常にその位置へ戻す向きに働くので単振動です。原点で静かに放すから振幅は \\(A=|x_*|=0.010\\,\\mathrm m\\)。角振動数は</p>\\[\\omega=\\sqrt{k/m}=\\sqrt{0.60/0.0060}=10\\,\\mathrm{rad/s}.\\]<p>よって周期は \\(T=2\\pi/\\omega=0.20\\pi\\,\\mathrm s\\simeq0.63\\,\\mathrm s\\)、最大速さは \\(\\omega A=0.10\\,\\mathrm{m/s}\\) です。</p><p>左右が等しくても、それぞれの膜は棒を反対向きに引いています。膜の力の合力が零になるだけで、各膜の張力が消えるわけではありません。原点からずらして放せば、ばねによる単振動が生じます。</p>"
     }
   ],
-  "numericalResult": "\\(\\gamma_R=45\\,\\mathrm{mN/m},\\ \\gamma_L=30\\,\\mathrm{mN/m},\\ x_*=1.0\\,\\mathrm{cm},\\ x_{\\max}=2.0\\,\\mathrm{cm},\\ \\Delta U_{\\mathrm{spring}}=1.2\\times10^{-4}\\,\\mathrm J,\\ T=0.63\\,\\mathrm s,\\ v_{\\max}=0.10\\,\\mathrm{m/s}\\)。",
+  "numericalResult": "\\(\\gamma_R=45\\,\\mathrm{mN/m}\\)、\\(\\gamma_L=30\\,\\mathrm{mN/m}\\)、\\(x_*=1.0\\,\\mathrm{cm}\\)、\\(x_{\\max}=2.0\\,\\mathrm{cm}\\)、\\(\\Delta U_{\\mathrm{spring}}=1.2\\times10^{-4}\\,\\mathrm J\\)、\\(T=0.63\\,\\mathrm s\\)、\\(v_{\\max}=0.10\\,\\mathrm{m/s}\\)。",
   "questionFormats": [
     "numerical",
     "graph",
