@@ -1,3 +1,4 @@
+import {mutualParams} from '../src/physics/mutual-induction.mjs';
 import {comptonState} from '../src/physics/compton-scattering.mjs';
 import {oilParams} from '../src/physics/oil-drop.mjs';
 import {iceParams} from '../src/physics/ice-calorimetry.mjs';
@@ -45,6 +46,7 @@ import {validate,formatStats} from '../src/schema.mjs';
 import {fromMeasurements} from '../src/physics/shm.mjs';
 const {problems,formulas}=loadContent();
 validate(problems,formulas);
+for(const p of problems)if(p.animation.kind==='mutual-induction')mutualParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='ice-calorimetry')iceParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='lc-partition')lcParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='banked-support')bankedParams(p.animation.params);

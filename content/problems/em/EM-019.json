@@ -1,0 +1,145 @@
+{
+  "id": "EM-019",
+  "title": "片方のコイルの電流を折れ線どおりに変えるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "電磁誘導",
+    "磁場",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-FARADAY-01",
+    "EM-SELF-01",
+    "EM-MUTUAL-01",
+    "EM-OHM-01"
+  ],
+  "prerequisites": [
+    "電磁誘導の法則",
+    "レンツの法則",
+    "オームの法則",
+    "直線の傾きと面積"
+  ],
+  "assumptions": [
+    "位置・形状は固定し、磁束は電流に比例する。二次側電圧計の入力抵抗は十分大きく二次電流はゼロとする。",
+    "折れ線の角で電圧の瞬間値は定義しない。配線の追加磁束、浮遊容量は無視する。"
+  ],
+  "problem": "<p>あるおじさんは二つのコイルを固定し、片方だけに電流を流した。一次の端子 A、B と二次の端子 C、D について A→B を一次電流 \\(I\\) の正方向とする。黒点は同じ巻方向の基準で、正の一次電流が A→B、C→D に対応する向きの正の鎖交磁束（各巻線を貫く磁束の和）を作る。</p><p>自己インダクタンスを \\(L\\)、相互インダクタンスを \\(M\\) とし、一次・二次の鎖交磁束は \\(\\Lambda_1=LI,\\ \\Lambda_2=MI\\)、\\(L,M>0\\) とする。一次コイル自身の抵抗は \\(R\\) である。端子電圧は \\(U_1=V_A-V_B,\\ U_2=V_C-V_D\\) とし、二次電圧計の表示 \\(S\\) には一定のずれ \\(d\\) があって \\(S=U_2+d\\) とする。</p><p>正の定数 \\(I_0,\\tau\\) を選び、時刻 \\(0\\)、\\(2\\tau\\)、\\(3\\tau\\)、\\(4\\tau\\)、\\(5\\tau\\) の電流をそれぞれ \\(0\\)、\\(2I_0\\)、\\(2I_0\\)、\\(-I_0\\)、\\(0\\) として各点間を直線で結んだ。\\(s_0=I_0/\\tau\\) とおく。</p><figure><svg viewBox=\"0 0 440 175\" role=\"img\" aria-label=\"電流の折れ線。0、2τ、3τ、4τ、5τで0、2I₀、2I₀、−I₀、0。\"><g fill=\"none\" stroke=\"#94a3b8\"><path d=\"M60 10V145M48 100H404\"/><path d=\"M60 40H188M188 40V145M252 40V145M316 130V145M380 100V145\" stroke-dasharray=\"4 4\"/></g><path d=\"M60 100L188 40H252L316 130L380 100\" stroke=\"#195f99\" stroke-width=\"3\" fill=\"none\"/><g fill=\"#263746\" font-size=\"13\" text-anchor=\"middle\"><text x=\"20\" y=\"15\">I</text><text x=\"35\" y=\"44\">2I₀</text><text x=\"35\" y=\"74\">I₀</text><text x=\"35\" y=\"104\">0</text><text x=\"35\" y=\"134\">−I₀</text><text x=\"60\" y=\"163\">0</text><text x=\"124\" y=\"163\">τ</text><text x=\"188\" y=\"163\">2τ</text><text x=\"252\" y=\"163\">3τ</text><text x=\"316\" y=\"163\">4τ</text><text x=\"380\" y=\"163\">5τ</text><text x=\"420\" y=\"104\">t</text></g></svg><figcaption>一次電流の時間変化。</figcaption></figure>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 200\" role=\"img\" aria-label=\"一次コイルは可変電流源、二次コイルは電圧計に接続。上端が同じ巻方向の基準。\"><g stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"><path d=\"M60 80V35H145V60q30 9 0 18q30 9 0 18q30 9 0 18q30 9 0 18q30 9 0 18V170H60V122\"/><rect x=\"26\" y=\"80\" width=\"68\" height=\"42\" rx=\"4\"/><path d=\"M275 60V35H373V80M275 60q-30 9 0 18q-30 9 0 18q-30 9 0 18q-30 9 0 18q-30 9 0 18V170H373V122\"/><circle cx=\"373\" cy=\"101\" r=\"21\"/><path d=\"M93 35H120m-8-5 8 5-8 5\" stroke=\"#195f99\"/><path d=\"M195 60V150M210 60V150\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/></g><g fill=\"#334155\"><circle cx=\"135\" cy=\"53\" r=\"3\"/><circle cx=\"285\" cy=\"53\" r=\"3\"/></g><g font-size=\"14\" fill=\"#263746\" text-anchor=\"middle\"><text x=\"60\" y=\"97\">可変</text><text x=\"60\" y=\"114\">電流源</text><text x=\"105\" y=\"25\">I</text><text x=\"145\" y=\"23\">A</text><text x=\"145\" y=\"190\">B</text><text x=\"275\" y=\"23\">C</text><text x=\"275\" y=\"190\">D</text><text x=\"373\" y=\"106\">V</text><text x=\"385\" y=\"71\">＋</text><text x=\"385\" y=\"140\">−</text></g></svg>",
+    "caption": "固定した二つのコイル。二次側は高入力抵抗の電圧計で測る。黒点は巻方向の基準。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "傾き \\(s=\\Delta I/\\Delta t\\) が一定の区間について、A→B、C→D を正とする誘導起電力 \\(\\mathcal E_1,\\mathcal E_2\\) と端子電圧 \\(U_1,U_2\\) を求めよ。起電力と誘導による端子電圧の符号の違いを説明せよ。"
+    },
+    {
+      "id": 2,
+      "html": "\\(\\mathcal E_1,U_2\\) の時間グラフを描け。\\(0\\) から \\(5\\tau\\) までの \\(U_2\\) の符号付き面積と \\(S\\) の平均値を求め、磁束の変化と対応させて説明せよ。"
+    },
+    {
+      "id": 3,
+      "html": "時刻 \\(t=\\tau\\) での \\(U_1,S\\) を \\(P_+,S_+\\)、\\(t=10\\tau/3\\) での値を \\(P_-,S_-\\) とする。この二組の値から \\(L,M,R,d\\) を表せ。"
+    },
+    {
+      "id": 4,
+      "html": "\\(I_0=0.400\\,\\mathrm A\\)、\\(\\tau=0.200\\,\\mathrm s\\) とし、測定値は \\(P_+=1.10\\,\\mathrm V\\)、\\(P_-=-0.100\\,\\mathrm V\\)、\\(S_+=0.140\\,\\mathrm V\\)、\\(S_-=-0.340\\,\\mathrm V\\) であったとする。四つの量を計算し、時刻 \\(2.5\\tau\\)、\\(4.5\\tau\\) の \\(U_1,S\\) を予測せよ。後者で電流が負でも真の二次端子電圧が正となる理由を述べよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>ファラデーの法則の負号は鎖交磁束の変化を妨げる向きを表す。したがって</p>\\[\\begin{aligned}\\mathcal E_1&=-\\frac{\\Delta\\Lambda_1}{\\Delta t}=-Ls,\\\\\\mathcal E_2&=-Ms.\\end{aligned}\\]<p>A→B に沿う電位の低下は抵抗による \\(RI\\) からその向きの起電力を引いたもの。二次側には電流が流れないので抵抗による低下はない。</p>\\[\\begin{aligned}U_1&=RI-\\mathcal E_1=RI+Ls,\\\\U_2&=-\\mathcal E_2=Ms.\\end{aligned}\\]<p>\\(s>0\\) なら起電力は負、誘導による端子電圧の成分は正となる。一次側全体の端子電圧の符号は抵抗分との和で決まる。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>折れ線の傾きは順に \\(s_0,0,-3s_0,s_0\\)。問1の結果を代入する。</p><figure><svg viewBox=\"0 0 440 240\" role=\"img\" aria-label=\"一次起電力は−1,0,3,−1、二次電圧は1,0,−3,1の階段グラフ。\"><g stroke=\"#94a3b8\" fill=\"none\"><path d=\"M65 8V111M65 80H402M65 120V218M65 155H402\"/><path d=\"M193 8V218M257 8V218M321 8V218M385 8V218\" stroke-dasharray=\"4 5\"/></g><path d=\"M65 98H193M193 80H257M257 26H321M321 98H385\" stroke=\"#195f99\" stroke-width=\"3\" fill=\"none\"/><path d=\"M65 137H193M193 155H257M257 209H321M321 137H385\" stroke=\"#a64b21\" stroke-width=\"3\" fill=\"none\"/><g font-size=\"12\" fill=\"#263746\" text-anchor=\"end\"><text x=\"59\" y=\"13\">ℰ₁</text><text x=\"59\" y=\"30\">3Ls₀</text><text x=\"59\" y=\"84\">0</text><text x=\"59\" y=\"102\">−Ls₀</text><text x=\"59\" y=\"124\">U₂</text><text x=\"59\" y=\"141\">Ms₀</text><text x=\"59\" y=\"159\">0</text><text x=\"59\" y=\"213\">−3Ms₀</text></g><g font-size=\"12\" fill=\"#263746\" text-anchor=\"middle\"><text x=\"65\" y=\"233\">0</text><text x=\"193\" y=\"233\">2τ</text><text x=\"257\" y=\"233\">3τ</text><text x=\"321\" y=\"233\">4τ</text><text x=\"385\" y=\"233\">5τ</text><text x=\"420\" y=\"233\">t</text></g></svg><figcaption>誘導起電力と二次端子電圧。境界の破線は区間の区切りで、電圧の実際の経路ではない。</figcaption></figure><p>符号付き面積は長方形の面積を加えて</p>\\[A_2=2\\tau Ms_0-3\\tau Ms_0+\\tau Ms_0=0.\\]<p>これは鎖交磁束の始終差 \\(M(I_{\\rm end}-I_{\\rm start})=0\\) と一致する。表示には常に \\(d\\) が加わるから表示の面積は \\(5\\tau d\\)、平均値は \\(d\\)。電流が大きくても一定なら誘導はない。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>最初の時刻は \\(I=I_0,s=s_0\\)。後者は下降区間で</p>\\[\\begin{aligned}I&=2I_0-3s_0(10\\tau/3-3\\tau)\\\\&=I_0,\\\\s&=-3s_0.\\end{aligned}\\]<p>同じ電流なので抵抗の電圧は同じになる。</p>\\[\\begin{aligned}P_+&=RI_0+Ls_0,\\\\P_-&=RI_0-3Ls_0,\\\\S_+&=Ms_0+d,\\\\S_-&=-3Ms_0+d.\\end{aligned}\\]<p>各組を引けば一定成分が消え、最初の値の3倍と後者の和をとれば誘導成分が消える。</p>\\[\\begin{aligned}L&=\\frac{P_+-P_-}{4s_0},\\\\M&=\\frac{S_+-S_-}{4s_0},\\\\R&=\\frac{3P_++P_-}{4I_0},\\\\d&=\\frac{3S_++S_-}{4}.\\end{aligned}\\]<p>異なる電流で一次端子電圧を引くと、抵抗の電圧差が混入するので注意する。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(s_0=0.400/0.200=2.00\\,\\mathrm{A/s}\\) なので</p>\\[\\begin{aligned}L&=(1.10+0.100)/8.00=0.150\\,\\mathrm H,\\\\M&=(0.140+0.340)/8.00=0.0600\\,\\mathrm H,\\\\R&=(3.30-0.100)/1.60=2.00\\,\\Omega,\\\\d&=(0.420-0.340)/4=0.0200\\,\\mathrm V.\\end{aligned}\\]<p>\\(2.5\\tau\\) では \\(I=0.800\\,\\mathrm A\\)、\\(s=0\\) なので \\(U_1=1.60\\,\\mathrm V\\)、\\(S=0.0200\\,\\mathrm V\\)。\\(4.5\\tau\\) では \\(I=-0.200\\,\\mathrm A\\)、\\(s=2.00\\,\\mathrm{A/s}\\) で</p>\\[\\begin{aligned}U_1&=2.00(-0.200)+0.150(2.00)\\\\&=-0.100\\,\\mathrm V,\\end{aligned}\\]\\[S=0.0600(2.00)+0.0200=0.140\\,\\mathrm V.\\]<p>真の二次電圧は \\(0.120\\,\\mathrm V\\)。負の電流がゼロへ近づくので変化率は正であり、電流そのものの符号では決まらない。検算として下降測定点では \\(I=0.400\\,\\mathrm A\\)、\\(s=-6.00\\,\\mathrm{A/s}\\) から \\(U_1=-0.100\\,\\mathrm V\\)、\\(S=-0.340\\,\\mathrm V\\) が再現される。</p>"
+    }
+  ],
+  "numericalResult": "\\(L=0.150\\,\\mathrm H\\)、\\(M=0.0600\\,\\mathrm H\\)、\\(R=2.00\\,\\Omega\\)、\\(d=0.0200\\,\\mathrm V\\)。一定区間の \\(U_1,S\\) は \\(1.60\\,\\mathrm V\\)、\\(0.0200\\,\\mathrm V\\)、最終区間中点では \\(-0.100\\,\\mathrm V\\)、\\(0.140\\,\\mathrm V\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      2
+    ],
+    "qualitative": [
+      1,
+      2,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "mutual-induction",
+    "afterQuestion": 4,
+    "params": {
+      "I0": 0.4,
+      "tau": 0.2,
+      "L": 0.15,
+      "M": 0.06,
+      "R": 2,
+      "d": 0.02
+    },
+    "caption": "電流、起電力、二次電圧の同期表示。角では右側、終点では左側の値。",
+    "learningGoal": "電流の値と傾きを区別し、誘導電圧の符号と計器のずれを確認する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは同じ電流でも増減の仕方によって電圧が変わるため、折れ線の傾きを変えて巻線の性質を測ろうとした。変圧器や誘導式センサーでも、一方の電流が作る磁束の変化は他方の巻線へ伝わる。実際には漏れ磁束、鉄心の飽和、電源電圧の上限があり、折れ線の角も丸くなる。</p>"
+  },
+  "lecture": {
+    "title": "発展：巻数と相互インダクタンス",
+    "html": "<p>理想的な長いソレノイドの長さ \\(\\ell\\)、断面積 \\(A\\)、透磁率 \\(\\mu\\)、一次巻数 \\(N_1\\)、二次巻数 \\(N_2\\) とする。アンペールの法則で長いコイルの内部に沿う長さ \\(l'\\) の経路を選ぶと、内部の磁場を一様、外部の磁場を無視できるとして \\(H l'=(N_1/\\ell)l'I\\) となる。したがって内部磁束密度は \\(B=\\mu N_1I/\\ell\\)。すべての巻線が同じ磁束 \\(BA\\) を貫く理想化では \\(\\Lambda_1=N_1BA,\\Lambda_2=N_2BA\\) なので</p>\\[\\begin{aligned}L_1&=\\frac{\\mu N_1^2A}{\\ell},\\\\M&=\\frac{\\mu N_1N_2A}{\\ell}.\\end{aligned}\\]<p>この模型では \\(M/L_1=N_2/N_1\\)。本問の \\(M/L=0.400\\) なら、全磁束を共有する理想模型に限り巻数比は \\(2/5\\) と推定される。漏れ磁束がある場合は巻数比だけで決まらない。二次電流が無視できない場合も、両電流が作る磁束を加えなければならない。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2, 14.1 Mutual Inductance",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/14-1-mutual-inductance",
+      "scope": "一般式と理想ソレノイド。2026-12-30確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 14.2 Self-Inductance",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/14-2-self-inductance-and-inductors",
+      "scope": "自己誘導。2026-12-30確認。"
+    },
+    {
+      "title": "Georgia State University HyperPhysics, Mutual Inductance",
+      "url": "https://hyperphysics.phy-astr.gsu.edu/hbase/magnetic/indmut.html",
+      "scope": "相互誘導の一般関係の独立照合。2026-12-30確認。"
+    },
+    {
+      "title": "Try IT 高校物理 自己誘導（練習編）",
+      "url": "https://www.try-it.jp/chapters-8559/sections-8729/lessons-8730/practice-3/",
+      "scope": "公開演習の区間別の傾きと端子電圧の符号を2026-12-30確認。図・条件・設問は転載せず。"
+    },
+    {
+      "title": "Try IT 高校物理 相互誘導（練習編）",
+      "url": "https://www.try-it.jp/chapters-8559/sections-8729/lessons-8734/practice-2/",
+      "scope": "公開演習の巻方向、自己・相互誘導の公式導出を2026-12-30確認。独自の逆問題と区別。"
+    }
+  ],
+  "rightsReview": "一般法則のみ参照し波形、逆問題、数値、図、文章を独自作成。既存問題の転載・翻案なし。",
+  "verification": "高校範囲の傾き・面積・連立式による自己試解、符号と再代入の検算。別エージェント・人間の独立試解は未実施。"
+}
