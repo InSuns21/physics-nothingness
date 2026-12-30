@@ -144,6 +144,7 @@ if(scope?.problems?.includes('ATM-006')&&oilTarget&&!problemTargets.includes(oil
 const photonArrivalTarget=problems.find(p=>p.id==='ATM-012');
 if(scope?.problems?.includes('ATM-012')&&photonArrivalTarget&&!problemTargets.includes(photonArrivalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(photonArrivalTarget);}
 const dualTarget=problems.find(p=>p.id==='WAV-005');
+const receiverTarget=problems.find(p=>p.id==='MIX-002');
 if(scope?.problems?.includes('WAV-005')&&dualTarget&&!problemTargets.includes(dualTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(dualTarget);}
 const ratioTarget=problems.find(p=>p.id==='ATM-005');
 if(scope?.problems?.includes('ATM-005')&&ratioTarget&&!problemTargets.includes(ratioTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(ratioTarget);}
@@ -193,6 +194,9 @@ const waterWaveTarget=problems.find(p=>p.id==='WAV-008');
 if(scope?.problems?.includes('WAV-008')&&waterWaveTarget&&!problemTargets.includes(waterWaveTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(waterWaveTarget);}
 const calorimetryTarget=problems.find(p=>p.id==='MIX-001');
 if(scope?.problems?.includes('MIX-001')&&calorimetryTarget&&!problemTargets.includes(calorimetryTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(calorimetryTarget);}
+if(scope?.problems?.includes('MIX-002')&&receiverTarget&&!problemTargets.includes(receiverTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(receiverTarget);}
+const floatingTarget=problems.find(p=>p.id==='EM-021');
+if(scope?.problems?.includes('EM-021')&&floatingTarget&&!problemTargets.includes(floatingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(floatingTarget);}
 const slabTarget=problems.find(p=>p.id==='EM-022');
 if(scope?.problems?.includes('EM-022')&&slabTarget&&!problemTargets.includes(slabTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slabTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
@@ -271,6 +275,25 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='MIX-002'){
+      const player=page.locator('[data-animation-kind="oscillating-receiver"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('N = 0.000');
+        await slider.fill('0.5');await expect(out).toContainText('f = 996.858 Hz');
+        await slider.fill('1');await expect(out).toContainText('N = 998.000');
+        await slider.fill('1.5');await expect(out).toContainText('f = 1003.142 Hz');
+        await slider.fill('2');await expect(out).toContainText('N = 2000.000');
+        await expect(player.locator('[data-receiver-graphic] svg')).toBeVisible();
+        await expect(player.locator('[data-receiver-graph] svg')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+        await player.screenshot({path:info.outputPath('mix002-'+width+'.png')});
+      }
+      await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+      await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);
+      await play.click();await expect(play).toHaveText('再生');
+      await page.emulateMedia({media:'print'});await expect(play).toBeHidden();await expect(player.locator('[data-receiver-graphic] svg')).toBeVisible();await expect(player.locator('[data-receiver-graph] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='WAV-005'){
       const player=page.locator('[data-animation-kind="dual-source-pressure"]'),out=player.locator('[data-state]'),x=player.locator('[data-dual-position]'),lag=player.locator('[data-dual-lag]'),phase=player.locator('[data-time]'),play=player.locator('[data-play]');
       for(const width of [1280,768,390]){
@@ -1189,6 +1212,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await plate.setChecked(true);await expect(out).toContainText('位相の周期数 = 25.00');await color.selectOption('B');await expect(out).toContainText('位相の周期数 = 30.00');
         await player.screenshot({path:info.outputPath('mirror-'+width+'.png')});await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
         await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});
+      }
+    }
+    if(p.id==='EM-021'){
+      const player=page.locator('[data-animation-kind="floating-plate"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),mode=player.locator('[data-floating-mode]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await mode.selectOption('voltage');await slider.fill('0');await expect(out).toContainText('B左面 -120.0 pC');
+        await slider.fill('10');await expect(out).toContainText('B左面 0.0 pC');
+        await slider.fill('14');await expect(out).toContainText('B左面 48.0 pC');
+        await mode.selectOption('charge');await slider.fill('4');await expect(out).toContainText('A 16.0 V');await expect(out).toContainText('B 10.0 V');await expect(out).toContainText('900.0 pJ');
+        await player.screenshot({path:info.outputPath('floating-plate-'+width+'.png')});
       }
     }
     if(p.id==='EM-020'){

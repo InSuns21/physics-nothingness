@@ -1,6 +1,9 @@
 # MIX — 横断演習
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-135708-mix-final
+着手: 2026-12-30T13:57:08+09:00
+成果物: docs/audits/MIX.md（正式2題の網羅性・難度・参照整合性監査）
 
 依存: FORM-MEC、FORM-THM、FORM-WAV、FORM-EM、FORM-ATM、Q-MIX-001、Q-MIX-002
 
