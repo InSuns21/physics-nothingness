@@ -1,6 +1,9 @@
 # WAV — 波動演習
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-0927-wav
+着手: 2026-12-30T09:52:20+09:00
+成果物: docs/audits/WAV.md, 波動分野の子計画・plan/tasks.json
 
 依存: FORM-WAV
 
