@@ -1,6 +1,8 @@
 # Q-MEC-110 — 二枚の壁で小球を順に跳ね返すおばさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261230-172737-mec110
+着手: 2026-12-30T17:45:40+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-110.json, docs/audits/Q-MEC-110.md, tests/q-mec-110.test.mjs（必要な固有検査）
