@@ -244,6 +244,10 @@ const treeTarget=problems.find(p=>p.id==='EM-027');
 if(scope?.problems?.includes('EM-027')&&treeTarget&&!problemTargets.includes(treeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(treeTarget);}
 const inclineTarget=problems.find(p=>p.id==='SHM-101');
 if(scope?.problems?.includes('SHM-101')&&inclineTarget&&!problemTargets.includes(inclineTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(inclineTarget);}
+const helixTarget=problems.find(p=>p.id==='EM-028');
+if(scope?.problems?.includes('EM-028')&&helixTarget&&!problemTargets.includes(helixTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(helixTarget);}
+const projectileInclineTarget=problems.find(p=>p.id==='MEC-104');
+if(scope?.problems?.includes('MEC-104')&&projectileInclineTarget&&!problemTargets.includes(projectileInclineTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(projectileInclineTarget);}
 const accelPendTarget=problems.find(p=>p.id==='SHM-102');
 if(scope?.problems?.includes('SHM-102')&&accelPendTarget&&!problemTargets.includes(accelPendTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(accelPendTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
@@ -882,6 +886,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await expect(out).toContainText('15.0 Hz');await expect(player.locator('[data-mode-ring]')).toBeVisible();
         await slider.fill('0.25');await expect(out).toContainText('y/a = 0.000');
         await player.locator('[data-string-boundary]').selectOption('fixed');await expect(out).toContainText('20.0 Hz');await expect(player.locator('[data-mode-ring]')).toHaveCount(0);
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-028'){
+      const player=page.locator('[data-animation-kind="helical-particle"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-helix-field]').selectOption('1');await player.locator('[data-helix-sign]').selectOption('1');await player.locator('[data-reset]').click();
+        await slider.fill('0.5');await expect(out).toContainText('d = 10.00 cm');
+        await player.locator('[data-helix-field]').selectOption('2');await expect(out).toContainText('d = 0.00 cm');
+        await slider.fill('0.25');await expect(out).toContainText('d = 5.00 cm');
+        const spot=player.locator('[data-helix-spot]'),y=await spot.getAttribute('cy');
+        await player.locator('[data-helix-sign]').selectOption('-1');await expect(out).toContainText('d = 5.00 cm');await expect(spot).not.toHaveAttribute('cy',y);
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
     }
@@ -1722,6 +1739,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.scrollIntoViewIfNeeded();await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(100);await play.click();
       }
       await slider.fill('280');await order.selectOption('14');await expect(out).toContainText('前方最大次数 = 14');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('14 次');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('diffraction-print.png')});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-104'){
+      const player=page.locator('[data-animation-kind="inclined-projectile"]'),angle=player.locator('[data-incline-angle]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await angle.fill('45');await slider.fill('1');await expect(out).toContainText('斜面方向距離=4.88 m');await expect(out).toContainText('飛行時間=0.60 s');
+        await angle.fill('75');await slider.fill('1');await expect(out).toContainText('斜面方向距離=4.88 m');await expect(out).toContainText('飛行時間=1.63 s');
+        await angle.fill('60');await slider.fill('1');await expect(out).toContainText('斜面方向距離=6.67 m');await expect(out).toContainText('接触なし');
+        await player.screenshot({path:info.outputPath('mec-104-'+width+'.png')});await player.locator('[data-reset]').click();await slider.press('ArrowRight');expect(Number(await slider.inputValue())).toBeGreaterThan(0);await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('[data-incline-device] svg')).toBeVisible();await expect(player.locator('[data-incline-graph] svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-026'){
       const player=page.locator('[data-animation-kind="field-cycle-impulse"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
