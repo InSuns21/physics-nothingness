@@ -2,7 +2,7 @@
 
 状態: 作業中
 担当: chatgpt-thm013-20261230T131319JST
-着手: 2026-12-30 13:13:19 JST
+着手: 2026-12-30T13:13:19+09:00
 
 依存: FORM-THM, FORM-MEC
 成果物: content/problems/thm/THM-013.json、docs/audits/Q-THM-013.md、対応アニメーション・検査
