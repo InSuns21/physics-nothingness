@@ -1,3 +1,4 @@
+import {stringsParams} from '../src/physics/two-string-circle.mjs';
 import {loadingParams} from '../src/physics/mass-loading.mjs';
 import {hemisphereParams} from '../src/physics/hemisphere-release.mjs';
 import {accelPendParams} from '../src/physics/accelerating-pendulum.mjs';
@@ -70,6 +71,7 @@ import {validate,formatStats} from '../src/schema.mjs';
 import {fromMeasurements} from '../src/physics/shm.mjs';
 const {problems,formulas}=loadContent();
 validate(problems,formulas);
+for(const p of problems)if(p.animation.kind==='two-string-circle')stringsParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='mass-loading')loadingParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='hemisphere-release')hemisphereParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='incline-scale')inclineScaleParams(p.animation.params);

@@ -1,0 +1,125 @@
+{
+  "id": "MEC-108",
+  "title": "二本の糸で小球をつないで回すおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "円運動",
+    "運動方程式",
+    "拘束条件",
+    "場合分け",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-CIRCULAR-01"
+  ],
+  "prerequisites": [
+    "三平方の定理",
+    "力の成分分解",
+    "水平円運動"
+  ],
+  "assumptions": [
+    "糸は軽く伸びず、引く力のみを伝える。小球は質点とし、空気抵抗を無視する。",
+    "取付点は固定。異なる角速度の試行はそれぞれ独立に定常状態を準備し、角速度変更中の過渡運動は扱わない。"
+  ],
+  "problem": "<p>あるおばさんは鉛直軸上の上下の取付点U、Dに、それぞれ長さ \\(L\\) の軽い糸の一端を固定し、他端を同じ質量 \\(m\\) の小球につないだ。二点の間隔を \\(2h\\)（\\(0\\lt h\\lt L\\)）、中点をOとする。Oを高さ \\(z=0\\) とし、鉛直上向きを正とする。重力加速度の大きさを \\(g\\) とする。</p><p>おばさんは小球が鉛直軸を中心とする半径 \\(r\\gt0\\) の水平な等速円運動をする状態を準備し、その角速度を \\(\\omega\\gt0\\) として記録する。試行ごとに角速度は異なるが、各試行中は一定である。糸は伸びず、たるんでいる糸は小球に力を及ぼさない。糸と軸の接触は考えない。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 390 226\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"鉛直軸上の上下二点から等長の糸で小球を結び水平円運動させる\"><path d=\"M110 15V208\" stroke=\"#64748b\" stroke-width=\"2\"/><ellipse cx=\"110\" cy=\"110\" rx=\"122\" ry=\"27\" transform=\"translate(20 0)\" fill=\"none\" stroke=\"#9aabb8\" stroke-dasharray=\"4 4\"/><path d=\"M110 40L250 110L110 180M110 110H250\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M75 40V110M75 110V180M70 40H80M70 110H80M70 180H80\" stroke=\"#64748b\" fill=\"none\"/><circle cx=\"110\" cy=\"40\" r=\"4\" fill=\"#344454\"/><circle cx=\"110\" cy=\"180\" r=\"4\" fill=\"#344454\"/><circle cx=\"250\" cy=\"110\" r=\"7\" fill=\"#a4521c\"/><g fill=\"#263746\" font-size=\"14\"><text x=\"118\" y=\"32\">U</text><text x=\"118\" y=\"199\">D</text><text x=\"93\" y=\"105\">O</text><text x=\"60\" y=\"78\">h</text><text x=\"60\" y=\"148\">h</text><text x=\"179\" y=\"62\">L</text><text x=\"180\" y=\"166\">L</text><text x=\"176\" y=\"104\">r</text><text x=\"261\" y=\"101\">m</text><text x=\"270\" y=\"151\">水平円軌道</text><text x=\"125\" y=\"18\">鉛直軸</text></g></svg>",
+    "caption": "図1　両方の糸が張る場合の装置。鉛直軸に対して水平に回る。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "二本の糸がともに張っている試行で、小球の高さ \\(z\\) と円運動の半径 \\(r\\) を求めよ。上側・下側の糸の張力 \\(T_U,T_D\\) を \\(m,L,h,g,\\omega\\) で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "二本の糸がともに張力を持つ条件を求めよ。境界での \\(\\omega^2,T_U,T_D\\) を求め、角速度をさらに小さくした試行で同じ高さの円運動を仮定できない理由を説明せよ。"
+    },
+    {
+      "id": 3,
+      "html": "上側の糸だけが張り、下側の糸が張力を持たない、半径が正の定常円運動を考える。高さ \\(z\\)、半径 \\(r\\)、\\(T_U\\) を求めよ。下側の取付点Dから小球までの直線距離が \\(L\\) 以下である条件と合わせて、この状態が成立する \\(\\omega^2\\) の範囲を求めよ。境界を含めて、横軸を \\(\\omega^2\\)、縦軸を張力とする二本の糸のグラフの概形を描け。"
+    },
+    {
+      "id": 4,
+      "html": "\\(m=0.20\\,\\mathrm{kg}\\)、\\(L=0.50\\,\\mathrm m\\)、\\(h=0.25\\,\\mathrm m\\)、\\(g=10\\,\\mathrm{m/s^2}\\) とする。角速度 \\(\\omega=8.0\\,\\mathrm{rad/s}\\) と \\(5.0\\,\\mathrm{rad/s}\\) の二試行で、高さ、半径、各糸の張力を求めよ。さらに下側の糸の張力がちょうど0になる境界の角速度を求めよ。有効数字2桁とする。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>上下の取付点からの距離が等しく \\(L\\) なので、\\(r^2+(h-z)^2=L^2,\\ r^2+(h+z)^2=L^2\\) です。差を取ると \\(4hz=0\\) より \\(z=0\\)、</p>\\[r=\\sqrt{L^2-h^2}.\\]<figure><svg viewBox=\"0 0 380 200\" role=\"img\" aria-label=\"小球に作用する上糸張力は左上、下糸張力は左下、重力は鉛直下向き\"><circle cx=\"220\" cy=\"95\" r=\"8\" fill=\"#a4521c\"/><path d=\"M220 95L105 30l12 0m-12 0 6 10M220 95L105 160l6-10m-6 10 12 0M220 95V182l-5-8m5 8 5-8\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M210 95H55l8-5m-8 5 8 5\" stroke=\"#64748b\" fill=\"none\" stroke-dasharray=\"4 4\"/><g font-size=\"14\" fill=\"#263746\"><text x=\"118\" y=\"24\">T_U</text><text x=\"118\" y=\"177\">T_D</text><text x=\"230\" y=\"181\">mg</text><text x=\"58\" y=\"86\">中心向き正</text></g></svg><figcaption>図2　両糸が張るときの自由物体図。向心方向は水平左向きです。</figcaption></figure><p>各糸の張力の水平成分は張力に \\(r/L\\) を掛け、鉛直成分の大きさは \\(h/L\\) を掛けます。水平中心向きを正に取ると、</p>\\[\\frac rL(T_U+T_D)=m\\omega^2r,\\quad \\frac hL(T_U-T_D)=mg.\\]<p>半径は正なので第1式を \\(r\\) で割り、二式を加減すると、</p>\\[T_U=\\frac{mL}{2}\\left(\\omega^2+\\frac gh\\right),\\quad T_D=\\frac{mL}{2}\\left(\\omega^2-\\frac gh\\right).\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>上側の張力は常に正です。下側の張力も正であるためには \\(\\omega^2\\gt g/h\\) が必要です。境界では</p>\\[\\omega_c^2=g/h,\\quad T_U=mgL/h,\\quad T_D=0.\\]<p>糸は引く力を伝えても押す力は伝えません。これより小さい角速度を問1の式に入れると \\(T_D\\lt0\\) となり、糸に押す力を要求することになります。したがって同じ高さ \\(z=0\\) に固定された二糸の円運動は成立しません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>上側の糸だけで支える場合、上側取付点から小球への鉛直距離は \\(h-z\\) です。鉛直方向のつり合いと水平向心方向の運動方程式は</p>\\[\\frac{h-z}{L}T_U=mg,\\qquad \\frac rL T_U=m\\omega^2r.\\]<p>\\(r\\gt0\\) より \\(T_U=mL\\omega^2\\) です。したがって</p>\\[z=h-\\frac{g}{\\omega^2},\\quad r=\\sqrt{L^2-\\left(\\frac{g}{\\omega^2}\\right)^2}.\\]<p>半径が正であるために \\(\\omega^2\\gt g/L\\) が必要です。Dからの距離を \\(d\\) とすると、上側の距離が \\(L\\) なので</p>\\[d^2=r^2+(z+h)^2=L^2+4hz.\\]<p>糸は伸びないため \\(d\\le L\\)、すなわち \\(z\\le0\\) が必要です。これを高さの式に代入すると \\(\\omega^2\\le g/h\\) です。従って</p>\\[g/L\\lt\\omega^2\\le g/h,\\qquad T_D=0.\\]<p>下限で半径は0、上限で下糸は直線状だが張力は0です。これより小さい角速度では半径が正の円運動はありません。静止して真下に垂れた状態なら上糸張力は \\(mg\\) です。これは角速度を指定した円運動とは別です。</p><table><thead><tr><th>横軸 \\(\\omega^2\\)</th><th>上側張力</th><th>下側張力</th></tr></thead><tbody><tr><td>\\(g/L\\)（半径0の極限）</td><td>\\(mg\\)</td><td>0</td></tr><tr><td>\\(g/h\\)</td><td>\\(mgL/h\\)</td><td>0</td></tr><tr><td>\\(g/h\\) より大</td><td>傾き \\(mL/2\\)</td><td>傾き \\(mL/2\\)</td></tr></tbody></table><p>上側張力は \\(g/L\\) から \\(g/h\\) まで傾き \\(mL\\) の直線、それ以降は傾きが半分になります。下側張力は境界まで0で、そこから増加します。両糸の張力は境界で連続です。下限未満には正の半径の円運動の曲線を描きません。動作図のグラフでは静止状態を補助的に破線で示します。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>二本の糸の境界は \\(\\omega_c^2=g/h=40\\,\\mathrm{s^{-2}}\\)、上糸だけの下限は \\(g/L=20\\,\\mathrm{s^{-2}}\\) です。</p><p>8.0 rad/s では \\(\\omega^2=64\\,\\mathrm{s^{-2}}\\) なので両糸が張ります。</p>\\[z=0,\\quad r=\\sqrt{0.50^2-0.25^2}\\simeq0.43\\,\\mathrm m.\\]\\[T_U=0.05(64+40)=5.2\\,\\mathrm N,\\quad T_D=0.05(64-40)=1.2\\,\\mathrm N.\\]<p>5.0 rad/s では \\(\\omega^2=25\\,\\mathrm{s^{-2}}\\) なので上糸だけが張ります。</p>\\[z=0.25-\\frac{10}{25}=-0.15\\,\\mathrm m,\\quad r=\\sqrt{0.50^2-0.40^2}=0.30\\,\\mathrm m.\\]\\[T_U=0.20\\times0.50\\times25=2.5\\,\\mathrm N,\\quad T_D=0.\\]<p>このとき下糸の両端間距離は \\(\\sqrt{0.50^2+4(0.25)(-0.15)}=\\sqrt{0.10}\\,\\mathrm m\\lt L\\) で、確かにたるんでいます。境界の角速度は \\(\\sqrt{40}\\simeq6.3\\,\\mathrm{rad/s}\\) です。</p>"
+    }
+  ],
+  "numericalResult": "8.0 rad/s：\\(z=0,r=0.43\\,\\mathrm m,T_U=5.2\\,\\mathrm N,T_D=1.2\\,\\mathrm N\\)。5.0 rad/s：\\(z=-0.15\\,\\mathrm m,r=0.30\\,\\mathrm m,T_U=2.5\\,\\mathrm N,T_D=0\\)。境界 \\(6.3\\,\\mathrm{rad/s}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      2
+    ]
+  },
+  "animation": {
+    "kind": "two-string-circle",
+    "afterQuestion": 3,
+    "params": {
+      "m": 0.2,
+      "L": 0.5,
+      "h": 0.25,
+      "g": 10,
+      "lambda": 3.2,
+      "duration": 5
+    },
+    "caption": "図3　問4の装置。各角速度で独立に準備した定常状態の側面と上面、張力を比較する。たるんだ糸の形は模式。破線は円運動がない場合の静止状態。",
+    "learningGoal": "下側張力が0になる境界、上側だけが張る範囲、二本の張力の連続性を比較する。"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>張力だけを伝えるロープやワイヤで物体を支持するときは、計算上の負の張力が現れたら、拘束条件自体を見直す必要があります。荷役やワイヤ支持の構造では、荷重や運動状態によってたるむ線を考慮します。本問はその理想化された例です。</p><p>おばさんは糸の張力を二つ測り、小球を止めました。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：張力の片側拘束",
+    "html": "<p>伸びない糸の取付点との距離 \\(d\\) には \\(d\\le L\\) の条件があります。張力 \\(T\\) は非負で、たるんでいるときはゼロです。</p>\\[L-d\\ge0,\\quad T\\ge0,\\quad T(L-d)=0.\\]<p>このような条件は相補性条件と呼ばれます。二本の糸が張る場合は二本の距離が固定され、片方がたるむと幾何拘束が一つ減ります。式だけを同じ形で延長して負の張力を許すことはできません。本問では定常運動のみを比較し、糸が張る瞬間の力積や過渡振動は別問題です。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 1 §4.4 Uniform and Nonuniform Circular Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion",
+      "scope": "2026-12-30本文確認。水平向心加速度の標準法則。原文・図・例題不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §6.3 Centripetal Force",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/6-3-centripetal-force",
+      "scope": "2026-12-30本文確認。張力・合力と慣性系の記述。原文・図・例題不使用。"
+    }
+  ],
+  "rightsReview": "独立作問。標準法則のみ参照。二糸・一糸の幾何条件、境界、数値、独自図と設問を新規制作。特定大学の過去問の改題ではない。",
+  "verification": "高校範囲の自己試解、各領域の力のつり合い・幾何・境界・数値・張力の非負性を照合。固有テストと差分ブラウザCIで確認。別担当の試解と手動目視は未実施。docs/audits/Q-MEC-108.md参照。"
+}
