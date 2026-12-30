@@ -1,6 +1,9 @@
 # THM — 熱演習
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-125745-thm-audit
+着手: 2026-12-30T12:57:45+09:00
+成果物: docs/audits/THM.md、必要に応じ不足子計画と台帳
 
 依存: 台帳 plan/tasks.json（FORM-THM、Q-THM-001〜012）
 
