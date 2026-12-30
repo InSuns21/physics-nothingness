@@ -167,7 +167,9 @@
     "derivation": "点電荷による力に逆らって無限遠から電荷を運ぶときの仕事が位置エネルギーになります。電荷で割ると電位が得られます。",
     "example": "\\(Q=+2.0\\,\\mu\\mathrm C\\)、\\(r=0.30\\,\\mathrm m\\) では\n\\[\\begin{gathered}V=9.0\\times10^9\\frac{2.0\\times10^{-6}}{0.30}\\\\ V=6.0\\times10^4\\,\\mathrm V\\end{gathered}\\]\n\\(q=-1.0\\,\\mu\\mathrm C\\) の位置エネルギーは \\(-0.060\\,\\mathrm J\\) です。",
     "misuse": "電位の符号と電場の向きを混同しません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-014"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -287,7 +289,8 @@
     "relatedProblemIds": [
       "EM-001",
       "EM-002",
-      "EM-009"
+      "EM-009",
+      "ATM-014"
     ],
     "cards": [
       {
@@ -458,7 +461,8 @@
       "EM-001",
       "EM-002",
       "EM-009",
-      "EM-010"
+      "EM-010",
+      "ATM-014"
     ],
     "cards": [
       {

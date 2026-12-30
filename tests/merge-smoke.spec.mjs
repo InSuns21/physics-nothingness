@@ -153,6 +153,8 @@ const mixtureTarget=problems.find(p=>p.id==='THM-006');
 if(scope?.problems?.includes('THM-006')&&mixtureTarget&&!problemTargets.includes(mixtureTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mixtureTarget);}
 const gasSpringTarget=problems.find(p=>p.id==='THM-008');
 if(scope?.problems?.includes('THM-008')&&gasSpringTarget&&!problemTargets.includes(gasSpringTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(gasSpringTarget);}
+const photoChargeTarget=problems.find(p=>p.id==='ATM-014');
+if(scope?.problems?.includes('ATM-014')&&photoChargeTarget&&!problemTargets.includes(photoChargeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(photoChargeTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -337,6 +339,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         expect(gap).toBeLessThan(80);
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='ATM-014'){
+      const player=page.locator('[data-animation-kind="photo-charge"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:800});await player.scrollIntoViewIfNeeded();
+        await slider.fill('4');await expect(out).toContainText('強：200 pC、1.00 V、飽和');await expect(out).toContainText('弱：160 pC、0.80 V、未飽和');
+        await slider.fill('6');await expect(out).toContainText('弱：200 pC、1.00 V、飽和');
+        await player.locator('[data-reset]').click();await expect(out).toContainText('照射 0 回');
+        await play.click();await expect(play).toHaveText('停止');await expect(out).toContainText('照射 1 回');
+        await play.click();await expect(play).toHaveText('再生');
+        await player.screenshot({path:info.outputPath('photo-charge-'+width+'.png')});
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='THM-008'){
       const player=page.locator('[data-animation-kind="gas-spring"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');
