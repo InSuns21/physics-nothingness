@@ -667,7 +667,8 @@
       "EM-007",
       "EM-008",
       "EM-013",
-      "EM-016"
+      "EM-016",
+      "EM-019"
     ],
     "cards": [
       {
@@ -1275,7 +1276,8 @@
       "EM-004",
       "EM-006",
       "EM-011",
-      "EM-005"
+      "EM-005",
+      "EM-019"
     ],
     "cards": [
       {
@@ -1396,7 +1398,9 @@
     "derivation": "コイルを貫く磁束と電流が比例し、その比例関係を巻数も含めて \\(L\\) で表します。ファラデーの法則に代入します。",
     "example": "\\(L=0.30\\,\\mathrm H\\) のコイルの電流が \\(0.10\\,\\mathrm s\\) で \\(2.0\\,\\mathrm A\\) 増えると\n\\[\\mathcal E=-0.30\\frac{2.0}{0.10}=-6.0\\,\\mathrm V\\]",
     "misuse": "電流が一定なら自己誘導起電力は0です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-019"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1503,7 +1507,9 @@
     "derivation": "二次コイルを貫く磁束の巻数を含む変化が一次電流の変化に比例します。その比例係数を \\(M\\) としてファラデーの法則を適用します。",
     "example": "\\(M=0.20\\,\\mathrm H\\) で一次電流が \\(0.050\\,\\mathrm s\\) に \\(1.5\\,\\mathrm A\\) 増加すれば\n\\[\\mathcal E_2=-0.20\\frac{1.5}{0.050}=-6.0\\,\\mathrm V\\]",
     "misuse": "二次コイルの巻き方向を変えると符号規約が変わります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-019"
+    ],
     "cards": [
       {
         "type": "equation",
