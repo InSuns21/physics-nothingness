@@ -3,7 +3,7 @@
 状態: 完了（マージで確定）
 担当: agent-221606-mec117
 着手: 2026-12-30T22:16:06+09:00
-PR: claim #529 / 実装PRは作成後に記録
+PR: claim #529 / 実装 #538
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-117.json, docs/audits/Q-MEC-117.md, 必要な固有テスト・操作図
