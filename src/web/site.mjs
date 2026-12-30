@@ -18,7 +18,7 @@ import {attachLayerPlayer} from './atmosphere-layers-player.mjs';
 import {attachCyclePlayer} from './rectangular-cycle-player.mjs';
 import {attachVtPlayer} from './vt-triangle-cycle-player.mjs';
 import {attachPowerPlayer} from './load-power-player.mjs';
-import {attachRodPlayer} from './rod-wall-limit-player.mjs';
+import {attachRodPlayer as attachRodWallPlayer} from './rod-wall-limit-player.mjs';
 import {attachIcePlayer} from './ice-calorimetry-player.mjs';
 import {attachLcPlayer} from './lc-partition-player.mjs';
 import {attachPacketPlayer} from './string-packets-player.mjs';
@@ -302,7 +302,7 @@ for(const root of qa(document,'[data-animation-kind="atmosphere-layers"]'))playe
 for(const root of qa(document,'[data-animation-kind="rectangular-cycle"]'))players.push(attachCyclePlayer(root));
 for(const root of qa(document,'[data-animation-kind="vt-triangle-cycle"]'))players.push(attachVtPlayer(root));
 for(const root of qa(document,'[data-animation-kind="load-power"]'))players.push(attachPowerPlayer(root));
-for(const root of qa(document,'[data-animation-kind="rod-wall-limit"]'))players.push(attachRodPlayer(root));
+for(const root of qa(document,'[data-animation-kind="rod-wall-limit"]'))players.push(attachRodWallPlayer(root));
 for(const root of qa(document,'[data-animation-kind="ice-calorimetry"]'))players.push(attachIcePlayer(root));
 for(const root of qa(document,'[data-animation-kind="lc-partition"]'))players.push(attachLcPlayer(root));
 for(const root of qa(document,'[data-animation-kind="string-packets"]'))players.push(attachPacketPlayer(root));
