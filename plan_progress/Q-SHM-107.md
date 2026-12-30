@@ -1,6 +1,8 @@
 # Q-SHM-107 — 回す速さを変えてばねの周期を測るおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-shm107-20261230T185246JST
+着手: 2026-12-30T09:52:46.081Z
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/shm/SHM-107.json, docs/audits/Q-SHM-107.md, 必要な固有テスト・操作図
