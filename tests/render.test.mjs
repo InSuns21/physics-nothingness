@@ -2,7 +2,7 @@ import {loadProblems,loadFormulas} from '../src/content.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {validate,formatStats,categories} from '../src/schema.mjs';
-import {renderProblem,renderListing,renderFormulaPage,renderHome,renderAbout} from '../src/render.mjs';
+import {renderProblem,renderListing,renderFormulaPage,renderHome,renderListingRedirect,renderAbout} from '../src/render.mjs';
 const problems=loadProblems();
 const formulas=loadFormulas();
 test('schema and format accounting',()=>{
@@ -60,7 +60,7 @@ test('editorial copy appears only on the introduction page',()=>{
   assert.ok(about.includes('<h1>はじめに</h1>'));
   assert.ok(about.includes('href="about.html">はじめに</a>'));
   const main=about.split('<main id="main">')[1].split('</main>')[0];
-  for(const [url,label] of [['problems.html','問題一覧'],['formulas.html','公式集'],['extra.html','番外編']]){
+  for(const [url,label] of [['index.html','問題一覧'],['formulas.html','公式集'],['extra.html','番外編']]){
     assert.equal(about.split('href="'+url+'">'+label+'</a>').length-1,1);
     assert.ok(!main.includes('href="'+url+'"'));
   }
@@ -76,9 +76,24 @@ test('home has a single shared sidebar with category and study links',()=>{
   assert.ok(html.includes('class="page with-toc"'));
   assert.equal(html.split('aria-label="分野別・教材目次"').length-1,1);
   const [sidebar,main]=html.split('<main id="main">');
-  for(const p of ['categories/shm.html','problems.html','formulas.html','extra.html','about.html'])assert.ok(sidebar.includes('href="'+p+'"'));
+  for(const p of ['#listing-shm','#listing-filters','formulas.html','extra.html','about.html'])assert.ok(sidebar.includes('href="'+p+'"'));
   assert.ok(main.includes('class="problem-list"'));
   assert.ok(!main.includes('class="category-list"'));
+  assert.equal(main.split('data-problem-filter').length-1,1);
+  assert.equal(main.split('data-problem-list').length-1,1);
+  const expected=problems.filter(p=>p.status==='formal'&&p.track==='normal').map(p=>p.id).sort();
+  assert.deepEqual([...main.matchAll(/data-id="([^"]+)"/g)].map(m=>m[1]).sort(),expected);
+  assert.ok(main.includes('data-query')&&main.includes('data-difficulty-filter')&&main.includes('data-tag'));
+  assert.ok(main.includes('data-count')&&main.includes('data-empty'));
+  const empty=renderHome([],formulas);
+  assert.ok(empty.includes('id="listing-results"')&&empty.includes('data-empty>'));
+});
+
+test('legacy listing URL preserves query and hash with a no-script link',()=>{
+  const html=renderListingRedirect();
+  assert.ok(html.includes("location.replace('index.html'+location.search+location.hash)"));
+  assert.ok(html.includes('<a href="index.html">'));
+  assert.ok(!html.includes('data-problem-list'));
 });
 
 test('related links use escaped titles from the canonical records, not internal IDs',()=>{
@@ -114,7 +129,7 @@ test('category listings switch pages even when the current category has no probl
   for(const id of Object.keys(categories)){
     const html=renderListing([],{base:'../',category:id});
     assert.ok(html.includes('data-category-filter data-category-navigation disabled'));
-    assert.ok(html.includes('value="" data-href="../problems.html"'));
+    assert.ok(html.includes('value="" data-href="../index.html"'));
     for(const target of Object.keys(categories)){
       assert.ok(html.includes('value="'+target+'" data-href="../categories/'+target.toLowerCase()+'.html"'+(target===id?' selected':'')));
     }

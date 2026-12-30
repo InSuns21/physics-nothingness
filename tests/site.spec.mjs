@@ -74,7 +74,7 @@ test('mobile layout, anchors, reduced motion and print',async({page},info)=>{
 });
 test('tag filtering and search',async({page})=>{
   test.skip(!(!scope),'unaffected by selected data diff');
-  await page.goto('/problems.html');const pilot=page.locator('[data-id="SHM-003"]');await expect(pilot).toBeVisible();
+  await page.goto('/index.html');const pilot=page.locator('[data-id="SHM-003"]');await expect(pilot).toBeVisible();
   await page.locator('[data-query]').fill('不存在');await expect(page.locator('[data-empty]')).toBeVisible();
   await page.locator('button[type="reset"]').click();await expect(pilot).toBeVisible();
   await page.locator('[data-tag][value="単振動"]').check();await expect(pilot).toBeVisible();
@@ -246,7 +246,7 @@ test('introduction is separate from study pages and accessible at both viewport 
       await expect(page).toHaveURL(/\/about\.html$/);
       await expect(page.getByRole('heading',{name:'はじめに',exact:true})).toBeVisible();
       await expect(page.getByText(copy,{exact:true})).toBeVisible();
-      for(const [url,label] of [['problems.html','問題一覧'],['formulas.html','公式集'],['extra.html','番外編']]){
+      for(const [url,label] of [['index.html','問題一覧'],['formulas.html','公式集'],['extra.html','番外編']]){
         await expect(page.locator('main').getByRole('link',{name:label,exact:true})).toHaveCount(0);
         await expect(page.getByRole('navigation',{name:'共通ナビ'}).getByRole('link',{name:label,exact:true})).toHaveAttribute('href',url);
       }
