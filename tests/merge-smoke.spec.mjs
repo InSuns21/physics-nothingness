@@ -218,6 +218,8 @@ const coincidenceTarget=problems.find(p=>p.id==='SHM-104');
 if(scope?.problems?.includes('SHM-104')&&coincidenceTarget&&!problemTargets.includes(coincidenceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(coincidenceTarget);}
 const powerTarget=problems.find(p=>p.id==='EM-024');
 if(scope?.problems?.includes('EM-024')&&powerTarget&&!problemTargets.includes(powerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(powerTarget);}
+const rodTarget=problems.find(p=>p.id==='MEC-102');
+if(scope?.problems?.includes('MEC-102')&&rodTarget&&!problemTargets.includes(rodTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rodTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -306,6 +308,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='MEC-102'){
+      const player=page.locator('[data-animation-kind="rod-wall-limit"]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-rod-limit]').click();
+        await expect(out).toContainText('s/L = 0.65');
+        await expect(out).toContainText('静止可能');
+        await player.locator('[data-rod-end]').click();
+        await expect(out).toContainText('静止不可');
+        await expect(player.locator('[data-rod-weight]')).toBeVisible();
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('必要摩擦力 = 15.00 N');
+      }
+    }
     if(p.id==='EM-024'){
       const player=page.locator('[data-animation-kind="load-power"]'),out=player.locator('[data-state]');
       for(const width of [1280,768,390]){

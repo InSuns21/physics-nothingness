@@ -287,7 +287,8 @@
       "THM-010",
       "THM-013",
       "MEC-101",
-      "EM-022"
+      "EM-022",
+      "MEC-102"
     ],
     "cards": [
       {
@@ -349,7 +350,8 @@
     "relatedProblemIds": [
       "MEC-009",
       "MEC-012",
-      "MEC-008"
+      "MEC-008",
+      "MEC-102"
     ],
     "cards": [
       {
@@ -540,7 +542,8 @@
     "misuse": "支点から作用点までの距離を無条件に使わず、作用線までの垂直距離を使います。",
     "relatedProblemIds": [
       "MEC-006",
-      "MEC-008"
+      "MEC-008",
+      "MEC-102"
     ],
     "cards": [
       {
@@ -602,7 +605,8 @@
     "relatedProblemIds": [
       "MEC-006",
       "MEC-004",
-      "SHM-002"
+      "SHM-002",
+      "MEC-102"
     ],
     "cards": [
       {
