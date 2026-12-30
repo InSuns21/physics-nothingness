@@ -1,3 +1,4 @@
+import {inclineParams} from '../src/physics/incline-spring.mjs';
 import {radialParams} from '../src/physics/radial-pull.mjs';
 import {phaseParams} from '../src/physics/phase-sensor-wave.mjs';
 import {binaryParams} from '../src/physics/binary-star-orbit.mjs';
@@ -144,3 +145,5 @@ for(const p of problems)if(p.animation.kind==='binary-star-orbit')binaryParams(p
 for(const p of problems)if(p.animation.kind==='phase-sensor-wave')phaseParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='radial-pull')radialParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='incline-spring')inclineParams(p.animation.params);

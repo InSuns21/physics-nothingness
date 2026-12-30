@@ -234,6 +234,8 @@ const bentTarget=problems.find(p=>p.id==='MEC-112');
 if(scope?.problems?.includes('MEC-112')&&bentTarget&&!problemTargets.includes(bentTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bentTarget);}
 const radialPullTarget=problems.find(p=>p.id==='MEC-105');
 if(scope?.problems?.includes('MEC-105')&&radialPullTarget&&!problemTargets.includes(radialPullTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(radialPullTarget);}
+const inclineTarget=problems.find(p=>p.id==='SHM-101');
+if(scope?.problems?.includes('SHM-101')&&inclineTarget&&!problemTargets.includes(inclineTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(inclineTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -322,6 +324,26 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='SHM-101'){
+      const player=page.locator('[data-animation-kind="incline-spring"]'),slider=player.locator('[data-time]'),origin=player.locator('[data-incline-origin]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await origin.selectOption('natural');
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('x1 = 0.100 m / x2 = 0.100 m');
+        await slider.fill('0.5');
+        await expect(out).toContainText('x1 = 0.000 m / x2 = 0.200 m');
+        await origin.selectOption('equilibrium');
+        await expect(out).toContainText('y1 = -0.050 m / y2 = 0.050 m');
+        await slider.fill('0.25');
+        await expect(out).toContainText('y1 = 0.000 m / y2 = 0.000 m');
+        await expect(player.locator('[data-incline-block="1"]')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      }
+      await page.emulateMedia({media:'print'});
+      await expect(player.locator('[data-incline-graph] svg')).toBeVisible();
+      await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='MEC-105'){
       const player=page.locator('[data-animation-kind="radial-pull"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]');
       for(const width of [1280,768,390]){
