@@ -156,7 +156,8 @@
       "MEC-101",
       "EM-022",
       "MEC-104",
-      "MEC-116"
+      "MEC-116",
+      "MEC-111"
     ],
     "cards": [
       {
@@ -221,7 +222,8 @@
     "example": "初速度成分を水平方向6 m/s、鉛直方向8 m/s、重力加速度を10 m/s²とすると、1 s後は\n\\[\\begin{aligned}x&=6\\times1=6\\,\\mathrm m\\\\y&=8\\times1-5\\times1^2=3\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "頂点では鉛直速度が0ですが、水平速度と重力は0になりません。",
     "relatedProblemIds": [
-      "MEC-104"
+      "MEC-104",
+      "MEC-111"
     ],
     "cards": [
       {
@@ -1011,7 +1013,8 @@
       "SHM-002",
       "ATM-009",
       "ATM-015",
-      "MEC-113"
+      "MEC-113",
+      "MEC-111"
     ],
     "cards": [
       {
@@ -1064,7 +1067,8 @@
       "ATM-015",
       "MEC-110",
       "MEC-116",
-      "MEC-113"
+      "MEC-113",
+      "MEC-111"
     ],
     "cards": [
       {
