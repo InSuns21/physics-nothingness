@@ -1,6 +1,8 @@
 # REV-MEC-118-KATANKOTON — MEC-118 カタンコトン型の転動装置への改訂
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-katankoton-20261230T1910JST
+開始: 2026-12-30T19:10:00+09:00
 
 依存: Q-MEC-118（台帳を正とする）
 成果物: content/problems/mec/MEC-118.json, docs/audits/REV-MEC-118-KATANKOTON.md, 必要な固有モデル・操作図・テスト
