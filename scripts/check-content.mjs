@@ -26,6 +26,7 @@ import {diskParams} from '../src/physics/disk-balance.mjs';
 import {diffractionParams} from '../src/physics/electron-diffraction.mjs';
 import {gradientParams} from '../src/physics/mec-013.mjs';
 import {braggParams} from '../src/physics/bragg-reflection.mjs';
+import {modeParams} from '../src/physics/string-modes.mjs';
 import {cascadeParams} from '../src/physics/hydrogen-cascade.mjs';
 import {rodParams} from '../src/physics/em-008.mjs';
 import {turntableParams} from '../src/physics/mec-012.mjs';
@@ -51,6 +52,7 @@ for(const p of problems)if(p.animation.kind==='reflection-beat'){const {f,c,u}=p
 for(const p of problems)if(p.animation.kind==='thermal-compression')thermalParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='settling-drag')settlingParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='bragg-reflection')braggParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='string-modes')modeParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='hydrogen-cascade')cascadeParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='two-rod-induction')rodParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='gravity-gradient')gradientParams(p.animation.params);
