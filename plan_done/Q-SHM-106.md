@@ -25,6 +25,6 @@ AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、pro
 
 ## 実装記録
 
-PR: claim #497 / 実装PRは作成後に追記
+PR: claim #497 / 実装 #504
 
 SHM-106・固有テスト・解説アニメーション・監査記録を実装。必須CI・マージで確定。第三者試解・手動目視未実施。
