@@ -234,6 +234,8 @@ const bentTarget=problems.find(p=>p.id==='MEC-112');
 if(scope?.problems?.includes('MEC-112')&&bentTarget&&!problemTargets.includes(bentTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bentTarget);}
 const radialPullTarget=problems.find(p=>p.id==='MEC-105');
 if(scope?.problems?.includes('MEC-105')&&radialPullTarget&&!problemTargets.includes(radialPullTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(radialPullTarget);}
+const weighTarget=problems.find(p=>p.id==='MEC-109');
+if(scope?.problems?.includes('MEC-109')&&weighTarget&&!problemTargets.includes(weighTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(weighTarget);}
 const fieldTarget=problems.find(p=>p.id==='EM-026');
 if(scope?.problems?.includes('EM-026')&&fieldTarget&&!problemTargets.includes(fieldTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(fieldTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
@@ -738,6 +740,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await play.click();await expect(play).toHaveAttribute('aria-pressed','true');await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(slider).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-109'){
+      const player=page.locator('[data-animation-kind="weigh-immersion"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('秤の増分 0.00 N');
+        await slider.fill('0.5');await expect(out).toContainText('上の糸 3.00 N');await expect(out).toContainText('秤の増分 3.00 N');
+        await player.locator('[data-weigh-float]').click();await expect(out).toContainText('C 自由浮上');await expect(out).toContainText('浸水深さ 6.00 cm');
+        await slider.fill('2');await expect(out).toContainText('底の糸 4.00 N');await expect(out).toContainText('秤の増分 6.00 N');
+        await player.screenshot({path:info.outputPath('weigh-immersion-'+width+'.png')});await page.locator('#setup figure').first().screenshot({path:info.outputPath('weigh-setup-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+        await expect(page.locator('mjx-merror')).toHaveCount(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='WAV-015'){
       const player=page.locator('[data-animation-kind="phase-sensor-wave"]'),slider=player.locator('[data-time]'),speed=player.locator('[data-phase-speed]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
