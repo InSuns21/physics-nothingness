@@ -32,7 +32,9 @@
     "derivation": "力は二つの電気量の積の大きさに比例し、距離の二乗に反比例するという実験法則です。真空では \\(k\\simeq9.0\\times10^9\\,\\mathrm{N\\,m^2/C^2}\\) です。",
     "example": "電気量 \\(+2.0\\,\\mu\\mathrm C\\)、\\(-3.0\\,\\mu\\mathrm C\\)、距離 \\(0.30\\,\\mathrm m\\) のとき\n\\[\\begin{aligned}F&=9.0\\times10^9\\frac{2.0\\times10^{-6}\\cdot3.0\\times10^{-6}}{0.30^2}\\\\ &=0.60\\,\\mathrm N\\end{aligned}\\]\n引力です。",
     "misuse": "力の大きさは負になりません。向きを別に判定します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-014"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -103,7 +105,8 @@
     "relatedProblemIds": [
       "ATM-005",
       "EM-003",
-      "ATM-006"
+      "ATM-006",
+      "EM-014"
     ],
     "cards": [
       {
@@ -168,7 +171,8 @@
     "example": "\\(Q=+2.0\\,\\mu\\mathrm C\\)、\\(r=0.30\\,\\mathrm m\\) では\n\\[\\begin{gathered}V=9.0\\times10^9\\frac{2.0\\times10^{-6}}{0.30}\\\\ V=6.0\\times10^4\\,\\mathrm V\\end{gathered}\\]\n\\(q=-1.0\\,\\mu\\mathrm C\\) の位置エネルギーは \\(-0.060\\,\\mathrm J\\) です。",
     "misuse": "電位の符号と電場の向きを混同しません。",
     "relatedProblemIds": [
-      "ATM-014"
+      "ATM-014",
+      "EM-014"
     ],
     "cards": [
       {
