@@ -19,7 +19,7 @@ export function crestSegments(nx,ny,wavelength,f,t,xmin,xmax,ymin,ymax){
     function add(x,y){if(x>=xmin-eps&&x<=xmax+eps&&y>=ymin-eps&&y<=ymax+eps&&!points.some(q=>Math.hypot(q[0]-x,q[1]-y)<eps))points.push([x,y]);}
     if(Math.abs(ny)>eps){add(xmin,(b-nx*xmin)/ny);add(xmax,(b-nx*xmax)/ny);}
     if(Math.abs(nx)>eps){add((b-ny*ymin)/nx,ymin);add((b-ny*ymax)/nx,ymax);}
-    if(points.length>=2)result.push({n:n===0?0:n,points:points.slice(0,2)});
+    if(points.length>=1)result.push({n:n===0?0:n,points:points.slice(0,2)});
   }
   return result;
 }
@@ -34,7 +34,7 @@ export function waterGraphic(p,mode,angle,t){
     return '<svg viewBox="0 0 420 224" role="img" aria-label="円形の直接波と壁から戻る反射波。">'+clip+'<rect x="22.8" y="13.2" width="187.2" height="197.6" fill="#eaf3fa"/><path d="M210 13V211" stroke="#52616b" stroke-width="3"/><g clip-path="url(#water-front-clip)">'+circle(-p.d,0,s.radius,'#195f99')+(s.reflected?circle(p.d,0,s.radius,'#a05a1b'):'')+'</g><g fill="#344652" font-size="13"><circle cx="'+X(-p.d)+'" cy="'+Y(0)+'" r="3"/><circle cx="'+X(-p.d)+'" cy="'+Y(p.p)+'" r="3"/><text x="'+(X(-p.d)-16)+'" y="'+(Y(0)+15)+'">S</text><text x="'+(X(-p.d)-16)+'" y="'+(Y(p.p)+14)+'">P</text><text x="218" y="25">壁</text><text x="230" y="194" fill="#195f99">直接波</text><text x="230" y="211" fill="#a05a1b">反射波</text></g><circle cx="'+X(p.d)+'" cy="'+Y(0)+'" r="3" fill="none" stroke="#75818b"/><text x="'+(X(p.d)+8)+'" y="'+(Y(0)+5)+'">S′</text></svg>';
   }
   const [a,b]=mode==='reverse'?[p.c2,p.c1]:[p.c1,p.c2],s=refraction(a,b,p.f,angle),nx1=Math.sqrt(1-s.s1*s.s1);
-  const fronts=(nx,ny,l,x0,x1,color)=>crestSegments(nx,ny,l,p.f,t,x0,x1,-.18,.18).map(o=>line(...o.points[0],...o.points[1],color)).join('');
+  const fronts=(nx,ny,l,x0,x1,color)=>crestSegments(nx,ny,l,p.f,t,x0,x1,-.18,.18).filter(o=>o.points.length===2).map(o=>line(...o.points[0],...o.points[1],color)).join('');
   const right=s.kind==='transmit'?fronts(Math.sqrt(1-s.s2*s.s2),s.s2,s.l2,0,.36,'#a05a1b'):'';
   return '<svg viewBox="0 0 420 224" role="img" aria-label="境界の両側の波面。青は入射、茶は屈折。"><rect x="22.8" y="18.4" width="187.2" height="187.2" fill="#eaf3fa"/><rect x="210" y="18.4" width="187.2" height="187.2" fill="#edf5ef"/>'+fronts(nx1,s.s1,s.l1,-.36,0,'#195f99')+right+'<path d="M210 18V206" stroke="#52616b" stroke-width="1.5"/>'+arrow(-.22,-.08,nx1,s.s1)+(s.kind==='transmit'?arrow(.12,-.08,Math.sqrt(1-s.s2*s.s2),s.s2):s.kind==='critical'?arrow(0,-.05,0,1):'')+'<g fill="#344652" font-size="12"><text x="24" y="13">入射側</text><text x="396" y="13" text-anchor="end">屈折側</text><text x="210" y="220" text-anchor="middle">境界</text>'+(s.kind==='none'?'<text x="301" y="110" text-anchor="middle">進行屈折波なし</text>':s.kind==='critical'?'<text x="301" y="110" text-anchor="middle">臨界：境界方向</text>':'')+'</g></svg>';
 }
