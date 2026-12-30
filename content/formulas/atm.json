@@ -42,17 +42,6 @@
     "derivation": "光量子仮説の \\(E=h\\nu\\) に真空中の波の関係 \\(c=\\nu\\lambda\\) を代入します。光子には \\(E=pc\\) が成立します。",
     "example": "波長600 nm、\\(h=6.63\\times10^{-34}\\,\\mathrm{J\\,s}\\)、\\(c=3.00\\times10^8\\,\\mathrm{m/s}\\) とすると、\n\\[E=\\frac{6.63\\times10^{-34}\\times3.00\\times10^8}{600\\times10^{-9}}=3.32\\times10^{-19}\\,\\mathrm J\\]\n\\[p=\\frac{6.63\\times10^{-34}}{600\\times10^{-9}}=1.11\\times10^{-27}\\,\\mathrm{kg\\,m/s}\\]",
     "misuse": "光の強度を光子1個のエネルギーと混同しない。",
-    "relatedProblemIds": [
-      "ATM-001",
-      "ATM-002",
-      "ATM-004",
-      "ATM-007",
-      "ATM-008",
-      "ATM-012",
-      "ATM-014",
-      "ATM-009",
-      "ATM-016"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -109,12 +98,6 @@
     "derivation": "電荷 \\(-e\\) の位置エネルギーの変化は \\(-eV\\) です。エネルギー保存から \\(\\Delta K=eV\\) となります。",
     "example": "100 Vの電位上昇で、\\(e=1.60\\times10^{-19}\\,\\mathrm C\\)、\\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\) とすると、\n\\[K=1.60\\times10^{-17}\\,\\mathrm J=100\\,\\mathrm{eV}\\]\n\\[v=\\sqrt{\\frac{2K}{m}}=5.93\\times10^6\\,\\mathrm{m/s}\\]",
     "misuse": "電子の電荷を正としない。eVは電圧の単位ではありません。",
-    "relatedProblemIds": [
-      "ATM-001",
-      "ATM-002",
-      "ATM-003",
-      "ATM-005"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -176,10 +159,6 @@
     "derivation": "光子1個の吸収により電子が得るエネルギーを、金属から取り出すための仕事と残った運動エネルギーに分けます。最大運動エネルギーの電子を止める仕事は \\(eV_s\\) です。",
     "example": "光子エネルギー4.0 eV、仕事関数2.5 eVのとき、\n\\[K_{\\max}=4.0-2.5=1.5\\,\\mathrm{eV}\\]\n\\[V_s=1.5\\,\\mathrm V\\]",
     "misuse": "しきい値未満では負の運動エネルギーではなく光電子が放出されません。光強度を変えても同じ振動数なら最大運動エネルギーは変わりません。",
-    "relatedProblemIds": [
-      "ATM-001",
-      "ATM-014"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -237,9 +216,6 @@
     "derivation": "物質波の仮説 \\(\\lambda=h/p\\) に古典力学の \\(K=p^2/(2m)\\) を代入します。",
     "example": "100 eVの電子について \\(K=1.60\\times10^{-17}\\,\\mathrm J\\)、\\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\) とすると、\n\\[p=\\sqrt{2mK}=5.40\\times10^{-24}\\,\\mathrm{kg\\,m/s}\\]\n\\[\\lambda=\\frac{6.63\\times10^{-34}}p=1.23\\times10^{-10}\\,\\mathrm m\\]",
     "misuse": "光子には質量を持つ粒子用の運動エネルギー式を適用しない。",
-    "relatedProblemIds": [
-      "ATM-003"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -296,9 +272,6 @@
     "derivation": "ボーア模型ではクーロン力による円運動と角運動量の量子条件から \\(E_n\\propto-1/n^2\\) が得られます。遷移光のエネルギーは原子のエネルギー変化の大きさです。",
     "example": "n=3からn=2への遷移では、\n\\[E_i=-13.6/9=-1.51\\,\\mathrm{eV}\\]\n\\[E_f=-13.6/4=-3.40\\,\\mathrm{eV}\\]\n\\[h\\nu=1.89\\,\\mathrm{eV}\\]\n約656 nmの光を放出します（\\(hc\\simeq1240\\,\\mathrm{eV\\,nm}\\)）。",
     "misuse": "負の準位エネルギーを負の光子エネルギーと解釈しない。JとeVの単位を混用しない。",
-    "relatedProblemIds": [
-      "ATM-007"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -361,9 +334,6 @@
     "derivation": "エネルギー保存から最大光子エネルギーは \\(eV\\)。これに \\(h\\nu=hc/\\lambda\\) を適用します。",
     "example": "連続X線の短波長端が0.10 nmなら、\n\\[eV=\\frac{1240\\,\\mathrm{eV\\,nm}}{0.10\\,\\mathrm{nm}}=12.4\\,\\mathrm{keV}\\]\n対応する電位差の大きさは12.4 kVです。",
     "misuse": "短波長端と特性X線のピークを混同しない。連続X線の全光子が最大エネルギーを持つわけではありません。",
-    "relatedProblemIds": [
-      "ATM-002"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -416,9 +386,6 @@
     "derivation": "隣り合う面に向かう光の経路差は、入射側と出射側でそれぞれ \\(d\\sin\\theta\\) です。合計が波長の整数倍なら強め合います。",
     "example": "面間隔0.20 nm、面に対する角30°、1次反射では、\n\\[\\lambda=2\\times0.20\\times\\sin30^\\circ=0.20\\,\\mathrm{nm}\\]",
     "misuse": "法線からの角や入射光と散乱光のなす偏向角をそのままθにしない。",
-    "relatedProblemIds": [
-      "ATM-008"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -481,9 +448,6 @@
     "derivation": "光子と電子のエネルギー・運動量保存を連立し、電子の相対論的エネルギーと運動量の関係を用いると得られます。ここではその結果を使います。",
     "example": "散乱角90°では、\n\\[\\Delta\\lambda=\\frac{6.63\\times10^{-34}}{9.11\\times10^{-31}\\times3.00\\times10^8}\\]\n\\[\\Delta\\lambda=2.43\\times10^{-12}\\,\\mathrm m\\]\n0°で0、180°でこの値の2倍になります。",
     "misuse": "θは反跳電子の角度ではありません。古典力学だけで厳密に導出できると考えない。",
-    "relatedProblemIds": [
-      "ATM-009"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -551,9 +515,6 @@
     "derivation": "半減期の定義から \\(N/N_0=2^{-t/T}\\) です。指数法則により \\(\\lambda=\\ln2/T\\)。残存数の減少率の大きさが放射能です。",
     "example": "半減期10 s、初期8000個の仮想核種について30 s後は、\n\\[N=8000\\times2^{-3}=1000\\]\n\\[A=\\frac{\\ln2}{10}\\times1000\\simeq69.3\\,\\mathrm{Bq}\\]",
     "misuse": "半減期ごとに同じ個数を引かない。放射能と被ばく線量は別の量です。",
-    "relatedProblemIds": [
-      "ATM-010"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -626,10 +587,6 @@
     "derivation": "核を自由な核子に分けるのに必要なエネルギーは、分離前後の静止エネルギーの差 \\(\\Delta mc^2\\) です。",
     "example": "質量欠損が0.0100 uなら、\\(1\\,\\mathrm{u}\\,c^2\\simeq931.5\\,\\mathrm{MeV}\\) より、\n\\[B=0.0100\\times931.5=9.32\\,\\mathrm{MeV}\\]\nJでは約 \\(1.49\\times10^{-12}\\,\\mathrm J\\) です。",
     "misuse": "核結合エネルギーと核子1個当たりの結合エネルギーを混同しない。質量数の差をそのまま質量欠損としない。",
-    "relatedProblemIds": [
-      "ATM-011",
-      "ATM-013"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -686,12 +643,6 @@
     "derivation": "全エネルギーの保存から、静止エネルギーの減少分は運動エネルギー等の増加になります。核反応式では核子数と電荷の帳尻を確認します。",
     "example": "核反応で反応前後の静止質量の差が \\(2.00\\times10^{-30}\\,\\mathrm{kg}\\) のとき、\n\\[Q=2.00\\times10^{-30}(3.00\\times10^8)^2\\]\n\\[Q=1.80\\times10^{-13}\\,\\mathrm J\\]\n正の値なのでエネルギーを放出する反応です。",
     "misuse": "質量の和が必ず保存されると考えない。質量数の保存と静止質量の保存を区別する。",
-    "relatedProblemIds": [
-      "ATM-012",
-      "ATM-011",
-      "ATM-013",
-      "ATM-016"
-    ],
     "cards": [
       {
         "type": "equation",

@@ -32,9 +32,6 @@
     "derivation": "力は二つの電気量の積の大きさに比例し、距離の二乗に反比例するという実験法則です。真空では \\(k\\simeq9.0\\times10^9\\,\\mathrm{N\\,m^2/C^2}\\) です。",
     "example": "電気量 \\(+2.0\\,\\mu\\mathrm C\\)、\\(-3.0\\,\\mu\\mathrm C\\)、距離 \\(0.30\\,\\mathrm m\\) のとき\n\\[\\begin{aligned}F&=9.0\\times10^9\\frac{2.0\\times10^{-6}\\cdot3.0\\times10^{-6}}{0.30^2}\\\\ &=0.60\\,\\mathrm N\\end{aligned}\\]\n引力です。",
     "misuse": "力の大きさは負になりません。向きを別に判定します。",
-    "relatedProblemIds": [
-      "EM-014"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -102,14 +99,6 @@
     "derivation": "クーロン力の大きさを試験電荷の大きさで割ると、点電荷の電場が求まります。電場の向きは正電荷から外向き、負電荷へ内向きです。",
     "example": "\\(Q=+4.0\\,\\mu\\mathrm C\\)、\\(r=0.60\\,\\mathrm m\\) の点では\n\\[\\begin{gathered}E=9.0\\times10^9\\frac{4.0\\times10^{-6}}{0.60^2}\\\\ E=1.0\\times10^5\\,\\mathrm{N/C}\\end{gathered}\\]\n\\(-2.0\\,\\mu\\mathrm C\\) には中心向きに \\(0.20\\,\\mathrm N\\) の力が働きます。",
     "misuse": "負電荷の受ける力は電場と逆向きです。",
-    "relatedProblemIds": [
-      "ATM-005",
-      "EM-003",
-      "ATM-006",
-      "EM-014",
-      "EM-022",
-      "EM-023"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -172,12 +161,6 @@
     "derivation": "点電荷による力に逆らって無限遠から電荷を運ぶときの仕事が位置エネルギーになります。電荷で割ると電位が得られます。",
     "example": "\\(Q=+2.0\\,\\mu\\mathrm C\\)、\\(r=0.30\\,\\mathrm m\\) では\n\\[\\begin{gathered}V=9.0\\times10^9\\frac{2.0\\times10^{-6}}{0.30}\\\\ V=6.0\\times10^4\\,\\mathrm V\\end{gathered}\\]\n\\(q=-1.0\\,\\mu\\mathrm C\\) の位置エネルギーは \\(-0.060\\,\\mathrm J\\) です。",
     "misuse": "電位の符号と電場の向きを混同しません。",
-    "relatedProblemIds": [
-      "ATM-014",
-      "EM-014",
-      "EM-018",
-      "EM-022"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -224,11 +207,6 @@
     "derivation": "正電荷をAからBへ移すと電場は \\(qEd\\) の仕事をします。位置エネルギーの減少 \\(q(V_A-V_B)\\) と等しいので、電位差は \\(Ed\\) です。",
     "example": "\\(E=2.0\\times10^3\\,\\mathrm{V/m}\\)、\\(d=0.040\\,\\mathrm m\\) なら\n\\[V_A-V_B=2.0\\times10^3\\cdot0.040=80\\,\\mathrm V\\]",
     "misuse": "斜めに移動したときは電場方向の距離を用います。",
-    "relatedProblemIds": [
-      "EM-003",
-      "EM-021",
-      "EM-023"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -296,14 +274,6 @@
     "derivation": "平行板では電場が \\(E=Q/(\\varepsilon S)\\)、電圧が \\(V=Ed\\) なので、\\(C=Q/V=\\varepsilon S/d\\) です。",
     "example": "空気中で \\(\\varepsilon=8.85\\times10^{-12}\\,\\mathrm{F/m}\\)、\\(S=0.020\\,\\mathrm{m^2}\\)、\\(d=1.0\\,\\mathrm{mm}\\) なら\n\\[\\begin{gathered}C=8.85\\times10^{-12}\\frac{0.020}{0.0010}\\\\ C=1.77\\times10^{-10}\\,\\mathrm F\\end{gathered}\\]\n\\(100\\,\\mathrm V\\) で \\(Q=1.77\\times10^{-8}\\,\\mathrm C\\) です。",
     "misuse": "極板面積は片側の向かい合う面積です。",
-    "relatedProblemIds": [
-      "EM-001",
-      "EM-002",
-      "EM-009",
-      "ATM-014",
-      "EM-015",
-      "EM-021"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -356,10 +326,6 @@
     "derivation": "各電圧を足すので \\(V=Q/C_1+Q/C_2\\)。合成容量を \\(Q/V\\) とすれば式が得られます。",
     "example": "\\(C_1=3.0\\,\\mu\\mathrm F\\)、\\(C_2=6.0\\,\\mu\\mathrm F\\) なら\n\\[C=\\frac{3.0\\cdot6.0}{3.0+6.0}=2.0\\,\\mu\\mathrm F\\]",
     "misuse": "合成容量はどちらの容量よりも小さくなります。",
-    "relatedProblemIds": [
-      "EM-015",
-      "EM-021"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -417,10 +383,6 @@
     "derivation": "全電気量は \\(Q=Q_1+Q_2=(C_1+C_2)V\\) です。",
     "example": "\\(C_1=3.0\\,\\mu\\mathrm F\\)、\\(C_2=6.0\\,\\mu\\mathrm F\\) なら\n\\[C=3.0+6.0=9.0\\,\\mu\\mathrm F\\]",
     "misuse": "並列では電荷の分担が容量に比例します。",
-    "relatedProblemIds": [
-      "EM-010",
-      "EM-015"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -473,15 +435,6 @@
     "derivation": "充電開始時の電圧は0、終了時は \\(V\\) です。微小な電荷を運ぶ仕事を足すと、平均電圧 \\(V/2\\) と全電荷 \\(Q\\) の積になります。",
     "example": "\\(C=4.0\\,\\mu\\mathrm F\\)、\\(V=10\\,\\mathrm V\\) のとき\n\\[\\begin{gathered}U=\\frac12\\cdot4.0\\times10^{-6}\\cdot10^2\\\\ U=2.0\\times10^{-4}\\,\\mathrm J\\end{gathered}\\]",
     "misuse": "一定の電圧の電池が供給するエネルギーと静電エネルギーを混同しません。",
-    "relatedProblemIds": [
-      "EM-001",
-      "EM-002",
-      "EM-009",
-      "EM-010",
-      "ATM-014",
-      "EM-015",
-      "EM-021"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -539,7 +492,6 @@
     "derivation": "極板間の合成電場 \\(E\\) は二枚の極板がつくる電場を足したものです。一枚が他方から受ける電場は \\(E/2\\) であり、電荷との積が引力です。",
     "example": "\\(Q=2.0\\,\\mu\\mathrm C\\)、\\(E=3.0\\times10^4\\,\\mathrm{N/C}\\) のとき\n\\[\\begin{gathered}F=\\frac12\\cdot2.0\\times10^{-6}\\cdot3.0\\times10^4\\\\ F=0.030\\,\\mathrm N\\end{gathered}\\]",
     "misuse": "自分自身がつくる電場を力の計算に含めないようにします。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -607,10 +559,6 @@
     "derivation": "時間 \\(t\\) に断面を通る電子は、長さ \\(vt\\) の柱状部分に含まれる \\(nSvt\\) 個です。電気量の大きさを時間で割ります。",
     "example": "\\(n=5.0\\times10^{28}\\,\\mathrm{m^{-3}}\\)、\\(e=1.6\\times10^{-19}\\,\\mathrm C\\)、\\(S=1.0\\times10^{-6}\\,\\mathrm{m^2}\\)、\\(v=2.0\\times10^{-4}\\,\\mathrm{m/s}\\) なら\n\\[\\begin{aligned}I&=5.0\\times10^{28}\\cdot1.6\\times10^{-19}\\\\ &\\quad{}\\cdot1.0\\times10^{-6}\\cdot2.0\\times10^{-4}\\\\ &=1.6\\,\\mathrm A\\end{aligned}\\]",
     "misuse": "電子の移動方向と電流の向きは逆です。",
-    "relatedProblemIds": [
-      "EM-002",
-      "EM-023"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -673,25 +621,6 @@
     "derivation": "長い導線は抵抗が長さに比例し、太い導線は断面積に反比例します。比例定数が抵抗率です。",
     "example": "\\(\\rho=2.0\\times10^{-8}\\,\\Omega\\,\\mathrm m\\)、\\(l=5.0\\,\\mathrm m\\)、\\(S=1.0\\times10^{-6}\\,\\mathrm{m^2}\\) なら\n\\[\\begin{gathered}R=\\frac{2.0\\times10^{-8}\\cdot5.0}{1.0\\times10^{-6}}\\\\ R=0.10\\,\\Omega\\end{gathered}\\]\n\\(I=2.0\\,\\mathrm A\\) のとき \\(V=0.20\\,\\mathrm V\\) です。",
     "misuse": "温度が変わると抵抗率も変化することがあります。",
-    "relatedProblemIds": [
-      "EM-001",
-      "EM-004",
-      "EM-005",
-      "EM-006",
-      "EM-007",
-      "EM-008",
-      "EM-013",
-      "EM-016",
-      "EM-019",
-      "EM-020",
-      "MIX-001",
-      "EM-024",
-      "EM-025",
-      "EM-026",
-      "EM-027",
-      "EM-031",
-      "MIX-101"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -744,13 +673,6 @@
     "derivation": "\\(V=R_1I+R_2I=(R_1+R_2)I\\) より求まります。",
     "example": "\\(R_1=4.0\\,\\Omega\\)、\\(R_2=6.0\\,\\Omega\\) なら\n\\[R=10\\,\\Omega\\]\n\\(5.0\\,\\mathrm V\\) で \\(I=0.50\\,\\mathrm A\\) です。",
     "misuse": "抵抗にかかる電圧は必ずしも等しくありません。",
-    "relatedProblemIds": [
-      "EM-001",
-      "MIX-001",
-      "EM-025",
-      "EM-027",
-      "EM-031"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -803,12 +725,6 @@
     "derivation": "\\(I=V/R_1+V/R_2\\) を \\(I=V/R\\) と比較します。",
     "example": "\\(R_1=4.0\\,\\Omega\\)、\\(R_2=6.0\\,\\Omega\\) なら\n\\[R=\\frac{4.0\\cdot6.0}{4.0+6.0}=2.4\\,\\Omega\\]",
     "misuse": "合成抵抗は各抵抗より小さくなります。",
-    "relatedProblemIds": [
-      "MIX-001",
-      "EM-025",
-      "EM-027",
-      "EM-031"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -871,25 +787,6 @@
     "derivation": "時間 \\(t\\) に電荷 \\(It\\) が電位差 \\(V\\) を通過するので \\(W=VIt\\)。時間で割りオームの法則を代入します。",
     "example": "\\(R=8.0\\,\\Omega\\)、\\(I=0.50\\,\\mathrm A\\)、\\(t=30\\,\\mathrm s\\) なら\n\\[P=0.50^2\\cdot8.0=2.0\\,\\mathrm W\\]\n\\[W=2.0\\cdot30=60\\,\\mathrm J\\]",
     "misuse": "電力の単位Wと電力量の単位Jを区別します。",
-    "relatedProblemIds": [
-      "EM-002",
-      "EM-004",
-      "EM-005",
-      "EM-006",
-      "EM-007",
-      "EM-008",
-      "EM-012",
-      "EM-016",
-      "EM-020",
-      "MIX-001",
-      "EM-024",
-      "MIX-104",
-      "EM-026",
-      "EM-027",
-      "EM-031",
-      "EM-032",
-      "MIX-101"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -941,12 +838,6 @@
     "derivation": "回路一周の電圧を考えると \\(E=rI+RI\\)。外部抵抗両端の電圧は \\(RI\\) なので \\(V=E-rI\\) です。",
     "example": "\\(E=6.0\\,\\mathrm V\\)、\\(r=1.0\\,\\Omega\\)、\\(R=5.0\\,\\Omega\\) なら\n\\[I=\\frac{6.0}{5.0+1.0}=1.0\\,\\mathrm A\\]\n\\[V=6.0-1.0\\cdot1.0=5.0\\,\\mathrm V\\]",
     "misuse": "充電時は電流の符号が変わります。",
-    "relatedProblemIds": [
-      "EM-016",
-      "MIX-001",
-      "EM-024",
-      "EM-031"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -994,14 +885,6 @@
     "derivation": "節点に電荷が蓄積しないので流入量と流出量は等しくなります。電位変化を符号付きで足すと閉路で0です。",
     "example": "節点へ \\(1.2\\,\\mathrm A\\) が流入し、一方へ \\(0.7\\,\\mathrm A\\) が流出するとき他方は\n\\[1.2-0.7=0.5\\,\\mathrm A\\]\nです。",
     "misuse": "抵抗の電圧降下の符号は回路をたどる向きと電流の向きで決まります。",
-    "relatedProblemIds": [
-      "EM-002",
-      "EM-016",
-      "EM-024",
-      "EM-025",
-      "EM-027",
-      "EM-031"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1069,9 +952,6 @@
     "derivation": "電流の向きから右ねじの法則で磁場の向きが決まります。直線導線では導線から遠ざかるほど弱くなり、長いソレノイドの内部ではほぼ一様です。",
     "example": "直線導線に \\(2.0\\,\\mathrm A\\) が流れ、距離 \\(0.10\\,\\mathrm m\\) の点では\n\\[H=\\frac{2.0}{2\\pi\\cdot0.10}\\simeq3.2\\,\\mathrm{A/m}\\]\n真空の透磁率を \\(4\\pi\\times10^{-7}\\,\\mathrm{H/m}\\) とすると \\(B=4.0\\times10^{-6}\\,\\mathrm T\\) です。",
     "misuse": "磁場の強さと磁束密度は単位が違います。",
-    "relatedProblemIds": [
-      "EM-017"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1129,17 +1009,6 @@
     "derivation": "導線を流れる荷電粒子一つ一つに働く磁力を合計すると、電流に比例する力になります。向きはフレミングの左手の法則で決めます。",
     "example": "\\(I=3.0\\,\\mathrm A\\)、\\(B=0.40\\,\\mathrm T\\)、\\(l=0.20\\,\\mathrm m\\)、\\(\\theta=90^\\circ\\) では\n\\[F=3.0\\cdot0.40\\cdot0.20=0.24\\,\\mathrm N\\]",
     "misuse": "磁場と電流が平行なら力は0です。",
-    "relatedProblemIds": [
-      "EM-002",
-      "EM-004",
-      "EM-005",
-      "EM-006",
-      "EM-008",
-      "EM-013",
-      "EM-017",
-      "EM-026",
-      "MIX-101"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1212,12 +1081,6 @@
     "derivation": "円運動では磁力が向心力となるので\n\\[\\frac{mv^2}{r}=|q|vB\\]\n半径を求め、周期 \\(2\\pi r/v\\) に代入します。",
     "example": "\\(m=2.0\\times10^{-6}\\,\\mathrm{kg}\\)、\\(q=+1.0\\times10^{-3}\\,\\mathrm C\\)、\\(v=4.0\\,\\mathrm{m/s}\\)、\\(B=0.20\\,\\mathrm T\\) の粒子では\n\\[\\begin{gathered}r=\\frac{2.0\\times10^{-6}\\cdot4.0}{1.0\\times10^{-3}\\cdot0.20}\\\\ r=0.040\\,\\mathrm m\\end{gathered}\\]",
     "misuse": "負電荷では円運動の向きが反対になります。磁力は仕事をしません。",
-    "relatedProblemIds": [
-      "ATM-005",
-      "EM-018",
-      "EM-028",
-      "EM-023"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1270,13 +1133,6 @@
     "derivation": "法線方向成分が \\(B\\cos\\theta\\) なので、面積を掛けます。",
     "example": "\\(B=0.40\\,\\mathrm T\\)、\\(S=0.050\\,\\mathrm{m^2}\\)、\\(\\theta=60^\\circ\\) なら\n\\[\\Phi=0.40\\cdot0.050\\cdot\\frac12=0.010\\,\\mathrm{Wb}\\]",
     "misuse": "角度は面そのものと磁場の角度ではありません。",
-    "relatedProblemIds": [
-      "EM-004",
-      "EM-006",
-      "EM-005",
-      "EM-026",
-      "EM-030"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1329,16 +1185,6 @@
     "derivation": "磁束変化の速さに比例するという実験法則です。面の法線とコイルをたどる正方向を右ねじの関係で定め、レンツの法則によって負号が付きます。",
     "example": "100巻のコイルで一巻きの磁束が \\(0.020\\,\\mathrm{Wb}\\) から \\(0.0080\\,\\mathrm{Wb}\\) へ \\(0.10\\,\\mathrm s\\) で減ると、\n\\[\\mathcal E=-100\\frac{0.0080-0.020}{0.10}=+12\\,\\mathrm V\\]",
     "misuse": "磁束の値ではなく変化量を時間で割ります。",
-    "relatedProblemIds": [
-      "EM-004",
-      "EM-006",
-      "EM-011",
-      "EM-005",
-      "EM-019",
-      "EM-026",
-      "EM-030",
-      "EM-032"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1401,12 +1247,6 @@
     "derivation": "荷電粒子に働く磁力と電気力がつり合うと \\(|q|vB=|q|E\\)。棒の両端の電圧は \\(El=Blv\\) です。閉回路なら磁束の変化からも同じ値を得ます。",
     "example": "\\(B=0.50\\,\\mathrm T\\)、\\(l=0.40\\,\\mathrm m\\)、\\(v=3.0\\,\\mathrm{m/s}\\) なら\n\\[\\mathcal E=0.50\\cdot0.40\\cdot3.0=0.60\\,\\mathrm V\\]",
     "misuse": "磁場と平行に動くとこの起電力は生じません。",
-    "relatedProblemIds": [
-      "EM-002",
-      "EM-008",
-      "EM-013",
-      "MIX-101"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1459,9 +1299,6 @@
     "derivation": "コイルを貫く磁束と電流が比例し、その比例関係を巻数も含めて \\(L\\) で表します。ファラデーの法則に代入します。",
     "example": "\\(L=0.30\\,\\mathrm H\\) のコイルの電流が \\(0.10\\,\\mathrm s\\) で \\(2.0\\,\\mathrm A\\) 増えると\n\\[\\mathcal E=-0.30\\frac{2.0}{0.10}=-6.0\\,\\mathrm V\\]",
     "misuse": "電流が一定なら自己誘導起電力は0です。",
-    "relatedProblemIds": [
-      "EM-019"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1519,9 +1356,6 @@
     "derivation": "自己誘導に逆らって電流を増やすとき、短い時間の間に供給するエネルギーは、電流 \\(I\\) と電圧 \\(L\\Delta I/\\Delta t\\) と時間 \\(\\Delta t\\) の積、つまり \\(LI\\Delta I\\) です。電流を0から最終値まで増やすので、\\(LI\\) と電流のグラフの三角形の面積が \\(LI^2/2\\) になります。",
     "example": "\\(L=0.40\\,\\mathrm H\\)、\\(I=3.0\\,\\mathrm A\\) なら\n\\[U=\\frac12\\cdot0.40\\cdot3.0^2=1.8\\,\\mathrm J\\]",
     "misuse": "電流が2倍ならエネルギーは4倍です。",
-    "relatedProblemIds": [
-      "EM-010"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1568,9 +1402,6 @@
     "derivation": "二次コイルを貫く磁束の巻数を含む変化が一次電流の変化に比例します。その比例係数を \\(M\\) としてファラデーの法則を適用します。",
     "example": "\\(M=0.20\\,\\mathrm H\\) で一次電流が \\(0.050\\,\\mathrm s\\) に \\(1.5\\,\\mathrm A\\) 増加すれば\n\\[\\mathcal E_2=-0.20\\frac{1.5}{0.050}=-6.0\\,\\mathrm V\\]",
     "misuse": "二次コイルの巻き方向を変えると符号規約が変わります。",
-    "relatedProblemIds": [
-      "EM-019"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1623,11 +1454,6 @@
     "derivation": "電流の二乗の1周期平均は最大値の二乗の半分です。発熱に対応する平方根が実効値です。",
     "example": "\\(I_0=2.0\\sqrt2\\,\\mathrm A\\)、\\(V_0=100\\sqrt2\\,\\mathrm V\\) なら\n\\[\\begin{gathered}I_{\\mathrm e}=2.0\\,\\mathrm A,\\quad V_{\\mathrm e}\\\\ I_{\\mathrm e}=100\\,\\mathrm V\\end{gathered}\\]",
     "misuse": "最大値を2で割るのではありません。",
-    "relatedProblemIds": [
-      "EM-007",
-      "EM-012",
-      "EM-020"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1705,9 +1531,6 @@
     "derivation": "コイルでは電流 \\(I=I_0\\sin\\omega t\\) に対し、電圧は電流の時間変化に比例し、振幅は \\(V_0=\\omega LI_0\\) です。コンデンサーでは電荷 \\(Q=CV\\) の時間変化が電流なので、電圧 \\(V=V_0\\sin\\omega t\\) に対し電流振幅は \\(I_0=\\omega CV_0\\) となります。どちらも \\(V_0/I_0\\) を求めます。",
     "example": "\\(\\omega=100\\,\\mathrm{rad/s}\\)、\\(L=0.20\\,\\mathrm H\\)、\\(C=100\\,\\mu\\mathrm F\\) なら\n\\[X_L=100\\cdot0.20=20\\,\\Omega\\]\n\\[X_C=\\frac1{100\\cdot100\\times10^{-6}}=100\\,\\Omega\\]",
     "misuse": "リアクタンスは抵抗のように平均電力を消費する量ではありません。",
-    "relatedProblemIds": [
-      "EM-012"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1780,9 +1603,6 @@
     "derivation": "抵抗の電圧とリアクタンスによる電圧は位相が90°ずれているため、三平方の定理を使います。共振では \\(X_L=X_C\\)、すなわち \\(2\\pi f_0 L=1/(2\\pi f_0 C)\\) です。",
     "example": "\\(R=30\\,\\Omega\\)、\\(X_L=60\\,\\Omega\\)、\\(X_C=20\\,\\Omega\\)、\\(V_{\\mathrm e}=100\\,\\mathrm V\\) なら\n\\[Z=\\sqrt{30^2+40^2}=50\\,\\Omega\\]\n\\[I_{\\mathrm e}=2.0\\,\\mathrm A\\]",
     "misuse": "インピーダンスを抵抗とリアクタンスの単純な和にしません。",
-    "relatedProblemIds": [
-      "EM-012"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1835,10 +1655,6 @@
     "derivation": "電圧と電流の瞬時値を掛け、その積を1周期平均します。位相差に応じて \\(\\cos\\phi\\) の係数が残ります。",
     "example": "\\(V_{\\mathrm e}=100\\,\\mathrm V\\)、\\(I_{\\mathrm e}=2.0\\,\\mathrm A\\)、\\(\\phi=60^\\circ\\) なら\n\\[\\overline P=100\\cdot2.0\\cdot0.50=100\\,\\mathrm W\\]",
     "misuse": "電圧実効値と電流実効値の積が常に消費電力とは限りません。",
-    "relatedProblemIds": [
-      "EM-007",
-      "EM-020"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1880,9 +1696,6 @@
     "derivation": "ファラデーの法則から誘導起電力は巻数に比例します。損失がないので一次と二次の電力が等しく、電流比は電圧比の逆になります。",
     "example": "\\(N_1=500\\)、\\(N_2=100\\)、\\(V_1=100\\,\\mathrm V\\)、\\(I_2=2.0\\,\\mathrm A\\) なら\n\\[V_2=100\\frac{100}{500}=20\\,\\mathrm V\\]\n\\[I_1=2.0\\frac{100}{500}=0.40\\,\\mathrm A\\]",
     "misuse": "直流の一定電圧をそのまま変換することはできません。",
-    "relatedProblemIds": [
-      "EM-020"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1955,9 +1768,6 @@
     "derivation": "電荷が最大のとき電流は0、電流が最大のとき電荷は0です。コンデンサーの電圧は \\(Q/C\\)、コイルの電圧は電流の時間変化に比例します。電荷が \\(Q=Q_0\\cos\\omega t\\) と変化すると仮定すると、電流は電荷の時間変化、コイルの電圧はそのさらに時間変化です。回路の電圧のつり合いから \\(\\omega^2=1/(LC)\\) となり、周期は \\(2\\pi/\\omega\\) です。抵抗がないので電場・磁場のエネルギーの和は一定です。",
     "example": "\\(L=0.10\\,\\mathrm H\\)、\\(C=100\\,\\mu\\mathrm F\\) なら\n\\[T=2\\pi\\sqrt{0.10\\cdot100\\times10^{-6}}\\simeq0.020\\,\\mathrm s\\]",
     "misuse": "抵抗がある回路ではエネルギーが保存されず、振動が減衰します。",
-    "relatedProblemIds": [
-      "EM-010"
-    ],
     "cards": [
       {
         "type": "equation",

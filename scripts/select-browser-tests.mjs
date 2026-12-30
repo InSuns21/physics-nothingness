@@ -89,7 +89,7 @@ export function fromGit(base,{includeSharedData=false}={}){
     if(shared&&(!includeSharedData||!paths.some(p=>isContentPath(p))))return full('shared or unknown path');
     const basePaths=git(['ls-tree','-r','--name-only','-z',base,'content']).split('\0').filter(Boolean);
     if(basePaths.includes('content/formulas.json'))return full('content storage migration');
-    const old=collectContent(basePaths,path=>git(['show',base+':'+path]));
+    const old=collectContent(basePaths,path=>git(['show',base+':'+path]),{allowStoredBacklinks:true});
     const now=loadContent();
     const result=selectScope({paths:shared?paths.filter(p=>browserNeutral(p)||isContentPath(p)):paths,oldProblems:old.problems,oldFormulas:old.formulas,newProblems:now.problems,newFormulas:now.formulas});
     if(shared)return result.mode==='selected'?{...result,shared:true}:full('shared or unknown path');

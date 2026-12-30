@@ -42,22 +42,6 @@
     "derivation": "運動方程式より、\n\\[\\begin{aligned}ma&=-kx\\\\a&=-\\frac{k}{m}x\\end{aligned}\\]\n単振動の加速度 \\(a=-\\omega^2x\\) と比較します。\n\\[\\omega^2=\\frac{k}{m}\\]\n角振動数は正なので、\n\\[\\omega=\\sqrt{\\frac{k}{m}}\\]\n1周期で角度が \\(2\\pi\\) 進むため、周期は \\(T=2\\pi/\\omega\\) です。",
     "example": "\\(m=2.0\\,\\mathrm{kg}\\)、\\(k=8.0\\,\\mathrm{N/m}\\) のとき、\n\\[\\omega=\\sqrt{\\frac{8.0}{2.0}}=2.0\\,\\mathrm{rad/s}\\]\n\\[T=\\frac{2\\pi}{2.0}\\simeq3.1\\,\\mathrm s\\]",
     "misuse": "角振動数 \\(\\omega\\) と振動数 \\(f=1/T\\) は異なります。",
-    "relatedProblemIds": [
-      "SHM-107",
-      "SHM-003",
-      "SHM-004",
-      "SHM-002",
-      "THM-008",
-      "MIX-002",
-      "EM-022",
-      "SHM-104",
-      "SHM-101",
-      "SHM-102",
-      "SHM-103",
-      "MEC-114",
-      "SHM-106",
-      "SHM-108"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -120,14 +104,6 @@
     "derivation": "\\(t=0\\) では \\(\\cos 0=1\\)、\\(\\sin 0=0\\) なので、位置は \\(A\\)、速度は0です。\n位置を時間で微分すると速度が求まります。\n\\[\\begin{aligned}v&=\\frac{dx}{dt}\\\\&=-A\\omega\\sin(\\omega t)\\end{aligned}\\]\n速度を時間で微分すると、加速度が求まります。\n\\[\\begin{aligned}a&=\\frac{dv}{dt}\\\\&=-A\\omega^2\\cos(\\omega t)\\\\&=-\\omega^2x\\end{aligned}\\]",
     "example": "\\(A=0.10\\,\\mathrm m\\)、\\(\\omega=2.0\\,\\mathrm{rad/s}\\) のとき、最初に原点を通過するのは\n\\[\\omega t=\\frac{\\pi}{2}\\]\n\\[t=\\frac{\\pi}{4}\\simeq0.79\\,\\mathrm s\\]\nそのときの速度は\n\\[v=-0.10\\times2.0=-0.20\\,\\mathrm{m/s}\\]\n原点での加速度は\n\\[a=-\\omega^2\\times0=0\\,\\mathrm{m/s^2}\\]\n放した直後は\n\\[a(0)=-0.10\\times2.0^2=-0.40\\,\\mathrm{m/s^2}\\]",
     "misuse": "原点から動き始める場合には、この位置の式をそのまま使えません。速さは速度の絶対値です。",
-    "relatedProblemIds": [
-      "SHM-003",
-      "EM-022",
-      "SHM-104",
-      "MEC-114",
-      "SHM-106",
-      "SHM-108"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -190,14 +166,6 @@
     "derivation": "折り返し点では \\(x=\\pm A\\)、\\(v=0\\) です。\n\\[\\begin{aligned}E&=\\frac12m\\cdot0^2+\\frac12kA^2\\\\&=\\frac12kA^2\\end{aligned}\\]\n力学的エネルギーは保存されるので、運動中のどの位置でも同じ値です。",
     "example": "\\(k=8.0\\,\\mathrm{N/m}\\)、\\(A=0.10\\,\\mathrm m\\) のとき、\n\\[\\begin{aligned}E&=\\frac12\\times8.0\\times(0.10)^2\\\\&=0.040\\,\\mathrm J\\end{aligned}\\]",
     "misuse": "原点で弾性エネルギーは0になりますが、力学的エネルギーは0になりません。",
-    "relatedProblemIds": [
-      "SHM-003",
-      "SHM-002",
-      "SHM-101",
-      "SHM-103",
-      "SHM-106",
-      "SHM-108"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -255,15 +223,6 @@
     "derivation": "運動方程式F=maに復元力の形を代入すると加速度の式が得られます。ばねなら\n\\[\\omega^2=k/m\\]",
     "example": "角振動数3 rad/s、変位+0.2 mのとき、\n\\[a=-3^2\\times0.2=-1.8\\,\\mathrm{m/s^2}\\]",
     "misuse": "変位の原点はつり合い位置です。鉛直ばねでは自然長の位置とは一致しないことがあります。",
-    "relatedProblemIds": [
-      "SHM-105",
-      "SHM-107",
-      "SHM-004",
-      "SHM-101",
-      "SHM-102",
-      "MEC-114",
-      "SHM-106"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -326,13 +285,6 @@
     "derivation": "変位の式を時刻で微分すると速度の式が得られます。t=0を代入すれば初期条件の式になります。また、両式を二乗して足すと\n\\[A^2=x_0^2+(v_0/\\omega)^2\\]",
     "example": "角振動数2 rad/s、初期変位0、初速度+0.6 m/sでは、\n\\[A=0.6/2=0.30\\,\\mathrm m\\]\n\\[\\phi=-\\pi/2\\]\nこのときx=0.30 sin(2t)です。",
     "misuse": "cosだけから位相を決めず、速度の符号も使います。角度はradで計算します。",
-    "relatedProblemIds": [
-      "SHM-105",
-      "MIX-002",
-      "SHM-104",
-      "SHM-101",
-      "SHM-103"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -380,9 +332,6 @@
     "derivation": "並列では伸びxが同じで力が加わり、直列では力Fが同じで伸びが加わります。\n\\[x=\\frac F{k_1}+\\frac F{k_2}\\]",
     "example": "ばね定数が20 N/mと30 N/mなら、\n\\[k_{\\parallel}=20+30=50\\,\\mathrm{N/m}\\]\n\\[k_{\\mathrm{series}}=\\frac{20\\times30}{20+30}=12\\,\\mathrm{N/m}\\]",
     "misuse": "直列で力が等しいとするには、中間接続点の質量などを無視できる必要があります。",
-    "relatedProblemIds": [
-      "SHM-002"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -430,9 +379,6 @@
     "derivation": "接線方向の力は−mg sinθです。弧に沿う変位をs=lθとすると、\n\\[F\\simeq-mg\\theta=-\\frac{mg}{l}s\\]\nしたがって角振動数は√(g/l)です。",
     "example": "長さ0.90 m、重力加速度10 m/s²なら、\n\\[T\\simeq2\\pi\\sqrt{0.90/10}=0.60\\pi\\]\n\\[\\simeq1.88\\,\\mathrm s\\]",
     "misuse": "振れ角が大きい場合、周期はこの近似からずれます。糸の長さだけでなく支点から重心までを測ります。",
-    "relatedProblemIds": [
-      "SHM-102"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -505,7 +451,6 @@
     "derivation": "運動方程式はma=−kx−bvです。上の変位を時刻で2回微分して代入すれば、指数と三角関数の係数から条件を確かめられます。一般の微分方程式の解法は大学入門です。",
     "example": "m=1 kg、b=2 kg/s、k=5 N/mなら、\n\\[\\gamma=1\\,\\mathrm{s^{-1}},\\quad\\omega_d=2\\,\\mathrm{rad/s}\\]\n1 s後の包絡線の大きさは初めのe⁻¹≃0.37倍です。",
     "misuse": "包絡線の大きさと瞬間の変位は異なります。減衰が強すぎる場合は振動しません。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -568,7 +513,6 @@
     "derivation": "定常変位をA cos(Ωt−δ)と置いて運動方程式に代入し、外力と同位相の成分と90°ずれた成分を比較します。\n\\[F_0^2=A^2\\{(k-m\\Omega^2)^2+(b\\Omega)^2\\}\\]",
     "example": "m=1 kg、k=4 N/m、b=1 kg/s、F₀=2 N、Ω=2 rad/sなら、\n\\[A=2/\\sqrt{0^2+2^2}=1\\,\\mathrm m\\]",
     "misuse": "抵抗のある系で最大振幅になる角振動数は一般に√(k/m)と厳密には一致しません。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -621,7 +565,6 @@
     "derivation": "同位相でx₁=x₂なら中央ばねは伸縮せず、質点1の合力は−kx₁です。逆位相でx₂=−x₁なら中央ばねの伸びはx₂−x₁=−2x₁なので、\n\\[F_1=-kx_1-2k_cx_1\\]\n単振動の角振動数が得られます。",
     "example": "m=1 kg、k=4 N/m、k_c=6 N/mなら、\n\\[\\omega_{\\mathrm{same}}=2\\,\\mathrm{rad/s}\\]\n\\[\\omega_{\\mathrm{opposite}}=4\\,\\mathrm{rad/s}\\]",
     "misuse": "一般の初期条件で二質点が常に同位相または逆位相になるわけではありません。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",

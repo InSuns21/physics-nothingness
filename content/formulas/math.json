@@ -37,7 +37,6 @@
     "derivation": "ベクトルの大きさは三平方の定理から求められます。内積の成分表示は余弦定理から得られます。",
     "example": "力 \\((3,4)\\,\\mathrm N\\) と変位 \\((2,0)\\,\\mathrm m\\) の内積は\n\\[3\\times2+4\\times0=6\\,\\mathrm J\\]",
     "misuse": "内積を大きさの積と混同しない。垂直なら零、逆向きなら負。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -95,9 +94,6 @@
     "derivation": "単位円上の座標の定義から、任意の大きさのベクトルへ拡張する。",
     "example": "大きさ \\(10\\,\\mathrm N\\) の力が正の \\(x\\) 軸と \\(30^\\circ\\) をなすとき、\n\\[\\begin{aligned}F_x&=10\\cos30^\\circ\\\\&=5\\sqrt3\\simeq8.7\\,\\mathrm N\\\\F_y&=10\\sin30^\\circ=5.0\\,\\mathrm N\\end{aligned}\\]",
     "misuse": "角度をどの軸から測るか確認します。成分の符号はベクトルの向きで決まります。",
-    "relatedProblemIds": [
-      "MEC-104"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -155,9 +151,6 @@
     "derivation": "微分係数は、変化の割合の極限として定義します。合成関数では外側の関数と内側の関数の微分を掛けます。",
     "example": "位置が \\(x=0.20\\cos(2t)\\,\\mathrm m\\)（\\(t\\) は秒）のとき、\n\\[v=-0.40\\sin(2t)\\,\\mathrm{m/s}\\]\n\\(t=\\pi/4\\,\\mathrm s\\) では \\(v=-0.40\\,\\mathrm{m/s}\\) です。",
     "misuse": "合成関数の微分で内側の係数を落とさない。瞬間変化率と区間平均を区別。",
-    "relatedProblemIds": [
-      "SHM-003"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -210,7 +203,6 @@
     "derivation": "変化の割合を区間全体で積分すると、その区間での変化量になります。",
     "example": "速度が \\(v=2t\\,\\mathrm{m/s}\\)（\\(t\\) は秒）のとき、0秒から3秒までの変位は\n\\[\\begin{aligned}\\int_0^3 2t\\,dt&=[t^2]_0^3\\\\&=9\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "変位は符号付き。道のりには速さの積分が必要。積分定数は定積分で相殺される。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -263,7 +255,6 @@
     "derivation": "合成関数の微分則により、左辺の原始関数を時間微分すると右辺に等しくなる。",
     "example": "\\(k=2\\,\\mathrm{s^{-1}}\\)、\\(y(0)=3\\,\\mathrm m\\) のとき、\n\\[\\frac{dy}{dt}=-ky\\]\n\\[\\begin{aligned}y(t)&=3e^{-kt}\\,\\mathrm m\\\\y(1)&=3e^{-2}\\simeq0.406\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "零解を割り算で失わない。分離できない方程式にはそのまま適用しない。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -321,7 +312,6 @@
     "derivation": "自然対数の微分と合成関数の微分則を用いる。",
     "example": "\\(y=y_0e^{kt}\\)、\\(k=0.5\\,\\mathrm{s^{-1}}\\) のとき、\n\\[\\frac{1}{y}\\frac{dy}{dt}=k=0.5\\,\\mathrm{s^{-1}}\\]",
     "misuse": "次元のある量を無条件に対数へ入れない。絶対変化率と相対変化率を区別。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -373,7 +363,6 @@
     "derivation": "テイラーの定理。定数項・1次項・2次項を残し、残差を3次のオーダーで評価する。",
     "example": "\\[\\begin{aligned}e^{0.1}&\\simeq1+0.1+\\frac{0.1^2}{2}\\\\&=1.105\\end{aligned}\\]\n真値は約1.10517、絶対誤差は約0.00017です。",
     "misuse": "離れた点では精度を保証しない。無限級数と有限次数の近似を区別。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -416,7 +405,6 @@
     "derivation": "関数 \\(f(\\varepsilon)=(1+\\varepsilon)^\\alpha\\) は \\(\\varepsilon=0\\) で値が1、微分係数が \\(\\alpha\\) です。グラフを接線で近似するとこの式になります。",
     "example": "\\[\\begin{aligned}(1.02)^2&\\simeq1+2\\times0.02\\\\&=1.04\\end{aligned}\\]\n正確な値は1.0404です。",
     "misuse": "\\(|\\varepsilon|\\) が小さい場合の近似です。正確な等式ではありません。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -459,7 +447,6 @@
     "derivation": "単位円から \\(\\theta\\) が0に近づくとき、\\(\\sin\\theta/\\theta\\) と \\(\\tan\\theta/\\theta\\) は1に近づきます。\\(\\cos\\theta\\) は半角の公式から近似できます。\n\\[\\begin{aligned}\\cos\\theta&=1-2\\sin^2\\frac{\\theta}{2}\\\\&\\simeq1-\\frac{\\theta^2}{2}\\end{aligned}\\]",
     "example": "\\(\\theta=0.10\\,\\mathrm{rad}\\) のとき、\n\\[\\sin\\theta\\simeq0.10\\]\n\\[\\cos\\theta\\simeq1-\\frac{0.10^2}{2}=0.995\\]\n正確な値に近い値が得られます。",
     "misuse": "角度を度で表した数値をそのまま代入しないようにします。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -512,7 +499,6 @@
     "derivation": "固定した変数を定数として通常の微分を行う。",
     "example": "\\(V=xy^2\\)、\\(x=2\\,\\mathrm m\\)、\\(y=3\\,\\mathrm m\\) のとき、\n\\[V_x=y^2=9\\,\\mathrm{m^2}\\]\n\\[V_y=2xy=12\\,\\mathrm{m^2}\\]",
     "misuse": "\\(y\\) も同時に変わるときの変化率とは異なります。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -575,7 +561,6 @@
     "derivation": "多変数関数の一次近似。偏微分は残りの独立変数を固定して評価する。",
     "example": "\\(A=xy\\)、\\(x=2\\,\\mathrm m\\)、\\(y=3\\,\\mathrm m\\)、\\(\\Delta x=\\Delta y=0.01\\,\\mathrm m\\) のとき、\n\\[\\begin{aligned}\\Delta A&\\simeq3\\times0.01+2\\times0.01\\\\&=0.05\\,\\mathrm{m^2}\\end{aligned}\\]\n正確な変化量は \\(0.0501\\,\\mathrm{m^2}\\) です。",
     "misuse": "有限変化で交差項を無視できるか確認する。独立変数が拘束されるときは拘束式も用いる。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -633,7 +618,6 @@
     "derivation": "一次変化の分散を取ると、無相関の場合に分散の和になる。",
     "example": "\\(L=x+y\\)、\\(u_x=0.03\\,\\mathrm m\\)、\\(u_y=0.04\\,\\mathrm m\\) で入力が無相関なら、\n\\[\\begin{aligned}u_L&=\\sqrt{0.03^2+0.04^2}\\\\&=0.05\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "最大誤差の上限と標準不確かさを混同しない。絶対誤差の最大値なら条件次第で和を用いる。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -685,7 +669,6 @@
     "derivation": "単位を持つ量同士の比で次元が相殺される。逆変換で元の量を復元する。",
     "example": "\\(L=0.20\\,\\mathrm m\\)、\\(T=1.20\\,\\mathrm s\\)、\\(x=0.10\\,\\mathrm m\\)、\\(t=0.30\\,\\mathrm s\\) のとき、\n\\[X=\\frac{0.10}{0.20}=0.50\\]\n\\[\\tau=\\frac{0.30}{1.20}=0.25\\]",
     "misuse": "数値を単にSI単位に直す操作ではない。基準量を途中で変えない。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -738,9 +721,6 @@
     "derivation": "曲線の接線の傾きは微分係数です。横軸とグラフで囲まれた面積は積分で計算できます。",
     "example": "速度が \\(2\\,\\mathrm{m/s}\\) で3秒続き、その後 \\(-1\\,\\mathrm{m/s}\\) で2秒続くとき、変位は\n\\[2\\times3+(-1)\\times2=4\\,\\mathrm m\\]\n道のりは\n\\[2\\times3+1\\times2=8\\,\\mathrm m\\]",
     "misuse": "曲線の接線と原点からの傾きを混同しない。面積の符号と軸の単位を確認する。",
-    "relatedProblemIds": [
-      "SHM-003"
-    ],
     "cards": [
       {
         "type": "equation",

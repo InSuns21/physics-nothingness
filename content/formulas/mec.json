@@ -27,18 +27,6 @@
     "derivation": "力の大きさは伸び・縮みの大きさに比例します。\n\\[|F|=k|x|\\]\nばねの力は変位と逆向きなので、符号を含めると \\(F=-kx\\) となります。",
     "example": "ばね定数が \\(20\\,\\mathrm{N/m}\\)、自然長からの変位が \\(0.10\\,\\mathrm m\\) のとき、\n\\[\\begin{aligned}F&=-20\\times0.10\\\\&=-2.0\\,\\mathrm N\\end{aligned}\\]\n力は負の向きにはたらきます。",
     "misuse": "負号は力の向きを表します。力の大きさを聞かれた場合は正の値で答えます。",
-    "relatedProblemIds": [
-      "SHM-107",
-      "SHM-003",
-      "THM-002",
-      "MEC-011",
-      "SHM-002",
-      "SHM-101",
-      "SHM-103",
-      "SHM-106",
-      "SHM-108",
-      "MIX-101"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -86,13 +74,6 @@
     "derivation": "位置の差を時間で割ります。\n\\[v_{A/B}=\\frac{\\Delta x_A-\\Delta x_B}{\\Delta t}\\]",
     "example": "右を正とし、Aが7 m/s、Bが3 m/sで右に進むとき、\n\\[v_{A/B}=7-3=4\\,\\mathrm{m/s}\\]",
     "misuse": "速さだけを引かず、向きの符号を含めます。",
-    "relatedProblemIds": [
-      "MEC-009",
-      "MEC-004",
-      "MEC-013",
-      "WAV-013",
-      "MEC-106"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -150,24 +131,6 @@
     "derivation": "速度と時刻のグラフは直線です。変位は符号付き面積なので、\n\\[x=\\frac{v_0+v}{2}t\\]\n速度の式を代入すると第2式が得られます。時間を消去すると第3式になります。",
     "example": "初速度2 m/s、加速度3 m/s²で4 s進むと、\n\\[\\begin{aligned}v&=2+3\\times4=14\\,\\mathrm{m/s}\\\\x&=2\\times4+\\tfrac12\\times3\\times4^2\\\\&=32\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "加速度が変わる運動にそのまま使いません。変位と道のりも区別します。",
-    "relatedProblemIds": [
-      "SHM-105",
-      "MEC-001",
-      "MEC-009",
-      "EM-003",
-      "MEC-004",
-      "MEC-013",
-      "MEC-011",
-      "EM-011",
-      "WAV-012",
-      "MEC-101",
-      "EM-022",
-      "MEC-104",
-      "MEC-116",
-      "MEC-111",
-      "MEC-120",
-      "MEC-106"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -230,11 +193,6 @@
     "derivation": "初速度を水平と鉛直に分け、\n\\[a_x=0,\\quad a_y=-g\\]\nそれぞれに等加速度運動の式を使います。",
     "example": "初速度成分を水平方向6 m/s、鉛直方向8 m/s、重力加速度を10 m/s²とすると、1 s後は\n\\[\\begin{aligned}x&=6\\times1=6\\,\\mathrm m\\\\y&=8\\times1-5\\times1^2=3\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "頂点では鉛直速度が0ですが、水平速度と重力は0になりません。",
-    "relatedProblemIds": [
-      "MEC-104",
-      "MEC-103",
-      "MEC-111"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -282,53 +240,6 @@
     "derivation": "運動の第2法則そのものです。加速度は合力と同方向で、質量が大きいほど同じ力に対する加速度は小さくなります。",
     "example": "水平な床上の2 kgの物体に右向き10 N、左向き4 Nの水平力がはたらくと、\n\\[a=\\frac{10-4}{2}=3\\,\\mathrm{m/s^2}\\]",
     "misuse": "作用・反作用は異なる物体にはたらくため、一つの物体の合力として相殺しません。",
-    "relatedProblemIds": [
-      "SHM-105",
-      "SHM-107",
-      "EM-008",
-      "EM-013",
-      "MEC-001",
-      "MEC-002",
-      "MEC-004",
-      "MEC-005",
-      "MEC-009",
-      "MEC-010",
-      "MEC-011",
-      "MEC-012",
-      "MEC-013",
-      "SHM-002",
-      "SHM-004",
-      "THM-002",
-      "THM-003",
-      "MEC-008",
-      "ATM-006",
-      "THM-008",
-      "THM-010",
-      "THM-013",
-      "MEC-101",
-      "EM-022",
-      "MEC-107",
-      "MEC-102",
-      "MEC-112",
-      "MEC-105",
-      "MEC-109",
-      "SHM-101",
-      "MEC-104",
-      "SHM-102",
-      "MEC-103",
-      "SHM-103",
-      "MEC-120",
-      "MEC-114",
-      "MEC-108",
-      "MEC-119",
-      "MEC-106",
-      "MEC-115",
-      "MEC-121",
-      "SHM-106",
-      "EM-032",
-      "MIX-101",
-      "MEC-122"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -386,16 +297,6 @@
     "derivation": "静止中はつり合いに必要な摩擦力を求め、最大値と比較します。すべり出した後は動摩擦力を使います。",
     "example": "垂直抗力20 N、静止摩擦係数0.4、動摩擦係数0.3とすると、\n\\[f_{s,\\max}=0.4\\times20=8\\,\\mathrm N\\]\n水平に5 Nで引いて静止していれば静止摩擦力は5 N、すべっていれば\n\\[f_k=0.3\\times20=6\\,\\mathrm N\\]",
     "misuse": "静止摩擦力を常に最大値としません。斜面や鉛直方向の外力があるとNはmgとは限りません。",
-    "relatedProblemIds": [
-      "MEC-009",
-      "MEC-012",
-      "MEC-008",
-      "MEC-118",
-      "MEC-102",
-      "MEC-119",
-      "MEC-121",
-      "MEC-122"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -463,14 +364,6 @@
     "derivation": "断面積S、深さhの液柱を考えると、底面と上面の圧力差による力が液柱の重さに等しいので、\n\\[(p-p_0)S=\\rho Shg\\]",
     "example": "水の密度を1000 kg/m³、重力加速度を10 m/s²とすると、深さ0.30 mで液面より増えた圧力は\n\\[p-p_0=1000\\times10\\times0.30=3000\\,\\mathrm{Pa}\\]",
     "misuse": "液面からの深さであり、底からの高さではありません。圧力差と絶対圧を区別します。",
-    "relatedProblemIds": [
-      "MEC-002",
-      "MEC-007",
-      "THM-003",
-      "THM-011",
-      "THM-013",
-      "MEC-109"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -523,16 +416,6 @@
     "derivation": "上面より下面の圧力が大きいため上向きの合力が生じます。断面積S、高さhの直方体なら\n\\[F_B=(\\rho gh)S=\\rho gV\\]",
     "example": "水中に完全に沈んだ物体の体積が0.002 m³、重力加速度10 m/s²なら\n\\[F_B=1000\\times10\\times0.002=20\\,\\mathrm N\\]",
     "misuse": "一部だけ水に入っていれば水中の体積を使います。物体の密度ではなく流体の密度です。",
-    "relatedProblemIds": [
-      "MEC-001",
-      "MEC-002",
-      "MEC-010",
-      "SHM-004",
-      "THM-003",
-      "ATM-006",
-      "THM-013",
-      "MEC-109"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -585,14 +468,6 @@
     "derivation": "棒の支点から距離rの位置に角度θで力がはたらくと、棒に垂直な成分はF sinθなので、\n\\[M=Fr\\sin\\theta=Fl\\]\n静止には並進と回転の両方のつり合いが必要です。",
     "example": "軽い水平棒の支点から左に0.30 mの位置に下向き20 N、右に0.60 mの位置に下向きの力Fを加えて静止させると、\n\\[20\\times0.30=F\\times0.60\\]\n\\[F=10\\,\\mathrm N\\]",
     "misuse": "支点から作用点までの距離を無条件に使わず、作用線までの垂直距離を使います。",
-    "relatedProblemIds": [
-      "MEC-006",
-      "MEC-008",
-      "MEC-102",
-      "MEC-112",
-      "MEC-105",
-      "MEC-119"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -650,18 +525,6 @@
     "derivation": "重心を支点として重さによるモーメントがつり合う位置は\n\\[m_1(x_1-x_G)+m_2(x_2-x_G)=0\\]\nこれを解き、時間変化を取ると速度の式も得られます。",
     "example": "1 kgの物体が0 m、3 kgの物体が4 mにあるとき、\n\\[x_G=\\frac{1\\times0+3\\times4}{1+3}=3\\,\\mathrm m\\]",
     "misuse": "位置を単純平均できるのは質量が等しい場合です。",
-    "relatedProblemIds": [
-      "MEC-006",
-      "MEC-004",
-      "SHM-002",
-      "MEC-118",
-      "MEC-107",
-      "MEC-102",
-      "MEC-112",
-      "MEC-120",
-      "MEC-106",
-      "MEC-121"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -714,12 +577,6 @@
     "derivation": "変位方向の力の成分は\n\\[F_{\\parallel}=F\\cos\\theta\\]\n仕事はこの成分と変位の積です。",
     "example": "10 Nの力と変位が60°をなし、2 m移動したとき、\n\\[W=10\\times2\\times\\tfrac12=10\\,\\mathrm J\\]",
     "misuse": "力があっても変位に垂直なら仕事は0です。逆向きの力の仕事は負になります。",
-    "relatedProblemIds": [
-      "MEC-011",
-      "MEC-007",
-      "EM-022",
-      "MEC-118"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -777,21 +634,6 @@
     "derivation": "一定の合力による直線運動では、運動方程式と等加速度の関係より\n\\[W=max=\\frac12m(v^2-v_0^2)\\]\nしたがって運動エネルギーの変化が仕事に等しくなります。",
     "example": "2 kgの物体の速さが3 m/sから5 m/sに増えたとき、\n\\[W_{\\mathrm{net}}=\\tfrac12\\times2(25-9)=16\\,\\mathrm J\\]",
     "misuse": "一つの力の仕事を、他の力を無視して運動エネルギー変化と等置しません。",
-    "relatedProblemIds": [
-      "EM-008",
-      "MEC-007",
-      "MEC-009",
-      "MEC-011",
-      "SHM-004",
-      "ATM-015",
-      "MEC-105",
-      "MEC-110",
-      "MEC-113",
-      "MEC-118",
-      "MEC-121",
-      "EM-032",
-      "MIX-101"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -858,19 +700,6 @@
     "derivation": "重力がする仕事は位置エネルギーの減少に等しくなります。ばねも力と変位のグラフの三角形の面積より、自然長からの変位に対応する位置エネルギーは\n\\[U_s=\\frac12kx^2\\]\nとなります。",
     "example": "質量1 kgの物体を高さ2 mで静かに放すと、重力加速度10 m/s²、空気抵抗なしとして地面直前では\n\\[\\tfrac12\\times1\\times v^2=1\\times10\\times2\\]\n\\[v=\\sqrt{40}\\simeq6.3\\,\\mathrm{m/s}\\]",
     "misuse": "摩擦が仕事をする場合、力学的エネルギーだけが保存するとは限りません。",
-    "relatedProblemIds": [
-      "MEC-004",
-      "MEC-011",
-      "MEC-005",
-      "MEC-101",
-      "MEC-118",
-      "MEC-116",
-      "MEC-113",
-      "MEC-103",
-      "MEC-106",
-      "MEC-121",
-      "SHM-106"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -933,10 +762,6 @@
     "derivation": "一定の力と速度では変位がvtなので、\n\\[\\frac{W}{t}=\\frac{Fvt\\cos\\theta}{t}=Fv\\cos\\theta\\]\n変化する場合も短い時間について同じ関係が成り立ちます。",
     "example": "進行方向に30 Nの力を加え、速さ2 m/sの瞬間、\n\\[P=30\\times2=60\\,\\mathrm W\\]",
     "misuse": "仕事率の単位W（ワット）と仕事の記号Wを混同しません。",
-    "relatedProblemIds": [
-      "MEC-105",
-      "EM-032"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -993,13 +818,6 @@
     "derivation": "運動方程式に時間を掛けると、\n\\[F\\Delta t=ma\\Delta t=m(v_2-v_1)\\]\nとなります。",
     "example": "0.5 kgの物体に右向き4 Nの合力が0.25 sはたらくと、\n\\[I=4\\times0.25=1.0\\,\\mathrm{N\\,s}\\]\n\\[\\Delta v=1.0/0.5=2.0\\,\\mathrm{m/s}\\]",
     "misuse": "力積と力を区別します。運動量も符号を含む量です。",
-    "relatedProblemIds": [
-      "ATM-004",
-      "EM-008",
-      "EM-026",
-      "SHM-002",
-      "MEC-110"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1047,18 +865,6 @@
     "derivation": "作用・反作用の力積が逆符号で等しいため、\n\\[\\Delta p_1+\\Delta p_2=0\\]\nとなります。",
     "example": "1 kgの物体が右向き6 m/sで静止した2 kgの物体に衝突し一体となると、\n\\[1\\times6+2\\times0=(1+2)v'\\]\n\\[v'=2\\,\\mathrm{m/s}\\]",
     "misuse": "非弾性衝突でも外力の力積が0なら運動量は保存しますが、運動エネルギーは一般に保存しません。",
-    "relatedProblemIds": [
-      "EM-008",
-      "MEC-007",
-      "MEC-009",
-      "SHM-002",
-      "ATM-009",
-      "ATM-015",
-      "MEC-113",
-      "MEC-111",
-      "SHM-103",
-      "MEC-106"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1106,13 +912,6 @@
     "derivation": "接近から分離に変わるため、相対速度の比に負号を付けます。運動量保存と組み合わせて衝突後の速度を決めます。",
     "example": "衝突前に右向き4 m/sの物体1と静止の物体2、衝突後の速度が1 m/sと3 m/sであるとき、\n\\[e=-\\frac{3-1}{0-4}=0.5\\]",
     "misuse": "物体の一方の速さの比ではありません。斜め衝突では接触面の法線成分を使います。",
-    "relatedProblemIds": [
-      "ATM-015",
-      "MEC-110",
-      "MEC-116",
-      "MEC-113",
-      "MEC-111"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1174,23 +973,6 @@
     "derivation": "短時間に回転する角をΔθとすると、速度の変化の大きさは約vΔθです。時間で割ると\n\\[a=v\\omega=\\frac{v^2}{r}\\]",
     "example": "質量0.5 kg、半径2 m、速さ4 m/sの等速円運動では、\n\\[a=4^2/2=8\\,\\mathrm{m/s^2}\\]\n\\[F_{\\mathrm{in}}=0.5\\times8=4\\,\\mathrm N\\]",
     "misuse": "向心力という新しい力を足しません。実在する力の中心向き成分の合計が必要な向心力です。",
-    "relatedProblemIds": [
-      "SHM-107",
-      "ATM-005",
-      "MEC-003",
-      "MEC-004",
-      "MEC-005",
-      "MEC-008",
-      "MEC-012",
-      "MEC-107",
-      "MEC-105",
-      "EM-028",
-      "SHM-102",
-      "MEC-103",
-      "MEC-108",
-      "MEC-115",
-      "MEC-122"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1253,12 +1035,6 @@
     "derivation": "慣性系の加速度を観測系の加速度と相対加速度に分けると\n\\[m(a_{\\mathrm{rel}}+a_0)=F\\]\nなので相対運動には−ma₀を加えます。円運動で静止して見える物体には、実際の中心向き合力と等しい遠心力を加えます。",
     "example": "右向き2 m/s²で加速する車内の質量3 kgの物体では、\n\\[F_{\\mathrm{inertial}}=-3\\times2=-6\\,\\mathrm N\\]",
     "misuse": "慣性系の運動方程式に慣性力を重ねて足しません。回転系内で移動する物体には他の慣性力も生じます。",
-    "relatedProblemIds": [
-      "MEC-002",
-      "MEC-005",
-      "MEC-008",
-      "MEC-115"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1316,13 +1092,6 @@
     "derivation": "万有引力の法則を質量mの物体の運動方程式に代入すると\n\\[mg=GMm/r^2\\]\n質量mが消えます。",
     "example": "ある天体の表面半径をR、そこでのgを8 m/s²とすると、中心から2Rでは\n\\[g'=8/2^2=2\\,\\mathrm{m/s^2}\\]",
     "misuse": "地表からの高度をrとして代入しません。中心からの距離はRと高度の和です。",
-    "relatedProblemIds": [
-      "MEC-013",
-      "MEC-003",
-      "MEC-107",
-      "MEC-114",
-      "MEC-115"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1380,7 +1149,6 @@
     "derivation": "万有引力を中心向きの合力として、\n\\[\\frac{GMm}{r^2}=\\frac{mv^2}{r}\\]\n周期は円周を速さで割ります。",
     "example": "GM=4.0×10¹⁴ m³/s²、r=1.0×10⁷ mなら、\n\\[v=\\sqrt{4.0\\times10^7}\\simeq6.3\\times10^3\\,\\mathrm{m/s}\\]\n\\[T=\\frac{2\\pi\\times10^7}{6.32\\times10^3}\\simeq9.9\\times10^3\\,\\mathrm s\\]",
     "misuse": "軌道の半径を高度と混同せず、円軌道の速さを楕円軌道全体に適用しません。",
-    "relatedProblemIds": [],
     "cards": [
       {
         "type": "equation",
@@ -1442,9 +1210,6 @@
     "derivation": "万有引力に逆らって無限遠へ運ぶ仕事はGMm/rです。脱出ぎりぎりでは無限遠の運動エネルギーも0なので、\n\\[\\frac12mv_{\\mathrm{esc}}^2-\\frac{GMm}{r}=0\\]",
     "example": "同じ地点で円軌道の速さが5 km/sなら、\n\\[v_{\\mathrm{esc}}=\\sqrt2\\times5\\simeq7.1\\,\\mathrm{km/s}\\]",
     "misuse": "地表付近だけのmghを無限遠まで適用しません。位置エネルギーの基準も統一します。",
-    "relatedProblemIds": [
-      "MEC-003"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1501,9 +1266,6 @@
     "derivation": "中心向きの力は中心まわりの回転の効果を持たないため、面積速度は一定になります。第3法則は円軌道では\n\\[T=2\\pi\\sqrt{a^3/(GM)}\\]\nから確かめられます。楕円軌道については法則として用います。",
     "example": "同じ天体を回る二つの衛星で長半径が4倍なら、\n\\[\\frac{T_2}{T_1}=4^{3/2}=8\\]\n公転周期は8倍です。",
     "misuse": "楕円の長半径は瞬間の中心距離とは異なります。",
-    "relatedProblemIds": [
-      "MEC-003"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -1561,9 +1323,6 @@
     "derivation": "分離前後で全質量を同じ系に含めて運動量保存を適用します。分離後の残りの質量はM−Δmです。",
     "example": "静止した5 kgの物体から1 kgを左向き8 m/sで分離すると、\n\\[0=4v+1\\times(-8)\\]\n\\[v=2\\,\\mathrm{m/s}\\]",
     "misuse": "分離速度が本体に対する相対速度で与えられる場合はuにそのまま代入しません。連続的な質量変化の微分方程式とは区別します。",
-    "relatedProblemIds": [
-      "MEC-007"
-    ],
     "cards": [
       {
         "type": "equation",

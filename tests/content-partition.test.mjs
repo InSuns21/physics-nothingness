@@ -4,13 +4,13 @@ import {collectContent,loadContent,formulaOrder,isContentPath} from '../src/cont
 import {validate} from '../src/schema.mjs';
 import {renderFormulaPage,formulaCardData,renderFormulaFragment} from '../src/render.mjs';
 const m='content/formulas/mec.json',a='content/formulas/math.json',p='content/problems/mec/MEC-001.json';
-const rows={[m]:[{id:'MEC-X',category:'MEC'}],[a]:[{id:'MATH-X',category:'MATH'}],[p]:{id:'MEC-001',category:'MEC',track:'normal'}};
+const rows={[m]:[{id:'MEC-X',category:'MEC'}],[a]:[{id:'MATH-X',category:'MATH'}],[p]:{id:'MEC-001',category:'MEC',track:'normal',formulaIds:[]}};
 const load=(data=rows)=>collectContent(Object.keys(data),path=>JSON.stringify(data[path]));
 test('partitioned loader uses category and ID order, rejects ambiguous or malformed input',()=>{
   assert.deepEqual(load().formulas.map(f=>f.id),['MEC-X','MATH-X']);
   assert.equal(formulaOrder.at(-1),'MATH');assert.ok(isContentPath(m)&&isContentPath(p));
   const extra='content/problems/extra/engineering/EX-ENG-01.json';
-  assert.equal(load({...rows,[extra]:{id:'EX-ENG-01',category:'MEC',track:'extra'}}).problems[0].id,'EX-ENG-01');
+  assert.equal(load({...rows,[extra]:{id:'EX-ENG-01',category:'MEC',track:'extra',formulaIds:[]}}).problems[0].id,'EX-ENG-01');
   for(const bad of [
     {...rows,[m]:[]},{...rows,[m]:[{id:'MEC-X',category:'MATH'}]},
     {...rows,[a]:[{id:'MEC-X',category:'MATH'}]},

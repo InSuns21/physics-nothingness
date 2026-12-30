@@ -32,22 +32,6 @@
     "derivation": "1周期に進む距離は \\(\\lambda\\) なので、\n\\[v=\\frac{\\lambda}{T}=f\\lambda\\]",
     "example": "波長 \\(0.80\\,\\mathrm m\\)、振動数 \\(5.0\\,\\mathrm{Hz}\\) なら、\n\\[v=5.0\\times0.80=4.0\\,\\mathrm{m/s}\\]\n\\[T=1/5.0=0.20\\,\\mathrm s\\]",
     "misuse": "変位と位置のグラフからは波長、変位と時刻のグラフからは周期を読み取ります。",
-    "relatedProblemIds": [
-      "WAV-001",
-      "WAV-003",
-      "WAV-004",
-      "WAV-006",
-      "WAV-005",
-      "WAV-007",
-      "WAV-009",
-      "WAV-008",
-      "MIX-002",
-      "WAV-010",
-      "WAV-012",
-      "WAV-013",
-      "WAV-015",
-      "MIX-103"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -115,13 +99,6 @@
     "derivation": "原点の振動が位置 \\(x\\) に届くまで \\(x/v\\) だけ遅れます。原点の式の時刻を置き換えます。\n\\[y=A\\sin\\frac{2\\pi}{T}\\left(t-\\frac{x}{v}\\right)\\]\n\\(vT=\\lambda\\) を使えば主公式になります。",
     "example": "振幅 \\(0.020\\,\\mathrm m\\)、周期 \\(0.40\\,\\mathrm s\\)、波長 \\(0.80\\,\\mathrm m\\)。位置 \\(0.20\\,\\mathrm m\\)、時刻 \\(0.20\\,\\mathrm s\\) では、\n\\[y=0.020\\sin 2\\pi(0.50-0.25)\\]\n\\[y=0.020\\,\\mathrm m\\]",
     "misuse": "進行方向が逆なら位置の項の符号が変わります。初期位相が違う場合も式をそのまま使えません。",
-    "relatedProblemIds": [
-      "WAV-005",
-      "MIX-002",
-      "WAV-010",
-      "WAV-011",
-      "WAV-015"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -179,19 +156,6 @@
     "derivation": "正弦波の三角関数の中身が位相です。位置差だけによる位相の変化は \\(-2\\pi\\Delta x/\\lambda\\)、時刻差だけなら \\(2\\pi\\Delta t/T\\) です。",
     "example": "波長 \\(0.60\\,\\mathrm m\\) の波で位置の差が \\(0.15\\,\\mathrm m\\) なら、\n\\[|\\Delta\\phi|=2\\pi\\times\\frac{0.15}{0.60}=\\frac{\\pi}{2}\\,\\mathrm{rad}\\]",
     "misuse": "位置も時刻も異なる2点では両方の項を考えます。同位相は位相差が0だけでなく \\(2\\pi\\) の整数倍の場合も含みます。",
-    "relatedProblemIds": [
-      "OPT-009",
-      "OPT-011",
-      "OPT-015",
-      "WAV-005",
-      "WAV-009",
-      "WAV-008",
-      "MIX-002",
-      "WAV-010",
-      "WAV-011",
-      "WAV-015",
-      "MIX-102"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -234,13 +198,6 @@
     "derivation": "媒質の変位が小さく、波が互いの進行を乱さないとき、各波の変位を加えたものも波として成り立ちます。",
     "example": "ある瞬間に2波の変位が \\(+0.030\\,\\mathrm m\\) と \\(-0.010\\,\\mathrm m\\) なら、\n\\[y=0.030-0.010=0.020\\,\\mathrm m\\]",
     "misuse": "振幅の大きさだけを足すのではなく、その瞬間の符号付き変位を足します。",
-    "relatedProblemIds": [
-      "OPT-011",
-      "WAV-003",
-      "WAV-005",
-      "WAV-010",
-      "WAV-011"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -288,11 +245,6 @@
     "derivation": "距離差が波長の整数倍なら位相差は \\(2\\pi\\) の整数倍、半整数倍なら位相差は奇数倍の \\(\\pi\\) になります。",
     "example": "波長 \\(0.40\\,\\mathrm m\\)、距離 \\(1.2\\,\\mathrm m\\) と \\(1.8\\,\\mathrm m\\) では、\n\\[|1.2-1.8|=0.60\\,\\mathrm m=1.5\\lambda\\]\n逆位相なので弱め合います。",
     "misuse": "波源が逆位相なら強め合いと弱め合いの条件が入れ替わります。",
-    "relatedProblemIds": [
-      "WAV-005",
-      "WAV-010",
-      "WAV-011"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -330,10 +282,6 @@
     "derivation": "固定端の変位はいつも0でなければならないので、入射波と反射波が端で互いに打ち消します。自由端では弦の端に横方向の力が働かないため、端は腹になります。",
     "example": "振幅 \\(0.030\\,\\mathrm m\\) の波の山が端に達するとき、入射波の端での変位が \\(+0.030\\,\\mathrm m\\) なら固定端での反射波の変位は \\(-0.030\\,\\mathrm m\\)、合成変位は0です。自由端では合成変位は \\(0.060\\,\\mathrm m\\) です。",
     "misuse": "気柱では変位と圧力で節・腹の関係が逆になります。",
-    "relatedProblemIds": [
-      "WAV-004",
-      "WAV-006"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -396,11 +344,6 @@
     "derivation": "二つの波を \\(A\\sin 2\\pi(x/\\lambda-t/T)\\) と \\(A\\sin 2\\pi(x/\\lambda+t/T)\\) とすると、三角関数の和の公式から主公式が得られます。位置の因子が0なら節、絶対値1なら腹です。",
     "example": "波長 \\(0.80\\,\\mathrm m\\) の波で隣り合う節の距離は、\n\\[\\frac{0.80}{2}=0.40\\,\\mathrm m\\]\n節と隣の腹の距離は \\(0.20\\,\\mathrm m\\) です。",
     "misuse": "定常波の隣の腹までの距離も半波長です。節から隣の腹までは4分の1波長です。",
-    "relatedProblemIds": [
-      "WAV-004",
-      "WAV-006",
-      "WAV-007"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -468,10 +411,6 @@
     "derivation": "張力が強いほど弦を元に戻す力が大きく、単位長さの質量が大きいほど加速度が小さくなります。弦を伝わる波の速さは \\(v=\\sqrt{S/\\mu}\\) です。\n両端が節なので、長さに半波長が整数個入ります。\n\\[L=n\\frac{\\lambda_n}{2}\\]\n波の基本式 \\(f_n=v/\\lambda_n\\) を用いれば固有振動数が求まります。",
     "example": "長さ \\(0.80\\,\\mathrm m\\)、張力 \\(16\\,\\mathrm N\\)、線密度 \\(0.010\\,\\mathrm{kg/m}\\) なら、\n\\[v=\\sqrt{16/0.010}=40\\,\\mathrm{m/s}\\]\n\\[f_1=\\frac{40}{1.60}=25\\,\\mathrm{Hz},\\quad f_2=50\\,\\mathrm{Hz}\\]",
     "misuse": "張力と弦の全質量を直接代入せず、単位長さあたりの質量を使います。",
-    "relatedProblemIds": [
-      "WAV-003",
-      "WAV-006"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -529,9 +468,6 @@
     "derivation": "腹から次の腹までの間隔は半波長です。\n\\[L=n\\lambda_n/2\\]\n\\(f_n=v/\\lambda_n\\) より振動数を求めます。",
     "example": "有効長 \\(0.85\\,\\mathrm m\\)、音速 \\(340\\,\\mathrm{m/s}\\) なら、\n\\[f_1=\\frac{340}{2\\times0.85}=200\\,\\mathrm{Hz}\\]\n\\[f_2=400\\,\\mathrm{Hz}\\]",
     "misuse": "両開口端は圧力の節です。閉管の奇数倍だけという条件を使いません。",
-    "relatedProblemIds": [
-      "WAV-001"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -589,10 +525,6 @@
     "derivation": "節から腹までは4分の1波長、そこから腹は半波長ずつ現れます。\n\\[L=\\frac{\\lambda_n}{4}+(n-1)\\frac{\\lambda_n}{2}\\]\nこれを解き、波の基本式を使います。",
     "example": "有効長 \\(0.425\\,\\mathrm m\\)、音速 \\(340\\,\\mathrm{m/s}\\) なら、\n\\[f_1=\\frac{340}{4\\times0.425}=200\\,\\mathrm{Hz}\\]\n次の共鳴は \\(600\\,\\mathrm{Hz}\\) です。",
     "misuse": "第2番目の共鳴は基本振動数の2倍ではなく3倍です。",
-    "relatedProblemIds": [
-      "WAV-007",
-      "MIX-103"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -635,9 +567,6 @@
     "derivation": "気体中の音速は絶対温度の平方根にほぼ比例します。0℃の音速を基準に、常温付近でその増加を直線で近似した式です。",
     "example": "気温 \\(20\\,^\\circ\\mathrm C\\) では、\n\\[v\\simeq331.5+0.60\\times20=343.5\\,\\mathrm{m/s}\\]",
     "misuse": "絶対温度の数値をこの式に入れないでください。極端な高温・低温への外挿もできません。",
-    "relatedProblemIds": [
-      "WAV-007"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -674,9 +603,6 @@
     "derivation": "相対位相は1秒あたり \\(2\\pi(f_1-f_2)\\) ずつ変わります。同位相になる間隔は \\(1/|f_1-f_2|\\) 秒です。",
     "example": "振動数 \\(440\\,\\mathrm{Hz}\\) と \\(444\\,\\mathrm{Hz}\\) の2音なら、\n\\[f_{\\mathrm b}=|440-444|=4\\,\\mathrm{Hz}\\]\n強い音の間隔は \\(0.25\\,\\mathrm s\\) です。",
     "misuse": "平均振動数はうなりの振動数ではありません。",
-    "relatedProblemIds": [
-      "WAV-002"
-    ],
     "cards": [
       {
         "type": "equation",
@@ -739,13 +665,6 @@
     "derivation": "音源が1周期に進む距離を考えると前方の波長は、\n\\[\\lambda=\\frac{V-v_{\\mathrm s}}{f_0}\\]\n観測者に対する波面の速さは \\(V-v_{\\mathrm o}\\) なので、その速さを波長で割ります。",
     "example": "音速 \\(340\\,\\mathrm{m/s}\\)、音源が観測者へ \\(20\\,\\mathrm{m/s}\\)、観測者静止、音源振動数 \\(480\\,\\mathrm{Hz}\\) なら、\n\\[f=\\frac{340}{340-20}\\times480=510\\,\\mathrm{Hz}\\]",
     "misuse": "音源へ近づく観測者の速度は、この符号規約では負です。近づく速さを両方とも正として同じ符号に入れないでください。",
-    "relatedProblemIds": [
-      "WAV-002",
-      "WAV-001",
-      "WAV-009",
-      "MIX-002",
-      "WAV-012"
-    ],
     "cards": [
       {
         "type": "equation",
