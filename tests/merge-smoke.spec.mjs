@@ -209,6 +209,8 @@ const circularWaveTarget=problems.find(p=>p.id==='WAV-011');
 if(scope?.problems?.includes('WAV-011')&&circularWaveTarget&&!problemTargets.includes(circularWaveTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(circularWaveTarget);}
 const pulleyTarget=problems.find(p=>p.id==='MEC-101');
 if(scope?.problems?.includes('MEC-101')&&pulleyTarget&&!problemTargets.includes(pulleyTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pulleyTarget);}
+const bridgeTarget=problems.find(p=>p.id==='EM-025');
+if(scope?.problems?.includes('EM-025')&&bridgeTarget&&!problemTargets.includes(bridgeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bridgeTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -1493,6 +1495,23 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.scrollIntoViewIfNeeded();await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(100);await play.click();
       }
       await slider.fill('280');await order.selectOption('14');await expect(out).toContainText('前方最大次数 = 14');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('14 次');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('diffraction-print.png')});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-025'){
+      const player=page.locator('[data-animation-kind="dual-null-bridge"]'),slider=player.locator('[data-time]'),mode=player.locator('[data-bridge-switch]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await slider.fill('60');await expect(out).toContainText('I = 0.00 mA');
+        await mode.selectOption('closed');await expect(out).toContainText('I = 88.24 mA');
+        await slider.fill('40');await expect(out).toContainText('VP = 3.857 V');await expect(out).toContainText('I = 0.00 mA');
+        await expect(player.locator('svg')).toHaveAttribute('aria-label',/電流計は零点/);
+        await slider.press('ArrowLeft');await expect(player.locator('svg')).toHaveAttribute('aria-label',/QからP/);
+        await slider.press('ArrowRight');await slider.press('ArrowRight');await expect(player.locator('svg')).toHaveAttribute('aria-label',/PからQ/);
+        await expect(page.locator('mjx-merror')).toHaveCount(0);
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+        await player.screenshot({path:info.outputPath('bridge-'+width+'.png')});await page.locator('#setup figure').first().screenshot({path:info.outputPath('bridge-setup-'+width+'.png')});
+        await player.locator('[data-reset]').click();await player.scrollIntoViewIfNeeded();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(30);await play.click();
+      }
+      await mode.selectOption('closed');await slider.fill('40');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('I = 0.00 mA');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('bridge-print.png')});await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-003'){
       const player=page.locator('[data-animation-kind="electric-reversal"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),trial=player.locator('[data-trial]');
