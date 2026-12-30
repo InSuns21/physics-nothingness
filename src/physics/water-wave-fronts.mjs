@@ -19,7 +19,7 @@ export function crestSegments(nx,ny,wavelength,f,t,xmin,xmax,ymin,ymax){
     function add(x,y){if(x>=xmin-eps&&x<=xmax+eps&&y>=ymin-eps&&y<=ymax+eps&&!points.some(q=>Math.hypot(q[0]-x,q[1]-y)<eps))points.push([x,y]);}
     if(Math.abs(ny)>eps){add(xmin,(b-nx*xmin)/ny);add(xmax,(b-nx*xmax)/ny);}
     if(Math.abs(nx)>eps){add((b-ny*ymin)/nx,ymin);add((b-ny*ymax)/nx,ymax);}
-    if(points.length>=2)result.push({n,points:points.slice(0,2)});
+    if(points.length>=2)result.push({n:n===0?0:n,points:points.slice(0,2)});
   }
   return result;
 }
