@@ -161,8 +161,8 @@ const photoChargeTarget=problems.find(p=>p.id==='ATM-014');
 if(scope?.problems?.includes('ATM-014')&&photoChargeTarget&&!problemTargets.includes(photoChargeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(photoChargeTarget);}
 const membraneTarget=problems.find(p=>p.id==='THM-010');
 if(scope?.problems?.includes('THM-010')&&membraneTarget&&!problemTargets.includes(membraneTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(membraneTarget);}
-const pipeTarget=problems.find(p=>p.id==='WAV-007');
-if(scope?.problems?.includes('WAV-007')&&pipeTarget&&!problemTargets.includes(pipeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pipeTarget);}
+const closedPipeTarget=problems.find(p=>p.id==='WAV-007');
+if(scope?.problems?.includes('WAV-007')&&closedPipeTarget&&!problemTargets.includes(closedPipeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(closedPipeTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
