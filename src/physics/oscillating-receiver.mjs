@@ -33,13 +33,13 @@ export function receiverGraphic(p,t){
  return '<svg viewBox="0 0 400 140" role="img" aria-label="固定音源からの波面の瞬間像と単振動する受信器。"><g fill="none" stroke="#435462" stroke-width="2"><path d="M12 110H'+wall+'V23"/><path d="M366 30l10-8m-10 23 10-8m-10 23 10-8m-10 23 10-8m-10 23 10-8"/><path d="M13 42h8l11-9v36l-11-9H13z" fill="#f2dfbc"/><path d="M24 69V110"/>'+waves+'<path d="M'+eq+' 70V122" stroke="#9aabb5" stroke-dasharray="4 3"/><rect x="'+(rx-20)+'" y="81" width="40" height="29" rx="2" fill="#e4edf4"/><path d="'+spring(rx+20,wall,95)+'"/><path d="M'+rx+' 81V51"/><circle data-receiver-point cx="'+rx+'" cy="51" r="5" fill="#195f99" stroke="white"/></g><g font-size="13" fill="#263746" text-anchor="middle"><text x="26" y="19">音源</text><text x="'+rx+'" y="20" data-receiver-label="">受信器</text><text x="'+eq+'" y="135">x=0</text><text x="335" y="78">ばね</text></g></svg>';
 }
 export function receiverGraph(p,t){
- const s=receiverState(p,t),X=t=>53+314*t/p.T,Y=(v,row)=>43+row*52-19*v,w=2*Math.PI/p.T;
+ const s=receiverState(p,t),X=t=>85+282*t/p.T,Y=(v,row)=>43+row*52-19*v,w=2*Math.PI/p.T;
  const rows=[{label:'x/A',fn:q=>-Math.cos(w*q),value:s.x/p.A},{label:'v/(Aω)',fn:q=>Math.sin(w*q),value:s.v/(p.A*w)},{label:'Δf/Δfmax',fn:q=>-Math.sin(w*q),value:(s.f-p.f0)/(p.f0*p.A*w/p.c)}];
  const curves=rows.map((row,i)=>{
  const y=Y(0,i),points=Array.from({length:81},(_,j)=>fixed(X(p.T*j/80),2)+','+fixed(Y(row.fn(p.T*j/80),i),2)).join(' ');
- return '<path d="M53 '+(y-21)+'V'+(y+21)+'H367M53 '+y+'H367" stroke="#b0bcc3" fill="none"/><polyline points="'+points+'" fill="none" stroke="#195f99" stroke-width="2"/><text x="47" y="'+(y+4)+'" text-anchor="end">'+row.label+'</text><circle data-receiver-graph-point="'+i+'" cx="'+X(t)+'" cy="'+Y(row.value,i)+'" r="4" fill="#a05a1b" stroke="white"/>';
+ return '<path d="M85 '+(y-21)+'V'+(y+21)+'H367M85 '+y+'H367" stroke="#b0bcc3" fill="none"/><polyline points="'+points+'" fill="none" stroke="#195f99" stroke-width="2"/><text x="79" y="'+(y+4)+'" text-anchor="end">'+row.label+'</text><circle data-receiver-graph-point="'+i+'" cx="'+X(t)+'" cy="'+Y(row.value,i)+'" r="4" fill="#a05a1b" stroke="white"/>';
  }).join('');
- return '<svg viewBox="0 0 400 211" role="img" aria-label="変位、速度、受信振動数の変化を共通時間軸で示す正規化グラフ。"><g fill="#263746" font-size="12"><text x="53" y="12">縦軸：各振幅で規格化（−1〜1）</text>'+[0,.25,.5,.75,1].map((z,i)=>'<path d="M'+X(p.T*z)+' 22V168" stroke="#c5ced4" stroke-dasharray="4 3"/><text x="'+X(p.T*z)+'" y="188" text-anchor="middle">'+['0','T/4','T/2','3T/4','T'][i]+'</text>').join('')+curves+'<path d="M'+X(t)+' 22V168" stroke="#a05a1b" stroke-dasharray="3 3"/><text x="382" y="203" text-anchor="end">時刻 t</text></g></svg>';
+ return '<svg viewBox="0 0 400 211" role="img" aria-label="変位、速度、受信振動数の変化を共通時間軸で示す正規化グラフ。"><g fill="#263746" font-size="12"><text x="85" y="12">縦軸：各振幅で規格化（−1〜1）</text>'+[0,.25,.5,.75,1].map((z,i)=>'<path d="M'+X(p.T*z)+' 22V168" stroke="#c5ced4" stroke-dasharray="4 3"/><text x="'+X(p.T*z)+'" y="188" text-anchor="middle">'+['0','T/4','T/2','3T/4','T'][i]+'</text>').join('')+curves+'<path d="M'+X(t)+' 22V168" stroke="#a05a1b" stroke-dasharray="3 3"/><text x="382" y="203" text-anchor="end">時刻 t</text></g></svg>';
 }
 export function receiverAnimation(a){
  const p=receiverParams(a.params),s=receiverState(p,0);
