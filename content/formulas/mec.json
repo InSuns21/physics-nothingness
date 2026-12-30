@@ -306,7 +306,8 @@
       "SHM-101",
       "MEC-104",
       "SHM-102",
-      "MEC-103"
+      "MEC-103",
+      "MEC-114"
     ],
     "cards": [
       {
@@ -1277,7 +1278,8 @@
     "relatedProblemIds": [
       "MEC-013",
       "MEC-003",
-      "MEC-107"
+      "MEC-107",
+      "MEC-114"
     ],
     "cards": [
       {

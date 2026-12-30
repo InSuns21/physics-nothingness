@@ -1,0 +1,131 @@
+{
+  "id": "MEC-114",
+  "title": "球の中の穴に小球を通して時刻を測るおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "万有引力",
+    "単振動",
+    "数値計算",
+    "定性"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-GRAVITY-01",
+    "MEC-NEWTON-01",
+    "SHM-RESTORING-01",
+    "SHM-PERIOD-01",
+    "SHM-TIME-01"
+  ],
+  "prerequisites": [
+    "運動方程式",
+    "力の分解",
+    "単振動"
+  ],
+  "assumptions": [
+    "天体は一様密度の球で静止し、自転しない。トンネルによる質量欠損は無視する。",
+    "空気抵抗・摩擦はなく、小球は軸に沿ってのみ動く。小球の大きさは無視する。"
+  ],
+  "problem": "<p>あるおばさんは、半径 \\(R\\)、表面での重力加速度の大きさ \\(g\\) の球状天体を考えた。天体の中心 O から垂直距離 \\(d\\)（\\(0\\leq d\\lt R\\)）の位置に、表面の二点 A、B を結ぶ細い直線トンネルを設ける。O から軸に下ろした垂線の足を H とし、H から A に向かう方向を \\(x\\) 軸の正方向とする。</p><p>天体内部では、中心から距離 \\(r\\) の質点に働く重力の大きさは \\(mg r/R\\) で、向きは中心方向であるとしてよい。質量 \\(m\\) の小球を A で静かに放す。おばさんは異なる位置のトンネルで、小球が H と B に到達する時刻を比較した。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 340 210\" role=\"img\" aria-label=\"均質球の断面、中心O、中心から距離dのトンネルAB、足Hと座標x、球Pに向く中心方向の重力\"><circle cx=\"160\" cy=\"105\" r=\"90\" fill=\"#e5edf0\" stroke=\"#344658\" stroke-width=\"1.5\"/><path d=\"M70 105H250\" stroke=\"#64748b\" stroke-dasharray=\"4 4\"/><path d=\"M88 159H232\" stroke=\"#fff\" stroke-width=\"9\"/><path d=\"M88 159H232\" stroke=\"#344658\" stroke-width=\"1.5\"/><path d=\"M160 105V159H210\" stroke=\"#64748b\" fill=\"none\"/><path d=\"M160 105L232 159\" stroke=\"#64748b\" fill=\"none\" stroke-dasharray=\"4 3\"/><path d=\"M210 159L160 105\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M160 105l3 10 7-6\" fill=\"none\" stroke=\"#a64b21\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"159\" r=\"5\" fill=\"#24678b\"/><g font-size=\"12\" fill=\"#263746\"><text x=\"149\" y=\"100\">O</text><text x=\"145\" y=\"175\">H</text><text x=\"79\" y=\"175\">B</text><text x=\"235\" y=\"175\">A</text><text x=\"216\" y=\"150\">P</text><text x=\"139\" y=\"135\">d</text><text x=\"202\" y=\"119\">R</text><text x=\"181\" y=\"173\">x</text><text x=\"261\" y=\"110\">直径</text><text x=\"245\" y=\"193\">x 正方向 →</text></g></svg>",
+    "caption": "図1　天体の断面と弦状のトンネル。A、B は表面、H は中点。中心を通る場合は d=0。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>AH の長さを \\(L\\) として \\(R,d\\) で表せ。小球が位置 \\(x\\) にあるとき、重力の \\(x\\) 成分と軸に垂直な成分の大きさを求めよ。軸に垂直な壁の反力の大きさも求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>小球の運動方程式を立て、単振動の角振動数と周期を求めよ。放してから H、B に初めて達するまでの時刻、および H での速さを求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(R=6.4\\times10^6\\,\\mathrm m,\\ g=10\\,\\mathrm{m/s^2}\\) とする。\\(d=0,\\ 0.60R,\\ 0.80R\\) の三本について、AB の長さ、B 到達時間（秒）、H での速さ（m/s）を求めよ。時刻は有効数字2桁で示せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>三本のトンネルの通過時間が等しくなる理由を、単振動の振幅と角振動数の観点から述べよ。また \\(d\\) が \\(R\\) に近づく極限で、H での速さと壁の反力はどうなるか。\\(d=R\\) そのものでは通過実験が成立しない理由も述べよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>直角三角形 OHA より \\(R^2=d^2+L^2\\) だから</p>\\[\\boxed{L=\\sqrt{R^2-d^2}}.\\]<p>小球から中心への変位は軸方向に \\(-x\\)、軸に垂直な中心方向に \\(d\\) です。重力の大きさ \\(mgr/R\\) に方向余弦を掛けると</p>\\[F_x=\\frac{mgr}{R}\\frac{-x}{r}=\\boxed{-\\frac{mg}{R}x},\\quad |F_\\perp|=\\boxed{\\frac{mgd}{R}}.\\]<p>中心そのものでは重力はゼロで、上の結果は連続的に成立します。軸に垂直な加速度はゼロなので、壁の反力は重力の垂直成分と逆向きで、大きさは \\(\\boxed{N=mgd/R}\\) です。反力は軸に垂直だから仕事をしません。</p><figure><svg viewBox=\"0 0 340 145\" role=\"img\" aria-label=\"小球に働く中心方向の重力と、それを軸方向と垂直方向に分解した図。垂直方向の反力が重力成分と逆向き。\"><path d=\"M40 95H300\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/><circle cx=\"200\" cy=\"95\" r=\"6\" fill=\"#24678b\"/><g stroke-width=\"2\" fill=\"none\"><path d=\"M200 95L145 45l3 11m-3-11 11 2\" stroke=\"#a64b21\"/><path d=\"M200 95H145m8-4-8 4 8 4M200 95V45m-4 8 4-8 4 8\" stroke=\"#a64b21\" stroke-dasharray=\"4 2\"/><path d=\"M200 95V132m-4-8 4 8 4-8\" stroke=\"#24678b\"/></g><g font-size=\"12\" fill=\"#263746\"><text x=\"122\" y=\"35\">重力</text><text x=\"102\" y=\"108\">軸成分</text><text x=\"207\" y=\"52\">垂直成分</text><text x=\"211\" y=\"132\">壁の反力</text><text x=\"283\" y=\"87\">x →</text></g></svg><figcaption>軸方向と垂直方向を分ける。壁の反力は垂直成分だけを打ち消す。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<p>軸方向の運動方程式は</p>\\[ma_x=-\\frac{mg}{R}x,\\qquad a_x=-\\frac gR x.\\]<p>変位に比例した復元加速度であり、単振動の \\(a_x=-\\omega^2x\\) と比較して</p>\\[\\boxed{\\omega=\\sqrt{\\frac gR}},\\qquad\\boxed{T=2\\pi\\sqrt{\\frac Rg}}.\\]<p>初期条件は \\(x(0)=L,\\ v(0)=0\\) なので \\(x=L\\cos\\omega t\\)、\\(v=-L\\omega\\sin\\omega t\\)。H は \\(x=0\\)、B は \\(x=-L\\) だから</p>\\[\\boxed{t_H=\\frac{\\pi}{2}\\sqrt{\\frac Rg}},\\qquad\\boxed{t_B=\\pi\\sqrt{\\frac Rg}}.\\]<p>H では速度の大きさが最大となり</p>\\[\\boxed{|v_H|=\\sqrt{\\frac gR}\\sqrt{R^2-d^2}}.\\]"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(\\sqrt{R/g}=\\sqrt{6.4\\times10^5}=800\\,\\mathrm s\\)。したがって \\(\\omega=1/800\\,\\mathrm{s^{-1}}\\) であり、すべての通過時間は \\(\\pi\\times800\\simeq2.5\\times10^3\\,\\mathrm s\\)（約42分）です。</p><table><thead><tr><th>d/R</th><th>AB (m)</th><th>t_B (s)</th><th>H での速さ (m/s)</th></tr></thead><tbody><tr><td>0</td><td>1.28×10⁷</td><td>2.5×10³</td><td>8.0×10³</td></tr><tr><td>0.60</td><td>1.024×10⁷</td><td>2.5×10³</td><td>6.4×10³</td></tr><tr><td>0.80</td><td>7.68×10⁶</td><td>2.5×10³</td><td>4.8×10³</td></tr></tbody></table><p>例えば \\(d=0.60R\\) なら \\(L=0.80R\\)、速さは \\(L/800=6400\\,\\mathrm{m/s}\\) です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>トンネルが短いほど振幅 \\(L\\) は小さくなりますが、運動方程式の係数 \\(g/R\\) は変わりません。そのため角振動数と半周期は一定です。短いトンネルでは最大速度も振幅に比例して小さくなるので、距離だけが短くなっても通過時間は短くなりません。</p><p>\\(d\\to R\\) で \\(L\\to0\\)、\\(|v_H|\\to0\\)、\\(N\\to mg\\) となります。ただし \\(d=R\\) では A、H、B が一致し、長さゼロの接線になるため、放して反対端に達する運動を定義できません。一定の半周期はあくまで \\(d\\lt R\\) での結果です。</p>"
+    }
+  ],
+  "numericalResult": "問3：全通過時間 2.5×10³ s。Hでの速さ 8000、6400、4800 m/s。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "gravity-tunnel",
+    "afterQuestion": 4,
+    "params": {
+      "R": 6400000,
+      "g": 10,
+      "ratios": [
+        0,
+        0.6,
+        0.8
+      ],
+      "duration": 7
+    },
+    "caption": "図3　中心からの距離を変えた三つのトンネルで、同じ時刻の位置を比較。実際の時間を縮めて表示。",
+    "learningGoal": "トンネルの長さと最大速度は異なるが、単振動の位相と通過時間は同じであることを確認する。"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは、最短距離の経路が最短時間とは限らないことを確かめたかったようです。この装置は、地球内部の密度を一定とした重力トンネルの理想化です。実際の地球では密度分布、自転、高温・高圧、空気抵抗、構造物の強度が問題になり、このまま実現できるわけではありません。</p>"
+  },
+  "lecture": {
+    "title": "球内部の重力と密度",
+    "html": "<p>球対称な重力場では、半径 \\(r\\) の外側の球殻は内部の点に合力を与えず、内側の質量を中心に集めたとみなせます（球殻定理）。一様密度 \\(\\rho\\) のとき \\(M(r)=4\\pi\\rho r^3/3\\) なので</p>\\[g(r)=\\frac{GM(r)}{r^2}=\\frac{4\\pi G\\rho}{3}r.\\]<p>表面では \\(g=4\\pi G\\rho R/3\\) だから \\(g(r)=gr/R\\)。軸方向に射影して \\(a_x=-gx/R\\) を得ます。半周期は \\(\\pi\\sqrt{3/(4\\pi G\\rho)}\\) と書け、均質球では平均密度だけで決まります。一様でない場合は一般に重力が距離に比例しないため、この等時性は保証されません。</p>"
+  },
+  "sources": [
+    {
+      "title": "芝浦工業大学2024年度2月4日 物理 第1問(III)（提供PDF p.4）",
+      "url": "https://www.shibaura-it.ac.jp/examinee/undergraduate/past_issue/2024.html",
+      "scope": "提供PDFで均質な球状天体・直径方向のトンネル・内部重力を確認。非中心の弦、垂直反力、等時性を独立出題。公式一覧は所在案内。原文・図・数値・誘導は不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §13.2 Gravitation Near Earth's Surface",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/13-2-gravitation-near-earths-surface",
+      "scope": "2026-12-30確認。均質球内部の重力。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 Ch. 15 Summary",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+      "scope": "2026-12-30確認。単振動の角振動数・周期・エネルギー。"
+    }
+  ],
+  "rightsReview": "一般的な重力トンネル機構を維持。原典の許諾は未確認で、文章・図・数値・特徴的誘導を転載せず、弦状トンネルと反力・極限に独立設計。図・モデルは自作。",
+  "verification": "高校範囲の自己試解、力の射影・周期・単位・極限、数値代入、独立なエネルギー式と軌跡テスト。人間の独立試解・目視は未実施。"
+}
