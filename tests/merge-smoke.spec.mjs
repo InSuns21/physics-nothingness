@@ -533,7 +533,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
         await mode.selectOption('forward');await angle.selectOption('30');await player.locator('[data-reset]').click();await expect(out).toContainText('屈折 19.5°');
         await mode.selectOption('reverse');await angle.selectOption('41.810314895778596');await expect(out).toContainText('臨界：90°');await angle.selectOption('60');await expect(out).toContainText('進行屈折波なし');
-        await mode.selectOption('reflect');await expect(angle).toBeDisabled();await slider.fill('0.39');await expect(out).toContainText('反射前');await slider.fill('0.40');await expect(out).toContainText('反射波あり');await slider.fill('1');await expect(out).toContainText('反射 1.00 s');
+        await mode.selectOption('reflect');await expect(angle).toBeDisabled();await slider.fill('0.39');await expect(out).toContainText('反射前');await slider.fill('0.4');await expect(out).toContainText('反射波あり');await slider.fill('1');await expect(out).toContainText('反射 1.00 s');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
     }
