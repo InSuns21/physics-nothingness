@@ -1,6 +1,7 @@
 import {attachAccelPendPlayer} from './accelerating-pendulum-player.mjs';
 import {attachInclinePlayer} from './incline-spring-player.mjs';
 import {attachTreePlayer} from './resistor-tree-player.mjs';
+import {attachFluxMeasurementPlayer} from './concentric-flux-player.mjs';
 import {attachRadialPlayer} from './radial-pull-player.mjs';
 import {attachMutualPlayer} from './mutual-induction-player.mjs';
 import {attachPhotoChargePlayer} from './photo-charge-player.mjs';
@@ -160,6 +161,7 @@ for(const root of qa(document,'[data-animation-kind="dc-load-line"]'))players.pu
 for(const root of qa(document,'[data-animation-kind="phase-sensor-wave"]'))players.push(attachPhasePlayer(root));
 for(const root of qa(document,'[data-animation-kind="dual-null-bridge"]'))players.push(attachBridgePlayer(root));
 for(const root of qa(document,'[data-animation-kind="resistor-tree"]'))players.push(attachTreePlayer(root));
+for(const root of qa(document,'[data-animation-kind="concentric-flux"]'))players.push(attachFluxMeasurementPlayer(root));
 for(const root of qa(document,'[data-animation-kind="transformer-transmission"]'))players.push(attachTransmissionPlayer(root));
 for(const root of qa(document,'[data-animation-kind="weigh-immersion"]'))players.push(attachWeighPlayer(root));
 for(const root of qa(document,'[data-animation-kind="orthogonal-wall"]'))players.push(attachWallPlayer(root));
