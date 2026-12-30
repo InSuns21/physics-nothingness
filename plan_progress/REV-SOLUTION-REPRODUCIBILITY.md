@@ -1,6 +1,9 @@
 # REV-SOLUTION-REPRODUCIBILITY — 解答再現可能性の横断監査・改訂
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-solution-repro-20261230-132036
+着手: 2026-12-30T13:20:36+09:00
+成果物: docs/audits/REV-SOLUTION-REPRODUCIBILITY.md、対象問題JSON（分割PR）
 
 ## 範囲と優先度
 新規追加より優先して、着手時点の正式な通常問題・番外編の全小問を点検。OPT-011の先行改訂とAGENTS.md、prompts/solution-explanation.mdを基準にする。通常解答の高校範囲・標準解法は維持する。
@@ -15,3 +18,6 @@
 
 ## 完了条件
 全対象の判定と必要な改訂・検算・CI・マージを完了する。候補抽出や規約追記だけでは完了しない。plan/README.mdのclaim手順に従う。
+
+## 監査対象固定
+着手時の main 7b1f379618b9f2152548506666d1cbebbcf1b84f。問題JSON一覧（正式性は本文のstatus/trackで再確認）: 82件。初回は力学の再現性・文字式・グラフを点検し、全対象完了までは作業中とする。
