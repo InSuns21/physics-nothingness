@@ -45,7 +45,8 @@
     "relatedProblemIds": [
       "ATM-001",
       "ATM-002",
-      "ATM-004"
+      "ATM-004",
+      "ATM-007"
     ],
     "cards": [
       {
@@ -288,7 +289,9 @@
     "derivation": "ボーア模型ではクーロン力による円運動と角運動量の量子条件から \\(E_n\\propto-1/n^2\\) が得られます。遷移光のエネルギーは原子のエネルギー変化の大きさです。",
     "example": "n=3からn=2への遷移では、\n\\[E_i=-13.6/9=-1.51\\,\\mathrm{eV}\\]\n\\[E_f=-13.6/4=-3.40\\,\\mathrm{eV}\\]\n\\[h\\nu=1.89\\,\\mathrm{eV}\\]\n約656 nmの光を放出します（\\(hc\\simeq1240\\,\\mathrm{eV\\,nm}\\)）。",
     "misuse": "負の準位エネルギーを負の光子エネルギーと解釈しない。JとeVの単位を混用しない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-007"
+    ],
     "cards": [
       {
         "type": "equation",
