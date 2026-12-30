@@ -7,7 +7,7 @@
 - 指定索引 [松濤舎](https://shotosha.com/medical-school/kako/tohoku-kako) から6年度の問題PDFへのリンクを確認。
 - 2026: [大学公式冊子](https://admissions.tohoku.ac.jp/ja/adcms/wp-content/uploads/2026/05/eq_2026Science.pdf)（物理印刷頁4–23、空白頁を含む。本文抽出・大問冒頭画像 p4/10/16）、[公式出題意図](https://admissions.tohoku.ac.jp/ja/adcms/wp-content/uploads/2026/05/2026physics.pdf) 前期p1–6、p3画像確認。全3大問の主題・小問概要を照合。
 - 2025: [大学公式冊子](https://admissions.tohoku.ac.jp/ja/adcms/wp-content/uploads/2025/10/eq_2025Science.pdf)（物理印刷頁4–17、本文抽出）、[公式出題意図](https://www.tnc.tohoku.ac.jp/images/ito/R7/2025physics.pdf) 前期p1–6、p3画像。松濤舎掲載冊子のp4/8/12の画像も確認。全3大問の主題・小問概要を照合。
-- 2024: 松濤舎掲載冊子のp4/10/16画像、[公式講評検索結果](https://www.tnc.tohoku.ac.jp/images/ito/R6/2024physics.pdf)（PDF直取得失敗）、[第三者解説](https://buturi0117.com/tohoku-university-buturi2024-kaitoukaisetu/) と下記年度別講評。全小問未確認。
+- 2024: 松濤舎掲載冊子のp4/10/16画像、[公式講評](https://www.tnc.tohoku.ac.jp/images/ito/R6/2024physics.pdf#page=1)（直接URL取得は失敗したが検索結果経由で前期本文を抽出）、[第三者解説](https://buturi0117.com/tohoku-university-buturi2024-kaitoukaisetu/) と下記年度別講評。全小問未確認。
 - 2023: 松濤舎掲載冊子のp4/6/10/13/16/18画像および年度別講評。全小問未確認。
 - 2022: 松濤舎掲載冊子p4画像取得、他の頁は取得失敗。代替の[第三者掲載問題画像](https://buturi0117.com/tohoku-univercity-buturi2022-1/) の独自頁番号7/11/12/15を確認（電磁気、波動）。全小問未確認。
 - 2021: 松濤舎PDFの画像取得失敗。代替の[第三者掲載問題画像](https://buturi0117.com/tohoku-univercity-buturi2021-1/) の独自頁番号1/6/11/12を確認（力学、電磁気、波動）。全小問未確認。
@@ -27,7 +27,7 @@
 |2025 III|p12–17 O|二室の状態変化とばねの力|THM-002が直接対応、THM-008も参照。重複登録なし|
 |2024 I|p4 P+C|台車・ばね・摩擦と衝突|SHM-103、MEC-009/116。保留|
 |2024 II|p10 P+C|コンデンサーを含む切替回路|EM-010/015/021。保留|
-|2024 III|p16 P+C|移動音源と音波の観測|WAV-001/009/012/015。保留|
+|2024 III|p16 P+C|移動音源と音波の観測|WAV-001/009/012/015。斜め方向のドップラー・うなりを公式講評でも確認、保留|
 |2023 I|p4/6 P+C|天体内外の引力、運動と衝突後のグラフ|MEC-003/114が軌道・内部トンネルを分担。重複登録なし|
 |2023 II|p10/13 P+C|磁場・可動導体・電源や容量を含む回路|EM-002/008/013、採用EM-029へ関連付け|
 |2023 III|p16/18 P+C|液中可動シリンダーとピストン、状態量|THM-003/008。自由な二可動部の追加差分は保留|
