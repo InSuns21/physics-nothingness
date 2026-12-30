@@ -1,0 +1,120 @@
+{
+  "id": "MEC-104",
+  "title": "斜面に向かって小球を飛ばすおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "運動方程式",
+    "場合分け",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-ACCEL-01",
+    "MEC-PROJECTILE-01",
+    "MEC-NEWTON-01",
+    "MATH-TRIG-01"
+  ],
+  "prerequisites": [
+    "等加速度運動",
+    "速度と重力の成分分解",
+    "三角関数の加法定理"
+  ],
+  "assumptions": [
+    "空気抵抗を無視し、重力加速度は一様。球は質点とし、投射直後から接触直前までを考える。",
+    "問1〜3は十分長い斜面。問4のみ有限長とし、端を越える場合は斜面との接触がない。"
+  ],
+  "problem": "<p>あるおばさんは、水平となす角 \\(\\alpha\\) の上り斜面を固定し、その下端 O から小球を速さ \\(v_0\\) で投射する。初速度が水平方向となす角を \\(\\theta\\) とする。\\(0\\lt\\alpha\\lt\\theta\\lt90^\\circ\\) とし、空気抵抗を無視する。重力加速度の大きさは \\(g\\) である。</p><p>斜面に沿って上向きに \\(s\\) 軸を、斜面に垂直で上側に向けて \\(n\\) 軸を取る。斜面は問1〜3では十分長いものとする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 255\" role=\"img\" aria-label=\"右上がりの斜面、下端Oから小球を投射。斜面方向s、垂直方向n、発射角θ、斜面角α。\"><path d=\"M65 214L385 29L385 214Z\" fill=\"#e4edf3\"/><path d=\"M65 214L385 29\" stroke=\"#344454\" stroke-width=\"2.5\"/><path d=\"M65 214H395\" stroke=\"#64748b\" stroke-dasharray=\"5 4\"/><path d=\"M65 214L190 142M65 214L20 136\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M179 142L190 142L184 152M19 147L20 136L30 141\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M65 214L121 100M111 105L121 100L123 111\" fill=\"none\" stroke=\"#a64b21\" stroke-width=\"2.5\"/><path d=\"M104 214A39 39 0 0 0 99 195M130 214A65 65 0 0 0 94 156\" stroke=\"#617383\" fill=\"none\"/><path d=\"M65 214Q160 25 304 76\" fill=\"none\" stroke=\"#195f99\" stroke-dasharray=\"5 4\" stroke-width=\"2\"/><circle cx=\"65\" cy=\"214\" r=\"4\" fill=\"#263746\"/><g fill=\"#263746\" font-size=\"14\"><text x=\"47\" y=\"237\">O</text><text x=\"198\" y=\"145\">s</text><text x=\"13\" y=\"129\">n</text><text x=\"128\" y=\"96\">v₀</text><text x=\"110\" y=\"208\">α</text><text x=\"134\" y=\"178\">θ</text><text x=\"347\" y=\"231\">水平</text><text x=\"298\" y=\"62\">斜面</text></g></svg>",
+    "caption": "図1　投射角は水平から測る。軌跡と角度は模式的。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>飛行中に小球に働く力を示し、初速度と加速度の \\(s,n\\) 成分を求めよ。斜面に再び到達するまでの時間 \\(T\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>再到達点までの斜面方向の距離 \\(S\\) を求めよ。加法定理を用いて、\\(\\sin(2\\theta-\\alpha)\\) を含む式に整理せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(\\theta\\) を横軸、\\(S\\) を縦軸としたグラフの概形を描き、\\(S\\) が最大となる \\(\\theta\\) と最大値を求めよ。また、そのときの水平距離を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(\\alpha=30^\\circ,\\ v_0=10\\,\\mathrm{m/s},\\ g=10\\,\\mathrm{m/s^2}\\) とする。斜面の長さは \\(6.0\\,\\mathrm m\\) で、Oから斜面に沿って \\(\\frac{20}{3}(\\sqrt3-1)\\,\\mathrm m\\) の位置に印を付けた。印に到達する発射角をすべて求め、各飛行時間を求めよ。また \\(\\theta=60^\\circ\\) のとき小球は斜面に接触するか。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>飛行中は重力 \\(mg\\) のみが作用し、斜面からの垂直抗力はまだ働きません。</p><figure><svg viewBox=\"0 0 360 185\" role=\"img\" aria-label=\"空中の球に下向きの重力mgのみ。sとn方向を破線で表示。\"><path d=\"M40 160L320 0\" stroke=\"#617383\" stroke-width=\"2\"/><circle cx=\"158\" cy=\"61\" r=\"9\" fill=\"#195f99\"/><path d=\"M158 61L226 22M158 61L120 -1\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/><path d=\"M158 72V136M152 126L158 136L164 126\" stroke=\"#a64b21\" stroke-width=\"2.5\" fill=\"none\"/><g font-size=\"14\" fill=\"#263746\"><text x=\"230\" y=\"23\">s</text><text x=\"118\" y=\"15\">n</text><text x=\"171\" y=\"112\">mg</text><text x=\"40\" y=\"178\">固定斜面</text></g></svg><figcaption>図2　接触していない間の自由物体図。</figcaption></figure><p>初速度と斜面との角は \\(\\theta-\\alpha\\) です。重力加速度を斜面に沿う成分と法線成分に分けると、どちらも負になります。</p>\\[\\begin{aligned}v_{s0}&=v_0\\cos(\\theta-\\alpha),&a_s&=-g\\sin\\alpha,\\\\v_{n0}&=v_0\\sin(\\theta-\\alpha),&a_n&=-g\\cos\\alpha.\\end{aligned}\\]<p>初期座標はともに0なので、法線方向の変位は</p>\\[n=v_0\\sin(\\theta-\\alpha)t-\\frac12g\\cos\\alpha\\,t^2.\\]<p>再到達時は \\(n=0\\) です。\\(t=0\\) を除いた正の解が</p>\\[T=\\frac{2v_0\\sin(\\theta-\\alpha)}{g\\cos\\alpha}.\\]<p>この時刻まで \\(n\\gt0\\) なので途中で斜面に触れません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>斜面方向の変位に問1の \\(T\\) を代入します。</p>\\[\\begin{aligned}S&=v_0\\cos(\\theta-\\alpha)T-\\frac12g\\sin\\alpha\\,T^2\\\\&=\\frac{2v_0^2\\sin(\\theta-\\alpha)}{g\\cos^2\\alpha}\\{\\cos(\\theta-\\alpha)\\cos\\alpha-\\sin(\\theta-\\alpha)\\sin\\alpha\\}\\\\&=\\frac{2v_0^2\\sin(\\theta-\\alpha)\\cos\\theta}{g\\cos^2\\alpha}.\\end{aligned}\\]<p>加法定理から \\(2\\sin A\\cos B=\\sin(A+B)+\\sin(A-B)\\) です。\\(A=\\theta-\\alpha,\\ B=\\theta\\) とすれば</p>\\[\\boxed{S=\\frac{v_0^2}{g\\cos^2\\alpha}\\{\\sin(2\\theta-\\alpha)-\\sin\\alpha\\}.}\\]<p>ここで \\(S\\) は斜面に沿って測った距離であり、水平方向の距離は \\(S\\cos\\alpha\\) です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(\\theta\\) の範囲から \\(\\alpha\\lt2\\theta-\\alpha\\lt180^\\circ-\\alpha\\) です。この区間で正弦は \\(90^\\circ\\) まで増加し、その後減少します。したがって</p>\\[\\theta_{\\max}=45^\\circ+\\frac{\\alpha}{2},\\qquad S_{\\max}=\\frac{v_0^2(1-\\sin\\alpha)}{g\\cos^2\\alpha}=\\frac{v_0^2}{g(1+\\sin\\alpha)}.\\]<p>水平距離の最大値は \\(S_{\\max}\\cos\\alpha\\) です。端の \\(\\theta=\\alpha,90^\\circ\\) に近づくと \\(S\\) は0に近づきます。グラフは最大点の角度を中心に左右対称です。</p><figure><svg viewBox=\"0 0 420 205\" role=\"img\" aria-label=\"発射角と斜面方向距離。両端がゼロ、中央で最大の左右対称曲線。\"><path d=\"M62 22V158H385\" stroke=\"#344454\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M62.00 158.00L67.07 151.78L72.13 145.69L77.20 139.74L82.27 133.94L87.33 128.30L92.40 122.82L97.47 117.51L102.53 112.38L107.60 107.43L112.67 102.66L117.73 98.09L122.80 93.72L127.87 89.56L132.93 85.61L138.00 81.87L143.07 78.35L148.13 75.05L153.20 71.98L158.27 69.15L163.33 66.54L168.40 64.18L173.47 62.06L178.53 60.18L183.60 58.55L188.67 57.16L193.73 56.02L198.80 55.14L203.87 54.51L208.93 54.13L214.00 54.00L219.07 54.13L224.13 54.51L229.20 55.14L234.27 56.02L239.33 57.16L244.40 58.55L249.47 60.18L254.53 62.06L259.60 64.18L264.67 66.54L269.73 69.15L274.80 71.98L279.87 75.05L284.93 78.35L290.00 81.87L295.07 85.61L300.13 89.56L305.20 93.72L310.27 98.09L315.33 102.66L320.40 107.43L325.47 112.38L330.53 117.51L335.60 122.82L340.67 128.30L345.73 133.94L350.80 139.74L355.87 145.69L360.93 151.78L366.00 158.00\" stroke=\"#195f99\" stroke-width=\"2.6\" fill=\"none\"/><path d=\"M214 54V158M62 54H214\" stroke=\"#64748b\" stroke-dasharray=\"4 4\" fill=\"none\"/><circle cx=\"214\" cy=\"54\" r=\"3.5\" fill=\"#195f99\"/><g fill=\"#263746\" font-size=\"13\"><text x=\"46\" y=\"25\">S</text><text x=\"55\" y=\"162\" text-anchor=\"end\">0</text><text x=\"55\" y=\"58\" text-anchor=\"end\">S最大</text><text x=\"62\" y=\"178\" text-anchor=\"middle\">α</text><text x=\"214\" y=\"178\" text-anchor=\"middle\">45°＋α/2</text><text x=\"366\" y=\"178\" text-anchor=\"middle\">90°</text><text x=\"390\" y=\"158\">θ</text></g></svg><figcaption>図3　斜面角30°を例にした概形。一般の場合も左右対称で、正弦関数の一部分です。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(\\cos^2 30^\\circ=3/4,\\ \\sin30^\\circ=1/2\\) より、距離は</p>\\[S=\\frac{40}{3}\\{\\sin(2\\theta-30^\\circ)-\\frac12\\}\\,\\mathrm m.\\]<p>印の距離を代入して整理すると</p>\\[\\sin(2\\theta-30^\\circ)=\\frac{\\sqrt3}{2}.\\]<p>\\(30^\\circ\\lt2\\theta-30^\\circ\\lt150^\\circ\\) の範囲では、角は \\(60^\\circ,120^\\circ\\) の2通りです。したがって \\(\\theta=45^\\circ,75^\\circ\\)。問1よりそれぞれの飛行時間は</p>\\[\\begin{aligned}T_{45}&=\\frac{4\\sin15^\\circ}{\\sqrt3}\\,\\mathrm s\\simeq0.60\\,\\mathrm s,\\\\T_{75}&=\\frac{4\\sin45^\\circ}{\\sqrt3}\\,\\mathrm s\\simeq1.6\\,\\mathrm s.\\end{aligned}\\]<p>どちらも同じ印（Oから約4.9 m）に達しますが、飛行時間は異なります。最大角 \\(60^\\circ\\) では延長線との交点までの距離が \\(S_{\\max}=20/3\\,\\mathrm m\\simeq6.7\\,\\mathrm m\\) となります。斜面の実長6.0 mより長いため、実際には斜面に触れず、その上を通過します。</p>"
+    }
+  ],
+  "numericalResult": "\\(\\theta=45^\\circ,75^\\circ\\)、飛行時間約0.60 s、1.6 s。60°では延長線上の距離6.7 mなので斜面との接触なし。",
+  "questionFormats": [
+    "numerical",
+    "graph"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "inclined-projectile",
+    "afterQuestion": 4,
+    "params": {
+      "alpha": 30,
+      "v0": 10,
+      "g": 10,
+      "L": 6
+    },
+    "caption": "図4　問4の数値で比較。破線は斜面の延長、実線は長さ6 mの斜面。時間は各角度での延長線到達時刻に対する割合。",
+    "learningGoal": "角度を変え、軌跡、到達距離、有限斜面との接触、飛行時間を比較する。"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは角度を変えるだけで、同じ印に二通りの軌道で小球を到達させていました。投射の到達距離は、初速や角度だけでなく到達面の形にも依存します。スポーツの跳躍や斜面への着地をモデル化する場合も、水平距離と斜面上の距離を混同しないことが重要です。</p>"
+  },
+  "lecture": {
+    "title": "発展：到達距離を角度で微分する",
+    "html": "<p>角度をラジアンで測ると、問2の式の \\(\\theta\\) に関する導関数は</p>\\[\\frac{dS}{d\\theta}=\\frac{2v_0^2}{g\\cos^2\\alpha}\\cos(2\\theta-\\alpha).\\]<p>これは角度を少し変えたときの距離の変化率です。最大の前で正、後で負、最大点で0となることが分かります。さらに二階導関数は</p>\\[\\frac{d^2S}{d\\theta^2}=-\\frac{4v_0^2}{g\\cos^2\\alpha}\\sin(2\\theta-\\alpha).\\]<p>対象区間では常に負なので、曲線は上に凸です。高校範囲の解法では正弦の最大値だけで同じ結論が得られます。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 1, 4.3 Projectile Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+      "scope": "2026-12-30本文確認。重力下での等加速度成分・軌道・到達距離の基本法則。原図・例題は使用しない。"
+    },
+    {
+      "title": "AceJEE, Projectile Motion Along an Incline",
+      "url": "https://acejee.com/blog/projectile-motion-along-an-incline/",
+      "scope": "2026-12-30本文確認。斜面方向・法線成分と到達距離の独立照合。微分を使わない最大化、有限斜面、数値条件・図は独自。"
+    }
+  ],
+  "rightsReview": "一般法則の照合のみ。大学原典の翻案ではなく独立設計。有限長の斜面、二解・飛行時間の比較、数値・文章・図は独自。",
+  "verification": "高校標準解法を同一担当が自己試解。水平・鉛直座標の独立代入、境界、二解、最大値、単位を検算。別担当による独立試解は未実施。"
+}

@@ -154,7 +154,8 @@
       "EM-011",
       "WAV-012",
       "MEC-101",
-      "EM-022"
+      "EM-022",
+      "MEC-104"
     ],
     "cards": [
       {
@@ -218,7 +219,9 @@
     "derivation": "初速度を水平と鉛直に分け、\n\\[a_x=0,\\quad a_y=-g\\]\nそれぞれに等加速度運動の式を使います。",
     "example": "初速度成分を水平方向6 m/s、鉛直方向8 m/s、重力加速度を10 m/s²とすると、1 s後は\n\\[\\begin{aligned}x&=6\\times1=6\\,\\mathrm m\\\\y&=8\\times1-5\\times1^2=3\\,\\mathrm m\\end{aligned}\\]",
     "misuse": "頂点では鉛直速度が0ですが、水平速度と重力は0になりません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-104"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -294,7 +297,8 @@
       "MEC-112",
       "MEC-105",
       "MEC-109",
-      "SHM-101"
+      "SHM-101",
+      "MEC-104"
     ],
     "cards": [
       {
