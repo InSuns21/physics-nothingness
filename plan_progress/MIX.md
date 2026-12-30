@@ -1,6 +1,8 @@
 # MIX — 横断演習
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-132404-mix
+着手: 2026-12-30T13:24:04+09:00
 
 依存: FORM-MEC、FORM-THM、FORM-WAV、FORM-EM、FORM-ATM
 
