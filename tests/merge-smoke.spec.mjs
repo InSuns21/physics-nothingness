@@ -234,6 +234,10 @@ const bentTarget=problems.find(p=>p.id==='MEC-112');
 if(scope?.problems?.includes('MEC-112')&&bentTarget&&!problemTargets.includes(bentTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bentTarget);}
 const radialPullTarget=problems.find(p=>p.id==='MEC-105');
 if(scope?.problems?.includes('MEC-105')&&radialPullTarget&&!problemTargets.includes(radialPullTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(radialPullTarget);}
+const weighTarget=problems.find(p=>p.id==='MEC-109');
+if(scope?.problems?.includes('MEC-109')&&weighTarget&&!problemTargets.includes(weighTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(weighTarget);}
+const fieldTarget=problems.find(p=>p.id==='EM-026');
+if(scope?.problems?.includes('EM-026')&&fieldTarget&&!problemTargets.includes(fieldTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(fieldTarget);}
 const inclineTarget=problems.find(p=>p.id==='SHM-101');
 if(scope?.problems?.includes('SHM-101')&&inclineTarget&&!problemTargets.includes(inclineTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(inclineTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
@@ -758,6 +762,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await play.click();await expect(play).toHaveAttribute('aria-pressed','true');await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(slider).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-109'){
+      const player=page.locator('[data-animation-kind="weigh-immersion"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('秤の増分 0.00 N');
+        await slider.fill('0.5');await expect(out).toContainText('上の糸 3.00 N');await expect(out).toContainText('秤の増分 3.00 N');
+        await player.locator('[data-weigh-float]').click();await expect(out).toContainText('C 自由浮上');await expect(out).toContainText('浸水深さ 6.00 cm');
+        await slider.fill('2');await expect(out).toContainText('底の糸 4.00 N');await expect(out).toContainText('秤の増分 6.00 N');
+        await player.screenshot({path:info.outputPath('weigh-immersion-'+width+'.png')});await page.locator('#setup figure').first().screenshot({path:info.outputPath('weigh-setup-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+        await expect(page.locator('mjx-merror')).toHaveCount(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='WAV-015'){
       const player=page.locator('[data-animation-kind="phase-sensor-wave"]'),slider=player.locator('[data-time]'),speed=player.locator('[data-phase-speed]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
@@ -1664,6 +1682,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.scrollIntoViewIfNeeded();await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(100);await play.click();
       }
       await slider.fill('280');await order.selectOption('14');await expect(out).toContainText('前方最大次数 = 14');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(out).toContainText('14 次');await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('diffraction-print.png')});await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-026'){
+      const player=page.locator('[data-animation-kind="field-cycle-impulse"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await slider.fill('0.05');await expect(out).toContainText('I=-0.0200 A');await expect(out).toContainText('F右=-0.000400 N');
+        await slider.fill('0.15');await expect(out).toContainText('I=0 A');await expect(out).toContainText('累積力積=-0.0000400 N·s');
+        await slider.fill('0.3');await expect(out).toContainText('I=0.0100 A');await expect(out).toContainText('F右=0.000200 N');
+        await slider.fill('0.4');await expect(out).toContainText('累積力積=0 N·s');await expect(out).toContainText('累積熱量=0.000120 J');
+        await player.screenshot({path:info.outputPath('em-026-'+width+'.png')});
+        await player.locator('[data-reset]').click();await slider.press('ArrowRight');await expect(out).toContainText('t=0.00500 s');
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+      }
+      await slider.fill('0.4');await page.emulateMedia({media:'print'});await expect(player.locator('[data-field-device] svg')).toBeVisible();await expect(player.locator('[data-field-graph] svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='EM-025'){
       const player=page.locator('[data-animation-kind="dual-null-bridge"]'),slider=player.locator('[data-time]'),mode=player.locator('[data-bridge-switch]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
