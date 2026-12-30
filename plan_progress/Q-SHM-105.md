@@ -1,6 +1,8 @@
 # Q-SHM-105 — 上下する板の上の小球を眺めるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-shm105-20261230T191433JST
+着手: 2026-12-30T10:14:33Z
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/shm/SHM-105.json, docs/audits/Q-SHM-105.md, tests/q-shm-105.test.mjs（必要な固有検査）

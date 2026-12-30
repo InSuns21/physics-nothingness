@@ -340,6 +340,8 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
 });
 const hemisphereTarget=problems.find(p=>p.id==='MEC-103');
 if(scope?.problems?.includes('MEC-103')&&hemisphereTarget&&!problemTargets.includes(hemisphereTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(hemisphereTarget);}
+const loadingTarget=problems.find(p=>p.id==='SHM-103');
+if(scope?.problems?.includes('SHM-103')&&loadingTarget&&!problemTargets.includes(loadingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(loadingTarget);}
 test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
   test.setTimeout(90000);
   test.skip(!enabled||!problemTargets.length,'no affected problem');
@@ -380,6 +382,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await player.locator('[data-reset]').click();await player.locator('[data-play]').click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await player.locator('[data-play]').click();await expect(player.locator('[data-play]')).toHaveText('再生');
       await page.emulateMedia({media:'print'});await expect(player.locator('[data-rotating-graph] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='SHM-103'){
+      const player=page.locator('[data-animation-kind="mass-loading"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),ratio=player.locator('[data-loading-ratio]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await ratio.selectOption('0.6');await player.locator('[data-loading-event]').click();await expect(out).toContainText('v = -0.80 m/s');await expect(out).toContainText('D = 0.32 J');
+        await ratio.selectOption('0');await player.locator('[data-loading-event]').click();await expect(out).toContainText('D = 0.50 J');
+        await ratio.selectOption('1');await player.locator('[data-loading-event]').click();await expect(out).toContainText('D = 0.00 J');await expect(out).toContainText('B = 0.20 m');
+        await player.screenshot({path:info.outputPath('shm-103-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('[data-loading-device] svg')).toBeVisible();await expect(player.locator('[data-loading-graph] svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='SHM-101'){
       const player=page.locator('[data-animation-kind="incline-spring"]'),slider=player.locator('[data-time]'),origin=player.locator('[data-incline-origin]'),out=player.locator('[data-state]');
