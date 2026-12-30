@@ -101,6 +101,7 @@
     "example": "\\(Q=+4.0\\,\\mu\\mathrm C\\)、\\(r=0.60\\,\\mathrm m\\) の点では\n\\[\\begin{gathered}E=9.0\\times10^9\\frac{4.0\\times10^{-6}}{0.60^2}\\\\ E=1.0\\times10^5\\,\\mathrm{N/C}\\end{gathered}\\]\n\\(-2.0\\,\\mu\\mathrm C\\) には中心向きに \\(0.20\\,\\mathrm N\\) の力が働きます。",
     "misuse": "負電荷の受ける力は電場と逆向きです。",
     "relatedProblemIds": [
+      "ATM-005",
       "EM-003"
     ],
     "cards": [
@@ -1143,7 +1144,9 @@
     "derivation": "円運動では磁力が向心力となるので\n\\[\\frac{mv^2}{r}=|q|vB\\]\n半径を求め、周期 \\(2\\pi r/v\\) に代入します。",
     "example": "\\(m=2.0\\times10^{-6}\\,\\mathrm{kg}\\)、\\(q=+1.0\\times10^{-3}\\,\\mathrm C\\)、\\(v=4.0\\,\\mathrm{m/s}\\)、\\(B=0.20\\,\\mathrm T\\) の粒子では\n\\[\\begin{gathered}r=\\frac{2.0\\times10^{-6}\\cdot4.0}{1.0\\times10^{-3}\\cdot0.20}\\\\ r=0.040\\,\\mathrm m\\end{gathered}\\]",
     "misuse": "負電荷では円運動の向きが反対になります。磁力は仕事をしません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-005"
+    ],
     "cards": [
       {
         "type": "equation",
