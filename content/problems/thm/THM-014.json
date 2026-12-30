@@ -1,0 +1,147 @@
+{
+  "id": "THM-014",
+  "title": "二つの容器をつないで最後の温度を比べるおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "保存則",
+    "断熱",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-FIRST-01"
+  ],
+  "prerequisites": [
+    "理想気体の状態方程式",
+    "単原子分子理想気体の内部エネルギー",
+    "熱力学第一法則"
+  ],
+  "assumptions": [
+    "気体は両容器で同じ種類の単原子分子理想気体とする。",
+    "配管の容積、容器・配管の熱容量、弁を操作する仕事、気体全体の巨視的運動エネルギーの初めと終わりの差は無視する。",
+    "試行Ⅱでは通常の連続体近似のもとで、温度を一定に保った各容器の圧力が等しくなり、正味の物質移動がなくなった状態を最終状態とする。途中の流速・温度分布は問わない。"
+  ],
+  "problem": "<p>あるおじさんは、容積が \\(V_A,V_B\\) の二つの剛体容器A、Bを弁付きの管でつないだ。初めは弁を閉じ、Aの気体を圧力 \\(p_A\\)、絶対温度 \\(T_A\\)、Bの気体を圧力 \\(p_B\\)、絶対温度 \\(T_B\\) に調整した。気体定数を \\(R\\) とする。</p><p>試行Ⅰでは装置全体を外から断熱し、弁を開けて十分待った。試行Ⅱでは同じ初期状態に戻し、AとBの気体をそれぞれ温度 \\(T_A,T_B\\) に維持する熱浴を設けてから弁を開け、十分待った。どちらの場合も気体は外部に漏れない。二つの試行で最後の状態を比べた。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 235\" role=\"img\" aria-label=\"上部の弁付き配管でつながる二つの剛体容器、温度計、圧力計\"><g fill=\"none\" stroke=\"#344658\" stroke-width=\"3\" stroke-linejoin=\"round\"><path d=\"M116 80V42H203M217 42H306V80\"/><rect x=\"48\" y=\"80\" width=\"136\" height=\"132\" rx=\"12\" fill=\"#e5f1f8\"/><rect x=\"223\" y=\"80\" width=\"166\" height=\"132\" rx=\"12\" fill=\"#e5f1f8\"/><path d=\"M203 35L217 49M203 49L217 35M210 35V22H224\"/><path d=\"M75 80V65M361 80V65\"/><circle cx=\"75\" cy=\"53\" r=\"12\" fill=\"white\"/><circle cx=\"361\" cy=\"53\" r=\"12\" fill=\"white\"/><path d=\"M75 53l5-5M361 53l5-5\"/><path d=\"M145 80V115M274 80V115\" stroke=\"#a64b21\"/><circle cx=\"145\" cy=\"120\" r=\"5\" fill=\"#a64b21\" stroke=\"none\"/><circle cx=\"274\" cy=\"120\" r=\"5\" fill=\"#a64b21\" stroke=\"none\"/></g><g font-size=\"14\" fill=\"#263746\" text-anchor=\"middle\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"210\" y=\"17\">弁</text><text x=\"116\" y=\"151\">容器 A</text><text x=\"116\" y=\"175\">V_A, p_A, T_A</text><text x=\"306\" y=\"151\">容器 B</text><text x=\"306\" y=\"175\">V_B, p_B, T_B</text><text x=\"75\" y=\"32\">圧力計</text><text x=\"361\" y=\"32\">圧力計</text><text x=\"210\" y=\"229\">両容器は変形しない</text></g></svg>",
+    "caption": "図1　上部配管を弁で開閉する。試行Ⅰでは装置全体を断熱し、試行Ⅱでは各容器の温度を独立に維持する。模式図。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "初めの全物質量 \\(N\\) と全内部エネルギー \\(U_0\\) を求めよ。試行Ⅰの最終温度 \\(T_{\\rm f}\\)、共通の圧力 \\(P_{\\rm I}\\)、両容器の物質量を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "試行Ⅱの共通の圧力 \\(P_{\\rm II}\\)、両容器の最終物質量、気体全体が熱浴から受け取った正味の熱量 \\(Q_{\\rm II}\\) を求めよ。熱量は気体への流入を正とする。"
+    },
+    {
+      "id": 3,
+      "html": "\\(T_A&lt;T_B\\) とする。初めの圧力 \\(p_A,p_B\\) の大小によって \\(Q_{\\rm II}\\) の符号がどう変わるか、理由を示して説明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "容積を \\(V_A=4.00\\,\\mathrm L\\)、\\(V_B=6.00\\,\\mathrm L\\)、初期圧力を \\(p_A=150\\,\\mathrm{kPa}\\)、\\(p_B=50.0\\,\\mathrm{kPa}\\)、初期温度を \\(T_A=300\\,\\mathrm K\\)、\\(T_B=600\\,\\mathrm K\\)、気体定数を \\(R=8.31\\,\\mathrm{J/(mol\\,K)}\\) とする。両試行の最終圧力・温度・各容器の物質量、AからBへの正味の移動量、試行Ⅱの正味の熱量を数値で求めよ（有効数字3桁）。"
+    },
+    {
+      "id": 5,
+      "html": "問(4)と同じ初期圧力、容積、\\(T_A\\) のもとで \\(T_B\\) だけを未知とし、試行Ⅰを行うと最終温度が \\(375\\,\\mathrm K\\) であった。\\(T_B\\) を求めよ。また、最終圧力だけを測っても \\(T_B\\) が決まらない理由を述べよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>まず系を「容器A・Bに入っている気体の全部」と定めます。弁を開けると各容器の物質量は変わりますが、全体から気体が外へ出ることはありません。状態方程式より、初めの各物質量は</p>\\[n_{A0}=\\frac{p_AV_A}{RT_A},\\quad n_{B0}=\\frac{p_BV_B}{RT_B}\\]<p>です。計算を見通しよくするため、圧力と体積の積の和を \\(E\\)、温度で割った量の和を \\(D\\) とおきます。</p>\\[E=p_AV_A+p_BV_B,\\quad D=\\frac{p_AV_A}{T_A}+\\frac{p_BV_B}{T_B}\\]\\[\\boxed{N=\\frac{D}{R}},\\qquad \\boxed{U_0=\\frac32 E}\\]<p>単原子分子理想気体の内部エネルギーは \\(U=\\frac32nRT=\\frac32pV\\) なので、最後の式が得られます。試行Ⅰでは外との熱交換がなく、剛体容器なので外部への体積仕事もありません。弁の操作による仕事も無視するため、全内部エネルギーは保存されます。</p>\\[\\frac32 NRT_{\\rm f}=U_0=\\frac32 E\\]\\[\\boxed{T_{\\rm f}=\\frac{E}{D}}\\]<p>十分待てば温度も圧力も等しくなります。全体積 \\(V_A+V_B\\) に対する状態方程式から</p>\\[P_{\\rm I}(V_A+V_B)=NRT_{\\rm f}=E\\]\\[\\boxed{P_{\\rm I}=\\frac{E}{V_A+V_B}}\\]<p>最終温度と圧力が共通なので、物質量の比は体積比になります。</p>\\[\\boxed{n_{A{\\rm I}}=\\frac{NV_A}{V_A+V_B},\\quad n_{B{\\rm I}}=\\frac{NV_B}{V_A+V_B}}\\]<p>全体のエネルギーは保存されても、個々の容器の内部エネルギーは一般に保存されません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>試行Ⅱでは各温度を初めの値に保ちます。最終圧力は共通ですが、温度が違うので試行Ⅰのように体積比だけで物質量を分けることはできません。各容器の状態方程式と全物質量保存を組み合わせると</p>\\[n_{A{\\rm II}}=\\frac{P_{\\rm II}V_A}{RT_A},\\quad n_{B{\\rm II}}=\\frac{P_{\\rm II}V_B}{RT_B}\\]\\[N=\\frac{P_{\\rm II}}{R}\\left(\\frac{V_A}{T_A}+\\frac{V_B}{T_B}\\right)\\]<p>したがって</p>\\[\\boxed{P_{\\rm II}=\\frac{D}{V_A/T_A+V_B/T_B}}\\]<p>この値を最初の2式に代入すれば各物質量が求まります。全体の体積仕事はゼロなので、第一法則 \\(\\Delta U=Q-W\\) より正味の熱量は全内部エネルギーの増加に等しいです。</p>\\[U_{\\rm II}=\\frac32 P_{\\rm II}V_A+\\frac32 P_{\\rm II}V_B\\]\\[\\boxed{Q_{\\rm II}=\\frac32\\{P_{\\rm II}(V_A+V_B)-E\\}}\\]<p>試行Ⅰの圧力を使って書けば</p>\\[Q_{\\rm II}=\\frac32(V_A+V_B)(P_{\\rm II}-P_{\\rm I})\\]<p>熱浴が気体全体へ与える正味の熱量は求められますが、各熱浴が与えた熱量を別々に求めるには物質移動・熱伝導などの過程の情報が必要です。温度差を維持した状態を全体の熱平衡と呼んではいけません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問(2)より熱量の符号は圧力差の符号で決まります。共通の分母にそろえると</p>\\[P_{\\rm II}-P_{\\rm I}=\\frac{D(V_A+V_B)-E(V_A/T_A+V_B/T_B)}{(V_A/T_A+V_B/T_B)(V_A+V_B)}\\]<p>分子を展開し、同じ項を消すと</p>\\[\\frac{p_AV_AV_B}{T_A}+\\frac{p_BV_AV_B}{T_B}-\\frac{p_AV_AV_B}{T_B}-\\frac{p_BV_AV_B}{T_A}\\]\\[=V_AV_B(p_A-p_B)\\left(\\frac1{T_A}-\\frac1{T_B}\\right)\\]<p>分母・体積は正であり、\\(T_A&lt;T_B\\) なので逆数の差も正です。したがって、\\(p_A&gt;p_B\\) なら \\(Q_{\\rm II}&gt;0\\)、\\(p_A=p_B\\) なら \\(Q_{\\rm II}=0\\)、\\(p_A&lt;p_B\\) なら \\(Q_{\\rm II}&lt;0\\) です。温度の低い容器から高い容器に気体が正味で移れば、一定温度を保つため気体全体の内部エネルギーは増えます。逆向きなら減ります。正味熱量ゼロは個々の熱浴との熱交換がゼロという意味ではありません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>単位をそろえます。\\(1\\,\\mathrm{kPa\\,L}=1\\,\\mathrm J\\) なので</p>\\[E=150\\times4.00+50.0\\times6.00=900\\,\\mathrm J\\]\\[D=\\frac{600}{300}+\\frac{300}{600}=2.50\\,\\mathrm{J/K}\\]<p>初めの物質量は \\(n_{A0}=2.00/R=0.240674\\ldots\\,\\mathrm{mol}\\)、\\(n_{B0}=0.500/R=0.0601685\\ldots\\,\\mathrm{mol}\\) です。全体の内部エネルギーは \\(1350\\,\\mathrm J\\) です。</p><p>試行Ⅰでは</p>\\[T_{\\rm f}=900/2.50=360\\,\\mathrm K,\\quad P_{\\rm I}=900/10.00=90.0\\,\\mathrm{kPa}\\]\\[n_{A{\\rm I}}=\\frac{90.0\\times4.00}{R\\times360}=\\frac{1.00}{R}\\simeq0.120\\,\\mathrm{mol}\\]\\[n_{B{\\rm I}}=\\frac{1.50}{R}\\simeq0.181\\,\\mathrm{mol}\\]<p>AからBへの正味の移動量は \\(n_{A0}-n_{A{\\rm I}}\\) なので、\\(1.00/R\\simeq0.120\\,\\mathrm{mol}\\) です。</p><p>試行Ⅱでは</p>\\[P_{\\rm II}=\\frac{2.50}{4.00/300+6.00/600}=\\frac{750}{7}\\,\\mathrm{kPa}\\simeq107\\,\\mathrm{kPa}\\]\\[n_{A{\\rm II}}=\\frac{(750/7)\\times4.00}{300R}=\\frac{10}{7R}\\simeq0.172\\,\\mathrm{mol}\\]\\[n_{B{\\rm II}}=\\frac{15}{14R}\\simeq0.129\\,\\mathrm{mol}\\]<p>移動量は \\(2.00/R-10/(7R)\\) なので、\\(4/(7R)\\simeq0.0688\\,\\mathrm{mol}\\)。正味の熱量は</p>\\[Q_{\\rm II}=\\frac32\\left(\\frac{750}{7}\\times10.00-900\\right)=\\frac{1800}{7}\\,\\mathrm J\\simeq\\boxed{257\\,\\mathrm J}\\]<p>温度は試行ⅡではAが300 K、Bが600 Kのままです。結果を整理します（丸め前の値で物質量保存を確認できます）。</p><table><thead><tr><th>量</th><th>試行Ⅰ</th><th>試行Ⅱ</th></tr></thead><tbody><tr><td>圧力</td><td>90.0 kPa</td><td>107 kPa</td></tr><tr><td>A / B の温度</td><td>360 / 360 K</td><td>300 / 600 K</td></tr><tr><td>A / B の物質量</td><td>0.120 / 0.181 mol</td><td>0.172 / 0.129 mol</td></tr><tr><td>正味の流入熱</td><td>0 J</td><td>257 J</td></tr></tbody></table>"
+    },
+    {
+      "id": 5,
+      "html": "<p>圧力・体積は問(4)と同じなので \\(E=900\\,\\mathrm J\\) は変化しません。一方、温度で割った量の和は未知温度に依存します。</p>\\[T_{\\rm f}=\\frac{E}{p_AV_A/T_A+p_BV_B/T_B}\\]\\[\\frac{p_BV_B}{T_B}=\\frac{E}{T_{\\rm f}}-\\frac{p_AV_A}{T_A}\\]\\[\\boxed{T_B=\\frac{p_BV_B}{E/T_{\\rm f}-p_AV_A/T_A}}\\]<p>分母は正でなければなりません。観測された温度を代入すると</p>\\[T_B=\\frac{300}{900/375-600/300}=\\frac{300}{0.400}=\\boxed{750\\,\\mathrm K}\\]<p>検算すると \\(D=2.40\\,\\mathrm{J/K}\\)、\\(E/D=375\\,\\mathrm K\\) です。ところが断熱時の最終圧力は \\(P_{\\rm I}=E/(V_A+V_B)=90.0\\,\\mathrm{kPa}\\) であり、初期温度に依存しません。温度によって初めの物質量が変わっても、全内部エネルギーが同じだからです。圧力だけでは未知温度を一意に決められません。</p>"
+    }
+  ],
+  "numericalResult": "試行Ⅰ：\\(T_{\\rm f}=360\\,\\mathrm K\\)、\\(P_{\\rm I}=90.0\\,\\mathrm{kPa}\\)。試行Ⅱ：\\(P_{\\rm II}\\simeq107\\,\\mathrm{kPa}\\)、\\(Q_{\\rm II}\\simeq257\\,\\mathrm J\\)。逆算した初期温度は \\(750\\,\\mathrm K\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4,
+      5
+    ],
+    "qualitative": [
+      3,
+      5
+    ]
+  },
+  "animation": {
+    "kind": "connected-vessels",
+    "afterQuestion": 4,
+    "params": {
+      "VA": 0.004,
+      "VB": 0.006,
+      "pA": 150000,
+      "pB": 50000,
+      "TA": 300,
+      "TB": 600,
+      "R": 8.31
+    },
+    "caption": "図2　弁を開く前と十分待った後の状態を比較する。操作は状態の切替であり、流れの時間発展を表さない。粒子数は物質量比の模式表示。",
+    "learningGoal": "全物質量の保存と、断熱時・温度固定時の最終内部エネルギーの違いを比較する。"
+  },
+  "lecture": {
+    "title": "熱平衡への不可逆変化とエントロピー",
+    "html": "<p>試行Ⅰで全内部エネルギーが保存されることは第一法則から分かります。しかし、初めの状態に自然に戻ることはありません。大学ではこの向きをエントロピー \\(S\\) で判定します。エントロピーは状態量で、可逆な微小過程では \\(dS=\\delta Q_{\\rm rev}/T\\) と定義されます。</p><p>一定量 \\(n\\) の理想気体を可逆に変化させると、第一法則より \\(\\delta Q_{\\rm rev}=dU+p\\,dV\\)。内部エネルギー \\(U=nC_VT\\) と状態方程式を用いれば</p>\\[dS=nC_V\\frac{dT}{T}+nR\\frac{dV}{V}\\]<p>状態方程式の対数を微分すると、物質量一定のもとで \\(dV/V=dT/T-dp/p\\) です。定圧モル比熱 \\(C_p=C_V+R\\) を使って積分すれば</p>\\[\\Delta S=nC_p\\ln\\frac{T_2}{T_1}-nR\\ln\\frac{p_2}{p_1}\\]<p>となります。実際の連通は不可逆ですが、状態量の差は仮想的な可逆経路で計算できます。同じ種類の気体なので、各初期部分について最終状態と同じ温度・圧力に達したと考えてエントロピーの差を合計できます。異種気体の混合エントロピーを別途加える必要はありません。</p>\\[\\Delta S=\\sum_{i=A,B}n_{i0}\\left(C_p\\ln\\frac{T_{\\rm f}}{T_i}-R\\ln\\frac{P_{\\rm I}}{p_i}\\right)\\]<p>単原子分子では \\(C_p=5R/2\\)。問(4)の値を入れると</p>\\[\\begin{aligned}\\Delta S={}&2.00\\left(\\frac52\\ln\\frac{360}{300}-\\ln\\frac{90}{150}\\right)\\\\&+0.500\\left(\\frac52\\ln\\frac{360}{600}-\\ln\\frac{90}{50}\\right)\\\\&\\simeq1.00\\,\\mathrm{J/K}\\end{aligned}\\]<p>断熱孤立系で正の値になり、不可逆な平衡化と整合します。試行Ⅱでは温度の異なる熱浴を使うため、正味熱量を一つの温度で割って熱浴全体のエントロピー変化を求めることはできません。各熱浴との熱交換量や観測時間が必要です。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>真空装置、ガス供給系、圧縮空気の貯蔵容器などでは、弁を開いたときの圧力・温度・移動量の予測が必要です。最終状態を保存則で絞り込む方法は、流れの詳細を解かなくても装置の大まかな状態を見積もるのに役立ちます。ただし実装置の流量、圧力変化の速さ、熱伝導、実在気体の性質は別のモデルが必要です。</p><p>おじさんは二つの最終温度を比べ終えました。何かを供給する予定はなかったようです。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2, 3.2 Work, Heat, and Internal Energy",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-2-work-heat-and-internal-energy",
+      "scope": "2026-12-30確認。閉鎖系の熱・仕事・内部エネルギー、単原子分子理想気体の関係を参照。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 3.6 Adiabatic Processes for an Ideal Gas",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-6-adiabatic-processes-for-an-ideal-gas",
+      "scope": "2026-12-30確認。不可逆な自由膨張と準静的断熱変化の区別。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 4.6 Entropy",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/4-6-entropy",
+      "scope": "2026-12-30確認。可逆経路による状態量の差の計算。"
+    },
+    {
+      "title": "大学入試センター 令和6年度 追・再試験 旧課程 物理 第1問 問2",
+      "url": "https://www.dnc.ac.jp/albums/abm.php?d=668&f=abm00004745.pdf&n=2024_oq_28_butsuri.pdf#page=2",
+      "scope": "2026-12-30、公式PDFの該当頁を画像でも確認。断熱二容器の温度を求める標準的題材との範囲比較のみ。"
+    },
+    {
+      "title": "Physicmath 気体の混合問題3",
+      "url": "https://physicmath.net/5808/",
+      "scope": "2026-12-30確認。温度固定での物質量保存による圧力計算の高校演習範囲を照合。"
+    }
+  ],
+  "rightsReview": "一般法則のみ参照。入試問題・外部演習の図・数値・文章・選択肢は転載せず、先行する計画の二試行比較・符号分類・未知温度逆算を独立の図と数値で設計。大学入試センターの利用規約を確認。",
+  "verification": "高校範囲の自己試解、文字式・数値・物質量・全エネルギー保存・同温同圧極限、符号分類の独立検算。人間の試解と実測は未実施。"
+}
