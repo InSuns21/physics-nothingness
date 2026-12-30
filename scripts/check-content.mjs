@@ -45,6 +45,7 @@ import {xrayParams} from '../src/physics/xray-spectrum.mjs';
 import {rainbowParams} from '../src/physics/rainbow-ray.mjs';
 import {floatParams} from '../src/physics/accelerating-float.mjs';
 import {latitudeParams} from '../src/physics/latitude-plumb.mjs';
+import {hallParams} from '../src/physics/hall-plate.mjs';
 import {rectifierParams} from '../src/physics/rectifier-wave.mjs';
 import {pistonParams} from '../src/physics/two-gas-piston.mjs';
 import {prismParams} from '../src/physics/prism-deviation.mjs';
@@ -111,6 +112,7 @@ for(const p of problems)if(p.animation.kind==='electric-reversal')reversalParams
 for(const p of problems)if(p.animation.kind==='two-gas-piston')pistonParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='accelerating-float')floatParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='latitude-plumb')latitudeParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='hall-plate')hallParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='em-002-charge')chargeParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='flux-loop')loopParams(p.animation.params);
 
