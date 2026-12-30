@@ -2094,7 +2094,7 @@
     "id": "Q-WAV-005",
     "kind": "problem",
     "title": "二つの音源の間で受音器を移動するおばさん",
-    "asset": "問題 WAV-005（具体パスはclaim時に確定）",
+    "asset": "content/problems/wav/WAV-005.json、src/physics/dual-source-pressure.mjs、docs/audits/Q-WAV-005.md",
     "dependencies": [
       "FORM-WAV"
     ],
@@ -2104,7 +2104,7 @@
     "id": "Q-WAV-006",
     "kind": "problem",
     "title": "弦の端の固定と解放を繰り返すおじさん",
-    "asset": "問題 WAV-006（具体パスはclaim時に確定）",
+    "asset": "content/problems/wav/WAV-006.json, docs/audits/Q-WAV-006.md, 解析・表示・テスト",
     "dependencies": [
       "FORM-WAV"
     ],
