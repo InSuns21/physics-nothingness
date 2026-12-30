@@ -141,6 +141,8 @@ const dualTarget=problems.find(p=>p.id==='WAV-005');
 if(scope?.problems?.includes('WAV-005')&&dualTarget&&!problemTargets.includes(dualTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(dualTarget);}
 const ratioTarget=problems.find(p=>p.id==='ATM-005');
 if(scope?.problems?.includes('ATM-005')&&ratioTarget&&!problemTargets.includes(ratioTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(ratioTarget);}
+const meanFreeTarget=problems.find(p=>p.id==='THM-012');
+if(scope?.problems?.includes('THM-012')&&meanFreeTarget&&!problemTargets.includes(meanFreeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(meanFreeTarget);}
 const layerTarget=problems.find(p=>p.id==='THM-011');
 if(scope?.problems?.includes('THM-011')&&layerTarget&&!problemTargets.includes(layerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(layerTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
@@ -303,6 +305,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         expect(gap).toBeLessThan(80);
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='THM-012'){
+      const player=page.locator('[data-animation-kind="mean-free-path"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:800});
+        await player.scrollIntoViewIfNeeded();
+        await slider.fill('3');await expect(out).toContainText('A：3回');await expect(out).toContainText('B：6回');await expect(out).toContainText('C：6回');
+        await slider.fill('4');await expect(out).toContainText('C：8回');
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+        await play.click();await expect(play).toHaveText('停止');await expect(out).not.toContainText('経過 0.0');
+        await play.click();await expect(play).toHaveText('再生');
+        await player.screenshot({path:info.outputPath('mean-free-path-'+width+'.png')});
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='THM-011'){
       const player=page.locator('[data-animation-kind="atmosphere-layers"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');
