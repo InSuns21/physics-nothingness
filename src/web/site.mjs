@@ -44,6 +44,7 @@ import {attachPolarizerPlayer} from './polarizer-player.mjs';
 import {attachWaterCartPlayer} from './water-cart-player.mjs';
 import {attachConePlayer} from './cone-player.mjs';
 import {attachGradientPlayer} from './gravity-gradient-player.mjs';
+import {attachDecayPlayer} from './mixed-decay-player.mjs';
 import {attachCascadePlayer} from './hydrogen-cascade-player.mjs';
 import {attachRodPlayer} from './em-008-player.mjs';
 import {attachTurntablePlayer} from './turntable-player.mjs';
@@ -66,6 +67,7 @@ for(const root of qa(document,'[data-animation-kind="orbit-shift"]'))players.pus
 for(const root of qa(document,'[data-animation-kind="spring-drop"]'))players.push(attachSpringDropPlayer(root));
 for(const root of qa(document,'[data-animation-kind="water-cart"]'))players.push(attachWaterCartPlayer(root));
 for(const root of qa(document,'[data-animation-kind="cone-motion"]'))players.push(attachConePlayer(root));
+for(const root of qa(document,'[data-animation-kind="mixed-decay"]'))players.push(attachDecayPlayer(root));
 for(const root of qa(document,'[data-animation-kind="hydrogen-cascade"]'))players.push(attachCascadePlayer(root));
 for(const root of qa(document,'[data-animation-kind="two-rod-induction"]'))players.push(attachRodPlayer(root));
 for(const root of qa(document,'[data-animation-kind="gravity-gradient"]'))players.push(attachGradientPlayer(root));
