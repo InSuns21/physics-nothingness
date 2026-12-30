@@ -1,6 +1,8 @@
 # Q-THM-015 — 温度と体積の曲線をなぞって気体を動かすおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-thm015-20261230T164708JST
+着手: 2026-12-30T16:47:08+09:00
 
 依存: FORM-THM、FORM-MATH（台帳を正とする）
 成果物: content/problems/thm/THM-015.json, docs/audits/Q-THM-015.md, 必要な固有テスト・操作図
