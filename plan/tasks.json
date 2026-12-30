@@ -3360,4 +3360,35 @@
     ],
     "detail": "一次調査の20枠で画像取得できなかった図版・写真・全小問を公式原典で照合。2007第2理論は旧公式URLを用いる。抽出崩れ・権利・重複・予備試解を確認し、正式採用分のみ登録。"
   }
+,
+  {
+    "id": "REV-ANIMATION-PLUGINS",
+    "kind": "infrastructure",
+    "title": "描画・プレイヤー・検査のアニメーションプラグイン化",
+    "asset": "src/animations/, src/render.mjs, src/schema.mjs, src/web/site.mjs, scripts/check-content.mjs, scripts/build.mjs, tests/",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "問題ごとに独立したプラグインを自動発見し、共有登録の編集を不要にする。"
+  },
+  {
+    "id": "REV-FORMULA-BACKLINKS",
+    "kind": "infrastructure",
+    "title": "問題から公式集の逆参照を自動生成",
+    "asset": "src/content.mjs, src/schema.mjs, content/formulas/, scripts/select-browser-tests.mjs, tests/",
+    "dependencies": [
+      "REV-CONTENT-PARTITION"
+    ],
+    "detail": "formulaIdsを関連付けの単一正本にし、公式集の逆リンクを導出する。"
+  },
+  {
+    "id": "REV-BROWSER-PLUGINS",
+    "kind": "infrastructure",
+    "title": "問題別ブラウザ検査の自動発見と差分対象化",
+    "asset": "tests/browser-problems/, tests/merge-smoke.spec.mjs, scripts/select-browser-tests.mjs, tests/",
+    "dependencies": [
+      "REV-E2E-DAILY"
+    ],
+    "detail": "問題固有ブラウザ検査を分離して共有巨大specへの追記をなくす。"
+  }
 ]
