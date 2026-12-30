@@ -3359,8 +3359,7 @@
       "REF-JPHO-2005-2009"
     ],
     "detail": "一次調査の20枠で画像取得できなかった図版・写真・全小問を公式原典で照合。2007第2理論は旧公式URLを用いる。抽出崩れ・権利・重複・予備試解を確認し、正式採用分のみ登録。"
-  }
-,
+  },
   {
     "id": "REV-ANIMATION-PLUGINS",
     "kind": "infrastructure",
@@ -3390,5 +3389,15 @@
       "REV-E2E-DAILY"
     ],
     "detail": "問題固有ブラウザ検査を分離して共有巨大specへの追記をなくす。"
+  },
+  {
+    "id": "REV-MEC-118-MOTION",
+    "kind": "revision",
+    "title": "MEC-118 転がる場合と転がらない場合の連続模式アニメーション",
+    "asset": "src/physics/katankoton.mjs, src/web/katankoton-player.mjs, content/problems/mec/MEC-118.json, tests/katankoton.test.mjs, 問題固有ブラウザ検査",
+    "dependencies": [
+      "REV-MEC-118-KATANKOTON"
+    ],
+    "detail": "利用者指摘。Aでは内部おもりが衝突した後、半回転できず戻る例、Bでは半回転して次の衝突に至る例を滑らかに再生。Bの到達は必要条件だけでは保証されないので追加仮定のある模式例とする。接触、角度、端の入替、停止と再生・スクラブの検査を追加。"
   }
 ]
