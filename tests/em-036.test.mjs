@@ -6,7 +6,7 @@ const near=(a,b,t=1e-10)=>assert.ok(Math.abs(a-b)<=t, a+' != '+b);
 test('EM-036 first and second cycle exact energy accounting',()=>{
  const a=em036State(p,1),b=em036State(p,2),c=em036State(p,4),d=em036State(p,6);
  near(a.vS,6);near(a.vC,6);near(a.H*1e6,24);near(a.D,0);assert.equal(a.s1,true);assert.equal(a.s2,false);
- near(b.vS,6);near(b.vC,0);near(b.D*1e6,18);near(c.vS,4.5);near(c.H*1e6,37.5);near(c.D*1e6,28.125);
+ near(b.vS,6);near(b.vC,0);assert.equal(b.s1,false);assert.equal(b.s2,false);near(b.D*1e6,18);near(c.vS,4.5);near(c.H*1e6,37.5);near(c.D*1e6,28.125);
  near(d.vS,3.375);assert.equal(d.done,3);
 });
 test('EM-036 charge and energy invariants in both phases',()=>{

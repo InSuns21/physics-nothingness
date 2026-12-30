@@ -11,10 +11,10 @@ export function em036State(p,x){
  const fullShare=initial-(p.Cs+p.c)*final**2/2;
  const past=p.E0-initial, H0=past/(1+p.r),D0=past*p.r/(1+p.r);
  const H=H0+(share?initial-main-small:fullShare),D=D0+(share?0:p.c*final**2/2-small);
- return {x,n:n+1,done:Math.floor(x/2),vS,vC,main,small,H,D,total:main+small+H+D,stage:x===0?'初期状態':share?'接続・電荷移動':'切離し・放電',s1:x>0&&share,s2:f>1};
+ return {x,n:n+1,done:Math.floor(x/2),vS,vC,main,small,H,D,total:main+small+H+D,stage:x===0?'初期状態':f===2?'放電終了・両方開':f===1?'接続後・平衡':share?'接続・電荷移動':'切離し・放電',s1:x>0&&share,s2:f>1&&f<2};
 }
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const fmt=(v,d=2)=>v.toFixed(d);
+const fmt=(v,d=2)=>(Math.abs(v)<0.5*10**(-d)?0:v).toFixed(d);
 export function em036Output(s){
  return '操作 '+s.n+'・'+s.stage+' / 完了 '+s.done+'回 / 大：'+fmt(s.vS)+' V / 小：'+fmt(s.vC)+' V / R₁累積：'+fmt(s.H*1e6)+' μJ / R₂累積：'+fmt(s.D*1e6)+' μJ / 合計：'+fmt(s.total*1e6)+' μJ';
 }
