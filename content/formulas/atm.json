@@ -46,7 +46,8 @@
       "ATM-001",
       "ATM-002",
       "ATM-004",
-      "ATM-007"
+      "ATM-007",
+      "ATM-008"
     ],
     "cards": [
       {
@@ -409,7 +410,9 @@
     "derivation": "隣り合う面に向かう光の経路差は、入射側と出射側でそれぞれ \\(d\\sin\\theta\\) です。合計が波長の整数倍なら強め合います。",
     "example": "面間隔0.20 nm、面に対する角30°、1次反射では、\n\\[\\lambda=2\\times0.20\\times\\sin30^\\circ=0.20\\,\\mathrm{nm}\\]",
     "misuse": "法線からの角や入射光と散乱光のなす偏向角をそのままθにしない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-008"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -540,7 +543,9 @@
     "derivation": "半減期の定義から \\(N/N_0=2^{-t/T}\\) です。指数法則により \\(\\lambda=\\ln2/T\\)。残存数の減少率の大きさが放射能です。",
     "example": "半減期10 s、初期8000個の仮想核種について30 s後は、\n\\[N=8000\\times2^{-3}=1000\\]\n\\[A=\\frac{\\ln2}{10}\\times1000\\simeq69.3\\,\\mathrm{Bq}\\]",
     "misuse": "半減期ごとに同じ個数を引かない。放射能と被ばく線量は別の量です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-010"
+    ],
     "cards": [
       {
         "type": "equation",

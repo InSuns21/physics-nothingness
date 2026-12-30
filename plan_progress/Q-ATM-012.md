@@ -1,6 +1,8 @@
 # Q-ATM-012 — 同時に届く二つの光の時刻を比べるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-104219
+着手: 2026-12-30T10:55:59+09:00
 
 依存: FORM-ATM、FORM-MEC
 成果物: content/problems/atm/ATM-012.json、docs/audits/Q-ATM-012.md、必要な解析・表示・テスト
