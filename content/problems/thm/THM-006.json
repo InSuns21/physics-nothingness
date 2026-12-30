@@ -1,0 +1,131 @@
+{
+  "id": "THM-006",
+  "title": "重さの違う分子を一つの箱に詰めるおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "気体分子運動論",
+    "運動量",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "THM-GAS-01",
+    "THM-KINETIC-01",
+    "THM-INTERNAL-01"
+  ],
+  "prerequisites": [
+    "力積と運動量",
+    "理想気体の状態方程式",
+    "気体分子の平均運動エネルギー"
+  ],
+  "assumptions": [
+    "A、Bは単原子分子理想気体。分子の体積は無視し、壁との衝突は弾性衝突とする。",
+    "熱平衡にあり、分子の運動に特定方向への偏りはない。重力による密度差は無視する。"
+  ],
+  "problem": "<p>あるおじさんは、内側の一辺が \\(L\\)、体積が \\(V=L^3\\) の密閉できる箱に、質量の異なる二種類の単原子分子理想気体 A、B を入れた。分子1個の質量をそれぞれ \\(m_A,m_B\\)（\\(m_A\\lt m_B\\)）、分子数を \\(N_A,N_B\\)、物質量を \\(n_A,n_B\\)、モル質量を \\(M_A,M_B\\) とする。箱の中の気体は共通の絶対温度 \\(T\\) に達している。おじさんは圧力計で全圧 \\(p\\) を測り、空の箱との差から気体だけの質量 \\(w\\) を測った。</p><p>A、Bの分子が同じ壁に及ぼす圧力への寄与をそれぞれ \\(p_A,p_B\\)（分圧）とする。分圧は理想気体では、その成分だけを同じ温度、同じ体積の箱に入れた場合の圧力に等しい。気体定数を \\(R\\)、アボガドロ定数を \\(N_{\\mathrm Avo}\\) とし、\\(k=R/N_{\\mathrm Avo}\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 230\" role=\"img\" aria-label=\"気体 A と B が混じった立方体の箱と圧力計\"><path d=\"M105 65L155 30H325L275 65Z M275 65L325 30V158L275 193Z\" fill=\"#e8f2f9\" stroke=\"#344658\" stroke-width=\"1.5\"/><rect x=\"105\" y=\"65\" width=\"170\" height=\"128\" fill=\"white\" fill-opacity=\".8\" stroke=\"#344658\" stroke-width=\"1.5\"/><g fill=\"#195f99\"><circle cx=\"137\" cy=\"92\" r=\"5\"/><circle cx=\"225\" cy=\"113\" r=\"5\"/><circle cx=\"150\" cy=\"165\" r=\"5\"/><circle cx=\"249\" cy=\"170\" r=\"5\"/><circle cx=\"196\" cy=\"143\" r=\"5\"/></g><g fill=\"#a4521c\"><rect x=\"166\" y=\"104\" width=\"10\" height=\"10\"/><rect x=\"242\" y=\"78\" width=\"10\" height=\"10\"/><rect x=\"123\" y=\"131\" width=\"10\" height=\"10\"/><rect x=\"212\" y=\"172\" width=\"10\" height=\"10\"/><rect x=\"255\" y=\"138\" width=\"10\" height=\"10\"/></g><path d=\"M325 95H346V80\" fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"/><circle cx=\"346\" cy=\"62\" r=\"18\" fill=\"white\" stroke=\"#344658\"/><path d=\"M346 62l8-9\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M105 200v15m170-15v15M105 208H275\" stroke=\"#344658\" fill=\"none\"/><g fill=\"#344658\" font-size=\"13\"><text x=\"190\" y=\"224\" text-anchor=\"middle\">L</text><text x=\"346\" y=\"33\" text-anchor=\"middle\">圧力計</text><text x=\"205\" y=\"22\" text-anchor=\"middle\">密閉箱</text><circle cx=\"26\" cy=\"92\" r=\"5\" fill=\"#195f99\"/><text x=\"40\" y=\"96\">A</text><rect x=\"21\" y=\"115\" width=\"10\" height=\"10\" fill=\"#a4521c\"/><text x=\"40\" y=\"125\">B</text></g></svg>",
+    "caption": "図1　二種類の分子を入れた立方体の箱（模式図）。分子の形は区別のための記号であり、個数や大きさは実際の値ではない。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>まず質量 \\(m\\) の分子1個を考える。箱の一辺に沿う方向を \\(x\\) 軸とし、右壁に向かう速度成分を \\(v_x\\gt0\\) とする。壁への衝突の間は分子同士の衝突を無視するモデルで、右壁が受ける1回の力積と、次に同じ壁に衝突するまでの時間を求めよ。</p><p>これを用い、種類 \\(i\\)（AまたはB）の分子による圧力 \\(p_i\\) を、分子数 \\(N_i\\)、質量 \\(m_i\\)、速さの二乗平均 \\(\\overline{v_i^2}\\) および体積 \\(V\\) で表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>A、Bそれぞれの分子1個あたりの平均運動エネルギー \\(\\overline{K_A},\\overline{K_B}\\) を \\(k,T\\) で表せ。また、二乗平均平方根の速さ \\(u_i=\\sqrt{\\overline{v_i^2}}\\) の比 \\(u_A/u_B\\) をモル質量を用いて表せ。</p><p>二種類の分子の個数が等しいとき、質量の大きい分子の方が分圧も大きくなる、という考えは正しいか。衝突の頻度と1回の力積の両方に触れて説明せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>全圧 \\(p\\)、体積 \\(V\\)、温度 \\(T\\)、気体の全質量 \\(w\\) から \\(n_A,n_B\\) を求める式を導け。得られる物質量がともに正となるための \\(w\\) の範囲も求めよ。また、\\(V,T\\) が既知でも全圧だけでは一般に組成が定まらない理由を説明せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>箱の体積は \\(3.00\\times10^{-3}\\,\\mathrm{m^3}\\)、全圧は \\(8.31\\times10^4\\,\\mathrm{Pa}\\)、絶対温度は \\(3.00\\times10^2\\,\\mathrm K\\)、気体の全質量は \\(1.20\\,\\mathrm g\\) であった。モル質量を \\(M_A=4.00\\,\\mathrm{g/mol}\\)、\\(M_B=20.0\\,\\mathrm{g/mol}\\)、気体定数を \\(R=8.31\\,\\mathrm{J/(mol\\,K)}\\) とする。</p><p>両成分の物質量、分圧、気体全体の内部エネルギー、二乗平均平方根の速さの比を有効数字3桁で求めよ。必要なら \\(\\sqrt5=2.236\\) を用いよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>壁に垂直な \\(x\\) 成分だけが衝突によって反転します。右向きを正とすると、分子の運動量変化は</p>\\[\\Delta p_x=m(-v_x)-mv_x=-2mv_x.\\]<p>したがって壁が分子から受ける力積の大きさは、作用・反作用により \\(2mv_x\\) です。同じ壁に戻るまでの \\(x\\) 方向の移動距離は往復で \\(2L\\) なので、時間間隔と壁が受ける平均の力は</p>\\[\\Delta t=\\frac{2L}{v_x},\\qquad \\overline F=\\frac{2mv_x}{\\Delta t}=\\frac{mv_x^2}{L}.\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 380 166\" role=\"img\" aria-label=\"右壁への衝突前後の速度成分と往復距離\"><path d=\"M54 28V119M326 28V119\" stroke=\"#344658\" stroke-width=\"3\"/><path d=\"M54 132v12m272-12v12M54 138H326\" stroke=\"#344658\" fill=\"none\"/><path d=\"M87 19h77m-8-4 8 4-8 4\" stroke=\"#344658\" fill=\"none\"/><path d=\"M216 56H319m-9-5 9 5-9 5M319 93H216m9-5-9 5 9 5\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"216\" cy=\"56\" r=\"5\" fill=\"#195f99\"/><circle cx=\"319\" cy=\"93\" r=\"5\" fill=\"#195f99\"/><g font-size=\"14\" fill=\"#344658\"><text x=\"169\" y=\"23\">x</text><text x=\"267\" y=\"47\" text-anchor=\"middle\">vₓ</text><text x=\"267\" y=\"111\" text-anchor=\"middle\">−vₓ</text><text x=\"190\" y=\"158\" text-anchor=\"middle\">L</text><text x=\"65\" y=\"43\">左壁</text><text x=\"310\" y=\"23\" text-anchor=\"end\">右壁</text></g></svg><figcaption>図2　速度の壁に垂直な成分だけを取り出した図。次に右壁に当たるまでには左壁を経由します。</figcaption></figure><p>種類 \\(i\\) の分子について、各分子の速度成分の二乗の平均を \\(\\overline{v_{ix}^2}\\) とします。分子数を掛ければ、壁が受ける平均の力の合計は \\(N_i m_i\\overline{v_{ix}^2}/L\\) です。壁の面積は \\(L^2\\) なので、</p>\\[p_i=\\frac{N_i m_i\\overline{v_{ix}^2}}{L^3}=\\frac{N_i m_i\\overline{v_{ix}^2}}{V}.\\]<p>分子は三次元で方向の偏りなく運動しています。速さの二乗は三成分の二乗の和であり、三方向の平均は等しいので、</p>\\[\\begin{aligned}\\overline{v_i^2}&=\\overline{v_{ix}^2}+\\overline{v_{iy}^2}+\\overline{v_{iz}^2},\\\\\\overline{v_{ix}^2}&=\\frac13\\overline{v_i^2}.\\end{aligned}\\]<p>これを圧力の式に代入します。</p>\\[\\boxed{p_iV=\\frac13 N_i m_i\\overline{v_i^2}}\\]<p>二種類の分子が同じ壁に力積を渡すので、圧力は \\(p=p_A+p_B\\) となります。個々の分子について衝突間隔を考えたモデルと、多数の分子について方向平均をとった三次元の結果は区別します。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>分圧の定義と理想気体の状態方程式を用いると、種類 \\(i\\) について</p>\\[p_iV=n_iRT=N_i kT.\\]<p>問(1)の結果と等しくおき、分子数で割ります。</p>\\[\\begin{aligned}\\frac13m_i\\overline{v_i^2}&=kT,\\\\\\overline{K_i}=\\frac12m_i\\overline{v_i^2}&=\\frac32kT.\\end{aligned}\\]<p>したがってA、Bの平均運動エネルギーは等しく、ともに \\(3kT/2\\) です。速さについては \\(m_i=M_i/N_{\\mathrm Avo}\\) なので、</p>\\[u_i^2=\\frac{3kT}{m_i}=\\frac{3RT}{M_i}.\\]\\[\\boxed{\\frac{u_A}{u_B}=\\sqrt{\\frac{M_B}{M_A}}}\\]<p>質量の軽いAの方が二乗平均平方根の速さは大きくなります。一方、分子数が等しければ分圧も等しく、質量の大きいBの方が大きな分圧を与えるという考えは正しくありません。代表的な同じ方向の速度成分で比較すると、Bの1回の衝突の力積は \\(m_i v_x\\) に比例するため大きく、衝突頻度は \\(v_x\\) に比例するため小さくなります。平均としては積に比例する \\(m_i\\overline{v_{ix}^2}\\) が両方で等しくなります。なお、実際の個々の分子の速さは一定値にそろっているわけではありません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>全圧から分かるのは物質量の合計です。これを \\(n\\) とおきます。</p>\\[n=n_A+n_B=\\frac{pV}{RT}.\\]<p>一方、全質量は各成分の物質量とモル質量の積を足したものです。ここでは \\(M_A,M_B,w\\) を同じ質量単位系で扱います。</p>\\[w=M_A n_A+M_B n_B.\\]<p>第1式から \\(n_A=n-n_B\\) を代入して、質量の式から \\(n_A\\) を消去します。</p>\\[\\begin{aligned}w&=M_A(n-n_B)+M_Bn_B\\\\&=M_A n+(M_B-M_A)n_B.\\end{aligned}\\]<p>したがって、</p>\\[\\boxed{n_B=\\frac{w-M_A n}{M_B-M_A}}\\]\\[\\boxed{n_A=\\frac{M_B n-w}{M_B-M_A}}\\]<p>分母 \\(M_B-M_A\\) は正なので、二種類がともに存在するためには、</p>\\[M_A n\\lt w\\lt M_B n\\]<p>が必要です。等号では一方の気体しかありません。全圧は温度と体積が一定なら合計 \\(n\\) のみによって決まります。\\(n_A+n_B=n\\) を満たす異なる組成を区別できないため、もう一つ独立な測定量である質量が必要です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>まず全物質量を求めます。</p>\\[\\begin{aligned}n&=\\frac{pV}{RT}\\\\&=\\frac{(8.31\\times10^4)(3.00\\times10^{-3})}{8.31(3.00\\times10^2)}\\\\&=0.100\\,\\mathrm{mol}.\\end{aligned}\\]<p>質量に関する式ではグラムとグラム毎モルの組合せを使えます。問(3)より</p>\\[\\begin{aligned}n_B&=\\frac{1.20-4.00(0.100)}{20.0-4.00}\\\\&=0.0500\\,\\mathrm{mol},\\\\n_A&=0.100-0.0500=0.0500\\,\\mathrm{mol}.\\end{aligned}\\]<p>分圧は全圧に対する物質量の割合で求めます。</p>\\[\\begin{aligned}p_A&=\\frac{n_A}{n}p=4.155\\times10^4\\,\\mathrm{Pa},\\\\p_B&=\\frac{n_B}{n}p=4.155\\times10^4\\,\\mathrm{Pa}.\\end{aligned}\\]<p>したがってどちらも \\(41.6\\,\\mathrm{kPa}\\) です。各気体は単原子分子理想気体なので内部エネルギーは並進運動エネルギーの合計であり、</p>\\[\\begin{aligned}U&=\\frac32(n_A+n_B)RT=\\frac32pV\\\\&=\\frac32(249.3)=373.95\\,\\mathrm J\\\\&\\simeq374\\,\\mathrm J.\\end{aligned}\\]<p>最後に問(2)の式から、</p>\\[\\frac{u_A}{u_B}=\\sqrt{\\frac{20.0}{4.00}}=\\sqrt5\\simeq2.24.\\]<p>検算すると、質量は \\(4.00(0.0500)+20.0(0.0500)=1.20\\,\\mathrm g\\) となり、丸める前の分圧の和も全圧に一致します。平均運動エネルギーは両種で等しいですが、全体の内部エネルギーは分子数と温度で決まります。</p>"
+    }
+  ],
+  "numericalResult": "nA = nB = 0.0500 mol、pA = pB ≈ 41.6 kPa、U ≈ 374 J、uA/uB ≈ 2.24。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      2,
+      3
+    ]
+  },
+  "animation": {
+    "kind": "gas-mixture",
+    "afterQuestion": 4,
+    "params": {
+      "V": 0.003,
+      "T": 300,
+      "R": 8.31,
+      "n": 0.1,
+      "MA": 0.004,
+      "MB": 0.02
+    },
+    "caption": "図3　同じ全物質量・温度・体積でAとBの割合を切り替える。粒子は三方向の速度成分の大きさをそろえた代表粒子の投影であり、実際の速度分布や粒子間衝突の計算ではない。時刻は物理時間を拡大して表示する。 片方が存在しない場合の速さとモルあたりのエネルギーは、その気体が同じ温度にあると仮定した比較値。",
+    "learningGoal": "軽い分子の方が速く、同じ分子数なら分圧が同じになること、組成を変えても全圧は一定で質量は変わることを比較する。"
+  },
+  "lecture": {
+    "title": "分子の速さは一つの値ではない：マクスウェル分布",
+    "html": "<p>通常解答では平均運動エネルギーを求め、速さを二乗平均平方根で代表しました。しかし、熱平衡にある気体には遅い分子も速い分子もあります。大学の統計力学では、分子1個の速度成分の確率密度が正規分布で表されるというモデルを用います。\\(x\\) 成分を \\(s\\) とすると、</p>\\[f_x(s)=\\frac{1}{\\sqrt{2\\pi}\\sigma}\\exp\\left(-\\frac{s^2}{2\\sigma^2}\\right),\\qquad \\sigma^2=\\frac{kT}{m}.\\]<p>確率密度とは、幅 \\(ds\\) の小区間に速度成分が入る確率が \\(f_x(s)ds\\) となるような関数です。三成分は独立で同じ分布をもち、速度ベクトルの確率密度は三つの積となります。</p>\\[f(\\boldsymbol v)=\\frac{1}{(2\\pi\\sigma^2)^{3/2}}e^{-v^2/(2\\sigma^2)}.\\]<p>速さが \\(v\\) から \\(v+dv\\) の分子は、速度空間では半径 \\(v\\)、厚さ \\(dv\\) の球殻に対応します。球殻の体積は \\(4\\pi v^2dv\\) なので、速さの確率密度は</p>\\[g(v)=\\frac{4\\pi v^2}{(2\\pi\\sigma^2)^{3/2}}e^{-v^2/(2\\sigma^2)},\\quad v\\ge0.\\]<p>指数関数だけでなく \\(v^2\\) が付くのは、同じ速さに対応する方向が多数あるためです。通常解答の二乗平均をこの分布から確かめます。\\(a=1/(2\\sigma^2)\\)、\\(I_j=\\int_0^\\infty v^j e^{-av^2}dv\\) とおくと、分布の規格化定数は分子・分母で消えます。</p>\\[\\overline{v^2}=\\frac{I_4}{I_2}.\\]<p>\\(d(e^{-av^2})/dv=-2av e^{-av^2}\\) を使って部分積分すると、</p>\\[\\begin{aligned}I_4&=-\\frac1{2a}\\int_0^\\infty v^3\\,d(e^{-av^2})\\\\&=\\frac{3}{2a}I_2.\\end{aligned}\\]<p>境界項 \\(v^3e^{-av^2}\\) は両端で0です。よって \\(\\overline{v^2}=3\\sigma^2=3kT/m\\) が得られ、通常解答と一致します。分布の山の位置は \\(g'(v)=0\\) から求まり、正の解は \\(v_{\\mathrm{peak}}=\\sqrt2\\sigma\\) です。これは二乗平均平方根 \\(\\sqrt3\\sigma\\) と異なります。</p><p>問(4)のモル質量と温度では、\\(u_A\\simeq1367\\,\\mathrm{m/s}\\)、\\(u_B\\simeq612\\,\\mathrm{m/s}\\) です。両者の分布は重なるので、速さだけで個々の粒子の種類を完全には区別できません。希薄で古典的な理想気体の熱平衡分布を前提にした議論であり、高密度・極低温では別の扱いが必要になる場合があります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>二種類の既知の気体の混合比は、密度、温度、圧力を組み合わせることで推定できます。例えば、ガス絶縁電気設備の混合絶縁ガスについて、密度センサーと温度・圧力センサーを組み合わせて成分割合を監視する研究があります。実際の測定では気体の非理想性やセンサーの誤差、温度による影響も考慮します。</p><p>おじさんは、自分で二種類の気体を箱に入れ、圧力と質量からそれぞれの量を求め直しました。その後、同じ箱を棚に戻しました。</p>"
+  },
+  "sources": [
+    {
+      "title": "金沢工業大学 KIT物理ナビゲーション「気体分子の運動と圧力」",
+      "url": "https://w3e.kanazawa-it.ac.jp/math/physics/high-school_index/thermodynamics/theory_of_gases/pressure_of_gas_molecules.html",
+      "scope": "2026-12-30 本文確認。壁衝突の力積と往復時間、等方性による1/3係数の照合。図・文章の転載なし。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 2.2 Pressure, Temperature, and RMS Speed",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed",
+      "scope": "2026-12-30 本文確認。平均運動エネルギー、分圧、二乗平均平方根の速さを照合。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 2.4 Distribution of Molecular Speeds",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/2-4-distribution-of-molecular-speeds",
+      "scope": "2026-12-30 本文確認。速さの分布と二乗平均。発展は球殻と部分積分により独自に構成。"
+    },
+    {
+      "title": "A. Kramer, Th. A. Paul (2013), High-precision density sensor for concentration monitoring of binary gas mixtures",
+      "url": "https://doi.org/10.1016/j.sna.2013.02.010",
+      "scope": "2026-12-30 公開要旨・導入・節抜粋確認。密度、圧力、温度による二成分混合比測定の実例。全文未取得、図表転載なし。"
+    }
+  ],
+  "rightsReview": "original。標準的な気体分子運動論と二成分の質量収支を参考に、箱と質量差の設定、設問構成、数値、解説、図、操作モデルを独自制作。特定の過去問の本文・図・誘導は参照・転載しない。",
+  "verification": "高校生役自己試解：力積、往復時間、等方性、状態方程式、二元連立、数値代入。別計算で分圧、質量、内部エネルギー、速さ比と組成端点を照合する単体試験を追加。別担当・人間による試解およびスクリーンショット目視は未実施。"
+}
