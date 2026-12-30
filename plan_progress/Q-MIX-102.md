@@ -1,6 +1,8 @@
 # Q-MIX-102 — 温めた透明な板を通る光の縞を数えるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261230-202109-mix102
+着手: 2026-12-30T20:22:27+09:00
 
 依存: FORM-WAV, FORM-THM（台帳を正とする）
 成果物: content/problems/mix/MIX-102.json, docs/audits/Q-MIX-102.md, tests/q-mix-102.test.mjs（必要な固有検査）
