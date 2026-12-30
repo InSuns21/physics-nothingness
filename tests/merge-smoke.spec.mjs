@@ -238,8 +238,6 @@ const weighTarget=problems.find(p=>p.id==='MEC-109');
 if(scope?.problems?.includes('MEC-109')&&weighTarget&&!problemTargets.includes(weighTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(weighTarget);}
 const fieldTarget=problems.find(p=>p.id==='EM-026');
 if(scope?.problems?.includes('EM-026')&&fieldTarget&&!problemTargets.includes(fieldTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(fieldTarget);}
-const thermoOpticTarget=problems.find(p=>p.id==='MIX-102');
-if(scope?.problems?.includes('MIX-102')&&thermoOpticTarget&&!problemTargets.includes(thermoOpticTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(thermoOpticTarget);}
 const resonanceTarget=problems.find(p=>p.id==='MIX-103');
 if(scope?.problems?.includes('MIX-103')&&resonanceTarget&&!problemTargets.includes(resonanceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(resonanceTarget);}
 const cellTarget=problems.find(p=>p.id==='EM-031');
@@ -350,6 +348,8 @@ const loadingTarget=problems.find(p=>p.id==='SHM-103');
 if(scope?.problems?.includes('SHM-103')&&loadingTarget&&!problemTargets.includes(loadingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(loadingTarget);}
 const stringsTarget=problems.find(p=>p.id==='MEC-108');
 if(scope?.problems?.includes('MEC-108')&&stringsTarget&&!problemTargets.includes(stringsTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(stringsTarget);}
+const thermoOpticTarget=problems.find(p=>p.id==='MIX-102');
+if(scope?.problems?.includes('MIX-102')&&thermoOpticTarget&&!problemTargets.includes(thermoOpticTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(thermoOpticTarget);}
 test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
   test.setTimeout(90000);
   test.skip(!enabled||!problemTargets.length,'no affected problem');
