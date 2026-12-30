@@ -24,6 +24,6 @@ MEC-004の支点解除、MEC-011のばね組替えと区別。糸長拘束と動
 AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、prompts/solution-explanation.mdに従い、全小問の高校範囲での試解・標準解法、非自明な途中式を含む詳細解説、独立数値検算、必要な自由物体図・設定図・解説アニメーション、科学技術コラム・必要な大学入門を整備。出題形式の集計、出典・権利、類似性、PC/モバイル/印刷の検証を記録。claim PR、単体・静的・台帳・差分ブラウザCIと実装PRのマージを完了する。未実施の検証は明記する。
 
 ## 実装記録
-PR: #389（claim、実装PR番号は作成後追記）
+PR: #390（実装）、#389（claim）
 監査: docs/audits/Q-MEC-101.md
 D2、4小問、単体・差分ブラウザ検査。人間の独立試解・公開確認は未実施。
