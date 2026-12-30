@@ -114,6 +114,8 @@ const packetTarget=problems.find(p=>p.id==='WAV-003');
 if(scope?.problems?.includes('WAV-003')&&packetTarget&&!problemTargets.includes(packetTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(packetTarget);}
 const lcTarget=problems.find(p=>p.id==='EM-010');
 if(scope?.problems?.includes('EM-010')&&lcTarget&&!problemTargets.includes(lcTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(lcTarget);}
+const rodTarget=problems.find(p=>p.id==='EM-008');
+if(scope?.problems?.includes('EM-008')&&rodTarget&&!problemTargets.includes(rodTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rodTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const bankedTarget=problems.find(p=>p.id==='MEC-008');
 if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
@@ -332,6 +334,24 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await play.scrollIntoViewIfNeeded();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-008'){
+      const player=page.locator('[data-animation-kind="two-rod-induction"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      await expect(out).toContainText('I 2.000 A');
+      for(const [width,height] of [[1280,720],[768,1024],[390,640]]){
+        await page.setViewportSize({width,height});await ready(page);
+        await player.locator('[data-reset]').click();const before=await player.locator('[data-rod="B"]').getAttribute('x');
+        await slider.fill('2');
+        await expect(out).toContainText('I 0.271 A');await expect(out).toContainText('H 2.945 J');
+        expect(await player.locator('[data-rod="B"]').getAttribute('x')).not.toBe(before);
+        await expect(player.locator('[data-rod-point="A"]')).toHaveAttribute('cx','217');
+        const a=await player.locator('[data-rod-motion] svg').boundingBox(),c=await player.locator('.controls').boundingBox(),g=await player.locator('[data-rod-graph] svg').boundingBox();
+        expect(a.height).toBeLessThanOrEqual(255);expect(c.y+c.height-a.y).toBeLessThan(height);expect(g.y).toBeGreaterThan(c.y);
+        await player.screenshot({path:info.outputPath('em-008-'+width+'.png')});
+      }
+      await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      await expect(play).toHaveAttribute('aria-pressed','false');
+      await page.emulateMedia({media:'print'});await expect(player.locator('[data-rod-motion] svg')).toBeVisible();await expect(player.locator('[data-rod-graph] svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-013'){
       const player=page.locator('[data-animation-kind="gravity-gradient"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),common=player.locator('[data-common-accel]');
