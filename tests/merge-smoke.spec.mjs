@@ -258,6 +258,8 @@ const bounceTarget=problems.find(p=>p.id==='MEC-116');
 if(scope?.problems?.includes('MEC-116')&&bounceTarget&&!problemTargets.includes(bounceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bounceTarget);}
 const twoBallTarget=problems.find(p=>p.id==='MEC-113');
 if(scope?.problems?.includes('MEC-113')&&twoBallTarget&&!problemTargets.includes(twoBallTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(twoBallTarget);}
+const tunnelTarget=problems.find(p=>p.id==='MEC-114');
+if(scope?.problems?.includes('MEC-114')&&tunnelTarget&&!problemTargets.includes(tunnelTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(tunnelTarget);}
 const stairTarget=problems.find(p=>p.id==='MEC-111');
 if(scope?.problems?.includes('MEC-111')&&stairTarget&&!problemTargets.includes(stairTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(stairTarget);}
 const concentricFluxTarget=problems.find(p=>p.id==='EM-030');
@@ -374,6 +376,14 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       await expect(player.locator('[data-accel-pend-graphic] svg')).toBeVisible();
       await page.emulateMedia({media:'screen'});
     }
+    if(p.id==='SHM-105'){
+      const player=page.locator('[data-animation-kind="plate-release"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});await player.scrollIntoViewIfNeeded();await player.locator('[data-reset]').click();await expect(out).toContainText('N = 3.000 N');await slider.fill('1');await expect(out).toContainText('離脱後');await expect(out).toContainText('0.250 m');await expect(player.locator('[data-plate-ball]')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      }
+      await player.locator('[data-reset]').click();await player.locator('[data-play]').click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await player.locator('[data-play]').click();await expect(player.locator('[data-play]')).toHaveText('再生');
+      await page.emulateMedia({media:'print'});await expect(player.locator('[data-plate-motion] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='SHM-107'){
       const player=page.locator('[data-animation-kind="rotating-spring"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
       for(const width of [1280,768,390]){
@@ -451,6 +461,24 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
         await player.locator('[data-reset]').click();
         await expect(out).toContainText('落下');
+      }
+      await page.emulateMedia({media:'print'});
+      await expect(player.locator('svg')).toBeVisible();
+      await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-114'){
+      const player=page.locator('[data-animation-kind="gravity-tunnel"]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-tunnel-mid]').click();
+        await expect(out).toContainText('6400 m/s');
+        await expect(out).toContainText('4800 m/s');
+        await expect(player.locator('[data-tunnel-ball="2"]')).toBeVisible();
+        await player.locator('[data-tunnel-end]').click();
+        await expect(out).toContainText('t = 2513 s');
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('t = 0 s');
       }
       await page.emulateMedia({media:'print'});
       await expect(player.locator('svg')).toBeVisible();
