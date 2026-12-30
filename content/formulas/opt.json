@@ -44,7 +44,8 @@
     "misuse": "媒質で波長が変わっても振動数は変わりません。",
     "relatedProblemIds": [
       "OPT-003",
-      "OPT-009"
+      "OPT-009",
+      "MIX-102"
     ],
     "cards": [
       {
