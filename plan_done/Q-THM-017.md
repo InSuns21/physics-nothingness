@@ -15,6 +15,6 @@
 
 [一次調査](../docs/audits/REF-OSAKA-2007-2026.md) の確認範囲、機構の維持要素・変更点・予備検算・権利条件を参照。高校物理範囲の独立した設問・解説、設定図と操作図を制作する。境界・単位・極限・数値を検算し、固有テストとPC/モバイル表示を確認する。原典の文章・図・解答は転載せず、大学の条件・第三者権利を個別確認し、必要なら改題表示を行う。
 
-実装: [PR #595](https://github.com/InSuns21/physics-nothingness/pull/595)（claim #593）。
+PR: [PR #595](https://github.com/InSuns21/physics-nothingness/pull/595)（claim #593）。
 検証: 固有物理テスト、ブラウザ固有テスト、Plan ledger・Site quality（初回headで成功、最終headはPRのCIで確認）。
 詳細: [実装監査](../docs/audits/Q-THM-017.md)。
