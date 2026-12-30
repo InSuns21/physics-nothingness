@@ -46,7 +46,8 @@
       "SHM-003",
       "SHM-004",
       "SHM-002",
-      "THM-008"
+      "THM-008",
+      "MIX-002"
     ],
     "cards": [
       {
@@ -301,7 +302,9 @@
     "derivation": "変位の式を時刻で微分すると速度の式が得られます。t=0を代入すれば初期条件の式になります。また、両式を二乗して足すと\n\\[A^2=x_0^2+(v_0/\\omega)^2\\]",
     "example": "角振動数2 rad/s、初期変位0、初速度+0.6 m/sでは、\n\\[A=0.6/2=0.30\\,\\mathrm m\\]\n\\[\\phi=-\\pi/2\\]\nこのときx=0.30 sin(2t)です。",
     "misuse": "cosだけから位相を決めず、速度の符号も使います。角度はradで計算します。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MIX-002"
+    ],
     "cards": [
       {
         "type": "equation",
