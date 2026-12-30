@@ -123,6 +123,8 @@ if(scope?.problems?.includes('THM-005')&&iceTarget&&!problemTargets.includes(ice
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const bankedTarget=problems.find(p=>p.id==='MEC-008');
 if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
+const mixedDecayTarget=problems.find(p=>p.id==='ATM-010');
+if(scope?.problems?.includes('ATM-010')&&mixedDecayTarget&&!problemTargets.includes(mixedDecayTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mixedDecayTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
