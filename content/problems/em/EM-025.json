@@ -1,0 +1,132 @@
+{
+  "id": "EM-025",
+  "title": "二度つまみを回して電流計をゼロにするおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "直流回路",
+    "電位",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-OHM-01",
+    "EM-RES-SERIES-01",
+    "EM-RES-PARALLEL-01",
+    "EM-KIRCHHOFF-01"
+  ],
+  "prerequisites": [
+    "オームの法則",
+    "抵抗の直列・並列接続",
+    "キルヒホッフの法則"
+  ],
+  "assumptions": [
+    "電源は起電力が正の理想電池とし、導線とスイッチの抵抗は無視する。各抵抗は正で、温度によらず一定とする。",
+    "各操作の後、電流が一定になった状態を扱う。"
+  ],
+  "problem": "<p>あるおじさんは、図1の回路を組み立てた。起電力 \\(E\\) の電池の正極と負極の間に、抵抗値がともに未知の抵抗 \\(X,Y\\) を直列につないだ枝と、抵抗 \\(R_1,R_2\\) を直列につないだ枝を接続した。二つの枝の中点をそれぞれ \\(\\mathrm P,\\mathrm Q\\) とする。中点間には内部抵抗 \\(R_{\\mathrm G}\\) が正の電流計 \\(\\mathrm G\\) をつないだ。電流計の正の向きは \\(\\mathrm P\\) から \\(\\mathrm Q\\) とする。</p><p>抵抗 \\(R_2\\) は固定し、つまみで \\(R_1\\) を変えられる。つまみの目盛から比 \\(r=R_1/R_2\\) を読み取れる。さらに、スイッチ \\(\\mathrm K\\) を閉じると、既知の抵抗 \\(S\\) が \\(X\\) に並列に接続される。最初は \\(\\mathrm K\\) を開いている。電池の負極の電位を0とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 242\" role=\"img\" aria-label=\"理想電源Eの正極と負極間にXとY、R1とR2の直列枝。中点PとQを電流計Gで結ぶ。抵抗SをXに並列に接続するスイッチは開いている。\"><g fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\"><path d=\"M35 102V22H340V55M35 118V208H340V177M20 102H50M25 118H45M180 22V55M180 87V115H243M277 115H340M180 115V145M180 177V208M340 87V145M100 22V40M100 60V76M100 108V115H180M100 40L116 53\"/><rect x=\"88\" y=\"76\" width=\"24\" height=\"32\" fill=\"white\"/><rect x=\"168\" y=\"55\" width=\"24\" height=\"32\" fill=\"white\"/><rect x=\"168\" y=\"145\" width=\"24\" height=\"32\" fill=\"white\"/><rect x=\"328\" y=\"55\" width=\"24\" height=\"32\" fill=\"white\"/><rect x=\"328\" y=\"145\" width=\"24\" height=\"32\" fill=\"white\"/><path d=\"M318 94L358 48m0 0-13 4m13-4-4 13\"/><circle cx=\"260\" cy=\"115\" r=\"17\" fill=\"white\"/></g><g fill=\"#334155\"><circle cx=\"100\" cy=\"40\" r=\"2.4\"/><circle cx=\"100\" cy=\"60\" r=\"2.4\"/><circle cx=\"100\" cy=\"22\" r=\"3\"/><circle cx=\"180\" cy=\"22\" r=\"3\"/><circle cx=\"180\" cy=\"115\" r=\"3\"/><circle cx=\"340\" cy=\"115\" r=\"3\"/><circle cx=\"180\" cy=\"208\" r=\"3\"/></g><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:#fff;stroke-width:3px;stroke-linejoin:round\"><text x=\"17\" y=\"93\">+</text><text x=\"17\" y=\"136\">−</text><text x=\"53\" y=\"115\">E</text><text x=\"78\" y=\"54\" text-anchor=\"end\">K</text><text x=\"80\" y=\"97\" text-anchor=\"end\">S</text><text x=\"159\" y=\"75\" text-anchor=\"end\">X</text><text x=\"159\" y=\"165\" text-anchor=\"end\">Y</text><text x=\"373\" y=\"75\" text-anchor=\"middle\">R₁</text><text x=\"373\" y=\"165\" text-anchor=\"middle\">R₂</text><text x=\"180\" y=\"107\" text-anchor=\"end\">P</text><text x=\"340\" y=\"107\" text-anchor=\"start\">Q</text><text x=\"260\" y=\"120\" text-anchor=\"middle\">G</text><text x=\"198\" y=\"14\" text-anchor=\"middle\">正極側</text><text x=\"198\" y=\"232\" text-anchor=\"middle\">負極側（基準電位）</text></g></svg>",
+    "caption": "図1　回路の構成。スイッチ \\(\\mathrm K\\) を閉じると \\(S\\) の枝も導通する。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>スイッチを開いたまま、電流計の指示が0となるようにつまみを調整したところ、比は \\(r=a\\) となった。このとき両中点の電位をそれぞれ \\(E,X,Y,R_1,R_2\\) のうち必要な量で表し、\\(a\\) と \\(X,Y\\) の関係を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>次にスイッチを閉じ、再び電流計の指示が0となるように調整したところ \\(r=b\\) となった。まず \\(b\\) を \\(X,Y,S\\) で表せ。二回の測定で得た \\(a,b\\) と既知の \\(S\\) から、それぞれ \\(X,Y\\) を求める式を導け。また \\(a,b\\) の大小関係を示せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>スイッチを閉じたまま、比 \\(r\\) を \\(b\\) より大きくした。電流計の指示の符号を判断し、その理由を説明せよ。また、電流計の内部抵抗を別の正の抵抗値に替えても、指示が0となる比が変わらない理由を述べよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>二回の測定で \\(a=2,\\ b=4/3\\) を得た。既知の抵抗は \\(S=12\\,\\Omega\\) であった。未知の抵抗 \\(X,Y\\) を求めよ。また、スイッチを閉じて電流計が0を指す状態で、電池の起電力が \\(9.0\\,\\mathrm V\\) のときの中点 \\(\\mathrm P\\) の電位を求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>電流計の指示が0なら、中点間に電流は流れません。オームの法則より、電流計の両端の電位差も0です。そこで、二つの枝をそれぞれ直列回路として扱えます。</p>\\[I_X=\\frac{E}{X+Y},\\qquad I_R=\\frac{E}{R_1+R_2}\\]<p>負極を基準とする中点の電位は、各枝の下側の抵抗にかかる電圧です。</p>\\[V_{\\mathrm P}=\\frac{EY}{X+Y},\\qquad V_{\\mathrm Q}=\\frac{ER_2}{R_1+R_2}\\]<p>両者を等しくおき、正の起電力 \\(E\\) を消去します。</p>\\[Y(R_1+R_2)=R_2(X+Y)\\]\\[YR_1=XR_2\\]<p>したがって、第一回の測定では</p>\\[\\boxed{a=\\frac{X}{Y}}\\]<p>電流計が0を指しても、両方の直列枝には電流が流れています。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>スイッチを閉じると、左枝の上側は \\(X\\) と \\(S\\) の並列接続になります。合成抵抗を \\(Z\\) とすると、</p>\\[\\frac1Z=\\frac1X+\\frac1S,\\qquad Z=\\frac{XS}{X+S}\\]<p>電流計が0のときには、(1)の左上の抵抗 \\(X\\) を \\(Z\\) に置き換えればよいので、</p>\\[b=\\frac{Z}{Y}=\\frac{XS}{(X+S)Y}\\]<p>この式に (1) の \\(a=X/Y\\) を用いると、</p>\\[b=\\frac{aS}{X+S}\\]\\[bX=S(a-b)\\]<p>比 \\(b\\) は正なので、二つの未知抵抗は一意に決まります。</p>\\[\\boxed{X=S\\left(\\frac ab-1\\right)}\\]\\[\\boxed{Y=\\frac Sa\\left(\\frac ab-1\\right)}\\]<p>並列接続後は \\(Z\\lt X\\) で、\\(Y\\) は変わりません。したがって \\(0\\lt b\\lt a\\) です。もし二つの比が等しいという測定結果なら、このモデルの正の有限抵抗とは整合しません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>一度電流計の枝だけを外したと考えます。開放時の中点の電位を \\(U_{\\mathrm P},U_{\\mathrm Q}\\) と書くと、</p>\\[U_{\\mathrm P}=\\frac{E}{1+b},\\qquad U_{\\mathrm Q}=\\frac{E}{1+r}\\]<p>\\(r\\gt b\\) なら \\(U_{\\mathrm P}\\gt U_{\\mathrm Q}\\) です。ただし、電流計をつなぎ直せば中点の電位も変わるため、開放時の電位を実際の電位と混同しないようにします。</p><p>電流計に \\(\\mathrm Q\\) から \\(\\mathrm P\\) へ電流が流れると仮定します。すると左枝の中点には電流が流入するので、左枝の下側の電流は上側の電流より大きくなります。キルヒホッフの法則から、この条件を満たす実際の電位は \\(V_{\\mathrm P}\\gt U_{\\mathrm P}\\) です。反対に右枝の中点からは電流が流出するので \\(V_{\\mathrm Q}\\lt U_{\\mathrm Q}\\) です。</p><p>例えば左枝で流入する電流を \\(J\\gt0\\) とすれば、</p>\\[\\frac{V_{\\mathrm P}}Y=\\frac{E-V_{\\mathrm P}}Z+J\\]\\[V_{\\mathrm P}=\\frac{EY}{Z+Y}+\\frac{ZY}{Z+Y}J\\]<p>右枝では中点から電流が流出するので、</p>\\[\\frac{E-V_{\\mathrm Q}}{R_1}=\\frac{V_{\\mathrm Q}}{R_2}+J\\]\\[V_{\\mathrm Q}=\\frac{ER_2}{R_1+R_2}-\\frac{R_1R_2}{R_1+R_2}J\\]<p>となり、電位が開放時より下がります。この仮定では \\(V_{\\mathrm P}\\gt V_{\\mathrm Q}\\) となり、電流が \\(\\mathrm Q\\) から \\(\\mathrm P\\) へ流れることと矛盾します。また指示が0なら (2) より \\(r=b\\) でなければなりません。よって \\(r\\gt b\\) のとき電流は \\(\\mathrm P\\) から \\(\\mathrm Q\\) へ流れ、指示は正です。</p><p>電流計の内部抵抗がどのような正の有限値でも、指示が0なら電圧降下は0です。反対に \\(r=b\\) では電流計を外した両中点の電位が等しく、そのまま接続しても電位差は生じません。したがって平衡比は変わりません。内部抵抗によって変わるのは、平衡から外れたときの指示の大きさです。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>(2)の一般式に測定結果を代入します。</p>\\[X=12\\left(\\frac{2}{4/3}-1\\right)=6\\,\\Omega\\]\\[Y=\\frac62=3\\,\\Omega\\]<p>逆に並列合成抵抗を計算すると \\(Z=6\\times12/(6+12)=4\\,\\Omega\\) となります。比 \\(X/Y=2,\\ Z/Y=4/3\\) は二回の測定結果と一致します。</p><p>第二回の平衡時には左枝を流れる電流は \\(9.0/(4+3)\\,\\mathrm A\\) です。中点の電位は下側の抵抗にかかる電圧なので、</p>\\[V_{\\mathrm P}=\\frac{9.0\\times3}{4+3}\\,\\mathrm V\\]\\[\\boxed{V_{\\mathrm P}=\\frac{27}{7}\\,\\mathrm V\\simeq3.9\\,\\mathrm V}\\]<p>右枝でも \\(9.0/(1+4/3)=27/7\\,\\mathrm V\\) です。二つの中点は同電位となり、電流計の指示が0であることを確認できます。</p>"
+    }
+  ],
+  "numericalResult": "\\(X=6\\,\\Omega,\\ Y=3\\,\\Omega,\\ V_{\\mathrm P}=27/7\\,\\mathrm V\\simeq3.9\\,\\mathrm V\\)",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "dual-null-bridge",
+    "afterQuestion": 4,
+    "params": {
+      "E": 9,
+      "X": 6,
+      "Y": 3,
+      "S": 12,
+      "R2": 3,
+      "RG": 6,
+      "minTick": 15,
+      "maxTick": 90,
+      "initialTick": 30,
+      "denominator": 30,
+      "duration": 6
+    },
+    "caption": "図2　\\(E=9\\,\\mathrm V,\\ R_2=3\\,\\Omega,\\ R_{\\mathrm G}=6\\,\\Omega\\) の例。つまみの比を変えた各定常状態を示す。再生の時間は実際の電流の時間変化を表さない。",
+    "learningGoal": "スイッチによる平衡比の移動と、平衡の前後における電流の向きを確かめます。"
+  },
+  "lecture": {
+    "title": "中点間に電流が流れるときの等価回路",
+    "html": "<p>平衡から外れたときには、二つの中点の電位は互いに影響します。ここでは、その影響を一つの等価抵抗で表します。左上の合成抵抗を \\(Z\\) とし、スイッチが開いていれば \\(Z=X\\) とします。電流計を \\(\\mathrm P\\) から \\(\\mathrm Q\\) へ流れる電流を符号付きで \\(I\\) とします。</p><p>中点 \\(\\mathrm P\\) での電流の関係は</p>\\[\\frac{E-V_{\\mathrm P}}Z=\\frac{V_{\\mathrm P}}Y+I\\]<p>です。両辺に \\(ZY\\) を掛け、電位について整理します。</p>\\[(Z+Y)V_{\\mathrm P}=EY-ZYI\\]\\[V_{\\mathrm P}=U_{\\mathrm P}-R_{\\mathrm P}I\\]\\[R_{\\mathrm P}=\\frac{ZY}{Z+Y},\\quad U_{\\mathrm P}=\\frac{EY}{Z+Y}\\]<p>右側では電流計から中点に電流が流入するため、同じ整理をすると、</p>\\[\\frac{E-V_{\\mathrm Q}}{R_1}+I=\\frac{V_{\\mathrm Q}}{R_2}\\]\\[V_{\\mathrm Q}=U_{\\mathrm Q}+R_{\\mathrm Q}I\\]\\[R_{\\mathrm Q}=\\frac{R_1R_2}{R_1+R_2},\\quad U_{\\mathrm Q}=\\frac{ER_2}{R_1+R_2}\\]<p>電流計の電圧降下は \\(R_{\\mathrm G}I=V_{\\mathrm P}-V_{\\mathrm Q}\\) です。上の二式を代入して、</p>\\[\\boxed{I=\\frac{U_{\\mathrm P}-U_{\\mathrm Q}}{R_{\\mathrm G}+R_{\\mathrm P}+R_{\\mathrm Q}}}\\]<p>分母は正なので電流の符号は開放電位差の符号で決まります。外部から見た線形回路を電圧源と直列抵抗に置き換えるこの考え方をテブナンの等価回路と呼びます。ここで \\(R_{\\mathrm P},R_{\\mathrm Q}\\) は、理想電池の起電力を0としたとき、各中点から見える並列合成抵抗です。</p><p>例えばスイッチを閉じて \\(r=2\\)、\\(E=9\\,\\mathrm V,\\ R_2=3\\,\\Omega,\\ R_{\\mathrm G}=6\\,\\Omega\\) とすると、</p>\\[U_{\\mathrm P}=\\frac{27}{7}\\,\\mathrm V,\\quad U_{\\mathrm Q}=3\\,\\mathrm V\\]\\[R_{\\mathrm P}=\\frac{12}{7}\\,\\Omega,\\quad R_{\\mathrm Q}=2\\,\\Omega\\]\\[I=\\frac{6/7}{6+12/7+2}=\\frac3{34}\\,\\mathrm A\\]<p>正の電流になります。実際の中点間の電位差は \\(R_{\\mathrm G}I=9/17\\,\\mathrm V\\) で、開放時の \\(6/7\\,\\mathrm V\\) より小さくなっています。この式は抵抗が一定で理想電源の電位差が固定された定常回路に対するものです。電池の内部抵抗や温度による抵抗の変化が無視できない場合には回路モデルを見直します。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、二つの抵抗の値を一つのつまみで調べていました。抵抗の値を知った後、その抵抗で何を作るつもりだったのかは分かりません。</p><p>実際にはホイートストンブリッジなどの零位法が抵抗の比較に利用されます。検出器の電流を0に合わせれば、その内部抵抗の正確な値を知らなくても平衡条件を利用できます。抵抗のわずかな変化を検出するひずみ計や抵抗温度計にもブリッジ回路が使われます。ただし本問の二回の測定では、既知の並列抵抗が校正の基準となっています。配線抵抗や抵抗の温度依存性、電流計が判別できる最小電流は実際の測定精度を制限します。</p>"
+  },
+  "sources": [
+    {
+      "title": "芝浦工業大学 2025年度2月3日 物理 第3問（提供資料）",
+      "url": "https://www.shibaura-it.ac.jp/examinee/undergraduate/past_issue/2025.html",
+      "scope": "提供画像PDFの6〜8ページを2026-12-30に目視確認。抵抗分圧・電流計の零点という一般論点のみ。原題の本文、図、充放電操作、数値、誘導は不使用。公式目録の掲載原本との同一性と転載許諾は未確認。"
+    },
+    {
+      "title": "OpenStax College Physics 21.5 Null Measurements",
+      "url": "https://openstax.org/books/college-physics/pages/21-5-null-measurements",
+      "scope": "零位法と抵抗比較の一般法則を確認（2026-12-30）。本文・図・例題は使用しない。掲載素材の再利用条件は別途許諾が必要な場合がある。"
+    },
+    {
+      "title": "Jeremy Tatum, Electricity and Magnetism, 4.11 Wheatstone Bridge",
+      "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electricity_and_Magnetism_(Tatum)/04:_Batteries_Resistors_and_Ohm%27s_Law/4.11%3A___Wheatstone_Bridge",
+      "scope": "ブリッジの平衡条件と中央零点の検流計の原理を照合（2026-12-30）。CC BY-NC 4.0の掲載本文・図は転載しない。"
+    }
+  ],
+  "rightsReview": "一般的な抵抗比較・零位法のみ参照。未知抵抗二個の逆算、並列抵抗による二平衡比の取得、符号の推論、問題図と操作モデルを独自設計。原題のRC過渡応答、コンデンサー、数値と特徴的な操作順を再現しない。EM-001の静定電荷とEM-016の負荷線とは学習目標が異なる。",
+  "verification": "高校生役の自己試解・教員役の再検算、独立節点方程式と数値モデルの比較テストを設計。実際の人間による試解なし。詳細は docs/audits/Q-EM-025.md。"
+}
