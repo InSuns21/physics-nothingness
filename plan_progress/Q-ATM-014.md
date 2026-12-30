@@ -1,6 +1,8 @@
 # Q-ATM-014 — 光を当ててたまった電荷を何度も調べるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-113235-qatm014
+着手: 2026-12-30T11:50:40+09:00
 
 依存: FORM-ATM、FORM-EM
 成果物: content/problems/atm/ATM-014.json、docs/audits/Q-ATM-014.md、必要な解析・表示・テスト
