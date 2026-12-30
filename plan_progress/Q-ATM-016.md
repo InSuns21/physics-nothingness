@@ -1,6 +1,8 @@
 # Q-ATM-016 — 光を一つ放った原子核の重さを比べるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-164715-kyushu2026
+着手: 2026-12-30T16:57:48+09:00
 
 依存: FORM-ATM, FORM-MEC
 成果物: content/problems/atm/ATM-016.json, docs/audits/Q-ATM-016.md、解析・表示・テスト
