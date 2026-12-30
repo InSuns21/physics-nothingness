@@ -248,6 +248,8 @@ const helixTarget=problems.find(p=>p.id==='EM-028');
 if(scope?.problems?.includes('EM-028')&&helixTarget&&!problemTargets.includes(helixTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(helixTarget);}
 const projectileInclineTarget=problems.find(p=>p.id==='MEC-104');
 if(scope?.problems?.includes('MEC-104')&&projectileInclineTarget&&!problemTargets.includes(projectileInclineTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(projectileInclineTarget);}
+const wallTarget=problems.find(p=>p.id==='MEC-110');
+if(scope?.problems?.includes('MEC-110')&&wallTarget&&!problemTargets.includes(wallTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(wallTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -787,6 +789,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
       }
       await play.click();await expect(play).toHaveAttribute('aria-pressed','true');await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(slider).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-110'){
+      const player=page.locator('[data-animation-kind="orthogonal-wall"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await player.locator('[data-wall-b]').selectOption('8');await expect(out).toContainText('X → Y');
+        await slider.fill('1');await expect(out).toContainText('位置 (3.00, 4.00) m');await expect(out).toContainText('速度 (-1.50, 4.00) m/s');
+        await slider.fill('2');await expect(out).toContainText('位置 (1.50, 8.00) m');
+        await slider.fill('3');await expect(out).toContainText('位置 (0.00, 5.00) m');await expect(out).toContainText('減少エネルギー 1.38 J');
+        await player.screenshot({path:info.outputPath('orthogonal-wall-'+width+'.png')});
+        await player.locator('[data-wall-b]').selectOption('2');await expect(out).toContainText('Y → X');await slider.fill('3');await expect(out).toContainText('位置 (0.00, -5.50) m');await expect(out).toContainText('速度 (-1.50, -3.00) m/s');
+        await expect(page.locator('mjx-merror')).toHaveCount(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      }
+      await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(slider).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-109'){
