@@ -1,6 +1,8 @@
 # Q-MEC-101 — 滑車に二つのおもりを掛けて動かすおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-wav-011-20261230-144906
+着手: 2026-12-30T15:14:06+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-101.json, docs/audits/Q-MEC-101.md, tests/q-mec-101.test.mjs（必要な固有検査）
