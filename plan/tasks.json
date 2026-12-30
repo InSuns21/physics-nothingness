@@ -3423,4 +3423,15 @@
     ],
     "detail": "index.htmlを通常編の全問題一覧に統合し、検索・分野・難度・タグ・件数・分野目次を一体化。旧problems.htmlのアンカーを含む互換導線を維持する。"
   }
+,
+  {
+    "id": "REV-MEC-103-TWO-BODY",
+    "kind": "revision",
+    "title": "MEC-103 固定半球と可動半球の二体運動比較",
+    "asset": "content/problems/mec/MEC-103.json, src/physics/, src/animations/, tests/, docs/audits/REV-MEC-103-TWO-BODY.md",
+    "dependencies": [
+      "Q-MEC-103"
+    ],
+    "detail": "利用者指定。既存の固定半球の離脱・投射を維持し、固定解除後の水平並進可能な半球と小球の二体運動を後半で比較。水平運動量・全エネルギー・相対速度・離脱条件を高校範囲で求め、数値例で確認する。固定/可動を比較する物理モデル・アニメーション・検算・表示を追加。"
+  }
 ]
