@@ -25,7 +25,7 @@ AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、pro
 
 ## 実装結果
 
-PR: claim #489 / 実装PRは作成後に追記
+PR: claim #489 / 実装 #494
 
 - 正式問題5小問・図・固定/可動比較プレイヤー・発展・公式相互参照・固有テスト。
 - [制作監査](../docs/audits/Q-MEC-106.md)。CI・マージはPRで確定。人間試解・別担当レビューは未実施。
