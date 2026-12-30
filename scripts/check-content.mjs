@@ -1,3 +1,6 @@
+import {circularParams as circularWaveParams} from '../src/physics/circular-wave-interference.mjs';
+import {windParams} from '../src/physics/wind-pulse-transit.mjs';
+import {pulseParams} from '../src/physics/accelerating-pulse-source.mjs';
 import {transmissionParams} from '../src/physics/transformer-transmission.mjs';
 import {floatingParams} from '../src/physics/floating-plate.mjs';
 import {mutualParams} from '../src/physics/mutual-induction.mjs';
@@ -51,6 +54,8 @@ import {validate,formatStats} from '../src/schema.mjs';
 import {fromMeasurements} from '../src/physics/shm.mjs';
 const {problems,formulas}=loadContent();
 validate(problems,formulas);
+for(const p of problems)if(p.animation.kind==='wind-pulse-transit')windParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='accelerating-pulse-source')pulseParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='mutual-induction')mutualParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='ice-calorimetry')iceParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='lc-partition')lcParams(p.animation.params);
@@ -119,3 +124,4 @@ for(const p of problems)if(p.animation.kind==='oil-drop')oilParams(p.animation.p
 
 for(const p of problems)if(p.animation.kind==='transformer-transmission')transmissionParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='floating-plate')floatingParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='circular-wave-interference')circularWaveParams(p.animation.params);

@@ -83,7 +83,8 @@
     "relatedProblemIds": [
       "MEC-009",
       "MEC-004",
-      "MEC-013"
+      "MEC-013",
+      "WAV-013"
     ],
     "cards": [
       {
@@ -150,6 +151,7 @@
       "MEC-013",
       "MEC-011",
       "EM-011",
+      "WAV-012",
       "EM-022"
     ],
     "cards": [

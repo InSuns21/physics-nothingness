@@ -197,10 +197,16 @@ if(scope?.problems?.includes('MIX-001')&&calorimetryTarget&&!problemTargets.incl
 if(scope?.problems?.includes('MIX-002')&&receiverTarget&&!problemTargets.includes(receiverTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(receiverTarget);}
 const floatingTarget=problems.find(p=>p.id==='EM-021');
 if(scope?.problems?.includes('EM-021')&&floatingTarget&&!problemTargets.includes(floatingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(floatingTarget);}
-const crossedTarget=problems.find(p=>p.id==='WAV-010');
-if(scope?.problems?.includes('WAV-010')&&crossedTarget&&!problemTargets.includes(crossedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(crossedTarget);}
 const slabTarget=problems.find(p=>p.id==='EM-022');
 if(scope?.problems?.includes('EM-022')&&slabTarget&&!problemTargets.includes(slabTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slabTarget);}
+const crossedTarget=problems.find(p=>p.id==='WAV-010');
+if(scope?.problems?.includes('WAV-010')&&crossedTarget&&!problemTargets.includes(crossedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(crossedTarget);}
+const pulseTarget=problems.find(p=>p.id==='WAV-012');
+if(scope?.problems?.includes('WAV-012')&&pulseTarget&&!problemTargets.includes(pulseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(pulseTarget);}
+const windTarget=problems.find(p=>p.id==='WAV-013');
+if(scope?.problems?.includes('WAV-013')&&windTarget&&!problemTargets.includes(windTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(windTarget);}
+const circularWaveTarget=problems.find(p=>p.id==='WAV-011');
+if(scope?.problems?.includes('WAV-011')&&circularWaveTarget&&!problemTargets.includes(circularWaveTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(circularWaveTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -262,6 +268,18 @@ test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   await page.emulateMedia({media:'print'});
   await expect(page.locator('.toc-wrap')).toBeHidden();
   await page.emulateMedia({media:'screen'});
+  await page.getByRole('link',{name:'番外編・共通数学'}).click();
+  await expect(page).toHaveURL(/\/extra-math\.html$/);
+  for(const width of [390,768,1280]){
+    await page.setViewportSize({width,height:844});await ready(page);
+    await expect(page.locator('#EX-MATH-01')).toBeVisible();
+    await expect(page.locator('#EX-MATH-01 svg')).toBeVisible();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+  }
+  await page.locator('#EX-MATH-01 details summary').click();
+  await expect(page.locator('#EX-MATH-01 details')).toHaveAttribute('open','');
+  await page.emulateMedia({media:'print'});await expect(page.locator('.toc-wrap')).toBeHidden();await expect(page.locator('#EX-MATH-01 svg')).toBeVisible();
+  await page.emulateMedia({media:'screen'});
 });
 test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
   test.setTimeout(90000);
@@ -277,6 +295,22 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='WAV-011'){
+      const player=page.locator('[data-animation-kind="circular-wave-interference"]'),out=player.locator('[data-state]'),time=player.locator('[data-time]'),phase=player.locator('[data-circular-phase]'),x=player.locator('[data-circular-x]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await phase.selectOption('0');await x.fill('0.3');await player.locator('[data-reset]').click();
+        await expect(out).toContainText('逆位相点 4個');await expect(out).toContainText('d = 0.360 m');
+        await phase.selectOption('90');await expect(out).toContainText('逆位相点 5個');
+        await x.fill('0');await expect(out).toContainText('d = 0.000 m');
+        await time.fill('0.25');await expect(out).toContainText('t = 0.25 s');
+        await player.locator('[data-reset]').click();expect(Number(await time.inputValue())).toBe(0);
+        await play.scrollIntoViewIfNeeded();await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
+        await expect(player.locator('[data-circular-graphic] svg')).toBeVisible();
+        await player.screenshot({path:info.outputPath('circular-wave-'+width+'.png')});
+        await page.emulateMedia({media:'print'});await expect(play).not.toBeVisible();await expect(player.locator('svg')).toBeVisible();await page.emulateMedia({media:'screen'});
+      }
+    }
     if(p.id==='MIX-002'){
       const player=page.locator('[data-animation-kind="oscillating-receiver"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');
       for(const width of [1280,768,390]){
@@ -557,6 +591,35 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='WAV-013'){
+      const player=page.locator('[data-animation-kind="wind-pulse-transit"]'),slider=player.locator('[data-time]'),dir=player.locator('[data-wind-dir]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await dir.selectOption('xp');await slider.fill('1');await expect(out).toContainText('345.906 m/s');await expect(out).toContainText('到着');expect(Number(await player.locator('[data-wind-ray]').getAttribute('cx'))).toBeCloseTo(365,8);
+        await dir.selectOption('xm');await slider.fill('1');await expect(out).toContainText('333.906 m/s');
+        await dir.selectOption('yp');await slider.fill('1');await expect(out).toContainText('347.947 m/s');
+        await dir.selectOption('ym');await slider.fill('1');await expect(out).toContainText('331.947 m/s');
+        await slider.fill('0.5');await expect(out).toContainText('伝播中');
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+        await player.screenshot({path:info.outputPath('wind-pulse-transit-'+width+'.png')});
+      }
+      await play.click();await expect(play).toHaveAttribute('aria-pressed','true');await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(slider).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='WAV-012'){
+      const player=page.locator('[data-animation-kind="accelerating-pulse-source"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});await player.scrollIntoViewIfNeeded();await ready(page);
+        await slider.fill('0.7');await expect(out).toContainText('左受信 1 回 / 右受信 2 回');
+        await expect(player.locator('[data-pulse-wave="1"]')).toHaveAttribute('cx','222.375');
+        await slider.fill('1.2');await expect(out).toContainText('左受信 2 回 / 右受信 3 回');
+        await slider.fill('2.32');await expect(out).toContainText('左受信 5 回 / 右受信 5 回');
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
+        await player.screenshot({path:info.outputPath('accelerating-pulse-source-'+width+'.png')});
+      }
+      await play.click();await expect(play).toHaveAttribute('aria-pressed','true');await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(slider).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='WAV-010'){
       const player=page.locator('[data-animation-kind="crossed-plane-waves"]'),angle=player.locator('[data-crossed-angle]'),phase=player.locator('[data-crossed-phase]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
@@ -1261,6 +1324,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
     }
     if(p.id==='EM-022'){
+      await expect(page.locator('[data-slab-free-body] svg')).toBeVisible();
       const player=page.locator('[data-animation-kind="charged-slab"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]'),mode=player.locator('[data-slab-mode]');
       for(const width of [390,768,1280]){
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);await mode.selectOption('slow');await slider.fill('0.25');await expect(out).toContainText('位置 0.050 m');await mode.selectOption('fast');await expect(out).toContainText('位置 0.150 m');await expect(out).toContainText('周期 3.571 s');await slider.fill('0.75');await expect(out).toContainText('位置 -0.150 m');await player.screenshot({path:info.outputPath('charged-slab-'+width+'.png')});await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});

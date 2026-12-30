@@ -1,10 +1,10 @@
-import {writeFileSync,mkdirSync,rmSync,cpSync} from 'node:fs';
+import {writeFileSync,mkdirSync,rmSync,cpSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join,dirname} from 'node:path';
 import {createRequire} from 'node:module';
 import {loadContent} from '../src/content.mjs';
 import {validate,categories,formulaCategories,formatStats} from '../src/schema.mjs';
-import {renderProblem,renderListing,renderFormulaPage,renderHome,renderAbout,renderFormulaFragment,formulaCardData} from '../src/render.mjs';
+import {renderExtraMath,renderProblem,renderListing,renderFormulaPage,renderHome,renderAbout,renderFormulaFragment,formulaCardData} from '../src/render.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),out=join(root,'dist');
 const {problems,formulas}=loadContent(root);
 validate(problems,formulas);
@@ -14,6 +14,7 @@ rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
 function write(path,content){const dst=join(out,path);mkdirSync(dirname(dst),{recursive:true});writeFileSync(dst,content);}
 write('index.html',renderHome(formal,formulas));write('about.html',renderAbout());write('problems.html',renderListing(formal));
 write('extra.html',renderListing(formal,{extra:true}));
+write('extra-math.html',renderExtraMath(JSON.parse(readFileSync(join(root,'content/lessons/extra-math.json'),'utf8')),formulas));
 write('formulas.html',renderFormulaPage(formulas,formal,{indexPage:true}));
 write('formulas-all.html',renderFormulaPage(formulas,formal,{title:'全公式・印刷用'}));
 write('formula-cards.json',JSON.stringify(formulaCardData(formulas)));
