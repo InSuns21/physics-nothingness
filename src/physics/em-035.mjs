@@ -21,17 +21,18 @@ export function coupledOutput(s){
 }
 export function coupledMotion(p,s) {
   const draw=(x,q,i,j)=>{
-    const qtext=fmt(q*1e6),itext=fmt(i*1e3);
+    const qtext=fmt(q*1e6),itext=fmt(i*1e3),chargeSign=Math.abs(q)<1e-12?0:Math.sign(q);
+    const leftColor=chargeSign===0?'#435462':chargeSign<0?'#b44c24':'#195f99',rightColor=chargeSign===0?'#435462':chargeSign<0?'#195f99':'#b44c24';
     const x1=x+12,x2=x+38,dir=i>1e-9?1:i< -1e-9?-1:0;
     const a=dir===1?x1:x2,b=dir===1?x2:x1;
-    return '<g transform="translate('+x+' 0)" fill="none" stroke="#435462" stroke-width="2"><path d="M49 58H0V126H73M87 126H162V58H113M49 58a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0"/><path d="M73 114v24" stroke="'+(q<0?'#b44c24':'#195f99')+'" stroke-width="3"/><path d="M87 114v24" stroke="'+(q<0?'#195f99':'#b44c24')+'" stroke-width="3"/><circle cx="49" cy="43" r="3" fill="#435462" stroke="none"/></g>'+
+    return '<g transform="translate('+x+' 0)" fill="none" stroke="#435462" stroke-width="2"><path d="M49 58H0V126H73M87 126H162V58H113M49 58a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0a8 8 0 0 1 16 0"/><path data-plate-left="'+j+'" d="M73 114v24" stroke="'+leftColor+'" stroke-width="3"/><path data-plate-right="'+j+'" d="M87 114v24" stroke="'+rightColor+'" stroke-width="3"/><circle cx="49" cy="43" r="3" fill="#435462" stroke="none"/></g>'+
       (dir?'<path d="M'+a+' 58H'+b+'l'+(-dir*6)+' -4m'+(dir*6)+' 4l'+(-dir*6)+' 4" fill="none" stroke="#195f99" stroke-width="2.5"/>':'')+
       '<g font-size="13" text-anchor="middle" fill="#263746" paint-order="stroke fill" stroke="white" stroke-width="2.5"><text x="'+(x+81)+'" y="35">回路'+j+'</text><text x="'+(x+81)+'" y="88">i = '+itext+' mA</text><text x="'+(x+81)+'" y="104">q = '+qtext+' μC</text></g>';
   };
   const u0=p.q0*p.q0/(2*p.C),den=s.mode==='single'?u0:2*u0;
   let x=24;
   const energy=[['#195f99',s.U1],['#a54f22',s.U2],['#687984',s.UB]].map(([color,u])=>{const width=372*u/den,rect='<rect x="'+x+'" y="157" width="'+width+'" height="15" fill="'+color+'"/>';x+=width;return rect;}).join('');
-  return '<svg viewBox="0 0 420 205" role="img" aria-label="独立した二つのLC回路、電荷と電流の向き、電磁エネルギーの分配">'+draw(25,s.q1,s.i1,1)+draw(233,s.q2,s.i2,2)+'<path d="M146 45Q210 4 274 45" fill="none" stroke="#687984" stroke-dasharray="4 4"/><text x="210" y="16" text-anchor="middle" font-size="12" fill="#263746">磁気結合</text><rect x="24" y="157" width="372" height="15" stroke="#435462" fill="none"/>'+energy+'<g font-size="12" fill="#263746"><text x="24" y="192" fill="#195f99">回路1の電気</text><text x="148" y="192" fill="#a54f22">回路2の電気</text><text x="285" y="192" fill="#687984">全磁気</text></g></svg>';
+  return '<svg viewBox="0 0 420 205" role="img" aria-label="独立した二つのLC回路、電荷と電流の向き、電磁エネルギーの分配">'+draw(25,s.q1,s.i1,1)+draw(233,s.q2,s.i2,2)+'<path d="M146 45Q210 4 274 45" fill="none" stroke="#687984" stroke-dasharray="4 4"/><text x="210" y="16" text-anchor="middle" font-size="12" fill="#263746">磁気結合</text><rect x="24" y="157" width="372" height="15" stroke="#435462" fill="none"/>'+energy+'<g font-size="12" fill="#263746"><rect x="24" y="182" width="10" height="10" fill="#195f99"/><text x="39" y="192">回路1の電気</text><rect x="148" y="182" width="10" height="10" fill="#a54f22"/><text x="163" y="192">回路2の電気</text><rect x="281" y="182" width="10" height="10" fill="#687984"/><text x="296" y="192">磁気（全体）</text></g></svg>';
 }
 export function coupledGraph(p,s,quantity) {
   const charge=quantity==='q',norm=charge?p.q0:p.q0*p.wp;
