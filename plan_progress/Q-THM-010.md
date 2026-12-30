@@ -1,6 +1,9 @@
 # Q-THM-010 — 一種類の気体だけが通る板を押すおばさん
 
-状態: 未着手
+状態: 作業中
+担当: thm010-20261230-114643
+着手: 2026-12-30T11:46:43+09:00
+成果物: content/problems/thm/THM-010.json, docs/audits/Q-THM-010.md, 対応する物理モデルと検証
 
 依存: FORM-THM、FORM-MEC
 

@@ -271,6 +271,7 @@
       "THM-009",
       "THM-011",
       "THM-012",
+      "THM-006",
       "THM-008"
     ],
     "cards": [
@@ -335,7 +336,8 @@
     "example": "分子1個の質量を \\(4.0\\times10^{-26}\\,\\mathrm{kg}\\)、二乗平均平方根速度を 500 m/s とすると、\n\\[\\frac12m\\overline{v^2}=5.0\\times10^{-21}\\,\\mathrm J\\]\n\\[T=\\frac{2(5.0\\times10^{-21})}{3(1.38\\times10^{-23})}\\simeq242\\,\\mathrm K\\]",
     "misuse": "平均速度の二乗と速さの二乗の平均は異なる。分子の回転・振動エネルギーを含めた内部エネルギーとは区別する。",
     "relatedProblemIds": [
-      "THM-012"
+      "THM-012",
+      "THM-006"
     ],
     "cards": [
       {
@@ -412,7 +414,8 @@
     "relatedProblemIds": [
       "THM-002",
       "THM-007",
-      "THM-009"
+      "THM-009",
+      "THM-006"
     ],
     "cards": [
       {
