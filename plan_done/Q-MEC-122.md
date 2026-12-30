@@ -3,7 +3,7 @@
 状態: 完了（マージで確定）
 担当: agent-jikei-older-20261230-202128
 着手: 2026-12-30T20:44:24+09:00
-PR: claim #508 / 実装PRは履歴参照
+PR: claim #508 / 実装 #511
 
 依存: FORM-MEC, REF-JIKEI-OLDER（台帳を正とする）
 
