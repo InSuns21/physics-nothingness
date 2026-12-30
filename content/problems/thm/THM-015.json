@@ -1,0 +1,131 @@
+{
+  "id": "THM-015",
+  "title": "温度と体積の曲線をなぞって気体を動かすおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "熱機関",
+    "保存則",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 18,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-WORK-01",
+    "THM-FIRST-01",
+    "THM-CYCLE-01",
+    "THM-ENGINE-01"
+  ],
+  "prerequisites": [
+    "理想気体の状態方程式",
+    "単原子分子理想気体の内部エネルギー",
+    "熱力学第一法則",
+    "圧力–体積図と仕事"
+  ],
+  "assumptions": [
+    "気体の物質量 n は一定。ピストンの摩擦を無視する。",
+    "各操作は十分ゆっくり行い、気体の圧力と温度は内部で一様とみなせる。"
+  ],
+  "problem": "<p>あるおじさんは、可動ピストン付きのシリンダーに単原子分子理想気体を \\(n\\) mol 封入した。温度と体積を測りながら、ピストンの位置と気体への熱の出入りを調節して、図1の経路を繰り返した。</p><p>初めの状態 A の体積と絶対温度を \\(V_0,T_0\\)、圧力を \\(p_0\\) とする。A から B へは \\(T/T_0=(V/V_0)^2\\) を保って体積を \\(2V_0\\) まで増やす。B から C へは体積を保ったまま温度を \\(2T_0\\) に下げる。C から A へは \\(T/T_0=V/V_0\\) を保って体積を減らす。気体定数を \\(R\\) とする。</p><p>気体が外部にする仕事を \\(W\\)、気体が受け取る熱量を \\(Q\\) とし、気体から外へ熱が出るとき \\(Q\\) は負とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 350 260\" role=\"img\" aria-label=\"横軸 V/V0、縦軸 T/T0。A(1,1)からB(2,4)へ二次曲線、BからC(2,2)へ鉛直、CからAへ直線。\"><path d=\"M60 20V230H325\" fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M160 20V230M260 20V230M60 185H260M60 140H260M60 50H260\" fill=\"none\" stroke=\"#b0bbc4\" stroke-dasharray=\"4 4\"/><path d=\"M160 185Q210 140 260 50L260 140L160 185\" fill=\"none\" stroke=\"#236b99\" stroke-width=\"2.5\"/><path d=\"M202 124L215 122L211 134M255 96L260 105L265 96M215 157L204 165L216 171\" fill=\"none\" stroke=\"#236b99\" stroke-width=\"2\"/><g fill=\"#263746\" font-size=\"14\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"10\" y=\"18\">T/T₀</text><text x=\"276\" y=\"252\">V/V₀</text><text x=\"49\" y=\"235\">0</text><text x=\"160\" y=\"246\" text-anchor=\"middle\">1</text><text x=\"260\" y=\"246\" text-anchor=\"middle\">2</text><text x=\"49\" y=\"190\" text-anchor=\"end\">1</text><text x=\"49\" y=\"145\" text-anchor=\"end\">2</text><text x=\"49\" y=\"55\" text-anchor=\"end\">4</text><text x=\"148\" y=\"178\">A</text><text x=\"270\" y=\"48\">B</text><text x=\"270\" y=\"145\">C</text></g><g fill=\"#236b99\"><circle cx=\"160\" cy=\"185\" r=\"3.5\"/><circle cx=\"260\" cy=\"50\" r=\"3.5\"/><circle cx=\"260\" cy=\"140\" r=\"3.5\"/></g></svg>",
+    "caption": "図1　おじさんが指定した体積と絶対温度の経路。A→B→C→A の順に進む。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "状態 A、B、C の圧力を \\(p_0\\) で表せ。A→B と C→A の途中の圧力を \\(V,V_0,p_0\\) で表し、横軸を \\(V/V_0\\)、縦軸を \\(p/p_0\\) とするグラフに全経路と進行方向を描け。"
+    },
+    {
+      "id": 2,
+      "html": "各区間で気体がする仕事 \\(W\\) を求め、1 周の正味仕事を \\(p_0,V_0\\) で表せ。"
+    },
+    {
+      "id": 3,
+      "html": "各区間の内部エネルギーの変化 \\(\\Delta U\\) と熱量 \\(Q\\) を求めよ。各区間の途中でも吸熱・放熱の向きが変わらないことを確かめ、1 周での受熱量 \\(Q_{\\rm in}\\)、放熱量の大きさ \\(Q_{\\rm out}\\) と熱効率 \\(\\eta\\) を求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "\\(p_0=1.00\\times10^5\\,\\mathrm{Pa}\\)、\\(V_0=1.20\\times10^{-3}\\,\\mathrm{m^3}\\) のとき、正味仕事、受熱量、放熱量を J で、熱効率を百分率で求めよ。答えは有効数字3桁とする。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>物質量が一定なので、初期状態と任意の状態に状態方程式を適用して比を取ります。</p>\\[p_0V_0=nRT_0,\\qquad pV=nRT\\]\\[\\frac{p}{p_0}=\\frac{T/T_0}{V/V_0}\\]<p>B では \\(V/V_0=2,\\ T/T_0=4\\)、C では両方が2です。したがって</p>\\[p_A=p_0,\\quad p_B=2p_0,\\quad p_C=p_0.\\]<p>A→B では分子に \\((V/V_0)^2\\) を代入すると \\(p/p_0=V/V_0\\) です。C→A は \\(T/T_0=V/V_0\\) なので \\(p=p_0\\) です。B→C は体積が一定の鉛直線になります。</p><figure><svg viewBox=\"0 0 350 220\" role=\"img\" aria-label=\"圧力体積図。A(1,1)、B(2,2)、C(2,1)の三角形を時計回りに移動。\"><path d=\"M60 20V180H325\" stroke=\"#344658\" stroke-width=\"2\" fill=\"none\"/><path d=\"M160 110L260 40V110Z\" fill=\"#dceef8\" stroke=\"#236b99\" stroke-width=\"2.5\"/><path d=\"M160 110V180M260 110V180M60 110H160M60 40H260\" stroke=\"#aab6c1\" stroke-dasharray=\"4 4\" fill=\"none\"/><path d=\"M203 72L215 72L210 82M255 77L260 86L265 77M217 105L208 110L217 115\" stroke=\"#236b99\" fill=\"none\" stroke-width=\"2\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"8\" y=\"20\">p/p₀</text><text x=\"278\" y=\"205\">V/V₀</text><text x=\"49\" y=\"185\">0</text><text x=\"49\" y=\"114\" text-anchor=\"end\">1</text><text x=\"49\" y=\"44\" text-anchor=\"end\">2</text><text x=\"160\" y=\"196\" text-anchor=\"middle\">1</text><text x=\"260\" y=\"196\" text-anchor=\"middle\">2</text><text x=\"145\" y=\"103\">A</text><text x=\"269\" y=\"40\">B</text><text x=\"270\" y=\"115\">C</text></g></svg><figcaption>図2　同じ状態経路を圧力–体積図に変換した結果。三角形の面積は1周の正味仕事に対応する。</figcaption></figure><p>温度–体積図の面積そのものは仕事ではありません。仕事を読み取るには圧力–体積図が必要です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>圧力–体積図の曲線と横軸の間の面積に、体積変化の向きによる符号を付けます。A→B は直線で膨張するので、台形の面積です。</p>\\[W_{AB}=\\frac{p_0+2p_0}{2}(2V_0-V_0)=\\frac32p_0V_0.\\]<p>B→C は体積が変化しないため \\(W_{BC}=0\\) です。C→A は一定圧力の圧縮です。</p>\\[W_{CA}=p_0(V_0-2V_0)=-p_0V_0.\\]<p>3区間を符号付きで加えると</p>\\[\\boxed{W_{\\rm net}=\\frac12p_0V_0}.\\]<p>図2の三角形の底辺 \\(V_0\\)、高さ \\(p_0\\) からも同じ結果が得られます。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>単原子分子理想気体では \\(U=3nRT/2\\) です。初期状態を用いて \\(nRT_0=p_0V_0\\) と置き換えると、温度が \\(T_a\\) から \\(T_b\\) に変化する区間で</p>\\[\\Delta U=\\frac32p_0V_0\\frac{T_b-T_a}{T_0}.\\]<p>各区間の温度差は順に \\(3T_0,-2T_0,-T_0\\) です。第一法則 \\(Q=\\Delta U+W\\) に問(2)の仕事を代入します。</p><table><thead><tr><th>区間</th><th>\\(\\Delta U/(p_0V_0)\\)</th><th>\\(W/(p_0V_0)\\)</th><th>\\(Q/(p_0V_0)\\)</th></tr></thead><tbody><tr><td>A→B</td><td>\\(9/2\\)</td><td>\\(3/2\\)</td><td>\\(6\\)</td></tr><tr><td>B→C</td><td>\\(-3\\)</td><td>\\(0\\)</td><td>\\(-3\\)</td></tr><tr><td>C→A</td><td>\\(-3/2\\)</td><td>\\(-1\\)</td><td>\\(-5/2\\)</td></tr></tbody></table><p>A→B では膨張と昇温が同時に進むので、小さな区間に分けても \\(\\Delta U,W\\) はともに正です。B→C では冷却だけが進み、C→A では冷却と圧縮が同時に進むので、両区間では途中も放熱です。</p>\\[Q_{\\rm in}=6p_0V_0,\\quad Q_{\\rm out}=\\left(3+\\frac52\\right)p_0V_0=\\frac{11}{2}p_0V_0.\\]<p>1周で内部エネルギーは元に戻り、差 \\(Q_{\\rm in}-Q_{\\rm out}=p_0V_0/2\\) が正味仕事に一致します。熱効率は正味仕事と受熱量の比です。</p>\\[\\boxed{\\eta=\\frac{W_{\\rm net}}{Q_{\\rm in}}=\\frac{1}{12}}.\\]"
+    },
+    {
+      "id": 4,
+      "html": "<p>共通のエネルギー尺度を先に計算します。</p>\\[p_0V_0=(1.00\\times10^5)(1.20\\times10^{-3})=120\\,\\mathrm J.\\]<p>問(2)、(3)の一般式に代入すると</p>\\[\\begin{aligned}W_{\\rm net}&=\\frac12\\times120=60.0\\,\\mathrm J,\\\\Q_{\\rm in}&=6\\times120=7.20\\times10^2\\,\\mathrm J,\\\\Q_{\\rm out}&=\\frac{11}{2}\\times120=6.60\\times10^2\\,\\mathrm J.\\end{aligned}\\]\\[\\eta=\\frac{60.0}{720}\\times100\\%=\\boxed{8.33\\%}.\\]<p>720 J 受け取って660 J 放出し、60 J の正味仕事をします。単位は \\(\\mathrm{Pa\\,m^3}=\\mathrm{N\\,m}=\\mathrm J\\) です。</p>"
+    }
+  ],
+  "numericalResult": "\\(W_{\\rm net}=60.0\\,\\mathrm J,\\ Q_{\\rm in}=720\\,\\mathrm J,\\ Q_{\\rm out}=660\\,\\mathrm J,\\ \\eta=8.33\\%\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      1
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "vt-triangle-cycle",
+    "afterQuestion": 4,
+    "params": {
+      "p0": 100000,
+      "V0": 0.0012,
+      "duration": 8
+    },
+    "caption": "図3　同じ状態を温度–体積図と圧力–体積図に表示する。操作量は経路の進行度であり、実時間ではない。",
+    "learningGoal": "二つのグラフの状態点を同期させ、膨張・冷却・圧縮で累積仕事と熱の収支が変わることを確認する。"
+  },
+  "lecture": {
+    "title": "経路による仕事と状態量",
+    "html": "<p>大学の熱力学では準静的な体積仕事の微小変化を \\(\\delta W=p\\,dV\\) と書きます。記号 \\(\\delta\\) は、始点と終点だけでは仕事が決まらないことを強調しています。一方、内部エネルギーは状態量で、微小変化は \\(dU\\) と書きます。</p><p>体積を \\(V_0\\) から \\(2V_0\\) まで変える A→B の仕事は、状態方程式で得た圧力を積分して</p>\\[W_{AB}=\\int_{V_0}^{2V_0}p_0\\frac{V}{V_0}\\,dV=\\frac32p_0V_0.\\]<p>一周したときの仕事は閉じた経路の積分で表せます。</p>\\[\\oint p\\,dV=\\frac12p_0V_0,\\qquad \\oint dU=0.\\]<p>同じ初期状態に戻っても仕事はゼロとは限りません。圧力–体積図を逆向きにたどると積分の符号は反転します。温度–体積図の面積には温度×体積の次元しかないため、そのまま仕事とはみなせません。実際の装置ではピストンの摩擦、気体内の温度差や有限の熱移動速度を考慮する必要があります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、温度と体積で決めた経路からどれだけの仕事が取り出せるかを確かめたかったらしい。熱機関では作動物質を繰り返し変化させ、受け取った熱の一部を機械的な仕事へ変換します。圧力–体積図はその一周の仕事を評価する手段です。この経路は理想化した比較用モデルで、特定の実用機関の運転経路ではありません。</p><p>おじさんは1周で60 Jの仕事を取り出す計算を終えました。何を動かすかはまだ決めていません。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2, 3.2 Work, Heat, and Internal Energy",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-2-work-heat-and-internal-energy",
+      "scope": "2026-12-30 直接閲覧。準静的体積仕事、p–V 図の面積と符号の根拠。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 3.3 First Law of Thermodynamics",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics",
+      "scope": "2026-12-30 直接閲覧。第一法則、状態量と経路の区別。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 4.2 Heat Engines",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/4-2-heat-engines",
+      "scope": "2026-12-30 直接閲覧。熱機関のサイクルと効率。"
+    }
+  ],
+  "rightsReview": "一般的な物理法則を参考にした original。V–T経路・図・数値・設問は独立設計。特定大学の原題は確認済みとはせず、原文・図・特徴的誘導を利用しない。",
+  "verification": "高校範囲の自己試解。仕事を台形の和・三角形の面積・解析積分で照合し、熱収支と単位を検算。表示検査はPRのCI結果と監査記録に区別して記録する。"
+}
