@@ -1127,7 +1127,7 @@
     "id": "Q-EM-010",
     "kind": "problem",
     "title": "コンデンサーを交互につないで電気を取り分けるおばさん",
-    "asset": "独自演習 EM-010（設定図・解説・アニメーション・検証）",
+    "asset": "content/problems/em/EM-010.json, src/physics/em-010.mjs, src/web/em-010-player.mjs, tests/em-010.test.mjs, docs/audits/Q-EM-010.md",
     "dependencies": [
       "FORM-EM",
       "REF-WASEDA"
