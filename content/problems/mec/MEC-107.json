@@ -1,0 +1,125 @@
+{
+  "id": "MEC-107",
+  "title": "二つの星の動く速さを比べるおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "円運動",
+    "万有引力",
+    "重心",
+    "運動方程式",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 18,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-CIRCULAR-01",
+    "MEC-GRAVITY-01",
+    "MEC-COM-01",
+    "MEC-NEWTON-01"
+  ],
+  "prerequisites": [
+    "等速円運動の向心加速度",
+    "万有引力の法則",
+    "作用・反作用",
+    "重心"
+  ],
+  "assumptions": [
+    "星AとBは質点として扱い、相互の万有引力のみが働く。",
+    "共通重心は静止し、二星は常にその両側で等速円運動する。",
+    "軌道面・観測基準が既知で、軌道上の真の速さが測定できたとする。"
+  ],
+  "problem": "<p>あるおじさんは、互いに引き合って運動する二つの星 A、B の動く速さを調べた。二つの星は共通重心 O の周りを同じ周期 \\(T\\) で等速円運動しており、常に O をはさんで反対側にある。A、B の質量を \\(m_A,m_B\\)、O からの距離を \\(r_A,r_B\\)、O に対する速さを \\(u,v\\) とする。</p><p>O は観測者に対して静止し、軌道面は既知である。A、B の間の距離を \\(d\\)、万有引力定数を \\(G\\) とする。星の大きさと他の天体からの力は無視し、測定した速さは軌道面内の実際の速さであるとする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 265\" role=\"img\" aria-label=\"星AとBは共通点Oを中心とする同心円上で常に反対側にあり、接線方向の速度は互いに逆向き。\"><circle cx=\"205\" cy=\"130\" r=\"56\" fill=\"none\" stroke=\"#718096\" stroke-dasharray=\"4 4\"/><circle cx=\"205\" cy=\"130\" r=\"112\" fill=\"none\" stroke=\"#718096\" stroke-dasharray=\"4 4\"/><path d=\"M149 130H317\" stroke=\"#52616b\" stroke-width=\"1.6\"/><circle cx=\"205\" cy=\"130\" r=\"3\" fill=\"#263746\"/><circle cx=\"149\" cy=\"130\" r=\"8\" fill=\"#216b99\"/><circle cx=\"317\" cy=\"130\" r=\"8\" fill=\"#a4521c\"/><path d=\"M149 142V193l-5-8m5 8 5-8M317 118V67l-5 8m5-8 5 8\" fill=\"none\" stroke=\"#263746\" stroke-width=\"2\"/><g fill=\"#263746\" font-size=\"15\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"125\" y=\"145\">A</text><text x=\"326\" y=\"126\">B</text><text x=\"197\" y=\"151\">O</text><text x=\"177\" y=\"119\" text-anchor=\"middle\">rₐ</text><text x=\"261\" y=\"119\" text-anchor=\"middle\">rᵦ</text><text x=\"136\" y=\"192\">u</text><text x=\"327\" y=\"61\">v</text><text x=\"210\" y=\"258\" text-anchor=\"middle\">軌道面に垂直な方向から見た模式図</text></g></svg>",
+    "caption": "図1　二星の軌道とある時刻の速度の向き。円の半径比・星の大きさは模式的。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "\\(r_A,r_B,d\\) を \\(u,v,T\\) で表せ。また共通重心の条件を使って質量比 \\(m_A/m_B\\) を \\(u,v\\) で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "二星のそれぞれについて向心方向の運動方程式を立てよ。その二式を用いて、質量の和 \\(M=m_A+m_B\\) を \\(d,T,G\\) で表せ。さらに \\(d\\) を消去して \\(M\\) を \\(u,v,T,G\\) で表せ。"
+    },
+    {
+      "id": 3,
+      "html": "\\(m_A,m_B\\) をそれぞれ \\(u,v,T,G\\) で表せ。二つの星の速度の大きさが等しい場合に質量の関係はどうなるか。"
+    },
+    {
+      "id": 4,
+      "html": "おじさんの測定では \\(u=2.00\\times10^4\\,\\mathrm{m/s}\\)、\\(v=4.00\\times10^4\\,\\mathrm{m/s}\\)、\\(T=6.28\\times10^5\\,\\mathrm{s}\\) であった。\\(G=6.67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\)、\\(\\pi=3.14\\) として、\\(d,M,m_A,m_B\\) および A、B の向心加速度の大きさを求めよ。有効数字3桁で答えよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>各星は周期 \\(T\\) の間にそれぞれの円周を一周します。したがって</p>\\[u=\\frac{2\\pi r_A}{T},\\qquad v=\\frac{2\\pi r_B}{T}.\\]<p>これを半径について解き、O が二星の間にあることから二つの半径を加えます。</p>\\[\\boxed{r_A=\\frac{uT}{2\\pi}},\\quad \\boxed{r_B=\\frac{vT}{2\\pi}}\\]\\[\\boxed{d=r_A+r_B=\\frac{(u+v)T}{2\\pi}}\\]<p>重心 O を原点とし、A から B の向きを正にとると、その瞬間の A、B の座標はそれぞれ \\(-r_A,+r_B\\) です。重心の座標は0なので</p>\\[\\frac{-m_A r_A+m_B r_B}{m_A+m_B}=0.\\]<p>よって \\(m_A r_A=m_B r_B\\) であり、上の半径の式を代入すると</p>\\[\\boxed{\\frac{m_A}{m_B}=\\frac{r_B}{r_A}=\\frac{v}{u}}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>万有引力は二星の間の距離 \\(d\\) を使って \\(F=Gm_A m_B/d^2\\) と表されます。A と B に働く引力は別の星に作用し、それぞれ O を向きます。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 380 115\" role=\"img\" aria-label=\"Aに働く引力は右向き、Bに働く引力は左向き。二力の大きさは等しい。\"><circle cx=\"69\" cy=\"58\" r=\"9\" fill=\"#216b99\"/><circle cx=\"311\" cy=\"58\" r=\"9\" fill=\"#a4521c\"/><path d=\"M80 58H145l-8-5m8 5-8 5M300 58H235l8-5m-8 5 8 5\" fill=\"none\" stroke=\"#263746\" stroke-width=\"2\"/><g font-size=\"15\" fill=\"#263746\" text-anchor=\"middle\"><text x=\"69\" y=\"86\">A</text><text x=\"311\" y=\"86\">B</text><text x=\"114\" y=\"44\">F</text><text x=\"266\" y=\"44\">F</text><text x=\"190\" y=\"106\">引力は別々の星に働く</text></g></svg><figcaption>図　各星に働く万有引力。星を別々に取り出して運動方程式を立てます。</figcaption></figure><p>共通の角速度を \\(\\omega=2\\pi/T\\) とすれば、向心加速度の大きさは A が \\(r_A\\omega^2\\)、B が \\(r_B\\omega^2\\) です。各星について O 向きを正にした運動方程式は</p>\\[m_A r_A\\omega^2=\\frac{Gm_A m_B}{d^2},\\]\\[m_B r_B\\omega^2=\\frac{Gm_A m_B}{d^2}.\\]<p>第1式を \\(m_A\\)、第2式を \\(m_B\\) で割ります。質量が互いに入れ替わった形になります。</p>\\[r_A\\omega^2=\\frac{Gm_B}{d^2},\\qquad r_B\\omega^2=\\frac{Gm_A}{d^2}.\\]<p>この二式を加えると、左辺は \\((r_A+r_B)\\omega^2=d\\omega^2\\)、右辺は \\(GM/d^2\\) です。</p>\\[d\\omega^2=\\frac{GM}{d^2}\\quad\\Longrightarrow\\quad \\boxed{M=\\frac{4\\pi^2 d^3}{GT^2}}.\\]<p>問1の \\(d=(u+v)T/(2\\pi)\\) を代入して</p>\\[\\begin{aligned} M&=\\frac{4\\pi^2}{GT^2}\\left(\\frac{(u+v)T}{2\\pi}\\right)^3\\\\&=\\boxed{\\frac{(u+v)^3T}{2\\pi G}}.\\end{aligned}\\]<p>一方の星だけを固定中心とする近似は使っていません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問1より \\(m_Au=m_Bv\\) です。\\(m_B=M-m_A\\) を代入すると \\(m_A(u+v)=Mv\\) となります。したがって</p>\\[m_A=\\frac{v}{u+v}M,\\qquad m_B=\\frac{u}{u+v}M.\\]<p>問2の質量の和を代入して</p>\\[\\boxed{m_A=\\frac{v(u+v)^2T}{2\\pi G}},\\]\\[\\boxed{m_B=\\frac{u(u+v)^2T}{2\\pi G}}.\\]<p>\\(u=v\\) なら \\(m_A=m_B=M/2\\) です。重い星ほど O に近く、動く速さは小さくなります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>まず \\(u+v=6.00\\times10^4\\,\\mathrm{m/s}\\)、また \\(T/(2\\pi)=1.00\\times10^5\\,\\mathrm{s}\\) です。したがって</p>\\[d=(6.00\\times10^4)(1.00\\times10^5)=\\boxed{6.00\\times10^9\\,\\mathrm m}.\\]<p>質量の和は</p>\\[M=\\frac{(6.00\\times10^4)^3(1.00\\times10^5)}{6.67\\times10^{-11}}=\\boxed{3.24\\times10^{29}\\,\\mathrm{kg}}.\\]<p>質量比は \\(m_A:m_B=v:u=2:1\\) なので、丸める前の \\(M\\) を用い、</p>\\[\\boxed{m_A=2.16\\times10^{29}\\,\\mathrm{kg}},\\quad \\boxed{m_B=1.08\\times10^{29}\\,\\mathrm{kg}}.\\]<p>向心加速度は \\(a_A=u\\omega,\\ a_B=v\\omega\\) とも書けます。ここでは \\(\\omega=2\\pi/T=1.00\\times10^{-5}\\,\\mathrm{s^{-1}}\\) なので</p>\\[\\boxed{a_A=0.200\\,\\mathrm{m/s^2}},\\qquad \\boxed{a_B=0.400\\,\\mathrm{m/s^2}}.\\]<p>検算すると、\\(r_A=2.00\\times10^9\\,\\mathrm m\\)、\\(r_B=4.00\\times10^9\\,\\mathrm m\\)。重心条件 \\(m_A r_A=m_B r_B\\) を満たし、両方の引力 \\(m_Aa_A,m_Ba_B\\) はともに約 \\(4.32\\times10^{28}\\,\\mathrm N\\) です。</p>"
+    }
+  ],
+  "numericalResult": "\\(d=6.00\\times10^9\\,\\mathrm m,\\ M=3.24\\times10^{29}\\,\\mathrm{kg},\\ m_A=2.16\\times10^{29}\\,\\mathrm{kg},\\ m_B=1.08\\times10^{29}\\,\\mathrm{kg},\\ a_A=0.200\\,\\mathrm{m/s^2},\\ a_B=0.400\\,\\mathrm{m/s^2}\\).",
+  "questionFormats": [
+    "numerical"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "binary-star-orbit",
+    "afterQuestion": 4,
+    "params": {
+      "u": 20000,
+      "v": 40000,
+      "T": 628000,
+      "G": 6.67e-11,
+      "duration": 8
+    },
+    "caption": "図2　問4の円軌道。半径の比は実際の比、星の大きさ・矢印の長さ・再生時間は模式的。実際の計算は円周率を丸めない。",
+    "learningGoal": "二星の距離が一定で、共通重心の両側を同じ周期で回ることと、質量が大きい星の速度が小さいことを確かめる。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは二つの星の速さを比べ続けました。実際の天文学では、連星の軌道を観測し、万有引力と運動の法則を使って質量を推定します。星を天秤に載せなくても、軌道運動そのものを秤の代わりにできます。</p><p>分光観測で得る速度は一般に視線方向成分だけです。真の速さを得るには軌道の傾きなどが必要で、楕円軌道や観測誤差も考慮します。ここでは真の速さを測れたという仮定で、質量を逆算する原理だけを取り出しました。</p><p>二つの星は、おじさんの測定が終わっても同じ軌道を回り続けます。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：換算質量と相対運動",
+    "html": "<p>二体問題を二つの独立な運動に分けると、楕円軌道にも拡張できます。星の位置ベクトルを \\(\\boldsymbol r_A,\\boldsymbol r_B\\)、相対位置を \\(\\boldsymbol r=\\boldsymbol r_B-\\boldsymbol r_A\\) とし、\\(r=|\\boldsymbol r|\\) とします。</p><p>A に働く引力は \\(Gm_Am_B\\boldsymbol r/r^3\\)、B にはその逆向きの力が働きます。両方の運動方程式を質量で割り、B の加速度から A の加速度を引くと</p>\\[\\ddot{\\boldsymbol r}=-\\frac{G(m_A+m_B)}{r^3}\\boldsymbol r.\\]<p>つまり相対位置は、質量の和が作る中心力のもとでの運動に対応します。さらに換算質量 \\(\\mu=m_Am_B/(m_A+m_B)\\) を掛ければ、</p>\\[\\mu\\ddot{\\boldsymbol r}=-\\frac{Gm_Am_B}{r^3}\\boldsymbol r.\\]<p>重心静止系の全運動エネルギーは \\(\\frac12\\mu|\\dot{\\boldsymbol r}|^2\\) と表せます。二体の相互作用を一つの相対座標で表すための質量が換算質量です。円軌道では \\(r=d\\)、相対速度の大きさは \\(u+v\\) なので、向心加速度は \\((u+v)^2/d=GM/d^2\\)。問2と同じ結果になります。楕円では半長軸を用いたケプラーの第3法則に拡張されます。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax Astronomy 2e §18.2 Measuring Stellar Masses",
+      "url": "https://openstax.org/books/astronomy-2e/pages/18-2-measuring-stellar-masses",
+      "scope": "2026-12-30本文確認。連星の共通重心、軌道と質量和の関係、分光観測の原理。図・例題不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §13.4 Satellite Orbits and Energy",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/13-4-satellite-orbits-and-energy",
+      "scope": "2026-12-30本文確認。円運動の向心加速度と万有引力の運動方程式。一般法則のみ使用。"
+    },
+    {
+      "title": "Nick Strobel, Astronomy Notes — The Masses of Stars（University of Massachusetts掲載）",
+      "url": "https://people.umass.edu/wqd/strobel_wqd/starprop/strpropc.htm",
+      "scope": "2026-12-30本文確認。質量比・視線速度・軌道傾斜の関係を独立照合。文章、図、例題の転載なし。"
+    }
+  ],
+  "rightsReview": "独自作問。一般的な重心・円運動・万有引力の法則と連星の観測原理のみ参考。設問構成、数値、図、誘導は独自設計。特定過去問に由来するとは主張しない。独立第三者の類似性監査は未実施。",
+  "verification": "全4問を高校範囲で自己試解。重心と作用・反作用、二星の加速度の和、独立な各星の万有引力代入で式・数値を照合。D2・18分は暫定自己判定。人間による独立試解は未実施。詳細は docs/audits/Q-MEC-107.md。"
+}
