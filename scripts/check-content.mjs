@@ -1,3 +1,4 @@
+import {inclineParams} from '../src/physics/incline-spring.mjs';
 import {treeParams} from '../src/physics/resistor-tree.mjs';
 import {weighParams} from '../src/physics/weigh-immersion.mjs';
 import {radialParams} from '../src/physics/radial-pull.mjs';
@@ -149,3 +150,5 @@ for(const p of problems)if(p.animation.kind==='phase-sensor-wave')phaseParams(p.
 for(const p of problems)if(p.animation.kind==='radial-pull')radialParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='weigh-immersion')weighParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='incline-spring')inclineParams(p.animation.params);
