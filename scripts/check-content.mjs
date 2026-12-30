@@ -3,6 +3,7 @@ import {accelPendParams} from '../src/physics/accelerating-pendulum.mjs';
 import {wallParams} from '../src/physics/orthogonal-wall.mjs';
 import {inclineParams} from '../src/physics/incline-spring.mjs';
 import {treeParams} from '../src/physics/resistor-tree.mjs';
+import {fluxMeasurementState} from '../src/physics/concentric-flux.mjs';
 import {weighParams} from '../src/physics/weigh-immersion.mjs';
 import {radialParams} from '../src/physics/radial-pull.mjs';
 import {phaseParams} from '../src/physics/phase-sensor-wave.mjs';
@@ -146,6 +147,7 @@ for(const p of problems)if(p.animation.kind==='shm-coincidence')coincidenceParam
 
 for(const p of problems)if(p.animation.kind==='dual-null-bridge')bridgeParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='resistor-tree')treeParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='concentric-flux')fluxMeasurementState(p.animation.params,0);
 
 for(const p of problems)if(p.animation.kind==='binary-star-orbit')binaryParams(p.animation.params);
 
