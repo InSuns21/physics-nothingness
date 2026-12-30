@@ -1,0 +1,10 @@
+import {differentialParams,differentialState,differentialMotion,differentialGraph,differentialOutput} from './physics/differential-capacitance.mjs';
+export function attachDifferentialPlayer(root){
+ const p=differentialParams(JSON.parse(root.dataset.animation)),slider=root.querySelector('[data-time]'),play=root.querySelector('[data-play]'),out=root.querySelector('[data-state]'),voltage=root.querySelector('[data-voltage]'),mismatch=root.querySelector('[data-mismatch]');let timer=null;
+ function draw(){const a=Number(mismatch.value),s=differentialState(p,Number(slider.value),Number(voltage.value)/(1-a),a);slider.setAttribute('aria-valuetext',s.x.toFixed(2)+' mm');root.querySelector('[data-motion]').innerHTML=differentialMotion(s);root.querySelector('[data-graph]').innerHTML=differentialGraph(p,s);out.textContent=differentialOutput(s);}
+ function stop(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='再生';play.setAttribute('aria-pressed','false');}
+ root.querySelector('[data-reset]').addEventListener('click',()=>{stop();slider.value='0';voltage.value='3';mismatch.value='0';draw();});
+ for(const input of [slider,voltage,mismatch])input.addEventListener('input',()=>{stop();draw();});
+ play.addEventListener('click',()=>{if(timer!==null){stop();return;}if(Number(slider.value)>=p.amplitude)slider.value=String(-p.amplitude);const start=performance.now(),initial=Number(slider.value);play.textContent='停止';play.setAttribute('aria-pressed','true');timer=setInterval(()=>{slider.value=String(Math.min(p.amplitude,Math.round(100*(initial+2*p.amplitude*(performance.now()-start)/(1000*p.duration)))/100));draw();if(Number(slider.value)>=p.amplitude)stop();},40);});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});root.closest('details')?.addEventListener('toggle',e=>{if(!e.target.open)stop();});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',stop);if('IntersectionObserver'in window)new IntersectionObserver(es=>{if(!es[0].isIntersecting)stop();}).observe(root);return stop;
+}
