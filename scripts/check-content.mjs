@@ -110,7 +110,7 @@ for(const p of problems)if(p.animation.kind==='electric-reversal')reversalParams
 
 for(const p of problems)if(p.animation.kind==='two-gas-piston')pistonParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='accelerating-float')floatParams(p.animation.params);
-for(const p of problems)if(p.animation.kind==='latitude-plumb')latitudeParams(p.animation.params);
+    if(p.animation.kind==='latitude-plumb')latitudeParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='em-002-charge')chargeParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='flux-loop')loopParams(p.animation.params);
 

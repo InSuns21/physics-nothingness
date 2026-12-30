@@ -264,6 +264,8 @@ const stairTarget=problems.find(p=>p.id==='MEC-111');
 if(scope?.problems?.includes('MEC-111')&&stairTarget&&!problemTargets.includes(stairTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(stairTarget);}
 const concentricFluxTarget=problems.find(p=>p.id==='EM-030');
 if(scope?.problems?.includes('EM-030')&&concentricFluxTarget&&!problemTargets.includes(concentricFluxTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(concentricFluxTarget);}
+const freeWedgeTarget=problems.find(p=>p.id==='MEC-106');
+if(scope?.problems?.includes('MEC-106')&&freeWedgeTarget&&!problemTargets.includes(freeWedgeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(freeWedgeTarget);}
 const wedgeSupportTarget=problems.find(p=>p.id==='MEC-119');
 if(scope?.problems?.includes('MEC-119')&&wedgeSupportTarget&&!problemTargets.includes(wedgeSupportTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(wedgeSupportTarget);}
 const latitudeTarget=problems.find(p=>p.id==='MEC-115');
@@ -1976,6 +1978,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await slider.fill('0.4');await page.emulateMedia({media:'print'});await expect(player.locator('[data-field-device] svg')).toBeVisible();await expect(player.locator('[data-field-graph] svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-106'){
+      const player=page.locator('[data-animation-kind="free-wedge"]'),slider=player.locator('[data-time]'),mode=player.locator('[data-wedge-mode]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await mode.selectOption('free');await player.locator('[data-reset]').click();await expect(out).toContainText('t = 0.00 s');
+        await slider.fill('1');await expect(out).toContainText('u = 5.00 m/s');await expect(out).toContainText('V = -1.00 m/s');await expect(out).toContainText('地面基準の速さ = 4.24 m/s');
+        await mode.selectOption('fixed');await expect(out).toContainText('u = 4.58 m/s');await expect(out).toContainText('V = 0.00 m/s');
+        await mode.selectOption('free');await expect(player.locator('[data-free-wedge-ball]')).toBeVisible();
+        await player.screenshot({path:info.outputPath('free-wedge-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect(play).toHaveText('停止');await expect.poll(async()=>Number(await slider.inputValue()),{timeout:5000}).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+      }
+      await slider.fill('1');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('free-wedge-print.png')});await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-119'){
       const player=page.locator('[data-animation-kind="wedge-support"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
