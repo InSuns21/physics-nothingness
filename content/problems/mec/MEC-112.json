@@ -1,0 +1,124 @@
+{
+  "id": "MEC-112",
+  "title": "直角に曲がった棒の端を引き続けるおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "剛体",
+    "力のつり合い",
+    "重心",
+    "数値計算",
+    "場合分け"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 24,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-MOMENT-01",
+    "MEC-COM-01"
+  ],
+  "prerequisites": [
+    "重心",
+    "力の成分",
+    "力のモーメント"
+  ],
+  "assumptions": [
+    "2本の棒は一様で、接合部は変形しない。",
+    "支点 O は摩擦のない軸で、反力の水平・鉛直成分は正負どちらでもよい。",
+    "糸と接合具の質量は無視し、0°≦θ＜90°、a,b,M,m,g は正とする。"
+  ],
+  "problem": "<p>あるおばさんは、長さ \\(a\\)、質量 \\(M\\) の一様な棒 OA と、長さ \\(b\\)、質量 \\(m\\) の一様な棒 OB を直角に接合した。接合点 O は鉛直面内で摩擦なく回転できる固定軸に取り付けられている。</p><p>OA が右向きに水平、OB が下向きに鉛直となるよう、B に取り付けた軽い糸を右斜め上に引いて静止させる。糸と右向きの水平線のなす角を \\(\\theta\\)（\\(0\\leq\\theta<90^\\circ\\)）、張力の大きさを \\(T\\) とする。O を原点とし、右向きに \\(x\\)、上向きに \\(y\\) の正方向を取る。重力加速度の大きさは \\(g\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 340 235\" role=\"img\" aria-label=\"支点Oから右に長さaの棒、下に長さbの棒。Bから右斜め上に糸が伸び、水平となす角はθ。\"><path d=\"M90 47L77 61H103Z\" fill=\"#dbe3eb\" stroke=\"#344658\"/><path d=\"M90 62H224M90 62V172\" stroke=\"#236b99\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"62\" r=\"5\" fill=\"white\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M90 172L197 110\" stroke=\"#a64b21\" stroke-width=\"2.5\"/><path d=\"M188 110L197 110L193 119\" fill=\"none\" stroke=\"#a64b21\" stroke-width=\"2\"/><path d=\"M90 172H152M122 172A32 32 0 0 0 117.7 156\" fill=\"none\" stroke=\"#697986\"/><path d=\"M90 32H224M90 27V37M224 27V37M60 62V172M55 62H65M55 172H65\" fill=\"none\" stroke=\"#697986\"/><g fill=\"#263746\" font-size=\"14\"><text x=\"148\" y=\"24\">a</text><text x=\"42\" y=\"120\">b</text><text x=\"106\" y=\"53\">O</text><text x=\"230\" y=\"67\">A</text><text x=\"80\" y=\"191\">B</text><text x=\"143\" y=\"81\">質量 M</text><text x=\"101\" y=\"111\">質量 m</text><text x=\"135\" y=\"162\">θ</text><text x=\"201\" y=\"108\">糸</text><text x=\"12\" y=\"218\">支点 O は摩擦なく回転できる。</text></g></svg>",
+    "caption": "図1　直角に接合した棒と糸。寸法と角度は模式的。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "2本の棒を一体とした重心 G の座標 \\((x_G,y_G)\\) を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "2本の棒全体に働く外力を図示し、静止に必要な張力 \\(T\\) と、支点が棒に及ぼす力の成分 \\(R_x,R_y\\) を求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "他の条件を変えずに \\(\\theta\\) を大きくすると、\\(T,R_x,R_y\\) はどう変化するか。支点の反力が水平方向だけとなる条件を求め、糸を真上に引く場合に同じ姿勢を静止させられるかも説明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "ここで \\(a=0.60\\,\\mathrm m,\\ b=0.40\\,\\mathrm m,\\ M=2.0\\,\\mathrm{kg},\\ m=1.0\\,\\mathrm{kg},\\ g=10\\,\\mathrm{m/s^2}\\) とする。\\(\\theta=0^\\circ,60^\\circ\\) のそれぞれについて張力と反力の2成分を求めよ。さらに反力が水平だけとなるときの \\(\\tan\\theta\\) と張力を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>一様な棒それぞれの重心は中点です。OA の重心は \\((a/2,0)\\)、OB の重心は \\((0,-b/2)\\) です。質量を重みとした平均を取ると、</p>\\[\\boxed{x_G=\\frac{Ma}{2(M+m)},\\quad y_G=-\\frac{mb}{2(M+m)}}.\\]<p>両座標の符号は、重心が O より右かつ下にあることを表します。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>接合部の内力は相殺されるので、外力は各棒の重力、糸の張力、支点の反力です。</p><figure><svg viewBox=\"0 0 340 250\" role=\"img\" aria-label=\"自由物体図。Oの反力RxとRy、二つの棒の中点の重力、Bの張力とその水平成分。\"><path d=\"M95 75H235M95 75V185\" stroke=\"#236b99\" stroke-width=\"5\"/><path d=\"M95 75H165V128M95 185H202M95 75V185\" stroke=\"#82909a\" stroke-dasharray=\"4 3\" fill=\"none\"/><g fill=\"none\" stroke=\"#a64b21\" stroke-width=\"2.2\"><path d=\"M95 75H44L52 70M44 75L52 80M95 75V26L90 34M95 26L100 34M165 75V127L160 119M165 127L170 119M95 130V161L90 153M95 161L100 153M95 185L202 123L192 123M202 123L197 132\"/></g><path d=\"M95 185H202L194 180M202 185L194 190M202 185V123L197 131M202 123L207 131\" fill=\"none\" stroke=\"#697986\" stroke-dasharray=\"4 3\"/><g fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"104\" y=\"68\">O</text><text x=\"240\" y=\"79\">A</text><text x=\"84\" y=\"202\">B</text><text x=\"32\" y=\"64\">−Rₓ</text><text x=\"105\" y=\"28\">Rᵧ</text><text x=\"171\" y=\"119\">Mg</text><text x=\"103\" y=\"151\">mg</text><text x=\"208\" y=\"120\">T</text><text x=\"133\" y=\"204\">T cos θ</text><text x=\"209\" y=\"163\">T sin θ</text><text x=\"123\" y=\"66\">a/2</text><text x=\"8\" y=\"235\">右・上を正。Rᵧの矢印は正の場合を示す。</text></g><g fill=\"#344658\"><circle cx=\"95\" cy=\"75\" r=\"3\"/><circle cx=\"165\" cy=\"75\" r=\"3\"/><circle cx=\"95\" cy=\"130\" r=\"3\"/><circle cx=\"95\" cy=\"185\" r=\"3\"/></g></svg><figcaption>図2　2本を一体とした自由物体図。張力の成分は補助線で示す。矢印の長さは模式的。</figcaption></figure><p>反時計回りを正として O まわりのモーメントを考えます。OB の重力と張力の鉛直成分は作用線が O を通るので寄与しません。OA の重力は時計回りに \\(Mga/2\\)、張力の水平成分は反時計回りに \\(bT\\cos\\theta\\) のモーメントを与えます。</p>\\[bT\\cos\\theta-\\frac{Mga}{2}=0.\\]<p>ここで \\(F_0=Mga/(2b)\\) とおくと、</p>\\[\\boxed{T=\\frac{F_0}{\\cos\\theta}}.\\]<p>水平方向・鉛直方向のつり合いはそれぞれ</p>\\[R_x+T\\cos\\theta=0,\\qquad R_y+T\\sin\\theta-(M+m)g=0.\\]<p>張力の式を代入して</p>\\[\\boxed{R_x=-F_0,\\quad R_y=(M+m)g-F_0\\tan\\theta}.\\]<p>\\(R_y<0\\) なら支点は下向きに力を及ぼします。固定軸なのでこの向きも許されます。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(0\\leq\\theta<90^\\circ\\) で \\(\\cos\\theta\\) は減少し、\\(\\tan\\theta\\) は増加します。よって \\(T\\) は増加、\\(R_x\\) は一定、\\(R_y\\) は減少します。張力の作用線から O までの垂直距離は \\(b\\cos\\theta\\) なので、腕が短くなる分だけ大きな張力が必要です。</p><p>水平反力だけとなる条件 \\(R_y=0\\) を解くと、</p>\\[\\boxed{\\tan\\theta=\\frac{2b(M+m)}{Ma}}.\\]<p>この値より \\(\\tan\\theta\\) が小さければ \\(R_y>0\\)、大きければ \\(R_y<0\\) です。真上に引くと張力の作用線が O を通り、張力のモーメントが0になります。OA の重力のモーメントを打ち消せないため、有限の張力では同じ姿勢を静止させられません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>数値を代入すると、\\(F_0=2.0\\cdot10\\cdot0.60/(2\\cdot0.40)=15\\,\\mathrm N\\)、全重力は \\(30\\,\\mathrm N\\) です。</p><table><thead><tr><th>角度</th><th>張力 T (N)</th><th>Rₓ (N)</th><th>Rᵧ (N)</th></tr></thead><tbody><tr><td>0°</td><td>15</td><td>−15</td><td>30</td></tr><tr><td>60°</td><td>30</td><td>−15</td><td>\\(30-15\\sqrt3\\simeq4.0\\)</td></tr></tbody></table><p>水平反力だけとなる条件は \\(\\tan\\theta=30/15=2\\) です。直角三角形の辺の比から \\(\\cos\\theta=1/\\sqrt5\\)。したがって</p>\\[\\boxed{T=15\\sqrt5\\,\\mathrm N\\simeq34\\,\\mathrm N}.\\]<p>このとき張力の鉛直成分は30 Nで全重力を支え、水平成分15 Nを支点の左向き反力が打ち消しています。</p>"
+    }
+  ],
+  "numericalResult": "\\(\\theta=0^\\circ:(T,R_x,R_y)=(15,-15,30)\\,\\mathrm N\\)、\\(\\theta=60^\\circ:(30,-15,30-15\\sqrt3)\\,\\mathrm N\\)、水平反力条件は \\(\\tan\\theta=2,\\ T=15\\sqrt5\\,\\mathrm N\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "bent-rod",
+    "afterQuestion": 4,
+    "params": {
+      "M": 2,
+      "m": 1,
+      "a": 0.6,
+      "b": 0.4,
+      "g": 10,
+      "duration": 8,
+      "maxAngle": 75
+    },
+    "caption": "図3　糸の角度を変えたとき、同じ姿勢を保つのに必要な張力と反力。青い点は各棒の重心、破線は張力の作用線と腕。時間発展ではなく静止条件の比較。",
+    "learningGoal": "力の腕が短くなると張力が増加する一方、必要な水平成分は一定であることを確認する。"
+  },
+  "lecture": {
+    "title": "微小な回転と仮想仕事",
+    "html": "<p>反時計回りの微小角 \\(\\delta\\phi\\) だけ姿勢を仮に変えると、OA の重心は \\(a\\delta\\phi/2\\) だけ上昇し、B は \\(b\\delta\\phi\\) だけ右に移ります。OB の重心の上下変位は一次では0です。支点も変位しません。そこで外力の仕事の一次項は</p>\\[\\delta W=\\left(bT\\cos\\theta-\\frac{Mga}{2}\\right)\\delta\\phi.\\]<p>静止条件 \\(\\delta W=0\\) はモーメントのつり合いと一致します。これは仮想仕事の原理の一例です。静止条件だけでは安定性は保証されません。実際の糸の固定位置、張力の変化、軸の摩擦などを考慮すると、姿勢を少し変えた後の挙動は異なります。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは、糸の向きで引く力がどのくらい変わるのかを知りたかったらしい。リンク機構やレバーの設計では、作用線と回転軸の距離が小さくなるほど、同じモーメントを得るために大きな力が必要になります。支点に加わる荷重も向きによって変わります。</p><p>棒は静止したままですが、必要な張力は増えました。なぜ最初から水平に引かなかったのでしょうか。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax College Physics 2e, 9.1 The First Condition for Equilibrium",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-1-the-first-condition-for-equilibrium",
+      "scope": "2026-12-30 直接閲覧。並進のつり合いの一般法則。"
+    },
+    {
+      "title": "OpenStax College Physics 2e, 9.2 The Second Condition for Equilibrium",
+      "url": "https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium",
+      "scope": "2026-12-30 直接閲覧。力のモーメント、作用線と腕の一般法則。"
+    }
+  ],
+  "rightsReview": "original。一般的な静力学を利用し、直角接合・糸角度・数値・問い・図を独立設計。特定大学の入試問題を転載・復元していない。MEC-006の穴あき板の重心、MEC-102の壁摩擦限界、MEC-118の偏心回転円板とは異なる。",
+  "verification": "高校範囲で4小問を自己試解。個別重力と合成重心からのモーメント、各方向の力、角度0°・60°・水平反力条件・90°極限を照合。ブラウザ操作・印刷はPRのCIで確認する。"
+}
