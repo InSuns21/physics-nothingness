@@ -252,6 +252,8 @@ const wallTarget=problems.find(p=>p.id==='MEC-110');
 if(scope?.problems?.includes('MEC-110')&&wallTarget&&!problemTargets.includes(wallTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(wallTarget);}
 const accelPendTarget=problems.find(p=>p.id==='SHM-102');
 if(scope?.problems?.includes('SHM-102')&&accelPendTarget&&!problemTargets.includes(accelPendTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(accelPendTarget);}
+const bounceTarget=problems.find(p=>p.id==='MEC-116');
+if(scope?.problems?.includes('MEC-116')&&bounceTarget&&!problemTargets.includes(bounceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bounceTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -392,6 +394,26 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await page.emulateMedia({media:'print'});
       await expect(player.locator('[data-radial-graphic] svg')).toBeVisible();
+      await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-116'){
+      const player=page.locator('[data-animation-kind="bounce-timing"]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-bounce-first]').click();
+        await expect(out).toContainText('t = 0.50 s');
+        await expect(out).toContainText('A：第1反発');
+        await expect(out).toContainText('最高点 0.450 m');
+        await expect(out).toContainText('最高点 0.800 m');
+        await player.locator('[data-bounce-limit]').click();
+        await expect(out).toContainText('A：静止');
+        await expect(out).toContainText('検出 4 回');
+        await expect(player.locator('[data-bounce-ball="A"]')).toBeVisible();
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('t = 0.00 s');
+      }
+      await page.emulateMedia({media:'print'});
+      await expect(player.locator('svg')).toBeVisible();
       await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MIX-103'){
