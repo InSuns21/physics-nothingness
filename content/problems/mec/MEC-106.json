@@ -1,0 +1,144 @@
+{
+  "id": "MEC-106",
+  "title": "動く三角台の上から小球を滑らせるおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "相対運動",
+    "拘束条件",
+    "保存則",
+    "運動量",
+    "重心",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-RELATIVE-01",
+    "MEC-MOMENTUM-01",
+    "MEC-POTENTIAL-01",
+    "MEC-COM-01",
+    "MEC-NEWTON-01",
+    "MEC-ACCEL-01"
+  ],
+  "prerequisites": [
+    "相対速度",
+    "水平運動量保存",
+    "力学的エネルギー保存",
+    "重心",
+    "等加速度運動"
+  ],
+  "assumptions": [
+    "床と台、台と小球の間の摩擦は無視する。台は水平に並進するだけで回転しない。",
+    "小球は質点として扱う。空気抵抗を無視し、Bで床と衝突する直前までを考える。"
+  ],
+  "problem": "<p>あるおばさんは、滑らかな水平床に質量 \\(M\\) の三角台を置き、右下がりの斜面の上端Aに質量 \\(m\\) の小球を静かに置いた。斜面の長さを \\(L\\)、水平面となす角を \\(\\theta\\)（\\(0&lt;\\theta&lt;90^\\circ\\)）、Aから下端Bまでの高さを \\(h=L\\sin\\theta\\) とする。台は床に沿って自由に水平移動できるが、回転はしない。小球を静かに放すと、台も動き始めた。</p><p>床に固定した座標で右向きを \\(x\\) の正、鉛直上向きを \\(y\\) の正とする。摩擦と空気抵抗はなく、小球の大きさを無視する。重力加速度の大きさを \\(g\\) とし、小球がBに到達して床と衝突する直前までを扱う。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 208\" role=\"img\" aria-label=\"滑らかな水平床上の三角台と、右下がり斜面上端Aの小球。下端B、斜面長L、鉛直落差h、角度θ。\"><g stroke=\"#435565\" stroke-width=\"1.7\" fill=\"none\" stroke-linejoin=\"round\"><path d=\"M42 164H399M48 164l-8 8m28-8-8 8m28-8-8 8m28-8-8 8m28-8-8 8m28-8-8 8m28-8-8 8m28-8-8 8m28-8-8 8m28-8-8 8m28-8-8 8m28-8-8 8m28-8-8 8\"/><path d=\"M104 164V44L264 164Z\" fill=\"#dceaf4\"/><path d=\"M83 44H69V164H83M104 44L78 44M104 164H78\" stroke=\"#75818b\" stroke-dasharray=\"3 3\"/><path d=\"M119 24L279 144M119 24l4 10m-4-10 10 1m150 119-10-1m10 1-4-10\" stroke=\"#75818b\"/><path d=\"M226 164A38 38 0 0 1 233.6 141.2\"/><path d=\"M330 184H396m-7-4 7 4-7 4\"/></g><circle cx=\"104\" cy=\"44\" r=\"4.3\" fill=\"#a34e32\"/><g fill=\"#263746\" font-size=\"14\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"89\" y=\"32\">A</text><text x=\"270\" y=\"158\">B</text><text x=\"115\" y=\"37\">小球 m</text><text x=\"55\" y=\"107\">h</text><text x=\"205\" y=\"70\">L</text><text x=\"225\" y=\"155\">θ</text><text x=\"132\" y=\"139\">三角台 M</text><text x=\"320\" y=\"157\">水平床</text><text x=\"399\" y=\"202\" text-anchor=\"end\">x 正方向</text></g></svg>",
+    "caption": "図1　三角台と小球。小球の位置は点で表した。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>小球が台に対して斜面下向きに速さ \\(u\\) で運動しているとき、台の地面に対する水平速度を \\(V\\) とする（右向きを正）。小球の地面に対する速度の成分 \\(v_x,v_y\\) を求め、水平運動量保存則から \\(V\\) を \\(u\\) で表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>小球がAから鉛直に距離 \\(z\\) だけ下がったとき、台と小球の力学的エネルギーが保存される理由を説明せよ。\\(u\\) と \\(z\\) の関係を求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>同じ高さだけ下がる間、台を床に固定した場合と比べ、台を自由にした場合の (i) 台に対する小球の速さ、(ii) 地面に対する小球の速さはどうなるか。それぞれ大小と理由を述べよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>小球がAから斜面に沿って距離 \\(s\\) だけ進んだときの台の水平変位 \\(X\\) と小球の水平変位 \\(x\\) を求めよ。また、台に対する小球の加速度の大きさが一定であることを示し、Bに到達するまでの時間を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(M=3.0\\,\\mathrm{kg}\\)、\\(m=1.0\\,\\mathrm{kg}\\)、\\(L=1.75\\,\\mathrm m\\)、\\(\\sin\\theta=0.60,\\ \\cos\\theta=0.80\\)、\\(g=10\\,\\mathrm{m/s^2}\\) とする。Bへの到達直前の \\(u,V,v_x,v_y\\)、AからBまでの時間、台の水平変位および台の運動エネルギーを、単位を付けて求めよ。小球の地面に対する速さも求めよ（\\(\\sqrt{2}=1.414\\) とする）。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>小球の台に対する速度は斜面と平行で右下向きです。台の速度は水平方向だけなので、地面から見るとこの二つの速度を加えたものになります。</p><figure><svg viewBox=\"0 0 440 176\" role=\"img\" aria-label=\"地面から見た台の速度V、台に対する小球の速度u、地面から見た小球の速度vのベクトル加算。\"><g stroke=\"#75818b\" stroke-width=\"1.2\" fill=\"none\" stroke-dasharray=\"4 3\"><path d=\"M110 38H300V138H110V38\"/></g><g stroke-width=\"2.2\" fill=\"none\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M165 38H110m7-4-7 4 7 4\" stroke=\"#286c98\"/><path d=\"M110 38L300 138m-8-1 8 1-4-7\" stroke=\"#9a6128\"/><path d=\"M165 38L300 138m-8-1 8 1-3-8\" stroke=\"#263746\"/></g><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"135\" y=\"26\" text-anchor=\"middle\" fill=\"#286c98\">V</text><text x=\"169\" y=\"92\" fill=\"#9a6128\">u</text><text x=\"248\" y=\"81\">v</text><text x=\"229\" y=\"31\">x 右向き正</text><text x=\"310\" y=\"94\">y 上向き正</text></g></svg><figcaption>図3　台の速度を加えると小球の地面基準の速度になります。矢印の長さは模式的です。</figcaption></figure>\\[\nv_x=V+u\\cos\\theta,\\quad v_y=-u\\sin\\theta.\n\\]\n<p>台と小球を合わせた系には水平方向の外力がありません。初めは静止しているため、水平運動量は常に0です。</p>\\[\nMV+m(V+u\\cos\\theta)=0.\n\\]\\[\n\\boxed{V=-\\frac{m}{M+m}u\\cos\\theta}.\n\\]\n<p>負号は台が左へ動くことを示します。これを最初の成分式に代入すると、</p>\\[\n\\boxed{v_x=\\frac{M}{M+m}u\\cos\\theta,\\quad v_y=-u\\sin\\theta}.\n\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>摩擦はなく、床からの力は鉛直方向で台の変位は水平なので仕事をしません。小球と台の接触力は互いに逆向きで、両者の相対変位は斜面に平行です。したがって斜面に垂直な接触力が二物体にする仕事の和は0です。重力の仕事は位置エネルギーで扱えます。</p><figure><svg viewBox=\"0 0 440 185\" role=\"img\" aria-label=\"小球の重力と斜面からの垂直抗力、三角台の重力と小球からの反力と床からの垂直抗力。\"><g fill=\"#dceaf4\" stroke=\"#435565\"><circle cx=\"102\" cy=\"84\" r=\"5\"/><rect x=\"290\" y=\"70\" width=\"22\" height=\"28\" rx=\"2\"/></g><g stroke=\"#263746\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M102 84V142m-4-7 4 7 4-7M301 84V157m-4-7 4 7 4-7M301 84V25m-4 7 4-7 4 7\"/><path d=\"M102 84L140 34m-8 3 8-3-1 8M301 84L263 134m8-3-8 3 1-8\" stroke=\"#286c98\"/></g><g fill=\"#263746\" font-size=\"14\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"80\" y=\"18\">小球</text><text x=\"278\" y=\"18\">三角台</text><text x=\"144\" y=\"33\" fill=\"#286c98\">N</text><text x=\"110\" y=\"149\">mg</text><text x=\"309\" y=\"162\">Mg</text><text x=\"309\" y=\"37\">R</text><text x=\"234\" y=\"145\" fill=\"#286c98\">N</text><text x=\"10\" y=\"178\">矢印の長さは模式的</text></g></svg><figcaption>図2　小球と三角台に働く力。床の垂直抗力を R とした。斜面の法線は右上向き、台への反作用は左下向きです。</figcaption></figure><p>小球の位置エネルギーの減少 \\(mgz\\) は二物体の運動エネルギーの増加になります。</p>\\[\nmgz=\\frac12MV^2+\\frac12m(v_x^2+v_y^2).\n\\]\n<p>問(1)の各成分を代入し、\\(\\cos^2\\theta\\) の係数をまとめます。</p>\\[\nmgz=\\frac12mu^2\\left[\n\\frac{Mm+M^2}{(M+m)^2}\\cos^2\\theta\n+\\sin^2\\theta\\right].\n\\]\\[\nmgz=\\frac12mu^2\\frac{M+m\\sin^2\\theta}{M+m}.\n\\]\n<p>\\(D=M+m\\sin^2\\theta\\) とおけば、正の速さは</p>\\[\n\\boxed{u=\\sqrt{\\frac{2gz(M+m)}{D}}}.\n\\]\n<p>個々の小球の力学的エネルギーが保存されるわけではありません。動く台へ運動エネルギーが渡ります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>固定した台の速さは0で、小球の台基準・地面基準の速さは同じ \\(u_0=\\sqrt{2gz}\\) です。自由な台では \\(0&lt;\\theta&lt;90^\\circ\\) なので \\(D&lt;M+m\\)。従って \\(u&gt;u_0\\) です。</p><p>これは斜面に対する速さの比較です。一方、自由な台も運動エネルギーを持つため、問(2)のエネルギー式を地面基準で見ると</p>\\[\nv_x^2+v_y^2=2gz-\\frac{M}{m}V^2&lt;2gz.\n\\]\n<p>よって小球の地面基準の速さは固定時より小さくなります（\\(z&gt;0\\)）。台は小球と逆の向きへ動くため、相対速さと地面基準の速さの大小を混同しないことが大切です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>台の並進に斜面に沿う移動を加えると、小球の水平変位は \\(x=X+s\\cos\\theta\\) です。外力の水平成分が0で初め静止しているので、系の重心の水平位置は変わりません。</p>\\[\nMX+mx=0.\n\\]\\[\n(M+m)X+ms\\cos\\theta=0.\n\\]\\[\n\\boxed{X=-\\frac{m}{M+m}s\\cos\\theta},\\qquad\n\\boxed{x=\\frac{M}{M+m}s\\cos\\theta}.\n\\]\n<p>次に相対加速度を求めます。台の右向き加速度を \\(A_X\\)、小球の斜面に沿う相対加速度を \\(a\\) とすると、変位の関係と同様に地面基準の加速度成分は \\(A_X+a\\cos\\theta,\\ -a\\sin\\theta\\) です。水平方向の重心加速度は0なので、</p>\\[\n(M+m)A_X+ma\\cos\\theta=0.\n\\]\n<p>図2の力のうち、斜面に平行な方向には小球の重力成分 \\(mg\\sin\\theta\\) だけが働きます。小球の地面基準の加速度を斜面下向きに射影すると \\(A_X\\cos\\theta+a\\) となるので、運動方程式は</p>\\[\nm(A_X\\cos\\theta+a)=mg\\sin\\theta.\n\\]\n<p>第一式の \\(A_X=-ma\\cos\\theta/(M+m)\\) を代入し、</p>\\[\na\\left(1-\\frac{m\\cos^2\\theta}{M+m}\\right)=g\\sin\\theta.\n\\]\n<p>右辺も括弧内も一定だから、相対加速度は一定です。</p>\\[\n\\boxed{a=\\frac{g(M+m)\\sin\\theta}{D}}.\n\\]\n<p>初速0から進む距離は \\(s=at^2/2\\)。Bでは \\(s=L\\) なので</p>\\[\n\\boxed{t_B=\\sqrt{\\frac{2LD}{g(M+m)\\sin\\theta}}}.\n\\]\n<p>問(2)に \\(z=s\\sin\\theta\\) を代入すると \\(u^2=2as\\) となり、等加速度運動の式とも一致します。動く台の加速度を無視して \\(a=g\\sin\\theta\\) とするのは誤りです。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(h=L\\sin\\theta=1.05\\,\\mathrm m\\)、\\(D=3.0+1.0(0.60)^2=3.36\\,\\mathrm{kg}\\) です。問(2)の式から</p>\\[\nu^2=\\frac{2\\times10\\times1.05\\times4.0}{3.36}=25,\n\\quad \\boxed{u=5.0\\,\\mathrm{m/s}}.\n\\]\n<p>問(1)の式に代入して、</p>\\[\n\\boxed{V=-1.0\\,\\mathrm{m/s}},\\quad\n\\boxed{v_x=3.0\\,\\mathrm{m/s}},\\quad\n\\boxed{v_y=-3.0\\,\\mathrm{m/s}}.\n\\]\n<p>地面基準の速さは \\(\\sqrt{3^2+(-3)^2}=3\\sqrt2\\simeq\\boxed{4.2\\,\\mathrm{m/s}}\\)。一定加速度の平均速さは \\(u/2\\) なので</p>\\[\nt_B=\\frac{2L}{u}=\\boxed{0.70\\,\\mathrm s}.\n\\]\\[\nX=-\\frac14\\times1.75\\times0.80\n=\\boxed{-0.35\\,\\mathrm m}.\n\\]\n<p>台の運動エネルギーは</p>\\[\nK_M=\\frac12 MV^2=\\boxed{1.5\\,\\mathrm J}.\n\\]\n<p>検算：小球の運動エネルギーは \\(9.0\\,\\mathrm J\\) なので合計 \\(10.5\\,\\mathrm J=mg h\\)。水平運動量は \\(3.0(-1.0)+1.0(3.0)=0\\) です。</p>"
+    }
+  ],
+  "numericalResult": "問5：u=5.0 m/s、V=−1.0 m/s、vx=3.0 m/s、vy=−3.0 m/s、地面基準の速さ4.2 m/s、t=0.70 s、X=−0.35 m、台の運動エネルギー1.5 J。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      2,
+      3
+    ]
+  },
+  "animation": {
+    "kind": "free-wedge",
+    "afterQuestion": 5,
+    "params": {
+      "M": 3,
+      "m": 1,
+      "g": 10,
+      "L": 1.75,
+      "sin": 0.6,
+      "cos": 0.8,
+      "duration": 5
+    },
+    "caption": "図4　進行度を変えると、台と小球の位置、速度、運動エネルギーが同じ時刻に対応します。点は質点の位置を示す。固定時も比較できる。",
+    "learningGoal": "固定台と可動台で、同じ斜面上の位置における地面基準の速度と相対速度の違いを確かめる。"
+  },
+  "lecture": {
+    "title": "拘束された二物体の運動を独立な座標で表す",
+    "html": "<p>台の水平座標を \\(X\\)、斜面に沿う小球の座標を \\(s\\) とすると、小球の水平・鉛直座標はそれぞれ \\(X+s\\cos\\theta,\\ h-s\\sin\\theta\\) です。ドットは時間微分を表します。二物体の運動エネルギーは</p>\\[\nK=\\frac12(M+m)\\dot X^2+m\\dot X\\dot s\\cos\\theta+\\frac12m\\dot s^2.\n\\]\n<p>ここで重心の水平座標の変化を \\(C=X+[m/(M+m)]s\\cos\\theta\\) と定義します。上の式を平方完成すると、</p>\\[\nK=\\frac12(M+m)\\dot C^2\n+\\frac12\\frac{mD}{M+m}\\dot s^2.\n\\]\n<p>この書き換えで全体の水平並進と相対運動が分離されます。外力が水平方向に働かないので \\(\\dot C=0\\) の初期条件は保たれます。斜面方向に見かけ上現れる慣性の係数 \\(mD/(M+m)\\) は、台が自由に反動できる分だけ \\(m\\) より小さくなります。位置エネルギー \\(mg(h-s\\sin\\theta)\\) の傾きに対してこの係数を用いると、問(4)と同じ一定加速度になります。</p><p>台が固定されると \\(X=0\\) が拘束条件となり、重心座標は一般に一定ではありません。固定する外力が水平運動量を変えるためです。二つの条件を同時に課してはならないことが、拘束系を扱う際の重要な点です。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは、固定した斜面と自由に動く斜面で小球の速さを比較していたようです。機械の可動部に荷物を載せて動かすと、荷物と基台は反対向きの力を受けます。水平外力が小さい装置では、基台の反動も含めて運動量やエネルギーを評価する必要があります。本問はその効果を切り出したモデルです。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 1, 4.5 Relative Motion in One and Two Dimensions",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-5-relative-motion-in-one-and-two-dimensions",
+      "scope": "2026-12-30本文確認。位置・速度のベクトル加算。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 9.3 Conservation of Linear Momentum",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/9-3-conservation-of-linear-momentum",
+      "scope": "2026-12-30本文確認。内力と外力、運動量保存。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 8.3 Conservation of Energy",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy",
+      "scope": "2026-12-30本文確認。力学的エネルギー保存と系の選択。"
+    }
+  ],
+  "rightsReview": "一般物理法則による独立作問。特定過去問の翻案ではない。参考資料は法則の独立照合のみで、本文・図・問題・数値の転用なし。MEC-001・009・120と機構・問いを区別。",
+  "verification": "同一担当による高校生役の試解と教員役の運動方程式・エネルギー・重心・数値検算。固有単体・ブラウザ操作テストを追加。人間の初見試解と別担当レビューは未実施。"
+}
