@@ -1,3 +1,4 @@
+import {wedgeState} from '../src/physics/wedge-support.mjs';
 import {stringsParams} from '../src/physics/two-string-circle.mjs';
 import {loadingParams} from '../src/physics/mass-loading.mjs';
 import {hemisphereParams} from '../src/physics/hemisphere-release.mjs';
@@ -154,6 +155,7 @@ for(const p of problems)if(p.animation.kind==='shm-coincidence')coincidenceParam
 for(const p of problems)if(p.animation.kind==='dual-null-bridge')bridgeParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='resistor-tree')treeParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='concentric-flux')fluxMeasurementState(p.animation.params,0);
+for(const p of problems)if(p.animation.kind==='wedge-support')wedgeState(p.animation.params,0);
 
 for(const p of problems)if(p.animation.kind==='binary-star-orbit')binaryParams(p.animation.params);
 
