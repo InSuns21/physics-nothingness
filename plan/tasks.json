@@ -398,7 +398,14 @@
       "REF-WASEDA-2015-2019",
       "REF-WASEDA-2010-2014",
       "REF-WASEDA-2005-2009",
-      "REF-WASEDA-2000-2004"
+      "REF-WASEDA-2000-2004",
+      "REF-TOHOKU-2021-2026",
+      "REF-TOHOKU-2016-2020",
+      "REF-TOHOKU-2011-2015",
+      "REF-TOHOKU-2006-2010",
+      "REF-TOHOKU-2001-2005",
+      "REF-KYUSHU-2026",
+      "REF-OSAKA-2007-2026"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -1076,7 +1083,14 @@
       "REF-WASEDA-2015-2019",
       "REF-WASEDA-2010-2014",
       "REF-WASEDA-2005-2009",
-      "REF-WASEDA-2000-2004"
+      "REF-WASEDA-2000-2004",
+      "REF-TOHOKU-2021-2026",
+      "REF-TOHOKU-2016-2020",
+      "REF-TOHOKU-2011-2015",
+      "REF-TOHOKU-2006-2010",
+      "REF-TOHOKU-2001-2005",
+      "REF-KYUSHU-2026",
+      "REF-OSAKA-2007-2026"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -1686,14 +1700,6 @@
     "asset": "docs/audits/REF-MEDICAL.md, plan/candidates.md, plan/tasks.json（採用子計画）",
     "dependencies": [],
     "detail": "慈恵医大・日本医科大・順天堂大・慶應医学部・大阪医科薬科大（旧大阪医科大）を対象に、医学・生体物理等の初見モデルと難関水準を調査し独立作問候補を登録する。"
-  },
-  {
-    "id": "REF-KYUSHU-OSAKA-TOHOKU",
-    "kind": "research",
-    "title": "九州大学・大阪大学・東北大学の装置型過去問重点調査",
-    "asset": "docs/audits/REF-KYUSHU-OSAKA-TOHOKU.md, plan/candidates.md, plan/tasks.json（採用子計画）",
-    "dependencies": [],
-    "detail": "九大は2026年度（第1問カタンコトン必須採用）、阪大・東北大は2007〜2026年度を目標に調査。九大2007〜2025年度は年度別調査に分離。権利・重複・高校範囲を監査し独立設計の子計画を登録。"
   },
   {
     "id": "REV-MEC009-FRICTION",
@@ -2881,5 +2887,61 @@
     "asset": "docs/audits/REF-KYUSHU-2022-2025.md, plan/candidates.md, plan/tasks.json（採用子計画）",
     "dependencies": [],
     "detail": "松濤舎・公式資料から2022〜2025年度前期物理を大問単位で調査。年度分割による独立調査として、独立性・権利・高校範囲・既存問題との重複を監査して候補登録。"
+  },
+  {
+    "id": "REF-TOHOKU-2021-2026",
+    "kind": "research",
+    "title": "東北大学物理過去問の虚無の森追加調査（2021〜2026年度）",
+    "asset": "docs/audits/REF-TOHOKU-2021-2026.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2021〜2026年度の東北大学一般前期物理全大問。指定入口: https://shotosha.com/medical-school/kako/tohoku-kako 。 力学（拘束・摩擦・衝突・振動・非慣性系・状態遷移）と電磁気（誘導・回路・荷電粒子）を重点探索し、熱・波動・光学・原子も全大問を対象とする。全5調査で初期採用目標20〜30題程度。年度別ノルマではなく、原典確認・新規性・教育価値に応じて調整する。 原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-TOHOKU-2016-2020",
+    "kind": "research",
+    "title": "東北大学物理過去問の虚無の森追加調査（2016〜2020年度）",
+    "asset": "docs/audits/REF-TOHOKU-2016-2020.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2016〜2020年度の東北大学一般前期物理全大問。指定入口: https://shotosha.com/medical-school/kako/tohoku-kako 。 力学（拘束・摩擦・衝突・振動・非慣性系・状態遷移）と電磁気（誘導・回路・荷電粒子）を重点探索し、熱・波動・光学・原子も全大問を対象とする。全5調査で初期採用目標20〜30題程度。年度別ノルマではなく、原典確認・新規性・教育価値に応じて調整する。 原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-TOHOKU-2011-2015",
+    "kind": "research",
+    "title": "東北大学物理過去問の虚無の森追加調査（2011〜2015年度）",
+    "asset": "docs/audits/REF-TOHOKU-2011-2015.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2011〜2015年度の東北大学一般前期物理全大問。指定入口: https://shotosha.com/medical-school/kako/tohoku-kako 。 力学（拘束・摩擦・衝突・振動・非慣性系・状態遷移）と電磁気（誘導・回路・荷電粒子）を重点探索し、熱・波動・光学・原子も全大問を対象とする。全5調査で初期採用目標20〜30題程度。年度別ノルマではなく、原典確認・新規性・教育価値に応じて調整する。 原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-TOHOKU-2006-2010",
+    "kind": "research",
+    "title": "東北大学物理過去問の虚無の森追加調査（2006〜2010年度）",
+    "asset": "docs/audits/REF-TOHOKU-2006-2010.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2006〜2010年度の東北大学一般前期物理全大問。指定入口: https://shotosha.com/medical-school/kako/tohoku-kako 。 力学（拘束・摩擦・衝突・振動・非慣性系・状態遷移）と電磁気（誘導・回路・荷電粒子）を重点探索し、熱・波動・光学・原子も全大問を対象とする。全5調査で初期採用目標20〜30題程度。年度別ノルマではなく、原典確認・新規性・教育価値に応じて調整する。 原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-TOHOKU-2001-2005",
+    "kind": "research",
+    "title": "東北大学物理過去問の虚無の森追加調査（2001〜2005年度）",
+    "asset": "docs/audits/REF-TOHOKU-2001-2005.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2001〜2005年度の東北大学一般前期物理全大問。指定入口: https://shotosha.com/medical-school/kako/tohoku-kako 。 力学（拘束・摩擦・衝突・振動・非慣性系・状態遷移）と電磁気（誘導・回路・荷電粒子）を重点探索し、熱・波動・光学・原子も全大問を対象とする。全5調査で初期採用目標20〜30題程度。年度別ノルマではなく、原典確認・新規性・教育価値に応じて調整する。 原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-KYUSHU-2026",
+    "kind": "research",
+    "title": "九州大学2026年度物理の装置型過去問重点調査",
+    "asset": "docs/audits/REF-KYUSHU-2026.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2026年度の九州大学一般前期物理全大問。公式問題冊子 https://www.kyushu-u.ac.jp/f/65330/2026_rika_kyudai.pdf を入口とする。 旧合同調査の必須責務を移管する。2026年度第1問カタンコトンの物理テーマは独立問題または既存問題の実質的拡張として必ず採用する。原典の特徴的な表現・図・誘導を転載・翻案せず、権利不明なら重心が移動する転動装置を独立設計する。2001〜2025年度は既存の九大年度別計画と分担する。 原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-OSAKA-2007-2026",
+    "kind": "research",
+    "title": "大阪大学物理の装置型過去問重点調査（2007〜2026年度）",
+    "asset": "docs/audits/REF-OSAKA-2007-2026.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2007〜2026年度の大阪大学一般前期物理全大問。大学公式原本を優先し、プロジェクト内の提供済み過去問（2007〜2009年度）も確認する。提供資料は公開repoに転載しない。 旧合同調査の阪大担当範囲を移管。力学の拘束・摩擦・衝突・単振動、電磁気と熱・波動の複合モデルを重点探索する。 原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
   }
 ]
