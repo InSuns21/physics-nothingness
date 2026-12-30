@@ -23,5 +23,5 @@ AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/solution-explanation.md�
 
 ## 実装記録
 
-PR: #313（claim、実装PR番号は作成後追記）
+PR: #317（実装）、#313（claim）
 D2、5小問。公式集と音速近似式を統一し数値例を変更。詳細解答、発展、操作図、相互リンク、検算・テスト。詳細は[制作監査](../docs/audits/Q-WAV-007.md)。

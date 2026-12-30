@@ -111,7 +111,7 @@
   },
   "lecture": {
     "title": "縦波の変位から圧力と音速を求める",
-    "html": "<p>問1で粒子の間隔が変わると圧力が変わると説明しました。微小な縦波ではこれを変位 \\(\\xi(x,t)\\) の位置微分で表せます。平衡時の長さ \\(\\Delta x\\) の気体要素の両端の変位は \\(\\xi(x,t)\\)、\\(\\xi(x+\\Delta x,t)\\) なので、長さの相対変化は</p>\\[\\frac{\\xi(x+\\Delta x,t)-\\xi(x,t)}{\\Delta x}\\longrightarrow\\frac{\\partial \\xi}{\\partial x}.\\]<p>断面積一定の管ではこれが体積の相対変化です。気体の体積弾性率を \\(B\\) とすれば、小さい圧縮・膨張に対し圧力変化 \\(p'\\) は</p>\\[p'=-B\\frac{\\partial \\xi}{\\partial x}.\\]<p>符号が負なのは、膨張すると圧力が下がるからです。気体の密度を \\(\\rho\\)、断面積を \\(S\\) とすると、気体要素の両端の圧力差による力は \\(-S\\Delta x\\,\\partial p'/\\partial x\\) です。質量 \\(\\rho S\\Delta x\\) と加速度 \\(\\partial^2\\xi/\\partial t^2\\) を用いると</p>\\[\\rho\\frac{\\partial^2\\xi}{\\partial t^2}=-\\frac{\\partial p'}{\\partial x}=B\\frac{\\partial^2\\xi}{\\partial x^2}.\\]<p>従って波動方程式の波速は \\(c=\\sqrt{B/\\rho}\\) です。小さく速い音波で熱交換を無視する理想気体では \\(B=\\gamma P\\)（\\(\\gamma\\) は比熱比）と近似でき、モル質量 \\(M\\)、気体定数 \\(R\\)、絶対温度 \\(T\\) を使うと \\(P/\\rho=RT/M\\) なので</p>\\[c=\\sqrt{\\frac{\\gamma RT}{M}}.\\]<p>空気の組成が一定なら、音速は絶対温度の平方根に比例します。0℃の音速を \\(c_0\\)、絶対温度273.15 Kを \\(T_0\\) とし、セルシウス温度 \\(t_{\\mathrm C}\\) が \\(T_0\\) に比べて小さければ</p>\\[c=c_0\\sqrt{1+\\frac{t_{\\mathrm C}}{T_0}}\\simeq c_0+\\frac{c_0}{2T_0}t_{\\mathrm C}.\\]<p>\\(c_0\\simeq331.5\\,\\mathrm{m/s}\\) なら傾きは約0.607 m/s/℃で、問4の近似式が得られます。実際には湿度、温度の不均一、開口端の放射や管の形状も測定に影響します。通常解答ではこれらをモデル条件により除いています。</p><p>閉端の変位が0、有効開口端の圧力変化が0となる解として \\(\\xi=A\\sin(kx)\\cos(\\omega t)\\) を考えると、\\(p'=-BAk\\cos(kx)\\cos(\\omega t)\\) です。有効長 \\(\\ell\\) で \\(\\cos(k\\ell)=0\\) となる条件は \\(k\\ell=(2n-1)\\pi/2\\) で、問2の共鳴条件を再現します。</p>"
+    "html": "<p>問1で粒子の間隔が変わると圧力が変わると説明しました。微小な縦波ではこれを変位 \\(\\xi(x,t)\\) の位置微分で表せます。平衡時の長さ \\(\\Delta x\\) の気体要素の両端の変位は \\(\\xi(x,t)\\)、\\(\\xi(x+\\Delta x,t)\\) なので、長さの相対変化は</p>\\[\\frac{\\xi(x+\\Delta x,t)-\\xi(x,t)}{\\Delta x}\\longrightarrow\\frac{\\partial \\xi}{\\partial x}.\\]<p>断面積一定の管ではこれが体積の相対変化です。気体の体積弾性率を \\(B\\) とすれば、小さい圧縮・膨張に対し圧力変化 \\(p'\\) は</p>\\[p'=-B\\frac{\\partial \\xi}{\\partial x}.\\]<p>符号が負なのは、膨張すると圧力が下がるからです。気体の密度を \\(\\rho\\)、断面積を \\(S\\) とすると、気体要素の両端の圧力差による力は \\(-S\\Delta x\\,\\partial p'/\\partial x\\) です。質量 \\(\\rho S\\Delta x\\) と加速度 \\(\\partial^2\\xi/\\partial t^2\\) を用いると</p>\\[\\rho\\frac{\\partial^2\\xi}{\\partial t^2}=-\\frac{\\partial p'}{\\partial x}=B\\frac{\\partial^2\\xi}{\\partial x^2}.\\]<p>従って波動方程式の波速は \\(c=\\sqrt{B/\\rho}\\) です。振幅が小さく、周期が短い音波で熱交換を無視する理想気体では \\(B=\\gamma P\\)（\\(\\gamma\\) は比熱比）と近似でき、モル質量 \\(M\\)、気体定数 \\(R\\)、絶対温度 \\(T\\) を使うと \\(P/\\rho=RT/M\\) なので</p>\\[c=\\sqrt{\\frac{\\gamma RT}{M}}.\\]<p>空気の組成が一定なら、音速は絶対温度の平方根に比例します。0℃の音速を \\(c_0\\)、絶対温度273.15 Kを \\(T_0\\) とし、セルシウス温度 \\(t_{\\mathrm C}\\) が \\(T_0\\) に比べて小さければ</p>\\[c=c_0\\sqrt{1+\\frac{t_{\\mathrm C}}{T_0}}\\simeq c_0+\\frac{c_0}{2T_0}t_{\\mathrm C}.\\]<p>\\(c_0\\simeq331.5\\,\\mathrm{m/s}\\) なら傾きは約0.607 m/s/℃で、問4の近似式が得られます。実際には湿度、温度の不均一、開口端の放射や管の形状も測定に影響します。通常解答ではこれらをモデル条件により除いています。</p><p>閉端の変位が0、有効開口端の圧力変化が0となる解として \\(\\xi=A\\sin(kx)\\cos(\\omega t)\\) を考えると、\\(p'=-BAk\\cos(kx)\\cos(\\omega t)\\) です。有効長 \\(\\ell\\) で \\(\\cos(k\\ell)=0\\) となる条件は \\(k\\ell=(2n-1)\\pi/2\\) で、問2の共鳴条件を再現します。</p>"
   },
   "column": {
     "person": "おばさん",
@@ -121,12 +121,12 @@
     {
       "title": "OpenStax College Physics 2e 17.5 Sound Interference and Resonance: Standing Waves in Air Columns",
       "url": "https://openstax.org/books/college-physics-2e/pages/17-5-sound-interference-and-resonance-standing-waves-in-air-columns",
-      "scope": "片端閉管の共鳴条件・温度と振動数の関係（2026-12-30検索結果本文照合）。"
+      "scope": "片端閉管の共鳴条件・温度と振動数の関係（2026-12-30原典本文照合）。"
     },
     {
       "title": "OpenStax University Physics Volume 1 17.2 Speed of Sound",
       "url": "https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound",
-      "scope": "気体音速の温度依存・体積弾性率の原理（2026-12-30検索結果本文照合）。"
+      "scope": "気体音速の温度依存・体積弾性率の原理（2026-12-30原典本文照合）。"
     }
   ],
   "rightsReview": "original。原理の照合に限り、独自の装置図、温度、端補正、測定列、設問・解答を作成。外部の図・例題・文章を転載しない。",
