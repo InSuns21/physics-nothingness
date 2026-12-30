@@ -268,6 +268,8 @@ const freeWedgeTarget=problems.find(p=>p.id==='MEC-106');
 if(scope?.problems?.includes('MEC-106')&&freeWedgeTarget&&!problemTargets.includes(freeWedgeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(freeWedgeTarget);}
 const wedgeSupportTarget=problems.find(p=>p.id==='MEC-119');
 if(scope?.problems?.includes('MEC-119')&&wedgeSupportTarget&&!problemTargets.includes(wedgeSupportTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(wedgeSupportTarget);}
+const latitudeTarget=problems.find(p=>p.id==='MEC-115');
+if(scope?.problems?.includes('MEC-115')&&latitudeTarget&&!problemTargets.includes(latitudeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(latitudeTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -350,6 +352,8 @@ const loadingTarget=problems.find(p=>p.id==='SHM-103');
 if(scope?.problems?.includes('SHM-103')&&loadingTarget&&!problemTargets.includes(loadingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(loadingTarget);}
 const stringsTarget=problems.find(p=>p.id==='MEC-108');
 if(scope?.problems?.includes('MEC-108')&&stringsTarget&&!problemTargets.includes(stringsTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(stringsTarget);}
+const thermoOpticTarget=problems.find(p=>p.id==='MIX-102');
+if(scope?.problems?.includes('MIX-102')&&thermoOpticTarget&&!problemTargets.includes(thermoOpticTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(thermoOpticTarget);}
 const slackTarget=problems.find(p=>p.id==='SHM-106');
 if(scope?.problems?.includes('SHM-106')&&slackTarget&&!problemTargets.includes(slackTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slackTarget);}
 test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
@@ -527,6 +531,27 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();
         await expect(out).toContainText('t = 0.00 s');
       }
+      await page.emulateMedia({media:'print'});
+      await expect(player.locator('svg')).toBeVisible();
+      await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MIX-102'){
+      const player=page.locator('[data-animation-kind="thermo-optic-fringes"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('縞の移動量 = 0.0000');
+        await slider.fill('20');
+        await expect(out).toContainText('縞の移動量 = 8.0000');
+        await expect(out).toContainText('二次項 = 0.720 nm');
+        await expect(player.locator('svg')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      }
+      await player.locator('[data-reset]').click();
+      await player.locator('[data-play]').click();
+      await expect(player.locator('[data-play]')).toHaveAttribute('aria-pressed','true');
+      await player.locator('[data-play]').click();
+      await expect(player.locator('[data-play]')).toHaveAttribute('aria-pressed','false');
       await page.emulateMedia({media:'print'});
       await expect(player.locator('svg')).toBeVisible();
       await page.emulateMedia({media:'screen'});
@@ -1531,6 +1556,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await slider.fill('1');await expect(out).toContainText('N = 500.0 N');await expect(out).toContainText('Q = 2093.3 J');
         await player.screenshot({path:info.outputPath('two-gas-piston-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-115'){
+      const player=page.locator('[data-animation-kind="latitude-plumb"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('地心向き 9.80 m/s²');await expect(out).toContainText('傾き 0.00°');
+        await slider.fill('45');await expect(out).toContainText('地心向き 9.90 m/s²');await expect(out).toContainText('赤道向き 0.10 m/s²');await expect(out).toContainText('傾き 0.58°');await expect(player.locator('[data-latitude-bob]')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+        await player.screenshot({path:info.outputPath('latitude-plumb-'+width+'.png')});
+        await slider.fill('90');await expect(out).toContainText('地心向き 10.00 m/s²');await expect(out).toContainText('傾き 0.00°');await expect(player.locator('[data-latitude-centrifugal]')).toHaveCount(0);
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
