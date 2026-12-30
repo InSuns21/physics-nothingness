@@ -1693,7 +1693,7 @@
     "title": "九州大学・大阪大学・東北大学の装置型過去問重点調査",
     "asset": "docs/audits/REF-KYUSHU-OSAKA-TOHOKU.md, plan/candidates.md, plan/tasks.json（採用子計画）",
     "dependencies": [],
-    "detail": "2007〜2026年度を目標に装置型過去問を確認。九大2026年第1問カタンコトンの物理テーマは必須採用。権利確認・既存計画との重複監査・独立設計を経て子計画を登録。阪大・東北大の複合力学・電磁気・熱・波動も調査。"
+    "detail": "九大は2026年度（第1問カタンコトン必須採用）、阪大・東北大は2007〜2026年度を目標に調査。九大2007〜2025年度は年度別調査に分離。権利・重複・高校範囲を監査し独立設計の子計画を登録。"
   },
   {
     "id": "REV-MEC009-FRICTION",
@@ -2841,5 +2841,45 @@
     "asset": "docs/audits/REF-WASEDA-2000-2004.md, plan/candidates.md, plan/tasks.json（採用子計画）",
     "dependencies": [],
     "detail": "指定松濤舎・公式資料から2000〜2004年度の物理全大問を調査し、初回REF-WASEDAを補完。独立性・権利・重複・高校範囲を監査して良質な虚無の候補を登録。"
+  },
+  {
+    "id": "REF-KYUSHU-2001-2006",
+    "kind": "research",
+    "title": "九州大学物理過去問の虚無の森追加調査（2001〜2006年度）",
+    "asset": "docs/audits/REF-KYUSHU-2001-2006.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "松濤舎・公式資料から2001〜2006年度前期物理を大問単位で調査。年度分割による独立調査として、独立性・権利・高校範囲・既存問題との重複を監査して候補登録。"
+  },
+  {
+    "id": "REF-KYUSHU-2007-2011",
+    "kind": "research",
+    "title": "九州大学物理過去問の虚無の森追加調査（2007〜2011年度）",
+    "asset": "docs/audits/REF-KYUSHU-2007-2011.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "松濤舎・公式資料から2007〜2011年度前期物理を大問単位で調査。年度分割による独立調査として、独立性・権利・高校範囲・既存問題との重複を監査して候補登録。"
+  },
+  {
+    "id": "REF-KYUSHU-2012-2016",
+    "kind": "research",
+    "title": "九州大学物理過去問の虚無の森追加調査（2012〜2016年度）",
+    "asset": "docs/audits/REF-KYUSHU-2012-2016.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "松濤舎・公式資料から2012〜2016年度前期物理を大問単位で調査。年度分割による独立調査として、独立性・権利・高校範囲・既存問題との重複を監査して候補登録。"
+  },
+  {
+    "id": "REF-KYUSHU-2017-2021",
+    "kind": "research",
+    "title": "九州大学物理過去問の虚無の森追加調査（2017〜2021年度）",
+    "asset": "docs/audits/REF-KYUSHU-2017-2021.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "松濤舎・公式資料から2017〜2021年度前期物理を大問単位で調査。年度分割による独立調査として、独立性・権利・高校範囲・既存問題との重複を監査して候補登録。"
+  },
+  {
+    "id": "REF-KYUSHU-2022-2025",
+    "kind": "research",
+    "title": "九州大学物理過去問の虚無の森追加調査（2022〜2025年度）",
+    "asset": "docs/audits/REF-KYUSHU-2022-2025.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "松濤舎・公式資料から2022〜2025年度前期物理を大問単位で調査。年度分割による独立調査として、独立性・権利・高校範囲・既存問題との重複を監査して候補登録。"
   }
 ]
