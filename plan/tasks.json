@@ -429,7 +429,11 @@
       "REF-MEDICAL-SHOTOSHA-TOKAI",
       "REF-MEDICAL-SHOTOSHA-KINKI",
       "REF-MEDICAL-SHOTOSHA-WEST",
-      "REF-MEDICAL-SHOTOSHA-NDA"
+      "REF-MEDICAL-SHOTOSHA-NDA",
+      "REF-JPHO-2022-2026",
+      "REF-JPHO-2016-2021",
+      "REF-JPHO-2010-2015",
+      "REF-JPHO-2005-2009"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -1131,7 +1135,11 @@
       "REF-MEDICAL-SHOTOSHA-TOKAI",
       "REF-MEDICAL-SHOTOSHA-KINKI",
       "REF-MEDICAL-SHOTOSHA-WEST",
-      "REF-MEDICAL-SHOTOSHA-NDA"
+      "REF-MEDICAL-SHOTOSHA-NDA",
+      "REF-JPHO-2022-2026",
+      "REF-JPHO-2016-2021",
+      "REF-JPHO-2010-2015",
+      "REF-JPHO-2005-2009"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -3195,5 +3203,37 @@
       "FORM-EM"
     ],
     "detail": "独立作問。デンキウナギ型の発電細胞を模した同一電源の配列。固定総数N=nm、外部抵抗一定で直列数n・並列数mを変え、端子電圧・負荷電力・内部発熱と離散配置の最適化を比較する。EM-024の固定電源・可変負荷とは異なる。数値・グラフ・定性。原題の出典未特定・権利未確認のため一般論点のみ参照。"
+  },
+  {
+    "id": "REF-JPHO-2022-2026",
+    "kind": "research",
+    "title": "物理チャレンジの物理的意味・虚無装置の重点調査（2022〜2026年）",
+    "asset": "docs/audits/REF-JPHO-2022-2026.md, plan/candidates.md, plan/tasks.json（採用・改訂子計画）",
+    "dependencies": [],
+    "detail": "優先度最優先。2022〜2026年の物理チャレンジ第1・第2の公開理論・実験課題を確認。物理的意味・定性推論・グラフ・極限・近似・測定原理を重点抽出し、既存問題の改訂と新規独立作問へ分ける。原典・権利・重複・高校範囲・予備試解をゲートとする。"
+  },
+  {
+    "id": "REF-JPHO-2016-2021",
+    "kind": "research",
+    "title": "物理チャレンジの物理的意味・虚無装置の重点調査（2016〜2021年）",
+    "asset": "docs/audits/REF-JPHO-2016-2021.md, plan/candidates.md, plan/tasks.json（採用・改訂子計画）",
+    "dependencies": [],
+    "detail": "優先度高。2016〜2021年の物理チャレンジ第1・第2の公開理論・実験課題を確認。物理的意味・定性推論・グラフ・極限・近似・測定原理を重点抽出し、既存問題の改訂と新規独立作問へ分ける。原典・権利・重複・高校範囲・予備試解をゲートとする。"
+  },
+  {
+    "id": "REF-JPHO-2010-2015",
+    "kind": "research",
+    "title": "物理チャレンジの物理的意味・虚無装置の重点調査（2010〜2015年）",
+    "asset": "docs/audits/REF-JPHO-2010-2015.md, plan/candidates.md, plan/tasks.json（採用・改訂子計画）",
+    "dependencies": [],
+    "detail": "優先度高。2010〜2015年の物理チャレンジ第1・第2の公開理論・実験課題を確認。物理的意味・定性推論・グラフ・極限・近似・測定原理を重点抽出し、既存問題の改訂と新規独立作問へ分ける。原典・権利・重複・高校範囲・予備試解をゲートとする。"
+  },
+  {
+    "id": "REF-JPHO-2005-2009",
+    "kind": "research",
+    "title": "物理チャレンジの物理的意味・虚無装置の重点調査（2005〜2009年）",
+    "asset": "docs/audits/REF-JPHO-2005-2009.md, plan/candidates.md, plan/tasks.json（採用・改訂子計画）",
+    "dependencies": [],
+    "detail": "優先度高。2005〜2009年の物理チャレンジ第1・第2の公開理論・実験課題を確認。物理的意味・定性推論・グラフ・極限・近似・測定原理を重点抽出し、既存問題の改訂と新規独立作問へ分ける。原典・権利・重複・高校範囲・予備試解をゲートとする。"
   }
 ]
