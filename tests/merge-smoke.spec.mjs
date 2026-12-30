@@ -360,6 +360,8 @@ const thermoOpticTarget=problems.find(p=>p.id==='MIX-102');
 if(scope?.problems?.includes('MIX-102')&&thermoOpticTarget&&!problemTargets.includes(thermoOpticTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(thermoOpticTarget);}
 const slackTarget=problems.find(p=>p.id==='SHM-106');
 if(scope?.problems?.includes('SHM-106')&&slackTarget&&!problemTargets.includes(slackTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slackTarget);}
+const massiveTarget=problems.find(p=>p.id==='SHM-108');
+if(scope?.problems?.includes('SHM-108')&&massiveTarget&&!problemTargets.includes(massiveTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(massiveTarget);}
 test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
   test.setTimeout(90000);
   test.skip(!enabled||!problemTargets.length,'no affected problem');
@@ -1629,6 +1631,33 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await expect(player.locator('[data-katankoton-ball]')).toBeVisible();await expect(player.locator('[data-katankoton-graph] svg')).toBeVisible();
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
         expect(await page.locator('#setup svg text,#answer-1 svg text,#answer-4 svg text').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),v=e.ownerSVGElement.getBoundingClientRect();return r.width>0&&(r.left<v.left-1||r.right>v.right+1||r.top<v.top-1||r.bottom>v.bottom+1);}).map(e=>e.textContent))).toEqual([]);
+        // Use actual rendered text rectangles and transformed guide paths, not only SVG bounds.
+        const setup=page.locator('#setup svg').filter({has:page.locator('[data-slope-label="angle"]')});
+        const collisions=await setup.evaluate(svg=>{
+          const labels=[...svg.querySelectorAll('text')].map(e=>({e,r:e.getBoundingClientRect()})).filter(({r})=>r.width>0&&r.height>0);
+          const result=[];
+          for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){
+            const a=labels[i],b=labels[j];
+            if(Math.min(a.r.right,b.r.right)>Math.max(a.r.left,b.r.left)&&Math.min(a.r.bottom,b.r.bottom)>Math.max(a.r.top,b.r.top))
+              result.push(a.e.textContent+' / '+b.e.textContent);
+          }
+          const guides=[...svg.querySelectorAll('[data-slope-guide]')];
+          for(const {e,r} of labels.filter(({e})=>e.hasAttribute('data-slope-label')))for(const path of guides){
+            const matrix=path.getScreenCTM(),length=path.getTotalLength();
+            const steps=Math.max(1,Math.ceil(length/0.5));
+            for(let n=0;n<=steps;n++){
+              const q=path.getPointAtLength(length*n/steps).matrixTransform(matrix);
+              if(q.x>=r.left&&q.x<=r.right&&q.y>=r.top&&q.y<=r.bottom){
+                result.push(e.textContent+' / '+path.dataset.slopeGuide);break;
+              }
+            }
+          }
+          return result;
+        });
+        await expect(setup.locator('[data-slope-label]')).toHaveCount(2);
+        await expect(setup.locator('[data-slope-guide]')).toHaveCount(4);
+        expect(collisions,'MEC-118 setup label/guide collisions at '+width+'px').toEqual([]);
+        await setup.screenshot({path:info.outputPath('katankoton-setup-'+width+'.png')});
         await player.screenshot({path:info.outputPath('katankoton-'+width+'.png')});
       }
       await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
@@ -2036,6 +2065,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await slider.fill('0.4');await page.emulateMedia({media:'print'});await expect(player.locator('[data-field-device] svg')).toBeVisible();await expect(player.locator('[data-field-graph] svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='SHM-108'){
+      const player=page.locator('[data-animation-kind="massive-spring"]'),slider=player.locator('[data-time]'),mode=player.locator('[data-massive-mass]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await mode.selectOption('0.2');await expect(out).toContainText('過小評価 = 18.4%');
+        await mode.selectOption('0.6');await expect(out).toContainText('T = 0.84 s');await slider.fill('1');await expect(out).toContainText('t = 0.84 s');
+        await expect(player.locator('[data-massive-marker]')).toBeVisible();await player.screenshot({path:info.outputPath('massive-spring-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect(play).toHaveText('停止');await expect.poll(async()=>Number(await slider.inputValue()),{timeout:5000}).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('[data-massive-device] svg')).toBeVisible();await expect(player.locator('[data-massive-graph] svg')).toBeVisible();await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('massive-spring-print.png')});await page.emulateMedia({media:'screen'});
     }
     if(p.id==='SHM-106'){
       const player=page.locator('[data-animation-kind="slack-cords"]'),slider=player.locator('[data-time]'),mode=player.locator('[data-slack-amplitude]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
