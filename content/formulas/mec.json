@@ -574,7 +574,6 @@
     "relatedProblemIds": [
       "MEC-006",
       "MEC-008",
-      "MEC-118",
       "MEC-102",
       "MEC-112",
       "MEC-105",
@@ -702,7 +701,8 @@
     "relatedProblemIds": [
       "MEC-011",
       "MEC-007",
-      "EM-022"
+      "EM-022",
+      "MEC-118"
     ],
     "cards": [
       {
@@ -770,7 +770,8 @@
       "ATM-015",
       "MEC-105",
       "MEC-110",
-      "MEC-113"
+      "MEC-113",
+      "MEC-118"
     ],
     "cards": [
       {
