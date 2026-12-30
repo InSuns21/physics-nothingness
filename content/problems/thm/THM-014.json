@@ -48,7 +48,7 @@
     },
     {
       "id": 4,
-      "html": "\\(V_A=4.00\\,\\mathrm L,\\ V_B=6.00\\,\\mathrm L,\\ p_A=150\\,\\mathrm{kPa},\\ p_B=50.0\\,\\mathrm{kPa},\\ T_A=300\\,\\mathrm K,\\ T_B=600\\,\\mathrm K,\\ R=8.31\\,\\mathrm{J/(mol\\,K)}\\) とする。両試行の最終圧力・温度・各容器の物質量、AからBへの正味の移動量、試行Ⅱの正味の熱量を数値で求めよ（有効数字3桁）。"
+      "html": "容積を \\(V_A=4.00\\,\\mathrm L\\)、\\(V_B=6.00\\,\\mathrm L\\)、初期圧力を \\(p_A=150\\,\\mathrm{kPa}\\)、\\(p_B=50.0\\,\\mathrm{kPa}\\)、初期温度を \\(T_A=300\\,\\mathrm K\\)、\\(T_B=600\\,\\mathrm K\\)、気体定数を \\(R=8.31\\,\\mathrm{J/(mol\\,K)}\\) とする。両試行の最終圧力・温度・各容器の物質量、AからBへの正味の移動量、試行Ⅱの正味の熱量を数値で求めよ（有効数字3桁）。"
     },
     {
       "id": 5,
@@ -70,14 +70,14 @@
     },
     {
       "id": 4,
-      "html": "<p>単位をそろえます。\\(1\\,\\mathrm{kPa\\,L}=1\\,\\mathrm J\\) なので</p>\\[E=150\\times4.00+50.0\\times6.00=900\\,\\mathrm J\\]\\[D=\\frac{600}{300}+\\frac{300}{600}=2.50\\,\\mathrm{J/K}\\]<p>初めの物質量は \\(n_{A0}=2.00/R=0.240674\\ldots\\,\\mathrm{mol}\\)、\\(n_{B0}=0.500/R=0.0601685\\ldots\\,\\mathrm{mol}\\) です。全体の内部エネルギーは \\(1350\\,\\mathrm J\\) です。</p><p>試行Ⅰでは</p>\\[T_{\\rm f}=900/2.50=360\\,\\mathrm K,\\quad P_{\\rm I}=900/10.00=90.0\\,\\mathrm{kPa}\\]\\[n_{A{\\rm I}}=\\frac{90.0\\times4.00}{R\\times360}=\\frac{1.00}{R}\\simeq0.120\\,\\mathrm{mol}\\]\\[n_{B{\\rm I}}=\\frac{1.50}{R}\\simeq0.181\\,\\mathrm{mol}\\]<p>AからBへの正味の移動量は \\(n_{A0}-n_{A{\\rm I}}=1.00/R\\simeq0.120\\,\\mathrm{mol}\\) です。</p><p>試行Ⅱでは</p>\\[P_{\\rm II}=\\frac{2.50}{4.00/300+6.00/600}=\\frac{750}{7}\\,\\mathrm{kPa}\\simeq107\\,\\mathrm{kPa}\\]\\[n_{A{\\rm II}}=\\frac{(750/7)\\times4.00}{300R}=\\frac{10}{7R}\\simeq0.172\\,\\mathrm{mol}\\]\\[n_{B{\\rm II}}=\\frac{15}{14R}\\simeq0.129\\,\\mathrm{mol}\\]<p>移動量は \\(2.00/R-10/(7R)=4/(7R)\\simeq0.0688\\,\\mathrm{mol}\\)。正味の熱量は</p>\\[Q_{\\rm II}=\\frac32\\left(\\frac{750}{7}\\times10.00-900\\right)=\\frac{1800}{7}\\,\\mathrm J\\simeq\\boxed{257\\,\\mathrm J}\\]<p>温度は試行ⅡではAが300 K、Bが600 Kのままです。結果を整理します（丸め前の値で物質量保存を確認できます）。</p><table><thead><tr><th>量</th><th>試行Ⅰ</th><th>試行Ⅱ</th></tr></thead><tbody><tr><td>圧力</td><td>90.0 kPa</td><td>107 kPa</td></tr><tr><td>A / B の温度</td><td>360 / 360 K</td><td>300 / 600 K</td></tr><tr><td>A / B の物質量</td><td>0.120 / 0.181 mol</td><td>0.172 / 0.129 mol</td></tr><tr><td>正味の流入熱</td><td>0 J</td><td>257 J</td></tr></tbody></table>"
+      "html": "<p>単位をそろえます。\\(1\\,\\mathrm{kPa\\,L}=1\\,\\mathrm J\\) なので</p>\\[E=150\\times4.00+50.0\\times6.00=900\\,\\mathrm J\\]\\[D=\\frac{600}{300}+\\frac{300}{600}=2.50\\,\\mathrm{J/K}\\]<p>初めの物質量は \\(n_{A0}=2.00/R=0.240674\\ldots\\,\\mathrm{mol}\\)、\\(n_{B0}=0.500/R=0.0601685\\ldots\\,\\mathrm{mol}\\) です。全体の内部エネルギーは \\(1350\\,\\mathrm J\\) です。</p><p>試行Ⅰでは</p>\\[T_{\\rm f}=900/2.50=360\\,\\mathrm K,\\quad P_{\\rm I}=900/10.00=90.0\\,\\mathrm{kPa}\\]\\[n_{A{\\rm I}}=\\frac{90.0\\times4.00}{R\\times360}=\\frac{1.00}{R}\\simeq0.120\\,\\mathrm{mol}\\]\\[n_{B{\\rm I}}=\\frac{1.50}{R}\\simeq0.181\\,\\mathrm{mol}\\]<p>AからBへの正味の移動量は \\(n_{A0}-n_{A{\\rm I}}\\) なので、\\(1.00/R\\simeq0.120\\,\\mathrm{mol}\\) です。</p><p>試行Ⅱでは</p>\\[P_{\\rm II}=\\frac{2.50}{4.00/300+6.00/600}=\\frac{750}{7}\\,\\mathrm{kPa}\\simeq107\\,\\mathrm{kPa}\\]\\[n_{A{\\rm II}}=\\frac{(750/7)\\times4.00}{300R}=\\frac{10}{7R}\\simeq0.172\\,\\mathrm{mol}\\]\\[n_{B{\\rm II}}=\\frac{15}{14R}\\simeq0.129\\,\\mathrm{mol}\\]<p>移動量は \\(2.00/R-10/(7R)\\) なので、\\(4/(7R)\\simeq0.0688\\,\\mathrm{mol}\\)。正味の熱量は</p>\\[Q_{\\rm II}=\\frac32\\left(\\frac{750}{7}\\times10.00-900\\right)=\\frac{1800}{7}\\,\\mathrm J\\simeq\\boxed{257\\,\\mathrm J}\\]<p>温度は試行ⅡではAが300 K、Bが600 Kのままです。結果を整理します（丸め前の値で物質量保存を確認できます）。</p><table><thead><tr><th>量</th><th>試行Ⅰ</th><th>試行Ⅱ</th></tr></thead><tbody><tr><td>圧力</td><td>90.0 kPa</td><td>107 kPa</td></tr><tr><td>A / B の温度</td><td>360 / 360 K</td><td>300 / 600 K</td></tr><tr><td>A / B の物質量</td><td>0.120 / 0.181 mol</td><td>0.172 / 0.129 mol</td></tr><tr><td>正味の流入熱</td><td>0 J</td><td>257 J</td></tr></tbody></table>"
     },
     {
       "id": 5,
       "html": "<p>圧力・体積は問(4)と同じなので \\(E=900\\,\\mathrm J\\) は変化しません。一方、温度で割った量の和は未知温度に依存します。</p>\\[T_{\\rm f}=\\frac{E}{p_AV_A/T_A+p_BV_B/T_B}\\]\\[\\frac{p_BV_B}{T_B}=\\frac{E}{T_{\\rm f}}-\\frac{p_AV_A}{T_A}\\]\\[\\boxed{T_B=\\frac{p_BV_B}{E/T_{\\rm f}-p_AV_A/T_A}}\\]<p>分母は正でなければなりません。観測された温度を代入すると</p>\\[T_B=\\frac{300}{900/375-600/300}=\\frac{300}{0.400}=\\boxed{750\\,\\mathrm K}\\]<p>検算すると \\(D=2.40\\,\\mathrm{J/K}\\)、\\(E/D=375\\,\\mathrm K\\) です。ところが断熱時の最終圧力は \\(P_{\\rm I}=E/(V_A+V_B)=90.0\\,\\mathrm{kPa}\\) であり、初期温度に依存しません。温度によって初めの物質量が変わっても、全内部エネルギーが同じだからです。圧力だけでは未知温度を一意に決められません。</p>"
     }
   ],
-  "numericalResult": "試行Ⅰ：\\(T_{\\rm f}=360\\,\\mathrm K,\\ P_{\\rm I}=90.0\\,\\mathrm{kPa}\\)。試行Ⅱ：\\(P_{\\rm II}\\simeq107\\,\\mathrm{kPa},\\ Q_{\\rm II}\\simeq257\\,\\mathrm J\\)。逆算した初期温度は \\(750\\,\\mathrm K\\)。",
+  "numericalResult": "試行Ⅰ：\\(T_{\\rm f}=360\\,\\mathrm K\\)、\\(P_{\\rm I}=90.0\\,\\mathrm{kPa}\\)。試行Ⅱ：\\(P_{\\rm II}\\simeq107\\,\\mathrm{kPa}\\)、\\(Q_{\\rm II}\\simeq257\\,\\mathrm J\\)。逆算した初期温度は \\(750\\,\\mathrm K\\)。",
   "questionFormats": [
     "numerical",
     "qualitative"
