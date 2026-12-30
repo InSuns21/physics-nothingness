@@ -95,7 +95,9 @@
     "derivation": "単位円上の座標の定義から、任意の大きさのベクトルへ拡張する。",
     "example": "大きさ \\(10\\,\\mathrm N\\) の力が正の \\(x\\) 軸と \\(30^\\circ\\) をなすとき、\n\\[\\begin{aligned}F_x&=10\\cos30^\\circ\\\\&=5\\sqrt3\\simeq8.7\\,\\mathrm N\\\\F_y&=10\\sin30^\\circ=5.0\\,\\mathrm N\\end{aligned}\\]",
     "misuse": "角度をどの軸から測るか確認します。成分の符号はベクトルの向きで決まります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-104"
+    ],
     "cards": [
       {
         "type": "equation",
