@@ -627,6 +627,13 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-007'){
+      const setup=page.locator('#setup > p').nth(1);
+      await expect(setup.locator('mjx-container')).toHaveCount(6);
+      await expect(setup).toContainText('の水を噴出した直後、残った台車と水の速度は');
+      await expect(setup).toContainText('噴出した水はこの直後の台車に対して後方へ速さ');
+      await expect(setup).not.toContainText(/\\[([]/);
+      await expect(page.locator('#answer-3')).toContainText('なので正であり');
+      await expect(page.locator('#answer-3')).not.toContainText(/\\[([]/);
       const player=page.locator('[data-animation-kind="water-cart"]'),slider=player.locator('[data-time]'),trial=player.locator('[data-water-trial]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,390]){
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
