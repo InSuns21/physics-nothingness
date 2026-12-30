@@ -1,0 +1,136 @@
+{
+  "id": "MIX-001",
+  "title": "二つの抵抗をつなぎ替えて水の温度を測るおばさん",
+  "category": "MIX",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "直流回路",
+    "保存則",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-OHM-01",
+    "EM-RES-SERIES-01",
+    "EM-RES-PARALLEL-01",
+    "EM-POWER-01",
+    "EM-BATTERY-01",
+    "THM-HEAT-01"
+  ],
+  "prerequisites": [
+    "オームの法則",
+    "抵抗の直列・並列接続",
+    "電力とジュール熱",
+    "熱容量",
+    "平方根と不等式"
+  ],
+  "assumptions": [
+    "二つの抵抗の抵抗値および電源の起電力・内部抵抗は温度や時間によらず一定とする。",
+    "導線の抵抗と熱量計の外への熱損失を無視する。各抵抗から生じる熱はすべて熱量計内の水・容器・抵抗の温度上昇に使われ、これらの温度は一様とする。",
+    "電源とその内部抵抗は熱量計の外にあり、そこで生じる熱は熱量計に伝わらない。"
+  ],
+  "problem": "<p>おばさんは、同じ抵抗値 \\(R\\) の二つの抵抗を、水を入れた熱量計の中に置きました。起電力 \\(E\\) の電源を用い、二つの抵抗を直列につなぐ試行Sと、並列につなぐ試行Pを行います。電源の内部抵抗 \\(r\\) は未知ですが、\\(r\\geq0\\) とします。</p><p>いずれの試行も同じ初期温度から始め、同じ時間 \\(t\\) だけ電流を流します。水・容器・二つの抵抗を合わせた熱容量を \\(C\\) とし、試行S、Pでの温度上昇をそれぞれ \\(\\Delta T_{\\rm S},\\Delta T_{\\rm P}\\) とします。\\(R,E,t,C\\) は正とします。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 400 370\" role=\"img\" aria-label=\"同一電源の内部抵抗rは熱量計の外。試行Sは二抵抗の直列、試行Pは並列。\"><g font-size=\"14\" fill=\"#263746\"><text x=\"12\" y=\"22\">S 直列</text><rect x=\"178\" y=\"28\" width=\"190\" height=\"106\" rx=\"5\" fill=\"#dff1fa\" stroke=\"#52616b\" stroke-width=\"1.5\"/><text x=\"273\" y=\"22\" text-anchor=\"middle\">熱量計 C</text><g fill=\"none\" stroke=\"#364958\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M40 55H85M125 55H195M330 55H350V148H87M70 148H40V55\"/><path d=\"M70 137V159M87 141V155\"/><rect x=\"85\" y=\"47\" width=\"40\" height=\"16\" fill=\"#fff\"/><path d=\"M195 55H205M245 55H280M320 55H330\"/><rect x=\"205\" y=\"47\" width=\"40\" height=\"16\" fill=\"#fff\"/><rect x=\"280\" y=\"47\" width=\"40\" height=\"16\" fill=\"#fff\"/></g><g fill=\"#263746\" font-size=\"14\" text-anchor=\"middle\"><text x=\"105\" y=\"42\">r</text><text x=\"78\" y=\"173\">E</text><text x=\"225\" y=\"82\">R</text><text x=\"300\" y=\"82\">R</text></g><g transform=\"translate(0 185)\"><text x=\"12\" y=\"22\">P 並列</text><rect x=\"178\" y=\"28\" width=\"190\" height=\"106\" rx=\"5\" fill=\"#dff1fa\" stroke=\"#52616b\" stroke-width=\"1.5\"/><text x=\"273\" y=\"22\" text-anchor=\"middle\">熱量計 C</text><g fill=\"none\" stroke=\"#364958\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M40 55H85M125 55H195M330 55H350V148H87M70 148H40V55\"/><path d=\"M70 137V159M87 141V155\"/><rect x=\"85\" y=\"47\" width=\"40\" height=\"16\" fill=\"#fff\"/><path d=\"M195 55H235M275 55H330M195 55V105H235M275 105H330V55\"/><rect x=\"235\" y=\"47\" width=\"40\" height=\"16\" fill=\"#fff\"/><rect x=\"235\" y=\"97\" width=\"40\" height=\"16\" fill=\"#fff\"/><circle cx=\"195\" cy=\"55\" r=\"3\" fill=\"#364958\"/><circle cx=\"330\" cy=\"55\" r=\"3\" fill=\"#364958\"/></g><g fill=\"#263746\" font-size=\"14\" text-anchor=\"middle\"><text x=\"105\" y=\"42\">r</text><text x=\"78\" y=\"173\">E</text><text x=\"255\" y=\"82\">R</text><text x=\"255\" y=\"129\">R</text></g></g></g></svg>",
+    "caption": "図1　二つの接続。青い領域は熱量計を表す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>試行S、Pで二つの抵抗の合成抵抗と、電源を流れる電流 \\(I_{\\rm S},I_{\\rm P}\\) をそれぞれ求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>熱量計内で生じる熱量 \\(Q_{\\rm S},Q_{\\rm P}\\) と温度上昇 \\(\\Delta T_{\\rm S},\\Delta T_{\\rm P}\\) を \\(E,r,R,t,C\\) を用いて表せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(k=\\sqrt{\\Delta T_{\\rm S}/\\Delta T_{\\rm P}}\\) とおく。内部抵抗の比 \\(r/R\\) を \\(k\\) で表し、有限の非負の内部抵抗に対応する \\(k\\) の範囲を求めよ。また、二試行の温度上昇が等しくなる内部抵抗を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(R=4.00\\,\\Omega,\\ E=12.0\\,\\mathrm V,\\ t=100\\,\\mathrm s\\) として測定すると、\\(\\Delta T_{\\rm S}=6.40\\,\\mathrm K,\\ \\Delta T_{\\rm P}=10.0\\,\\mathrm K\\) であった。内部抵抗 \\(r\\) と熱容量 \\(C\\) を求めよ。さらに各試行について、熱量計内と電源内部で生じた熱量をそれぞれ求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>直列では二つの抵抗に同じ電流が流れ、それぞれの電圧降下を足します。並列では二つの抵抗に同じ電圧がかかり、枝の電流を足します。熱量計の中だけの合成抵抗は</p>\\[R_{\\rm S}=R+R=2R,\\qquad \\frac{1}{R_{\\rm P}}=\\frac1R+\\frac1R,\\quad R_{\\rm P}=\\frac R2.\\]<p>内部抵抗はどちらの試行でもこの合成抵抗と直列です。電源の起電力は内部と外部の電圧降下の和なので</p>\\[E=(r+R_{\\rm S})I_{\\rm S},\\qquad E=(r+R_{\\rm P})I_{\\rm P}.\\]\\[\\boxed{I_{\\rm S}=\\frac E{r+2R}},\\qquad \\boxed{I_{\\rm P}=\\frac E{r+R/2}}.\\]<p>並列の各枝には \\(I_{\\rm P}/2\\) が流れます。電源を流れる全電流と、各抵抗を流れる電流を区別します。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>熱量計を系として考えます。抵抗値 \\(R\\) の抵抗に電流 \\(I\\) が時間 \\(t\\) 流れるとジュール熱は \\(I^2Rt\\) です。直列では各抵抗に \\(I_{\\rm S}\\)、並列では各抵抗に \\(I_{\\rm P}/2\\) が流れるので、二つの抵抗の発熱を足すと</p>\\[\\begin{aligned}Q_{\\rm S}&=2I_{\\rm S}^2Rt=\\frac{2RE^2t}{(r+2R)^2},\\\\ Q_{\\rm P}&=2\\left(\\frac{I_{\\rm P}}2\\right)^2Rt=\\frac{(R/2)E^2t}{(r+R/2)^2}.\\end{aligned}\\]<p>内部抵抗の発熱はこの系に伝わらないため、上の式には加えません。熱量計全体の熱容量が \\(C\\) で、熱損失がないことから \\(C\\Delta T=Q\\) です。</p>\\[\\boxed{\\Delta T_{\\rm S}=\\frac{2RE^2t}{C(r+2R)^2}},\\]\\[\\boxed{\\Delta T_{\\rm P}=\\frac{(R/2)E^2t}{C(r+R/2)^2}}.\\]<p>いずれも温度上昇は時間に比例します。熱容量を二つの試行で同じにしたことが、次の未知量の消去に効きます。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>未知の \\(C\\) は両温度上昇に共通なので、その比を取ると消えます。</p>\\[\\frac{\\Delta T_{\\rm S}}{\\Delta T_{\\rm P}}=4\\left(\\frac{r+R/2}{r+2R}\\right)^2.\\]<p>\\(r\\geq0,\\ R\\gt 0\\) で分子・分母はともに正です。正の平方根を取ります。</p>\\[k=\\frac{2r+R}{r+2R}.\\]<p>\\(k(r+2R)=2r+R\\) を展開し、\\(r\\) の項をまとめると \\((2-k)r=(2k-1)R\\) です。</p>\\[\\boxed{\\frac rR=\\frac{2k-1}{2-k}}.\\]<p>範囲を調べるため、\\(k\\) を次の形に書き換えます。</p>\\[k=2-\\frac{3R}{r+2R}.\\]<p>有限の非負の \\(r\\) では \\(0\\lt 3R/(r+2R)\\leq3/2\\) なので</p>\\[\\boxed{\\frac12\\leq k\\lt 2}.\\]<p>下端は \\(r=0\\) で実現します。上端は \\(r\\) をいくら大きくしても有限値では達しません。温度上昇が等しいとき \\(k=1\\) であり、逆算式から \\(\\boxed{r=R}\\) です。並列で電流が大きくなることだけでは、発熱が常に大きくなるとは限りません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>測定された温度上昇から</p>\\[k=\\sqrt{\\frac{6.40}{10.0}}=0.800.\\]<p>問3の逆算式に代入すると</p>\\[\\begin{aligned}r&=4.00\\frac{2(0.800)-1}{2-0.800}\\\\&=\\boxed{2.00\\,\\Omega}.\\end{aligned}\\]<p>問1の式より、直列と並列の電源電流は</p>\\[I_{\\rm S}=\\frac{12.0}{2.00+8.00}=1.20\\,\\mathrm A,\\]\\[I_{\\rm P}=\\frac{12.0}{2.00+2.00}=3.00\\,\\mathrm A.\\]<p>問2の発熱式から、熱量計内のジュール熱は</p>\\[\\begin{aligned}Q_{\\rm S}&=(1.20)^2(8.00)(100)\\\\&=1152\\,\\mathrm J\\simeq\\boxed{1.15\\times10^3\\,\\mathrm J},\\\\Q_{\\rm P}&=(3.00)^2(2.00)(100)\\\\&=\\boxed{1.80\\times10^3\\,\\mathrm J}.\\end{aligned}\\]<p>温度上昇との対応から熱容量を求めます。丸める前の値を使うと</p>\\[C=\\frac{1152}{6.40}=\\boxed{180\\,\\mathrm{J/K}}.\\]<p>並列の測定値でも \\(1800/10.0=180\\,\\mathrm{J/K}\\) となり、両試行で一致します。電源内部で生じる熱は \\(I^2rt\\) ですから</p>\\[\\begin{aligned}Q_{{\\rm in,S}}&=(1.20)^2(2.00)(100)=\\boxed{288\\,\\mathrm J},\\\\Q_{{\\rm in,P}}&=(3.00)^2(2.00)(100)=\\boxed{1.80\\times10^3\\,\\mathrm J}.\\end{aligned}\\]<p>起電力が供給する電気エネルギーは \\(EIt\\) です。直列では \\(1440\\,\\mathrm J=1152\\,\\mathrm J+288\\,\\mathrm J\\)、並列では \\(3600\\,\\mathrm J=1800\\,\\mathrm J+1800\\,\\mathrm J\\) となり、電源のエネルギー収支も一致します。</p>"
+    }
+  ],
+  "numericalResult": "\\(r=2.00\\,\\Omega,\\ C=180\\,\\mathrm{J/K}\\)。熱量計内は直列 \\(1.15\\times10^3\\,\\mathrm J\\)、並列 \\(1.80\\times10^3\\,\\mathrm J\\)、電源内部は直列 \\(288\\,\\mathrm J\\)、並列 \\(1.80\\times10^3\\,\\mathrm J\\)。",
+  "questionFormats": [
+    "numerical"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "circuit-calorimetry",
+    "afterQuestion": 4,
+    "params": {
+      "R": 4,
+      "E": 12,
+      "r": 2,
+      "C": 180,
+      "tMax": 100,
+      "duration": 8
+    },
+    "caption": "図2　同じ初期温度からの二試行。100秒の加熱を約8秒で再生する。棒の長さは電源から供給されたエネルギーの内訳を示す。",
+    "learningGoal": "接続の違いによる電流・熱量計の温度上昇・電源内部発熱を、同じ経過時間で比較する。"
+  },
+  "lecture": {
+    "title": "負荷への電力と測定の感度",
+    "html": "<p>二つの接続を比べる代わりに、電源の外部負荷を任意の抵抗値 \\(X\\gt 0\\) に変えられるとします。内部抵抗は \\(r\\gt 0\\) とします。負荷の電力 \\(P(X)\\) と電源が供給する電力 \\(P_{\\rm src}\\) は</p>\\[P(X)=\\frac{E^2X}{(r+X)^2},\\qquad P_{\\rm src}=\\frac{E^2}{r+X}.\\]<p>微分は抵抗 \\(X\\) をわずかに変えたときの電力の変化を表します。積の微分と合成関数の微分を使うと</p>\\[\\begin{aligned}\\frac{dP}{dX}&=E^2\\left\\{\\frac1{(r+X)^2}-\\frac{2X}{(r+X)^3}\\right\\}\\\\&=\\frac{E^2(r-X)}{(r+X)^3}.\\end{aligned}\\]<p>\\(X\\lt r\\) では正、\\(X\\gt r\\) では負なので、最大電力は \\(X=r\\) のとき \\(E^2/(4r)\\) です。一方、効率 \\(\\eta=P/P_{\\rm src}=X/(r+X)\\) は \\(X\\) とともに増加します。最大電力の点では効率は1/2であり、最大電力と最大効率は別の目標です。本問の並列負荷 \\(R/2=2\\,\\Omega\\) はちょうど最大電力点です。</p><p>次に、測定値の誤差が逆算に及ぼす影響を調べます。問3で求めた \\(r=R(2k-1)/(2-k)\\) を微分すると</p>\\[\\frac{dr}{dk}=\\frac{R\\{2(2-k)+(2k-1)\\}}{(2-k)^2}=\\frac{3R}{(2-k)^2}.\\]<p>\\(k\\) の微小な誤差 \\(\\delta k\\) に対して、\\(r\\) の誤差は一次近似で \\(\\delta r\\simeq (dr/dk)\\delta k\\) です。本問の \\(R=4\\,\\Omega,k=0.8\\) では \\(dr/dk\\simeq8.33\\,\\Omega\\) なので、たとえば \\(\\delta k=0.01\\) なら \\(\\delta r\\simeq0.083\\,\\Omega\\) です。\\(k\\) が2に近い場合は感度が大きくなり、小さな測定誤差も大きな抵抗の不確かさになります。実装置では熱損失・抵抗の温度依存性も考慮する必要があります。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>電気エネルギーを熱に変え、温度上昇から電力や熱容量を推定するのは電気熱量測定の基本です。また、電源の内部抵抗は負荷に届く電力と電源自身の発熱を左右するため、電源の特性評価にも重要です。本問は電流計を使わず、二つの負荷の熱量の比から電源内部の性質を推定する逆問題です。</p><p>おばさんは内部抵抗と熱量計の熱容量を求め終えました。水を温める必要があったわけではないようです。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2, 10.1 Electromotive Force",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-1-electromotive-force",
+      "scope": "2026-12-30 HTML本文確認。起電力・内部抵抗・端子電圧のみ参照。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 10.2 Resistors in Series and Parallel",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-2-resistors-in-series-and-parallel",
+      "scope": "2026-12-30 HTML本文確認。合成抵抗と枝電流のみ参照。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 9.5 Electrical Energy and Power",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
+      "scope": "2026-12-30 HTML本文確認。ジュール熱と電力のみ参照。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 1.4 Heat Transfer, Specific Heat, and Calorimetry",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry",
+      "scope": "2026-12-30 HTML本文確認。熱容量と熱量測定のみ参照。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, Ch. 9 Problems",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/9-problems",
+      "scope": "2026-12-30 HTML本文確認。抵抗の発熱を水温で測る公開演習との範囲・重複照合のみ参照。"
+    }
+  ],
+  "rightsReview": "一般法則と公開演習の論点のみ参照。二接続の温度比による内部抵抗・熱容量の同時逆算、成立範囲、数値、文章、図を独自に構成。引用・図版転載なし。",
+  "verification": "高校範囲の自己試解、独立した枝電流・発熱計算、電源エネルギー収支、r=0・r=R・大きなrの極限を検算。人間による独立試解・実測は未実施。"
+}
