@@ -266,30 +266,31 @@
     "example": "水平な床上の2 kgの物体に右向き10 N、左向き4 Nの水平力がはたらくと、\n\\[a=\\frac{10-4}{2}=3\\,\\mathrm{m/s^2}\\]",
     "misuse": "作用・反作用は異なる物体にはたらくため、一つの物体の合力として相殺しません。",
     "relatedProblemIds": [
+      "ATM-006",
       "EM-008",
       "EM-013",
+      "EM-022",
       "MEC-001",
       "MEC-002",
       "MEC-004",
       "MEC-005",
+      "MEC-008",
       "MEC-009",
       "MEC-010",
       "MEC-011",
       "MEC-012",
       "MEC-013",
+      "MEC-101",
+      "MEC-102",
+      "MEC-105",
+      "MEC-107",
       "SHM-002",
       "SHM-004",
       "THM-002",
       "THM-003",
-      "MEC-008",
-      "ATM-006",
       "THM-008",
       "THM-010",
-      "THM-013",
-      "MEC-101",
-      "EM-022",
-      "MEC-107",
-      "MEC-102"
+      "THM-013"
     ],
     "cards": [
       {
@@ -545,8 +546,9 @@
     "relatedProblemIds": [
       "MEC-006",
       "MEC-008",
-      "MEC-118",
-      "MEC-102"
+      "MEC-102",
+      "MEC-105",
+      "MEC-118"
     ],
     "cards": [
       {
@@ -728,12 +730,13 @@
     "example": "2 kgの物体の速さが3 m/sから5 m/sに増えたとき、\n\\[W_{\\mathrm{net}}=\\tfrac12\\times2(25-9)=16\\,\\mathrm J\\]",
     "misuse": "一つの力の仕事を、他の力を無視して運動エネルギー変化と等置しません。",
     "relatedProblemIds": [
+      "ATM-015",
       "EM-008",
       "MEC-007",
       "MEC-009",
       "MEC-011",
-      "SHM-004",
-      "ATM-015"
+      "MEC-105",
+      "SHM-004"
     ],
     "cards": [
       {
@@ -870,7 +873,9 @@
     "derivation": "一定の力と速度では変位がvtなので、\n\\[\\frac{W}{t}=\\frac{Fvt\\cos\\theta}{t}=Fv\\cos\\theta\\]\n変化する場合も短い時間について同じ関係が成り立ちます。",
     "example": "進行方向に30 Nの力を加え、速さ2 m/sの瞬間、\n\\[P=30\\times2=60\\,\\mathrm W\\]",
     "misuse": "仕事率の単位W（ワット）と仕事の記号Wを混同しません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "MEC-105"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1105,6 +1110,7 @@
       "MEC-005",
       "MEC-008",
       "MEC-012",
+      "MEC-105",
       "MEC-107"
     ],
     "cards": [
