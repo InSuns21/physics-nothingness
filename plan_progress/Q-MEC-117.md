@@ -1,6 +1,8 @@
 # Q-MEC-117 — 台車の上で二つの荷物を逆向きに滑らせるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-mec117-20261230T221627JST
+着手: 2026-12-30T22:17:30+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-117.json, docs/audits/Q-MEC-117.md, 必要な固有テスト・操作図
