@@ -1,0 +1,139 @@
+{
+  "id": "MEC-122",
+  "title": "半径の違うらせんに小球を通して速さを測るおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "運動方程式",
+    "摩擦",
+    "拘束条件",
+    "円運動",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-FRICTION-01",
+    "MEC-CIRCULAR-01"
+  ],
+  "prerequisites": [
+    "力の分解と合成",
+    "円運動の向心加速度",
+    "動摩擦力"
+  ],
+  "assumptions": [
+    "線は鉛直軸の周囲に固定された半径Rのらせんで、接線の水平面に対する傾きθは一定。",
+    "小球は線に通され、回転せずに線に沿って滑る。空気抵抗を無視し、動摩擦力の大きさは線が及ぼす接線に垂直な力の大きさのμ倍。",
+    "線は十分長い。初めから下向きに滑っている状態を扱い、静止摩擦は扱わない。"
+  ],
+  "problem": "<p>あるおじさんは、鉛直軸の周囲に巻いた固定らせん線に小球を通し、下向きに滑らせた。線の半径を \\(R\\)、接線と水平面のなす角を \\(\\theta\\)（\\(0&lt;\\theta&lt;90^\\circ\\)）、小球の質量を \\(m\\) とする。小球の速さを \\(v\\)、重力加速度の大きさを \\(g\\) とする。</p><p>線が小球に及ぼす接線に垂直な力の大きさを \\(N\\) とすると、動摩擦力の大きさは \\(\\mu N\\) である。小球は回転せず、空気抵抗は無視する。おじさんは同じ傾きで半径だけが異なる十分長いらせん線を用意し、下向きに滑り続けたときの速さを比較する。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"鉛直軸のまわりに固定したらせん線と、上から見た半径Rの円。\"><path d=\"M100 12V198\" stroke=\"#8795a0\" stroke-dasharray=\"4 4\"/><path d=\"M145.00 30.00L144.62 32.94L143.47 35.85L141.57 38.70L138.97 41.45L135.70 44.09L131.82 46.58L127.39 48.90L122.50 51.03L117.22 52.95L111.65 54.65L105.87 56.12L100.00 57.35L94.13 58.34L88.35 59.10L82.78 59.62L77.50 59.93L72.61 60.02L68.18 59.93L64.30 59.66L61.03 59.25L58.43 58.72L56.53 58.10L55.38 57.42L55.00 56.70L55.38 55.99L56.53 55.31L58.43 54.68L61.03 54.15L64.30 53.74L68.18 53.48L72.61 53.39L77.50 53.48L82.78 53.78L88.35 54.31L94.13 55.06L100.00 56.06L105.87 57.29L111.65 58.76L117.22 60.46L122.50 62.38L127.39 64.51L131.82 66.83L135.70 69.32L138.97 71.96L141.57 74.71L143.47 77.56L144.62 80.47L145.00 83.41L144.62 86.35L143.47 89.26L141.57 92.10L138.97 94.86L135.70 97.49L131.82 99.98L127.39 102.30L122.50 104.43L117.22 106.36L111.65 108.06L105.87 109.53L100.00 110.76L94.13 111.75L88.35 112.51L82.78 113.03L77.50 113.33L72.61 113.43L68.18 113.33L64.30 113.07L61.03 112.66L58.43 112.13L56.53 111.51L55.38 110.83L55.00 110.11L55.38 109.40L56.53 108.71L58.43 108.09L61.03 107.56L64.30 107.15L68.18 106.89L72.61 106.79L77.50 106.89L82.78 107.19L88.35 107.71L94.13 108.47L100.00 109.46L105.87 110.69L111.65 112.16L117.22 113.87L122.50 115.79L127.39 117.92L131.82 120.24L135.70 122.73L138.97 125.36L141.57 128.12L143.47 130.97L144.62 133.87L145.00 136.81L144.62 139.75L143.47 142.66L141.57 145.51L138.97 148.26L135.70 150.90L131.82 153.39L127.39 155.71L122.50 157.84L117.22 159.76L111.65 161.46L105.87 162.93L100.00 164.17L94.13 165.16L88.35 165.91L82.78 166.44L77.50 166.74L72.61 166.84L68.18 166.74L64.30 166.48L61.03 166.07L58.43 165.54L56.53 164.92L55.38 164.23L55.00 163.52L55.38 162.80L56.53 162.12L58.43 161.50L61.03 160.97L64.30 160.56L68.18 160.29L72.61 160.20L77.50 160.29L82.78 160.60L88.35 161.12L94.13 161.88L100.00 162.87L105.87 164.10L111.65 165.57L117.22 167.27L122.50 169.20L127.39 171.33L131.82 173.65L135.70 176.14L138.97 178.77L141.57 181.53L143.47 184.37L144.62 187.28L145.00 190.22\" fill=\"none\" stroke=\"#236b99\" stroke-width=\"2.4\"/><circle cx=\"100\" cy=\"110.7588438887831\" r=\"5\" fill=\"#a4521c\"/><path d=\"M280 110H350M280 110V40\" stroke=\"#8795a0\" stroke-dasharray=\"3 3\"/><circle cx=\"280\" cy=\"110\" r=\"70\" fill=\"none\" stroke=\"#236b99\" stroke-width=\"2\"/><circle cx=\"350\" cy=\"110\" r=\"5\" fill=\"#a4521c\"/><circle cx=\"280\" cy=\"110\" r=\"2.5\" fill=\"#344454\"/><path d=\"M280 104V116M350 104V116\" stroke=\"#344454\"/><text x=\"100\" y=\"205\" text-anchor=\"middle\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">らせん（側方模式図）</text><text x=\"280\" y=\"205\" text-anchor=\"middle\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">上面図</text><text x=\"315\" y=\"101\" text-anchor=\"middle\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">R</text><text x=\"270\" y=\"105\" text-anchor=\"end\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">O</text></svg>",
+    "caption": "図1　固定らせん線。上面図では小球は半径Rの円周上にある。側方図は模式図。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "小球の水平方向の速さを求め、線から受ける力のうち水平な半径内向きの成分 \\(N_r\\) と、接線を含む鉛直面内で接線に垂直な成分 \\(N_\\perp\\) を求めよ。さらに \\(N\\) を文字式で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "<p>下向きの接線方向を正として、速さの変化率 \\(a\\) を求めよ。正の一定の速さ \\(V\\) で滑る条件から、\\(V^2/R\\) を \\(\\theta,\\mu,g\\) で表せ。また、この定常速さが存在する \\(\\mu\\) の範囲を示せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(g=10\\,\\mathrm{m/s^2}\\)、\\(\\sin\\theta=3/5\\)、\\(\\cos\\theta=4/5\\) とする。半径 \\(0.96\\,\\mathrm m\\) の線では定常速さが \\(3.0\\,\\mathrm{m/s}\\) となった。動摩擦係数を求めよ。</p><p>横軸を \\(R\\) (m)、縦軸を \\(V^2\\) (m²/s²) としたグラフを描け。半径を \\(3.84\\,\\mathrm m\\) にしたときの定常速さを予測せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問(3)の二つの線にそれぞれ同じ速さ \\(3.0\\,\\mathrm{m/s}\\) で小球を入れた。半径の大きい線では直後に速さが増えるか減るか、抗力の成分に着目して説明せよ。また、定常速さより少し大きくなったときに速さがどう変化するか説明せよ。</p><p>半径の大きい線で質量 \\(0.20\\,\\mathrm{kg}\\) の球が定常速さに達したときの摩擦力と、摩擦によるエネルギーの減少率を有効数字2桁で求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"接線を含む鉛直面で重力、摩擦、接線に垂直な抗力成分。上面図で内向き抗力成分。\"><defs><marker id=\"h122a\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0 0L7 3.5L0 7Z\" fill=\"#344454\"/></marker></defs><path d=\"M20 76L180 196\" stroke=\"#236b99\" stroke-width=\"2\"/><path d=\"M85 125H163\" stroke=\"#8795a0\" stroke-dasharray=\"3 3\"/><circle cx=\"85\" cy=\"125\" r=\"5\" fill=\"#a4521c\"/><g stroke=\"#344454\" stroke-width=\"1.9\" fill=\"none\" marker-end=\"url(#h122a)\"><path d=\"M85 125V192\"/><path d=\"M85 125L130 65\"/><path d=\"M85 125L37 89\"/></g><text x=\"93\" y=\"192\" text-anchor=\"start\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">mg</text><text x=\"133\" y=\"61\" text-anchor=\"start\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">N⊥</text><text x=\"22\" y=\"85\" text-anchor=\"start\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">f</text><text x=\"135\" y=\"149\" text-anchor=\"start\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">θ</text><text x=\"100\" y=\"207\" text-anchor=\"middle\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">接線を含む鉛直面</text><circle cx=\"292\" cy=\"117\" r=\"60\" fill=\"none\" stroke=\"#236b99\" stroke-width=\"1.8\"/><circle cx=\"352\" cy=\"117\" r=\"5\" fill=\"#a4521c\"/><path d=\"M352 117H295\" stroke=\"#344454\" stroke-width=\"2\" marker-end=\"url(#h122a)\"/><text x=\"324\" y=\"108\" text-anchor=\"middle\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">Nᵣ</text><text x=\"292\" y=\"207\" text-anchor=\"middle\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">上面図（半径方向成分）</text></svg><figcaption>図2　接線方向の摩擦力、重力、互いに垂直な二つの抗力成分。矢印の長さは模式的。</figcaption></figure><p>速さの水平成分は \\(v\\cos\\theta\\) です。上面から見ると半径 \\(R\\) の円周上を移動しており、水平な半径内向きの加速度は \\((v\\cos\\theta)^2/R\\) です。重力も接線方向の摩擦力も半径方向成分を持ちません。</p>\\[N_r=\\frac{mv^2\\cos^2\\theta}{R}.\\]<p>接線を含む鉛直面では、接線に垂直な方向の加速度は0です。その方向の重力成分と抗力成分がつり合います。</p>\\[N_\\perp=mg\\cos\\theta.\\]<p>二成分は互いに直交するため、合成すると</p>\\[\\boxed{N=m\\sqrt{(g\\cos\\theta)^2+\\left(\\frac{v^2\\cos^2\\theta}{R}\\right)^2}}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>重力の下向き接線成分は \\(mg\\sin\\theta\\)、摩擦力は進行方向と逆です。</p>\\[ma=mg\\sin\\theta-\\mu N.\\]<p>従って</p>\\[a=g\\sin\\theta-\\mu\\sqrt{(g\\cos\\theta)^2+\\left(\\frac{v^2\\cos^2\\theta}{R}\\right)^2}.\\]<p>正の一定速さ \\(V\\) では \\(a=0\\) です。 \\(\\mu&gt;0\\) として整理すると</p>\\[\\left(\\frac{V^2\\cos^2\\theta}{R}\\right)^2=\\left(\\frac{g\\sin\\theta}{\\mu}\\right)^2-(g\\cos\\theta)^2.\\]<p>正の速さを選ぶので</p>\\[\\boxed{\\frac{V^2}{R}=\\frac{\\sqrt{(g\\sin\\theta/\\mu)^2-(g\\cos\\theta)^2}}{\\cos^2\\theta}}.\\]<p>根号内が正であることから \\(0&lt;\\mu&lt;\\tan\\theta\\) が必要です。摩擦が0なら下向きに加速し続け、\\(\\mu=\\tan\\theta\\) なら正の定常速さはありません。質量は式から消えています。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>半径0.96 mでの定常速さ3.0 m/sを用いると、</p>\\[\\frac{N_r}{m}=\\frac{3.0^2(4/5)^2}{0.96}=6.0\\,\\mathrm{m/s^2},.\\]\\[\\frac{N_\\perp}{m}=8.0\\,\\mathrm{m/s^2}.\\]<p>したがって \\(N/m=\\sqrt{6^2+8^2}=10\\,\\mathrm{m/s^2}\\) です。定常状態の接線方向では \\(g\\sin\\theta=\\mu N/m\\) なので</p>\\[\\boxed{\\mu=6/10=0.60}.\\]<p>問(2)の右辺は半径によらないので、\\(V^2\\) は \\(R\\) に比例します。グラフは原点を通る直線で、傾きは \\(9/0.96=9.375\\,\\mathrm{m/s^2}\\) です。原点は比例関係を延長した点であり、半径0のらせんを意味しません。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"定常速さの二乗と半径は比例する。\"><path d=\"M55 170H375M55 170V18\" stroke=\"#344454\" stroke-width=\"1.6\"/><path d=\"M55 170L359 34\" stroke=\"#236b99\" stroke-width=\"2.5\"/><path d=\"M131 170V136H55M359 170V34H55\" stroke=\"#8795a0\" stroke-dasharray=\"4 4\" fill=\"none\"/><g fill=\"#236b99\"><circle cx=\"131\" cy=\"136\" r=\"4\"/><circle cx=\"359\" cy=\"34\" r=\"4\"/></g><text x=\"49\" y=\"174\" text-anchor=\"end\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">0</text><text x=\"49\" y=\"140\" text-anchor=\"end\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">9</text><text x=\"49\" y=\"38\" text-anchor=\"end\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">36</text><text x=\"131\" y=\"188\" text-anchor=\"middle\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">0.96</text><text x=\"359\" y=\"188\" text-anchor=\"middle\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">3.84</text><text x=\"9\" y=\"14\" text-anchor=\"start\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">v² (m²/s²)</text><text x=\"373\" y=\"206\" text-anchor=\"end\" fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\">R (m)</text></svg><figcaption>図3　定常速さの二乗と半径。</figcaption></figure><p>半径は4倍になるので、速さは2倍です。</p>\\[\\boxed{V=6.0\\,\\mathrm{m/s}}.\\]"
+    },
+    {
+      "id": 4,
+      "html": "<p>同じ速さなら大きい半径では \\(N_r\\) が小さく、\\(N_\\perp\\) は同じです。よって合成抗力と動摩擦力が小さくなり、下向きの合力が正になるので速さは増えます。定常速さより速い場合には \\(N_r\\) が増え、摩擦力が重力の接線成分を上回るため減速します。反対に少し遅ければ加速するので、定常速さは安定です。</p><p>定常状態では摩擦力の大きさは重力の接線成分に等しく、</p>\\[f=mg\\sin\\theta=0.20\\times10\\times\\frac35=\\boxed{1.2\\,\\mathrm N}.\\]<p>摩擦の仕事率の絶対値は \\(fV\\) なので</p>\\[\\boxed{P=1.2\\times6.0=7.2\\,\\mathrm W}.\\]<p>重力の位置エネルギーの減少率も \\(mgV\\sin\\theta=7.2\\,\\mathrm W\\) で一致し、定常状態では運動エネルギーは変化しません。</p>"
+    }
+  ],
+  "numericalResult": "動摩擦係数 \\(\\mu=0.60\\)、定常速さ \\(6.0\\,\\mathrm{m/s}\\)、摩擦力 \\(1.2\\,\\mathrm N\\)、摩擦仕事率の絶対値 \\(7.2\\,\\mathrm W\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "helical-friction",
+    "afterQuestion": 4,
+    "params": {
+      "g": 10,
+      "sin": 0.6,
+      "cos": 0.8,
+      "mu": 0.6,
+      "radii": [
+        0.96,
+        3.84
+      ],
+      "v0": 3,
+      "duration": 12
+    },
+    "caption": "図4　二つの線の上面投影。円の半径は比較のため個別に拡大している。物理時間と抗力成分・速さを同期表示。",
+    "learningGoal": "同じ速さでも半径によって半径方向抗力と摩擦が変わり、異なる定常速さへ近づく。"
+  },
+  "lecture": {
+    "title": "空間曲線に沿う運動と安定性",
+    "html": "<p>円周角を \\(\\phi\\)、鉛直上向き座標を \\(z\\) とします。下るらせんの座標は</p>\\[x=R\\cos\\phi,\\quad y=R\\sin\\phi,\\quad z=-R\\tan\\theta\\,\\phi.\\]<p>弧に沿った距離を \\(s\\) とすると \\(s=R\\phi/\\cos\\theta\\) です。従って \\(\\dot\\phi=v\\cos\\theta/R\\)。位置を時間で2回微分すると、半径内向き成分 \\(R\\dot\\phi^2=v^2\\cos^2\\theta/R\\) と接線方向成分 \\(\\dot v\\) に分かれます。通常解答の力の分解はこの空間曲線の加速度を用いても再現できます。</p><p>定常速さ \\(V\\) の近くで \\(v=V+\\delta v\\) と置きます。\\(A=g\\cos\\theta,\\ B=\\cos^2\\theta/R\\) と書けば \\(\\dot v=g\\sin\\theta-\\mu\\sqrt{A^2+B^2v^4}\\) です。右辺を \\(v\\) で微分して \\(V\\) を代入し、微小なずれについて一次まで残すと</p>\\[\\frac{d\\delta v}{dt}\\simeq-\\frac{2\\mu B^2 V^3}{\\sqrt{A^2+B^2V^4}}\\,\\delta v.\\]<p>係数を \\(\\gamma&gt;0\\) とすると \\(\\delta v(t)\\simeq\\delta v(0)e^{-\\gamma t}\\) となります。小さな速度のずれが減衰することを定量化した式です。この近似は正の定常速さの近傍で、動摩擦モデルが有効な間だけ成り立ちます。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、線の太さを変えずに巻き方だけを変えて、球の速さがどのように決まるかを調べていたらしい。曲線に拘束された物体では、速度と曲率に応じて支持力が変化します。案内線や曲がった搬送路で摩擦・負荷を評価するときにも、接線方向の力だけでなく曲がりに必要な抗力の成分を考えることが重要です。現実には転がりや線の変形もあり、単純な動摩擦模型だけで精密な予測はできません。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京慈恵会医科大学2014年度物理 第1問（第三者掲載）",
+      "url": "https://shotosha.com/medical-school/wp-content/uploads/sites/4/2025/06/%E6%9D%B1%E4%BA%AC%E6%85%88%E6%81%B5%E4%BC%9A%E5%8C%BB%E7%A7%91%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8_%E7%89%A9%E7%90%86%E9%81%8E%E5%8E%BB%E5%95%8F%EF%BC%882014%E5%B9%B4%E5%BA%A6%EF%BC%89.pdf",
+      "scope": "2026-12-30 印刷p.1画像確認、一般機構のみ。原文・図・数値・設問順を使用しない。許諾未取得。"
+    },
+    {
+      "title": "University of Southampton PHYS6015W1, B1",
+      "url": "https://www.phys.soton.ac.uk/sites/www.phys.soton.ac.uk/files/PHYS6015-1314.pdf",
+      "scope": "2026-12-30 テキストpp.4–5確認。垂直らせんの一般物理モデル。画像取得失敗。"
+    },
+    {
+      "title": "CLP-4 Vector Calculus, 1.7 Sliding on a Curve",
+      "url": "https://clp.math.uky.edu/clp4/sec_Sliding.html",
+      "scope": "2026-12-30 接線・法線分解の一般法則を確認。"
+    }
+  ],
+  "rightsReview": "original。一般機構は独立資料で確認。二半径の比較・逆測定・安定性・仕事率を独立に作問し、数値と全図を新規作成。大学の二次利用許諾は未取得であり、原題を翻案しない。",
+  "verification": "力の三方向分解と弧長座標による独立検算。0.96 mで3 m/s、3.84 mで6 m/s、μ=0.60、定常摩擦仕事率7.2 W。次元、μ→0・μ→tanθ、安定性、質量非依存、アニメーション刻み幅を検査。人による試解・実機目視・印刷実物確認は未実施。"
+}
