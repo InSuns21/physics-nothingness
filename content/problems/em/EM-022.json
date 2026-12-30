@@ -1,0 +1,132 @@
+{
+  "id": "EM-022",
+  "title": "帯電した板の近くで小球を往復させるおばさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "電場",
+    "単振動",
+    "保存則",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-FIELD-01",
+    "EM-POTENTIAL-01",
+    "MEC-NEWTON-01",
+    "MEC-ACCEL-01",
+    "MEC-WORK-01",
+    "SHM-PERIOD-01",
+    "SHM-TIME-01"
+  ],
+  "prerequisites": [
+    "電気力",
+    "運動方程式",
+    "単振動",
+    "等加速度直線運動"
+  ],
+  "assumptions": [
+    "板は十分広く、体積電荷は固定されている。水平ガイドの溝が電場に及ぼす影響を無視する。",
+    "小球は試験電荷として扱い、水平ガイドが鉛直方向の重力を支える。摩擦・放射・分極を無視する。"
+  ],
+  "problem": "<p>おばさんは、正の電荷が一様に分布した厚さ \\(2a\\) の十分広い絶縁体板を固定し、その中心を水平な直線ガイドが垂直に貫くようにした。質量 \\(m\\)、電気量 \\(-q\\)（\\(q&gt;0\\)）の小球 P はガイドに沿って摩擦なく動く。中心を原点、右向きを正とする。</p><p>板の右表面での電場の大きさを \\(E_0\\) とする。板の電場について、板内では中心からの距離に比例し、板外では表面での値と同じ大きさであることが分かっている。向きは中心から遠ざかる向きとする。板の端の影響を無視する。</p><p>おばさんは P を原点から右向きの速さ \\(v_0\\) で動かした。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 180\" role=\"img\" aria-label=\"正に帯電した絶縁体板の中心を水平ガイドが貫き、負の小球が中心から右向きに動き出す。\"><rect x=\"130\" y=\"18\" width=\"140\" height=\"110\" fill=\"#f7e9d5\" stroke=\"#9c6b33\"/><g font-size=\"15\" fill=\"#9c6b33\" text-anchor=\"middle\"><text x=\"150\" y=\"42\">+</text><text x=\"150\" y=\"65\">+</text><text x=\"150\" y=\"112\">+</text><text x=\"175\" y=\"42\">+</text><text x=\"175\" y=\"65\">+</text><text x=\"175\" y=\"112\">+</text><text x=\"225\" y=\"42\">+</text><text x=\"225\" y=\"65\">+</text><text x=\"225\" y=\"112\">+</text><text x=\"250\" y=\"42\">+</text><text x=\"250\" y=\"65\">+</text><text x=\"250\" y=\"112\">+</text></g><path d=\"M26 88H374m-8-5 8 5-8 5\" stroke=\"#435462\" fill=\"none\"/><circle cx=\"200\" cy=\"88\" r=\"10\" stroke=\"#195f99\" fill=\"#e2edf8\"/><text x=\"200\" y=\"93\" font-size=\"15\" text-anchor=\"middle\">−</text><path d=\"M214 77H247m-7-5 7 5-7 5\" stroke=\"#195f99\" fill=\"none\"/><g font-size=\"13\" fill=\"#263746\" text-anchor=\"middle\"><text x=\"231\" y=\"70\">v₀</text><text x=\"130\" y=\"145\">−a</text><text x=\"200\" y=\"145\">0</text><text x=\"270\" y=\"145\">a</text><text x=\"376\" y=\"105\">x</text><text x=\"200\" y=\"12\">正の体積電荷</text></g><path d=\"M130 130v7M200 130v7M270 130v7\" stroke=\"#435462\"/></svg>",
+    "caption": "図1　帯電板の断面と小球の理想ガイド（模式図）。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>位置 \\(x\\) での電場の x 成分 \\(E(x)\\) と小球に働く軸方向の力 \\(F(x)\\) を板内外に分けて表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>小球が板内のみを往復するときの角振動数 \\(\\omega\\)、周期 \\(T_0\\)、振幅を求め、板外へ出ないための \\(v_0\\) の条件を示せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(v_0&gt;\\omega a\\) の場合、右表面に達するときの速さ \\(v_b\\)、右側の折返し位置 \\(A\\) を求めよ。さらに原点から右表面までの時間を \\(t_1\\)、右表面から折返しまでの時間を \\(t_2\\) として、周期を表せ。ただし \\(\\sin\\theta=\\omega a/v_0\\)、\\(0&lt;\\theta&lt;\\pi/2\\) とおいてよい。 また、板外まで出る運動が全体として単振動にならない理由を、力と変位の関係から説明せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(a=0.100\\,\\mathrm m\\)、\\(m=2.00\\,\\mathrm g\\)、\\(q=2.00\\,\\mathrm{\\mu C}\\)、\\(E_0=400\\,\\mathrm{N/C}\\) とする。\\(v_0=0.100\\,\\mathrm{m/s}\\) と \\(v_0=0.200\\sqrt2\\,\\mathrm{m/s}\\) のそれぞれについて、振幅と周期を求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>右向きを正にとると、正の板が作る電場は右側で正、左側で負です。表面 \\(x=\\pm a\\) で大きさが \\(E_0\\) になる比例式を作ります。</p>\\[E(x)=\\begin{cases}-E_0&x&lt;-a\\\\E_0x/a&|x|\\le a\\\\E_0&x&gt;a.\\end{cases}\\]<p>小球の電気量は \\(-q\\) なので \\(F=-qE\\) です。したがって板内では \\(F=-qE_0x/a\\)、板外では \\(F=+qE_0\\)（左側）、\\(F=-qE_0\\)（右側）です。いずれも中心へ戻す向きです。</p><figure><svg viewBox=\"0 0 360 150\" role=\"img\" aria-label=\"板内の電場は原点を通る直線、板外は左右で一定。\"><path d=\"M20 75H340M180 140V10\" fill=\"none\" stroke=\"#526474\"/><path d=\"M24 120H110L250 30H336\" stroke=\"#195f99\" stroke-width=\"3\" fill=\"none\"/><path d=\"M110 75V120M250 30V75\" stroke=\"#a7b4bf\" stroke-dasharray=\"4 4\"/><g font-size=\"13\" fill=\"#263746\"><text x=\"330\" y=\"92\">x</text><text x=\"185\" y=\"14\">E</text><text x=\"99\" y=\"70\">−a</text><text x=\"245\" y=\"92\">a</text><text x=\"184\" y=\"88\">0</text><text x=\"258\" y=\"25\">E₀</text><text x=\"25\" y=\"137\">−E₀</text></g></svg><figcaption>図2　電場の符号と大きさ。境界で連続です。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<figure data-slab-free-body><svg viewBox=\"0 0 380 210\" role=\"img\" aria-label=\"右側の板内と板外の小球の自由物体図。重力mgは下向き、ガイド反力Nは上向き、電気力は左向き。右を正とする。\"><defs><marker id=\"slab-fbd-arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#263746\"/></marker></defs><g fill=\"#263746\" font-size=\"12\"><g transform=\"translate(95 0)\"><text x=\"0\" y=\"18\" text-anchor=\"middle\">板内 0 &lt; x &lt; a</text><g fill=\"none\" stroke=\"#263746\" stroke-width=\"2\" marker-end=\"url(#slab-fbd-arrow)\"><path d=\"M0 100V54\"/><path d=\"M0 100V146\"/><path d=\"M0 100H-45\"/></g><circle cx=\"0\" cy=\"100\" r=\"10\" fill=\"white\" stroke=\"#263746\" stroke-width=\"2\"/><text x=\"0\" y=\"44\" text-anchor=\"middle\">N</text><text x=\"0\" y=\"164\" text-anchor=\"middle\">mg</text><text x=\"-42\" y=\"86\" text-anchor=\"middle\">qE₀x/a</text></g><g transform=\"translate(285 0)\"><text x=\"0\" y=\"18\" text-anchor=\"middle\">板外 x &gt; a</text><g fill=\"none\" stroke=\"#263746\" stroke-width=\"2\" marker-end=\"url(#slab-fbd-arrow)\"><path d=\"M0 100V54\"/><path d=\"M0 100V146\"/><path d=\"M0 100H-65\"/></g><circle cx=\"0\" cy=\"100\" r=\"10\" fill=\"white\" stroke=\"#263746\" stroke-width=\"2\"/><text x=\"0\" y=\"44\" text-anchor=\"middle\">N</text><text x=\"0\" y=\"164\" text-anchor=\"middle\">mg</text><text x=\"-62\" y=\"86\" text-anchor=\"middle\">qE₀</text></g><path d=\"M292 190H350\" stroke=\"#263746\" stroke-width=\"2\" marker-end=\"url(#slab-fbd-arrow)\"/><text x=\"358\" y=\"184\">+x</text></g></svg><figcaption>図2a　小球に作用する力（右側の例）。鉛直方向の反力と重力はつり合い、左側では電気力の向きだけが反転します。</figcaption></figure><p>図2aのように鉛直方向では \\(N=mg\\) となり、軸方向の力は電気力だけです。</p><p>軸方向の加速度を \\(\\alpha\\) とすると、板内の運動方程式は</p>\\[m\\alpha=-\\frac{qE_0}{a}x.\\]<p>加速度が変位に比例し、逆向きなので単振動です。ばねの力の係数に相当する量は \\(qE_0/a\\) です。</p>\\[\\omega=\\sqrt{\\frac{qE_0}{ma}}.\\]\\[T_0=\\frac{2\\pi}{\\omega}.\\]<p>原点で速度が \\(v_0\\) だから、振幅を \\(B\\) とすると \\(v_0=\\omega B\\) です。</p>\\[B=\\frac{v_0}{\\omega}.\\]\\[v_0\\le\\omega a.\\]<p>等号なら表面に速さゼロで達して折り返します。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問1の図2の電場を \\(-q\\) 倍すると力のグラフになります。右側の板内では原点で0、表面で \\(-qE_0\\) なので、力と変位のグラフの符号付き三角形の面積から、原点から右表面までの仕事は \\(-qE_0a/2\\) です。運動エネルギーの変化と等しくおくと</p>\\[\\frac12mv_b^2-\\frac12mv_0^2=-\\frac12qE_0a.\\]\\[v_b=\\sqrt{v_0^2-\\omega^2a^2}.\\]<p>板外では左向きの加速度 \\(-qE_0/m=-\\omega^2a\\) が一定です。折返しで速度がゼロなので、等加速度運動の公式より</p>\\[A=a+\\frac{v_b^2}{2\\omega^2a}.\\]\\[t_2=\\frac{v_b}{\\omega^2a}.\\]<p>板内では \\(x=(v_0/\\omega)\\sin(\\omega t)\\) です。最初に \\(x=a\\) となる位相は与えられた \\(\\theta\\) なので \\(t_1=\\theta/\\omega\\)。左右対称かつ運動が可逆であるから原点から折返しまでの時間は1周期の4分の1です。</p>\\[\\boxed{T=4\\left(\\frac{\\theta}{\\omega}+\\frac{v_b}{\\omega^2a}\\right)}.\\]<p>表面に速さゼロで到達する極限では \\(\\theta\\to\\pi/2,\\ v_b\\to0\\) となり、問2の周期に一致します。</p><p>単振動の条件は復元力が変位に比例することです。板外では復元力の大きさが一定になり、変位に比例しなくなるため、全運動は単振動ではありません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>SI単位で \\(m=2.00\\times10^{-3}\\,\\mathrm{kg}\\)、\\(q=2.00\\times10^{-6}\\,\\mathrm C\\) です。問2より \\(\\omega=2.00\\,\\mathrm{s^{-1}}\\) であり、境界速度は \\(\\omega a=0.200\\,\\mathrm{m/s}\\) です。</p><p>第1の場合は境界速度より小さいので</p>\\[B=0.0500\\,\\mathrm m.\\]\\[T_0=\\pi\\,\\mathrm s\\simeq3.14\\,\\mathrm s.\\]<p>第2の場合は板外に出ます。問3に代入すると \\(v_b=0.200\\,\\mathrm{m/s}\\)、\\(\\theta=\\pi/4\\) です。</p>\\[A=0.100+\\frac{0.200^2}{2(2.00)^2(0.100)}=0.150\\,\\mathrm m.\\]\\[T=4\\left(\\frac{\\pi}{8}+0.500\\right)\\,\\mathrm s=3.57\\,\\mathrm s.\\]<p>板外に出る場合、全運動は単振動ではありません。周期は板内だけの場合より長くなります。</p>"
+    }
+  ],
+  "numericalResult": "\\(B=0.0500\\,\\mathrm m\\)、\\(T_0=3.14\\,\\mathrm s\\)。また、\\(A=0.150\\,\\mathrm m\\)、\\(T=3.57\\,\\mathrm s\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "charged-slab",
+    "afterQuestion": 4,
+    "params": {
+      "a": 0.1,
+      "m": 0.002,
+      "q": 0.000002,
+      "E0": 400,
+      "slow": 0.1,
+      "fast": 0.28284271247461906,
+      "duration": 8
+    },
+    "caption": "図3　同じ板で二つの初速を比較。再生は各試行の1周期を約8秒で表示する。矢印は電気力の符号と相対的な大きさ。",
+    "learningGoal": "板内の復元力と板外の一定力の切替、速度ゼロの折返しを観察する。"
+  },
+  "lecture": {
+    "title": "ガウスの法則と区分的な位置エネルギー",
+    "html": "<p>体積電荷密度を \\(\\rho\\) とし、断面積 \\(S\\) の箱型ガウス面を中心から左右に距離 \\(z\\) だけ取ります。側面の電束はゼロで、両端面の電束は \\(2SE(z)\\) です。板内では囲まれた電荷は \\(2Sz\\rho\\)、板外では \\(2Sa\\rho\\) です。ガウスの法則より \\(E(z)=\\rho z/\\varepsilon_0\\)（\\(0\\le z\\le a\\)）、\\(E_0=\\rho a/\\varepsilon_0\\)（板外）となります。</p><p>原点を基準に小球の位置エネルギーを定めると</p>\\[U(x)=\\begin{cases}\\frac{qE_0}{2a}x^2&|x|\\le a\\\\qE_0(|x|-a/2)&|x|&gt;a.\\end{cases}\\]<p>境界でエネルギーと力が連続していますが、位置エネルギーの曲率は変わります。したがって板外を通る振動には、単一の角振動数を用いた正弦波は適用できません。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>復元力が変位に比例する領域を離れると振動周期が振幅に依存することがあります。機械振動や荷電粒子の閉じ込めでも、モデルの適用範囲を見極める必要があります。この板は端の影響を無視した理想模型で、実際の材料中を小球が通過する装置ではありません。</p><p>おばさんは同じ板で周期が変わることを確認しました。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2, 6.3 Applying Gauss’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/6-3-applying-gausss-law",
+      "scope": "2026-12-30 HTML本文確認。面対称性・ガウス面の選び方。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 15.1 Simple Harmonic Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion",
+      "scope": "2026-12-30 HTML本文確認。復元力と初期条件、周期。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 15.2 Energy in Simple Harmonic Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion",
+      "scope": "2026-12-30 HTML本文確認。仕事と位置エネルギーによる検算。"
+    }
+  ],
+  "rightsReview": "標準教科書の一般法則のみ参照し、設定、問い、数値、図、解説を独自制作。既存EM-003/014とは区分的運動の比較が異なる。",
+  "verification": "区分運動の境界で位置・速度・力が連続すること、仕事・エネルギーと等加速度運動による独立検算、表面で折り返す極限を確認。人間による試解・実測・公開画面目視は未実施。"
+}
