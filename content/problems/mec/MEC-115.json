@@ -1,0 +1,133 @@
+{
+  "id": "MEC-115",
+  "title": "緯度の違う場所で糸の傾きを測るおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "円運動",
+    "万有引力",
+    "力のつり合い",
+    "運動方程式",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 22,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-CIRCULAR-01",
+    "MEC-INERTIAL-01",
+    "MEC-NEWTON-01",
+    "MEC-GRAVITY-01"
+  ],
+  "prerequisites": [
+    "等速円運動",
+    "力のつり合い",
+    "慣性力",
+    "三角比"
+  ],
+  "assumptions": [
+    "惑星は球形の剛体で、空気の影響、他の天体からの引力、測定器の高さと糸の長さによる半径の差は無視できる。",
+    "惑星表面における万有引力による加速度の大きさはどこでも g₀ であり、惑星の中心に向く。",
+    "自転による赤道での遠心加速度は g₀ より小さい。糸・張力計の質量は無視し、小球は測定器に対して静止している。"
+  ],
+  "problem": "<p>あるおじさんは、一定の角速度で自転する球形の惑星に、糸と小球、張力計を組み合わせた測定器を持っていった。北極から赤道まで場所を変え、小球を静止させたときの糸の張力と向きを記録した。</p><p>惑星の半径を \\(R\\)、自転の角速度を \\(\\omega\\)、小球の質量を \\(m\\) とする。惑星の中心を O、自転軸の北側と表面との交点を N、赤道上の点を E とし、北半球の測定点 P の緯度（OP と赤道面のなす角）を \\(\\lambda\\) とする。張力を質量 \\(m\\) で割った測定値を \\(g_{\\mathrm p}\\)（北極）、\\(g_{\\mathrm e}\\)（赤道）とする。</p><p>糸の固定点から小球に向かう方向が、惑星中心に向かう方向となす角を \\(\\beta\\) とする。赤道側に傾くときを正とし、\\(0\\le\\lambda\\le90^\\circ\\) の範囲で考える。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 240\" role=\"img\" aria-label=\"回転球の子午面、北極N、赤道E、北緯の測定点P、極での糸の測定器\"><g stroke=\"#354758\" fill=\"none\" stroke-width=\"1.8\"><circle cx=\"100\" cy=\"120\" r=\"82\" fill=\"#e5eff6\"/><path d=\"M100 20V218M12 120H205\" stroke-dasharray=\"5 4\"/><path d=\"M100 120L165.44 70.65M100 70.65H165.44\" stroke=\"#50677a\"/><path d=\"M127 120A27 27 0 0 0 121.54 103.75\"/><path d=\"M85 23Q100 12 115 23l-8-1m8 1-4-7\" stroke=\"#246b97\"/><circle cx=\"165.44\" cy=\"70.65\" r=\"3.5\" fill=\"#293941\"/><circle cx=\"100\" cy=\"38\" r=\"3.5\" fill=\"#293941\"/><circle cx=\"182\" cy=\"120\" r=\"3.5\" fill=\"#293941\"/><path d=\"M222 201H383\" stroke=\"#354758\" stroke-width=\"2\"/><path d=\"M246 201V38H333\" stroke-width=\"4\"/><rect x=\"317\" y=\"38\" width=\"32\" height=\"18\" rx=\"3\" fill=\"#d4e4ef\"/><path d=\"M333 56V153\" stroke-width=\"1.8\"/><circle cx=\"333\" cy=\"165\" r=\"12\" fill=\"#f1d5a8\"/><path d=\"M333 177V201\" stroke=\"#7890a1\" stroke-dasharray=\"4 4\"/></g><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"113\" y=\"37\">N</text><text x=\"188\" y=\"115\">E</text><text x=\"173\" y=\"69\">P</text><text x=\"87\" y=\"136\">O</text><text x=\"134\" y=\"112\">λ</text><text x=\"121\" y=\"84\">R</text><text x=\"52\" y=\"17\">自転軸</text><text x=\"116\" y=\"230\">子午面</text><text x=\"270\" y=\"28\">張力計</text><text x=\"354\" y=\"170\">m</text><text x=\"304\" y=\"220\" text-anchor=\"middle\">極での測定器</text></g></svg>",
+    "caption": "図1　惑星の子午面と測定器。右の図は極での設置例。測定器の高さは惑星半径に比べて十分小さい。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "惑星に対して静止する点 P の小球が、自転軸のまわりに描く円の半径と、回転する惑星から見た遠心力の大きさ・向きを求めよ。北極と赤道について、\\(g_{\\mathrm p},g_{\\mathrm e}\\) を \\(g_0,R,\\omega\\) で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "\\(g_{\\mathrm p},g_{\\mathrm e},R\\) から \\(g_0,\\omega\\) を求める式を導け。次に緯度 \\(\\lambda\\) において、万有引力と遠心力の合力を質量 \\(m\\) で割った加速度の地心向き成分 \\(g_r\\) と赤道向き接線成分 \\(g_t\\) を求め、\\(\\tan\\beta\\) を \\(g_{\\mathrm p},g_{\\mathrm e},\\lambda\\) で表せ。"
+    },
+    {
+      "id": 3,
+      "html": "極と赤道では糸は地心を向き、中緯度では傾く。赤道では遠心力が最大であるにもかかわらず糸が傾かない理由を、遠心力の向きに着目して説明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "測定結果が \\(R=5.0\\times10^6\\,\\mathrm m\\)、\\(g_{\\mathrm p}=10.00\\,\\mathrm{m/s^2}\\)、\\(g_{\\mathrm e}=9.80\\,\\mathrm{m/s^2}\\) であった。角速度 \\(\\omega\\) と、北緯 \\(45^\\circ\\) での \\(g_r,g_t,\\beta\\) を求めよ。加速度は小数第2位まで、角速度と角度は有効数字2桁で答えよ。小さい角では \\(\\tan\\beta\\simeq\\beta\\)（rad）としてよい。また \\(1\\,\\mathrm{rad}\\simeq57.3^\\circ\\) とする。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>点 P は自転軸のまわりを、緯度一定の円を描いて運動します。図1の自転軸までの距離は、OP の赤道面に平行な成分です。</p>\\[r=R\\cos\\lambda.\\]<p>惑星とともに回転する座標では、小球に自転軸から離れる向きの遠心力がはたらきます。その大きさは等速円運動の加速度 \\(\\omega^2r\\) に質量を掛けたものです。</p>\\[F_{\\mathrm c}=m\\omega^2 R\\cos\\lambda.\\]<p>小球が測定器に対して静止しているため、万有引力と遠心力の合力を張力が打ち消します。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 235\" role=\"img\" aria-label=\"小球に作用する万有引力は地心向き、遠心力は右上の自転軸から離れる向き、張力は合力と反対向き。地心方向と赤道方向を示す\"><g fill=\"none\" stroke=\"#758493\" stroke-dasharray=\"5 4\"><path d=\"M194 24V214M82 111H356\"/></g><g fill=\"none\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M194 111V196l-5-9m5 9 5-9\" stroke=\"#354758\"/><path d=\"M194 111L255 50l-11 4m11-4-4 11\" stroke=\"#a65b26\"/><path d=\"M194 111L174 31l-3 10m3-10 8 7\" stroke=\"#216995\"/><path d=\"M194 111L214 191l-8-7m8 7 3-10\" stroke=\"#287b63\" stroke-dasharray=\"5 3\"/><path d=\"M194 135A24 24 0 0 0 200 134\" stroke=\"#354758\"/></g><circle cx=\"194\" cy=\"111\" r=\"5\" fill=\"#354758\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:3px\"><text x=\"166\" y=\"23\" fill=\"#216995\">張力 T</text><text x=\"258\" y=\"47\" fill=\"#a65b26\">遠心力</text><text x=\"145\" y=\"211\">mg₀</text><text x=\"225\" y=\"198\" fill=\"#287b63\">見かけの重力</text><text x=\"295\" y=\"103\">赤道向き</text><text x=\"197\" y=\"151\">β</text><text x=\"20\" y=\"226\">地心向き ↓</text></g></svg><figcaption>解答図1　惑星とともに回転する座標から見た小球の自由物体図。破線の緑矢印は万有引力と遠心力の合力（別の力ではありません）。角度・矢印長は説明のための模式表示です。</figcaption></figure><p>北極では自転軸までの距離が0で、遠心力がありません。張力の大きさは \\(mg_0\\) です。一方赤道では遠心力が地心方向と反対向きなので、張力の大きさは \\(mg_0-m\\omega^2R\\) です。したがって、張力を質量で割った測定値は</p>\\[g_{\\mathrm p}=g_0,\\qquad g_{\\mathrm e}=g_0-\\omega^2R.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>二地点の測定値の差は、赤道での遠心加速度に等しいです。回転の向きは張力の大きさから区別できないので、ここで \\(\\omega\\) は角速度の大きさとします。</p>\\[g_0=g_{\\mathrm p},\\qquad \\omega=\\sqrt{\\frac{g_{\\mathrm p}-g_{\\mathrm e}}{R}}.\\]<p>中緯度での遠心力は自転軸に垂直です。地心と反対向きの半径方向と遠心力のなす角は \\(\\lambda\\) です。そのため遠心加速度の半径外向き成分は \\(\\omega^2R\\cos^2\\lambda\\)、赤道向き接線成分は \\(\\omega^2R\\cos\\lambda\\sin\\lambda\\) となります。万有引力の加速度は半径内向きだけに \\(g_0\\) です。</p>\\[\\begin{aligned}g_r&=g_0-\\omega^2R\\cos^2\\lambda,\\\\g_t&=\\omega^2R\\cos\\lambda\\sin\\lambda.\\end{aligned}\\]<p>張力は合力の反対向きなので、固定点から小球へ向かう糸は合力の向きと一致します。\\(g_r\\gt0\\) であるため、成分の比から</p>\\[\\tan\\beta=\\frac{g_t}{g_r}=\\frac{(g_{\\mathrm p}-g_{\\mathrm e})\\sin\\lambda\\cos\\lambda}{g_{\\mathrm p}-(g_{\\mathrm p}-g_{\\mathrm e})\\cos^2\\lambda}.\\]<p>また、どの地点でも張力を質量で割った値は、\\(\\sqrt{g_r^2+g_t^2}\\) です。地心向き成分だけとは限りません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>赤道での遠心力は最も大きくなりますが、その方向は半径外向きです。万有引力と同じ直線上で逆向きにはたらくため、合力の大きさを減らすだけで方向を変えません。極では遠心力そのものが0です。</p><p>中緯度では遠心力に赤道向きの接線成分があるので、合力は地心向きから赤道側へずれます。したがって糸が傾くために重要なのは遠心力全体の大きさではなく、接線成分です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>測定値の差より赤道での遠心加速度は</p>\\[\\omega^2R=10.00-9.80=0.20\\,\\mathrm{m/s^2}.\\]<p>よって</p>\\[\\omega=\\sqrt{\\frac{0.20}{5.0\\times10^6}}=2.0\\times10^{-4}\\,\\mathrm{rad/s}.\\]<p>北緯 \\(45^\\circ\\) では \\(\\sin\\lambda=\\cos\\lambda=1/\\sqrt2\\) ですから、</p>\\[\\begin{aligned}g_r&=10.00-0.20/2=9.90\\,\\mathrm{m/s^2},\\\\g_t&=0.20/2=0.10\\,\\mathrm{m/s^2}.\\end{aligned}\\]<p>角度は</p>\\[\\tan\\beta=\\frac{0.10}{9.90}=\\frac1{99}.\\]\\[\\beta\\simeq\\frac{57.3^\\circ}{99}=0.58^\\circ.\\]<p>赤道向きの傾きです。検算として、自転しない極限では \\(g_r=g_0,\\ g_t=0\\) となって全地点で糸が地心を向きます。今回も北極では \\(10.00\\,\\mathrm{m/s^2}\\)、赤道では \\(9.80\\,\\mathrm{m/s^2}\\) を再現します。</p>"
+    }
+  ],
+  "numericalResult": "\\(\\omega=2.0\\times10^{-4}\\,\\mathrm{rad/s}\\)、北緯 \\(45^\\circ\\) で \\(g_r=9.90\\,\\mathrm{m/s^2}\\)、\\(g_t=0.10\\,\\mathrm{m/s^2}\\)、\\(\\beta=0.58^\\circ\\)（赤道側）。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "latitude-plumb",
+    "afterQuestion": 4,
+    "params": {
+      "g0": 10,
+      "k": 0.2,
+      "R": 5000000
+    },
+    "caption": "緯度を変えた静止状態の比較。左図の矢印は方向を表し、遠心力は見やすく拡大。右図の糸は接線方向の傾きを15倍に拡大して表示する。数値は拡大前の値。",
+    "learningGoal": "自転軸からの距離、遠心力の方向、糸の地心方向からの傾きが緯度に応じてどう変わるかを比較する。"
+  },
+  "lecture": {
+    "title": "発展：重力ポテンシャルと鉛直方向",
+    "html": "<p>通常解答では力を二方向に分解しました。ここでは位置エネルギーから同じ方向を調べます。惑星の質量を \\(M\\)、万有引力定数を \\(G\\) とし、惑星中心からの距離を \\(r\\) とします。質量1 kg当たりの有効な位置エネルギーを \\(\\Phi(r,\\lambda)\\) とおくと、万有引力と遠心力の寄与は</p>\\[\\Phi(r,\\lambda)=-\\frac{GM}{r}-\\frac12\\omega^2r^2\\cos^2\\lambda.\\]<p>第2項は自転軸からの距離 \\(s=r\\cos\\lambda\\) を用いれば \\(-\\omega^2s^2/2\\) です。軸から離れる向きの加速度は、この項の \\(s\\) に関する微分に負号をつけた \\(\\omega^2s\\) となるので、遠心力を再現します。</p><p>半径方向の変化では緯度を固定し、緯度方向の変化では半径を固定します。このように一方の量を固定した微分を偏微分と呼びます。緯度を微小量 \\(\\Delta\\lambda\\)（rad）だけ変えると移動距離は \\(r\\Delta\\lambda\\) です。よって半径外向きと北向きの加速度はそれぞれ</p>\\[\\begin{aligned}a_{\\mathrm{out}}&=-\\frac{\\partial\\Phi}{\\partial r}=-\\frac{GM}{r^2}+\\omega^2r\\cos^2\\lambda,\\\\a_{\\mathrm{north}}&=-\\frac1r\\frac{\\partial\\Phi}{\\partial\\lambda}=-\\omega^2r\\sin\\lambda\\cos\\lambda.\\end{aligned}\\]<p>表面 \\(r=R\\) では \\(GM/R^2=g_0\\) なので、通常解答の \\(-g_r,-g_t\\) と一致します。糸は位置エネルギーが最も急に減る方向を向きます。これと直交する等ポテンシャル面に沿った微小移動では位置エネルギーが変化しません。</p><p>実際の地球は回転の影響で扁平であり、密度分布も均一ではありません。本問の球面は等ポテンシャル面とは限らず、地心方向と物理的な鉛直方向を区別する必要があります。実際の測地学では基準楕円体の法線と実測した鉛直の差を扱うため、本問の角度をそのまま実際の鉛直線偏差と同一視することはできません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、自分がまっすぐ下だと思っている方向が、本当に惑星の中心を向いているかを確かめたかったようです。下げ振りを使うと、物理的な鉛直方向がわかります。実際の測地学では重力場を調べ、測量や高さの基準に用いる等ポテンシャル面（ジオイド）を決めるために、重力測定や鉛直方向の観測が役立ちます。</p><p>現実の惑星では自転だけでなく形状と内部密度の違いも重力を変えるため、北極と赤道の張力の差だけから正確な角速度を求めることはできません。</p>"
+  },
+  "sources": [
+    {
+      "title": "芝浦工業大学 2024年度入試 物理（2月2日）",
+      "url": "https://www.shibaura-it.ac.jp/examinee/undergraduate/past_issue/2024.html",
+      "scope": "第1問(A)の緯度と遠心力の論点。提供された画像PDFの該当箇所を2026-12-30確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §6.3 Centripetal Force",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/6-3-centripetal-force",
+      "scope": "等速円運動と向心加速度（2026-12-30本文確認）。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §13.2 Gravitation Near Earth's Surface",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/13-2-gravitation-near-earths-surface",
+      "scope": "球形惑星表面の引力と自転の影響（2026-12-30本文確認）。"
+    },
+    {
+      "title": "NOAA National Geodetic Survey — The Geopotential Surface",
+      "url": "https://geodesy.noaa.gov/research/geopotential-datums/geopotential-surface.shtml",
+      "scope": "物理的鉛直と等ポテンシャル面・ジオイド（2026-12-30本文確認）。"
+    }
+  ],
+  "origin": "inspired",
+  "rightsReview": "一般物理法則と球形惑星・緯度・自転という機構を参照し、張力計による測定、逆問題、図・数値・設問・解説は独自作成。原典の本文・図・選択肢は転載していません。公開再利用許諾は未確認。",
+  "verification": "高校物理の等速円運動・力のつり合い・三角比で全問を自己試解。慣性系と回転系の運動方程式、極・赤道・無回転極限、数値、図の座標を固有テストで比較。人による初見試解は未実施。"
+}
