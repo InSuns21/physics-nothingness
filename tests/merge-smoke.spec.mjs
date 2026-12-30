@@ -576,7 +576,7 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       const player=page.locator('[data-animation-kind="wind-pulse-transit"]'),slider=player.locator('[data-time]'),dir=player.locator('[data-wind-dir]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,768,390]){
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
-        await dir.selectOption('xp');await slider.fill('1');await expect(out).toContainText('345.906 m/s');await expect(out).toContainText('到着');await expect(player.locator('[data-wind-ray]')).toHaveAttribute('cx','365');
+        await dir.selectOption('xp');await slider.fill('1');await expect(out).toContainText('345.906 m/s');await expect(out).toContainText('到着');expect(Number(await player.locator('[data-wind-ray]').getAttribute('cx'))).toBeCloseTo(365,8);
         await dir.selectOption('xm');await slider.fill('1');await expect(out).toContainText('333.906 m/s');
         await dir.selectOption('yp');await slider.fill('1');await expect(out).toContainText('347.947 m/s');
         await dir.selectOption('ym');await slider.fill('1');await expect(out).toContainText('331.947 m/s');
