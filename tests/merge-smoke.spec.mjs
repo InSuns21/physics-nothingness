@@ -244,6 +244,8 @@ const treeTarget=problems.find(p=>p.id==='EM-027');
 if(scope?.problems?.includes('EM-027')&&treeTarget&&!problemTargets.includes(treeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(treeTarget);}
 const inclineTarget=problems.find(p=>p.id==='SHM-101');
 if(scope?.problems?.includes('SHM-101')&&inclineTarget&&!problemTargets.includes(inclineTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(inclineTarget);}
+const helixTarget=problems.find(p=>p.id==='EM-028');
+if(scope?.problems?.includes('EM-028')&&helixTarget&&!problemTargets.includes(helixTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(helixTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -864,6 +866,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await expect(out).toContainText('15.0 Hz');await expect(player.locator('[data-mode-ring]')).toBeVisible();
         await slider.fill('0.25');await expect(out).toContainText('y/a = 0.000');
         await player.locator('[data-string-boundary]').selectOption('fixed');await expect(out).toContainText('20.0 Hz');await expect(player.locator('[data-mode-ring]')).toHaveCount(0);
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-028'){
+      const player=page.locator('[data-animation-kind="helical-particle"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-helix-field]').selectOption('1');await player.locator('[data-helix-sign]').selectOption('1');await player.locator('[data-reset]').click();
+        await slider.fill('0.5');await expect(out).toContainText('d = 10.00 cm');
+        await player.locator('[data-helix-field]').selectOption('2');await expect(out).toContainText('d = 0.00 cm');
+        await slider.fill('0.25');await expect(out).toContainText('d = 5.00 cm');
+        const spot=player.locator('[data-helix-spot]'),y=await spot.getAttribute('cy');
+        await player.locator('[data-helix-sign]').selectOption('-1');await expect(out).toContainText('d = 5.00 cm');await expect(spot).not.toHaveAttribute('cy',y);
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
     }
