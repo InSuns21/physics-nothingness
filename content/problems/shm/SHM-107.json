@@ -1,0 +1,140 @@
+{
+  "id": "SHM-107",
+  "title": "回す速さを変えてばねの周期を測るおばさん",
+  "category": "SHM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "運動方程式",
+    "円運動",
+    "単振動",
+    "拘束条件",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-HOOKE-01",
+    "MEC-NEWTON-01",
+    "MEC-CIRCULAR-01",
+    "SHM-PERIOD-01",
+    "SHM-RESTORING-01"
+  ],
+  "prerequisites": [
+    "フックの法則",
+    "運動方程式",
+    "単振動の周期",
+    "直線のグラフ"
+  ],
+  "assumptions": [
+    "水平回転台は外部駆動で一定角速度を保つ。",
+    "溝は半径方向に滑らかで十分長い。ばねは軽く、物体と溝の接触は保たれる。",
+    "空気抵抗は無視し、物体は中心を通過しない。"
+  ],
+  "problem": "<p>あるおばさんは、水平な円形の台に半径方向の溝を設け、台の中心 O に自然長 \\(L\\)、ばね定数 \\(k\\) のばねの一端を固定した。他端には溝に沿って動ける質量 \\(m\\) の小物体を取り付けた。台は上から見て反時計回りに一定の角速度 \\(\\Omega\\) で回る。中心から物体までの距離を \\(r\\)、溝に沿った外向きの速度を \\(v_r\\)、その速度の時間変化率を \\(a_r\\) とする。</p><p>地面から見た物体の加速度の半径方向成分（外向き正）は \\(a_r-r\\Omega^2\\) である。この関係を用いてよい。おばさんは回転の速さを変えるたびに、物体が台に対して静止する半径と、その付近での小さな振動の周期を測定した。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 360 255\" role=\"img\" aria-label=\"水平回転台の中心Oからばねが伸び、物体が半径方向の溝に入る。\"><circle cx=\"165\" cy=\"120\" r=\"100\" fill=\"#f2f5f7\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M165 110H264M165 130H264M170 120H176l4-6 8 12 8-12 8 12 8-12 8 12 8-6h5\" fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"/><rect x=\"233\" y=\"110\" width=\"20\" height=\"20\" rx=\"2\" fill=\"#8cb9d0\" stroke=\"#344658\"/><circle cx=\"165\" cy=\"120\" r=\"3\" fill=\"#344658\"/><path d=\"M165 134V153M243 134V153M165 148H243\" stroke=\"#344658\" fill=\"none\"/><path d=\"M76 92A94 94 0 0 0 112 198l-10-1m10 1-4-9\" stroke=\"#236b99\" stroke-width=\"2\" fill=\"none\"/><g fill=\"#263746\" font-size=\"14\"><text x=\"154\" y=\"103\">O</text><text x=\"197\" y=\"102\">k</text><text x=\"240\" y=\"101\">m</text><text x=\"202\" y=\"168\">r</text><text x=\"54\" y=\"141\">Ω</text><text x=\"267\" y=\"105\">溝</text><text x=\"165\" y=\"245\" text-anchor=\"middle\">上から見た図</text></g></svg>",
+    "caption": "図1　回転台、半径方向の溝、中心に固定したばね。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "半径方向の運動方程式を立て、物体が台に対して静止できる半径 \\(r_0\\) を求めよ。安定なつり合いが存在するための \\(\\Omega\\) の条件も求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "つり合いの位置からの変位を \\(x=r-r_0\\) として、運動が単振動となることを示し、周期 \\(T\\) を求めよ。回転台を速く回すと周期はどう変わるか、理由を述べよ。"
+    },
+    {
+      "id": 3,
+      "html": "横軸を \\(\\Omega^2\\)、縦軸を \\(4\\pi^2/T^2\\) とするグラフを描け。傾き、切片、周期が定義できる範囲を示せ。このグラフと、ある角速度でのつり合い半径の測定値から \\(k/m\\) と \\(L\\) をどのように求めるか説明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "測定を整理したところ、\\(\\Omega=0\\) のとき \\(4\\pi^2/T^2=40\\,\\mathrm{s^{-2}}\\)、\\(\\Omega=4.0\\,\\mathrm{rad/s}\\) のとき \\(r_0=0.50\\,\\mathrm m\\) であった。物体の質量が \\(0.50\\,\\mathrm{kg}\\) のとき、\\(k,L\\)、後者の周期 \\(T\\)、安定つり合いが失われる角速度の境界値を求めよ。有効数字2桁で答えよ。必要なら \\(\\pi=3.14,\\sqrt6=2.45,\\sqrt{10}=3.16\\) を用いてよい。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<figure><svg viewBox=\"0 0 360 186\" role=\"img\" aria-label=\"水平面内のばねの力と溝の反力、鉛直方向の重力と垂直抗力。\"><g fill=\"#eaf0f4\" stroke=\"#344658\" stroke-width=\"2\"><rect x=\"78\" y=\"74\" width=\"30\" height=\"30\"/><rect x=\"258\" y=\"74\" width=\"30\" height=\"30\"/></g><g stroke=\"#344658\" stroke-width=\"2\" fill=\"none\"><path d=\"M93 89H24l8-5m-8 5 8 5M93 89V28l-5 8m5-8 5 8\"/><path d=\"M93 104V151l-5-8m5 8 5-8\" stroke-dasharray=\"4 3\"/><path d=\"M273 89V27l-5 8m5-8 5 8M273 89V151l-5-8m5 8 5-8\"/></g><g font-size=\"12\" fill=\"#263746\"><text x=\"14\" y=\"74\">k(r−L)</text><text x=\"104\" y=\"29\">溝の反力</text><text x=\"104\" y=\"146\">逆向きの場合</text><text x=\"115\" y=\"88\">外向き正 →</text><text x=\"288\" y=\"29\">N</text><text x=\"288\" y=\"151\">mg</text><text x=\"93\" y=\"177\" text-anchor=\"middle\">水平面内（r&gt;L）</text><text x=\"273\" y=\"177\" text-anchor=\"middle\">鉛直方向</text></g></svg><figcaption>図2　溝の反力は接線方向、ばねの力は半径方向です。鉛直方向の力はつり合います。</figcaption></figure><p>溝は滑らかなので、半径方向に働く力はばねの力だけです。外向きを正とすると、地面から見た加速度を用いて</p>\\[m(a_r-r\\Omega^2)=-k(r-L).\\]<p>溝に沿う加速度について整理します。</p>\\[ma_r=-(k-m\\Omega^2)r+kL.\\]<p>台に対して静止するときは \\(a_r=0\\) です。</p>\\[\\boxed{r_0=\\frac{kL}{k-m\\Omega^2}}.\\]<p>分母が正でなければ、正の有限なつり合い半径は存在しません。正であれば、つり合いより外側で内向き、内側で外向きの加速度となります。よって安定条件は</p>\\[\\boxed{0\\leq\\Omega\\lt\\sqrt{k/m}}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>\\(r=r_0+x\\) を問(1)の式に代入します。つり合いの式 \\((k-m\\Omega^2)r_0=kL\\) により定数項が相殺され、</p>\\[ma_r=-(k-m\\Omega^2)x.\\]<p>加速度が変位に比例し、変位と反対向きなので単振動です。通常のばね振動のばね定数を \\(k-m\\Omega^2\\) に置き換えると</p>\\[\\boxed{T=2\\pi\\sqrt{\\frac{m}{k-m\\Omega^2}}}.\\]<p>回転が速くなると復元係数が小さくなるため、同じ変位でも戻す加速度が小さくなり、周期は長くなります。溝の接線方向の反力と台の駆動が仕事をするので、地面から見た物体とばねだけの力学的エネルギー保存は仮定できません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>周期の式を二乗し、逆数を取ります。</p>\\[\\boxed{\\frac{4\\pi^2}{T^2}=\\frac{k}{m}-\\Omega^2}.\\]<p>傾きは −1、切片は \\(k/m\\) です。横軸の範囲は \\(0\\leq\\Omega^2\\lt k/m\\) です。右端に近づくと周期とつり合い半径は大きくなります。</p><figure><svg viewBox=\"0 0 350 220\" role=\"img\" aria-label=\"傾きマイナス1、切片k/mの直線。右端は含まない。\"><path d=\"M48 24V176H330\" stroke=\"#344658\" stroke-width=\"2\" fill=\"none\"/><path d=\"M48 40L308 176\" stroke=\"#236b99\" stroke-width=\"2.5\" fill=\"none\"/><circle cx=\"308\" cy=\"176\" r=\"4\" fill=\"white\" stroke=\"#236b99\" stroke-width=\"2\"/><g font-size=\"13\" fill=\"#263746\"><text x=\"5\" y=\"15\">4π²/T² (s⁻²)</text><text x=\"42\" y=\"44\" text-anchor=\"end\">k/m</text><text x=\"44\" y=\"194\" text-anchor=\"end\">0</text><text x=\"308\" y=\"194\" text-anchor=\"middle\">k/m</text><text x=\"330\" y=\"214\" text-anchor=\"end\">Ω² (s⁻²)</text><text x=\"166\" y=\"80\">傾き −1</text></g></svg><figcaption>図3　右端は有限な安定つり合いが存在する範囲に含まれません。</figcaption></figure><p>切片を \\(b=k/m\\) とおき、問(1)のつり合い式を質量で割ると</p>\\[(b-\\Omega^2)r_0=bL.\\]<p>したがって一つのつり合い半径の測定値と切片から</p>\\[\\boxed{L=r_0\\left(1-\\frac{\\Omega^2}{b}\\right)}\\]<p>と求められます。周期だけでは \\(k\\) と \\(m\\) を個別には決定できません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>切片は \\(b=40\\,\\mathrm{s^{-2}}\\) なので</p>\\[k=mb=0.50\\times40=\\boxed{20\\,\\mathrm{N/m}}.\\]\\[L=0.50\\left(1-\\frac{16}{40}\\right)=\\boxed{0.30\\,\\mathrm m}.\\]<p>後者の角速度において \\(b-\\Omega^2=24\\,\\mathrm{s^{-2}}\\) です。</p>\\[T=\\frac{\\pi}{\\sqrt6}\\simeq\\boxed{1.3\\,\\mathrm s}.\\]<p>安定つり合いが失われる境界は</p>\\[\\sqrt b=2\\sqrt{10}\\simeq\\boxed{6.3\\,\\mathrm{rad/s}}.\\]<p>検算として \\(k(r_0-L)=4.0\\,\\mathrm N\\) と \\(m\\Omega^2r_0=4.0\\,\\mathrm N\\) は一致します。</p>"
+    }
+  ],
+  "numericalResult": "\\(k=20\\,\\mathrm{N/m},\\ L=0.30\\,\\mathrm m,\\ T\\simeq1.3\\,\\mathrm s,\\ \\Omega_{\\rm c}\\simeq6.3\\,\\mathrm{rad/s}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      2,
+      3
+    ]
+  },
+  "animation": {
+    "kind": "rotating-spring",
+    "afterQuestion": 4,
+    "params": {
+      "mass": 0.5,
+      "k": 20,
+      "L": 0.3,
+      "A": 0.05,
+      "omegas": [
+        0,
+        4
+      ],
+      "duration": 2
+    },
+    "caption": "図4　二つの独立した試行を同じ物理時刻で比較。初期位置は各つり合い半径より0.05 m外側。",
+    "learningGoal": "回転が速い試行ではつり合い半径が大きく、振動周期が長いことを確認する。"
+  },
+  "lecture": {
+    "title": "回転する座標と駆動の仕事",
+    "html": "<p>地面に固定した直交座標で位置を \\((r\\cos\\Omega t,r\\sin\\Omega t)\\) と表します。微分すると速度は半径方向に \\(\\dot r\\)、接線方向に \\(r\\Omega\\) の成分を持ちます。さらに微分し各方向へ射影すると</p>\\[\\begin{aligned}a_{\\rm radial}&=\\ddot r-r\\Omega^2,\\\\a_{\\rm tangent}&=2\\Omega\\dot r.\\end{aligned}\\]<p>接線方向の加速度には、半径方向速度ベクトルが回転することと、接線方向速度の大きさが変わることの二つが寄与します。溝が物体に及ぼす接線方向の力は \\(2m\\Omega\\dot r\\)。その仕事率は接線速度との積なので</p>\\[P=2m\\Omega^2r\\dot r=\\frac{d}{dt}(m\\Omega^2r^2).\\]<p>半径方向の運動方程式に \\(\\dot r\\) を掛けて積分すると、一定角速度のもとで</p>\\[\\frac12m\\dot r^2+\\frac12k(r-L)^2-\\frac12m\\Omega^2r^2=\\text{一定}\\]<p>となります。これは地面から見た通常の力学的エネルギーそのものではありません。二次式の曲率 \\(k-m\\Omega^2\\) が正なら極小点があり、負ならありません。実際の台では境界に近づく前に溝やばねの長さの制限に達します。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは、ばねを取り替えずに振動の周期を調整できるか調べていたようです。回転機械の振動や安定性を考えるときは、回転に伴う加速度とガイドの拘束も考慮する必要があります。実際の機構では溝やばねに長さの制限があり、境界付近でこの理想モデルをそのまま適用することはできません。</p><p>周期を変える方法は分かりました。何の周期に合わせるのかは不明です。</p>"
+  },
+  "sources": [
+    {
+      "title": "芝浦工業大学 2024年度2月21日 物理 第1問",
+      "url": "https://www.shibaura-it.ac.jp/examinee/undergraduate/past_issue/2024.html",
+      "scope": "利用者提供PDF p.2–4を2026-12-30に確認。回転台の溝と中心ばねの機構に着想。公式入口は出典識別用。本文・図・数値・特徴的誘導は使用しない。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 4.4 Uniform and Nonuniform Circular Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion",
+      "scope": "2026-12-30 検索結果で角速度・半径方向加速度の一般法則を確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 15.1 Simple Harmonic Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion",
+      "scope": "2026-12-30 検索結果で復元力・単振動の周期を確認。"
+    }
+  ],
+  "rightsReview": "回転台・半径方向ガイド・中心ばねの機構を保持した独立作問。原典の摩擦・保持解除の操作や創作的表現・図・数値・設問順は使わない。利用許諾未確認。",
+  "verification": "自己試解、数値検算、固有テストによる直交座標の独立差分照合。人間による試解・実機目視は未実施。CI結果はPRで確認。"
+}
