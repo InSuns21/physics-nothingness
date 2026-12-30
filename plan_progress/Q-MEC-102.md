@@ -1,6 +1,8 @@
 # Q-MEC-102 — 壁に立てかけた棒の上でおもりをずらすおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-mec102-20261230T171002JST
+着手: 2026-12-30T17:10:02+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-102.json, docs/audits/Q-MEC-102.md, tests/q-mec-102.test.mjs（必要な固有検査）
