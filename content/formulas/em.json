@@ -107,7 +107,8 @@
       "EM-003",
       "ATM-006",
       "EM-014",
-      "EM-022"
+      "EM-022",
+      "EM-023"
     ],
     "cards": [
       {
@@ -225,7 +226,8 @@
     "misuse": "斜めに移動したときは電場方向の距離を用います。",
     "relatedProblemIds": [
       "EM-003",
-      "EM-021"
+      "EM-021",
+      "EM-023"
     ],
     "cards": [
       {
@@ -606,7 +608,8 @@
     "example": "\\(n=5.0\\times10^{28}\\,\\mathrm{m^{-3}}\\)、\\(e=1.6\\times10^{-19}\\,\\mathrm C\\)、\\(S=1.0\\times10^{-6}\\,\\mathrm{m^2}\\)、\\(v=2.0\\times10^{-4}\\,\\mathrm{m/s}\\) なら\n\\[\\begin{aligned}I&=5.0\\times10^{28}\\cdot1.6\\times10^{-19}\\\\ &\\quad{}\\cdot1.0\\times10^{-6}\\cdot2.0\\times10^{-4}\\\\ &=1.6\\,\\mathrm A\\end{aligned}\\]",
     "misuse": "電子の移動方向と電流の向きは逆です。",
     "relatedProblemIds": [
-      "EM-002"
+      "EM-002",
+      "EM-023"
     ],
     "cards": [
       {
@@ -1211,7 +1214,8 @@
     "relatedProblemIds": [
       "ATM-005",
       "EM-018",
-      "EM-028"
+      "EM-028",
+      "EM-023"
     ],
     "cards": [
       {
