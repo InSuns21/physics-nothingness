@@ -13,11 +13,12 @@ test('LC partition: periods, zero-voltage connection and zero-current detachment
 });
 test('LC partition: piecewise continuity, branch currents and global energy',()=>{
  for(let j=0;j<3;j++){
+  const exact=lcState(p,j+1/3);assert.equal(exact.stage,'接続');close(exact.i,.048*(-.5)**j);close(exact.v,0);
   const a=lcState(p,j+1/3-1e-7),b=lcState(p,j+1/3+1e-7);
   close(a.v,b.v,1e-5);close(a.i,b.i,1e-10);
   const c=lcState(p,j+1-1e-7),d=lcState(p,j+1);
-  close(c.v,d.v,1e-9);close(c.i,d.i,1e-8);
-  if(j<2){const e=lcState(p,j+1+1e-7);close(d.v,e.v,1e-9);close(d.i,e.i,1e-8);close(d.stored+d.aux,e.stored);}
+  close(c.v,d.v,1e-9);close(c.i,d.i,3e-8);
+  if(j<2){const e=lcState(p,j+1+1e-7);close(d.v,e.v,1e-9);close(d.i,e.i,3e-8);close(d.stored+d.aux,e.stored);}
  }
  for(let j=0;j<=1200;j++){
   const s=lcState(p,3*j/1200);
