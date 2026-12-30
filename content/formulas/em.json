@@ -669,6 +669,7 @@
       "EM-013",
       "EM-016",
       "EM-019",
+      "EM-020",
       "MIX-001"
     ],
     "cards": [
@@ -853,6 +854,7 @@
       "EM-008",
       "EM-012",
       "EM-016",
+      "EM-020",
       "MIX-001"
     ],
     "cards": [
@@ -1573,7 +1575,8 @@
     "misuse": "最大値を2で割るのではありません。",
     "relatedProblemIds": [
       "EM-007",
-      "EM-012"
+      "EM-012",
+      "EM-020"
     ],
     "cards": [
       {
@@ -1783,7 +1786,8 @@
     "example": "\\(V_{\\mathrm e}=100\\,\\mathrm V\\)、\\(I_{\\mathrm e}=2.0\\,\\mathrm A\\)、\\(\\phi=60^\\circ\\) なら\n\\[\\overline P=100\\cdot2.0\\cdot0.50=100\\,\\mathrm W\\]",
     "misuse": "電圧実効値と電流実効値の積が常に消費電力とは限りません。",
     "relatedProblemIds": [
-      "EM-007"
+      "EM-007",
+      "EM-020"
     ],
     "cards": [
       {
@@ -1826,7 +1830,9 @@
     "derivation": "ファラデーの法則から誘導起電力は巻数に比例します。損失がないので一次と二次の電力が等しく、電流比は電圧比の逆になります。",
     "example": "\\(N_1=500\\)、\\(N_2=100\\)、\\(V_1=100\\,\\mathrm V\\)、\\(I_2=2.0\\,\\mathrm A\\) なら\n\\[V_2=100\\frac{100}{500}=20\\,\\mathrm V\\]\n\\[I_1=2.0\\frac{100}{500}=0.40\\,\\mathrm A\\]",
     "misuse": "直流の一定電圧をそのまま変換することはできません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-020"
+    ],
     "cards": [
       {
         "type": "equation",

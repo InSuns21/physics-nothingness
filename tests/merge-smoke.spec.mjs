@@ -187,6 +187,8 @@ const dielectricTarget=problems.find(p=>p.id==='EM-015');
 if(scope?.problems?.includes('EM-015')&&dielectricTarget&&!problemTargets.includes(dielectricTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(dielectricTarget);}
 const hotAirTarget=problems.find(p=>p.id==='THM-013');
 if(scope?.problems?.includes('THM-013')&&hotAirTarget&&!problemTargets.includes(hotAirTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(hotAirTarget);}
+const transmissionTarget=problems.find(p=>p.id==='EM-020');
+if(scope?.problems?.includes('EM-020')&&transmissionTarget&&!problemTargets.includes(transmissionTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(transmissionTarget);}
 const calorimetryTarget=problems.find(p=>p.id==='MIX-001');
 if(scope?.problems?.includes('MIX-001')&&calorimetryTarget&&!problemTargets.includes(calorimetryTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(calorimetryTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
@@ -1160,6 +1162,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await slider.fill('0.15');await expect(out).toContainText('明るさ / 最大値 = 0.000');await slider.fill('0.3');await expect(out).toContainText('明るさ / 最大値 = 1.000');
         await player.locator('[data-reset]').click();await plate.setChecked(true);await expect(out).toContainText('位相の周期数 = 25.00');await color.selectOption('B');await expect(out).toContainText('位相の周期数 = 30.00');
         await player.screenshot({path:info.outputPath('mirror-'+width+'.png')});await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+        await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});
+      }
+    }
+    if(p.id==='EM-020'){
+      const player=page.locator('[data-animation-kind="transformer-transmission"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),mode=player.locator('[data-transmission-mode]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await mode.selectOption('voltage');await player.locator('[data-reset]').click();await expect(out).toContainText('負荷電力 27.00 W');
+        await slider.fill('1');await expect(out).toContainText('負荷電力 40.90 W');
+        await mode.selectOption('load');await expect(out).toContainText('線路損失 4.00 W');await expect(out).toContainText('負荷電力 48.00 W');
+        await slider.fill('2');await expect(out).toContainText('効率 96.4%');await player.screenshot({path:info.outputPath('transmission-'+width+'.png')});
+        await player.locator('[data-reset]').click();await expect(out).toContainText('線路損失 16.00 W');await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
         await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).not.toBeVisible();await page.emulateMedia({media:'screen'});
       }
     }

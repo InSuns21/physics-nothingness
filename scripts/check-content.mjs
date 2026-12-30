@@ -1,3 +1,4 @@
+import {transmissionParams} from '../src/physics/transformer-transmission.mjs';
 import {mutualParams} from '../src/physics/mutual-induction.mjs';
 import {comptonState} from '../src/physics/compton-scattering.mjs';
 import {oilParams} from '../src/physics/oil-drop.mjs';
@@ -112,3 +113,5 @@ for(const p of problems)if(p.animation.kind==='defocus-circle')defocusParams(p.a
 
 for(const p of problems)if(p.animation.kind==='compton-scattering')comptonState(p.animation.params,90,0);
 for(const p of problems)if(p.animation.kind==='oil-drop')oilParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='transformer-transmission')transmissionParams(p.animation.params);
