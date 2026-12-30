@@ -543,7 +543,9 @@
     "derivation": "半減期の定義から \\(N/N_0=2^{-t/T}\\) です。指数法則により \\(\\lambda=\\ln2/T\\)。残存数の減少率の大きさが放射能です。",
     "example": "半減期10 s、初期8000個の仮想核種について30 s後は、\n\\[N=8000\\times2^{-3}=1000\\]\n\\[A=\\frac{\\ln2}{10}\\times1000\\simeq69.3\\,\\mathrm{Bq}\\]",
     "misuse": "半減期ごとに同じ個数を引かない。放射能と被ばく線量は別の量です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-010"
+    ],
     "cards": [
       {
         "type": "equation",

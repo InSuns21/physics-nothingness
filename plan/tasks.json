@@ -2084,7 +2084,7 @@
     "id": "Q-WAV-004",
     "kind": "problem",
     "title": "管の中の粉を等間隔に集めるおじさん",
-    "asset": "問題 WAV-004（具体パスはclaim時に確定）",
+    "asset": "content/problems/wav/WAV-004.json、src/physics/kundt-tube.mjs、docs/audits/Q-WAV-004.md",
     "dependencies": [
       "FORM-WAV"
     ],

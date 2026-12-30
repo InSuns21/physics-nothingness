@@ -127,6 +127,8 @@ const bankedTarget=problems.find(p=>p.id==='MEC-008');
 if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
 const comparisonTarget=problems.find(p=>p.id==='THM-007');
 if(scope?.problems?.includes('THM-007')&&comparisonTarget&&!problemTargets.includes(comparisonTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(comparisonTarget);}
+const mixedDecayTarget=problems.find(p=>p.id==='ATM-010');
+if(scope?.problems?.includes('ATM-010')&&mixedDecayTarget&&!problemTargets.includes(mixedDecayTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mixedDecayTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -223,6 +225,19 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-comparison-ten]').click();await player.screenshot({path:info.outputPath('thm007-'+width+'.png')});
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='ATM-010'){
+      const player=page.locator('[data-animation-kind="mixed-decay"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('合計 = 420.0');
+        await slider.fill('20');await expect(out).toContainText('合計 = 180.0');
+        await slider.fill('60');await expect(out).toContainText('X = 2.5');await expect(out).toContainText('合計 = 52.5');
+        await expect(player.locator('[data-decay-graph] svg')).toBeVisible();
+      }
+      await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);
+      await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await player.locator('[data-reset]').click();await page.emulateMedia({media:'print'});await expect(play).toBeHidden();await expect(player.locator('[data-decay-graph] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='ATM-008'){
       const player=page.locator('[data-animation-kind="bragg-reflection"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
