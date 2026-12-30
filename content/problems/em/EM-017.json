@@ -63,7 +63,7 @@
     },
     {
       "id": 4,
-      "html": "<p>問2の結果へ数値を代入します。同方向と逆方向の零点はそれぞれ</p>\\[\\begin{aligned}x_{\\rm 同}&=\\frac{9.0\\times0.120}{9.0+3.0}=\\boxed{0.090\\,\\mathrm m},\\\\x_{\\rm 逆}&=\\frac{9.0\\times0.120}{9.0-3.0}=\\boxed{0.180\\,\\mathrm m}.\\end{aligned}\\]<p>中点 \\(x=d/2\\) では各導線からの距離が \\(d/2\\) です。同方向なら A による上向き磁場から B による下向き磁場を引き、逆方向なら両方とも上向きなので加えます。</p>\\[\\begin{aligned}B_{\\rm 同}&=\\frac{\\mu_0}{2\\pi}\\frac{2(I_A-I_B)}d,\\\\B_{\\rm 逆}&=\\frac{\\mu_0}{2\\pi}\\frac{2(I_A+I_B)}d.\\end{aligned}\\]<p>数値代入すると</p>\\[\\begin{aligned}B_{\\rm 同}&=2.00\\times10^{-7}\\frac{2(9.0-3.0)}{0.120}=\\boxed{2.0\\times10^{-5}\\,\\mathrm T},\\\\B_{\\rm 逆}&=2.00\\times10^{-7}\\frac{2(9.0+3.0)}{0.120}=\\boxed{4.0\\times10^{-5}\\,\\mathrm T}.\\end{aligned}\\]<p>いずれも上向きです。試験導線は磁場に垂直で電流は手前向きなので、フレミングの左手の法則から力は左向きです。大きさは \\(F=ilB\\) より</p>\\[\\begin{aligned}F_{\\rm 同}&=0.50\\times0.200\\times2.0\\times10^{-5}=\\boxed{2.0\\times10^{-6}\\,\\mathrm N},\\\\F_{\\rm 逆}&=0.50\\times0.200\\times4.0\\times10^{-5}=\\boxed{4.0\\times10^{-6}\\,\\mathrm N}.\\end{aligned}\\]<p>試験導線は固定されているので、磁気力に対して固定具が逆向きの力を加えれば静止できます。磁場がゼロになることは磁気力がゼロになる条件であって、固定された物体の全ての力の和がゼロになるために必要とは限りません。</p>"
+      "html": "<p>問2の結果へ数値を代入します。同方向と逆方向の零点はそれぞれ</p>\\[\\begin{aligned}x_{\\rm 同}&=\\frac{9.0\\times0.120}{9.0+3.0}=\\boxed{0.090\\,\\mathrm m},\\\\x_{\\rm 逆}&=\\frac{9.0\\times0.120}{9.0-3.0}=\\boxed{0.180\\,\\mathrm m}.\\end{aligned}\\]<p>中点 \\(x=d/2\\) では各導線からの距離が \\(d/2\\) です。同方向なら A による上向き磁場から B による下向き磁場を引き、逆方向なら両方とも上向きなので加えます。</p>\\[\\begin{aligned}B_{\\rm 同}&=\\frac{\\mu_0}{2\\pi}\\frac{2(I_A-I_B)}d,\\\\B_{\\rm 逆}&=\\frac{\\mu_0}{2\\pi}\\frac{2(I_A+I_B)}d.\\end{aligned}\\]<p>数値代入すると</p>\\[\\begin{aligned}B_{\\rm 同}&=2.00\\times10^{-7}\\frac{2(9.0-3.0)}{0.120}=\\boxed{2.0\\times10^{-5}\\,\\mathrm T},\\\\B_{\\rm 逆}&=2.00\\times10^{-7}\\frac{2(9.0+3.0)}{0.120}=\\boxed{4.0\\times10^{-5}\\,\\mathrm T}.\\end{aligned}\\]<p>いずれも上向きです。試験導線は磁場に垂直で電流は手前向きなので、フレミングの左手の法則から力は左向きです。大きさは \\(F=ilB\\) より</p>\\[\\begin{aligned}F_{\\rm 同}&=0.50\\times0.200\\times2.0\\times10^{-5}=\\boxed{2.0\\times10^{-6}\\,\\mathrm N},\\\\F_{\\rm 逆}&=0.50\\times0.200\\times4.0\\times10^{-5}=\\boxed{4.0\\times10^{-6}\\,\\mathrm N}.\\end{aligned}\\]<figure><svg viewBox=\"0 0 400 140\" role=\"img\" aria-label=\"試験導線に左向き磁気力と右向き固定具の力、上向き磁場が働く断面図。\"><circle cx=\"200\" cy=\"77\" r=\"10\" fill=\"#dcebf7\" stroke=\"#435462\"/><circle cx=\"200\" cy=\"77\" r=\"3\" fill=\"#195f99\"/><g fill=\"none\" stroke-width=\"2.5\"><path d=\"M188 77H80m8-5-8 5 8 5\" stroke=\"#a05a1b\"/><path d=\"M212 77H320m-8-5 8 5-8 5\" stroke=\"#435462\"/><path d=\"M200 58V22m-5 8 5-8 5 8\" stroke=\"#195f99\"/></g><g font-size=\"14\" fill=\"#263746\"><text x=\"134\" y=\"65\" text-anchor=\"middle\">磁気力</text><text x=\"266\" y=\"65\" text-anchor=\"middle\">固定具の力</text><text x=\"213\" y=\"30\">磁場</text><text x=\"200\" y=\"110\" text-anchor=\"middle\">試験導線（電流は手前向き）</text></g></svg><figcaption>水平面内の力と磁場の向き。磁場の矢印は力ではない。</figcaption></figure><p>試験導線は固定されているので、磁気力に対して固定具が逆向きの力を加えれば静止できます。磁場がゼロになることは磁気力がゼロになる条件であって、固定された物体の全ての力の和がゼロになるために必要とは限りません。</p>"
     }
   ],
   "numericalResult": "同方向：\\(x=0.090\\,\\mathrm m,\\ B_y=20\\,\\mathrm{\\mu T},\\ F=2.0\\times10^{-6}\\,\\mathrm N\\)（左）。逆方向：\\(x=0.180\\,\\mathrm m,\\ B_y=40\\,\\mathrm{\\mu T},\\ F=4.0\\times10^{-6}\\,\\mathrm N\\)（左）。",
@@ -122,6 +122,11 @@
       "title": "OpenStax University Physics Volume 2, 11.4 Magnetic Force on a Current-Carrying Conductor",
       "url": "https://openstax.org/books/university-physics-volume-2/pages/11-4-magnetic-force-on-a-current-carrying-conductor",
       "scope": "電流が磁場から受ける力と方向。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 12.5 Ampère’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/12-5-amperes-law",
+      "scope": "アンペールの法則の円周積分と直線導線への適用、有限半径の注意。本文確認。"
     }
   ],
   "rightsReview": "標準的な物理法則・用途のみ参照し、導線の配置、電流比、設問、図、数値、解答を独自に作成。原典の文章・図を転載しない。",
