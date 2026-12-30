@@ -1,6 +1,8 @@
 # Q-MIX-002 — ばねにつないだ受信器で音の周期を数えるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-133302-mix002
+着手: 2026-12-30T13:35:46+09:00
 
 依存: FORM-MEC、FORM-WAV
 成果物: content/problems/mix/MIX-002.json、docs/audits/Q-MIX-002.md、解析・表示・テスト
