@@ -99,6 +99,7 @@ import {attachBraggPlayer} from './bragg-reflection-player.mjs';
 import {attachPipePlayer as attachClosedPipePlayer} from './closed-pipe-modes-player.mjs';
 import {attachModePlayer} from './string-modes-player.mjs';
 import {attachRatioPlayer} from './electron-em-ratio-player.mjs';
+import {attachHelixPlayer} from './helical-particle-player.mjs';
 import {attachCascadePlayer} from './hydrogen-cascade-player.mjs';
 import {attachRodPlayer} from './em-008-player.mjs';
 import {attachTurntablePlayer} from './turntable-player.mjs';
@@ -133,6 +134,7 @@ for(const root of qa(document,'[data-animation-kind="bragg-reflection"]'))player
 for(const root of qa(document,'[data-animation-kind="closed-pipe-modes"]'))players.push(attachClosedPipePlayer(root));
 for(const root of qa(document,'[data-animation-kind="string-modes"]'))players.push(attachModePlayer(root));
 for(const root of qa(document,'[data-animation-kind="electron-em-ratio"]'))players.push(attachRatioPlayer(root));
+for(const root of qa(document,'[data-animation-kind="helical-particle"]'))players.push(attachHelixPlayer(root));
 for(const root of qa(document,'[data-animation-kind="hydrogen-cascade"]'))players.push(attachCascadePlayer(root));
 for(const root of qa(document,'[data-animation-kind="two-rod-induction"]'))players.push(attachRodPlayer(root));
 for(const root of qa(document,'[data-animation-kind="gravity-gradient"]'))players.push(attachGradientPlayer(root));
