@@ -139,6 +139,8 @@ const photonArrivalTarget=problems.find(p=>p.id==='ATM-012');
 if(scope?.problems?.includes('ATM-012')&&photonArrivalTarget&&!problemTargets.includes(photonArrivalTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(photonArrivalTarget);}
 const dualTarget=problems.find(p=>p.id==='WAV-005');
 if(scope?.problems?.includes('WAV-005')&&dualTarget&&!problemTargets.includes(dualTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(dualTarget);}
+const ratioTarget=problems.find(p=>p.id==='ATM-005');
+if(scope?.problems?.includes('ATM-005')&&ratioTarget&&!problemTargets.includes(ratioTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(ratioTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -325,6 +327,16 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await expect(out).toContainText('15.0 Hz');await expect(player.locator('[data-mode-ring]')).toBeVisible();
         await slider.fill('0.25');await expect(out).toContainText('y/a = 0.000');
         await player.locator('[data-string-boundary]').selectOption('fixed');await expect(out).toContainText('20.0 Hz');await expect(player.locator('[data-mode-ring]')).toHaveCount(0);
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='ATM-005'){
+      const player=page.locator('[data-animation-kind="electron-em-ratio"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-ratio-trial]').selectOption('0');await player.locator('[data-reset]').click();await expect(out).toContainText('35.20 V');
+        await slider.fill('0.5');await expect(out).toContainText('2.000 cm');
+        await player.locator('[data-ratio-trial]').selectOption('1');await expect(out).toContainText('79.20 V');await expect(out).toContainText('3.000 cm');await expect(slider).toHaveValue('0');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
     }

@@ -1,0 +1,135 @@
+{
+  "id": "ATM-005",
+  "title": "電子の曲がり方を電場と磁場で比べるおじさん",
+  "category": "ATM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "荷電粒子",
+    "電場",
+    "磁場",
+    "円運動",
+    "数値計算",
+    "保存則"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "ATM-ACCEL-01",
+    "EM-FIELD-01",
+    "EM-LORENTZ-01",
+    "MEC-CIRCULAR-01"
+  ],
+  "prerequisites": [
+    "電気力とローレンツ力",
+    "等速円運動",
+    "仕事と運動エネルギー"
+  ],
+  "assumptions": [
+    "電子の電荷は−e（e>0）、質量m。重力、衝突、境界の漏れ電磁場を無視する。",
+    "各領域の電場・磁場は一様で、電子の速さは光速より十分小さい。入射速度は磁場に垂直。"
+  ],
+  "problem": "<p>あるおじさんは、静止していた電子を電位差 \\(U\\) で加速し、図1のように右向きに入射させる。第1領域では下向きの電場 \\(E\\) と紙面の奥向きの磁束密度 \\(B_1\\) を重ね、直進する電子だけを第2領域へ通す。</p><p>第2領域には紙面の奥向きの磁束密度 \\(B_2\\) だけがあり、電子は円弧を描く。その半径を \\(r\\) とする。記号 \\(E,B_1,B_2,U,r\\) はいずれも正の値である。</p>",
+  "diagram": {
+    "caption": "図1　直交電磁場での速度選別と、磁場だけの領域での曲率測定。長さは模式的。",
+    "svg": "<svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"左の速度選別領域では電場が下向き、磁場は紙面の奥向き。電子は右へ進み、右の磁場のみの領域では下へ曲がる。\"><rect x=\"25\" y=\"36\" width=\"145\" height=\"92\" fill=\"#edf4f8\" stroke=\"#52616b\"/><rect x=\"175\" y=\"36\" width=\"201\" height=\"175\" fill=\"#f2f5f7\" stroke=\"#52616b\"/><g font-size=\"13\" fill=\"#52616b\" text-anchor=\"middle\"><text x=\"50\" y=\"51\">×</text><text x=\"50\" y=\"112\">×</text><text x=\"80\" y=\"51\">×</text><text x=\"80\" y=\"112\">×</text><text x=\"140\" y=\"51\">×</text><text x=\"140\" y=\"112\">×</text><text x=\"190\" y=\"51\">×</text><text x=\"190\" y=\"112\">×</text><text x=\"190\" y=\"174\">×</text><text x=\"230\" y=\"51\">×</text><text x=\"230\" y=\"112\">×</text><text x=\"230\" y=\"174\">×</text><text x=\"270\" y=\"51\">×</text><text x=\"270\" y=\"112\">×</text><text x=\"270\" y=\"174\">×</text><text x=\"310\" y=\"51\">×</text><text x=\"310\" y=\"112\">×</text><text x=\"310\" y=\"174\">×</text><text x=\"350\" y=\"51\">×</text><text x=\"350\" y=\"112\">×</text><text x=\"350\" y=\"174\">×</text></g><path d=\"M114 48v63m-5-7 5 7 5-7\" stroke=\"#a15220\" stroke-width=\"2\" fill=\"none\"/><path d=\"M7 78H175m-7-5 7 5-7 5M175 78a50 50 0 0 1 0 100\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><circle cx=\"175\" cy=\"128\" r=\"3\" fill=\"#344652\"/><path d=\"M175 128h50\" stroke=\"#344652\" stroke-dasharray=\"4 3\"/><g font-size=\"13\" fill=\"#344652\"><text x=\"95\" y=\"25\" text-anchor=\"middle\">速度選別</text><text x=\"275\" y=\"25\" text-anchor=\"middle\">磁場のみ</text><text x=\"119\" y=\"69\">E</text><text x=\"72\" y=\"95\">B₁</text><text x=\"310\" y=\"99\">B₂</text><text x=\"197\" y=\"144\">r</text><text x=\"20\" y=\"147\">×：紙面の奥向き</text><text x=\"20\" y=\"165\">電子は右向きに入射</text></g></svg>"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "第1領域で電子に働く電気力・磁気力の向きを答え、電子が直進するときの速さ \\(v\\) を求めよ。入射速度がこの値より大きい場合、入射直後にどちらへ曲がるか。"
+    },
+    {
+      "id": 2,
+      "html": "第2領域での円軌道の中心が入射方向の上側か下側かを答えよ。電子の比電荷の大きさ \\(e/m\\) を \\(E,B_1,B_2,r\\) で表せ。"
+    },
+    {
+      "id": 3,
+      "html": "ここで \\(B_1=2.000\\times10^{-3}\\,\\mathrm T\\)、\\(B_2=1.000\\times10^{-3}\\,\\mathrm T\\) として2回測定した。1回目は \\(E=7.040\\times10^3\\,\\mathrm{V/m}\\)、\\(r=2.000\\times10^{-2}\\,\\mathrm m\\)、2回目は \\(E=1.056\\times10^4\\,\\mathrm{V/m}\\)、\\(r=3.000\\times10^{-2}\\,\\mathrm m\\) であった。それぞれの速さと比電荷を求め、結果を比較せよ。"
+    },
+    {
+      "id": 4,
+      "html": "静止から加速したときの電位差 \\(U\\) をエネルギー保存から求め、問3の2回の測定に対応する \\(U\\) を計算せよ。電位差の比が半径の比とどう関係するかも説明せよ。"
+    },
+    {
+      "id": 5,
+      "html": "第2領域だけの磁場を2倍にしたとき、同じ速さで入射する電子の軌道半径と運動エネルギーはどうなるか。理由を説明せよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>電子は負電荷なので、下向きの電場から上向きに大きさ \\(eE\\) の力を受けます。正電荷なら右向き速度と奥向き磁場から上向きの磁気力を受けますが、電子では逆向き、すなわち下向きに大きさ \\(evB_1\\) の力を受けます。</p><figure><svg viewBox=\"0 0 320 145\" role=\"img\" aria-label=\"右向きに進む電子に上向き電気力、下向き磁気力。\"><circle cx=\"160\" cy=\"70\" r=\"6\" fill=\"#195f99\"/><path d=\"M160 62V18m-5 7 5-7 5 7\" stroke=\"#a15220\" stroke-width=\"2\" fill=\"none\"/><path d=\"M160 78v46m-5-7 5 7 5-7\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M170 70h88m-7-5 7 5-7 5\" stroke=\"#52616b\" stroke-width=\"2\" fill=\"none\"/><g fill=\"#344652\" font-size=\"14\"><text x=\"149\" y=\"20\" text-anchor=\"end\">電気力 eE</text><text x=\"149\" y=\"127\" text-anchor=\"end\">磁気力 evB₁</text><text x=\"218\" y=\"60\">v</text><text x=\"160\" y=\"88\">−e</text></g></svg><figcaption>図2　直進条件の力の向き。電子は負電荷であるため電場と電気力の向きは逆です。</figcaption></figure><p>直進するとき、横向きの合力がゼロです。</p>\\[eE=evB_1,\\qquad \\boxed{v=E/B_1}.\\]<p>入射速度がこの値より大きいと入射直後には磁気力が勝ち、下向きに曲がります。この説明は入射直後の向きであり、ずれた電子の全軌道が円になるとは限りません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>第2領域では下向きの磁気力のみが働きます。磁気力は速度に垂直で仕事をしないため、速さは一定です。円軌道の中心は入射方向の下側です。向心力として</p>\\[evB_2=\\frac{mv^2}{r}.\\]<p>問1の速さを代入し、</p>\\[\\boxed{\\frac em=\\frac{v}{B_2r}=\\frac{E}{B_1B_2r}}.\\]<p>求めているのは比電荷の大きさであり、符号付きの電荷質量比は \\(-e/m\\) です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>1回目は</p>\\[v_1=\\frac{7.040\\times10^3}{2.000\\times10^{-3}}=3.520\\times10^6\\,\\mathrm{m/s},\\]\\[\\frac em=\\frac{3.520\\times10^6}{1.000\\times10^{-3}\\times2.000\\times10^{-2}}=\\boxed{1.760\\times10^{11}\\,\\mathrm{C/kg}}.\\]<p>2回目は</p>\\[v_2=\\frac{1.056\\times10^4}{2.000\\times10^{-3}}=5.280\\times10^6\\,\\mathrm{m/s},\\]\\[\\frac em=\\frac{5.280\\times10^6}{1.000\\times10^{-3}\\times3.000\\times10^{-2}}=\\boxed{1.760\\times10^{11}\\,\\mathrm{C/kg}}.\\]<p>速さは1.5倍、半径も1.5倍なので、同じ磁場 \\(B_2\\) では比電荷が一致します。単位も \\(v/(B_2r)=\\mathrm{C/kg}\\) です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>静止していた電子が電位差 \\(U\\) による仕事 \\(eU\\) を受けるので</p>\\[eU=\\frac12mv^2,\\qquad U=\\frac{v^2}{2(e/m)}.\\]<p>1回目は \\(U_1=(3.520\\times10^6)^2/(2\\times1.760\\times10^{11})=\\boxed{35.20\\,\\mathrm V}\\)、2回目は同様に \\(\\boxed{U_2=79.20\\,\\mathrm V}\\) です。</p><p>円運動からも \\(U=(e/m)B_2^2r^2/2\\) と書けます。同一電子・磁場なら \\(U\\) は \\(r^2\\) に比例し、比は \\(2.25=(3/2)^2\\) です。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(r=mv/(eB_2)\\) なので半径は半分になります。磁気力はいつも速度に垂直で仕事がゼロであり、運動エネルギー \\(mv^2/2\\) は変わりません。磁場を2倍にすると曲がり方が変わるだけで、電子を加速するための電位差を増やしたことにはなりません。</p>"
+    }
+  ],
+  "numericalResult": "\\(v_1=3.520\\times10^6,\\ v_2=5.280\\times10^6\\,\\mathrm{m/s}\\)、\\(e/m=1.760\\times10^{11}\\,\\mathrm{C/kg}\\)、\\(U_1=35.20,\\ U_2=79.20\\,\\mathrm V\\)。磁場2倍で半径1/2、運動エネルギー不変。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4
+    ],
+    "qualitative": [
+      1,
+      2,
+      5
+    ]
+  },
+  "animation": {
+    "kind": "electron-em-ratio",
+    "afterQuestion": 4,
+    "params": {
+      "B1": 0.002,
+      "B2": 0.001,
+      "ratio": 176000000000,
+      "fields": [
+        7040,
+        10560
+      ]
+    },
+    "caption": "図3　測定条件を切り替え、選別された電子の半円軌道をたどる。半径は同じ縮尺、時刻は各条件の半周時間で規格化して表示。",
+    "learningGoal": "速度と半径が比例し、比電荷が一定になることを確認する。磁場だけでは速さは変化しない。"
+  },
+  "lecture": {
+    "title": "ローレンツ力による速度ベクトルの回転",
+    "html": "<p>ここからは大学入門です。第2領域で右向きを \\(x\\)、上向きを \\(y\\)、紙面手前を \\(z\\) とします。電子の電荷は \\(-e\\)、磁場は \\(\\boldsymbol B=(0,0,-B_2)\\) なので</p>\\[m\\dot{\\boldsymbol v}=-e\\boldsymbol v\\times\\boldsymbol B,\\qquad \\dot v_x=\\omega v_y,\\quad \\dot v_y=-\\omega v_x,\\quad \\omega=eB_2/m.\\]<p>初期条件 \\(v_x(0)=v,\\ v_y(0)=0\\) の解は</p>\\[v_x=v\\cos\\omega t,\\quad v_y=-v\\sin\\omega t.\\]<p>位置の初期値を原点にして積分すると</p>\\[x=\\frac v\\omega\\sin\\omega t,\\quad y=\\frac v\\omega(\\cos\\omega t-1).\\]<p>したがって \\(x^2+(y+r)^2=r^2,\\ r=v/\\omega\\)。中心は下側、角速度は速さに依存せず、半周時間は \\(\\pi/\\omega\\) です。磁場は仕事をしないことは \\(d(v_x^2+v_y^2)/dt=0\\) からも確認できます。これらは非相対論的な一様磁場模型の結果です。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>電子の比電荷の測定は電子の性質を調べる歴史的な手法の一つです。直交電磁場による速度選別と磁場による軌道分離は質量分析にも応用されます。本問の装置は測定原理を分けて理解する理想化で、実際には電場・磁場の校正やビーム幅、境界場などが測定精度を左右します。おじさんは二度測って同じ値になることを確かめましたが、特に試料を分析する予定はありませんでした。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Vol.2 §11.3 Motion of a Charged Particle in a Magnetic Field",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field",
+      "scope": "2026-12-30確認。磁場中の円運動と仕事。"
+    },
+    {
+      "title": "OpenStax University Physics Vol.2 §11.7 Applications of Magnetic Forces and Fields",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-7-applications-of-magnetic-forces-and-fields",
+      "scope": "2026-12-30確認。速度選別・磁場分離の一般原理。"
+    }
+  ],
+  "rightsReview": "一般的物理法則のみ参照。装置の電子・二測定設定、設問、数値、図、操作モデルを独自制作。参考書の本文・図・演習を転載しない。",
+  "verification": "自己試解で符号付き力、向心力、エネルギー保存から独立に比電荷と電圧の関係を検算。二測定の一致、単位、非相対論近似を確認。独立した人間試解・目視確認は未実施。"
+}
