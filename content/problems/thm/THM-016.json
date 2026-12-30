@@ -1,0 +1,143 @@
+{
+  "id": "THM-016",
+  "title": "長さの違う棒をつないで温度差を測るおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "保存則",
+    "グラフ",
+    "数値計算",
+    "近似",
+    "誤差"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "THM-HEAT-01",
+    "THM-TEMP-01"
+  ],
+  "prerequisites": [
+    "熱量と単位時間あたりのエネルギー",
+    "一次関数の傾きと切片",
+    "連立一次方程式"
+  ],
+  "assumptions": [
+    "棒は同じ材質・同じ断面積 \\(A\\) で、各試行では同じ長さの棒2本を接合する。側面を断熱し、棒内に発熱源はない。両端で熱源・冷却端と完全に接する。",
+    "温度が時間変化しなくなった定常状態を測定する。熱伝導率 \\(\\kappa\\) と接合面の熱抵抗 \\(R_{\\mathrm c}\\) は各試行で共通で、温度による変化を無視できる。"
+  ],
+  "problem": "<p>おじさんは、長さの異なる何本もの金属棒を用意した。同じ長さの棒を2本選び、端面同士を押し当てて1本のように並べた。棒の全長を \\(L\\)、共通の断面積を \\(A\\) とする。図1のように左端を一定温度 \\(T_{\\mathrm h}\\)、右端をそれより低い一定温度 \\(T_{\\mathrm c}\\) に保ち、側面は断熱する。接合部以外の熱の出入りは両端だけである。棒内に発熱源はなく、熱源から棒へ移る単位時間あたりの熱量を \\(P\\) とする。</p><p>十分時間が経って、各位置の温度が時間変化しなくなった状態を考える。材質の熱伝導率を \\(\\kappa\\) とし、長さ \\(\\ell\\) の均一な棒の両端の温度差 \\(\\delta T\\) と熱流率 \\(P_{\\ell}\\) には</p>\\[P_{\\ell}=\\frac{\\kappa A\\delta T}{\\ell}\\]<p>が成り立つものとする。接合面のすぐ左、右の温度を \\(T_-\\)、\\(T_+\\) とする。接合面は薄いが熱を通しにくく、そこを通る熱流率を \\(P_{\\mathrm c}\\) とすると、</p>\\[T_--T_+=R_{\\mathrm c}P_{\\mathrm c}\\]<p>である。ここで \\(R_{\\mathrm c}\\) は接合面全体についての正の定数（単位 \\(\\mathrm{K/W}\\)）である。熱伝導率と接合面の状態はどの試行でも同じとし、全長だけを変える。</p>",
+  "diagram": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"両端を高温端と低温端に接触させた同断面の二本の棒。中央の接合面、側面断熱、全長L。\"><rect x=\"18\" y=\"42\" width=\"62\" height=\"76\" rx=\"3\" fill=\"#f4d6c6\" stroke=\"#344454\"/><rect x=\"280\" y=\"42\" width=\"62\" height=\"76\" rx=\"3\" fill=\"#d7e9f5\" stroke=\"#344454\"/><rect x=\"80\" y=\"63\" width=\"100\" height=\"34\" fill=\"#e2e9ed\" stroke=\"#344454\" stroke-width=\"1.6\"/><rect x=\"180\" y=\"63\" width=\"100\" height=\"34\" fill=\"#e2e9ed\" stroke=\"#344454\" stroke-width=\"1.6\"/><path d=\"M80 53H280V63H80ZM80 97H280V107H80Z\" fill=\"#c7d3dc\" stroke=\"#65798a\"/><path d=\"M180 63V97\" stroke=\"#a64b21\" stroke-width=\"2.5\"/><path d=\"M180 63V29H213M80 108V139M280 108V139M80 132H280M80 132l6-4m-6 4 6 4m194-4-6-4m6 4-6 4\" stroke=\"#344454\" fill=\"none\"/><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"49\" y=\"71\" text-anchor=\"middle\">高温端</text><text x=\"49\" y=\"91\" text-anchor=\"middle\">Tₕ</text><text x=\"311\" y=\"71\" text-anchor=\"middle\">低温端</text><text x=\"311\" y=\"91\" text-anchor=\"middle\">T𝚌</text><text x=\"216\" y=\"31\">接合面</text><text x=\"130\" y=\"84\" text-anchor=\"middle\">棒1</text><text x=\"230\" y=\"84\" text-anchor=\"middle\">棒2</text><text x=\"91\" y=\"47\">側面断熱</text><text x=\"180\" y=\"151\" text-anchor=\"middle\">全長 L</text><text x=\"180\" y=\"169\" text-anchor=\"middle\">断面積 A（共通）</text></g></svg>",
+    "caption": "図1　同材質・同断面・同長の棒を2本接合する。全長を変える際も接合面は1箇所だけ。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "定常状態では棒1、接合面、棒2を通る熱流率がいずれも \\(P\\) になる理由を述べよ。両端の温度差を \\(\\Delta T=T_{\\mathrm h}-T_{\\mathrm c}\\) とし、\\(\\Delta T/P\\) を \\(L,\\kappa,A,R_{\\mathrm c}\\) で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "全長を \\(L_1,L_2\\)（\\(L_2\\gt L_1\\)）とした2試行で、同じ両端温度に対し熱流率 \\(P_1,P_2\\) を測った。横軸を \\(L\\)、縦軸を \\(\\Delta T/P\\) とするグラフの傾き・縦軸切片を文字で示せ。測定値から \\(\\kappa,R_{\\mathrm c}\\) を表せ。"
+    },
+    {
+      "id": 3,
+      "html": "断面積が \\(2.0\\times10^{-4}\\,\\mathrm{m^2}\\)、\\(T_{\\mathrm h}=330\\,\\mathrm K,\\ T_{\\mathrm c}=300\\,\\mathrm K\\) で、全長 \\(0.040\\,\\mathrm m\\) では \\(P_1=10\\,\\mathrm W\\)、全長 \\(0.080\\,\\mathrm m\\) では \\(P_2=6.0\\,\\mathrm W\\) であった。問(2)のグラフを描き、\\(\\kappa,R_{\\mathrm c}\\) を求めよ。全長 \\(0.120\\,\\mathrm m\\) に変更した場合の熱流率も求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "問(3)の最初の2試行について \\(T_-,T_+\\) を求めよ。左端を \\(x=0\\) として、横軸を位置 \\(x\\)、縦軸を温度とするグラフを同じ座標軸に描け。棒内部の傾き、接合面での温度差を示せ。"
+    },
+    {
+      "id": 5,
+      "html": "接合面の熱抵抗を無視し、試行1だけから熱伝導率を推定すると、真の値より大きくなるか、小さくなるか。熱流率と温度差の関係を用いて理由を説明せよ。全長を長くすると接合面での温度差がどう変化するかも述べよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>定常状態ではどの部分にも熱エネルギーがたまり続けたり、減り続けたりしません。側面からの熱移動と内部の発熱を無視するので、ある短い時間に棒1へ入った熱量は同じ時間に接合面から出ていきます。棒2についても同様です。このため全区間で熱流率は \\(P\\) です。</p><p>両端間の温度差を、棒1、接合面、棒2の三つに分けます。各棒の長さは \\(L/2\\) ですから、与えられた熱伝導の式を温度差について解くと</p>\\[T_{\\mathrm h}-T_-=\\frac{PL}{2\\kappa A},\\quad T_+-T_{\\mathrm c}=\\frac{PL}{2\\kappa A}.\\]<p>接合面では \\(T_--T_+=PR_{\\mathrm c}\\) です。これらを足すと途中の温度が打ち消し合い、両端間の温度差だけが残ります。</p>\\[\\Delta T=\\frac{PL}{\\kappa A}+PR_{\\mathrm c}.\\]\\[\\boxed{\\frac{\\Delta T}{P}=\\frac{L}{\\kappa A}+R_{\\mathrm c}}\\]<p>左辺は装置全体について、単位熱流率を維持するために必要な温度差を表しています。単位は \\(\\mathrm{K/W}\\) です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>問(1)の式は \\(L\\) の一次関数です。傾き \\(a=1/(\\kappa A)\\)、縦軸切片 \\(R_{\\mathrm c}\\) の直線になります。\\(Y_i=\\Delta T/P_i\\) とおくと、二つの測定値は</p>\\[Y_1=aL_1+R_{\\mathrm c},\\qquad Y_2=aL_2+R_{\\mathrm c}.\\]<p>後の式から前の式を引き、接合面だけの抵抗を消去します。</p>\\[Y_2-Y_1=a(L_2-L_1).\\]<p>これを \\(a\\) の定義に代入して</p>\\[\\boxed{\\kappa=\\frac{L_2-L_1}{A(Y_2-Y_1)}}\\]<p>を得ます。片方の式に傾きを戻せば切片は</p>\\[\\boxed{R_{\\mathrm c}=\\frac{L_2Y_1-L_1Y_2}{L_2-L_1}}.\\]<p>正の熱伝導率なら \\(a\\gt0\\) です。同じ温度差を保つ限り、全長が長いほど熱流率は小さくなります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>温度差は \\(30\\,\\mathrm K\\) です。測定点の縦座標は</p>\\[Y_1=\\frac{30}{10}=3.0\\,\\mathrm{K/W},\\quad Y_2=\\frac{30}{6.0}=5.0\\,\\mathrm{K/W}.\\]<p>横軸の単位を cm として作図すると次のようになります。傾きの計算では m に直します。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 222\" role=\"img\" aria-label=\"全熱抵抗対全長。4 cmで3 K/W、8 cmで5 K/W、切片1 K/W、12 cmで予測7 K/W。\"><path d=\"M52 15V188H344\" fill=\"none\" stroke=\"#344454\" stroke-width=\"1.5\"/><path d=\"M52 164L316 20\" stroke=\"#236b99\" stroke-width=\"2.6\" fill=\"none\"/><path d=\"M140 116V188M52 116H140M228 68V188M52 68H228M316 20V188M52 20H316\" stroke=\"#8795a0\" stroke-dasharray=\"4 4\" fill=\"none\"/><circle cx=\"140\" cy=\"116\" r=\"4.5\" fill=\"#236b99\"/><circle cx=\"228\" cy=\"68\" r=\"4.5\" fill=\"#236b99\"/><circle cx=\"316\" cy=\"20\" r=\"4.5\" fill=\"white\" stroke=\"#236b99\" stroke-width=\"1.8\"/><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"10\" y=\"12\">ΔT/P (K/W)</text><text x=\"346\" y=\"214\" text-anchor=\"end\">L (cm)</text><text x=\"40\" y=\"192\">0</text><text x=\"45\" y=\"168\" text-anchor=\"end\">1</text><text x=\"45\" y=\"120\" text-anchor=\"end\">3</text><text x=\"45\" y=\"72\" text-anchor=\"end\">5</text><text x=\"45\" y=\"24\" text-anchor=\"end\">7</text><text x=\"140\" y=\"205\" text-anchor=\"middle\">4</text><text x=\"228\" y=\"205\" text-anchor=\"middle\">8</text><text x=\"316\" y=\"205\" text-anchor=\"middle\">12</text><text x=\"57\" y=\"153\">切片</text><text x=\"181\" y=\"102\">測定点</text><text x=\"267\" y=\"12\">予測点</text></g></svg><figcaption>図2　●は与えられた測定点、○は第3試行の予測点。縦軸切片は外挿。</figcaption></figure>\\[a=\\frac{5.0-3.0}{0.080-0.040}=50\\,\\mathrm{K/(W\\,m)}.\\]\\[\\kappa=\\frac{1}{50\\times2.0\\times10^{-4}}\\]\\[\\boxed{\\kappa=1.0\\times10^2\\,\\mathrm{W/(m\\,K)}}.\\]<p>試行1の値を代入して</p>\\[\\boxed{R_{\\mathrm c}=3.0-50\\times0.040=1.0\\,\\mathrm{K/W}}.\\]<p>試行2でも \\(5.0-50\\times0.080=1.0\\,\\mathrm{K/W}\\) となります。全長 \\(0.120\\,\\mathrm m\\) では全熱抵抗は \\(7.0\\,\\mathrm{K/W}\\) なので、</p>\\[P=\\frac{30}{7.0}\\,\\mathrm W\\simeq\\boxed{4.3\\,\\mathrm W}.\\]"
+    },
+    {
+      "id": 4,
+      "html": "<p>試行1では各棒の長さが \\(0.020\\,\\mathrm m\\) です。棒1での温度差は</p>\\[\\frac{10\\times0.020}{100\\times2.0\\times10^{-4}}=10\\,\\mathrm K.\\]<p>接合面での温度差は \\(10\\times1.0=10\\,\\mathrm K\\) です。よって</p>\\[T_-=330-10=320\\,\\mathrm K,\\]\\[\\boxed{T_+=320-10=310\\,\\mathrm K}.\\]<p>試行2は各棒の長さ \\(0.040\\,\\mathrm m\\)、熱流率 \\(6.0\\,\\mathrm W\\) です。各棒での温度差は \\(12\\,\\mathrm K\\)、接合面での温度差は \\(6.0\\,\\mathrm K\\) です。</p>\\[\\boxed{T_-=318\\,\\mathrm K,\\quad T_+=312\\,\\mathrm K}.\\]<p>均一な棒の任意の長さに対して熱流率が同じため、棒内では長さに比例して温度が下がります。したがって傾きは試行1で \\(-500\\,\\mathrm{K/m}\\)、試行2で \\(-300\\,\\mathrm{K/m}\\) です。接合面では薄い層の温度差を、位置がほぼ変わらない温度の跳びとして描きます。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 218\" role=\"img\" aria-label=\"高温端からの位置と温度。全長4 cmの接合面で320から310 K、全長8 cmでは318から312 K。\"><path d=\"M55 16V176H345\" stroke=\"#344454\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M55 26H333M55 74H333M55 122H333M55 170H333\" stroke=\"#9ba7b0\" stroke-dasharray=\"3 4\" fill=\"none\"/><path d=\"M55 26L121 74L121 122L187 170\" stroke=\"#236b99\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M55 26L187 83.6L187 112.4L319 170\" stroke=\"#a64b21\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M121 170V176M187 170V176M319 170V176\" stroke=\"#344454\"/><g stroke=\"#236b99\" stroke-width=\"2\"><circle cx=\"121\" cy=\"74\" r=\"3\" fill=\"white\"/><circle cx=\"121\" cy=\"122\" r=\"3\" fill=\"white\"/></g><g stroke=\"#a64b21\" stroke-width=\"2\"><circle cx=\"187\" cy=\"83.6\" r=\"3\" fill=\"white\"/><circle cx=\"187\" cy=\"112.4\" r=\"3\" fill=\"white\"/></g><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"6\" y=\"12\">T (K)</text><text x=\"47\" y=\"30\" text-anchor=\"end\">330</text><text x=\"47\" y=\"78\" text-anchor=\"end\">320</text><text x=\"47\" y=\"126\" text-anchor=\"end\">310</text><text x=\"47\" y=\"174\" text-anchor=\"end\">300</text><text x=\"55\" y=\"193\" text-anchor=\"middle\">0</text><text x=\"121\" y=\"193\" text-anchor=\"middle\">2</text><text x=\"187\" y=\"193\" text-anchor=\"middle\">4</text><text x=\"319\" y=\"193\" text-anchor=\"middle\">8</text><text x=\"346\" y=\"209\" text-anchor=\"end\">位置 x (cm)</text><text x=\"89\" y=\"63\" fill=\"#236b99\">4 cm</text><text x=\"214\" y=\"94\" fill=\"#a64b21\">8 cm</text></g></svg><figcaption>図3　青は全長4 cm、茶は8 cm。接合面の垂直線は厚さを無視したモデルでの温度差を表す。</figcaption></figure><p>両試行とも最後は \\(300\\,\\mathrm K\\) に達し、温度差の合計はそれぞれ \\(10+10+10=30\\,\\mathrm K\\)、\\(12+6+12=30\\,\\mathrm K\\) です。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>接合面を無視した推定値を \\(\\kappa_{\\mathrm{app}}\\) とすると、試行1での全温度差を棒だけに帰属させるので</p>\\[\\frac{\\Delta T}{P_1}=\\frac{L_1}{\\kappa_{\\mathrm{app}}A}.\\]<p>実際には問(1)から</p>\\[\\frac{L_1}{\\kappa_{\\mathrm{app}}A}=\\frac{L_1}{\\kappa A}+R_{\\mathrm c}.\\]<p>右辺の接合面の項は正なので、見かけの熱伝導率は真の値より小さくなります。数値でも \\(\\kappa_{\\mathrm{app}}=0.040/(2.0\\times10^{-4}\\times3.0)\\simeq67\\,\\mathrm{W/(m\\,K)}\\) です。</p><p>両端の温度を固定して全長を増すと全熱抵抗が増えて、熱流率 \\(P\\) が減ります。接合面での温度差は \\(PR_{\\mathrm c}\\) ですから、小さくなります。接合面の熱抵抗自体が小さくなったわけではありません。</p>"
+    }
+  ],
+  "numericalResult": "\\(\\kappa=1.0\\times10^2\\,\\mathrm{W/(m\\,K)},\\ R_{\\mathrm c}=1.0\\,\\mathrm{K/W},\\ P_3=4.3\\,\\mathrm W\\)。接合面両側は試行1で \\(320,310\\,\\mathrm K\\)、試行2で \\(318,312\\,\\mathrm K\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4
+    ],
+    "graph": [
+      2,
+      3,
+      4
+    ],
+    "qualitative": [
+      1,
+      5
+    ]
+  },
+  "animation": {
+    "kind": "contact-thermal-resistance",
+    "afterQuestion": 4,
+    "params": {
+      "A": 0.0002,
+      "kappa": 100,
+      "Rc": 1,
+      "Th": 330,
+      "Tc": 300,
+      "minCm": 4,
+      "maxCm": 12,
+      "duration": 8
+    },
+    "caption": "図4　全長を変更した別々の定常状態を比較する。再生時間は実際に定常状態に達する時間ではない。",
+    "learningGoal": "長さが増すと熱流率が小さくなり、同じ接合面でも温度差が減ることを、棒と温度分布の図で対応させる。"
+  },
+  "lecture": {
+    "title": "大学入門：定常一次元熱伝導と接触熱抵抗",
+    "html": "<p>通常問題では均一な棒の温度差と熱流率の関係を与えました。熱伝導の局所的な法則を考えると、この式を導けます。棒の断面内の温度は一様とし、位置 \\(x\\) における温度を \\(T(x)\\) とします。熱流の密度（単位面積あたりの熱流率）を \\(j\\) とすれば、フーリエの法則は</p>\\[j=-\\kappa\\frac{dT}{dx}.\\]<p>負号は温度の下がる向きへ熱が移動することを表します。断面積 \\(A\\) が一定なら \\(P=Aj\\) です。内部に発熱源がなく側面断熱の定常状態では、長さの短い区間にもエネルギーが蓄積しないため \\(P\\) は一定です。よって \\(dT/dx=-P/(\\kappa A)\\) も一定です。</p><p>均一な棒の左端を \\(x=0\\)、右端を \\(x=\\ell\\) とし、左端温度を \\(T_{\\mathrm L}\\) とすれば、積分して</p>\\[T(x)=T_{\\mathrm L}-\\frac{P}{\\kappa A}x.\\]<p>右端温度を \\(T_{\\mathrm R}\\) と置くと \\(T_{\\mathrm L}-T_{\\mathrm R}=P\\ell/(\\kappa A)\\)。通常問題の関係式が得られます。</p><p>実際の接合面では微小な凹凸のため、完全な面接触にならないことがあります。薄い接触層を厚さ \\(\\varepsilon\\)、有効熱伝導率 \\(\\kappa_{\\mathrm c}\\) の一様層と近似すると、その温度差は</p>\\[\\Delta T_{\\mathrm c}=\\frac{P\\varepsilon}{\\kappa_{\\mathrm c} A},\\qquad R_{\\mathrm c}=\\frac{\\varepsilon}{\\kappa_{\\mathrm c} A}.\\]<p>幾何学的な厚さが棒に比べ十分小さいとき、温度分布ではその温度差だけを残す近似ができます。実際の接触抵抗は材質だけでなく押し付け方や表面状態に依存するため、この単純な層モデルは厳密な材料定数の定義ではありません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>金属の熱伝導率を測るとき、測定した温度差がすべて金属の内部に生じているとは限りません。二つの物体を押し当てた面では、微小な隙間や接触面積によって追加の熱抵抗が生じます。電子部品と放熱器の接触部でも重要な考え方です。異なる長さで測定して傾きと切片に分ければ、棒の材質の影響と接合面の影響を区別できます。</p><p>おじさんは、棒をつないでは温度差を測り、接合面が熱を通しにくいことを数値にしたようです。次は何をつなぐのでしょうか。</p>"
+  },
+  "sources": [
+    {
+      "title": "物理チャレンジ2013 第2チャレンジ実験問題 課題1（PDF p.4）",
+      "url": "https://www.jpho.jp/challenge/media-download/814/55adb0c10bf15667/PDF/",
+      "scope": "2026-12-30 PDF本文抽出で金属棒の熱・電気伝導度のテーマを確認。図版取得失敗。物理法則・一般的な金属棒の機構のみ参照。転載・翻案許諾未確認。"
+    },
+    {
+      "title": "OpenStax College Physics 2e, 14.5 Conduction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-5-conduction",
+      "scope": "2026-12-30 HTML本文確認。定常熱伝導の関係式と単位。"
+    },
+    {
+      "title": "ASHRAE Handbook 2025, Chapter 4 Heat Transfer",
+      "url": "https://handbook.ashrae.org/Handbooks/F25/SI/f25_ch04/f25_ch04_si.aspx",
+      "scope": "2026-12-30 検索索引の公開抜粋で接触熱抵抗の記述を確認。直接閲覧はログインリダイレクト。"
+    }
+  ],
+  "rightsReview": "原典の電気・熱伝導度比較、本文、図、数値、設問列は使用しない。一般的な熱伝導の装置・物理法則から、接合面抵抗の分離を独立設計。原典画像・許諾は未確認。",
+  "verification": "通常解答を代数・一次関数・定常エネルギー収支で自己試解。数値代入、単位、Rc=0の極限、両棒の熱流と温度差合計、グラフ座標を検算。固有単体・ブラウザ検査を実装。人間の独立試解・実機測定なし。"
+}
