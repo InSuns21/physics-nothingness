@@ -1,6 +1,8 @@
 # REV-BROWSER-PLUGINS — 問題別ブラウザ検査の自動発見と差分対象化
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-parallel-infra-20261230
+着手: 2026-12-30T12:28:13.345Z
 
 ## 目的
 巨大なmerge-smoke.spec.mjsへの問題追加ごとの追記と競合を解消する。
@@ -12,3 +14,5 @@
 
 ## 完了条件
 個別検査追加だけで登録が完了する例、既存assertionと対象範囲の対応表、欠落・重複・未知IDの拒否、差分CIと日次E2Eの回帰確認。
+
+成果物: tests/browser-problems/, tests/browser-problem-registry.mjs, tests/merge-smoke.spec.mjs, scripts/select-browser-tests.mjs, 回帰試験・規約・監査。
