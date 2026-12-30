@@ -133,6 +133,8 @@ const kundtTarget=problems.find(p=>p.id==='WAV-004');
 if(scope?.problems?.includes('WAV-004')&&kundtTarget&&!problemTargets.includes(kundtTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(kundtTarget);}
 const cycleTarget=problems.find(p=>p.id==='THM-009');
 if(scope?.problems?.includes('THM-009')&&cycleTarget&&!problemTargets.includes(cycleTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(cycleTarget);}
+const layerTarget=problems.find(p=>p.id==='THM-011');
+if(scope?.problems?.includes('THM-011')&&layerTarget&&!problemTargets.includes(layerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(layerTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -269,6 +271,22 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         expect(gap).toBeLessThan(80);
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='THM-011'){
+      const player=page.locator('[data-animation-kind="atmosphere-layers"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:800});
+        await player.scrollIntoViewIfNeeded();
+        await slider.fill('3');await expect(out).toContainText('72.90 kPa');
+        await slider.fill('4');await expect(out).toContainText('64.75 kPa');
+        await player.locator('[data-layer-choice]').selectOption('same');await expect(out).toContainText('65.61 kPa');
+        await player.locator('[data-layer-choice]').selectOption('cold');
+        await player.locator('[data-reset]').click();await expect(out).toContainText('高度 0 m');
+        await play.click();await expect(out).toContainText('高度 900 m');await play.click();await expect(play).toHaveText('再生');
+        await player.screenshot({path:info.outputPath('atmosphere-layers-'+width+'.png')});
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='THM-009'){
       const player=page.locator('[data-animation-kind="rectangular-cycle"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]');

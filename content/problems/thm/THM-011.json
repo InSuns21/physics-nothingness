@@ -1,0 +1,136 @@
+{
+  "id": "THM-011",
+  "title": "高さの違う場所で気圧を読み続けるおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "力のつり合い",
+    "流体",
+    "近似",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "THM-GAS-01",
+    "THM-TEMP-01",
+    "MEC-PRESSURE-01"
+  ],
+  "prerequisites": [
+    "理想気体の状態方程式",
+    "圧力と力",
+    "力のつり合い",
+    "等比数列"
+  ],
+  "assumptions": [
+    "空気は一定のモル質量 M の理想気体とし、静止している。重力加速度の大きさ g は一定とする。",
+    "各層の内部では温度は一定とするが、層ごとに異なってもよい。境界の圧力は連続である。",
+    "各層の平均密度を、その層の温度で計算した上面と下面の密度の算術平均で近似する。層はこの近似が妥当な程度に薄いものとする。"
+  ],
+  "problem": "<p>あるおじさんは、鉛直方向に等間隔に並ぶ観測点に気圧計を置いた。地上を \\(z=0\\)、観測点の間隔を \\(h\\)、高さ \\(jh\\) の気圧を \\(p_j\\) とする。空気を厚さ \\(h\\) の水平な層に分け、各層の中では絶対温度が一定であると考える。気体定数を \\(R\\)、空気のモル質量を \\(M\\) とする。</p><p>おじさんは、各層の圧力差をその層の重さから計算するため、層の平均密度を上下の密度の算術平均とする近似を採用した。下から第1〜第3層の絶対温度を共通の \\(T\\)、第4層の絶対温度を \\(T'\\) とする。温度が変わる境界では、密度の計算にそれぞれの層の温度を用いる。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"地上から等間隔の五つの観測点、下の三層と最上層\"><rect x=\"100\" y=\"25\" width=\"175\" height=\"160\" fill=\"#e8f2f9\" stroke=\"#566b7a\"/><rect x=\"100\" y=\"25\" width=\"175\" height=\"40\" fill=\"#dce8ed\"/><path d=\"M100 65H275M100 105H275M100 145H275\" stroke=\"#8295a5\" stroke-dasharray=\"4 4\"/><path d=\"M82 185V18m-4 8 4-8 4 8M85 185H292\" stroke=\"#344658\" fill=\"none\"/><g font-size=\"13\" fill=\"#344658\" text-anchor=\"end\"><text x=\"75\" y=\"188\">0</text><text x=\"75\" y=\"148\">h</text><text x=\"75\" y=\"108\">2h</text><text x=\"75\" y=\"68\">3h</text><text x=\"75\" y=\"28\">4h</text><text x=\"76\" y=\"13\">z</text></g><g stroke=\"#344658\" fill=\"white\"><circle cx=\"238\" cy=\"25\" r=\"7\"/><path d=\"M238 25l3 -3\"/><circle cx=\"238\" cy=\"65\" r=\"7\"/><path d=\"M238 65l3 -3\"/><circle cx=\"238\" cy=\"105\" r=\"7\"/><path d=\"M238 105l3 -3\"/><circle cx=\"238\" cy=\"145\" r=\"7\"/><path d=\"M238 145l3 -3\"/><circle cx=\"238\" cy=\"185\" r=\"7\"/><path d=\"M238 185l3 -3\"/></g><g font-size=\"13\" fill=\"#344658\"><text x=\"252\" y=\"189\">p₀</text><text x=\"252\" y=\"149\">p₁</text><text x=\"252\" y=\"109\">p₂</text><text x=\"252\" y=\"69\">p₃</text><text x=\"252\" y=\"29\">p₄</text><text x=\"150\" y=\"45\">第4層</text><text x=\"150\" y=\"85\">第3層</text><text x=\"150\" y=\"125\">第2層</text><text x=\"150\" y=\"165\">第1層</text><text x=\"188\" y=\"208\" text-anchor=\"middle\">観測点の間隔 h</text></g></svg>",
+    "caption": "図1　同じ水平位置にある観測点と空気の層。高さは模式的に表す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "絶対温度 \\(T\\) の一層を考え、下面の圧力を \\(p_{\\mathrm l}\\)、上面の圧力を \\(p_{\\mathrm u}\\) とする。理想気体の状態方程式から密度を圧力と温度で表し、断面積 \\(S\\) の空気柱に働く力のつり合いから、比 \\(r=p_{\\mathrm u}/p_{\\mathrm l}\\) を \\(M,g,h,R,T\\) で表せ。ただし \\(\\alpha=Mgh/(2RT)\\) とおいてよい。"
+    },
+    {
+      "id": 2,
+      "html": "第1〜第3層について \\(p_1,p_2,p_3\\) を \\(p_0,r\\) で表せ。同じ高さ間隔に対して圧力が一定量ずつ減少すると仮定した場合（最初の減少量は同じ）と比較せよ。横軸を高さ、縦軸を圧力として両方の観測点を模式的に描き、どちらのモデルで \\(p_3\\) が大きくなるか理由を述べよ。"
+    },
+    {
+      "id": 3,
+      "html": "観測の結果、第1層の圧力比は \\(r=0.900\\) であった。ここで \\(h=900\\,\\mathrm m,\\ M=2.90\\times10^{-2}\\,\\mathrm{kg/mol},\\ g=9.80\\,\\mathrm{m/s^2},\\ R=8.31\\,\\mathrm{J/(mol\\,K)},\\ p_0=1.00\\times10^5\\,\\mathrm{Pa}\\) とする。モデルから推定される \\(T\\) と \\(p_3\\) を求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "第4層の温度が \\(T'=260\\,\\mathrm K\\) であったとする。\\(p_4\\) を求め、同じ \\(T\\) が第4層にも続いたと仮定した場合と比較せよ。圧力が下がる割合が温度によって異なる理由を密度と力のつり合いから説明せよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>空気の物質量を \\(n\\)、質量を \\(m\\)、体積を \\(V\\) とすると \\(m=nM\\) です。状態方程式 \\(pV=nRT\\) より、密度は</p>\\[\\rho=\\frac mV=\\frac{nM}{V}=\\frac{Mp}{RT}.\\]<p>空気柱の鉛直方向に働く力は、上面から下向きの力、下面から上向きの力、空気柱自身に働く重力です。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"水平な空気層の下面に上向きの圧力による力、上面に下向きの力、重心に下向きの重力\"><rect x=\"125\" y=\"70\" width=\"145\" height=\"70\" fill=\"#e8f2f9\" stroke=\"#344658\"/><path d=\"M198 25V70m-5-8 5 8 5-8M198 183V140m-5 8 5-8 5 8M174 101v30m-5-8 5 8 5-8\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><circle cx=\"174\" cy=\"101\" r=\"3\" fill=\"#344658\"/><path d=\"M280 70h15M280 140h15M288 70v70\" stroke=\"#344658\" fill=\"none\"/><g font-size=\"14\" fill=\"#344658\"><text x=\"210\" y=\"36\">pᵤ S</text><text x=\"210\" y=\"181\">pₗ S</text><text x=\"105\" y=\"103\" text-anchor=\"end\">ρ̄Shg</text><path d=\"M109 107h58\" stroke=\"#8295a5\"/><text x=\"300\" y=\"109\">h</text><text x=\"198\" y=\"61\" text-anchor=\"middle\">上面</text><text x=\"198\" y=\"201\" text-anchor=\"middle\">下面の圧力</text><text x=\"246\" y=\"97\" text-anchor=\"end\">面積 S</text></g></svg><figcaption>図2　切り出した空気層に働く鉛直方向の力。pᵤ は上面、pₗ は下面の圧力です。側面に働く水平方向の力は互いに打ち消します。</figcaption></figure><p>平均密度を \\(\\bar\\rho\\) とすると空気柱の質量は \\(\\bar\\rho Sh\\) なので、上向きを正とする力のつり合いは</p>\\[p_{\\mathrm l}S-p_{\\mathrm u}S-\\bar\\rho Shg=0.\\]<p>問題の近似で、同じ温度 \\(T\\) の層の上下端の密度を平均すると</p>\\[\\bar\\rho=\\frac{M(p_{\\mathrm l}+p_{\\mathrm u})}{2RT}.\\]<p>断面積を消去して代入し、圧力を整理します。</p>\\[\\begin{aligned}p_{\\mathrm l}-p_{\\mathrm u}&=\\alpha(p_{\\mathrm l}+p_{\\mathrm u}),\\\\(1-\\alpha)p_{\\mathrm l}&=(1+\\alpha)p_{\\mathrm u},\\\\r=\\frac{p_{\\mathrm u}}{p_{\\mathrm l}}&=\\frac{1-\\alpha}{1+\\alpha}.\\end{aligned}\\]<p>\\(\\alpha=Mgh/(2RT)\\) は無次元です。正の圧力を得るには \\(0\\lt\\alpha\\lt1\\) が必要です。平均密度の近似を使う本問では、さらに \\(\\alpha\\) が1より十分小さい層を考えます。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>第1〜第3層の温度と厚さが同じなので、各層で同じ比 \\(r\\) を掛ければ次の観測点の圧力になります。</p>\\[p_1=rp_0,\\quad p_2=r^2p_0,\\quad p_3=r^3p_0.\\]<p>一方、最初の圧力減少量は \\((1-r)p_0\\) です。これを一定とするモデルでは高さ \\(jh\\) における圧力は</p>\\[p_j^{\\ast}=p_0\\{1-j(1-r)\\}.\\]<p>例えば第3観測点における差を求めると</p>\\[\\begin{aligned}p_3-p_3^{\\ast}&=p_0(r^3-3r+2)\\\\&=p_0(1-r)^2(r+2)\\gt0.\\end{aligned}\\]<p>したがって等比モデルの方が圧力は大きくなります。等温でも高度が上がれば圧力と密度が下がり、その層自身の重さも小さくなるためです。一定量ずつ減るモデルは空気の密度の変化を無視しています。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"等比モデルの観測点と直線モデル。地上と最初の点で一致し、等比モデルが上側になる。\"><path d=\"M54 18V176H375m-7-4 7 4-7 4M54 18l-4 7m4-7 4 7\" fill=\"none\" stroke=\"#344658\"/><path d=\"M54 38L153 75 252 112 351 149\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><path d=\"M54 38L153 75 252 99 351 115\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><g fill=\"#195f99\"><circle cx=\"54\" cy=\"38\" r=\"4\"/><circle cx=\"153\" cy=\"75\" r=\"4\"/><circle cx=\"252\" cy=\"99\" r=\"4\"/><circle cx=\"351\" cy=\"115\" r=\"4\"/></g><g font-size=\"13\" fill=\"#344658\"><text x=\"30\" y=\"20\">p</text><text x=\"42\" y=\"42\" text-anchor=\"end\">p₀</text><text x=\"54\" y=\"193\" text-anchor=\"middle\">0</text><text x=\"153\" y=\"193\" text-anchor=\"middle\">h</text><text x=\"252\" y=\"193\" text-anchor=\"middle\">2h</text><text x=\"351\" y=\"193\" text-anchor=\"middle\">3h</text><text x=\"379\" y=\"192\">z</text><text x=\"243\" y=\"80\">等比</text><text x=\"249\" y=\"147\">一定減少量</text></g></svg><figcaption>図3　観測点を結んだ模式図。差を見やすく誇張しています。</figcaption></figure>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問(1)の式を温度について解きます。</p>\\[\\begin{aligned}\\alpha&=\\frac{1-r}{1+r},\\\\T&=\\frac{Mgh(1+r)}{2R(1-r)}.\\end{aligned}\\]<p>ここで初めて測定値と定数を代入します。</p>\\[\\begin{aligned}\\alpha&=\\frac{0.100}{1.900}=\\frac1{19},\\\\T&=\\frac{(2.90\\times10^{-2})(9.80)(900)(1.900)}{2(8.31)(0.100)}\\\\&=292.4079\\ldots\\,\\mathrm K\\simeq292\\,\\mathrm K.\\end{aligned}\\]<p>圧力は問(2)から</p>\\[p_3=1.00\\times10^5(0.900)^3=7.29\\times10^4\\,\\mathrm{Pa}.\\]<p>第3観測点では地上の72.9%です。一定減少量モデルなら70.0%となり、等比モデルと異なります。\\(\\alpha\\simeq0.0526\\) は1より小さく、層の圧力変化は約10%なので、端点平均密度を使う近似を検討する尺度としても利用できます。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>第4層だけは温度が異なるので、新しい圧力比 \\(r'\\) を求めます。</p>\\[\\begin{aligned}\\alpha'&=\\frac{Mgh}{2RT'},\\\\r'&=\\frac{1-\\alpha'}{1+\\alpha'},\\\\p_4&=p_3r'.\\end{aligned}\\]<p>数値を代入すると \\(\\alpha'=0.05919\\ldots\\)、\\(r'=0.88823\\ldots\\) となり、</p>\\[p_4=7.29\\times10^4(0.88823\\ldots)\\simeq6.48\\times10^4\\,\\mathrm{Pa}.\\]<p>第4層も同じ温度 \\(T\\) であれば、\\(p_4=7.29\\times10^4(0.900)=6.56\\times10^4\\,\\mathrm{Pa}\\) です。温度が低い層の方が、同じ圧力で比較すると密度が高くなります。層の空気の重さが増すため、下面と上面の圧力差がより大きく必要となります。実際には上面圧力も変わるため、単に下面の密度だけを使わず、上下の密度を平均して計算したことに注意します。</p>"
+    }
+  ],
+  "numericalResult": "T ≈ 292 K、p₃ = 72.9 kPa、p₄ ≈ 64.8 kPa（第4層260 K）、第4層も等温なら65.6 kPa。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4
+    ],
+    "graph": [
+      2
+    ],
+    "qualitative": [
+      2,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "atmosphere-layers",
+    "afterQuestion": 4,
+    "params": {
+      "p0": 100000,
+      "h": 900,
+      "M": 0.029,
+      "g": 9.8,
+      "R": 8.31,
+      "ratio": 0.9,
+      "upperT": 260
+    },
+    "caption": "図4　地上から4層の圧力計を順に読む。実線で結んだ点は端点平均密度の離散近似、破線は各層が等温の連続モデル。操作は観測点の選択であり、気体の時間変化ではない。",
+    "learningGoal": "観測高さ、圧力、層温度、圧力差を同時に確認し、第4層の温度の違いを比較する。"
+  },
+  "lecture": {
+    "title": "静水圧平衡の連続モデルと気圧の尺度",
+    "html": "<p>通常解答では空気層の厚さを \\(h\\) として、上下の密度の平均から重さを近似しました。大学の大気物理では厚さを限りなく小さくし、高度 \\(z\\) の気圧を関数 \\(p(z)\\) として扱います。静止した空気の薄い層について、問(1)と同じ力のつり合いを考えると</p>\\[\\frac{dp}{dz}=-\\rho(z)g=-\\frac{Mg}{RT(z)}p(z).\\]<p>これは静水圧平衡の微分方程式です。一定温度 \\(T\\) の層内で変数を分離し、下面の高度 \\(z_0\\)、圧力 \\(p(z_0)\\) を初期条件として積分します。</p>\\[\\begin{aligned}\\int_{p(z_0)}^{p(z)}\\frac{dp}{p}&=-\\frac{Mg}{RT}(z-z_0),\\\\p(z)&=p(z_0)\\exp\\left(-\\frac{z-z_0}{H}\\right),\\\\H&=\\frac{RT}{Mg}.\\end{aligned}\\]<p>\\(H\\) は圧力が元の \\(1/e\\) になる高度差で、スケールハイトと呼びます。通常解答の一層の厚さは \\(h/H=2\\alpha\\) です。連続モデルの比は \\(e^{-2\\alpha}\\)、離散近似は \\((1-\\alpha)/(1+\\alpha)\\) です。二つの比は \\(\\alpha\\) が小さければ近い値になります。実際に問(3)の温度を使うと、連続モデルの第3観測点は \\(100\\,\\mathrm{kPa}\\times e^{-6/19}\\simeq72.9213\\,\\mathrm{kPa}\\)、離散近似は72.9 kPaです。約0.0213 kPaの差です。</p><p>異なる温度の層をつなぐ場合は、各層の \\(H\\) を使って圧力比を掛け合わせます。境界で圧力は連続ですが、温度が急に異なる理想化では密度は不連続になります。実際の大気では温度・水蒸気量・天気により圧力分布が変わるため、気圧だけで温度や高度が一意に決まるとは限りません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>気圧高度計は圧力と大気モデルを組み合わせて高さを推定します。航空機や携帯機器の高度・階段移動の推定に使われますが、天気による気圧変化、温度分布、建物の換気などで誤差が出るため、既知の高さで校正したり、他のセンサーと組み合わせたりします。おじさんはすでに高さの分かっている場所で順番に気圧を読み、地上に戻りました。測定値の使い道は特に決めていなかったようです。</p>"
+  },
+  "sources": [
+    {
+      "title": "金沢工業大学 KIT物理ナビゲーション「水圧」",
+      "url": "https://w3e.kanazawa-it.ac.jp/math/physics/high-school_index/mechanics/force/henkan-tex.cgi?pcview=0&target=%2Fmath%2Fphysics%2Fhigh-school_index%2Fmechanics%2Fforce%2Fpressure_of_water.html",
+      "scope": "2026-12-30本文確認。圧力と重さの関係（密度一定の場合）を照合。図・本文は転載しない。"
+    },
+    {
+      "title": "Penn State METEO 300, 2.2 The Atmosphere’s Pressure Structure – Hydrostatic Equilibrium",
+      "url": "https://courses.ems.psu.edu/meteo300/book/export/html/2",
+      "scope": "2026-12-30本文確認。静水圧の力のつり合い、理想気体、スケールハイトの連続解。独自の離散近似・数値・図を制作。"
+    },
+    {
+      "title": "Sabatini and Genovese (2013), A Stochastic Approach to Noise Modeling for Barometric Altimeters, Sensors 13, 15692–15707",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3871085/",
+      "scope": "2026-12-30本文確認。気圧高度計の用途、温度・環境変動による誤差。"
+    }
+  ],
+  "rightsReview": "original。一般の静水圧平衡と状態方程式を参考にし、端点密度平均を用いた離散層の問題、推定値、図、解答、操作モデルを独立制作。外部図・設問・文章の転載なし。",
+  "verification": "高校生役自己試解：圧力×面積、状態方程式、比と等比数列、代数と数値比較。別計算で圧力比、温度、連続指数解、各層の力のつり合いを検算。人間・別担当の独立試解とスクリーンショット目視は未実施。"
+}
