@@ -37,7 +37,8 @@
       "WAV-003",
       "WAV-004",
       "WAV-006",
-      "WAV-005"
+      "WAV-005",
+      "WAV-007"
     ],
     "cards": [
       {
@@ -374,7 +375,8 @@
     "misuse": "定常波の隣の腹までの距離も半波長です。節から隣の腹までは4分の1波長です。",
     "relatedProblemIds": [
       "WAV-004",
-      "WAV-006"
+      "WAV-006",
+      "WAV-007"
     ],
     "cards": [
       {
@@ -564,7 +566,9 @@
     "derivation": "節から腹までは4分の1波長、そこから腹は半波長ずつ現れます。\n\\[L=\\frac{\\lambda_n}{4}+(n-1)\\frac{\\lambda_n}{2}\\]\nこれを解き、波の基本式を使います。",
     "example": "有効長 \\(0.425\\,\\mathrm m\\)、音速 \\(340\\,\\mathrm{m/s}\\) なら、\n\\[f_1=\\frac{340}{4\\times0.425}=200\\,\\mathrm{Hz}\\]\n次の共鳴は \\(600\\,\\mathrm{Hz}\\) です。",
     "misuse": "第2番目の共鳴は基本振動数の2倍ではなく3倍です。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "WAV-007"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -607,7 +611,9 @@
     "derivation": "気体中の音速は絶対温度の平方根にほぼ比例します。0℃の音速を基準に、常温付近でその増加を直線で近似した式です。",
     "example": "気温 \\(20\\,^\\circ\\mathrm C\\) では、\n\\[v\\simeq331.5+0.60\\times20=343.5\\,\\mathrm{m/s}\\]",
     "misuse": "絶対温度の数値をこの式に入れないでください。極端な高温・低温への外挿もできません。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "WAV-007"
+    ],
     "cards": [
       {
         "type": "equation",
