@@ -5,12 +5,11 @@
   "track": "normal",
   "status": "formal",
   "tags": [
-    "静水圧",
-    "表面張力",
-    "毛細管現象",
+    "流体",
     "力のつり合い",
     "グラフ",
-    "数値計算"
+    "数値計算",
+    "場合分け"
   ],
   "difficulty": "D2",
   "estimatedMinutes": 20,
