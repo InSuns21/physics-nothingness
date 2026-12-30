@@ -172,7 +172,8 @@
     "misuse": "電位の符号と電場の向きを混同しません。",
     "relatedProblemIds": [
       "ATM-014",
-      "EM-014"
+      "EM-014",
+      "EM-018"
     ],
     "cards": [
       {
@@ -1176,7 +1177,8 @@
     "example": "\\(m=2.0\\times10^{-6}\\,\\mathrm{kg}\\)、\\(q=+1.0\\times10^{-3}\\,\\mathrm C\\)、\\(v=4.0\\,\\mathrm{m/s}\\)、\\(B=0.20\\,\\mathrm T\\) の粒子では\n\\[\\begin{gathered}r=\\frac{2.0\\times10^{-6}\\cdot4.0}{1.0\\times10^{-3}\\cdot0.20}\\\\ r=0.040\\,\\mathrm m\\end{gathered}\\]",
     "misuse": "負電荷では円運動の向きが反対になります。磁力は仕事をしません。",
     "relatedProblemIds": [
-      "ATM-005"
+      "ATM-005",
+      "EM-018"
     ],
     "cards": [
       {
