@@ -1,6 +1,9 @@
 # Q-WAV-005 — 二つの音源の間で受音器を移動するおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-thm007-20261230-104150
+着手: 2026-12-30T11:01:08+09:00
+成果物: content/problems/wav/WAV-005.json、src/physics/dual-source-pressure.mjs、docs/audits/Q-WAV-005.md
 
 依存: FORM-WAV（台帳を正とする）
 
