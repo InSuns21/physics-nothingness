@@ -1,6 +1,8 @@
 # Q-THM-013 — 空気を入れた袋の温度と支持力を比べるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-thm013-20261230T131319JST
+着手: 2026-12-30 13:13:19 JST
 
 依存: FORM-THM, FORM-MEC
 成果物: content/problems/thm/THM-013.json、docs/audits/Q-THM-013.md、対応アニメーション・検査
