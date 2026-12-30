@@ -1,0 +1,136 @@
+{
+  "id": "MIX-104",
+  "title": "水を二通りの電力で温め続けるおばさん",
+  "category": "MIX",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "直流回路",
+    "保存則",
+    "グラフ",
+    "数値計算",
+    "誤差",
+    "近似"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 18,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-POWER-01",
+    "THM-HEAT-01"
+  ],
+  "prerequisites": [
+    "電力とジュール熱",
+    "熱容量",
+    "一次関数と連立方程式"
+  ],
+  "assumptions": [
+    "水、容器、抵抗など熱量計内の各部は同じ温度とみなす。熱量計全体の熱容量 \\(C\\) は一定とする。",
+    "熱量計は周囲より温かく、狭い温度範囲における外部への熱の移動は、単位時間当たり一定のエネルギー \\(H\\) で近似する。水の蒸発と熱量計外の導線での発熱は無視する。"
+  ],
+  "problem": "<p>おばさんは、水を入れた熱量計に抵抗と温度計を取り付け、電源につないだ。発熱抵抗を切り替えて電源を調整する。各試行で熱量計全体の熱容量は変わらないとし、抵抗に一定の電圧 \\(V\\) を加え、一定の電流 \\(I\\) を流す。</p><p>毎回同じ温度から測定を始め、短い時間 \\(\\Delta t\\) の温度上昇 \\(\\Delta T\\) を測る。温度上昇率を \\(s=\\Delta T/\\Delta t\\)、抵抗の消費電力を \\(P\\) とする。試行1と試行2では \\(P_2>P_1>H\\) とする。</p>",
+  "diagram": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 148\" role=\"img\" aria-label=\"水を入れた熱量計に抵抗と温度計を入れ、外部電源に接続した模式図\"><rect x=\"16\" y=\"32\" width=\"128\" height=\"104\" rx=\"5\" fill=\"#e8eff5\" stroke=\"#344454\" stroke-width=\"2\"/><rect x=\"26\" y=\"75\" width=\"108\" height=\"51\" fill=\"#d1ebfc\"/><path d=\"M26 75H134\" stroke=\"#397eaa\"/><path d=\"M55 24V103H67M101 103H112V24\" stroke=\"#344454\" stroke-width=\"2\" fill=\"none\"/><rect x=\"67\" y=\"97\" width=\"34\" height=\"12\" fill=\"#fff\" stroke=\"#344454\"/><path d=\"M55 24H190V53M112 24H252V53\" stroke=\"#344454\" stroke-width=\"2\" fill=\"none\"/><rect x=\"174\" y=\"53\" width=\"94\" height=\"42\" rx=\"3\" fill=\"#fff\" stroke=\"#344454\"/><path d=\"M36 15V93\" stroke=\"#a64b21\" stroke-width=\"4\"/><circle cx=\"36\" cy=\"93\" r=\"5\" fill=\"#a64b21\"/><path d=\"M36 15H16M144 110H178\" stroke=\"#65798a\" fill=\"none\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"16\" y=\"12\">温度計</text><text x=\"221\" y=\"70\" text-anchor=\"middle\">電源</text><text x=\"221\" y=\"87\" text-anchor=\"middle\">電圧・電流表示</text><text x=\"84\" y=\"120\" text-anchor=\"middle\">抵抗</text><text x=\"88\" y=\"88\" text-anchor=\"middle\">水</text><text x=\"182\" y=\"115\">熱量計</text></g></svg>",
+    "caption": "図1　装置の模式図。電圧は抵抗の両端、電流は抵抗を流れる電流を測定する。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "電力 \\(P\\) を \\(V,I\\) で表せ。熱量計全体について時間 \\(\\Delta t\\) のエネルギー収支を立て、\\(s\\) を \\(P,C,H\\) で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "二つの試行の温度上昇率を \\(s_1,s_2\\) とする。未知量 \\(C,H\\) を \\(P_1,P_2,s_1,s_2\\) で表せ。横軸を \\(P\\)、縦軸を \\(s\\) とするグラフの傾きと横軸との交点の電力を文字で示せ。"
+    },
+    {
+      "id": 3,
+      "html": "試行1だけを使い、熱損失を無視して熱容量を求めた場合、その値は真の熱容量より大きいか小さいか。理由を述べよ。また、温度が大きく異なる範囲に同じ直線を用いることが適切でない理由を述べよ。"
+    },
+    {
+      "id": 4,
+      "html": "試行1では \\(V_1=6.0\\,\\mathrm V,\\ I_1=2.0\\,\\mathrm A,\\ s_1=0.010\\,\\mathrm{K/s}\\)、試行2では \\(V_2=10\\,\\mathrm V,\\ I_2=2.0\\,\\mathrm A,\\ s_2=0.020\\,\\mathrm{K/s}\\) が得られた。<p>二点をグラフに記入して直線を描き、\\(C,H\\) を求めよ。水の熱容量が \\(600\\,\\mathrm{J/K}\\) と分かっているとき、水以外の部分の熱容量と、試行1で熱損失を無視した場合の全体の熱容量を求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>抵抗を流れる電流と両端の電圧の積が、単位時間に抵抗へ供給される電気エネルギーです。</p>\\[P=VI.\\]<p>時間 \\(\\Delta t\\) に供給されたエネルギーは \\(P\\Delta t\\)、外へ移動する熱は \\(H\\Delta t\\) です。残りが熱量計の内部エネルギーを増加させます。</p>\\[P\\Delta t=C\\Delta T+H\\Delta t.\\]<p>両辺を \\(\\Delta t\\) で割り、温度上昇率の定義を使います。</p>\\[P=Cs+H,\\qquad \\boxed{s=\\frac{P-H}{C}}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>同じ温度付近の二試行では、熱容量も熱損失率も共通です。</p>\\[P_1=Cs_1+H,\\qquad P_2=Cs_2+H.\\]<p>後の式から前の式を引けば \\(H\\) が消えます。\\(P_2>P_1\\) かつ \\(C>0\\) なので \\(s_2>s_1\\) です。</p>\\[\\boxed{C=\\frac{P_2-P_1}{s_2-s_1}}\\]\\[ \\boxed{H=P_1-Cs_1=\\frac{P_1s_2-P_2s_1}{s_2-s_1}}.\\]<p>問(1)の式を \\(s=P/C-H/C\\) と見れば、グラフは傾き \\(1/C\\) の直線です。\\(s=0\\) になる電力は \\(P=H\\) です。これは測定した温度付近で外への熱の移動と供給電力が釣り合う電力に相当します。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>熱損失を無視すると、供給電力がすべて温度上昇に使われたと仮定するため、見かけの熱容量 \\(C_{\\rm app}\\) は</p>\\[C_{\\rm app}=\\frac{P_1}{s_1}=\\frac{Cs_1+H}{s_1}=C+\\frac{H}{s_1}.\\]<p>\\(H>0,\\ s_1>0\\) なので、真の熱容量より大きく見積もります。周囲との温度差が変化すれば一般に外への熱の移動の速さも変わります。狭い温度範囲で一定とした \\(H\\) を、離れた温度範囲へそのまま適用することはできません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>抵抗の電力はそれぞれ</p>\\[P_1=6.0\\times2.0=12\\,\\mathrm W,\\qquad P_2=10\\times2.0=20\\,\\mathrm W.\\]<p>グラフには二つの測定点を取り、直線で結びます。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 370 200\" role=\"img\" aria-label=\"電力12 Wと20 Wの温度上昇率0.010 K/sと0.020 K/sを結ぶ直線。横軸切片は4 W。\"><path d=\"M40 16V170H350\" stroke=\"#344454\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M102 170L312 32\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M186 115V170M270 60V170M40 115H186M40 60H270\" stroke=\"#65798a\" stroke-dasharray=\"4 4\" fill=\"none\"/><circle cx=\"186\" cy=\"115\" r=\"4\" fill=\"#195f99\"/><circle cx=\"270\" cy=\"60\" r=\"4\" fill=\"#195f99\"/><g fill=\"#263746\" font-size=\"14\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"8\" y=\"14\">s (K/s)</text><text x=\"354\" y=\"190\" text-anchor=\"end\">P (W)</text><text x=\"30\" y=\"175\">0</text><text x=\"102\" y=\"190\" text-anchor=\"middle\">4</text><text x=\"186\" y=\"190\" text-anchor=\"middle\">12</text><text x=\"270\" y=\"190\" text-anchor=\"middle\">20</text><text x=\"32\" y=\"119\" text-anchor=\"end\" font-size=\"12\">0.010</text><text x=\"32\" y=\"64\" text-anchor=\"end\" font-size=\"12\">0.020</text></g></svg><figcaption>図2　二つの観測点と直線。横軸との交点は測定点からの外挿。</figcaption></figure><p>傾きの逆数から熱容量を求めます。</p>\\[C=\\frac{20-12}{0.020-0.010}=800\\,\\mathrm{J/K}.\\]<p>試行1の電力から、蓄熱に使われる分を引きます。</p>\\[H=12-800\\times0.010=4.0\\,\\mathrm W.\\]<p>試行2でも \\(20-800\\times0.020=4.0\\,\\mathrm W\\) となります。水以外の熱容量は \\(800-600=200\\,\\mathrm{J/K}\\)、熱損失を無視した見かけの全熱容量は</p>\\[C_{\\rm app}=\\frac{12}{0.010}=1200\\,\\mathrm{J/K}.\\]<p>エネルギー収支は試行1で \\(12=8+4\\)、試行2で \\(20=16+4\\)（単位はいずれも W）となり、両測定に一致します。</p>"
+    }
+  ],
+  "numericalResult": "\\(C=8.0\\times10^2\\,\\mathrm{J/K},\\ H=4.0\\,\\mathrm W\\)、水以外 \\(2.0\\times10^2\\,\\mathrm{J/K}\\)、見かけの全熱容量 \\(1.2\\times10^3\\,\\mathrm{J/K}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      2,
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "heat-loss-calorimetry",
+    "afterQuestion": 4,
+    "params": {
+      "C": 800,
+      "H": 4,
+      "P1": 12,
+      "P2": 20,
+      "tMax": 20,
+      "duration": 8
+    },
+    "caption": "図3　二試行を同じ経過時間で比較する。狭い温度範囲のモデルであり、20秒間を約8秒で再生する。",
+    "learningGoal": "入力エネルギーが蓄熱と熱損失に分かれること、電力差が温度上昇率の差になることを確認する。"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>熱量測定では、供給されたエネルギーのすべてが試料の温度上昇に使われるとは限りません。容器の熱容量や周囲への熱移動を分離できれば、試料の熱容量の推定が改善します。二つの入力条件を比較して共通する未知量を消去するのは、測定装置の校正や熱特性の評価にも役立つ考え方です。</p><p>おばさんは水を二度温めて、熱量計の熱容量と熱損失率を求めました。次に何を測るつもりなのかは、まだ分かりません。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：温度差に比例する熱損失",
+    "html": "<p>通常問題では熱損失率を狭い範囲で一定としました。ここでは周囲の温度 \\(T_{\\rm a}\\) が一定で、熱損失率が \\(h(T-T_{\\rm a})\\) に比例する集中熱容量モデルを考えます。\\(h\\) は装置全体の熱コンダクタンス（単位 \\(\\mathrm{W/K}\\)）です。温度 \\(T\\) が装置内で一様とみなせることが前提です。</p>\\[C\\frac{dT}{dt}=P-h(T-T_{\\rm a}).\\]<p>一定の電力では、定常温度は \\(T_\\infty=T_{\\rm a}+P/h\\) です。差 \\(u=T-T_\\infty\\) を導入すると</p>\\[\\frac{du}{dt}=-\\frac hC u.\\]<p>この式を満たす関数は \\(u(t)=u(0)e^{-ht/C}\\) です。微分して元の式に戻ることを確かめられます。初期温度を \\(T_0\\) とすれば</p>\\[T(t)=T_\\infty+(T_0-T_\\infty)e^{-ht/C}.\\]<p>時間定数 \\(C/h\\) は温度差が初期値の \\(1/e\\) になる時間です。開始時刻での温度上昇率は \\(s=(P-h(T_0-T_{\\rm a}))/C\\) となり、通常問題の \\(H=h(T_0-T_{\\rm a})\\) に対応します。例えば \\(T_0-T_{\\rm a}=10\\,\\mathrm K\\) なら \\(h=0.40\\,\\mathrm{W/K}\\)、時間定数は \\(2000\\,\\mathrm s\\) です。20秒はその100分の1なので初期の短時間近似と整合します。放射・蒸発が大きい場合や装置内部の温度が一様でない場合には、より詳細なモデルが必要です。</p>"
+  },
+  "sources": [
+    {
+      "title": "芝浦工業大学 2025年度前期 2月3日 物理 第4問（提供PDF pp.9–10）",
+      "url": "https://www.shibaura-it.ac.jp/examinee/undergraduate/past_issue/2025.html",
+      "scope": "2026-12-30 提供画像PDF p.9–10を目視。熱量計・熱損失の物理テーマのみ。大学ページは資料識別用の入口、転載・翻案許諾未確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 9.5 Electrical Energy and Power",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power",
+      "scope": "2026-12-30 HTML本文確認。電力の一般法則のみ参照。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 1.4 Heat Transfer, Specific Heat, and Calorimetry",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry",
+      "scope": "2026-12-30 HTML本文確認。熱容量とエネルギー移動の一般法則のみ参照。"
+    },
+    {
+      "title": "OpenStax College Physics 2e, 14.5 Conduction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/14-5-conduction",
+      "scope": "2026-12-30 HTML本文確認。温度差と熱移動率の関係のみ参照。"
+    }
+  ],
+  "rightsReview": "原典の混合実験、水当量、材質選択、数値・図・誘導は使用せず、二入力の線形逆問題として独自構成。利用許諾未確認のため物理テーマのみ。第三者独立レビュー未実施。",
+  "verification": "高校範囲の収支と一次関数による自己試解、二測定への代入、単位、H=0の極限、数値の検算。固有モデルテストとCIを別途実施。人間の独立試解未実施。"
+}
