@@ -153,6 +153,8 @@ const mixtureTarget=problems.find(p=>p.id==='THM-006');
 if(scope?.problems?.includes('THM-006')&&mixtureTarget&&!problemTargets.includes(mixtureTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mixtureTarget);}
 const gasSpringTarget=problems.find(p=>p.id==='THM-008');
 if(scope?.problems?.includes('THM-008')&&gasSpringTarget&&!problemTargets.includes(gasSpringTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(gasSpringTarget);}
+const betaTarget=problems.find(p=>p.id==='ATM-013');
+if(scope?.problems?.includes('ATM-013')&&betaTarget&&!problemTargets.includes(betaTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(betaTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -274,6 +276,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-comparison-ten]').click();await player.screenshot({path:info.outputPath('thm007-'+width+'.png')});
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='ATM-013'){
+      const player=page.locator('[data-animation-kind="beta-threshold"]'),exc=player.locator('[data-beta-excitation]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await exc.selectOption('0');await slider.fill('1.4');await expect(out).toContainText('陽電子放出 Q = 0.378 MeV（可能）');
+        await exc.selectOption('0.45');await expect(out).toContainText('陽電子放出 Q = -0.072 MeV（不可）');await expect(player.locator('[data-beta-graphic] svg')).toBeVisible();
+        await exc.selectOption('0');await slider.fill('1.022');await expect(out).toContainText('しきい値（不可）');
+      }
+      await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0.8');await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(.8);await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await player.locator('[data-reset]').click();await page.emulateMedia({media:'print'});await expect(play).toBeHidden();await expect(player.locator('[data-beta-graphic] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='ATM-011'){
       const player=page.locator('[data-animation-kind="two-body-decay"]'),ratio=player.locator('[data-mass-ratio]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
