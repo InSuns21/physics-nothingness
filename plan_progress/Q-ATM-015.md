@@ -1,6 +1,8 @@
 # Q-ATM-015 — 重さの違う粒子をはじき飛ばして速さを比べるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-125759-atm015
+着手: 2026-12-30T12:57:59+09:00
 
 依存: FORM-ATM、FORM-MEC（台帳を正とする）
 成果物: content/problems/atm/ATM-015.json、docs/audits/Q-ATM-015.md、必要な解析・表示・テスト
