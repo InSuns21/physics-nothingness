@@ -1,3 +1,4 @@
+import {attachBankedPlayer} from './banked-support-player.mjs';
 import {attachPacketPlayer} from './string-packets-player.mjs';
 import {attachCircularPlayer} from './circular-flux-player.mjs';
 import {attachSlitPlayer} from './single-slit-player.mjs';
@@ -56,6 +57,7 @@ const q=(root,s)=>root.querySelector(s);
 const qa=(root,s)=>Array.from(root.querySelectorAll(s));
 const byId=id=>document.getElementById(id);
 const players=[];
+for(const root of qa(document,'[data-animation-kind="banked-support"]'))players.push(attachBankedPlayer(root));
 for(const root of qa(document,'[data-animation-kind="orbit-shift"]'))players.push(attachOrbitPlayer(root));
 for(const root of qa(document,'[data-animation-kind="spring-drop"]'))players.push(attachSpringDropPlayer(root));
 for(const root of qa(document,'[data-animation-kind="water-cart"]'))players.push(attachWaterCartPlayer(root));

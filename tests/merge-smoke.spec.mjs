@@ -113,6 +113,8 @@ if(scope?.problems?.includes('SHM-002')&&seriesTarget&&!problemTargets.includes(
 const packetTarget=problems.find(p=>p.id==='WAV-003');
 if(scope?.problems?.includes('WAV-003')&&packetTarget&&!problemTargets.includes(packetTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(packetTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
+const bankedTarget=problems.find(p=>p.id==='MEC-008');
+if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -196,6 +198,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions')).toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='MEC-008'){
+      const player=page.locator('[data-animation-kind="banked-support"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);}
+      await slider.fill('20');await expect(out).toContainText('N_A = 100.0 N');await expect(out).toContainText('N_B = 900.0 N');
+      await player.locator('[data-slope]').selectOption('0.2');await expect(out).toContainText('N_A = 333.4 N');
+      await slider.fill('30');await expect(out).toContainText('両点接触不可');
+      await player.locator('[data-mode]').selectOption('wheel');await expect(out).toContainText('変位上限超過');
+      await slider.fill('80');await expect(out).toContainText('変位範囲内');
+      await slider.fill('100');await expect(out).toContainText('48.0 mm');
+      await player.locator('[data-reset]').click();await expect(slider).toHaveValue('60');
+      await player.locator('[data-play]').click();await expect(player.locator('[data-play]')).toHaveAttribute('aria-pressed','true');await player.locator('[data-play]').click();
+    }
     if(p.id==='OPT-014'){
       const player=page.locator('[data-animation-kind="concave-mirror"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
       for(const width of [1280,768,390]){await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);}
