@@ -124,6 +124,8 @@ const braggTarget=problems.find(p=>p.id==='ATM-008');
 if(scope?.problems?.includes('ATM-008')&&braggTarget&&!problemTargets.includes(braggTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(braggTarget);}
 const modeTarget=problems.find(p=>p.id==='WAV-006');
 if(scope?.problems?.includes('WAV-006')&&modeTarget&&!problemTargets.includes(modeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(modeTarget);}
+const photonRecoilTarget=problems.find(p=>p.id==='ATM-016');
+if(scope?.problems?.includes('ATM-016')&&photonRecoilTarget&&!problemTargets.includes(photonRecoilTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(photonRecoilTarget);}
 const representativeFormula=formulas.find(f=>f.id==='WAV-BASIC-01')||formulas[0];
 const bankedTarget=problems.find(p=>p.id==='MEC-008');
 if(scope?.problems?.includes('MEC-008')&&bankedTarget&&!problemTargets.includes(bankedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bankedTarget);}
@@ -435,6 +437,18 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await expect(out).toContainText('衝突前');await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
       }
       await slider.fill('1');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='ATM-016'){
+      const player=page.locator('[data-animation-kind="photon-recoil"]'),mass=player.locator('[data-recoil-rest]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await mass.selectOption('2000');await slider.fill('2');await expect(out).toContainText('K = 1.000 keV');
+        await mass.selectOption('4000');await expect(out).toContainText('K = 0.500 keV');await slider.fill('4');await expect(out).toContainText('K = 2.000 keV');
+        await expect(player.locator('[data-recoil-graphic] svg')).toBeVisible();
+      }
+      await player.locator('[data-reset]').click();await expect(slider).toHaveValue('2');await expect(out).toContainText('K = 1.000 keV');
+      await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(2);await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+      await player.locator('[data-reset]').click();await page.emulateMedia({media:'print'});await expect(play).toBeHidden();await expect(player.locator('[data-recoil-graphic] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='ATM-011'){
       const player=page.locator('[data-animation-kind="two-body-decay"]'),ratio=player.locator('[data-mass-ratio]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');

@@ -1,6 +1,8 @@
 # Q-MEC-107 — 二つの星の動く速さを比べるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-164719-shm104
+着手: 2026-12-30T17:04:25+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-107.json, docs/audits/Q-MEC-107.md, tests/q-mec-107.test.mjs（必要な固有検査）
