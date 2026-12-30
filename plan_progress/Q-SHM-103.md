@@ -1,6 +1,8 @@
 # Q-SHM-103 — 振動する台車に小さなおもりを載せるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261230-185033-shm103
+着手: 2026-12-30T19:07:31+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/shm/SHM-103.json, docs/audits/Q-SHM-103.md, tests/q-shm-103.test.mjs（必要な固有検査）
