@@ -1,0 +1,131 @@
+{
+  "id": "MIX-102",
+  "title": "温めた透明な板を通る光の縞を数えるおばさん",
+  "category": "MIX",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "干渉",
+    "近似",
+    "誤差",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 24,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "OPT-SPEED-01",
+    "WAV-PHASE-01",
+    "THM-TEMP-01"
+  ],
+  "prerequisites": [
+    "屈折率と媒質中の波長",
+    "光の干渉と位相差",
+    "文字式の展開と一次近似"
+  ],
+  "assumptions": [
+    "空気の屈折率は1とし、温度変化によって変わらない。透明板以外の部品の位置・光学的性質は一定。",
+    "板は一様な温度で自由に膨張する。光は板に垂直に入射し、板を一度だけ通過する。板の表面からの反射光は無視する。"
+  ],
+  "problem": "<p>あるおばさんは、図1のように単色光を半透鏡で二つの経路A、Bに分け、再び半透鏡で重ねてスクリーン上に干渉縞を作る装置を用意した。二つの経路の幾何学的な長さは等しく、経路Aにだけ透明な板を置く。スクリーンには、光を重ねる際のわずかな角度の差によって平行な縞が生じる。この角度や縞間隔は温度によって変わらない。</p><p>空気中の波長を \\(\\lambda\\)、板の初めの厚さと屈折率を \\(d_0,n_0\\) とする。おばさんは板の温度を初めの温度から \\(\\theta\\) だけ変えた。このとき板の厚さ \\(d\\) と屈折率 \\(n\\) は、それぞれ次の式に従うものとする。</p>\\[d=d_0(1+\\alpha\\theta),\\qquad n=n_0+\\beta\\theta.\\]<p>\\(\\alpha,\\beta\\) はこの温度範囲では一定とする。スクリーン上の点Pを初めに明線が通るよう調節し、温度をゆっくり変えながらPを通過する縞の数を記録した。縞が一間隔分移動するごとに1と数え、経路Aの光の遅れが増す向きを正とした符号付きの移動量を \\(N\\) とする。整数に満たない分も縞の位置から求められる。</p>",
+  "diagram": {
+    "caption": "図1　光路の上面模式図。経路Aでは板を一度だけ透過する。スクリーンで光をわずかに交差させるための調整は省略した。",
+    "svg": "<svg viewBox=\"0 0 420 250\" role=\"img\" aria-label=\"左の光源から半透鏡S1で二経路に分かれ、上側Aは鏡M1から透明板を透過し、下側Bは鏡M2で反射する。半透鏡S2で合流し右のスクリーンに達する。\"><defs><marker id=\"mix102-ray\" viewBox=\"0 0 8 8\" refX=\"7\" refY=\"4\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L8 4 0 8Z\" fill=\"#226d99\"/></marker></defs><g stroke=\"#415362\" stroke-width=\"2\" fill=\"none\"><rect x=\"12\" y=\"153\" width=\"40\" height=\"24\" rx=\"3\" fill=\"#f1f5f7\"/><path d=\"M356 25V95\" stroke-width=\"5\"/><path d=\"M88 177L112 153M88 72L112 48M268 177L292 153M268 72L292 48\" stroke-width=\"5\" stroke=\"#8295a3\"/><path d=\"M88 177L112 153M268 72L292 48\" stroke=\"#588fb1\" stroke-width=\"3\" stroke-dasharray=\"4 3\"/><rect x=\"176\" y=\"35\" width=\"28\" height=\"50\" fill=\"#dceef5\"/><path d=\"M176 91V105M204 91V105M176 100H204M176 96V104M204 96V104\" stroke-width=\"1.1\"/></g><g fill=\"none\" stroke=\"#226d99\" stroke-width=\"2\"><path d=\"M52 165H72H100\"/><path d=\"M100 165V113V60H144H280\"/><path d=\"M100 165H190H280V112V60\"/><path d=\"M280 60H323H356\"/><g marker-end=\"url(#mix102-ray)\"><path d=\"M67 165H80\"/><path d=\"M100 132V115\"/><path d=\"M126 60H143\"/><path d=\"M222 60H239\"/><path d=\"M174 165H191\"/><path d=\"M280 132V115\"/><path d=\"M311 60H328\"/></g></g><g fill=\"#263746\" font-size=\"14\" text-anchor=\"middle\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"3\"><text x=\"32\" y=\"146\">光源</text><text x=\"100\" y=\"41\">M₁</text><text x=\"280\" y=\"41\">S₂</text><text x=\"100\" y=\"196\">S₁</text><text x=\"280\" y=\"196\">M₂</text><text x=\"190\" y=\"24\">透明板</text><text x=\"190\" y=\"121\">d</text><text x=\"143\" y=\"47\">A</text><text x=\"191\" y=\"186\">B</text><text x=\"377\" y=\"20\">画面</text><text x=\"375\" y=\"66\">P</text><text x=\"210\" y=\"231\">S₁、S₂：半透鏡　M₁、M₂：鏡</text></g><circle cx=\"356\" cy=\"60\" r=\"3.5\" fill=\"#a64b21\"/></svg>"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>厚さ \\(d\\)、屈折率 \\(n\\) の板を通過する間の光の位相の進み方を、同じ距離の空気中を進む場合と比較せよ。経路Aの空気換算の光路長が経路Bよりどれだけ長いかを \\(D\\) として表し、初めからの変化量 \\(\\Delta D\\) と \\(N\\) の関係を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>\\(\\Delta D\\) を \\(d_0,n_0,\\alpha,\\beta,\\theta\\) を用いて正確に表せ。ただし「正確に」とは問題で与えた二つの温度依存式をそのまま用いるという意味である。さらに \\(\\theta^2\\) の項を無視する一次近似で \\(\\Delta D\\) と \\(\\beta\\) をそれぞれ表せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(\\alpha,\\beta\\) がともに未知の場合を考える。同じ材質で初めの厚さだけが異なる二枚の板を用い、それぞれ同じ温度上昇で \\(N\\) を測っても、二つの係数を個別に決めることができない理由を説明せよ。一次近似だけでなく、問2の正確な式でも成り立つかを確かめよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(d_0=12.0\\,\\mathrm{mm}\\)、\\(n_0=1.50\\)、\\(\\lambda=600\\,\\mathrm{nm}\\)、\\(\\alpha=1.00\\times10^{-5}\\,\\mathrm{K^{-1}}\\) の板を用い、\\(\\theta=20.0\\,\\mathrm K\\) で \\(N=+8.00\\) を得た。問2の正確な式から \\(\\beta\\) を求めよ。さらに、二次項が縞何本分に相当するか、および熱膨張を完全に無視して推定した \\(\\beta\\) が一次近似での推定値より何パーセント大きくなるかを求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>板の中でも光の振動数は変わりません。空気中の波長が \\(\\lambda\\) なら、屈折率 \\(n\\) の板の中では波長が \\(\\lambda/n\\) になります。距離 \\(d\\) を進む間の周期の数は、板の中では \\(nd/\\lambda\\)、空気中では \\(d/\\lambda\\) です。</p>\\[\\frac{nd}{\\lambda}-\\frac d\\lambda=\\frac{(n-1)d}{\\lambda}.\\]<p>板は空気の一部分を置き換えており、幾何学的な経路全体は同じ長さです。したがって、この周期数の差に空気中の波長を掛けた量が求める光路差です。</p>\\[\\boxed{D=(n-1)d}.\\]<p>初めの値は \\(D_0=(n_0-1)d_0\\) です。温度変化による相対的な位相の遅れは \\(2\\pi\\Delta D/\\lambda\\) であり、位相の遅れが \\(2\\pi\\) 増すごとに縞は一間隔だけ移動します。初めの位相を差し引き、問題で定めた符号を使うと</p>\\[\\boxed{\\Delta D=(n-1)d-(n_0-1)d_0}, .\\]\\[\\boxed{N=\\frac{\\Delta D}{\\lambda}}.\\]<p>板を通るのは一度だけなので、往復の干渉計のように2倍にはなりません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>問1の光路差に温度による二つの変化を同時に代入します。</p>\\[\\begin{aligned}\\Delta D&=(n_0-1+\\beta\\theta)d_0(1+\\alpha\\theta)\\\\&\\quad-(n_0-1)d_0\\\\&=d_0\\{(n_0-1)\\alpha\\theta+\\beta\\theta+\\alpha\\beta\\theta^2\\}.\\end{aligned}\\]<p>ここで、厚さだけが変わることによる項は \\((n_0-1)d_0\\alpha\\theta\\)、屈折率だけが変わることによる項は \\(d_0\\beta\\theta\\) です。同時に変化するため積の項も残ります。</p>\\[\\boxed{\\Delta D=d_0\\theta\\{\\beta+(n_0-1)\\alpha+\\alpha\\beta\\theta\\}}.\\]<p>二次項が必要な精度に比べて十分小さいとき、一次近似は</p>\\[\\boxed{\\Delta D\\simeq d_0\\theta\\{\\beta+(n_0-1)\\alpha\\}}.\\]<p>\\(\\theta\\ne0\\) とし、問1の \\(\\Delta D=\\lambda N\\) を代入して未知の係数を分離します。</p>\\[\\frac{\\lambda N}{d_0\\theta}\\simeq\\beta+(n_0-1)\\alpha,\\]\\[\\boxed{\\beta\\simeq\\frac{\\lambda N}{d_0\\theta}-(n_0-1)\\alpha}.\\]<p>熱膨張で板が長くなった分だけ空気の部分が短くなるため、熱膨張の係数には \\(n_0\\) ではなく \\(n_0-1\\) が掛かります。一次項が互いに打ち消し合う場合には、二次項の相対的な重要性が増すので注意します。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>二枚の初めの厚さを \\(d_1,d_2\\)、それぞれの縞の移動量を \\(N_1,N_2\\) とします。同じ材質・温度変化・波長なので、一次近似では</p>\\[\\frac{\\lambda N_1}{d_1\\theta}\\simeq\\beta+(n_0-1)\\alpha,\\]\\[\\frac{\\lambda N_2}{d_2\\theta}\\simeq\\beta+(n_0-1)\\alpha.\\]<p>左辺の測定値は異なる厚さで割ると同じ値になります。二つの式は独立ではなく、未知の \\(\\alpha,\\beta\\) に対して一つの組合せしか与えません。正確な式でも</p>\\[\\frac{\\lambda N_1}{d_1\\theta}=\\frac{\\lambda N_2}{d_2\\theta}=\\beta(1+\\alpha\\theta)+(n_0-1)\\alpha.\\]<p>右辺は初めの厚さに依存しないので、結論は同じです。たとえば右辺の測定値を \\(C\\) とおけば、正確なモデルで可能な係数は</p>\\[\\beta=\\frac{C-(n_0-1)\\alpha}{1+\\alpha\\theta}.\\]<p>厚さが正である範囲のさまざまな \\(\\alpha\\) に対し、異なる \\(\\beta\\) が同じ測定値を与えます。厚さを変えるだけでは両者を分離できず、熱膨張そのものを別途測定するなどの独立した情報が必要です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>まず温度変化あたりの規格化した光路差を求めます。</p>\\[\\begin{aligned}C&=\\frac{\\lambda N}{d_0\\theta}\\\\&=\\frac{600\\times10^{-9}\\times8.00}{12.0\\times10^{-3}\\times20.0}\\\\&=2.00\\times10^{-5}\\,\\mathrm{K^{-1}}.\\end{aligned}\\]<p>問3の正確な式に代入します。熱膨張だけの項は \\((1.50-1)(1.00\\times10^{-5})=5.00\\times10^{-6}\\,\\mathrm{K^{-1}}\\) です。</p>\\[\\begin{aligned}\\beta&=\\frac{C-(n_0-1)\\alpha}{1+\\alpha\\theta}\\\\&=\\frac{1.50\\times10^{-5}}{1.000200}\\,\\mathrm{K^{-1}}\\\\&\\simeq\\boxed{1.50\\times10^{-5}\\,\\mathrm{K^{-1}}}.\\end{aligned}\\]<p>以下では丸める前の \\(\\beta\\) を用います。二次項の光路差は</p>\\[\\begin{aligned}D_2&=d_0\\alpha\\beta\\theta^2\\\\&\\simeq7.20\\times10^{-10}\\,\\mathrm m.\\end{aligned}\\]<p>縞の移動量に換算するには波長で割ります。</p>\\[\\boxed{\\frac{D_2}{\\lambda}\\simeq1.20\\times10^{-3}}.\\]<p>この例では二次項は1本の縞間隔の約0.12%です。一次近似では \\(\\beta_1=1.50\\times10^{-5}\\,\\mathrm{K^{-1}}\\) となる一方、熱膨張自体を無視すると \\(\\beta_{\\rm no}=C=2.00\\times10^{-5}\\,\\mathrm{K^{-1}}\\) です。よって過大評価は</p>\\[\\frac{\\beta_{\\rm no}-\\beta_1}{\\beta_1}\\times100\\simeq\\boxed{33.3\\%}.\\]<p>二次項を捨てられることと、熱膨張の一次項を捨てられることは別です。縞の総数を十分正確に測っても、膨張を無視したモデルでは大きな系統的なずれが残ります。</p>"
+    }
+  ],
+  "numericalResult": "\\(\\beta=1.50\\times10^{-5}\\,\\mathrm{K^{-1}}\\)、二次項は \\(1.20\\times10^{-3}\\) 本分、膨張無視による一次近似値からの過大評価 \\(33.3\\%\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "thermo-optic-fringes",
+    "afterQuestion": 4,
+    "params": {
+      "d0": 0.012,
+      "n0": 1.5,
+      "lambda": 6e-7,
+      "alpha": 0.00001,
+      "beta": 0.000014997000599880025,
+      "maxTemp": 20,
+      "duration": 10
+    },
+    "caption": "図2　温度差を変えたときの縞の移動と光路差の内訳。縞の間隔は画面用に一定とし、明暗は等振幅の二光の重ね合わせで規格化。実際の加熱時間ではない。",
+    "learningGoal": "屈折率変化と熱膨張の両方が縞を動かすこと、および小さな二次項と無視できない一次項を区別する。"
+  },
+  "lecture": {
+    "title": "光路差測定の感度と係数の分離",
+    "html": "<p>光路差 \\(D=(n-1)d\\) は二つの変数 \\(n,d\\) の関数です。一方だけ変えた場合の変化率を偏微分と呼び、他方を固定して計算します。</p>\\[\\frac{\\partial D}{\\partial n}=d,\\qquad\\frac{\\partial D}{\\partial d}=n-1.\\]<p>二つが同時に少し変化する場合、一次の変化を足した全微分は</p>\\[\\mathrm dD=d\\,\\mathrm dn+(n-1)\\,\\mathrm dd.\\]<p>初期状態では \\(\\mathrm dn=\\beta\\,\\mathrm d\\theta\\)、\\(\\mathrm dd=d_0\\alpha\\,\\mathrm d\\theta\\) なので、温度に対する初期の変化率は</p>\\[\\left.\\frac{\\mathrm dD}{\\mathrm d\\theta}\\right|_{\\theta=0}=d_0\\{\\beta+(n_0-1)\\alpha\\}.\\]<p>これは問2の一次項の係数です。有限の温度差では、さらに \\(\\Delta n\\Delta d\\) が生じます。</p><p>正確なモデルで \\(Y(\\theta)=\\lambda N/(d_0\\theta)\\) とおくと</p>\\[Y(\\theta)=A+B\\theta,\\qquad A=\\beta+(n_0-1)\\alpha,\\quad B=\\alpha\\beta.\\]<p>異なる温度差のデータから直線の切片 \\(A\\) と傾き \\(B\\) を測れたとします。\\(\\alpha\\ne0\\) なら \\(\\beta=B/\\alpha\\) なので、\\(A=B/\\alpha+(n_0-1)\\alpha\\) から</p>\\[(n_0-1)\\alpha^2-A\\alpha+B=0.\\]<p>一般には二次方程式の二つの解が候補となるため、温度を変えた測定だけでも一意とは限りません。さらに本問の二次項は縞間隔の千分の一程度なので、実際には小さな測定誤差が傾き \\(B\\) の推定に大きく影響します。独立した厚さ測定が有効なのはこのためです。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>光学材料の屈折率が温度によってどれほど変わるかを知ることは、精密な光学系の温度安定性を評価するうえで重要です。干渉を使った光路測定と別の方法で得た熱膨張のデータを組み合わせることで、屈折率の温度依存性を求める測定研究が行われています（Parker と Popov、1971年）。実際の測定では空気の屈折率や温度分布、光学部品の変位も考慮します。</p><p>おばさんは透明板の温度係数を求めることができました。暖かい板を使って何を作る予定なのかは、まだ決まっていないようです。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 3, 1.3 Refraction",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/1-3-refraction",
+      "scope": "2026-12-30 HTML本文確認。屈折率と光速・波長の一般法則。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 3, 3.5 The Michelson Interferometer",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/3-5-the-michelson-interferometer",
+      "scope": "2026-12-30 HTML本文確認。縞の周期と光路差のみ参照。往復機構ではなく独自の片道透過型を設計。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 1.3 Thermal Expansion",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion",
+      "scope": "2026-12-30 HTML本文確認。線膨張係数の意味と小変化のモデル。"
+    },
+    {
+      "title": "C. J. Parker and W. A. Popov, Experimental determination of the effect of temperature on refractive index and optical path length of glass (Applied Optics 10, 2137, 1971)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20111284/",
+      "scope": "2026-12-30 書誌・抄録確認。干渉と独立した膨張測定による屈折率温度係数の測定という実際の用途。実測値・図・本文は使用しない。"
+    }
+  ],
+  "rightsReview": "original。標準法則の照合と実際の用途の確認のみ。片道干渉計の装置図、温度依存モデル、逆推定・同定不能性・二次項の検討、数値、解説を独立構成。原典の文章・図版・実測値・特徴的な設問配列の転載や翻案なし。",
+  "verification": "高校範囲の自己試解、数値代入と周期数による独立検算、初期値・熱膨張なし・屈折率変化なし・単位と符号の確認。独立した人間の試解・実測は未実施。固有単体検査と限定ブラウザスモークを追加。"
+}
