@@ -1,6 +1,8 @@
 # Q-SHM-101 — 斜面の角度を変えてばねを伸ばすおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-q-shm-101-20261230-174329
+着手: 2026-12-30T17:43:29+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/shm/SHM-101.json, docs/audits/Q-SHM-101.md, tests/q-shm-101.test.mjs（必要な固有検査）
