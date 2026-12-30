@@ -1,6 +1,6 @@
 # Q-MEC-112 — 直角に曲がった棒の端を引き続けるおばさん
 
-状態: 未着手
+状態: 完了（マージで確定）
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-112.json, docs/audits/Q-MEC-112.md, 必要な固有テスト・操作図
@@ -20,3 +20,7 @@ MEC-006の穴あき円板、MEC-102の壁と床の摩擦限界とは異なる折
 ## 完了条件
 
 AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、prompts/solution-explanation.md に従う。高校範囲の独立試解、標準解法・全小問の検算、単位・符号・極限、設定図、途中式を含む詳細解説、科学技術コラム・必要な大学入門、解説アニメーション、出典・権利・独自性、PC/モバイル/印刷を検証。claim PR・必須CI・実装PRのマージを完了し、未確認事項を明示する。
+
+PR: #437（claim #430）
+
+実装: MEC-112、bent-rod 操作図、公式相互参照、単体・ブラウザ検証。監査: docs/audits/Q-MEC-112.md。CI 成功をマージ条件とする。人間による目視は未実施。

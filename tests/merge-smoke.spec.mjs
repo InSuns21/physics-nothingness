@@ -230,6 +230,8 @@ const rodWall102Target=problems.find(p=>p.id==='MEC-102');
 if(scope?.problems?.includes('MEC-102')&&rodWall102Target&&!problemTargets.includes(rodWall102Target)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rodWall102Target);}
 const phaseTarget=problems.find(p=>p.id==='WAV-015');
 if(scope?.problems?.includes('WAV-015')&&phaseTarget&&!problemTargets.includes(phaseTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(phaseTarget);}
+const bentTarget=problems.find(p=>p.id==='MEC-112');
+if(scope?.problems?.includes('MEC-112')&&bentTarget&&!problemTargets.includes(bentTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(bentTarget);}
 const radialPullTarget=problems.find(p=>p.id==='MEC-105');
 if(scope?.problems?.includes('MEC-105')&&radialPullTarget&&!problemTargets.includes(radialPullTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(radialPullTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
@@ -336,6 +338,22 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       }
       await page.emulateMedia({media:'print'});
       await expect(player.locator('[data-radial-graphic] svg')).toBeVisible();
+      await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MEC-112'){
+      const player=page.locator('[data-animation-kind="bent-rod"]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-bent-sixty]').click();
+        await expect(out).toContainText('張力 = 30.00 N');
+        await expect(out).toContainText('Rᵧ = 4.02 N');
+        await expect(player.locator('[data-bent-arm]')).toBeVisible();
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('張力 = 15.00 N');
+        await expect(out).toContainText('Rᵧ = 30.00 N');
+      }
+      await page.emulateMedia({media:'print'});
+      await expect(player.locator('svg')).toBeVisible();
       await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-102'){
