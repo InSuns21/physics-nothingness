@@ -1,6 +1,8 @@
 # Q-MEC-114 — 球の中の穴に小球を通して時刻を測るおばさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261230-185050-mec113
+着手: 2026-12-30T19:11:22+09:00
 
 依存: FORM-MEC、FORM-MATH（台帳を正とする）
 成果物: content/problems/mec/MEC-114.json, docs/audits/Q-MEC-114.md, 必要な固有テスト・操作図
