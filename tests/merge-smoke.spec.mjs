@@ -542,8 +542,8 @@ const coincidenceTarget=problems.find(p=>p.id==='SHM-104');
 if(scope?.problems?.includes('SHM-104')&&coincidenceTarget&&!problemTargets.includes(coincidenceTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(coincidenceTarget);}
 const powerTarget=problems.find(p=>p.id==='EM-024');
 if(scope?.problems?.includes('EM-024')&&powerTarget&&!problemTargets.includes(powerTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(powerTarget);}
-const rodTarget=problems.find(p=>p.id==='MEC-102');
-if(scope?.problems?.includes('MEC-102')&&rodTarget&&!problemTargets.includes(rodTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rodTarget);}
+const rodWall102Target=problems.find(p=>p.id==='MEC-102');
+if(scope?.problems?.includes('MEC-102')&&rodWall102Target&&!problemTargets.includes(rodWall102Target)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(rodWall102Target);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
