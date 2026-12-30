@@ -1,6 +1,8 @@
 # Q-SHM-102 — 上下に動く箱の中で振り子を揺らすおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-q-shm-102-20261230-175539
+着手: 2026-12-30T17:55:39+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/shm/SHM-102.json, docs/audits/Q-SHM-102.md, tests/q-shm-102.test.mjs（必要な固有検査）
