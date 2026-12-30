@@ -1,6 +1,8 @@
 # Q-MIX-103 — 管の中の音の間隔を温度ごとに測るおじさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-mix103-20261230-172743
+着手: 2026-12-30T17:40:21+09:00
 
 依存: FORM-WAV, FORM-THM（台帳を正とする）
 成果物: content/problems/mix/MIX-103.json, docs/audits/Q-MIX-103.md, tests/q-mix-103.test.mjs（必要な固有検査）
