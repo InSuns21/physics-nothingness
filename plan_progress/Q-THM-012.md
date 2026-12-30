@@ -1,6 +1,9 @@
 # Q-THM-012 — 分子がぶつかるまでの距離を比べるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-113235-qthm012
+着手: 2026-12-30T11:32:35+09:00
+成果物: content/problems/thm/THM-012.json、docs/audits/Q-THM-012.md、必要な解説アニメーション・検査
 
 依存: FORM-THM
 
