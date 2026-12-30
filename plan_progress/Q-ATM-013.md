@@ -1,6 +1,8 @@
 # Q-ATM-013 — 原子の質量の表から起こる変化を選ぶおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-atm011-20261230-113344
+着手: 2026-12-30T11:44:37+09:00
 
 依存: FORM-ATM
 成果物: content/problems/atm/ATM-013.json、docs/audits/Q-ATM-013.md、必要な解析・表示・テスト
