@@ -1,0 +1,9 @@
+import {phaseParams,phaseState,phaseGraphic,phaseOutput} from './physics/phase-sensor-wave.mjs';
+export function attachPhasePlayer(root){
+ const p=phaseParams(JSON.parse(root.dataset.animation)),slider=root.querySelector('[data-time]'),speed=root.querySelector('[data-phase-speed]'),play=root.querySelector('[data-play]'),graphic=root.querySelector('[data-phase-graphic]'),out=root.querySelector('[data-state]');let timer=null;
+ function draw(){const s=phaseState(p,Number(slider.value),Number(speed.value));slider.setAttribute('aria-valuetext',(s.t*1000).toFixed(1)+' ms');graphic.innerHTML=phaseGraphic(p,s);out.textContent=phaseOutput(s);}
+ function stop(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='再生';play.setAttribute('aria-pressed','false');}
+ play.addEventListener('click',()=>{if(timer!==null){stop();return;}if(Number(slider.value)>=p.maxTick)slider.value='0';const start=performance.now(),initial=Number(slider.value);play.textContent='停止';play.setAttribute('aria-pressed','true');timer=setInterval(()=>{slider.value=String(Math.min(p.maxTick,Math.floor(initial+p.maxTick*(performance.now()-start)/(1000*p.duration))));draw();if(Number(slider.value)>=p.maxTick)stop();},50);});
+ slider.addEventListener('input',()=>{stop();draw();});speed.addEventListener('change',()=>{stop();draw();});root.querySelector('[data-reset]').addEventListener('click',()=>{stop();slider.value='0';speed.value=String(p.speeds[0]);draw();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});root.closest('details')?.addEventListener('toggle',e=>{if(!e.target.open)stop();});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',stop);if('IntersectionObserver'in window)new IntersectionObserver(es=>{if(!es[0].isIntersecting)stop();}).observe(root);return stop;
+}

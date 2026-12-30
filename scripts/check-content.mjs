@@ -1,3 +1,4 @@
+import {phaseParams} from '../src/physics/phase-sensor-wave.mjs';
 import {bridgeParams} from '../src/physics/dual-null-bridge.mjs';
 import {coincidenceParams} from '../src/physics/shm-coincidence.mjs';
 import {pulleyParams} from '../src/physics/movable-pulley.mjs';
@@ -133,3 +134,5 @@ for(const p of problems)if(p.animation.kind==='movable-pulley')pulleyParams(p.an
 for(const p of problems)if(p.animation.kind==='shm-coincidence')coincidenceParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='dual-null-bridge')bridgeParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='phase-sensor-wave')phaseParams(p.animation.params);
