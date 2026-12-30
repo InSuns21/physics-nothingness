@@ -2841,5 +2841,53 @@
     "asset": "docs/audits/REF-WASEDA-2000-2004.md, plan/candidates.md, plan/tasks.json（採用子計画）",
     "dependencies": [],
     "detail": "指定松濤舎・公式資料から2000〜2004年度の物理全大問を調査し、初回REF-WASEDAを補完。独立性・権利・重複・高校範囲を監査して良質な虚無の候補を登録。"
+  },
+  {
+    "id": "REF-KYUSHU-2001-2006",
+    "kind": "research",
+    "title": "九州大学物理過去問の虚無の森追加調査（2001〜2006年度）",
+    "asset": "docs/audits/REF-KYUSHU-2001-2006.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "松濤舎・公式資料から2001〜2006年度前期物理を大問単位で調査。合同調査との重複を避け、独立性・権利・高校範囲・既存問題との重複を監査して候補登録。"
+  },
+  {
+    "id": "REF-KYUSHU-2007-2011",
+    "kind": "research",
+    "title": "九州大学物理過去問の虚無の森追加調査（2007〜2011年度）",
+    "asset": "docs/audits/REF-KYUSHU-2007-2011.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [
+      "REF-KYUSHU-OSAKA-TOHOKU"
+    ],
+    "detail": "松濤舎・公式資料から2007〜2011年度前期物理を大問単位で調査。合同調査との重複を避け、独立性・権利・高校範囲・既存問題との重複を監査して候補登録。"
+  },
+  {
+    "id": "REF-KYUSHU-2012-2016",
+    "kind": "research",
+    "title": "九州大学物理過去問の虚無の森追加調査（2012〜2016年度）",
+    "asset": "docs/audits/REF-KYUSHU-2012-2016.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [
+      "REF-KYUSHU-OSAKA-TOHOKU"
+    ],
+    "detail": "松濤舎・公式資料から2012〜2016年度前期物理を大問単位で調査。合同調査との重複を避け、独立性・権利・高校範囲・既存問題との重複を監査して候補登録。"
+  },
+  {
+    "id": "REF-KYUSHU-2017-2021",
+    "kind": "research",
+    "title": "九州大学物理過去問の虚無の森追加調査（2017〜2021年度）",
+    "asset": "docs/audits/REF-KYUSHU-2017-2021.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [
+      "REF-KYUSHU-OSAKA-TOHOKU"
+    ],
+    "detail": "松濤舎・公式資料から2017〜2021年度前期物理を大問単位で調査。合同調査との重複を避け、独立性・権利・高校範囲・既存問題との重複を監査して候補登録。"
+  },
+  {
+    "id": "REF-KYUSHU-2022-2025",
+    "kind": "research",
+    "title": "九州大学物理過去問の虚無の森追加調査（2022〜2025年度）",
+    "asset": "docs/audits/REF-KYUSHU-2022-2025.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [
+      "REF-KYUSHU-OSAKA-TOHOKU"
+    ],
+    "detail": "松濤舎・公式資料から2022〜2025年度前期物理を大問単位で調査。合同調査との重複を避け、独立性・権利・高校範囲・既存問題との重複を監査して候補登録。"
   }
 ]
