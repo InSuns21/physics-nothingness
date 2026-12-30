@@ -250,6 +250,8 @@ const projectileInclineTarget=problems.find(p=>p.id==='MEC-104');
 if(scope?.problems?.includes('MEC-104')&&projectileInclineTarget&&!problemTargets.includes(projectileInclineTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(projectileInclineTarget);}
 const wallTarget=problems.find(p=>p.id==='MEC-110');
 if(scope?.problems?.includes('MEC-110')&&wallTarget&&!problemTargets.includes(wallTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(wallTarget);}
+const accelPendTarget=problems.find(p=>p.id==='SHM-102');
+if(scope?.problems?.includes('SHM-102')&&accelPendTarget&&!problemTargets.includes(accelPendTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(accelPendTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -338,6 +340,22 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    if(p.id==='SHM-102'){
+      const player=page.locator('[data-animation-kind="accelerating-pendulum"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('下向き 0.160 rad / 静止 0.160 rad / 上向き 0.160 rad');
+        await slider.fill('0.5');
+        await expect(out).toContainText('自由落下 0.160 rad');
+        await expect(player.locator('[data-accel-pend-bob="0"]')).toBeVisible();
+        await expect(player.getByText('周期なし')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      }
+      await page.emulateMedia({media:'print'});
+      await expect(player.locator('[data-accel-pend-graphic] svg')).toBeVisible();
+      await page.emulateMedia({media:'screen'});
+    }
     if(p.id==='SHM-101'){
       const player=page.locator('[data-animation-kind="incline-spring"]'),slider=player.locator('[data-time]'),origin=player.locator('[data-incline-origin]'),out=player.locator('[data-state]');
       for(const width of [1280,768,390]){

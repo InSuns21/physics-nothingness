@@ -50,7 +50,8 @@
       "MIX-002",
       "EM-022",
       "SHM-104",
-      "SHM-101"
+      "SHM-101",
+      "SHM-102"
     ],
     "cards": [
       {
@@ -245,7 +246,8 @@
     "misuse": "変位の原点はつり合い位置です。鉛直ばねでは自然長の位置とは一致しないことがあります。",
     "relatedProblemIds": [
       "SHM-004",
-      "SHM-101"
+      "SHM-101",
+      "SHM-102"
     ],
     "cards": [
       {
@@ -411,7 +413,9 @@
     "derivation": "接線方向の力は−mg sinθです。弧に沿う変位をs=lθとすると、\n\\[F\\simeq-mg\\theta=-\\frac{mg}{l}s\\]\nしたがって角振動数は√(g/l)です。",
     "example": "長さ0.90 m、重力加速度10 m/s²なら、\n\\[T\\simeq2\\pi\\sqrt{0.90/10}=0.60\\pi\\]\n\\[\\simeq1.88\\,\\mathrm s\\]",
     "misuse": "振れ角が大きい場合、周期はこの近似からずれます。糸の長さだけでなく支点から重心までを測ります。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "SHM-102"
+    ],
     "cards": [
       {
         "type": "equation",
