@@ -1,6 +1,6 @@
 # Q-WAV-004 — 管の中の粉を等間隔に集めるおじさん
 
-状態: 作業中
+状態: 完了（マージで確定）
 担当: chatgpt-thm007-20261230-104150
 着手: 2026-12-30T10:52:19+09:00
 成果物: content/problems/wav/WAV-004.json、src/physics/kundt-tube.mjs、docs/audits/Q-WAV-004.md
@@ -23,3 +23,10 @@
 ## 完了条件
 
 AGENTS.md・DESIGN.md・関連promptに従い、問題・設定図・全小問の詳細解答・検算・必要な発展解説・アニメーション・技術コラム・出典を整備。高校範囲を優先し、図と数式をPC・モバイル・印刷で確認。単体・差分スモーク・CI成功後にPRをマージし完了する。
+
+## 完了記録
+
+PR: #282（claim #280）
+
+- 成果物: `content/problems/wav/WAV-004.json`、`src/physics/kundt-tube.mjs`、`src/web/kundt-tube-player.mjs`、`tests/kundt-tube.test.mjs`、`docs/audits/Q-WAV-004.md`。
+- 文字式・有限差分の自己試解、節腹と数値の独立検算、公式相互リンク、独自図・再生モデルを整備。CIは #282 の最新headで確認する。人間の独立試解・実測・教育効果測定は未実施。
