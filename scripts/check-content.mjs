@@ -1,3 +1,4 @@
+import {hemisphereParams} from '../src/physics/hemisphere-release.mjs';
 import {accelPendParams} from '../src/physics/accelerating-pendulum.mjs';
 import {wallParams} from '../src/physics/orthogonal-wall.mjs';
 import {inclineParams} from '../src/physics/incline-spring.mjs';
@@ -66,6 +67,7 @@ import {validate,formatStats} from '../src/schema.mjs';
 import {fromMeasurements} from '../src/physics/shm.mjs';
 const {problems,formulas}=loadContent();
 validate(problems,formulas);
+for(const p of problems)if(p.animation.kind==='hemisphere-release')hemisphereParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='wind-pulse-transit')windParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='accelerating-pulse-source')pulseParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='mutual-induction')mutualParams(p.animation.params);
