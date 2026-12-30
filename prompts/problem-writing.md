@@ -31,3 +31,6 @@ AGENTS.md の「図版作成ルール：接触・支持・基準・作用点」8
 ### 問題の保存先
 
 通常編は `content/problems/<category>/<ID>.json`、番外編は `content/problems/extra/<course>/<ID>.json` に1大問1オブジェクトを追加・編集する。旧集約JSONは作らず、既存の他問題は変更しない。関連公式の更新は `content/formulas/<category>.json` の該当項目だけに限る。
+
+
+関連公式は問題JSONの `formulaIds` に記録する。既存公式集への逆リンク追記は不要（共通ローダーが自動生成）。新規公式・公式本文の訂正が必要な場合のみ公式ファイルを編集する。

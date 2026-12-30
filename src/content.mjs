@@ -10,11 +10,26 @@ export const isContentPath=p=>/^(?:content\/(?:formulas|problems)\.json|content\
 const legacy=['content/problems.json','content/formulas.json'];
 const compare=(a,b)=>a<b?-1:a>b?1:0;
 function readJson(read,path){try{return JSON.parse(read(path));}catch(e){throw Error(path+': '+e.message);}}
-export function collectContent(paths,read,{allowLegacy=false}={}){
+// Problem formulaIds are the only editable relationship source. Returned backlinks
+// are a derived view used by renderers and ID-level CI selection.
+export function deriveFormulaBacklinks(problems,formulas){
+  const links=new Map(formulas.map(f=>[f.id,[]]));
+  for(const p of problems){
+    assert.ok(Array.isArray(p.formulaIds)&&new Set(p.formulaIds).size===p.formulaIds.length,p.id+': duplicate/invalid formula links');
+    for(const id of p.formulaIds){
+      assert.ok(links.has(id),p.id+': unknown formula '+id);
+      links.get(id).push(p.id);
+    }
+  }
+  return formulas.map(({relatedProblemIds:legacy,...f})=>({...f,relatedProblemIds:links.get(f.id).sort(compare)}));
+}
+
+export function collectContent(paths,read,{allowLegacy=false,allowStoredBacklinks=false}={}){
   const names=new Set(paths);
   if(legacy.some(p=>names.has(p))){
     assert.ok(allowLegacy&&legacy.every(p=>names.has(p))&&!paths.some(p=>/^content\/(?:formulas|problems)\//.test(p)),'obsolete aggregate JSON: migrate to partitioned canonical files');
-    return {problems:readJson(read,legacy[0]),formulas:readJson(read,legacy[1])};
+    const problems=readJson(read,legacy[0]),formulas=readJson(read,legacy[1]);
+    return {problems,formulas:deriveFormulaBacklinks(problems,formulas)};
   }
   const formulas=[],problems=[],seenF=new Set(),seenP=new Set();
   const fpaths=paths.filter(p=>p.startsWith('content/formulas/')).sort((a,b)=>formulaOrder.indexOf(a.split('/').at(-1).slice(0,-5).toUpperCase())-formulaOrder.indexOf(b.split('/').at(-1).slice(0,-5).toUpperCase()));
@@ -24,7 +39,7 @@ export function collectContent(paths,read,{allowLegacy=false}={}){
     const match=path.match(/^content\/formulas\/([a-z]+)\.json$/);
     assert.ok(match&&Object.hasOwn(formulaCategories,match[1].toUpperCase()),'invalid formula path: '+path);
     const rows=readJson(read,path);assert.ok(Array.isArray(rows)&&rows.length,'empty/invalid formula group: '+path);
-    for(const f of rows){assert.ok(f&&f.category===match[1].toUpperCase()&&typeof f.id==='string'&&!seenF.has(f.id),'invalid category or duplicate formula: '+path+' '+f?.id);seenF.add(f.id);formulas.push(f);}
+    for(const f of rows){assert.ok(f&&f.category===match[1].toUpperCase()&&typeof f.id==='string'&&!seenF.has(f.id),'invalid category or duplicate formula: '+path+' '+f?.id);assert.ok(allowStoredBacklinks||!Object.hasOwn(f,'relatedProblemIds'),'obsolete stored formula backlinks: '+path+' '+f.id);seenF.add(f.id);formulas.push(f);}
   }
   for(const path of ppaths){
     const match=path.match(/^content\/problems\/(?:([a-z]+)|extra\/([a-z0-9-]+))\/([A-Z0-9-]+)\.json$/);
@@ -36,7 +51,7 @@ export function collectContent(paths,read,{allowLegacy=false}={}){
     seenP.add(p.id);problems.push(p);
   }
   problems.sort((a,b)=>compare(a.id,b.id));
-  return {problems,formulas};
+  return {problems,formulas:deriveFormulaBacklinks(problems,formulas)};
 }
 function pathsFor(root){
   const paths=legacy.filter(p=>existsSync(join(root,p)));
