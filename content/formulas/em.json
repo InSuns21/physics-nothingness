@@ -1022,7 +1022,9 @@
     "derivation": "電流の向きから右ねじの法則で磁場の向きが決まります。直線導線では導線から遠ざかるほど弱くなり、長いソレノイドの内部ではほぼ一様です。",
     "example": "直線導線に \\(2.0\\,\\mathrm A\\) が流れ、距離 \\(0.10\\,\\mathrm m\\) の点では\n\\[H=\\frac{2.0}{2\\pi\\cdot0.10}\\simeq3.2\\,\\mathrm{A/m}\\]\n真空の透磁率を \\(4\\pi\\times10^{-7}\\,\\mathrm{H/m}\\) とすると \\(B=4.0\\times10^{-6}\\,\\mathrm T\\) です。",
     "misuse": "磁場の強さと磁束密度は単位が違います。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "EM-017"
+    ],
     "cards": [
       {
         "type": "equation",
@@ -1086,7 +1088,8 @@
       "EM-005",
       "EM-006",
       "EM-008",
-      "EM-013"
+      "EM-013",
+      "EM-017"
     ],
     "cards": [
       {

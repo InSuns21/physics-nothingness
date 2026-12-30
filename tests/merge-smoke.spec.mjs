@@ -171,6 +171,8 @@ const passTarget=problems.find(p=>p.id==='WAV-009');
 if(scope?.problems?.includes('WAV-009')&&passTarget&&!problemTargets.includes(passTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(passTarget);}
 const mutualTarget=problems.find(p=>p.id==='EM-019');
 if(scope?.problems?.includes('EM-019')&&mutualTarget&&!problemTargets.includes(mutualTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(mutualTarget);}
+const wireTarget=problems.find(p=>p.id==='EM-017');
+if(scope?.problems?.includes('EM-017')&&wireTarget&&!problemTargets.includes(wireTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(wireTarget);}
 const formulaTargets=selected?formulas.filter(f=>scope.formulas.includes(f.id)):[representativeFormula].filter(Boolean);
 if(scope?.shared&&!formulaTargets.length&&formulas.length)formulaTargets.push(formulas[0]);
 const pageFor=f=>existsSync('dist/formulas-'+f.category.toLowerCase()+'.html')?'/formulas-'+f.category.toLowerCase()+'.html':'/formulas.html';
@@ -654,6 +656,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');await expect(out).toContainText('f = 1700.0 Hz');
         await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
         await player.screenshot({path:info.outputPath('doppler-pass-'+width+'.png')});
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-017'){
+      const player=page.locator('[data-animation-kind="parallel-wire-field"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),direction=player.locator('[data-wire-sign]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('合成磁場 = 20.00 μT');
+        await slider.fill('0.75');await expect(out).toContainText('合成磁場 = 0.00 μT');
+        await direction.selectOption('-1');await slider.fill('1.5');await expect(out).toContainText('合成磁場 = 0.00 μT');
+        await slider.fill('0.5');await expect(out).toContainText('合成磁場 = 40.00 μT');await expect(out).toContainText('磁気力 x 成分 = -4.00 μN');
+        await slider.fill('1');await expect(out).toContainText('導線上（適用外）');
+        await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0.5');await play.click();await expect(play).toHaveText('停止');await play.click();await expect(play).toHaveText('再生');
+        await player.screenshot({path:info.outputPath('parallel-wire-'+width+'.png')});
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }

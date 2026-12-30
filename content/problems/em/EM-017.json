@@ -1,0 +1,129 @@
+{
+  "id": "EM-017",
+  "title": "二本の導線に流す電流の向きを変えるおばさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "磁場",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-MAG-FIELD-01",
+    "EM-MAG-FORCE-01"
+  ],
+  "prerequisites": [
+    "右ねじの法則",
+    "磁場の重ね合わせ",
+    "電流が磁場から受ける力"
+  ],
+  "assumptions": [
+    "導線 A、B は十分長く細い。地磁気、他の導線による磁場、導線端の影響を無視する。",
+    "各電流は定常。試験導線の電流による A、B の電流の変化は無視する。"
+  ],
+  "problem": "<p>おばさんは、平行な二本の長い直線導線 A、B を距離 \\(d\\) だけ離して固定した。図1は導線に垂直な面を正面から見た図である。A の位置を \\(x=0\\)、B の位置を \\(x=d\\) とし、右を \\(x\\) の正方向、上を \\(y\\) の正方向とする。</p><p>A に紙面の手前向きの電流 \\(I_A\\) を流す。B には大きさ \\(I_B\\) の電流を、A と同じ向きまたは逆向きに流す。最初は \\(I_A&gt;I_B&gt;0\\) とする。長い直線導線から距離 \\(r\\) の点の磁束密度の大きさは、真空の透磁率を \\(\\mu_0\\) として</p>\\[B=\\frac{\\mu_0 I}{2\\pi r}\\]<p>であり、磁場の向きは右ねじの法則に従う。導線を結ぶ直線上の点 P で合成磁束密度を考える。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 185\" role=\"img\" aria-label=\"断面図。導線Aがx=0、導線Bがx=dに位置し、Aの電流は手前向き。Pはx軸上。yは上向き。\"><path d=\"M24 103H414m0 0-8-4m8 4-8 4M142 154V25m0 0-4 8m4-8 4 8\" stroke=\"#435462\" fill=\"none\"/><g fill=\"#dcebf7\" stroke=\"#435462\" stroke-width=\"1.5\"><circle cx=\"142\" cy=\"103\" r=\"11\"/><circle cx=\"282\" cy=\"103\" r=\"11\"/></g><circle cx=\"142\" cy=\"103\" r=\"3\" fill=\"#195f99\"/><circle cx=\"216\" cy=\"103\" r=\"4\" fill=\"#a05a1b\"/><path d=\"M142 123V154M282 123V154M142 148H282m-140 0 6-4m-6 4 6 4m134-8 6 4-6 4\" stroke=\"#435462\" fill=\"none\"/><g font-size=\"15\" fill=\"#263746\"><text x=\"142\" y=\"78\" text-anchor=\"middle\">A</text><text x=\"282\" y=\"78\" text-anchor=\"middle\">B</text><text x=\"216\" y=\"94\" text-anchor=\"middle\">P</text><text x=\"142\" y=\"122\" text-anchor=\"middle\">0</text><text x=\"282\" y=\"122\" text-anchor=\"middle\">d</text><text x=\"212\" y=\"172\" text-anchor=\"middle\">d</text><text x=\"410\" y=\"92\">x</text><text x=\"153\" y=\"28\">y</text><text x=\"30\" y=\"20\">⊙：手前向きの電流</text><text x=\"282\" y=\"59\" text-anchor=\"middle\">向きを切替</text></g></svg>",
+    "caption": "図1　導線に垂直な面。P は x 軸上を移動できる。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>B に A と同じ向きの電流を流す。点 P が \\(x&lt;0\\)、\\(0&lt;x&lt;d\\)、\\(x&gt;d\\) にある場合について、各導線による磁場の向きを答えよ。合成磁束密度の \\(y\\) 成分 \\(B_y\\)（上向きを正）を、位置 \\(x\\) の一つの式で表せ。ただし導線上を除く。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>問1の配置で合成磁場がゼロになる点を求めよ。次に B の電流の向きだけを逆にしたときの \\(B_y\\) を表し、磁場がゼロとなる位置を求めよ。それぞれの点が導線の間にあるか、外側にあるかを理由とともに示せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>今度は \\(I_A=I_B\\) とする。二本の電流が同じ向きの場合と逆向きの場合について、有限の位置に合成磁場がゼロになる点があるかを答え、理由を述べよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>再び \\(I_A=9.0\\,\\mathrm A,\\ I_B=3.0\\,\\mathrm A\\)、\\(d=0.120\\,\\mathrm m\\) とする。計算には \\(\\mu_0/(2\\pi)=2.00\\times10^{-7}\\,\\mathrm{T\\,m/A}\\) を用いる。B の電流が同じ向きの場合と逆向きの場合について、磁場がゼロになる位置と \\(x=d/2\\) での \\(B_y\\) を求めよ。</p><p>さらに、P を中点に固定して、A に平行な長さ \\(l=0.200\\,\\mathrm m\\) の短い試験導線に手前向きの電流 \\(i=0.50\\,\\mathrm A\\) を流した。試験導線に働く A、B による磁気力の大きさと向きを両配置で求めよ。磁場がゼロでなくても試験導線が静止できるのはなぜか。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>手前向きの電流を親指の向きにとると、磁場は断面図で反時計回りです。導線の右側では上向き、左側では下向きになります。A、B の磁場を別々に調べます。</p><table><thead><tr><th scope=\"col\">P の位置</th><th scope=\"col\">A による磁場</th><th scope=\"col\">B による磁場</th></tr></thead><tbody><tr><td>\\(x&lt;0\\)</td><td>下</td><td>下</td></tr><tr><td>\\(0&lt;x&lt;d\\)</td><td>上</td><td>下</td></tr><tr><td>\\(x&gt;d\\)</td><td>上</td><td>上</td></tr></tbody></table><p>A からの距離は \\(|x|\\) ですが、\\(1/x\\) とすれば距離の逆数と磁場の向きの符号を同時に表せます。B についても B の座標 \\(d\\) を引いて \\(1/(x-d)\\) とできます。重ね合わせより</p>\\[\\boxed{B_y=\\frac{\\mu_0}{2\\pi}\\left(\\frac{I_A}{x}+\\frac{I_B}{x-d}\\right)}.\\]<p>この式は \\(x=0,d\\) を除いて使えます。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>同じ向きでは表のとおり磁場の向きが逆なのは導線間だけです。合成磁場がゼロになる条件は</p>\\[\\frac{I_A}{x}+\\frac{I_B}{x-d}=0.\\]<p>\\(x=0,d\\) は考えないので、両辺に \\(x(x-d)\\) を掛けて整理できます。</p>\\[\\begin{aligned}I_A(x-d)+I_Bx&=0,\\\\x&=\\boxed{\\frac{I_A d}{I_A+I_B}}.\\end{aligned}\\]<p>この値は \\(d/2&lt;x&lt;d\\) にあり、電流が小さい B に近い点です。弱い電流の磁場も距離を短くすると強くなるので、そこで大きさが等しくなります。</p><p>B の向きを逆にすると B がつくる磁場だけ符号が逆になります。</p>\\[B_y=\\frac{\\mu_0}{2\\pi}\\left(\\frac{I_A}{x}-\\frac{I_B}{x-d}\\right).\\]<p>導線間では二つの磁場が同じ上向きとなるため、ゼロにはなりません。外側でゼロになる条件を同様に整理します。</p>\\[\\begin{aligned}I_A(x-d)-I_Bx&=0,\\\\x&=\\boxed{\\frac{I_A d}{I_A-I_B}}.\\end{aligned}\\]<p>\\(I_A&gt;I_B\\) なので分母は正で分子の係数より小さく、\\(x&gt;d\\) です。左外側では A の方が近く電流も大きいため打ち消し合えません。</p><figure><svg viewBox=\"0 0 420 170\" role=\"img\" aria-label=\"同方向電流ではAとBの間、逆方向電流では弱い電流Bの外側で磁場が打ち消し合う。\"><g fill=\"none\" stroke=\"#435462\"><path d=\"M20 45H400M20 123H400\"/></g><g fill=\"#dcebf7\" stroke=\"#435462\"><circle cx=\"110\" cy=\"45\" r=\"9\"/><circle cx=\"230\" cy=\"45\" r=\"9\"/><circle cx=\"110\" cy=\"123\" r=\"9\"/><circle cx=\"230\" cy=\"123\" r=\"9\"/></g><g fill=\"#195f99\"><circle cx=\"110\" cy=\"45\" r=\"3\"/><circle cx=\"230\" cy=\"45\" r=\"3\"/><circle cx=\"110\" cy=\"123\" r=\"3\"/></g><path d=\"M226 119l8 8m0-8-8 8\" stroke=\"#195f99\" stroke-width=\"2\"/><g stroke=\"#a05a1b\" fill=\"none\" stroke-width=\"2\"><path d=\"M187 45V20m-4 6 4-6 4 6M199 45v25m-4-6 4 6 4-6M305 123V98m-4 6 4-6 4 6M317 123v25m-4-6 4 6 4-6\"/></g><g font-size=\"13\" fill=\"#263746\"><text x=\"20\" y=\"15\">同方向</text><text x=\"20\" y=\"93\">逆方向</text><text x=\"110\" y=\"67\" text-anchor=\"middle\">A</text><text x=\"230\" y=\"67\" text-anchor=\"middle\">B</text><text x=\"193\" y=\"82\" text-anchor=\"middle\">零点</text><text x=\"110\" y=\"145\" text-anchor=\"middle\">A</text><text x=\"230\" y=\"145\" text-anchor=\"middle\">B</text><text x=\"311\" y=\"161\" text-anchor=\"middle\">零点</text></g></svg><figcaption>図2　零点の位置と各磁場の向き。位置は模式的に示した。</figcaption></figure>"
+    },
+    {
+      "id": 3,
+      "html": "<p>同方向なら問2の式に \\(I_A=I_B\\) を代入して \\(x=d/2\\) となります。両導線から等距離で、大きさが同じで向きが逆です。</p><p>逆方向では \\(I_A=I_B=I\\) とすると</p>\\[B_y=\\frac{\\mu_0 I}{2\\pi}\\left(\\frac1x-\\frac1{x-d}\\right)=-\\frac{\\mu_0 I d}{2\\pi x(x-d)}.\\]<p>\\(I,d\\) はゼロでないので、有限の \\(x\\) では分子がゼロになりません。従って零点はありません。遠方で磁場がゼロに近づくことと、有限の位置で厳密にゼロになることは別です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問2の結果へ数値を代入します。同方向と逆方向の零点はそれぞれ</p>\\[\\begin{aligned}x_{\\rm 同}&=\\frac{9.0\\times0.120}{9.0+3.0}=\\boxed{0.090\\,\\mathrm m},\\\\x_{\\rm 逆}&=\\frac{9.0\\times0.120}{9.0-3.0}=\\boxed{0.180\\,\\mathrm m}.\\end{aligned}\\]<p>中点 \\(x=d/2\\) では各導線からの距離が \\(d/2\\) です。同方向なら A による上向き磁場から B による下向き磁場を引き、逆方向なら両方とも上向きなので加えます。</p>\\[\\begin{aligned}B_{\\rm 同}&=\\frac{\\mu_0}{2\\pi}\\frac{2(I_A-I_B)}d,\\\\B_{\\rm 逆}&=\\frac{\\mu_0}{2\\pi}\\frac{2(I_A+I_B)}d.\\end{aligned}\\]<p>数値代入すると</p>\\[\\begin{aligned}B_{\\rm 同}&=2.00\\times10^{-7}\\frac{2(9.0-3.0)}{0.120}=\\boxed{2.0\\times10^{-5}\\,\\mathrm T},\\\\B_{\\rm 逆}&=2.00\\times10^{-7}\\frac{2(9.0+3.0)}{0.120}=\\boxed{4.0\\times10^{-5}\\,\\mathrm T}.\\end{aligned}\\]<p>いずれも上向きです。試験導線は磁場に垂直で電流は手前向きなので、フレミングの左手の法則から力は左向きです。大きさは \\(F=ilB\\) より</p>\\[\\begin{aligned}F_{\\rm 同}&=0.50\\times0.200\\times2.0\\times10^{-5}=\\boxed{2.0\\times10^{-6}\\,\\mathrm N},\\\\F_{\\rm 逆}&=0.50\\times0.200\\times4.0\\times10^{-5}=\\boxed{4.0\\times10^{-6}\\,\\mathrm N}.\\end{aligned}\\]<p>試験導線は固定されているので、磁気力に対して固定具が逆向きの力を加えれば静止できます。磁場がゼロになることは磁気力がゼロになる条件であって、固定された物体の全ての力の和がゼロになるために必要とは限りません。</p>"
+    }
+  ],
+  "numericalResult": "同方向：\\(x=0.090\\,\\mathrm m,\\ B_y=20\\,\\mathrm{\\mu T},\\ F=2.0\\times10^{-6}\\,\\mathrm N\\)（左）。逆方向：\\(x=0.180\\,\\mathrm m,\\ B_y=40\\,\\mathrm{\\mu T},\\ F=4.0\\times10^{-6}\\,\\mathrm N\\)（左）。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "parallel-wire-field",
+    "afterQuestion": 4,
+    "params": {
+      "d": 0.12,
+      "IA": 9,
+      "IB": 3,
+      "k": 2e-7,
+      "i": 0.5,
+      "l": 0.2,
+      "min": -1,
+      "max": 3,
+      "duration": 8
+    },
+    "caption": "図3　位置を変えて各導線の磁場と合成磁場を比較する。矢印は向きの模式表示（長さは大きさに比例しない）。導線上はモデルの適用外。再生は位置の走査で、実際の時間運動ではない。",
+    "learningGoal": "電流の方向の組合せによって磁場の零点が移ること、合成磁場と試験導線の磁気力の向きの関係を確認する。"
+  },
+  "lecture": {
+    "title": "アンペールの法則と直線電流",
+    "html": "<p>十分長い直線電流の周囲では、導線を中心とする回転対称性により、磁場は円周の接線方向を向き、導線から等距離にある点では大きさが等しくなります。</p><p>定常電流に対するアンペールの法則は、閉曲線に沿う磁場の接線成分を微小な長さごとに足し合わせた量と、閉曲線を貫く電流との関係です。</p>\\[\\oint_C\\boldsymbol B\\cdot d\\boldsymbol\\ell=\\mu_0 I_{\\rm enc}.\\]<p>\\(d\\boldsymbol\\ell\\) は曲線に沿う微小変位、\\(I_{\\rm enc}\\) は曲線が囲む面を貫く向き付き電流です。半径 \\(r\\) の円を導線の周囲に取ると、円周上では磁場の大きさ \\(B(r)\\) が一定で接線方向です。円周の長さは \\(2\\pi r\\) なので積分は</p>\\[B(r)\\oint_C d\\ell=B(r)2\\pi r=\\mu_0 I.\\]<p>従って通常解答で与えた式が得られます。</p>\\[B(r)=\\frac{\\mu_0 I}{2\\pi r}.\\]<p>二本の導線の場合には全体として一本の周囲の回転対称性が失われます。そのため、例えば A だけを囲む円で合成磁場の大きさが一定だとは仮定できません。個別の磁場を求めてベクトルとして重ね合わせる必要があります。実際には導線に有限の半径があり、内部の磁場は電流密度の分布に依存するため、\\(r=0\\) に外部の式を代入することはできません。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>平行な導線では、同方向電流なら互いに引き合い、逆方向なら反発します。電流がつくる磁場と力は、電気機器の導体配置や支持構造を考える際に重要です。大電流の配線近くでは磁場が磁気センサーの測定に影響することもあります。</p><p>おばさんは、二本目の電流を逆向きにしたら磁場のない場所がどこへ移るかを確かめました。磁場のない場所に何かを設置する予定は特にありませんでした。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2, 12.2 Magnetic Field Due to a Thin Straight Wire",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/12-2-magnetic-field-due-to-a-thin-straight-wire",
+      "scope": "長い直線導線の磁場、右ねじの法則。本文確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 12.3 Magnetic Force between Two Parallel Currents",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/12-3-magnetic-force-between-two-parallel-currents",
+      "scope": "導線間の磁気力と機器への影響。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 11.4 Magnetic Force on a Current-Carrying Conductor",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-4-magnetic-force-on-a-current-carrying-conductor",
+      "scope": "電流が磁場から受ける力と方向。"
+    }
+  ],
+  "rightsReview": "標準的な物理法則・用途のみ参照し、導線の配置、電流比、設問、図、数値、解答を独自に作成。原典の文章・図を転載しない。",
+  "verification": "文字式、符号表、零点への再代入、左右の極限、磁気力の向きと単位を自己検算。単体と差分ブラウザ試験を追加。独立した人間試解・手元ブラウザの目視は未実施。"
+}
