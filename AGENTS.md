@@ -282,3 +282,7 @@ PR・mainの通常CIは全件の軽量な単体・静的・リンク検査と、
 ## 問題別ブラウザ検査の登録
 
 問題固有のブラウザ検査は `tests/browser-problems/<問題ID>.mjs` の default export 関数へ追加する。共通 `tests/merge-smoke.spec.mjs` への問題別import・ID分岐・優先対象の追記は禁止。共通検査・物理検証・日次E2Eは維持する。手順: [問題別ブラウザ検査](docs/browser-problem-checks.md)。
+
+## CIブラウザ環境
+
+既存ランナーの不足パッケージだけを補い、固定版Chromiumと日本語フォントの実起動・描画を検証する。未知環境または失敗時は従来の依存導入に戻し、検証失敗を無視しない。手順: [CIブラウザ環境](docs/ci-browser-env.md)。

@@ -66,12 +66,9 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: node scripts/check-generated-links.mjs
-      - name: Install Chromium headless shell
+      - name: Prepare verified Chromium and fonts
         if: steps.scope.outputs.mode != 'none' && steps.reuse.outputs.reused != 'true'
-        run: npx playwright install --with-deps --only-shell chromium
-      - name: Install Japanese fonts
-        if: steps.scope.outputs.mode != 'none' && steps.reuse.outputs.reused != 'true'
-        run: sudo apt-get install -y fonts-noto-cjk
+        run: bash scripts/prepare-ci-browser.sh
       - name: Merge browser smoke
         if: steps.scope.outputs.mode == 'smoke' && steps.reuse.outputs.reused != 'true'
         env:
