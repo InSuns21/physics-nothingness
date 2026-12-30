@@ -1,0 +1,149 @@
+{
+  "id": "ATM-014",
+  "title": "光を当ててたまった電荷を何度も調べるおばさん",
+  "category": "ATM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "光電効果",
+    "コンデンサー",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "ATM-PHOTO-01",
+    "ATM-PHOTON-01",
+    "EM-POTENTIAL-01",
+    "EM-CAPACITANCE-01",
+    "EM-CAP-ENERGY-01"
+  ],
+  "prerequisites": [
+    "光電効果のエネルギー保存",
+    "コンデンサーの電気容量",
+    "電位差と電荷のエネルギー"
+  ],
+  "assumptions": [
+    "光は光電面Pだけに当たり、集電面Sからの光電子放出、漏れ電流、接触電位差は無視する。",
+    "電子1個の移動で生じる電位差の変化は十分小さい。照射を十分続ければ阻止電圧で電荷が飽和するとする。"
+  ],
+  "problem": "<p>あるおばさんは、真空中に光電面Pと集電面Sを向かい合わせ、両者を等価電気容量 \\(C\\) のコンデンサーに接続した。電源にはつながず、初めは電荷を取り除いて両面を同電位にする。光電面Pに振動数 \\(\\nu\\) の単色光を当てると、光電子の一部がSに移る。P側に \\(+Q\\)、S側に \\(-Q\\) の電荷がたまったとき、\\(Q\\ge0\\) を蓄積電荷の大きさ、\\(V=V_{\\rm P}-V_{\\rm S}\\) を電位差とする。</p><p>光電面の仕事関数を \\(W\\)、プランク定数を \\(h\\)、電気素量を \\(e\\) とする。光電子の放出時の最大運動エネルギーは \\(h\\nu-W>0\\) とする。おばさんは同じ長さの照射を繰り返し、照射ごとに \\(Q\\) を記録した。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"真空光電管の光電面と集電面に外部コンデンサーをつないだ回路\"><rect x=\"58\" y=\"28\" width=\"284\" height=\"99\" rx=\"20\" fill=\"#f4f8fb\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M106 49V103M294 49V103\" stroke=\"#344658\" stroke-width=\"7\"/><path d=\"M106 103V161H192M208 161H294V103\" fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M192 141V181M208 141V181\" stroke=\"#344658\" stroke-width=\"3\"/><path d=\"M18 35L96 63m-8-9 8 9-12 2\" fill=\"none\" stroke=\"#aa641b\" stroke-width=\"2.5\"/><path d=\"M122 76H278m-8-5 8 5-8 5\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><g font-size=\"13\" fill=\"#344658\" text-anchor=\"middle\"><text x=\"34\" y=\"22\">光</text><text x=\"106\" y=\"20\">光電面 P</text><text x=\"294\" y=\"20\">集電面 S</text><text x=\"200\" y=\"65\">電子 e⁻</text><text x=\"176\" y=\"151\">+Q</text><text x=\"224\" y=\"151\">−Q</text><text x=\"200\" y=\"200\">等価電気容量 C</text><text x=\"200\" y=\"112\">真空</text></g></svg>",
+    "caption": "図1　光電管と等価電気容量。PからSに移った電子により、電源なしで電位差が生じる。矢印は電子の移動方向。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "蓄積電荷 \\(Q\\) のときの電位差 \\(V\\) を求めよ。また、そのとき放出時に最大運動エネルギーをもつ電子がSへ到達できる場合、到達時の運動エネルギーを式で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "照射を十分続けたときの電位差 \\(V_s\\) と蓄積電荷 \\(Q_s\\) を \\(h,\\nu,W,e,C\\) を用いて表せ。さらに同じ振動数の光で電気容量だけを2倍にした場合、\\(V_s,Q_s\\) と蓄えられる静電エネルギーはそれぞれ何倍になるか。"
+    },
+    {
+      "id": 3,
+      "html": "\\(C=200\\,\\mathrm{pF}\\)、\\(\\nu_1=8.00\\times10^{14}\\,\\mathrm{Hz}\\) とする。強い光と弱い光を用いてそれぞれ電荷を取り除いた状態から測定したと仮定する架空の結果を下表に示す。\\(1\\,\\mathrm{pC}=10^{-12}\\,\\mathrm C,\\ 1\\,\\mathrm{pF}=10^{-12}\\,\\mathrm F\\) である。<table><thead><tr><th>照射回数 n</th><th>強い光 Q (pC)</th><th>弱い光 Q (pC)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>80</td><td>40</td></tr><tr><td>2</td><td>140</td><td>80</td></tr><tr><td>3</td><td>180</td><td>120</td></tr><tr><td>4</td><td>200</td><td>160</td></tr><tr><td>5</td><td>200</td><td>180</td></tr><tr><td>6</td><td>200</td><td>200</td></tr><tr><td>7</td><td>200</td><td>200</td></tr></tbody></table><p>横軸を照射回数 \\(n\\)、縦軸を \\(Q\\) として2組の測定点を図示せよ。光の強さが飽和電荷と飽和までの照射回数にどう影響したか述べよ。また \\(V_s\\) を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "電荷を再び取り除き、振動数 \\(\\nu_2=1.00\\times10^{15}\\,\\mathrm{Hz}\\) の光を十分当てると \\(Q_{s2}=366\\,\\mathrm{pC}\\) となった。問(3)と同じ電気容量、同じ光電面を用いる。二つの飽和電荷から \\(h,W\\) を文字式で表した後、\\(e=1.60\\times10^{-19}\\,\\mathrm C\\) として数値を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>コンデンサーの関係 \\(Q=CV\\) より、P側が高い電位となります。</p>\\[V=\\frac QC.\\]<p>電子の電荷は \\(-e\\) です。PからSへ移るときの静電気による位置エネルギーの増加は</p>\\[\\Delta U=(-e)(V_{\\rm S}-V_{\\rm P})=eV=\\frac{eQ}{C}.\\]<p>この分だけ運動エネルギーが減るので、到達時の最大運動エネルギーは</p>\\[K_{\\rm S,max}=h\\nu-W-\\frac{eQ}{C}.\\]<p>右辺が負になる場合、最大のエネルギーで放出された電子でもSに届きません。電子の運動を妨げる電場は、先に移った電子自身によって作られます。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>電荷が増えるにつれて到達時の最大運動エネルギーは減少します。飽和の条件は、その最大値が0となることです。</p>\\[h\\nu-W-eV_s=0.\\]<p>これを解き、\\(Q_s=CV_s\\) を使います。</p>\\[\\boxed{V_s=\\frac{h\\nu-W}{e}},\\qquad\\boxed{Q_s=\\frac{C(h\\nu-W)}{e}}.\\]<p>同じ振動数と光電面では \\(V_s\\) は \\(C\\) に依存しません。\\(C\\) が2倍なら \\(Q_s\\) は2倍です。静電エネルギーは</p>\\[U_s=\\frac12CV_s^2\\]<p>ですから、電位差が同じなら2倍になります。電気容量が大きいほど同じ電位差を作るために多くの電荷が必要になります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>表の各点を照射回数と蓄積電荷の座標に写します。</p><figure><svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"照射回数と蓄積電荷、強弱とも200ピコクーロンで一定になるグラフ\"><g fill=\"none\" stroke=\"#344658\" stroke-width=\"1.5\"><path d=\"M52 24V190H375\"/><path d=\"M52 34H366\" stroke=\"#8799a5\" stroke-dasharray=\"4 4\"/></g><g fill=\"#344658\" font-size=\"12\"><text x=\"12\" y=\"20\">Q (pC)</text><text x=\"377\" y=\"215\" text-anchor=\"end\">n (回)</text><text x=\"45\" y=\"194\" text-anchor=\"end\">0</text><text x=\"45\" y=\"116\" text-anchor=\"end\">100</text><text x=\"45\" y=\"38\" text-anchor=\"end\">200</text><text x=\"52\" y=\"207\" text-anchor=\"middle\">0</text><text x=\"96\" y=\"207\" text-anchor=\"middle\">1</text><text x=\"140\" y=\"207\" text-anchor=\"middle\">2</text><text x=\"184\" y=\"207\" text-anchor=\"middle\">3</text><text x=\"228\" y=\"207\" text-anchor=\"middle\">4</text><text x=\"272\" y=\"207\" text-anchor=\"middle\">5</text><text x=\"316\" y=\"207\" text-anchor=\"middle\">6</text><text x=\"360\" y=\"207\" text-anchor=\"middle\">7</text></g><polyline points=\"52,190 96,127.6 140,80.8 184,49.599999999999994 228,34 272,34 316,34 360,34\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"/><polyline points=\"52,190 96,158.8 140,127.6 184,96.39999999999999 228,65.19999999999999 272,49.599999999999994 316,34 360,34\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><circle cx=\"52\" cy=\"190\" r=\"3\" fill=\"#195f99\"/><circle cx=\"96\" cy=\"127.6\" r=\"3\" fill=\"#195f99\"/><circle cx=\"140\" cy=\"80.8\" r=\"3\" fill=\"#195f99\"/><circle cx=\"184\" cy=\"49.599999999999994\" r=\"3\" fill=\"#195f99\"/><circle cx=\"228\" cy=\"34\" r=\"3\" fill=\"#195f99\"/><circle cx=\"272\" cy=\"34\" r=\"3\" fill=\"#195f99\"/><circle cx=\"316\" cy=\"34\" r=\"3\" fill=\"#195f99\"/><circle cx=\"360\" cy=\"34\" r=\"3\" fill=\"#195f99\"/><rect x=\"49\" y=\"187\" width=\"6\" height=\"6\" fill=\"none\" stroke=\"#a4521c\"/><rect x=\"93\" y=\"155.8\" width=\"6\" height=\"6\" fill=\"none\" stroke=\"#a4521c\"/><rect x=\"137\" y=\"124.6\" width=\"6\" height=\"6\" fill=\"none\" stroke=\"#a4521c\"/><rect x=\"181\" y=\"93.39999999999999\" width=\"6\" height=\"6\" fill=\"none\" stroke=\"#a4521c\"/><rect x=\"225\" y=\"62.19999999999999\" width=\"6\" height=\"6\" fill=\"none\" stroke=\"#a4521c\"/><rect x=\"269\" y=\"46.599999999999994\" width=\"6\" height=\"6\" fill=\"none\" stroke=\"#a4521c\"/><rect x=\"313\" y=\"31\" width=\"6\" height=\"6\" fill=\"none\" stroke=\"#a4521c\"/><rect x=\"357\" y=\"31\" width=\"6\" height=\"6\" fill=\"none\" stroke=\"#a4521c\"/><g font-size=\"12\"><text x=\"270\" y=\"70\" fill=\"#195f99\">● 強い光</text><text x=\"270\" y=\"86\" fill=\"#a4521c\">□ 弱い光</text></g></svg><figcaption>測定点を直線で結んだ比較図。点間の正確な時間変化を主張するものではありません。</figcaption></figure><p>強い光では4回、弱い光では6回で初めて \\(200\\,\\mathrm{pC}\\) に達し、その後は一定です。今回のデータでは強い光の方が早く飽和しましたが、飽和電荷は同じです。振動数が同じなら光子1個のエネルギーは同じなので、阻止電圧も同じになるという問(2)の結果と一致します。</p>\\[V_s=\\frac{Q_s}{C}=\\frac{200\\times10^{-12}}{200\\times10^{-12}}=1.00\\,\\mathrm V.\\]<p>照射1回あたりの電荷増加は一定ではありません。電位差が増すにつれて到達できる光電子が減るためです。表は観測点を与えたものであり、すべての光電管に共通の増加則を仮定する必要はありません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>二つの振動数について問(2)を適用します。問(3)の飽和電荷を \\(Q_{s1}\\) とします。</p>\\[\\begin{aligned}eQ_{s1}/C&=h\\nu_1-W,\\\\eQ_{s2}/C&=h\\nu_2-W.\\end{aligned}\\]<p>下の式から上の式を引くと仕事関数が消えます。</p>\\[\\begin{aligned}h&=\\frac{e(Q_{s2}-Q_{s1})}{C(\\nu_2-\\nu_1)},\\\\W&=h\\nu_1-\\frac{eQ_{s1}}C.\\end{aligned}\\]<p>数値を代入すると、2番目の阻止電圧は \\(366/200=1.83\\,\\mathrm V\\) です。したがって</p>\\[\\begin{aligned}h&=\\frac{(1.60\\times10^{-19})(1.83-1.00)}{2.00\\times10^{14}}\\\\&=6.64\\times10^{-34}\\,\\mathrm{J\\,s},\\\\W&=(6.64\\times10^{-34})(8.00\\times10^{14})-(1.60\\times10^{-19})(1.00)\\\\&=3.712\\times10^{-19}\\,\\mathrm J\\\\&\\simeq3.71\\times10^{-19}\\,\\mathrm J.\\end{aligned}\\]<p>仕事関数は約 \\(2.32\\,\\mathrm{eV}\\) です。二つの振動数で同じ仕事関数が得られ、振動数による飽和電荷の差から \\(h\\) を推定できました。</p>"
+    }
+  ],
+  "numericalResult": "Vs1 = 1.00 V、Vs2 = 1.83 V、h = 6.64×10⁻³⁴ J s、W = 3.71×10⁻¹⁹ J = 2.32 eV。",
+  "questionFormats": [
+    "numerical",
+    "qualitative",
+    "graph"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4
+    ],
+    "qualitative": [
+      2,
+      3
+    ],
+    "graph": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "photo-charge",
+    "afterQuestion": 3,
+    "params": {
+      "capacitancePF": 200,
+      "strong": [
+        0,
+        80,
+        140,
+        180,
+        200,
+        200,
+        200,
+        200
+      ],
+      "weak": [
+        0,
+        40,
+        80,
+        120,
+        160,
+        180,
+        200,
+        200
+      ]
+    },
+    "caption": "図2　与えられた離散測定点を再生する。電子の到達可否は各測定時点の電位差から判定し、点間の連続過渡現象はモデル化しない。",
+    "learningGoal": "同じ振動数で光の強さを変えると電荷の増え方は変わるが、阻止電圧は変わらないことを確認する。"
+  },
+  "lecture": {
+    "title": "電荷1個の移動とコンデンサーのエネルギー",
+    "html": "<p>通常解答では1個の電子による電位差変化が非常に小さいとしました。離散的に考えると、電荷の大きさが \\(Q\\) から \\(Q+e\\) に変わる際の静電エネルギー増加は</p>\\[\\begin{aligned}\\Delta U&=\\frac{(Q+e)^2-Q^2}{2C}\\\\&=\\frac{eQ}{C}+\\frac{e^2}{2C}.\\end{aligned}\\]<p>第2項は有限の電気容量による電荷1個の補正です。\\(C=200\\,\\mathrm{pF}\\) なら \\(e/C=8.00\\times10^{-10}\\,\\mathrm V\\) であり、1 V程度の阻止電圧と比べて極めて小さいため、通常解答では \\(eQ/C\\) を使えます。</p><p>実際の光電子にはエネルギーや方向の分布があります。到達できる電子の割合は電位差に依存するため、光の強さが一定でも充電電流は一般に一定ではありません。漏れ電流、電極間の接触電位差、計測器の入力抵抗も、実測される飽和値や充電時間に影響します。与えた表を特定のRC充電式に当てはめる必然性はありません。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>光電子が計測器の等価容量を充電する方法は、プランク定数を求める教育実験にも使われます。既知の光の振動数と最終電位差を比較すれば、定数や仕事関数を推定できます。実測では電極の材質や漏れ電流などの補正が必要です。おばさんは同じ光を何回も当て、電荷が増えなくなると、電荷を取り除いてまた光を当てました。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax, University Physics Volume 3, 6.2 Photoelectric Effect",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/6-2-photoelectric-effect",
+      "scope": "2026-12-30本文確認。光電効果、阻止電圧、強度と振動数の関係を照合。一般物理法則のみ参照。"
+    },
+    {
+      "title": "Harvard Natural Sciences Lecture Demonstrations, Planck's Constant Determination",
+      "url": "https://sciencedemonstrations.fas.harvard.edu/presentations/plancks-constant-determination",
+      "scope": "2026-12-30本文確認。計測器の容量への充電と阻止電圧による測定の原理。装置図・実測値・手順は転載しない。"
+    },
+    {
+      "title": "FarLabs, Explore: Photoelectric Effect",
+      "url": "https://www.farlabs.edu.au/structure/explore-photoelectric-effect/",
+      "scope": "2026-12-30本文確認。蓄積電荷による電位差増加と飽和、光強度の比較。独自の架空測定点を作成。"
+    }
+  ],
+  "rightsReview": "original。一般物理法則を用い、等価容量の設定、架空測定点、数値、問い、図、アニメーション、解説を独立制作。外部の図、文章、設問、実測データは転載しない。",
+  "verification": "自己試解で電位差の符号、停止条件、容量比較、グラフ、hとWの逆算を確認。別計算で数値・次元・有限電荷補正を照合。人間・別担当の独立試解、実画面目視は未実施。"
+}
