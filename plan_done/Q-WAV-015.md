@@ -1,8 +1,9 @@
 # Q-WAV-015 — 二つの場所で波の位相を読み続けるおばさん
 
-状態: 作業中
+状態: 完了（マージで確定）
 担当: agent-20261230-164725-em025
 着手: 2026-12-30T17:12:47+09:00
+PR: #422（claim #418）
 
 依存: FORM-WAV（台帳を正とする）
 成果物: content/problems/wav/WAV-015.json, docs/audits/Q-WAV-015.md, 必要な固有テスト・操作図
@@ -22,3 +23,7 @@
 ## 完了条件
 
 AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、prompts/solution-explanation.md に従う。高校範囲の独立試解、全小問の検算、次元・符号・極限、独自図、詳細解説、科学技術コラム、適切な大学入門、解説アニメーション、出典・権利・独自性、PC/モバイル/印刷を検証する。claim、必須CI、実装PRのマージを完了し、未実施の検証を明記する。
+
+## 実装・検証記録
+
+[独自作問監査](../docs/audits/Q-WAV-015.md)。必須CI通過後にマージする。人間による独立試解・本番確認は未実施。

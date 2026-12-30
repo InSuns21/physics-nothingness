@@ -7,8 +7,8 @@
   "origin": "inspired",
   "tags": [
     "数値計算",
-    "進行波",
-    "位相差"
+    "場合分け",
+    "微積分"
   ],
   "difficulty": "D3",
   "estimatedMinutes": 20,
