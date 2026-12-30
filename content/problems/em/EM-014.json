@@ -1,0 +1,154 @@
+{
+  "id": "EM-014",
+  "title": "二つの電荷の間で小球を少し動かすおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "電場",
+    "電位",
+    "力のつり合い",
+    "単振動",
+    "拘束条件",
+    "近似",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-COULOMB-01",
+    "EM-FIELD-01",
+    "EM-POTENTIAL-01"
+  ],
+  "prerequisites": [
+    "クーロンの法則",
+    "電位の重ね合わせ",
+    "単振動の周期",
+    "平方根を含む式の整理"
+  ],
+  "assumptions": [
+    "固定電荷と小球を点電荷として扱い、真空中で重力、摩擦、分極を無視する。ガイドは小球の軸方向の運動を妨げない。",
+    "電位の基準を無限遠とし、試験電荷自身が作る電位は含めない。"
+  ],
+  "problem": "<p>おじさんは二つの正の点電荷 A、B を距離 \\(L\\) だけ離して固定し、電気量をそれぞれ \\(Q_A,Q_B\\) とした。二点を結ぶ直線上に絶縁性のガイドを設け、質量 \\(m\\)、正の電気量 \\(q\\) の小球 P をその上だけ自由に動けるようにした。</p><p>A を原点、B を \\(x=L\\) とし、A から B への向きを正とする。P は \\(0&lt;x&lt;L\\) にあり、クーロン定数を \\(k\\) とする。真空中の点電荷の模型とし、重力、摩擦、分極を無視する。固定具は A、B を動かさない。電位の基準は無限遠である。</p><p>おじさんは P に働く力がゼロになる場所を探し、そこから少しだけ動かした。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 175\" role=\"img\" aria-label=\"左の固定正電荷Aと右の固定正電荷Bの間に直線ガイドがあり、正電荷Pが位置xにある。\"><path d=\"M28 80H395m-8-4 8 4-8 4\" fill=\"none\" stroke=\"#435462\"/><rect x=\"67\" y=\"76\" width=\"286\" height=\"8\" fill=\"#e4edf3\"/><g stroke=\"#435462\" stroke-width=\"1.5\" fill=\"#f4d7d4\"><circle cx=\"70\" cy=\"80\" r=\"14\"/><circle cx=\"350\" cy=\"80\" r=\"14\"/><circle cx=\"185\" cy=\"80\" r=\"9\" fill=\"#f9e4b9\"/></g><g fill=\"#263746\" font-size=\"14\" text-anchor=\"middle\"><text x=\"70\" y=\"41\">A (+Q_A)</text><text x=\"350\" y=\"41\">B (+Q_B)</text><text x=\"185\" y=\"59\">P (+q)</text><text x=\"70\" y=\"85\">+</text><text x=\"350\" y=\"85\">+</text><text x=\"185\" y=\"85\">+</text><text x=\"70\" y=\"108\">0</text><text x=\"185\" y=\"108\">x</text><text x=\"350\" y=\"108\">L</text><text x=\"397\" y=\"68\">x</text><text x=\"127\" y=\"135\">x</text><text x=\"210\" y=\"165\">L</text></g><path d=\"M70 116V158M185 116V137M350 116V158M70 121H185M70 151H350\" stroke=\"#435462\" fill=\"none\"/></svg>",
+    "caption": "図1　ガイドと点電荷の配置（模式図）。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>P に働く電気力の \\(x\\) 成分 \\(F(x)\\) を求めよ。電気力がゼロになる位置を \\(x_0\\) として求め、\\(x&lt;x_0\\) と \\(x&gt;x_0\\) で力がどちらを向くか述べよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>A、B が作る電位 \\(V(x)\\) と、位置 \\(x_0\\) での電位 \\(V_0\\) を求めよ。差 \\(V(x)-V_0\\) を平方の形に整理し、\\(x_0\\) で電位が最小になることを示せ。電気力がゼロでも電位がゼロとは限らない理由を述べよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(x=x_0+u\\) とする。ただし \\(|u|\\) は \\(x_0\\)、\\(L-x_0\\) のいずれに比べても十分小さい。必要なら \\(|s|\\ll1\\) のとき \\((1+s)^{-2}\\simeq1-2s\\) を用いてよい。電気力を \\(F\\simeq-Ku\\) と表し、\\(K\\) と微小振動の周期 \\(T\\) を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>ガイドを取り外し、P を \\(x_0\\) の位置から AB に垂直な方向へ少しずらして静かに放した。AB に垂直な方向の力は元の位置に戻す向きか、それとも離す向きか。理由を示し、ガイドがあるときとないときの安定性を比較せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(L=0.300\\,\\mathrm m\\) とし、測定で \\(x_0=0.100\\,\\mathrm m,\\ V_0=270\\,\\mathrm V\\) を得た。\\(k=9.00\\times10^9\\,\\mathrm{N\\,m^2/C^2}\\) を用いて \\(Q_A,Q_B\\) を求めよ。さらに \\(q=2.00\\,\\mathrm{nC},\\ m=5.40\\times10^{-5}\\,\\mathrm{kg}\\) のとき、\\(K\\) と \\(T\\) を求めよ（\\(\\pi=3.14,\\ 1\\,\\mathrm{nC}=10^{-9}\\,\\mathrm C\\)）。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>三つとも正電荷なので、A は P を右へ、B は左へ押します。距離はそれぞれ \\(x\\)、\\(L-x\\) です。図2のように右向きを正として足します。</p><figure><svg viewBox=\"0 0 400 126\" role=\"img\" aria-label=\"小球Pに右向きのAからの斥力と左向きのBからの斥力が働く。\"><circle cx=\"200\" cy=\"67\" r=\"13\" fill=\"#f9e4b9\" stroke=\"#435462\"/><g fill=\"none\" stroke-width=\"2.5\"><path d=\"M214 67H322m-8-5 8 5-8 5\" stroke=\"#195f99\"/><path d=\"M186 67H78m8-5-8 5 8 5\" stroke=\"#a05a1b\"/></g><g font-size=\"14\" fill=\"#263746\" text-anchor=\"middle\"><text x=\"200\" y=\"72\">P</text><text x=\"267\" y=\"50\">A からの力</text><text x=\"132\" y=\"50\">B からの力</text><text x=\"200\" y=\"108\">右向きを正</text></g></svg><figcaption>図2　軸方向の力。矢印の長さは模式的である。</figcaption></figure>\\[\\boxed{F(x)=kq\\left(\\frac{Q_A}{x^2}-\\frac{Q_B}{(L-x)^2}\\right)}.\\]<p>力がゼロになる条件では \\(Q_A/x_0^2=Q_B/(L-x_0)^2\\) です。距離も電気量も正なので平方根を取り、\\(\\sqrt{Q_A}(L-x_0)=\\sqrt{Q_B}x_0\\) と整理します。</p>\\[\\boxed{x_0=\\frac{L\\sqrt{Q_A}}{\\sqrt{Q_A}+\\sqrt{Q_B}}}.\\]<p>\\(x&lt;x_0\\) では A との距離が短くなり、B との距離が長くなるため、A の力が優勢で右向きです。\\(x&gt;x_0\\) では反対に B の力が優勢で左向きです。いずれも \\(x_0\\) に戻す向きとなります。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>電位は向きを持たない量であり、正電荷 A、B の寄与を加えます。</p>\\[\\boxed{V(x)=k\\left(\\frac{Q_A}{x}+\\frac{Q_B}{L-x}\\right)}.\\]<p>\\(a=\\sqrt{Q_A},\\ b=\\sqrt{Q_B}\\) とおくと \\(x_0=La/(a+b)\\)、\\(L-x_0=Lb/(a+b)\\) です。従って</p>\\[V_0=k\\left(\\frac{a(a+b)}L+\\frac{b(a+b)}L\\right)=\\boxed{\\frac{k(a+b)^2}L}.\\]<p>差を通分し、分子を整理します。</p>\\[\\begin{aligned}\\frac{V(x)-V_0}{k}&=\\frac{La^2(L-x)+Lb^2x-(a+b)^2x(L-x)}{Lx(L-x)}\\\\&=\\frac{a^2(L-x)^2+b^2x^2-2abx(L-x)}{Lx(L-x)}\\\\&=\\boxed{\\frac{[a(L-x)-bx]^2}{Lx(L-x)}}.\\end{aligned}\\]<p>分母は正、分子は平方なので差は非負で、\\(x=x_0\\) でだけゼロになります。従って軸上では \\(V_0\\) が最小です。電場・電気力は方向を持つため打ち消し合いますが、電位は正の寄与同士を足すため \\(V_0&gt;0\\) です。P の位置エネルギー \\(U=qV\\) も軸上で最小になります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(d=L-x_0\\) とおきます。問1の式に \\(x=x_0+u\\) を代入すると</p>\\[F=kq\\left[\\frac{Q_A}{x_0^2}\\left(1+\\frac{u}{x_0}\\right)^{-2}-\\frac{Q_B}{d^2}\\left(1-\\frac{u}{d}\\right)^{-2}\\right].\\]<p>与えられた近似を使います。二つ目の括弧の中は \\(-u/d\\) なので、一次の項は \\(+2u/d\\) になります。</p>\\[\\begin{aligned}F&\\simeq kq\\left[\\frac{Q_A}{x_0^2}-\\frac{Q_B}{d^2}-2u\\left(\\frac{Q_A}{x_0^3}+\\frac{Q_B}{d^3}\\right)\\right]\\\\&=-2kq\\left(\\frac{Q_A}{x_0^3}+\\frac{Q_B}{d^3}\\right)u.\\end{aligned}\\]<p>定数項は平衡条件で消えます。従って復元力の係数は</p>\\[\\boxed{K=2kq\\left(\\frac{Q_A}{x_0^3}+\\frac{Q_B}{(L-x_0)^3}\\right)}.\\]<p>図2の二力の合力が \\(-Ku\\) に近似できるため、軸方向の運動方程式は \\(m\\alpha=-Ku\\) です。ばねによる単振動と同じ形で、\\(K&gt;0\\) なので</p>\\[\\boxed{T=2\\pi\\sqrt{\\frac mK}}.\\]<p>\\(K\\) の単位は \\(\\mathrm{N/m}\\) です。変位が大きくなると逆二乗の力は比例関係から外れるので、この周期をそのまま使うことはできません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>AB に垂直な軸を \\(y\\) とし、P を \\((x_0,y)\\) に置きます。二つの固定電荷からの斥力は、それぞれ固定電荷と P を結ぶ直線に沿って外向きです。</p><figure><svg viewBox=\"0 0 400 205\" role=\"img\" aria-label=\"ABの上へずらした小球PにAから右上、Bから左上への斥力が働き、垂直成分はいずれも上向き。\"><path d=\"M40 158H365M174 158V76\" stroke=\"#435462\" stroke-dasharray=\"4 3\" fill=\"none\"/><g fill=\"#f4d7d4\" stroke=\"#435462\"><circle cx=\"55\" cy=\"158\" r=\"13\"/><circle cx=\"345\" cy=\"158\" r=\"13\"/><circle cx=\"174\" cy=\"96\" r=\"10\" fill=\"#f9e4b9\"/></g><g stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M174 96l77-40m-10 0 10 0-5 9\"/><path d=\"M174 96l-95-34m9 0-9 0 7 8\"/></g><g font-size=\"14\" fill=\"#263746\" text-anchor=\"middle\"><text x=\"55\" y=\"163\">+</text><text x=\"345\" y=\"163\">+</text><text x=\"55\" y=\"188\">A</text><text x=\"345\" y=\"188\">B</text><text x=\"174\" y=\"100\">+</text><text x=\"173\" y=\"143\">y</text><text x=\"174\" y=\"181\">x₀</text><text x=\"244\" y=\"42\">A からの力</text><text x=\"86\" y=\"48\">B からの力</text><text x=\"174\" y=\"17\">両方の垂直成分が上向き</text></g></svg><figcaption>図3　ガイドを外して上方へ変位させた場合。合力の水平成分がゼロであるとは限らない。</figcaption></figure><p>\\(y&gt;0\\) なら二力の垂直成分はどちらも上向きです。距離を \\(r_A=\\sqrt{x_0^2+y^2}\\)、\\(r_B=\\sqrt{(L-x_0)^2+y^2}\\) とすると</p>\\[F_y=kqy\\left(\\frac{Q_A}{r_A^3}+\\frac{Q_B}{r_B^3}\\right).\\]<p>括弧内は正なので、\\(y&lt;0\\) なら下向きとなります。従って軸に垂直な変位をさらに大きくする力です。ガイドがあれば軸上で安定ですが、拘束がなければ垂直方向に不安定で、三次元で安定な平衡ではありません。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>平衡条件から \\(Q_A/x_0^2=Q_B/(L-x_0)^2=S\\) とおきます。電位の式へ代入すると</p>\\[V_0=kS[x_0+(L-x_0)]=kSL.\\]<p>従って \\(S=V_0/(kL)\\) であり、二つの電気量を個別に求められます。</p>\\[\\begin{aligned}Q_A&=\\frac{V_0x_0^2}{kL}=\\boxed{1.00\\,\\mathrm{nC}},\\\\Q_B&=\\frac{V_0(L-x_0)^2}{kL}=\\boxed{4.00\\,\\mathrm{nC}}.\\end{aligned}\\]<p>実際、A と B の電位の寄与は \\(90.0\\,\\mathrm V\\) と \\(180\\,\\mathrm V\\) で合計 \\(270\\,\\mathrm V\\) です。電場の大きさは両方とも \\(900\\,\\mathrm{N/C}\\) で向きが逆です。</p>\\[\\begin{aligned}K&=2(9.00\\times10^9)(2.00\\times10^{-9})\\left(\\frac{1.00\\times10^{-9}}{0.100^3}+\\frac{4.00\\times10^{-9}}{0.200^3}\\right)\\\\&=\\boxed{5.40\\times10^{-5}\\,\\mathrm{N/m}},\\\\T&=2(3.14)\\sqrt{\\frac{5.40\\times10^{-5}}{5.40\\times10^{-5}}}=\\boxed{6.28\\,\\mathrm s}.\\end{aligned}\\]<p>周期の平方根の中の \\(m/K\\) は時間の二乗の次元です。電気量だけでなく質量も周期を決めています。</p>"
+    }
+  ],
+  "numericalResult": "\\(Q_A=1.00\\,\\mathrm{nC},\\ Q_B=4.00\\,\\mathrm{nC},\\ K=5.40\\times10^{-5}\\,\\mathrm{N/m},\\ T=6.28\\,\\mathrm s\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      1,
+      2,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "point-charge-equilibrium",
+    "afterQuestion": 5,
+    "params": {
+      "L": 0.3,
+      "QA": 1e-9,
+      "QB": 4e-9,
+      "q": 2e-9,
+      "m": 0.000054,
+      "k": 9000000000,
+      "min": 0.18,
+      "max": 0.82,
+      "initial": 0.25,
+      "duration": 8
+    },
+    "caption": "図4　ガイド上の位置を走査し、電位・合力を同時に比較する。再生は位置の走査であり実際の時間運動ではない。矢印は向きの模式表示。",
+    "learningGoal": "平衡の両側で力の向きが反転し、同じ位置で電位が最小となることを確かめる。"
+  },
+  "lecture": {
+    "title": "軸方向と垂直方向で異なる位置エネルギー",
+    "html": "<p>平衡点付近で位置エネルギー \\(U=qV\\) を二次まで近似します。軸方向では問2の平方の式から \\(x=x_0+u\\) として</p>\\[U(x_0+u)-U(x_0)\\simeq\\frac{K}{2}u^2.\\]<p>これは問3の復元力 \\(F\\simeq-Ku\\) に対応します。一方、垂直な二方向の変位を \\(y,z\\) とすると、A からの距離は \\(\\sqrt{x_0^2+y^2+z^2}\\) です。微小な \\(\\epsilon\\) に対し \\((1+\\epsilon)^{-1/2}\\simeq1-\\epsilon/2\\) を使えば</p>\\[\\begin{aligned}\\Delta U_\\perp&\\simeq-\\frac{kq}{2}\\left(\\frac{Q_A}{x_0^3}+\\frac{Q_B}{(L-x_0)^3}\\right)(y^2+z^2)\\\\&=-\\frac K4(y^2+z^2).\\end{aligned}\\]<p>従って三方向を合わせた局所的な二次近似は</p>\\[U-U_0\\simeq\\frac K2u^2-\\frac K4(y^2+z^2).\\]<p>軸方向に曲率が正で垂直二方向に負であるため、平衡点は三次元の極小点ではなく鞍点です。電荷のない領域で静電位が満たすラプラス方程式 \\(\\nabla^2V=0\\) にも対応し、三方向の二階微分の和はゼロです。この例は静電場だけで自由な点電荷を安定に閉じ込めることができないというアーンショーの定理の具体例です。ガイドという拘束がある場合は定理の自由運動の条件と異なります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>電場で荷電粒子を制御する装置では、一方向だけの力のつり合いを確認しても、粒子が空間にとどまることは保証されません。実際のイオントラップには時間変化する電場や磁場を利用する方式があります。</p><p>おじさんは小球が往復する周期を測り、ガイドを外した場合も調べました。何かの粒子を閉じ込めたいわけではありませんでした。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 2, 5.3 Coulomb’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/5-3-coulombs-law",
+      "scope": "クーロン力とベクトルの重ね合わせ。本文確認。"
+    },
+    {
+      "title": "OpenStax Physics, 18.4 Electric Potential",
+      "url": "https://openstax.org/books/physics/pages/18-4-electric-potential",
+      "scope": "電位・位置エネルギーの定義。本文確認。"
+    },
+    {
+      "title": "物理のWEB上参考書 電場",
+      "url": "https://michisanpo.com/3-03-2/",
+      "scope": "高校向け点電荷の電場の扱い、既存演習との比較。本文確認。"
+    },
+    {
+      "title": "電気通信大学 2025年度前期 物理 第1問",
+      "url": "https://www.uec.ac.jp/education/undergraduate/admission/pdf/2025zen-a.pdf#page=7",
+      "scope": "公開PDFのテキストで等電荷・垂直軸・負の試験電荷の微小振動を比較。図のスクリーンショット取得は失敗。本問は不等電荷・軸上正電荷・逆測定の独自設計。"
+    },
+    {
+      "title": "UCSB Physics Lecture Demonstrations, 68.78 Magnetic levitation",
+      "url": "https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/68.78.html",
+      "scope": "アーンショーの定理と拘束の違い。本文確認。"
+    }
+  ],
+  "rightsReview": "標準法則と既出題の論点のみ確認。装置設定、問いの順序、測定値、解答、模式図を独自に作成し、既出問題の文章・図を転載していない。",
+  "verification": "文字式、平衡条件、電位の平方差、復元力の係数、横方向の符号、数値と次元を自己検算。独立した人間試解と手元ブラウザ目視は未実施。"
+}
