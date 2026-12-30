@@ -352,6 +352,8 @@ const loadingTarget=problems.find(p=>p.id==='SHM-103');
 if(scope?.problems?.includes('SHM-103')&&loadingTarget&&!problemTargets.includes(loadingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(loadingTarget);}
 const stringsTarget=problems.find(p=>p.id==='MEC-108');
 if(scope?.problems?.includes('MEC-108')&&stringsTarget&&!problemTargets.includes(stringsTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(stringsTarget);}
+const thermoOpticTarget=problems.find(p=>p.id==='MIX-102');
+if(scope?.problems?.includes('MIX-102')&&thermoOpticTarget&&!problemTargets.includes(thermoOpticTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(thermoOpticTarget);}
 test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
   test.setTimeout(90000);
   test.skip(!enabled||!problemTargets.length,'no affected problem');
@@ -527,6 +529,27 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();
         await expect(out).toContainText('t = 0.00 s');
       }
+      await page.emulateMedia({media:'print'});
+      await expect(player.locator('svg')).toBeVisible();
+      await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='MIX-102'){
+      const player=page.locator('[data-animation-kind="thermo-optic-fringes"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:900});
+        await player.locator('[data-reset]').click();
+        await expect(out).toContainText('縞の移動量 = 0.0000');
+        await slider.fill('20');
+        await expect(out).toContainText('縞の移動量 = 8.0000');
+        await expect(out).toContainText('二次項 = 0.720 nm');
+        await expect(player.locator('svg')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+      }
+      await player.locator('[data-reset]').click();
+      await player.locator('[data-play]').click();
+      await expect(player.locator('[data-play]')).toHaveAttribute('aria-pressed','true');
+      await player.locator('[data-play]').click();
+      await expect(player.locator('[data-play]')).toHaveAttribute('aria-pressed','false');
       await page.emulateMedia({media:'print'});
       await expect(player.locator('svg')).toBeVisible();
       await page.emulateMedia({media:'screen'});
