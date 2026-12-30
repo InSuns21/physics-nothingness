@@ -443,7 +443,9 @@
       "REF-JPHO-2022-2026-FOLLOWUP",
       "REF-JIKEI-OLDER-FOLLOWUP",
       "Q-WAV-016",
-      "REF-JPHO-2005-2009-FOLLOWUP"
+      "REF-JPHO-2005-2009-FOLLOWUP",
+      "Q-EM-033",
+      "REF-MEDICAL-SHOTOSHA-NDA-FOLLOWUP"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -3409,8 +3411,7 @@
       "REV-E2E-DAILY"
     ],
     "detail": "既存ランナーの依存ライブラリを再利用し、必要フォントのみ導入、Chromium headless shellの実起動確認と安全な従来方式フォールバック。CI実測で比較。Bun移行なし。"
-  }
-,
+  },
   {
     "id": "REV-HOME-LISTING-UNIFICATION",
     "kind": "revision",
@@ -3422,5 +3423,27 @@
       "REV-BRAND-FONT"
     ],
     "detail": "index.htmlを通常編の全問題一覧に統合し、検索・分野・難度・タグ・件数・分野目次を一体化。旧problems.htmlのアンカーを含む互換導線を維持する。"
+  },
+  {
+    "id": "Q-EM-033",
+    "kind": "problem",
+    "title": "ばねにつないだ極板のすき間を測るおばさん",
+    "asset": "content/problems/em/EM-033.json, docs/audits/Q-EM-033.md, 固有テスト・図・解説アニメーション",
+    "dependencies": [
+      "FORM-EM",
+      "FORM-MEC",
+      "REF-MEDICAL-SHOTOSHA-NDA"
+    ],
+    "detail": "独立作問。水平平行板の一方をばねで支持し、電圧一定と電荷一定の静電力・安定性を比較。無次元変位u=x/d0で電圧一定のつり合いは V²=(2kd0²/C0)u(1−u)²、安定枝はu<1/3。C0=20 pF,d0=10 μm,k=2.7 N/mなら限界2 V、変位10/3 μm。切断して電荷60 pCを保持すると同じ位置で復元力が生じる。2023防衛医大Vから一般法則のみ参照、独立したばね支持モデル。数値・グラフ・定性。"
+  },
+  {
+    "id": "REF-MEDICAL-SHOTOSHA-NDA-FOLLOWUP",
+    "kind": "research",
+    "title": "防衛医科大学校物理・未取得原典の追加調査",
+    "asset": "docs/audits/REF-MEDICAL-SHOTOSHA-NDA-FOLLOWUP.md, 必要な採用子計画",
+    "dependencies": [
+      "REF-MEDICAL-SHOTOSHA-NDA"
+    ],
+    "detail": "2026未取得、2025所在、2024/2021/2020/2019図版、2019/2020帰属と旧択一式物理別冊、権利確認を一次調査から引継ぐ。"
   }
 ]
