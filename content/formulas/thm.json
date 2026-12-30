@@ -270,7 +270,8 @@
       "THM-007",
       "THM-009",
       "THM-011",
-      "THM-012"
+      "THM-012",
+      "THM-008"
     ],
     "cards": [
       {
@@ -771,7 +772,8 @@
     "relatedProblemIds": [
       "THM-001",
       "THM-002",
-      "THM-012"
+      "THM-012",
+      "THM-008"
     ],
     "cards": [
       {
@@ -845,7 +847,9 @@
     "derivation": "断熱条件と第一法則から ΔU=−W が成り立ちます。ポアソンの関係は入試で与えられる場合に使用します。以下はその根拠です。準静的な経路に沿って体積 V を変数とし、内部エネルギーの変化率と仕事の変化率を等置します。\n\\[nC_V\\frac{dT}{dV}=-p=-\\frac{nRT}{V}\\]\nマイヤーの関係から \\(R/C_V=\\gamma-1\\) です。積の微分を使って確認すると、\n\\[\\begin{aligned}\\frac{d}{dV}(TV^{\\gamma-1})&=V^{\\gamma-1}\\frac{dT}{dV}\\\\&\\quad+(\\gamma-1)TV^{\\gamma-2}\\\\&=0\\end{aligned}\\]\nしたがって \\(TV^{\\gamma-1}\\) は一定です。状態方程式を使って \\(T=pV/(nR)\\) を代入すると \\(pV^\\gamma\\) も一定になります。",
     "example": "単原子分子理想気体（γ=5/3）を320 kPa、1.0 Lから8.0 Lへ準静的に断熱膨張させると、\n\\[p_2=320(1/8)^{5/3}=10\\,\\mathrm{kPa}\\]\n\\[\\frac{T_2}{T_1}=(1/8)^{2/3}=\\frac14\\]\n\\[W=\\frac32(320\\times1.0-10\\times8.0)=360\\,\\mathrm J\\]",
     "misuse": "熱の出入りがないだけでポアソンの関係を適用しない。等温曲線と同じ形だと考えない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "THM-008"
+    ],
     "cards": [
       {
         "type": "equation",

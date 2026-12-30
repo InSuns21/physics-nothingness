@@ -1,0 +1,130 @@
+{
+  "id": "THM-008",
+  "title": "気体にはさまれた板を少しずらすおばさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "断熱",
+    "単振動",
+    "近似",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "THM-ADIABATIC-01",
+    "THM-ISOTHERMAL-01",
+    "THM-GAS-01",
+    "MEC-NEWTON-01",
+    "SHM-PERIOD-01"
+  ],
+  "prerequisites": [
+    "理想気体の状態方程式",
+    "運動方程式",
+    "単振動の周期"
+  ],
+  "assumptions": [
+    "左右の気体は同じ種類で漏れず、各室内の圧力は一様とする。板の摩擦、気体の巨視的な運動エネルギーは無視する。",
+    "断熱の操作では各室の熱の出入りを無視し、準静的な断熱関係が各時刻で成立する。"
+  ],
+  "problem": "<p>あるおばさんは、断面積 \\(A\\) の水平な密閉容器を質量 \\(M\\) の動ける板で左右に仕切った。最初、左右それぞれの気体の圧力と体積は \\(p_0,V_0\\) である。板の中央位置を原点とし、右向きを正として変位を \\(x\\) とする。板の厚さは変化せず、容器の体積変化に影響しない。</p><p>おばさんは板を右へわずかにずらして静かに放した。気体の比熱比を \\(\\gamma=C_p/C_V\\) とする。各室について \\(pV^\\gamma=\\text{一定}\\) が成り立つ。また、\\(|u|\\ll1\\) のとき \\((1+u)^{-\\gamma}\\simeq1-\\gamma u\\) を用いてよい。単振動の振幅を \\(b\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 190\" role=\"img\" aria-label=\"水平な密閉容器をピストンで二分し、中央から右にxずらした図\"><rect x=\"30\" y=\"48\" width=\"340\" height=\"95\" rx=\"2\" fill=\"#e8f2f9\" stroke=\"#344658\" stroke-width=\"3\"/><rect x=\"30\" y=\"48\" width=\"202\" height=\"95\" fill=\"#e8f2f9\"/><rect x=\"242\" y=\"48\" width=\"128\" height=\"95\" fill=\"#f9e8dc\"/><rect x=\"30\" y=\"48\" width=\"340\" height=\"95\" fill=\"none\" stroke=\"#344658\" stroke-width=\"3\"/><rect x=\"232\" y=\"48\" width=\"10\" height=\"95\" fill=\"#778995\" stroke=\"#344658\"/><path d=\"M200 37V155\" stroke=\"#344658\" stroke-dasharray=\"4 4\"/><path d=\"M200 28H237m-6-4 6 4-6 4\" fill=\"none\" stroke=\"#344658\" stroke-width=\"1.5\"/><g fill=\"#344658\" text-anchor=\"middle\" font-size=\"13\"><text x=\"218\" y=\"21\">x</text><text x=\"114\" y=\"82\">左室</text><text x=\"114\" y=\"103\">pL, VL</text><text x=\"306\" y=\"82\">右室</text><text x=\"306\" y=\"103\">pR, VR</text><text x=\"200\" y=\"171\">原点</text><text x=\"264\" y=\"39\">板（質量 M）</text></g><path d=\"M30 154H370\" stroke=\"#344658\"/><text x=\"370\" y=\"171\" text-anchor=\"end\" font-size=\"12\" fill=\"#344658\">右向き正 →</text></svg>",
+    "caption": "図1　右へ変位した板と左右の気体。中央の破線は平衡位置。変位は見やすく拡大した。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "左右の気体の体積と圧力を \\(x\\) の式で表せ。板が受ける水平方向の合力 \\(F(x)\\) を求め、その向きが変位と反対になることを示せ。"
+    },
+    {
+      "id": 2,
+      "html": "与えた近似を用いて \\(F(x)\\) を \\(x\\) の一次式で表せ。有効ばね定数 \\(K\\)、角振動数 \\(\\omega\\)、周期 \\(T_{\\rm ad}\\) を求め、振幅について必要な条件を示せ。"
+    },
+    {
+      "id": 3,
+      "html": "別の操作として、左右の気体がそれぞれ一定温度に保たれるようにした。等温の場合の周期 \\(T_{\\rm iso}\\) を求め、\\(T_{\\rm iso}/T_{\\rm ad}\\) を示せ。断熱の場合の方が復元力が強い理由も述べよ。"
+    },
+    {
+      "id": 4,
+      "html": "\\(p_0=1.00\\times10^5\\,\\mathrm{Pa}\\)、\\(V_0=2.00\\,\\mathrm L\\)、\\(A=1.00\\times10^{-2}\\,\\mathrm{m^2}\\)、\\(M=2.00\\,\\mathrm{kg}\\)、\\(\\gamma=5/3\\)、\\(b=1.00\\,\\mathrm{mm}\\) とする。断熱の有効ばね定数と両操作の周期、右端における断熱の復元力（一次近似）を求めよ。また、\\(|Ab/V_0|\\) を計算し、近似の妥当性を判断せよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>板を右へ動かすと左室は広がり、右室は狭くなります。断面積と移動距離の積が体積変化です。</p>\\[V_{\\rm L}=V_0+Ax,\\qquad V_{\\rm R}=V_0-Ax.\\]<p>左右とも初期状態の断熱関係を使います。</p>\\[\\begin{aligned}p_{\\rm L}(V_0+Ax)^\\gamma&=p_0V_0^\\gamma,\\\\p_{\\rm R}(V_0-Ax)^\\gamma&=p_0V_0^\\gamma.\\end{aligned}\\]\\[\\begin{aligned}p_{\\rm L}&=p_0(1+Ax/V_0)^{-\\gamma},\\\\p_{\\rm R}&=p_0(1-Ax/V_0)^{-\\gamma}.\\end{aligned}\\]<figure><svg viewBox=\"0 0 340 185\" role=\"img\" aria-label=\"板の自由物体図。左から右向き圧力、右から左向き圧力、上向き支持力と下向き重力\"><rect x=\"162\" y=\"55\" width=\"16\" height=\"76\" fill=\"#778995\" stroke=\"#344658\"/><g stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M75 90H162m-7-5 7 5-7 5\"/><path d=\"M300 90H178m7-5-7 5 7 5\"/><path d=\"M170 131V23m-5 7 5-7 5 7\"/><path d=\"M170 93V164m-5-7 5 7 5-7\"/></g><g fill=\"#344658\" font-size=\"13\"><text x=\"75\" y=\"80\">pL A</text><text x=\"260\" y=\"80\">pR A</text><text x=\"182\" y=\"23\">N</text><text x=\"182\" y=\"165\">Mg</text><text x=\"248\" y=\"29\">+x →</text></g></svg><figcaption>板だけを取り出した力の図。鉛直方向はつり合い、水平方向の圧力差が復元力になります（矢印長は模式的）。</figcaption></figure><p>板の左面には右向きに \\(p_{\\rm L}A\\)、右面には左向きに \\(p_{\\rm R}A\\) の力が働きます。鉛直方向の重力と支持力はつり合うため、水平方向の合力は</p>\\[F(x)=Ap_0\\{(1+Ax/V_0)^{-\\gamma}-(1-Ax/V_0)^{-\\gamma}\\}.\\]<p>\\(x>0\\) なら左室の圧力は低く、右室の圧力は高いので \\(F<0\\) です。逆に \\(x<0\\) なら \\(F>0\\) となります。いずれも板を原点に戻す力です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>無次元量 \\(s=Ax/V_0\\) を置くと、左右の圧力はそれぞれ</p>\\[p_{\\rm L}\\simeq p_0(1-\\gamma s),\\quad p_{\\rm R}\\simeq p_0(1+\\gamma s).\\]<p>差を取ると初期圧力の項が消え、変位に比例する復元力が残ります。</p>\\[\\begin{aligned}F&\\simeq Ap_0(-2\\gamma s)\\\\&=-\\frac{2\\gamma p_0 A^2}{V_0}x=-Kx.\\end{aligned}\\]<p>左右の圧力変化がともに復元方向に寄与するので係数に2が現れます。ニュートンの運動方程式 \\(Ma=-Kx\\) より、ばねの単振動と同じ形です。</p>\\[\\begin{aligned}K&=\\frac{2\\gamma p_0A^2}{V_0},\\\\\\omega&=\\sqrt{\\frac{K}{M}}=\\sqrt{\\frac{2\\gamma p_0A^2}{MV_0}},\\\\T_{\\rm ad}&=2\\pi\\sqrt{\\frac{MV_0}{2\\gamma p_0A^2}}.\\end{aligned}\\]<p>最大変位でも一次近似を使えるように \\(Ab/V_0\\ll1\\) が必要です。\\(p_0A^2/V_0\\) の単位は \\(\\mathrm{N/m}\\) であり、\\(K\\) はばね定数の単位になります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>等温では各室で \\(pV=p_0V_0\\) です。問(1)の指数を \\(\\gamma\\) から1に置き換えた形です。</p>\\[\\begin{aligned}F_{\\rm iso}&=Ap_0\\{(1+s)^{-1}-(1-s)^{-1}\\}\\\\&\\simeq-\\frac{2p_0A^2}{V_0}x.\\end{aligned}\\]<p>したがって有効ばね定数は \\(K_{\\rm iso}=2p_0A^2/V_0\\) となり、</p>\\[T_{\\rm iso}=2\\pi\\sqrt{\\frac{MV_0}{2p_0A^2}},\\qquad\\frac{T_{\\rm iso}}{T_{\\rm ad}}=\\sqrt{\\gamma}.\\]<p>断熱圧縮では右室の温度も上がり、断熱膨張では左室の温度も下がります。等温の場合より左右の圧力差が大きくなり、復元力が強くなるため周期が短くなります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>体積と振幅をSI単位に直すと \\(V_0=2.00\\times10^{-3}\\,\\mathrm{m^3}\\)、\\(b=1.00\\times10^{-3}\\,\\mathrm m\\) です。問(2)の式に代入します。</p>\\[\\begin{aligned}K&=\\frac{2(5/3)(1.00\\times10^5)(1.00\\times10^{-2})^2}{2.00\\times10^{-3}}\\\\&=1.6666\\ldots\\times10^4\\,\\mathrm{N/m}.\\end{aligned}\\]\\[\\begin{aligned}T_{\\rm ad}&=2\\pi\\sqrt{\\frac{2.00}{1.6666\\ldots\\times10^4}}\\\\&=0.0688288\\ldots\\,\\mathrm s,\\\\T_{\\rm iso}&=\\sqrt{5/3}\\,T_{\\rm ad}\\\\&=0.0888577\\ldots\\,\\mathrm s.\\end{aligned}\\]<p>右端では \\(x=b\\) なので、一次近似の合力は</p>\\[F(b)=-Kb=-16.666\\ldots\\,\\mathrm N.\\]<p>有効数字3桁で \\(K=1.67\\times10^4\\,\\mathrm{N/m}\\)、\\(T_{\\rm ad}=0.0688\\,\\mathrm s\\)、\\(T_{\\rm iso}=0.0889\\,\\mathrm s\\)、\\(F(b)=-16.7\\,\\mathrm N\\) です。</p>\\[\\frac{Ab}{V_0}=\\frac{(1.00\\times10^{-2})(1.00\\times10^{-3})}{2.00\\times10^{-3}}=0.00500.\\]<p>最大体積変化は0.500%なので、一次近似の条件を十分満たします。なお、圧力一様・断熱などの仮定そのものは、この比だけでは保証されません。</p>"
+    }
+  ],
+  "numericalResult": "K = 1.67×10⁴ N/m、Tad = 0.0688 s、Tiso = 0.0889 s、F(b) = −16.7 N、Ab/V₀ = 0.00500。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      1,
+      3,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "gas-spring",
+    "afterQuestion": 4,
+    "params": {
+      "p0": 100000,
+      "V0": 0.002,
+      "A": 0.01,
+      "M": 2,
+      "gamma": 1.6666666666666667,
+      "b": 0.001
+    },
+    "caption": "図2　同じ時刻での断熱・等温の板の位置と圧力差。運動は一次近似の単振動、圧力は各時刻の体積から計算する。変位は拡大表示。",
+    "learningGoal": "同一の初期変位でも断熱・等温で周期が異なること、合力の厳密式と一次近似が小振幅で一致することを確かめる。"
+  },
+  "lecture": {
+    "title": "気体の内部エネルギーがつくる復元力",
+    "html": "<p>断熱・準静的な変化では熱の流入がなく、気体の内部エネルギーの微小変化は \\(dU=-p\\,dV\\) です。左右を一つの系として板の変位で微分すると、</p>\\[\\frac{d(U_{\\rm L}+U_{\\rm R})}{dx}=-p_{\\rm L}A+p_{\\rm R}A=-F(x).\\]<p>これは力学のポテンシャルと同じ関係です。理想気体の各室の内部エネルギーは \\(U=pV/(\\gamma-1)\\) なので、初期値からの変化は</p>\\[\\Delta U=\\frac{p_0V_0}{\\gamma-1}\\{(1+s)^{1-\\gamma}+(1-s)^{1-\\gamma}-2\\}.\\]<p>二次まで展開すると一次項は相殺され、\\(\\Delta U\\simeq \\gamma p_0V_0s^2=Kx^2/2\\) となります。ばねに相当する位置エネルギーは気体の内部エネルギーの増加です。振幅が大きい場合には高次の項も無視できず、単振動の周期は厳密ではありません。</p><p>実在の容器で各室の圧力をほぼ一様とみなすには、音が室内を伝わる時間が周期より十分短いことが必要です。一方、断熱近似には外部への熱移動が周期に比べて遅いことが必要です。等温近似は反対に熱移動が十分速い場合に相当します。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>気体の圧縮性をばねとして使う原理は空気ばねに見られます。またリュヒャルトの実験では気体の圧縮・膨張による振動の周期から比熱比を推定します。本問はその実験装置の再現ではなく、両側に気体を閉じ込めた対称なモデルです。実物では熱伝達、流れ、摩擦も周期や減衰に影響します。おばさんは板が戻ってくることを確かめ、もう一度少しずらしました。</p>"
+  },
+  "sources": [
+    {
+      "title": "University of Tasmania, Adiabatic processes (Rüchardt experiment)",
+      "url": "https://polus.utasphys.cloud.edu.au/syl/kya211/adiabatic/",
+      "scope": "2026-12-30本文確認。単側の気体の断熱変化、復元力と時間尺度を照合。両室対称モデルは独自設定。"
+    },
+    {
+      "title": "California State University, Chico, Rüchardt experiment",
+      "url": "https://physics.csuchico.edu/ayars/427/labs/ruchardt.shtml",
+      "scope": "2026-12-30本文確認。気体の振動による比熱比測定の科学的背景。"
+    },
+    {
+      "title": "Wesleyan University, Rüchardt's tube",
+      "url": "https://physicsdemos.site.wesleyan.edu/home/thermodynamics/4b/4b10-70-ruchardts-tube/",
+      "scope": "2026-12-30本文確認。実在の装置との区別と気体の復元力。"
+    }
+  ],
+  "rightsReview": "original。左右対称の気体ばね、設定、数値、小問、図、アニメーション、解説を独立制作。外部問題・図・文章の転載なし。",
+  "verification": "高校範囲の一次近似、圧力差の符号、周期、数値・次元を自己試解し別計算で照合。人間・別担当の独立試解、実画面目視は未実施。"
+}
