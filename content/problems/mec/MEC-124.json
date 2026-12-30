@@ -1,0 +1,134 @@
+{
+  "id": "MEC-124",
+  "title": "輪ゴムを伸ばして元に戻すおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "力のつり合い",
+    "保存則",
+    "場合分け",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 18,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-HOOKE-01",
+    "MEC-WORK-01",
+    "MEC-ENERGY-01",
+    "THM-FIRST-01"
+  ],
+  "prerequisites": [
+    "フックの法則",
+    "力と変位のグラフから仕事を求める方法",
+    "エネルギー保存"
+  ],
+  "assumptions": [
+    "輪ゴムの質量・運動エネルギーの変化と力計・移動端の摩擦は無視できる。操作は十分ゆっくり行う。",
+    "輪ゴムの初めと一連の操作終了後の内部状態は同じで、外界とのエネルギーのやり取りは仕事と熱だけとする。"
+  ],
+  "problem": "<p>あるおばさんは図1のように、輪ゴムの一端を固定し、他端を力計を介して移動端につないだ。自然長からの伸びを \\(x\\)、力計が示す引く力の大きさを \\(F\\) とする。自然長から最大伸び \\(L\\) までゆっくり伸ばし、続けて元の長さまでゆっくり戻す。力の向きは常に伸びを大きくする向きである。</p><p>伸ばすときには \\(F=kx\\) であった。戻すときには、\\(0\\le x\\le L/2\\) で \\(F=kx/2\\)、\\(L/2\\le x\\le L\\) で \\(F=3kx/2-kL/2\\) であった。ただし \\(k>0\\) とする。元の長さに戻った後は、輪ゴムが初めと同じ内部状態に戻るまで待つ。輪ゴムと外界のエネルギーのやり取りは仕事と熱のみである。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 360 150\" role=\"img\" aria-label=\"左に固定した輪ゴムを右の力計と移動端で引く。破線は自然長の右端、伸びxをそこから測る。\"><g stroke=\"#344658\" fill=\"none\" stroke-width=\"2\"><path d=\"M36 36V90M27 39L36 32M27 53L36 46M27 67L36 60M27 81L36 74M27 95L36 88\"/><path d=\"M36 64Q43 56 52 56H218Q230 56 235 64Q230 72 218 72H52Q43 72 36 64\" stroke=\"#a64b21\" stroke-width=\"2.5\"/><path d=\"M235 64H241M285 64H294\"/><path d=\"M138 92H349\" stroke=\"#71899b\"/><path d=\"M156 80V116M235 80V116\" stroke=\"#71899b\" stroke-dasharray=\"4 3\"/><path d=\"M156 110H235M156 110L162 106M156 110L162 114M235 110L229 106M235 110L229 114\"/></g><rect x=\"241\" y=\"52\" width=\"44\" height=\"24\" rx=\"3\" fill=\"#e3edf5\" stroke=\"#344658\"/><rect x=\"294\" y=\"50\" width=\"24\" height=\"42\" fill=\"#cbd5e1\" stroke=\"#344658\"/><g font-size=\"15\" fill=\"#263746\" text-anchor=\"middle\"><text x=\"99\" y=\"45\">輪ゴム</text><text x=\"263\" y=\"43\">力計</text><text x=\"306\" y=\"22\">移動端</text><text x=\"195\" y=\"104\">x</text><text x=\"156\" y=\"135\">自然長の右端</text></g></svg>",
+    "caption": "図1　輪ゴム、力計、移動端。伸び x は自然長の右端から測る。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "伸ばすときと戻すときの \\(F\\) を、\\(x=L/2\\) と \\(x=L\\) でそれぞれ求めよ。横軸を \\(x\\)、縦軸を \\(F\\) として両経路を同じグラフに描き、操作の進む向きを矢印で示せ。"
+    },
+    {
+      "id": 2,
+      "html": "伸ばす間に外界が輪ゴムにした仕事を \\(W_{\\rm in}\\)、戻す間に輪ゴムが外界にした仕事を \\(W_{\\rm out}\\) とする。それぞれ正の量として求め、1周期に外界が輪ゴムにした正味の仕事 \\(W\\) および回収率 \\(W_{\\rm out}/W_{\\rm in}\\) を求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "1周期後の正味の放熱量を \\(k,L\\) で表せ。伸ばすときのグラフだけを見ればフックの法則と同じ形である。それでも理想ばねと異なり、いくらゆっくり操作しても、与えられた二つの経路をたどる限り仕事を全て回収できない理由を述べよ。"
+    },
+    {
+      "id": 4,
+      "html": "\\(k=80\\,\\mathrm{N/m}\\)、\\(L=0.20\\,\\mathrm m\\) とするとき、\\(W_{\\rm in},W_{\\rm out},W\\) を数値で求めよ。おばさんが同じ1周期の操作を20回、待ち時間も含め合計200秒かけて繰り返した。正味の放熱量の合計と、その200秒間の平均放熱率を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>伸長時には \\(F=kx\\) です。復帰時の折点 \\(x=L/2\\) では二つの式はともに \\(kL/4\\) になります。終点 \\(x=L\\) ではどちらも \\(kL\\) です。</p>\\[\\begin{array}{c|cc} &x=L/2&x=L\\\\\\hline \\text{伸長}&kL/2&kL\\\\\\text{復帰}&kL/4&kL\\end{array}\\]<p>伸長時は原点から右上へ、復帰時は右上から折点を経て原点へ戻ります。伸長の力は同じ伸びでの復帰の力以上です。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 360 230\" role=\"img\" aria-label=\"力と伸びのグラフ。伸長は原点からL,kLへ直進。復帰はL,kLからL/2,kL/4を経て原点へ戻る。三角形の閉領域は正味の仕事。\"><path d=\"M66 30V184H340\" fill=\"none\" stroke=\"#344658\" stroke-width=\"1.5\"/><path d=\"M66 36H318M66 110H192M66 147H192M192 110V184M318 36V184\" fill=\"none\" stroke=\"#9aa7b1\" stroke-dasharray=\"3 3\"/><path d=\"M66 184L318 36L192 147Z\" fill=\"#e4ecf1\"/><path d=\"M66 184L318 36\" stroke=\"#216b99\" stroke-width=\"3\" fill=\"none\"/><path d=\"M318 36L192 147L66 184\" stroke=\"#a64b21\" stroke-width=\"3\" fill=\"none\"/><path d=\"M143 139L158 130L154 143M267 81L252 94L267 91\" fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"31\" y=\"24\">F</text><text x=\"59\" y=\"40\" text-anchor=\"end\">kL</text><text x=\"59\" y=\"114\" text-anchor=\"end\">kL/2</text><text x=\"59\" y=\"151\" text-anchor=\"end\">kL/4</text><text x=\"59\" y=\"199\" text-anchor=\"end\">0</text><text x=\"192\" y=\"201\" text-anchor=\"middle\">L/2</text><text x=\"318\" y=\"201\" text-anchor=\"middle\">L</text><text x=\"344\" y=\"201\">x</text><text x=\"116\" y=\"222\" fill=\"#216b99\">伸長 →</text><text x=\"234\" y=\"222\" fill=\"#a64b21\">← 復帰</text></g></svg><figcaption>図2　伸長と復帰の経路。閉じた領域の面積が1周期の正味の仕事です。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<p>力の向きと変位の向きが同じなら仕事は正、逆なら負です。輪ゴムを伸ばすとき、外界がした仕事は伸長の直線と横軸の間の三角形の面積です。</p>\\[W_{\\rm in}=\\frac12 L\\cdot kL=\\frac12 kL^2.\\]<p>戻すときには外力の向きは右、移動は左なので外界がする仕事は負です。輪ゴムが外界にする正の仕事は、復帰曲線の下の面積になります。左半分は三角形、右半分は台形です。</p>\\[\\begin{aligned}W_{\\rm out}&=\\frac12\\frac L2\\frac{kL}{4}+\\frac12\\left(\\frac{kL}{4}+kL\\right)\\frac L2\\\\&=\\frac{kL^2}{16}+\\frac{5kL^2}{16}\\\\&=\\frac38 kL^2.\\end{aligned}\\]<p>したがって閉領域の面積が正味の仕事です。</p>\\[W=W_{\\rm in}-W_{\\rm out}=\\frac18kL^2,\\quad \\frac{W_{\\rm out}}{W_{\\rm in}}=\\frac34.\\]<p>独立に、閉領域は縦の差が \\(kL/4\\)、横幅が \\(L\\) の三角形と見なせるので、面積は \\(kL^2/8\\) となります。単位は \\(\\mathrm{N\\,m}=\\mathrm J\\) です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>輪ゴムに入る熱量を \\(Q\\)（受熱を正）とし、輪ゴムに外界がした正味の仕事を \\(W\\) とします。内部エネルギーの変化は \\(\\Delta U=Q+W\\) です。周期末に初めと同じ内部状態へ戻り、運動エネルギーの変化も無視できるので \\(\\Delta U=0\\) となります。</p>\\[Q=-W=-\\frac18 kL^2.\\]<p>よって正味の放熱量は \\(kL^2/8\\) です。単に長さが元に戻るだけでなく、内部状態も戻るという条件が必要です。</p><p>理想ばねなら戻すときも同じ \\(F=kx\\) をたどるため、伸長時にした仕事を全て回収できます。この輪ゴムでは同じ伸びでも往路と復路で力が異なり、力–変位の閉領域が残ります。遅い操作で運動エネルギーを無視できることと、可逆で正味の仕事が0になることは別です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(kL^2=80(0.20)^2=3.20\\,\\mathrm J\\) より</p>\\[\\begin{aligned}W_{\\rm in}&=1.60\\,\\mathrm J,\\\\ W_{\\rm out}&=1.20\\,\\mathrm J,\\\\ W&=0.40\\,\\mathrm J.\\end{aligned}\\]<p>20周期の合計は \\(20\\times 0.40=8.0\\,\\mathrm J\\) です。平均放熱率は</p>\\[\\frac{8.0}{200}=0.040\\,\\mathrm W.\\]<p>平均値は待ち時間も含む200秒全体に対するものです。</p>"
+    }
+  ],
+  "numericalResult": "入力 \\(1.60\\,\\mathrm J\\)、回収 \\(1.20\\,\\mathrm J\\)、正味 \\(0.40\\,\\mathrm J\\)、回収率 \\(75\\%\\)。20周期の放熱量 \\(8.0\\,\\mathrm J\\)、平均放熱率 \\(0.040\\,\\mathrm W\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      1
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "rubber-hysteresis",
+    "afterQuestion": 4,
+    "params": {
+      "k": 80,
+      "L": 0.2,
+      "duration": 8
+    },
+    "caption": "図3　移動端と力–伸びグラフを同期。スライダーは操作の進み具合を表し、物理的な時刻ではない。",
+    "learningGoal": "同じ伸びでも伸長と復帰で力が異なること、1周期の入力・回収仕事の差が閉領域の面積に等しいことを確認する。"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは、伸ばした輪ゴムから何ジュール取り戻せるのかを調べていたようです。ゴムなどの材料では力と変形の関係に履歴が現れ、伸縮を繰り返すと機械的エネルギーの一部が散逸します。防振材や緩衝材の設計では、力–変位のループ面積を測って一周期当たりの損失を見積もります。実際のループは速度や温度、変形の履歴にも依存します。</p>"
+  },
+  "lecture": {
+    "title": "発展：速度に比例する抵抗と履歴面積",
+    "html": "<p>通常解答の閉領域は、運動の途中で蓄えられるエネルギーと、周期全体で失われるエネルギーを区別する方法です。大学初年級のモデルの一つに、同じ変位をする理想ばねと粘性抵抗要素を並列につなぐ Kelvin–Voigt 模型があります。ばね定数を \\(K\\)、速度に比例する抵抗の係数を \\(c\\)（単位 \\(\\mathrm{N\\,s/m}\\)）、変位を \\(z\\) とすると、十分軽い移動端を指定された運動で動かす外力は \\(F=Kz+c\\dot z\\) です。</p><p>変位を \\(z=z_0+A\\cos\\omega t\\) とし、周期 \\(T=2\\pi/\\omega\\) で繰り返します。引張力を常に正に保つなら \\(z_0>A\\) かつ \\(K(z_0-A)>cA\\omega\\) とします。</p>\\[\\begin{aligned}W&=\\int_0^T F\\dot z\\,dt\\\\&=\\left[\\frac12Kz^2\\right]_0^T+c\\int_0^T\\dot z^2\\,dt\\\\&=c A^2\\omega^2\\int_0^T\\sin^2\\omega t\\,dt\\\\&=\\pi c A^2\\omega.\\end{aligned}\\]<p>最初の項は1周期で消えます。例えば \\(c=2.0\\,\\mathrm{N\\,s/m}\\)、\\(A=0.050\\,\\mathrm m\\)、\\(\\omega=4.0\\,\\mathrm{rad/s}\\) なら \\(W=0.020\\pi\\,\\mathrm J\\simeq0.063\\,\\mathrm J\\) です。同じ振幅で角振動数を2倍にすれば損失は2倍になります（引張力の条件内）。これは速度依存の別モデルであり、本問の区分直線を再現する式ではありません。本問の履歴だけから速度依存性は特定できず、異なる速さでの測定が必要です。</p>"
+  },
+  "sources": [
+    {
+      "title": "物理チャレンジ2018 第1実験課題",
+      "url": "https://www.jpho.jp/challenge/media-download/886/a122e2e0cd66d8f1/PDF/",
+      "scope": "p.1 の輪ゴムの一般機構と伸長・復帰の力の比較。2026-12-30 本文・画像確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 7.1 Work",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/7-1-work",
+      "scope": "力–変位グラフの面積、力の向きと仕事の符号。2026-12-30確認。"
+    },
+    {
+      "title": "Penn State, Rubber Band Elastic Hysteresis Introduction",
+      "url": "https://phys23p.sl.psu.edu/~mrg3/interactives/EJSS_mrg/ejss_model_Bungee_Hysteresis_Thermal_V2/ElasticHysteresisIntroduction.html",
+      "scope": "ゴムの力と伸びの履歴・閉経路・損失の一般原理。2026-12-30確認。"
+    },
+    {
+      "title": "An energetic approach for the experimental identification of damping in microstructures",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0888327014001368",
+      "scope": "公開抄録・節抜粋の Kelvin–Voigt 型の応力とひずみ速度、周期損失の一般関係。発展解説は独立導出。2026-12-30確認。"
+    }
+  ],
+  "rightsReview": "original：2018 JPhO 第1実験の輪ゴムを伸縮して力を測る一般機構を保持。原題の文・図・測定値・レポート課題の誘導は用いない。力計付き移動端・区分直線・回収率・熱収支は独立設計。転載・翻案許諾を得たとはしない。",
+  "verification": "高校範囲の面積・符号・エネルギー収支で全4問を試解し、閉領域の面積で別検算。固有単体テスト・ブラウザ操作検査を追加。人間の高校生による独立試解は未実施。"
+}
