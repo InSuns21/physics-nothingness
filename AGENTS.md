@@ -278,3 +278,7 @@ PR・mainの通常CIは全件の軽量な単体・静的・リンク検査と、
 - 新しいアニメーションkindは `src/animations/<kind>.mjs` の独立プラグインで登録する。物理モデル・プレイヤー・問題データ・固有テストは独立ファイルとし、共有render/site/schema/check-contentへの追記は行わない。詳細は [docs/animation-plugins.md](docs/animation-plugins.md)。既存の物理・表示・操作検査を維持し、旧互換経路は増やさない。
 
 - 移行前の作業ブランチは最新mainを取り込み、公式本文・図・カードの変更を保持しつつ、旧 `relatedProblemIds` の追記は破棄して問題側 `formulaIds` を確認する。公式集の実質改訂時のみ分野ファイルを編集する。
+
+## 問題別ブラウザ検査の登録
+
+問題固有のブラウザ検査は `tests/browser-problems/<問題ID>.mjs` の default export 関数へ追加する。共通 `tests/merge-smoke.spec.mjs` への問題別import・ID分岐・優先対象の追記は禁止。共通検査・物理検証・日次E2Eは維持する。手順: [問題別ブラウザ検査](docs/browser-problem-checks.md)。

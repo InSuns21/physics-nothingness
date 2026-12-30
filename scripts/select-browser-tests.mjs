@@ -10,6 +10,8 @@ const docsOnly=p=>/^(?:plan(?:_progress|_done)?\/|docs\/|drafts\/|prompts\/)/.te
 // New names must be explicitly reviewed here. npm test runs every *.test.mjs regardless of scope.
 const contentUnitOnly=p=>['tests/thermal-formulas.test.mjs','tests/atomic-formulas.test.mjs','tests/mechanical-formulas.test.mjs'].includes(p);
 const browserNeutral=p=>docsOnly(p)||contentUnitOnly(p);
+const browserProblemId=p=>/^tests\/browser-problems\/([A-Z][A-Z0-9-]+)\.mjs$/.exec(p)?.[1];
+const scopedPath=p=>isContentPath(p)||!!browserProblemId(p);
 const full=reason=>({mode:'full',reason,problems:[],formulas:[],categories:[],listings:[]});
 const none=reason=>({...full(reason),mode:'none'});
 function index(rows){
@@ -37,12 +39,17 @@ export function selectScope({paths,oldProblems,newProblems,oldFormulas,newFormul
   if(force)return full('manual or scheduled / no verified base');
   if(!Array.isArray(paths))return full('unknown diff');
   if(paths.every(browserNeutral))return none(paths.some(contentUnitOnly)?'documentation / content unit tests only':'documentation only');
-  if(paths.some(p=>!browserNeutral(p)&&!isContentPath(p)))return full('shared or unknown path');
+  if(paths.some(p=>!browserNeutral(p)&&!scopedPath(p)))return full('shared or unknown path');
   try{
     const p=index(newProblems),f=index(newFormulas),oldP=index(oldProblems),oldF=index(oldFormulas);
     const ps=changed([...oldProblems].sort((a,b)=>a.id.localeCompare(b.id)),[...newProblems].sort((a,b)=>a.id.localeCompare(b.id))),fs=changed(oldFormulas,newFormulas);
     if([...ps].some(id=>oldP.has(id)&&['track','status','category'].some(k=>oldP.get(id)[k]!==p.get(id)[k]))||
        [...fs].some(id=>oldF.has(id)&&oldF.get(id).category!==f.get(id).category))return full('changed classification');
+    for(const path of paths){
+      const id=browserProblemId(path);
+      if(id){if(p.get(id)?.status!=='formal')throw Error('unknown browser check problem: '+id);ps.add(id);}
+    }
+    const direct=[...ps].filter(id=>p.get(id).status==='formal').sort();
     if(!ps.size&&!fs.size)return none('no semantic data changes');
     const listings=new Set(['index.html']);
     // Content dependencies are one hop: formula references and reciprocal links.
@@ -74,7 +81,7 @@ export function selectScope({paths,oldProblems,newProblems,oldFormulas,newFormul
       }
     }
     const categories=[...new Set([...fs].map(id=>f.get(id).category))].sort();
-    return {mode:'selected',reason:'ID-level data diff',problems:[...ps].filter(id=>p.get(id).status==='formal').sort(),formulas:[...fs].sort(),categories,listings:[...listings].sort()};
+    return {mode:'selected',reason:'ID-level data diff',...(direct.length?{changedProblems:direct}:{}),problems:[...ps].filter(id=>p.get(id).status==='formal').sort(),formulas:[...fs].sort(),categories,listings:[...listings].sort()};
   }catch(error){return full(error.message);}
 }
 function git(args){return execFileSync('git',args,{encoding:'utf8',maxBuffer:32*1024*1024});}
@@ -84,14 +91,15 @@ export function fromGit(base,{includeSharedData=false}={}){
     git(['merge-base','--is-ancestor',base,'HEAD']);
     const paths=git(['diff','--name-only','--no-renames','-z',base,'HEAD']).split('\0').filter(Boolean);
     if(paths.some(p=>contentUnitOnly(p)&&!existsSync(p)))return full('deleted content unit test');
+    if(paths.some(p=>browserProblemId(p)&&!existsSync(p)))return full('deleted browser problem check');
     if(paths.every(browserNeutral))return none(paths.some(contentUnitOnly)?'documentation / content unit tests only':'documentation only');
-    const shared=paths.some(p=>!browserNeutral(p)&&!isContentPath(p));
-    if(shared&&(!includeSharedData||!paths.some(p=>isContentPath(p))))return full('shared or unknown path');
+    const shared=paths.some(p=>!browserNeutral(p)&&!scopedPath(p));
+    if(shared&&(!includeSharedData||!paths.some(scopedPath)))return full('shared or unknown path');
     const basePaths=git(['ls-tree','-r','--name-only','-z',base,'content']).split('\0').filter(Boolean);
     if(basePaths.includes('content/formulas.json'))return full('content storage migration');
     const old=collectContent(basePaths,path=>git(['show',base+':'+path]),{allowStoredBacklinks:true});
     const now=loadContent();
-    const result=selectScope({paths:shared?paths.filter(p=>browserNeutral(p)||isContentPath(p)):paths,oldProblems:old.problems,oldFormulas:old.formulas,newProblems:now.problems,newFormulas:now.formulas});
+    const result=selectScope({paths:shared?paths.filter(p=>browserNeutral(p)||scopedPath(p)):paths,oldProblems:old.problems,oldFormulas:old.formulas,newProblems:now.problems,newFormulas:now.formulas});
     if(shared)return result.mode==='selected'?{...result,shared:true}:full('shared or unknown path');
     return result;
   }catch(error){return full('comparison failed: '+error.message.split('\n')[0]);}
