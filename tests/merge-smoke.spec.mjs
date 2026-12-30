@@ -212,6 +212,8 @@ if(scope?.problems?.includes('MEC-101')&&pulleyTarget&&!problemTargets.includes(
 // Prefer the newly added temperature-volume cycle when it is affected.
 const vtCycleTarget=problems.find(p=>p.id==='THM-015');
 if(scope?.problems?.includes('THM-015')&&vtCycleTarget&&!problemTargets.includes(vtCycleTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(vtCycleTarget);}
+const lossTarget=problems.find(p=>p.id==='MIX-104');
+if(scope?.problems?.includes('MIX-104')&&lossTarget&&!problemTargets.includes(lossTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(lossTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -1359,6 +1361,17 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
       const player=page.locator('[data-animation-kind="charged-slab"]'),out=player.locator('[data-state]'),slider=player.locator('[data-time]'),play=player.locator('[data-play]'),mode=player.locator('[data-slab-mode]');
       for(const width of [390,768,1280]){
         await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);await mode.selectOption('slow');await slider.fill('0.25');await expect(out).toContainText('位置 0.050 m');await mode.selectOption('fast');await expect(out).toContainText('位置 0.150 m');await expect(out).toContainText('周期 3.571 s');await slider.fill('0.75');await expect(out).toContainText('位置 -0.150 m');await player.screenshot({path:info.outputPath('charged-slab-'+width+'.png')});await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+      }
+    }
+    if(p.id==='MIX-104'){
+      const player=page.locator('[data-animation-kind="heat-loss-calorimetry"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('試行1 ΔT = 0.000 K');
+        await slider.fill('20');await expect(out).toContainText('試行1 ΔT = 0.200 K');await expect(out).toContainText('試行2 ΔT = 0.400 K');await expect(out).toContainText('熱損失 80.0 J');
+        await player.screenshot({path:info.outputPath('heat-loss-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveAttribute('aria-pressed','false');
+        await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
       }
     }
     if(p.id==='MIX-001'){
