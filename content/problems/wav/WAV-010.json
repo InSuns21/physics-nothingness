@@ -1,0 +1,118 @@
+{
+  "id": "WAV-010",
+  "title": "二つの波を斜めに交差させるおばさん",
+  "category": "WAV",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "干渉",
+    "定常波",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "WAV-BASIC-01",
+    "WAV-SIN-01",
+    "WAV-PHASE-01",
+    "WAV-SUPER-01",
+    "WAV-INTERF-01"
+  ],
+  "prerequisites": [
+    "三角比と加法定理",
+    "正弦波の式",
+    "重ね合わせ"
+  ],
+  "assumptions": [
+    "一様な静止水面の重なり領域で、二つの平面波は小振幅で線形に重ね合わせられる。",
+    "振幅・波長・周期は二波で共通とし、境界の影響は無視する。"
+  ],
+  "problem": "<p>おばさんは水槽で二つの平面波をつくり、波が重なる範囲を上から観察します。水面に \\(xy\\) 座標をとり、波1の進行方向はx軸の正方向から反時計回りに \\(\\theta\\)、波2の進行方向は時計回りに \\(\\theta\\) とします。まず \\(0^\\circ\\lt\\theta\\lt90^\\circ\\) とします。</p><p>波の振幅をともに \\(a\\)、周期を \\(T\\)、波長を \\(\\lambda\\) とします。原点Oでの水面変位は、波1だけなら \\(a\\cos(2\\pi t/T+\\delta)\\)、波2だけなら \\(a\\cos(2\\pi t/T)\\) です。波面は進行方向に垂直です。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 420 220\" role=\"img\" aria-label=\"上から見た水面。原点O、点P、x軸から上下に角θをなす二つの進行方向。\"><rect x=\"22\" y=\"14\" width=\"376\" height=\"190\" rx=\"3\" fill=\"#eaf3fa\"/><path d=\"M35 110H380l-8-5m8 5-8 5M160 190V28l-5 8m5-8 5 8\" stroke=\"#657785\" fill=\"none\"/><path d=\"M160 110L270 46l-12 1m12-1-6 10M160 110L270 174l-12-1m12 1-6-10\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M207 110A47 47 0 0 0 201 87M207 110A47 47 0 0 1 201 133\" stroke=\"#52616b\" fill=\"none\"/><path d=\"M160 110L307 69M307 69V110M160 69H307\" stroke=\"#75818b\" stroke-dasharray=\"4 3\" fill=\"none\"/><circle cx=\"307\" cy=\"69\" r=\"4\" fill=\"#a05a1b\"/><g font-size=\"13\" fill=\"#344652\"><text x=\"144\" y=\"124\">O</text><text x=\"382\" y=\"124\">x</text><text x=\"147\" y=\"27\">y</text><text x=\"310\" y=\"64\">P(x,y)</text><text x=\"272\" y=\"43\">波1</text><text x=\"272\" y=\"188\">波2</text><text x=\"211\" y=\"96\">θ</text><text x=\"211\" y=\"131\">θ</text></g></svg>",
+    "caption": "図1　二つの波の進行方向と観察点P。波面法線方向への射影を用いる。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>点Pから原点Oを通る各進行方向の直線に垂線を下ろし、Oから垂線の足までの符号付き距離を \\(s_1,s_2\\) とする。\\(s_1,s_2\\) を \\(x,y,\\theta\\) で表せ。周期を \\(T\\)、波長を \\(\\lambda\\) とし、点Pでの波1・波2それぞれの水面変位 \\(\\eta_1,\\eta_2\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>波1の位相から波2の位相を引いた量を \\(\\Delta\\) とする。\\(\\Delta\\) を求め、\\(\\delta=0\\) の場合について常に変位が0となる節線と、振幅が最大となる腹線の方程式を整数 \\(n\\) で表せ。隣り合う節線の距離 \\(D\\) を求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>波1の原点での位相だけを \\(\\delta=\\pi/2\\) だけ進める。節線はどちら向きにどれだけ移るか。また、二つの進行方向が一致する \\(\\theta=0\\) と、互いに反対になる \\(\\theta=90^\\circ\\) について、合成波を説明せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(\\lambda=0.120\\,\\mathrm m,\\ \\theta=30^\\circ,\\ T=0.500\\,\\mathrm s\\) とする。節線間隔、\\(\\delta=0\\) で原点に最も近い2本の節線の \\(y\\) 座標、\\(\\delta=\\pi/2\\) とした際の移動量を求めよ。さらに \\(\\theta=45^\\circ\\) にすると節線間隔は何mか。波1と波2の速さも求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>波1の進行方向の単位ベクトルの成分は \\((\\cos\\theta,\\sin\\theta)\\)、波2は \\((\\cos\\theta,-\\sin\\theta)\\) です。x方向の移動が進行方向に寄与する長さは両方とも \\(x\\cos\\theta\\)、y方向は波1では \\(y\\sin\\theta\\)、波2では \\(-y\\sin\\theta\\) になります。したがって</p>\\[s_1=x\\cos\\theta+y\\sin\\theta,\\quad s_2=x\\cos\\theta-y\\sin\\theta.\\]<p>進行方向へ距離 \\(s\\) だけ離れた点の位相は原点より \\(2\\pi s/\\lambda\\) だけ遅れます。原点での位相の約束に従い、</p>\\[\\boxed{\\eta_1=a\\cos(2\\pi t/T-2\\pi s_1/\\lambda+\\delta)},\\]\\[\\boxed{\\eta_2=a\\cos(2\\pi t/T-2\\pi s_2/\\lambda)}.\\]<p>これは点音源からの距離ではなく、平面波の波面法線方向への射影を使った式です。符号付き距離なので負の座標にも使えます。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>二つの位相の差では時間の項と \\(x\\cos\\theta\\) の項が打ち消されます。</p>\\[\\Delta=\\delta-\\frac{2\\pi}{\\lambda}(s_1-s_2)=\\boxed{\\delta-\\frac{4\\pi}{\\lambda}y\\sin\\theta}.\\]<p>等振幅の二波は、逆位相 \\(\\Delta=(2n+1)\\pi\\) で完全に打ち消し合い、同位相 \\(\\Delta=2n\\pi\\) では振幅 \\(2a\\) となります。\\(\\delta=0\\) で整数の番号を取り直せば、</p>\\[\\text{節線：}\\quad y=\\frac{(2n+1)\\lambda}{4\\sin\\theta},\\]\\[\\text{腹線：}\\quad y=\\frac{n\\lambda}{2\\sin\\theta}.\\]<p>x座標に依存しないので、これらはすべてx軸に平行です。隣り合う節線の差は</p>\\[\\boxed{D=\\frac{\\lambda}{2\\sin\\theta}}.\\]<figure><svg viewBox=\"0 0 420 170\" role=\"img\" aria-label=\"水平な節線と腹線が交互に並び、隣接する節線間の距離Dを示す。\"><rect x=\"22\" y=\"16\" width=\"376\" height=\"136\" fill=\"#edf5ef\"/><path d=\"M35 36H385M35 104H385\" stroke=\"#a05a1b\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><path d=\"M35 70H385M35 138H385\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M354 36V104M348 36H360M348 104H360\" stroke=\"#344652\"/><g font-size=\"13\" fill=\"#344652\"><text x=\"42\" y=\"29\">節線</text><text x=\"42\" y=\"63\">腹線</text><text x=\"42\" y=\"97\">節線</text><text x=\"42\" y=\"131\">腹線</text><text x=\"365\" y=\"75\">D</text><text x=\"275\" y=\"165\">x軸に平行</text></g></svg><figcaption>図2　同じ種類の線の間隔がDです。節線と隣の腹線の距離はD/2です。</figcaption></figure>"
+    },
+    {
+      "id": 3,
+      "html": "<p>位相差を変える前と同じ節線の番号で比較します。\\(\\Delta=\\delta-4\\pi y\\sin\\theta/\\lambda\\) を一定に保つには、</p>\\[\\frac{4\\pi}{\\lambda}\\Delta y\\sin\\theta=\\delta.\\]<p>したがって \\(\\delta=\\pi/2\\) のときは</p>\\[\\boxed{\\Delta y=\\frac{\\lambda}{8\\sin\\theta}=\\frac{D}{4}}\\]<p>だけ正のy方向に平行移動します。波が進むことと、位相設定を変えたことで節線が移動することは別の現象です。</p><p>加法定理 \\(\\cos u+\\cos v=2\\cos((u-v)/2)\\cos((u+v)/2)\\) を用いると合成波は</p>\\[\\eta=2a\\cos(2\\pi y\\sin\\theta/\\lambda-\\delta/2)\\cos(2\\pi t/T-2\\pi x\\cos\\theta/\\lambda+\\delta/2).\\]<p>\\(\\theta=0\\) では第1因子が場所によらず、同方向に進む一様な振幅の波です（逆位相なら全域で0）。\\(\\theta=90^\\circ\\) では第2因子がxによらず、互いに反対に進む波の通常の定常波になります。中間角では節線は固定されていますが、x方向の位相は進むので全体を通常の一次元定常波と同一視しません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問2の式に \\(\\sin30^\\circ=1/2\\) を代入します。</p>\\[D=\\frac{0.120}{2\\times(1/2)}=\\boxed{0.120\\,\\mathrm m}.\\]<p>原点は腹線上です。最も近い節線は \\(\\pm D/2\\) なので \\(\\boxed{y=\\pm0.0600\\,\\mathrm m}\\) です。位相変更後は問3より正のy方向へ</p>\\[\\Delta y=\\frac{D}{4}=\\boxed{0.0300\\,\\mathrm m}.\\]<p>例えば最初の正側の節線は \\(0.0600+0.0300=0.0900\\,\\mathrm m\\) へ移ります。\\(\\theta=45^\\circ\\) の場合は</p>\\[D'=\\frac{0.120}{2\\times\\sqrt2/2}=\\boxed{0.0849\\,\\mathrm m}.\\]<p>角度を大きくすると、同じy方向への移動に対する二波の位相差の変化が大きくなるので間隔が狭まります。波の速さは各進行方向で</p>\\[c=\\lambda/T=0.120/0.500=\\boxed{0.240\\,\\mathrm{m/s}}.\\]<p>二つの波の速さは同じであり、節線の間隔は個々の波長と一般には一致しません。</p>"
+    }
+  ],
+  "numericalResult": "D=0.120 m、y=±0.0600 m、節線は+yへ0.0300 m移動、45°でD=0.0849 m、c=0.240 m/s。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      2,
+      3
+    ]
+  },
+  "animation": {
+    "kind": "crossed-plane-waves",
+    "afterQuestion": 4,
+    "params": {
+      "lambda": 0.12,
+      "T": 0.5
+    },
+    "caption": "図3　色つき波面は各波の山。破線は合成変位が常に0の節線。淡い帯は合成振幅の大きさ（瞬間の水位ではない）。",
+    "learningGoal": "時刻を変えても節線が固定され、交差角・原点位相を変えると節線の間隔・位置が変わることを確認する。"
+  },
+  "lecture": {
+    "title": "波数ベクトルと干渉縞",
+    "html": "<p>波長 \\(\\lambda\\) の波の波数は \\(k=2\\pi/\\lambda\\) です。進行方向を向きとする波数ベクトルを \\(\\boldsymbol{k}_1,\\boldsymbol{k}_2\\)、観察点の位置を \\(\\boldsymbol r\\) とすると位相差は \\(\\delta-(\\boldsymbol{k}_1-\\boldsymbol{k}_2)\\cdot\\boldsymbol r\\) です。等位相差の直線は差ベクトルに垂直です。</p><p>二つのベクトルのなす角が \\(2\\theta\\)、大きさがともに \\(k\\) なら、余弦定理から差の大きさは</p>\\[|\\boldsymbol{k}_1-\\boldsymbol{k}_2|=\\sqrt{2k^2-2k^2\\cos2\\theta}=2k\\sin\\theta.\\]<p>位相差が \\(2\\pi\\) 変化する最短距離が縞間隔なので \\(D=2\\pi/(2k\\sin\\theta)\\) となり、通常解答と一致します。振幅が異なると逆位相でも差の大きさだけ変位振幅が残るので、一般には完全な節線ではなく振幅の極小線です。光の干渉にもこの幾何を利用できますが、強度と水面変位は同じ量ではありません。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは二つの波を斜めに交差させ、角度を変えると節線の間隔が変わることを確かめました。その節線を使う予定はまだありません。</p><p>光学では二方向のコヒーレントな光を重ねて干渉縞を作り、角度や波長を測定したり周期構造を露光したりします。水面波も光も、位相差の空間分布から縞の幾何を考えられる点が共通です。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 1 §16.5 Interference of Waves",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/16-5-interference-of-waves",
+      "scope": "線形重ね合わせ・位相差（本文確認 2026-12-30）。"
+    },
+    {
+      "title": "Fera Academy, Interference of Two Plane Waves",
+      "url": "https://courses.fera.academy/level-2-physics-b/interference/interference-of-two-plane-waves",
+      "scope": "二方向平面波の差ベクトル・縞間隔の照合（本文確認 2026-12-30）。光の強度と水面変位を区別。"
+    }
+  ],
+  "rightsReview": "original。一般原理のみ照合し、設定、図、数値、設問、解説、コードは独自に作成。出典の文章・図・例題の転載なし。",
+  "verification": "文字式と数値、位相設定の符号、平行・反対方向の極限を自己試解し、単体・差分ブラウザ検査を追加。人間による独立試解と公開画面の目視は未実施。"
+}

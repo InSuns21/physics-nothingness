@@ -197,6 +197,8 @@ if(scope?.problems?.includes('MIX-001')&&calorimetryTarget&&!problemTargets.incl
 if(scope?.problems?.includes('MIX-002')&&receiverTarget&&!problemTargets.includes(receiverTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(receiverTarget);}
 const floatingTarget=problems.find(p=>p.id==='EM-021');
 if(scope?.problems?.includes('EM-021')&&floatingTarget&&!problemTargets.includes(floatingTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(floatingTarget);}
+const crossedTarget=problems.find(p=>p.id==='WAV-010');
+if(scope?.problems?.includes('WAV-010')&&crossedTarget&&!problemTargets.includes(crossedTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(crossedTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -553,6 +555,14 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='WAV-010'){
+      const player=page.locator('[data-animation-kind="crossed-plane-waves"]'),angle=player.locator('[data-crossed-angle]'),phase=player.locator('[data-crossed-phase]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await angle.selectOption('30');await phase.selectOption('0');await expect(out).toContainText('節線間隔 0.1200 m');await slider.fill('0.2');await expect(out).toContainText('0.1200 m');await phase.selectOption('90');await expect(out).toContainText('移動 0.0300 m');await angle.selectOption('45');await expect(out).toContainText('0.0849 m');await angle.selectOption('0');await expect(out).toContainText('間隔なし');
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(player.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
     }
     if(p.id==='WAV-008'){
       const player=page.locator('[data-animation-kind="water-wave-fronts"]'),mode=player.locator('[data-wave-mode]'),angle=player.locator('[data-wave-angle]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]');
