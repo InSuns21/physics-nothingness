@@ -1,6 +1,8 @@
 # Q-MEC-118 — 円盤のおもりを付け替えて坂に置くおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-164715-kyushu2026
+着手: 2026-12-30T17:07:12+09:00
 
 依存: FORM-MEC
 成果物: content/problems/mec/MEC-118.json, docs/audits/Q-MEC-118.md, 必要な固有テスト・操作図
