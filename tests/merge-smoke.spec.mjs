@@ -270,6 +270,8 @@ const wedgeSupportTarget=problems.find(p=>p.id==='MEC-119');
 if(scope?.problems?.includes('MEC-119')&&wedgeSupportTarget&&!problemTargets.includes(wedgeSupportTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(wedgeSupportTarget);}
 const latitudeTarget=problems.find(p=>p.id==='MEC-115');
 if(scope?.problems?.includes('MEC-115')&&latitudeTarget&&!problemTargets.includes(latitudeTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(latitudeTarget);}
+const hallTarget=problems.find(p=>p.id==='EM-023');
+if(scope?.problems?.includes('EM-023')&&hallTarget&&!problemTargets.includes(hallTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(hallTarget);}
 test('@merge-smoke shared navigation and responsive shell',async({page})=>{
   test.skip(!enabled,'daily suite uses exhaustive tests');
   await page.setViewportSize({width:1280,height:844});
@@ -1556,6 +1558,21 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await slider.fill('1');await expect(out).toContainText('N = 500.0 N');await expect(out).toContainText('Q = 2093.3 J');
         await player.screenshot({path:info.outputPath('two-gas-piston-'+width+'.png')});
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();
+      }
+      await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='EM-023'){
+      const player=page.locator('[data-animation-kind="hall-plate"]'),slider=player.locator('[data-time]'),out=player.locator('[data-state]'),play=player.locator('[data-play]'),reverse=player.locator('[data-hall-reverse]');
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await player.locator('[data-reset]').click();await expect(out).toContainText('U = 0.000 V');
+        await slider.fill('0.5');await expect(out).toContainText('U = -0.050 V');await expect(out).toContainText('右端 負');
+        await reverse.click();await expect(out).toContainText('U = 0.050 V');await expect(out).toContainText('右端 正');
+        await slider.fill('-0.5');await expect(out).toContainText('U = -0.050 V');
+        await expect(player.locator('[data-hall-graph-point]')).toBeVisible();
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+        await player.screenshot({path:info.outputPath('hall-plate-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await page.emulateMedia({media:'print'});await expect(player.locator('svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
     }
