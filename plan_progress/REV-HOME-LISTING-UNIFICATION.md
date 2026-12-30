@@ -1,6 +1,8 @@
 # REV-HOME-LISTING-UNIFICATION — トップと全問題一覧の統合
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-home-222136
+着手: 2026-12-30T22:21:36+09:00
 
 ## 目的
 トップの全問題リストと problems.html の一覧機能が重複しているため、index.html を通常編の唯一の一覧画面とする。
