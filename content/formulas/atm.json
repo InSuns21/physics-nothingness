@@ -47,6 +47,7 @@
       "ATM-002",
       "ATM-004",
       "ATM-007",
+      "ATM-008",
       "ATM-012"
     ],
     "cards": [
@@ -410,7 +411,9 @@
     "derivation": "隣り合う面に向かう光の経路差は、入射側と出射側でそれぞれ \\(d\\sin\\theta\\) です。合計が波長の整数倍なら強め合います。",
     "example": "面間隔0.20 nm、面に対する角30°、1次反射では、\n\\[\\lambda=2\\times0.20\\times\\sin30^\\circ=0.20\\,\\mathrm{nm}\\]",
     "misuse": "法線からの角や入射光と散乱光のなす偏向角をそのままθにしない。",
-    "relatedProblemIds": [],
+    "relatedProblemIds": [
+      "ATM-008"
+    ],
     "cards": [
       {
         "type": "equation",

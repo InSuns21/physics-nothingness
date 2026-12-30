@@ -1,0 +1,138 @@
+{
+  "id": "WAV-004",
+  "title": "管の中の粉を等間隔に集めるおじさん",
+  "category": "WAV",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "定常波",
+    "干渉",
+    "近似",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "WAV-BASIC-01",
+    "WAV-STANDING-01",
+    "WAV-REFLECT-01"
+  ],
+  "prerequisites": [
+    "波の速さと波長",
+    "定常波の節と腹",
+    "三角関数",
+    "密度"
+  ],
+  "assumptions": [
+    "管の断面積は一定で、音波は管軸に沿う縦波とする。両端は固定された剛体壁であり、気体粒子の変位は0。",
+    "弱い音源は定常波の節の位置を変えないとする。粉は変位の節に集まるという理想化を用い、壁上の粉は数えない。",
+    "気体は一様で温度は一定。粒子の振幅は波長に比べ十分小さい。"
+  ],
+  "problem": "<p>あるおじさんは、長さを調整できる透明な管に少量の粉を入れ、両端を閉じた。管内の気体を振動数 \\(f\\) の弱い音源で振動させ、定常波ができるように長さ \\(L\\) を調整した。しばらくすると粉が等間隔に集まった。管内部に少なくとも二つの山がある試行について、隣り合う粉の山の間隔を \\(d\\) とする。</p><p>管の左端を \\(x=0\\)、右端を \\(x=L\\) とする。気体粒子の変位は管軸の右向きを正とし、変位が節となる位置には粉が集まるものとする。音源を止めて気体を交換し、同じ振動数で再び同様の操作を行った。</p>",
+  "diagram": {
+    "caption": "図1　両端を閉じた管と粉の山。図の山の個数は一例で、各試行で異なる。",
+    "svg": "<svg viewBox=\"0 0 440 160\" role=\"img\" aria-label=\"両端を閉じた透明管。弱い音源と粉の集まり、管の長さLと粉の間隔d。\"><rect x=\"40\" y=\"35\" width=\"360\" height=\"65\" rx=\"5\" fill=\"#edf5f8\" stroke=\"#344652\" stroke-width=\"2\"/><path d=\"M40 28V107M400 28V107\" stroke=\"#344652\" stroke-width=\"5\"/><rect x=\"51\" y=\"50\" width=\"16\" height=\"32\" rx=\"2\" fill=\"#8297a7\"/><path d=\"M73 56q12 10 0 20m10-24q17 14 0 28\" fill=\"none\" stroke=\"#216b99\"/><g fill=\"#a45d27\"><path d=\"M92 98l8-9 8 9z\"/><path d=\"M152 98l8-9 8 9z\"/><path d=\"M212 98l8-9 8 9z\"/><path d=\"M272 98l8-9 8 9z\"/><path d=\"M332 98l8-9 8 9z\"/></g><path d=\"M100 80V72H160V80M40 112V120H400V112\" fill=\"none\" stroke=\"#52616b\"/><g text-anchor=\"middle\"><text x=\"58\" y=\"20\">音源</text><text x=\"130\" y=\"66\">d</text><text x=\"220\" y=\"143\">L</text><text x=\"380\" y=\"20\">閉端</text></g></svg>"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "音波の波長 \\(\\lambda\\)、音速 \\(c\\) を \\(d,f\\) で表せ。また、管長 \\(L\\) に対して成立する定常波の条件を正の整数 \\(m\\) を使って表し、管の内部だけにある粉の山の個数を \\(m\\) で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "ある時刻に、平衡位置 \\(x\\) にある気体粒子の変位が \\(\\xi(x)=a\\sin(2\\pi x/\\lambda)\\) であった。ここで \\(a\\gt0\\) は変位の振幅である。変位の節 \\(x=d\\) の左右に、平衡位置が \\(d-h,d+h\\) である粒子を取る。\\(0\\lt h\\lt d/2\\) とし、両粒子の現在の間隔を求めよ。同様に、変位の腹 \\(x=d/2\\) の左右 \\(d/2-h,d/2+h\\) についても求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "(2)の結果から、変位の節と腹の周囲で密度変化の振幅がどう異なるか説明せよ。圧力の増減は密度の増減と同じ向きであるとする。変位が(2)の式で与えられる時刻について、\\(0\\le x\\le 2d\\) の範囲で変位と圧力変化のグラフの概形を別々に描け。"
+    },
+    {
+      "id": 4,
+      "html": "\\(f=1.00\\times10^3\\,\\mathrm{Hz}\\) としたとき、気体Aでは \\(d=0.170\\,\\mathrm m,\\ L=1.020\\,\\mathrm m\\)、気体Bでは \\(d=0.130\\,\\mathrm m,\\ L=1.040\\,\\mathrm m\\) となった。それぞれの音速、次数 \\(m\\)、管内部の粉の山の個数を求めよ。また、気体Aの左端から \\(0.255\\,\\mathrm m\\) の位置は変位・圧力変化の節または腹のどちらか答えよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>定常波では隣り合う変位の節の間隔が半波長です。粉の山はその節に対応するため、</p>\\[d=\\frac{\\lambda}{2},\\qquad \\boxed{\\lambda=2d},\\qquad \\boxed{c=2fd}.\\]<p>両端が変位の節なので、管内に半波長が整数個入ります。左端を数えて \\(m+1\\) 個の節があり、両端を除くと \\(m-1\\) 個です。</p>\\[L=m\\frac{\\lambda}{2}=md,\\quad m=\\frac Ld=1,2,\\ldots,\\qquad \\boxed{N=m-1}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>\\(\\lambda=2d\\) なので、\\(k=\\pi/d\\) と置くと \\(\\xi(x)=a\\sin(kx)\\) です。粒子の現在位置は平衡位置に変位を加えた \\(x+\\xi(x)\\) です。まず節の左右について、三角関数の加法定理より</p>\\[\\xi(d-h)=a\\sin(\\pi-kh)=a\\sin(kh),\\]\\[\\xi(d+h)=a\\sin(\\pi+kh)=-a\\sin(kh).\\]<p>左側は右に、右側は左に動きます。現在の間隔は</p>\\[\\begin{aligned}\\ell_{\\mathrm N}&=(d+h-a\\sin kh)\\\\&\\quad -(d-h+a\\sin kh)\\\\&=\\boxed{2h-2a\\sin(kh)}.\\end{aligned}\\]<p>次に腹の左右について、</p>\\[\\xi(d/2-h)=a\\cos(kh),\\quad \\xi(d/2+h)=a\\cos(kh).\\]<p>どちらの粒子も等しい変位だけ右に動くので、</p>\\[\\ell_{\\mathrm A}=(d/2+h)-(d/2-h)=\\boxed{2h}.\\]<figure><svg viewBox=\"0 0 420 190\" role=\"img\" aria-label=\"節の左右の粒子は節に向かい、腹の左右では同じ向きに等しく動く。\"><g stroke=\"#9aa7b0\" stroke-dasharray=\"3 3\"><path d=\"M100 25V165M320 25V165\"/></g><g text-anchor=\"middle\"><text x=\"100\" y=\"18\">変位の節</text><text x=\"320\" y=\"18\">変位の腹</text><text x=\"20\" y=\"53\">前</text><text x=\"20\" y=\"115\">後</text></g><g fill=\"#536777\"><circle cx=\"60\" cy=\"60\" r=\"5\"/><circle cx=\"140\" cy=\"60\" r=\"5\"/><circle cx=\"280\" cy=\"60\" r=\"5\"/><circle cx=\"360\" cy=\"60\" r=\"5\"/></g><g fill=\"#216b99\"><circle cx=\"80\" cy=\"122\" r=\"5\"/><circle cx=\"120\" cy=\"122\" r=\"5\"/><circle cx=\"300\" cy=\"122\" r=\"5\"/><circle cx=\"380\" cy=\"122\" r=\"5\"/></g><g stroke=\"#216b99\" stroke-width=\"2\" fill=\"none\"><path d=\"M60 91H80l-6-4m6 4-6 4M140 91H120l6-4m-6 4 6 4M280 91H300l-6-4m6 4-6 4M360 91H380l-6-4m6 4-6 4\"/></g><g text-anchor=\"middle\"><text x=\"100\" y=\"152\">間隔が縮む</text><text x=\"320\" y=\"152\">間隔は同じ</text></g></svg><figcaption>図2　ある位相で、平衡位置が節・腹の両側にある粒子を比較する。変位を誇張している。節の周囲では逆向きの変位、腹の周囲では等しい変位となる。</figcaption></figure><p>小振幅なので粒子の順序が逆転するような圧縮は起こりません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>断面積が一定なら、同じ質量の気体が占める長さが短くなるほど密度は増えます。節の周囲では間隔が縮む、または半周期後に広がるため、密度と圧力が変化します。一方、腹の両側の粒子は常に同じ変位で動き、間隔が変わりません。したがって変位の腹は密度・圧力変化の節です。</p><p>任意の中心位置 \\(x\\) の左右の粒子についても、加法定理で間隔の変化は</p>\\[\\begin{aligned}\\Delta\\ell&=\\xi(x+h)-\\xi(x-h)\\\\&=2a\\cos(kx)\\sin(kh).\\end{aligned}\\]<p>\\(h\\) を十分小さく取ると、圧縮・膨張は \\(\\cos(kx)\\) の符号と大きさに対応します。小振幅の範囲では圧力変化は間隔の変化と逆符号で、\\(-\\cos(kx)\\) の形です。この時刻の変位は \\(x=0,d,2d\\) で0、圧力変化は \\(x=d/2,3d/2\\) で0です。変位の節は圧力変化の腹となります。圧力そのものが0になるのではなく、平衡圧力からの変化が0になります。</p><figure><svg viewBox=\"0 0 420 220\" role=\"img\" aria-label=\"変位は正弦曲線、圧力変化は負の余弦曲線。横軸は位置x。\"><g stroke=\"#b2bec6\" stroke-dasharray=\"4 3\"><path d=\"M50 18V190M130 18V190M210 18V190M290 18V190M370 18V190\"/></g><g stroke=\"#52616b\"><path d=\"M40 55H385M50 12V98M40 150H385M50 106V193\"/></g><path d=\"M50 55C77 55 103 22 130 22S183 55 210 55 263 88 290 88 343 55 370 55\" fill=\"none\" stroke=\"#216b99\" stroke-width=\"2.5\"/><path d=\"M50 183C77 183 103 150 130 150S183 117 210 117 263 150 290 150 343 183 370 183\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"2.5\"/><g font-size=\"13\" fill=\"#263746\"><text x=\"5\" y=\"15\">変位</text><text x=\"5\" y=\"110\">圧力変化</text><text x=\"388\" y=\"150\">x</text></g><g text-anchor=\"middle\" font-size=\"13\"><text x=\"50\" y=\"209\">0</text><text x=\"130\" y=\"209\">d/2</text><text x=\"210\" y=\"209\">d</text><text x=\"290\" y=\"209\">3d/2</text><text x=\"370\" y=\"209\">2d</text></g></svg><figcaption>図3　(2)の時刻の概形。縦軸は別々の尺度で、圧力変化は小振幅近似。端では片側の気体を考える。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>(1)の関係を使います。</p>\\[\\begin{aligned}c_A&=2(0.170)(1.00\\times10^3)\\\\&=\\boxed{340\\,\\mathrm{m/s}},\\\\c_B&=2(0.130)(1.00\\times10^3)\\\\&=\\boxed{260\\,\\mathrm{m/s}}.\\end{aligned}\\]<p>管長を半波長で割ると、\\(m_A=1.020/0.170=6\\)、\\(m_B=1.040/0.130=8\\) です。壁を除く山はそれぞれ5個、7個となります。</p><p>気体Aでは \\(\\lambda_A=0.340\\,\\mathrm m\\) なので、\\(0.255\\,\\mathrm m=3\\lambda_A/4=3d_A/2\\) です。変位の腹、圧力変化の節に当たります。音速の大小は測定条件での値であり、この情報だけで気体の種類や温度を一意に決めることはできません。</p>"
+    }
+  ],
+  "numericalResult": "気体A：\\(340\\,\\mathrm{m/s}, m=6\\)、山5個。気体B：\\(260\\,\\mathrm{m/s},m=8\\)、山7個。Aの \\(x=0.255\\,\\mathrm m\\) は変位の腹・圧力変化の節。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "kundt-tube",
+    "afterQuestion": 4,
+    "params": {
+      "f": 1000,
+      "gases": [
+        {
+          "d": 0.17,
+          "L": 1.02
+        },
+        {
+          "d": 0.13,
+          "L": 1.04
+        }
+      ],
+      "amplitudeRatio": 0.025,
+      "duration": 6
+    },
+    "caption": "図4　粒子は管軸方向だけに動く。変位を誇張し、1周期をゆっくり再生する。下の二つの曲線は位置ごとの変位と圧力変化（別々の規格化）であり、粒子の軌道ではない。",
+    "learningGoal": "気体を切り替えて節間隔と音速を照合し、粒子の密集・疎散と圧力変化、変位の節腹の対応を確かめる。"
+  },
+  "lecture": {
+    "title": "縦波の変位と圧力変化",
+    "html": "<p>平衡時の密度を \\(\\rho_0\\)、断面積を \\(S\\) とします。平衡位置 \\(x,x+\\Delta x\\) の間の気体質量は \\(\\rho_0 S\\Delta x\\) です。変位を \\(\\xi(x,t)\\) とすると、その長さは \\(\\Delta x+\\xi(x+\\Delta x,t)-\\xi(x,t)\\) となります。質量保存から</p>\\[\\rho=\\frac{\\rho_0}{1+\\frac{\\xi(x+\\Delta x,t)-\\xi(x,t)}{\\Delta x}}.\\]<p>微小区間の極限で、分母の変位差の割合は空間微分 \\(\\partial \\xi/\\partial x\\) です。小さい圧縮・膨張では \\(1/(1+u)\\simeq1-u\\) より</p>\\[\\frac{\\Delta\\rho}{\\rho_0}\\simeq-\\frac{\\partial\\xi}{\\partial x}.\\]<p>体積弾性率 \\(B\\) は体積を相対的にどれだけ縮めると圧力が増えるかを表す正の量で、単位はPaです。小さい断熱圧縮では \\(\\Delta p=B\\Delta\\rho/\\rho_0\\) なので、</p>\\[\\Delta p=-B\\frac{\\partial \\xi}{\\partial x}.\\]<p>本問のような定常波を \\(\\xi=a\\sin(kx)\\cos(\\omega t)\\)、\\(k=2\\pi/\\lambda,\\ \\omega=2\\pi f\\) と表すと、</p>\\[\\boxed{\\Delta p=-Bka\\cos(kx)\\cos(\\omega t)}.\\]<p>変位の節と圧力変化の腹が一致し、変位の腹と圧力変化の節が一致することが分かります。音速は小振幅・断熱近似で \\(c=\\sqrt{B/\\rho_0}\\) です。同じ音速でも密度と弾性率の組合せは一意ではありません。現実の管では駆動、減衰、粒子と気体の相互作用もあり、本問の粉の集積仮定から実際の粉の輸送を完全に予測できるわけではありません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは気体中の音速を比較したかったらしい。クント管は管内に生じる定常波の節間隔を使って音速などを測る実験装置です。振動数が既知なら、波長を測って音速を求められます。ただし実際の粉の動きは粒子と気流の相互作用にも影響されます。おじさんは二種類の気体で粉の山を並べ終えましたが、そのあと粉をどうするのかは決めていません。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Vol.1 §17.1 Sound Waves",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/17-1-sound-waves",
+      "scope": "2026-12-30本文確認。縦波、密度・圧力変化と粒子変位の物理法則。"
+    },
+    {
+      "title": "University College Cork: Kundt's Tube",
+      "url": "https://www.ucc.ie/en/physics/study/undergraduate/thelaboratories/secondyearphysicslab/kundtstube/",
+      "scope": "2026-12-30本文確認。粉の集積間隔から波長と音速を得る実験原理。"
+    },
+    {
+      "title": "Daniel A. Russell, Penn State: Standing Sound Waves",
+      "url": "https://www.acs.psu.edu/drussell/demos/standingwaves/standingwaves.html",
+      "scope": "2026-12-30本文確認。縦波の粒子運動と圧力・変位の節腹。図版・動画は不使用。"
+    }
+  ],
+  "rightsReview": "一般的なクント管の物理法則のみ参照。二気体比較、有限区間の三角関数、設問、数値、SVG、アニメーションを独自制作し、原典の転載・翻案なし。",
+  "verification": "高校生役自己試解は半波長、加法定理、質量保存と比例関係。別式の微小圧縮率、節位置、音速と次数、粒子間隔の符号を検算。人間の独立試解と実測は未実施。"
+}
