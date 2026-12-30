@@ -1,6 +1,9 @@
 # Q-THM-008 — 気体にはさまれた板を少しずらすおばさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20261230-113235-qthm008
+着手: 2026-12-30T11:43:46+09:00
+成果物: THM-008.json, Q-THM-008.md, model/player/tests
 
 依存: FORM-THM、FORM-MEC
 
