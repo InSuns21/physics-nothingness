@@ -1,6 +1,8 @@
 # REV-ANIMATION-PLUGINS — 描画・プレイヤー・検査のアニメーションプラグイン化
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-parallel-infra-20261230
+着手: 2026-12-30T12:09:11.997Z
 
 ## 目的
 作問ごとの render.mjs、site.mjs、schema.mjs、check-content.mjs の同時変更を解消する。既存プレイヤーの停止・再生・リセット・アクセシビリティと静的図を維持する。
