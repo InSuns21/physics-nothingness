@@ -1,5 +1,6 @@
 import {wedgeState} from '../src/physics/wedge-support.mjs';
 import {stringsParams} from '../src/physics/two-string-circle.mjs';
+import {slackParams} from '../src/physics/slack-cords.mjs';
 import {loadingParams} from '../src/physics/mass-loading.mjs';
 import {hemisphereParams} from '../src/physics/hemisphere-release.mjs';
 import {accelPendParams} from '../src/physics/accelerating-pendulum.mjs';
@@ -74,6 +75,7 @@ import {fromMeasurements} from '../src/physics/shm.mjs';
 const {problems,formulas}=loadContent();
 validate(problems,formulas);
 for(const p of problems)if(p.animation.kind==='two-string-circle')stringsParams(p.animation.params);
+for(const p of problems)if(p.animation.kind==='slack-cords'){for(const A of p.animation.params.amplitudes)slackParams(p.animation.params,A);}
 for(const p of problems)if(p.animation.kind==='mass-loading')loadingParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='hemisphere-release')hemisphereParams(p.animation.params);
 for(const p of problems)if(p.animation.kind==='incline-scale')inclineScaleParams(p.animation.params);

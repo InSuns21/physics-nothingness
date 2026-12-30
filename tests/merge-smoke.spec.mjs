@@ -354,6 +354,8 @@ const stringsTarget=problems.find(p=>p.id==='MEC-108');
 if(scope?.problems?.includes('MEC-108')&&stringsTarget&&!problemTargets.includes(stringsTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(stringsTarget);}
 const thermoOpticTarget=problems.find(p=>p.id==='MIX-102');
 if(scope?.problems?.includes('MIX-102')&&thermoOpticTarget&&!problemTargets.includes(thermoOpticTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(thermoOpticTarget);}
+const slackTarget=problems.find(p=>p.id==='SHM-106');
+if(scope?.problems?.includes('SHM-106')&&slackTarget&&!problemTargets.includes(slackTarget)){if(problemTargets.length>=2)problemTargets.pop();problemTargets.push(slackTarget);}
 test('@merge-smoke representative changed problem and answer controls',async({page},info)=>{
   test.setTimeout(90000);
   test.skip(!enabled||!problemTargets.length,'no affected problem');
@@ -2001,6 +2003,20 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
         await player.locator('[data-reset]').click();await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
       }
       await slider.fill('0.4');await page.emulateMedia({media:'print'});await expect(player.locator('[data-field-device] svg')).toBeVisible();await expect(player.locator('[data-field-graph] svg')).toBeVisible();await expect(play).toBeHidden();await page.emulateMedia({media:'screen'});
+    }
+    if(p.id==='SHM-106'){
+      const player=page.locator('[data-animation-kind="slack-cords"]'),slider=player.locator('[data-time]'),mode=player.locator('[data-slack-amplitude]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
+      for(const width of [390,768,1280]){
+        await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
+        await mode.selectOption('0.2');await player.locator('[data-reset]').click();await expect(out).toContainText('x = 0.30 m');await expect(out).toContainText('周期 T = 1.66 s');
+        await slider.fill('0.5');await expect(out).toContainText('x = -0.30 m');await expect(out).toContainText('v = 0.00 m/s');
+        await mode.selectOption('0.1');await expect(out).toContainText('周期 T = 2.06 s');await expect(out).toContainText('x = 0.20 m');
+        await slider.fill('1');await expect(out).toContainText('t = 2.06 s');
+        await expect(player.locator('[data-slack-ball]')).toBeVisible();await expect(player.locator('[data-slack-marker]')).toBeVisible();
+        await player.screenshot({path:info.outputPath('slack-cords-'+width+'.png')});
+        await player.locator('[data-reset]').click();await play.click();await expect(play).toHaveText('停止');await expect.poll(async()=>Number(await slider.inputValue()),{timeout:5000}).toBeGreaterThan(0);await play.click();await expect(play).toHaveText('再生');
+      }
+      await slider.fill('0.5');await page.emulateMedia({media:'print'});await expect(player.locator('[data-slack-device] svg')).toBeVisible();await expect(player.locator('[data-slack-graph] svg')).toBeVisible();await expect(play).toBeHidden();await player.screenshot({path:info.outputPath('slack-cords-print.png')});await page.emulateMedia({media:'screen'});
     }
     if(p.id==='MEC-106'){
       const player=page.locator('[data-animation-kind="free-wedge"]'),slider=player.locator('[data-time]'),mode=player.locator('[data-wedge-mode]'),out=player.locator('[data-state]'),play=player.locator('[data-play]');
