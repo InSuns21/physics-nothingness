@@ -1,0 +1,117 @@
+{
+  "id": "MEC-109",
+  "title": "水に沈めた物体を三通りの方法で量るおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "力のつり合い",
+    "浮力",
+    "グラフ",
+    "場合分け",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 18,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-BUOYANCY-01",
+    "MEC-PRESSURE-01"
+  ],
+  "prerequisites": [
+    "力のつり合いと作用・反作用",
+    "静水圧と浮力"
+  ],
+  "assumptions": [
+    "水の密度は一定。空気の浮力、糸の質量と体積、表面張力は無視する。",
+    "すべての測定は静止状態で行う。水はあふれず、物体は容器の壁・底に接触しない。糸の取付けによって水の質量は変化しない。",
+    "直柱は鉛直姿勢を保つものとし、姿勢を保つための鉛直方向の外力はない。"
+  ],
+  "problem": "<p>あるおじさんは、水を入れた容器を秤に載せ、断面積 \\(A\\)、高さ \\(H\\)、質量 \\(m\\) の一様な直柱を用意した。直柱の体積を \\(V=AH\\)、水の密度を \\(\\rho\\)、重力加速度の大きさを \\(g\\) とし、\\(m\\lt\\rho V\\) とする。直柱は浮上時も鉛直姿勢を保つものとし、底面から水面までの高さを浸水深さ \\(x\\) とする。物体を入れる前の容器と水の重さを \\(N_0\\) とし、秤が示す力を \\(N\\)、その増分を \\(\\Delta N=N-N_0\\) とする。</p><p>次の三通りで測定した。Aでは秤に接しない外部支柱から糸で物体をつるし、物体の一部を水に入れた。Bでは上の糸を外し、容器底につないだ別の糸で物体を完全に水中に保った。Cでは両方の糸を外し、物体を自由に浮かべた。Aの糸の張力を \\(T_A\\)、Bの糸の張力を \\(T_B\\) とする。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 400 244\" role=\"img\" aria-label=\"床に固定した外部支柱の糸で物体をつるし、水容器は独立した秤に載せる。\"><path d=\"M16 228H384M38 228V22H178V92\" fill=\"none\" stroke=\"#344454\" stroke-width=\"2\"/><path d=\"M104 88V195H312V88\" fill=\"none\" stroke=\"#344454\" stroke-width=\"2\"/><path d=\"M105 125H311V194H105Z\" fill=\"#e0eff8\"/><path d=\"M105 125H311\" stroke=\"#397eaa\" stroke-width=\"2\"/><rect x=\"90\" y=\"195\" width=\"236\" height=\"33\" rx=\"3\" fill=\"#edf2f5\" stroke=\"#344454\"/><rect x=\"126\" y=\"202\" width=\"164\" height=\"19\" fill=\"white\"/><rect x=\"153\" y=\"92\" width=\"50\" height=\"72\" fill=\"#fae5d0\" stroke=\"#344454\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#536577\"><path d=\"M203 92H248M203 164H285M248 92V164M243 92H253M243 164H253M285 125V164M280 125H290M280 164H290M203 125H285\"/></g><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke;stroke:white;stroke-width:3px\"><text x=\"47\" y=\"16\">独立した支柱</text><text x=\"187\" y=\"77\">糸</text><text x=\"178\" y=\"118\" text-anchor=\"middle\">物体</text><text x=\"255\" y=\"115\">H</text><text x=\"293\" y=\"151\">x</text><text x=\"110\" y=\"151\">水</text><text x=\"208\" y=\"216\" text-anchor=\"middle\">秤</text><text x=\"20\" y=\"241\">床</text></g></svg>",
+    "caption": "図1　Aの測定配置。支柱は床に固定し、秤や容器に接しない。\\(x\\) はその時点の水面から物体底面までの深さ。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "Aで \\(0\\lt x\\lt H\\) のとき、物体が受ける浮力、張力 \\(T_A\\)、秤の増分 \\(\\Delta N_A\\) を求めよ。糸が張っているための \\(x\\) の範囲も求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "Bで張力 \\(T_B\\) と秤の増分 \\(\\Delta N_B\\) を求めよ。さらにCでの浸水深さ \\(x_0\\) と秤の増分 \\(\\Delta N_C\\) を求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "外部支持から始め、浸水深さを少しずつ増やす。上の糸の張力が0になったところで底の糸に切り替え、さらに \\(x=H\\) まで沈める。この各静止状態での \\(\\Delta N\\) を \\(x\\) の関数として表し、横軸を \\(x\\)、縦軸を \\(\\Delta N\\) とするグラフを描け。折点と各区間の傾きを示せ。"
+    },
+    {
+      "id": 4,
+      "html": "水の密度を \\(1.00\\times10^3\\,\\mathrm{kg/m^3}\\)、重力加速度を \\(10.0\\,\\mathrm{m/s^2}\\) とする。Aで \\(x=0.0400\\,\\mathrm m\\) のとき \\(\\Delta N_A=4.00\\,\\mathrm N\\)、Bで \\(\\Delta N_B=6.00\\,\\mathrm N,\\ T_B=4.00\\,\\mathrm N\\) であった。物体の \\(m,V,A,H\\)、平均密度、Cの \\(x_0\\) とAの \\(T_A\\) を有効数字3桁で求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>物体だけを考えます。水中にある部分の体積は \\(Ax\\) なので、アルキメデスの原理から浮力の大きさは</p>\\[B=\\rho gAx.\\]<figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 205\" role=\"img\" aria-label=\"Aでは浮力と上の張力が上向き、Bでは浮力が上向きで底の張力が下向き、Cは浮力と重力のみ。\"><defs><marker id=\"m109arrow\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6\" fill=\"#344454\"/></marker></defs><g fill=\"#fae5d0\" stroke=\"#344454\"><rect x=\"48\" y=\"77\" width=\"38\" height=\"42\"/><rect x=\"181\" y=\"77\" width=\"38\" height=\"42\"/><rect x=\"314\" y=\"77\" width=\"38\" height=\"42\"/></g><g stroke=\"#344454\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#m109arrow)\"><path d=\"M57 98V36\"/><path d=\"M78 77V46\"/><path d=\"M77 98V156\"/><path d=\"M190 98V24\"/><path d=\"M210 98V156\"/><path d=\"M190 119V151\"/><path d=\"M323 98V40\"/><path d=\"M343 98V156\"/></g><g fill=\"#263746\" font-size=\"14\" style=\"paint-order:stroke;stroke:white;stroke-width:2px\"><text x=\"38\" y=\"28\">B</text><text x=\"82\" y=\"41\">Tₐ</text><text x=\"84\" y=\"169\">mg</text><text x=\"175\" y=\"19\">B</text><text x=\"217\" y=\"169\">mg</text><text x=\"163\" y=\"166\">Tᵦ</text><text x=\"305\" y=\"32\">B</text><text x=\"349\" y=\"169\">mg</text><text x=\"67\" y=\"193\" text-anchor=\"middle\">A 外部支持</text><text x=\"200\" y=\"193\" text-anchor=\"middle\">B 底の糸</text><text x=\"333\" y=\"193\" text-anchor=\"middle\">C 自由浮上</text></g></svg><figcaption>図2　物体だけに作用する鉛直力。浮力と重力は見分けやすいよう左右にずらして描いています。矢印の長さは模式的です。</figcaption></figure><p>鉛直上向きを正とすると、物体のつり合いは</p>\\[B+T_A-mg=0.\\]\\[T_A=mg-\\rho gAx.\\]<p>糸は押すことができません。\\(T_A\\gt0\\) より、糸が張る範囲は</p>\\[0\\lt x\\lt \\frac{m}{\\rho A}.\\]<p>次に容器と水だけを考えます。水が物体に上向きの浮力を及ぼすと、物体は水に同じ大きさの下向きの力を及ぼします。外部支柱が負担する張力は秤に伝わりません。容器と水のつり合いから</p>\\[N_A-N_0-B=0,\\]\\[\\Delta N_A=\\rho gAx.\\]<figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 200\" role=\"img\" aria-label=\"容器と水の自由物体図。Aでは物体から下向きの力B、Bではさらに底の糸から上向きの張力。\"><g fill=\"#e0eff8\" stroke=\"#344454\" stroke-width=\"2\"><path d=\"M36 55V132H164V55\"/><path d=\"M236 55V132H364V55\"/></g><g stroke=\"#344454\" stroke-width=\"2\" fill=\"none\"><path d=\"M67 55V101l-4-7m4 7 4-7M267 55V101l-4-7m4 7 4-7M129 92V145l-4-7m4 7 4-7M329 92V145l-4-7m4 7 4-7M100 132V85l-4 7m4-7 4 7M300 132V85l-4 7m4-7 4 7M351 132V77l-4 7m4-7 4 7\"/></g><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke;stroke:white;stroke-width:3px\"><text x=\"67\" y=\"47\" text-anchor=\"middle\">B</text><text x=\"267\" y=\"47\" text-anchor=\"middle\">B</text><text x=\"129\" y=\"161\" text-anchor=\"middle\">N₀</text><text x=\"329\" y=\"161\" text-anchor=\"middle\">N₀</text><text x=\"100\" y=\"78\" text-anchor=\"middle\">Nₐ</text><text x=\"300\" y=\"78\" text-anchor=\"middle\">Nᵦ</text><text x=\"351\" y=\"70\" text-anchor=\"middle\">Tᵦ</text><text x=\"100\" y=\"185\" text-anchor=\"middle\">A 外部支持</text><text x=\"300\" y=\"185\" text-anchor=\"middle\">B 底の糸</text></g></svg><figcaption>図3　容器と水の系に作用する力。N₀は容器と水の重さ。Nₐ・Nᵦは秤から受ける垂直抗力。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<p>Bでは全体が水中にあるので浮力は \\(\\rho gV\\) です。図2中央の物体について、糸は下向きに引くことに注意すると、</p>\\[\\rho gV-mg-T_B=0,\\]\\[T_B=(\\rho V-m)g.\\]<p>図3右側の容器と水の系には、浮力の反作用が下向き、底の糸が容器を引く力が上向きに作用します。</p>\\[N_B+T_B-N_0-\\rho gV=0.\\]<p>従って、</p>\\[\\Delta N_B=\\rho gV-T_B=mg.\\]<p>物体、糸、水、容器を一つの系とみなせば、浮力と張力は内力となるので、同じ結論が得られます。Cでは糸の張力がなく、図2右側のように浮力が重力とつり合います。</p>\\[\\rho gAx_0=mg,\\]\\[x_0=\\frac{m}{\\rho A}.\\]<p>容器と水は物体から大きさ \\(mg\\) の下向きの力を受けるため、\\(\\Delta N_C=mg\\) です。BとCでは浸水体積が異なっても、秤に載る系の全質量は同じです。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>上の糸を使う範囲は \\(0\\le x\\le x_0\\) です。問(1)から \\(\\Delta N=\\rho gAx\\) です。底の糸に切り替えた後は、部分浸水でも物体について</p>\\[\\rho gAx-mg-T=0,\\quad T=\\rho gAx-mg.\\]<p>容器と水について \\(\\Delta N=\\rho gAx-T=mg\\) なので、</p>\\[\\Delta N=\\begin{cases}\\rho gAx &(0\\le x\\le x_0),\\\\mg &(x_0\\le x\\le H).\\end{cases}\\]<p>折点 \\(x_0=m/(\\rho A)\\) では両方の式が \\(mg\\) になり、連続です。前半の傾きは \\(\\rho gA\\)（単位 N/m）、後半は0です。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 225\" role=\"img\" aria-label=\"秤の増分は原点からx0まで比例して増加し、その後mgで一定。\"><g fill=\"none\" stroke=\"#344454\" stroke-width=\"1.5\"><path d=\"M66 175H368l-8-4m8 4-8 4M66 175V20l-4 8m4-8 4 8\"/><path d=\"M66 75H236V175M342 175V75\" stroke-dasharray=\"4 4\"/><path d=\"M66 175L236 75H342\" stroke=\"#195f99\" stroke-width=\"3\"/></g><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke;stroke:white;stroke-width:3px\"><text x=\"26\" y=\"19\">ΔN (N)</text><text x=\"58\" y=\"190\">0</text><text x=\"29\" y=\"79\">mg</text><text x=\"236\" y=\"192\" text-anchor=\"middle\">x₀</text><text x=\"342\" y=\"192\" text-anchor=\"middle\">H</text><text x=\"368\" y=\"214\" text-anchor=\"end\">x (m)</text><text x=\"115\" y=\"107\">傾き ρAg</text><text x=\"288\" y=\"65\" text-anchor=\"middle\">傾き 0</text><text x=\"231\" y=\"42\" text-anchor=\"middle\">支持方法を切り替える</text></g></svg><figcaption>図4　浸水深さと秤の増分。折点は自由浮上の深さ。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>Bの秤の増分から質量を求めます。</p>\\[m=\\frac{\\Delta N_B}{g}=\\frac{6.00}{10.0}=0.600\\,\\mathrm{kg}.\\]<p>Bの物体のつり合いから \\(\\rho gV=mg+T_B\\) です。</p>\\[V=\\frac{6.00+4.00}{(1.00\\times10^3)10.0}=1.00\\times10^{-3}\\,\\mathrm{m^3}.\\]<p>Aの秤の増分から断面積を求めます。</p>\\[A=\\frac{\\Delta N_A}{\\rho gx}=\\frac{4.00}{(1.00\\times10^3)10.0\\times0.0400}=1.00\\times10^{-2}\\,\\mathrm{m^2}.\\]<p>高さと平均密度は</p>\\[H=\\frac VA=0.100\\,\\mathrm m,\\]\\[\\frac mV=6.00\\times10^2\\,\\mathrm{kg/m^3}.\\]<p>Cの浸水深さとAの張力は</p>\\[x_0=\\frac{0.600}{(1.00\\times10^3)(1.00\\times10^{-2})}=0.0600\\,\\mathrm m,\\]\\[T_A=mg-\\Delta N_A=2.00\\,\\mathrm N.\\]<p>\\(0.0400\\lt0.0600\\lt0.100\\) で、Aの張力は正、Cでは部分浸水という条件を満たしています。Bでは浮力10.0 Nから底の糸の張力4.00 Nを引けば秤の増分6.00 Nとなり、数値も一致します。</p>"
+    }
+  ],
+  "numericalResult": "\\(m=0.600\\,\\mathrm{kg},\\ V=1.00\\times10^{-3}\\,\\mathrm{m^3},\\ A=1.00\\times10^{-2}\\,\\mathrm{m^2},\\ H=0.100\\,\\mathrm m,\\ m/V=6.00\\times10^2\\,\\mathrm{kg/m^3},\\ x_0=0.0600\\,\\mathrm m,\\ T_A=2.00\\,\\mathrm N\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "weigh-immersion",
+    "afterQuestion": 4,
+    "params": {
+      "rho": 1000,
+      "g": 10,
+      "m": 0.6,
+      "A": 0.01,
+      "H": 0.1,
+      "duration": 6
+    },
+    "caption": "図5　浸水深さを段階的に変えた静止状態の比較。水面を基準に描き、再生の時間は実際の運動時間を表さない。中央が自由浮上、右端が全浸水。",
+    "learningGoal": "糸の支持が切り替わる点と、浮力・張力・秤の増分がそれぞれどう変わるかを確かめます。"
+  },
+  "lecture": {
+    "title": "密度が高さによって異なる液体での浮力",
+    "html": "<p>静止した液体の密度が水面からの深さ \\(z\\) によって \\(\\rho(z)\\) と変わるとします。物体と同じ形の液体を仮想的に切り出すと、それを支える周囲の圧力の合力は切り出した液体の重さに等しくなります。直柱の水中部分を厚さ \\(\\Delta z\\) の薄い層に分けると、各層の重さは約 \\(\\rho(z)gA\\Delta z\\) です。これを細かく分けて足し合わせると</p>\\[B=gA\\int_0^x\\rho(z)\\,dz.\\]<p>密度一定なら \\(B=\\rho gAx\\) となり、本問の式に戻ります。たとえば上層の厚さを \\(d\\)、密度を \\(\\rho_1\\)、下層を \\(\\rho_2\\) とすれば、\\(x\\gt d\\) の範囲で \\(B=gA[\\rho_1d+\\rho_2(x-d)]\\) です。外部からつるしたときの秤の増分は依然として \\(B\\) なので、グラフの傾きは層境界で変わります。この説明は各層が静水圧のつり合いにあり、物体を入れても指定された密度分布が保たれる場合のモデルです。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは同じ物体なのに、秤の表示が変わる様子を何度も眺めていました。特に何かを製作する予定はなかったようです。</p><p>実際には、液体中で測った見かけの重さと空気中での重さの差から、固体の体積や密度を調べることができます。液体の密度が既知なら、浮力を通じて排除体積が分かるからです。測定装置を設計するときには、糸を容器側に固定するか外側に固定するかで秤の表示が変わることにも注意が必要です。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 1 §14.4 Archimedes’ Principle and Buoyancy",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy",
+      "scope": "2026-12-30確認。浮力、密度と浸水割合、見かけの重さによる密度測定の一般法則のみ。"
+    }
+  ],
+  "rightsReview": "独立した作問。特定の過去問の設定・本文・図・数値・誘導を利用せず、教科書相当資料の物理法則のみ参照した。図は独自SVG。",
+  "verification": "高校範囲自己試解、作用反作用と全体系の二経路による検算、数値・境界・単位検査。人間の試解は未実施。監査記録とCIを参照。"
+}
