@@ -1,0 +1,147 @@
+{
+  "id": "MEC-120",
+  "title": "斜面で小物体を滑らせてはかりを読むおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "運動方程式",
+    "力のつり合い",
+    "拘束条件",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-ACCEL-01",
+    "MEC-COM-01"
+  ],
+  "prerequisites": [
+    "運動方程式",
+    "斜面方向の力の分解",
+    "作用・反作用",
+    "三角比"
+  ],
+  "assumptions": [
+    "台の質量M、小物体の質量m、重力加速度の大きさgは正。斜面角θは0°より大きく90°より小さい。",
+    "斜面はなめらか。台は外部の水平拘束により並進・回転せず、拘束から受ける力の鉛直成分はない。はかりは台に及ぼす鉛直上向きの支持力をN単位で示す。",
+    "糸の質量を無視し、切り離しの際に小物体に撃力が働かない。滑走中は斜面端に達する前を扱う。"
+  ],
+  "problem": "<p>あるおじさんは、質量 \\(M\\) のくさび形の台をはかりの上に置き、傾斜角 \\(\\theta\\) のなめらかな斜面に質量 \\(m\\) の小物体を載せた。台に固定した軽い糸で小物体を斜面に沿って引き、初め小物体を静止させる（図1）。台は水平な力だけを及ぼす外部の拘束を受け、並進も回転もしない。</p><p>糸を外すと小物体が斜面を滑り始めた。糸を外すときの撃力は無視する。はかりは台に及ぼす鉛直上向きの支持力の大きさ \\(S\\) を力の単位 N で示す。重力加速度の大きさを \\(g\\) とし、斜面端での衝突は扱わない。\\(0^\\circ\\lt\\theta\\lt90^\\circ\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"はかりの上の固定斜面、斜面に沿う糸、小物体。水平拘束は鉛直方向に力を及ぼさない。\"><path d=\"M38 195H362\" stroke=\"#344454\" stroke-width=\"2\"/><rect x=\"55\" y=\"195\" width=\"290\" height=\"35\" rx=\"3\" fill=\"#edf2f5\" stroke=\"#344454\"/><rect x=\"148\" y=\"204\" width=\"104\" height=\"18\" fill=\"white\" stroke=\"#8795a0\"/><path d=\"M86 195V80L285 195Z\" fill=\"#dceaf2\" stroke=\"#344454\" stroke-width=\"2\"/><path d=\"M86 122H34V134H86\" fill=\"#c4d1d9\" stroke=\"#344454\"/><path d=\"M27 97V158\" stroke=\"#344454\" stroke-width=\"3\"/><path d=\"M34 128H86\" stroke=\"#344454\" stroke-width=\"2\"/><g transform=\"translate(165.6 126) rotate(30)\"><rect x=\"-19\" y=\"-24\" width=\"38\" height=\"24\" fill=\"#f3d9c5\" stroke=\"#344454\" stroke-width=\"2\"/><path d=\"M-19 -12H-76\" stroke=\"#344454\" stroke-width=\"1.5\"/><circle cx=\"-76\" cy=\"-12\" r=\"3\" fill=\"#344454\"/><path d=\"M-76 -12V0\" stroke=\"#344454\" stroke-width=\"2\"/></g><path d=\"M245 195A40 40 0 0 1 250.36 175\" fill=\"none\" stroke=\"#344454\"/><g fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"99\" y=\"176\">台 M</text><text x=\"173\" y=\"103\">m</text><text x=\"103\" y=\"74\">糸</text><text x=\"240\" y=\"183\">θ</text><text x=\"200\" y=\"218\" text-anchor=\"middle\">はかり</text><text x=\"12\" y=\"85\">水平拘束</text><text x=\"10\" y=\"244\">水平な床</text></g></svg>",
+    "caption": "図1　糸は斜面台に取り付けられている。外部の拘束は鉛直荷重を負担しない。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "糸がつながっている静止状態のはかりの指示値 \\(S_0\\) を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "糸を外した後、小物体が斜面を滑っている間の加速度の大きさ \\(a\\)、小物体が台から受ける垂直抗力の大きさ \\(N\\)、はかりの指示値 \\(S\\) を求めよ。台を固定するための外部の水平力の大きさと向きも求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "台と小物体を一つの系と考え、鉛直方向の運動方程式から問(2)の \\(S\\) を別の方法で導け。横軸を \\(\\theta\\)、縦軸を指示値とし、静止中と滑走中のグラフを同じ座標に描け。角度が0°、90°に近づくときの値を示せ。"
+    },
+    {
+      "id": 4,
+      "html": "おじさんは「糸を外すと全体が軽くなった」と言った。この発言について、はかりの読みと重力の区別を明確にして説明せよ。滑走中に速さが増えても指示値が一定である理由も述べよ。"
+    },
+    {
+      "id": 5,
+      "html": "\\(M=4.0\\,\\mathrm{kg},\\,m=2.0\\,\\mathrm{kg},\\,\\theta=30^\\circ,\\,g=10\\,\\mathrm{m/s^2}\\) とする。静止中、滑走中の指示値を求め、指示値の減少量と外部の水平力を有効数字2桁で求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>台と小物体を一体として考えます。糸の張力と接触力はこの系の内部で作用・反作用の対を作るので、外力としては数えません。鉛直方向の外力ははかりの支持力と二つの重力です。静止しているため、</p>\\[S_0-(M+m)g=0,\\]\\[\\boxed{S_0=(M+m)g}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"滑走中の小物体と斜面台の自由物体図。小物体には重力と垂直抗力、台には重力、反作用、はかりの支持力と水平拘束力。\"><defs><marker id=\"m120arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\"><path d=\"M0 0L7 3.5L0 7Z\" fill=\"#344454\"/></marker></defs><circle cx=\"100\" cy=\"105\" r=\"5\" fill=\"#344454\"/><path d=\"M215 167V68L385 167Z\" fill=\"#dceaf2\" stroke=\"#344454\" stroke-width=\"2\"/><g fill=\"none\" stroke=\"#344454\" stroke-width=\"2.2\" marker-end=\"url(#m120arrow)\"><path d=\"M100 105L135 44\"/><path d=\"M100 105V178\"/><path d=\"M298 116L263 177\"/><path d=\"M270 134V195\"/><path d=\"M300 167V91\"/><path d=\"M215 147H269\"/></g><g stroke=\"#667788\" stroke-dasharray=\"4 4\" fill=\"none\"><path d=\"M100 105V35M135 44V105H100\"/></g><g fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"139\" y=\"43\">N</text><text x=\"109\" y=\"187\">mg</text><text x=\"105\" y=\"67\">θ</text><text x=\"247\" y=\"184\">N</text><text x=\"277\" y=\"206\">Mg</text><text x=\"308\" y=\"88\">S</text><text x=\"234\" y=\"139\">H</text><text x=\"100\" y=\"234\" text-anchor=\"middle\">小物体</text><text x=\"300\" y=\"234\" text-anchor=\"middle\">斜面台</text></g></svg><figcaption>図2　糸を外した後の自由物体図。Hは台への外部水平力。作用・反作用は異なる図に描いています。矢印の長さは模式的です。</figcaption></figure><p>小物体の斜面下向きの重力成分は \\(mg\\sin\\theta\\) です。斜面に垂直な加速度は0なので、</p>\\[ma=mg\\sin\\theta,\\qquad N-mg\\cos\\theta=0.\\]\\[\\boxed{a=g\\sin\\theta,\\quad N=mg\\cos\\theta}.\\]<p>小物体が台から受ける垂直抗力の反作用は台に働き、鉛直下向きに \\(N\\cos\\theta\\)、水平左向きに \\(N\\sin\\theta\\) の成分を持ちます。台は静止しているので、</p>\\[S-Mg-N\\cos\\theta=0,\\]\\[\\boxed{S=Mg+mg\\cos^2\\theta}.\\]<p>外部の水平力は右向きで、その大きさ \\(H\\) は</p>\\[\\boxed{H=N\\sin\\theta=mg\\sin\\theta\\cos\\theta}.\\]"
+    },
+    {
+      "id": 3,
+      "html": "<p>鉛直上向きを正とすると、小物体の加速度の鉛直成分は</p>\\[a_y=-a\\sin\\theta=-g\\sin^2\\theta.\\]<p>台の鉛直加速度は0です。台と小物体の系に対して、鉛直方向の運動方程式を立てると</p>\\[S-(M+m)g=M\\cdot0+ma_y=-mg\\sin^2\\theta.\\]<p>よって</p>\\[S=(M+m)g-mg\\sin^2\\theta=Mg+mg\\cos^2\\theta.\\]<p>問(2)と一致します。静止中の指示は角度によらず一定、滑走中は角度が大きいほど小さくなります。端の角度は設定の極限であって、0°または90°そのものの運動を仮定していません。</p>\\[\\theta\\to0^\\circ:\\ S\\to(M+m)g,\\qquad \\theta\\to90^\\circ:\\ S\\to Mg.\\]<figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"角度0度から90度に対し、指示荷重Sは(M+m)gからMgまで減少する。静止時は(M+m)gで一定。\"><path d=\"M72 205H375l-8-4m8 4-8 4M72 205V22l-4 8m4-8 4 8\" fill=\"none\" stroke=\"#344454\" stroke-width=\"1.6\"/><path d=\"M72 52H360\" fill=\"none\" stroke=\"#8795a0\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><path d=\"M72 52L104 56L136 69L168 88L200 112L232 138L264 162L296 181L328 194L360 198\" fill=\"none\" stroke=\"#236b99\" stroke-width=\"3\"/><path d=\"M72 198H360M168 205V88M264 205V162\" stroke=\"#8795a0\" stroke-dasharray=\"3 4\" fill=\"none\"/><g fill=\"#263746\" font-size=\"13\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"29\" y=\"18\">S (N)</text><text x=\"5\" y=\"55\">(M+m)g</text><text x=\"40\" y=\"201\">Mg</text><text x=\"70\" y=\"224\">0°</text><text x=\"154\" y=\"224\">30°</text><text x=\"250\" y=\"224\">60°</text><text x=\"344\" y=\"224\">90°</text><text x=\"365\" y=\"243\">θ</text><text x=\"250\" y=\"43\">静止</text><text x=\"200\" y=\"99\">滑走中</text></g></svg><figcaption>図3　滑走中の指示値は余弦の二乗に従って低下する。破線は静止中の指示値。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>重力の大きさは変化せず、全質量も一定です。軽くなったのははかりの読みという意味に限られます。小物体が下向きの加速度をもつため、重力と支持力はつり合わず、支持力の合計が全重力より小さくなります。</p><p>一定の角度の斜面上では加速度の鉛直成分が一定です。速さ自体は増加しても、加速度と垂直抗力は変わりません。したがって滑走中の指示値も一定です。端部での衝突はこの説明の範囲外です。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>静止中の指示値は</p>\\[S_0=(4.0+2.0)\\cdot10=60\\,\\mathrm N.\\]<p>\\(\\cos30^\\circ=\\sqrt3/2\\) を用いると滑走中は</p>\\[S=4.0\\cdot10+2.0\\cdot10\\cdot\\frac34=55\\,\\mathrm N.\\]<p>減少量は</p>\\[\\boxed{S_0-S=5.0\\,\\mathrm N}.\\]<p>水平力は</p>\\[H=2.0\\cdot10\\cdot\\frac12\\cdot\\frac{\\sqrt3}{2}=5\\sqrt3\\,\\mathrm N\\simeq\\boxed{8.7\\,\\mathrm N}\\]<p>で右向きです。別解の鉛直加速度は \\(-2.5\\,\\mathrm{m/s^2}\\) であり、\\(ma_y=-5.0\\,\\mathrm N\\) は指示値の変化と一致します。</p>"
+    }
+  ],
+  "numericalResult": "\\(S_0=60\\,\\mathrm N,\\ S=55\\,\\mathrm N,\\ S_0-S=5.0\\,\\mathrm N,\\ H=8.7\\,\\mathrm N\\)（右向き）。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "incline-scale",
+    "afterQuestion": 5,
+    "params": {
+      "M": 4,
+      "m": 2,
+      "g": 10,
+      "theta": 30,
+      "distance": 0.8,
+      "duration": 5
+    },
+    "caption": "図4　糸で静止させた状態から斜面の途中まで滑る様子。角度は別の実験条件として変更する。再生は模式速度で、衝突直前までを扱う。",
+    "learningGoal": "小物体の速さが増加する間も、指示値が一定となる理由を反力・加速度と対応させる。"
+  },
+  "lecture": {
+    "title": "重心の加速度と動的な荷重",
+    "html": "<p>全質量 \\(M+m\\) の系について、重心の鉛直加速度を \\(a_{Gy}\\) とすると</p>\\[(M+m)a_{Gy}=M\\cdot0+m a_y.\\]<p>したがって、はかりの支持力は</p>\\[S=(M+m)(g+a_{Gy}).\\]<p>全体の質量が変わらなくても、重心の加速度によって支持力は変化します。これはエレベーターの床反力や、動いている物体を含む装置の荷重測定にも共通します。衝突時は加速度が急変し、実際のはかりの応答時間も無視できません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、物体の運動を直接見なくても支持力から鉛直方向の加速度を推定できるか確かめていたらしい。静止しているものの重さを測る装置を動く系に使うと、その読みには運動の情報も含まれます。質量と支持力を区別することは荷重センサーを用いた計測の基礎です。</p><p>おじさんは55 Nと表示される間、はかりの前で待っていた。</p>"
+  },
+  "sources": [
+    {
+      "title": "物理チャレンジ2025 第1チャレンジ総合コース理論問題 Q4",
+      "url": "https://www.jpho.jp/challenge/media-download/474/009d75ee42b4f7f0/PDF/",
+      "scope": "2026-12-30 PDF p.4画像確認。固定斜面とはかりという一般機構のみ着想。原題の文・図・数値・設問列は使用しない。転載・翻案許諾未確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 5.4 Mass and Weight",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-4-mass-and-weight",
+      "scope": "2026-12-30 直接閲覧。質量と重力の区別の一般法則。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 5.5 Newton’s Third Law",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law",
+      "scope": "2026-12-30 直接閲覧。作用反作用と系の選択の一般法則。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 6.1 Solving Problems with Newton’s Laws",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/6-1-solving-problems-with-newtons-laws",
+      "scope": "2026-12-30 直接閲覧。力の分解・運動方程式の一般的解法。"
+    }
+  ],
+  "rightsReview": "original。はかりに載せる斜面という一般機構を保持。糸の内部固定、水平拘束の明記、二解法、角度グラフ、問いの順序、数値、全SVG、アニメーションを独立制作。原題の転載・翻案なし。JPhOの公開を転載許諾とはみなさない。",
+  "verification": "高校範囲で自己試解。小物体と台の個別運動方程式と全系の鉛直運動方程式を照合。角度両極限、数値、有効数字、力の向き、操作図の位置・時刻・指示値を検算。固有テストで境界・二解法・SVG座標を確認。人による試解・実機目視・印刷確認は未実施。"
+}
