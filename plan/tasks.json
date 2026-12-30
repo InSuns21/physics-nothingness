@@ -110,7 +110,8 @@
       "Q-MEC-114",
       "Q-MEC-115",
       "Q-MEC-116",
-      "Q-MEC-117"
+      "Q-MEC-117",
+      "Q-MEC-118"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -238,7 +239,8 @@
       "Q-EM-022",
       "Q-EM-023",
       "Q-EM-024",
-      "Q-EM-025"
+      "Q-EM-025",
+      "Q-EM-026"
     ],
     "detail": "不足テーマを個別計画に分割して登録し、子計画完了後に網羅性と品質を監査。"
   },
@@ -405,7 +407,12 @@
       "REF-TOHOKU-2006-2010",
       "REF-TOHOKU-2001-2005",
       "REF-KYUSHU-2026",
-      "REF-OSAKA-2007-2026"
+      "REF-OSAKA-2007-2026",
+      "REF-KEIO-2022-2026",
+      "REF-KEIO-2017-2021",
+      "REF-KEIO-2012-2016",
+      "REF-KEIO-2006-2011",
+      "REF-KEIO-2000-2005"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -1090,7 +1097,12 @@
       "REF-TOHOKU-2006-2010",
       "REF-TOHOKU-2001-2005",
       "REF-KYUSHU-2026",
-      "REF-OSAKA-2007-2026"
+      "REF-OSAKA-2007-2026",
+      "REF-KEIO-2022-2026",
+      "REF-KEIO-2017-2021",
+      "REF-KEIO-2012-2016",
+      "REF-KEIO-2006-2011",
+      "REF-KEIO-2000-2005"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -2943,5 +2955,66 @@
     "asset": "docs/audits/REF-OSAKA-2007-2026.md, plan/candidates.md, plan/tasks.json（採用子計画）",
     "dependencies": [],
     "detail": "2007〜2026年度の大阪大学一般前期物理全大問。大学公式原本を優先し、プロジェクト内の提供済み過去問（2007〜2009年度）も確認する。提供資料は公開repoに転載しない。 旧合同調査の阪大担当範囲を移管。力学の拘束・摩擦・衝突・単振動、電磁気と熱・波動の複合モデルを重点探索する。 原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-KEIO-2022-2026",
+    "kind": "research",
+    "title": "慶應義塾大学医学部物理の虚無の森追加調査（2022〜2026年度）",
+    "asset": "docs/audits/REF-KEIO-2022-2026.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2022〜2026年度の一般選抜全物理大問。指定入口 https://shotosha.com/medical-school/kako/keio-kako 。既存REF-MEDICALを補完する。2026年度公式問題冊子・訂正・解答を優先し、III問3〜4の容量変化・RC信号変換、IIの反復衝突・荷電粒子・電磁力を重点確認。計測・横断・反復操作・近似・逆問題・性能評価を重点探索。全5調査の初期採用目標20〜30題程度（実査に応じ調整）。原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-KEIO-2017-2021",
+    "kind": "research",
+    "title": "慶應義塾大学医学部物理の虚無の森追加調査（2017〜2021年度）",
+    "asset": "docs/audits/REF-KEIO-2017-2021.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2017〜2021年度の一般選抜全物理大問。指定入口 https://shotosha.com/medical-school/kako/keio-kako 。既存REF-MEDICALを補完する。計測・横断・反復操作・近似・逆問題・性能評価を重点探索。全5調査の初期採用目標20〜30題程度（実査に応じ調整）。原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-KEIO-2012-2016",
+    "kind": "research",
+    "title": "慶應義塾大学医学部物理の虚無の森追加調査（2012〜2016年度）",
+    "asset": "docs/audits/REF-KEIO-2012-2016.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2012〜2016年度の一般選抜全物理大問。指定入口 https://shotosha.com/medical-school/kako/keio-kako 。既存REF-MEDICALを補完する。計測・横断・反復操作・近似・逆問題・性能評価を重点探索。全5調査の初期採用目標20〜30題程度（実査に応じ調整）。原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-KEIO-2006-2011",
+    "kind": "research",
+    "title": "慶應義塾大学医学部物理の虚無の森追加調査（2006〜2011年度）",
+    "asset": "docs/audits/REF-KEIO-2006-2011.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2006〜2011年度の一般選抜全物理大問。指定入口 https://shotosha.com/medical-school/kako/keio-kako 。既存REF-MEDICALを補完する。計測・横断・反復操作・近似・逆問題・性能評価を重点探索。全5調査の初期採用目標20〜30題程度（実査に応じ調整）。原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "REF-KEIO-2000-2005",
+    "kind": "research",
+    "title": "慶應義塾大学医学部物理の虚無の森追加調査（2000〜2005年度）",
+    "asset": "docs/audits/REF-KEIO-2000-2005.md, plan/candidates.md, plan/tasks.json（採用子計画）",
+    "dependencies": [],
+    "detail": "2000〜2005年度の一般選抜全物理大問。指定入口 https://shotosha.com/medical-school/kako/keio-kako 。既存REF-MEDICALを補完する。計測・横断・反復操作・近似・逆問題・性能評価を重点探索。全5調査の初期採用目標20〜30題程度（実査に応じ調整）。原典・権利・重複・高校範囲・予備試解を確認し独立作問を登録。"
+  },
+  {
+    "id": "Q-MEC-118",
+    "kind": "problem",
+    "title": "円盤のおもりを付け替えて坂に置くおばさん",
+    "asset": "content/problems/mec/MEC-118.json, docs/audits/Q-MEC-118.md, 必要な固有テスト・操作図",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "独立作問。円形の剛体に小物体を中心から距離rの位置に固定し、試行ごとに位置を変更する。重心の偏心距離d、斜面上の静止姿勢・摩擦条件、純転がりの位置エネルギー曲線と障壁を比較する。円盤の重心を真下に置いた向きをφ=0とし、斜面下向きに時計回りを正とする。U(φ)−U(0)=Mg[d(1−cosφ)−Rφ sinα]、静止条件d sinφ=R sinα。d=R/2、sinα=1/4では安定π/6、不安定5π/6、障壁MgR(√3/2−π/6)。M=0.60 kg,R=0.10 m,g=9.8 m/s²で0.20 J。静止摩擦条件はμ≥tanα、転動中の非滑りは別途理想条件。MEC-006/008/102との重複を避け、支持点の移動と位置エネルギー障壁を中心にする。九大2026第1問の物理テーマのみ参照、板・溝・衝突・半回転の誘導は使わない。数値・グラフ・定性。"
+  },
+  {
+    "id": "Q-EM-026",
+    "kind": "problem",
+    "title": "磁場を強めてから弱めて枠の力を比べるおじさん",
+    "asset": "content/problems/em/EM-026.json, docs/audits/Q-EM-026.md, 必要な固有テスト・操作図",
+    "dependencies": [
+      "FORM-EM",
+      "FORM-MEC"
+    ],
+    "detail": "独立作問。面積Aの固定長方形抵抗回路に垂直な一様磁場Bを加え、正のBを異なる時間で直線的に増加・減少させ、途中で保持する。右辺長ℓ、反時計回り正のI=−AΔB/(RΔt)、右辺力Fx=ℓBI。台形の面積で一往復の右辺力積が0、ジュール熱はA²(ΔB)²/R(1/t増+1/t減)>0を求める。全枠合力と辺の力を区別。A=0.020 m²,ℓ=0.10 m,R=2.0 Ω,B=0.10→0.30→0.10 T,t増=0.10 s,t減=0.20 sならI=−0.020,+0.010 A、力積±4.0×10⁻⁵ N s、熱1.2×10⁻⁴ J。EM-004/019/025とは固定回路の局所力積・熱の比較で異なる。九大2026第2問の物理テーマのみ参照。数値・グラフ。"
   }
 ]
