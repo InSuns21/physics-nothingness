@@ -1,0 +1,122 @@
+{
+  "id": "SHM-102",
+  "title": "上下に動く箱の中で振り子を揺らすおじさん",
+  "category": "SHM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "単振動",
+    "円運動",
+    "相対運動",
+    "運動方程式",
+    "数値計算"
+  ],
+  "difficulty": "D2",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-CIRCULAR-01",
+    "SHM-PENDULUM-01",
+    "SHM-RESTORING-01",
+    "SHM-PERIOD-01"
+  ],
+  "prerequisites": [
+    "加速する座標系での慣性力",
+    "円弧方向の力の分解",
+    "単振動の周期"
+  ],
+  "assumptions": [
+    "箱は回転せず、各測定の間は鉛直方向に一定加速度で運動する。",
+    "糸は軽く伸びず、小球を質点とし、空気抵抗と支点の摩擦は無視する。小角近似を用いる。"
+  ],
+  "problem": "<p>あるおじさんは、上下に動く箱の天井に長さ \\(l\\) の軽い糸を取り付け、糸の先に質量 \\(m\\) の小球をつないだ。箱は回転せず、鉛直方向にだけ運動する。鉛直上向きを正として、箱の一定加速度を \\(a\\) とする。重力加速度の大きさを \\(g\\) とし、まず \\(a\\gt-g\\) の場合を考える。</p><p>箱から見て糸が鉛直下向きから右側になす角を \\(\\theta\\)（ラジアン）とする。箱の加速度を一定にしてから、糸を小さな角 \\(\\theta_0\\gt0\\) まで傾け、小球を箱に対して静かに放した。角が十分小さいため \\(\\sin\\theta\\simeq\\theta\\) と近似してよい。</p><p>箱が静止している場合の振り子の周期を \\(T_0\\)、加速度が \\(a\\) である場合の周期を \\(T_a\\) とする。</p>",
+  "diagram": {
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"鉛直方向に加速する箱、天井の支点から長さlの糸で小球を吊るし、鉛直下向きから角θを測る。\"><rect x=\"75\" y=\"18\" width=\"240\" height=\"215\" fill=\"#edf2f5\" stroke=\"#52616b\" stroke-width=\"2\"/><path d=\"M195 36V206\" stroke=\"#718096\" stroke-dasharray=\"4 4\"/><path d=\"M195 36L254 192\" stroke=\"#344658\" stroke-width=\"2\"/><circle cx=\"195\" cy=\"36\" r=\"4\" fill=\"#344658\"/><circle cx=\"254\" cy=\"192\" r=\"9\" fill=\"#216b99\"/><path d=\"M195 85A49 49 0 0 0 212.3 81.8\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.5\"/><path d=\"M42 142V57l-6 10m6 -10 6 10\" fill=\"none\" stroke=\"#216b99\" stroke-width=\"2\"/><g font-size=\"15\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"19\" y=\"47\">正</text><text x=\"13\" y=\"165\">a</text><text x=\"229\" y=\"109\">l</text><text x=\"210\" y=\"94\">θ</text><text x=\"267\" y=\"196\">m</text><text x=\"88\" y=\"224\">箱</text></g></svg>",
+    "caption": "図1　箱から見た振り子。角度と加速度の正方向を示す。角は見やすく誇張している。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "箱から見た小球に働く慣性力を向きと大きさ（または符号付き成分）で表せ。糸が張っている場合の円弧方向の加速度を求め、小角近似を用いて単振動になることを示せ。"
+    },
+    {
+      "id": 2,
+      "html": "周期 \\(T_a\\) を求めよ。また周期比 \\(q=T_a/T_0\\) の測定値から \\(a\\) を求める式を導け。\\(q\\gt1\\)、\\(q\\lt1\\) の各場合の加速度の向きを答えよ。"
+    },
+    {
+      "id": 3,
+      "html": "箱を上昇させながら減速する場合、振り子の周期は静止時より長いか短いか、理由を説明せよ。また箱が自由落下する \\(a=-g\\) の場合には、箱に対して静かに放した小球はどうなるか。張力と復元力に言及して説明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "\\(l=0.90\\,\\mathrm m,\\ g=10\\,\\mathrm{m/s^2}\\) とする。最初の測定で \\(q=2/\\sqrt3\\) であった。箱の加速度と周期 \\(T_a\\) を求めよ。次の測定では加速度の向きだけを逆にした。新しい周期を求め、静止時、最初、次の三つの周期を大きい順に並べよ。周期は有効数字2桁とする。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>箱は地面に対して上向き成分 \\(a\\) の加速度を持つので、箱から見た運動方程式には鉛直方向に成分 \\(-ma\\) の慣性力を加えます。重力と合わせると上向き成分は \\(-m(g+a)\\) です。\\(g+a\\gt0\\) なので合力の向きは下です。</p><figure><svg viewBox=\"0 0 390 235\" role=\"img\" aria-label=\"箱の加速度が上向きの例。質点に実在する張力と重力、箱の座標系で加える下向きの慣性力を示す。\"><path d=\"M147 21V200\" stroke=\"#718096\" stroke-dasharray=\"4 4\"/><path d=\"M147 21L210 139\" stroke=\"#52616b\" stroke-width=\"2\"/><circle cx=\"210\" cy=\"139\" r=\"7\" fill=\"#216b99\"/><path d=\"M210 139L171 66l0 10m0 -10 9 5\" stroke=\"#216b99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M210 139V218l-5 -9m5 9 5 -9\" stroke=\"#a4521c\" stroke-width=\"2\" fill=\"none\"/><path d=\"M221 139V187l-5 -9m5 9 5 -9\" stroke=\"#718096\" stroke-width=\"2\" stroke-dasharray=\"4 3\" fill=\"none\"/><path d=\"M210 139L277 103l-10 1m10 -1-6 8\" stroke=\"#52616b\" stroke-width=\"1.5\" fill=\"none\"/><g font-size=\"14\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"148\" y=\"62\">張力</text><text x=\"178\" y=\"224\">mg</text><text x=\"233\" y=\"183\">ma（慣性力）</text><text x=\"270\" y=\"94\">正の接線方向</text></g></svg><figcaption>図2　\\(a\\gt0\\) の例。破線の矢印は箱の座標系で加える慣性力。\\(a\\lt0\\) なら慣性力は上向き。</figcaption></figure><p>円弧に沿って \\(\\theta\\) が増す向きを正とすると、張力は接線成分を持たず、重力と慣性力の合成の接線成分は \\(-m(g+a)\\sin\\theta\\) です。接線方向の加速度を \\(b\\) とすると</p>\\[mb=-m(g+a)\\sin\\theta.\\]<p>円弧上の変位を \\(s=l\\theta\\) とおき、小角近似を用いると</p>\\[b\\simeq-\\frac{g+a}{l}s.\\]<p>つり合い位置からの変位に比例する逆向きの加速度ですから、角振動数 \\(\\omega_a=\\sqrt{(g+a)/l}\\) の単振動です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>周期は角振動数の逆数に \\(2\\pi\\) を掛けたものなので、</p>\\[T_a=2\\pi\\sqrt{\\frac{l}{g+a}},\\qquad T_0=2\\pi\\sqrt{\\frac lg}.\\]<p>比を取って二乗します。</p>\\[q^2=\\frac{g}{g+a},\\qquad a=g(q^{-2}-1).\\]<p>\\(q\\gt1\\) なら \\(q^{-2}\\lt1\\) より \\(a\\lt0\\)（下向き）、\\(q\\lt1\\) なら \\(a\\gt0\\)（上向き）です。周期は速度の向きではなく加速度の向きを反映します。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>上昇中に減速する場合、速度は上向きでも加速度は下向きです。問題の振動条件 \\(a\\gt-g\\) の範囲では \\(0\\lt g+a\\lt g\\) となり、静止時より復元力が弱く、周期は長くなります。</p><p>自由落下時は \\(a=-g\\) です。箱から見た重力と慣性力が打ち消し合います。小球は箱に対して静止状態で放されるので、理想条件ではその相対位置にとどまります。糸の張力はゼロで、振り子を鉛直下向きへ戻す復元力もゼロです。糸に張力が働かないため、通常の振り子の拘束を常に保つとは限りません。周期の式で \\(a\\to-g+0\\) とすると周期は発散しますが、\\(a=-g\\) ではそもそも周期運動が起こりません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>最初の測定では \\(q^2=4/3\\) です。問2の逆算式から、</p>\\[a=10(3/4-1)=-2.5\\,\\mathrm{m/s^2}.\\]<p>下向きの加速度です。静止時の周期は</p>\\[T_0=2\\pi\\sqrt{0.90/10}=0.60\\pi\\,\\mathrm s.\\]<p>最初の測定の周期は \\(T_a=(2/\\sqrt3)T_0=1.2\\pi/\\sqrt3\\,\\mathrm s\\simeq2.2\\,\\mathrm s\\) です。向きだけ逆にすると加速度は \\(+2.5\\,\\mathrm{m/s^2}\\)、見かけの重力加速度は \\(12.5\\,\\mathrm{m/s^2}\\) となります。周期を \\(T_b\\) とすると、</p>\\[T_b=2\\pi\\sqrt{0.90/12.5}=1.2\\pi/\\sqrt5\\,\\mathrm s\\simeq1.7\\,\\mathrm s.\\]<p>静止時は約 \\(1.9\\,\\mathrm s\\) ですから、\\(T_a\\gt T_0\\gt T_b\\) となります。三条件の角度の変化を次の図で同じ時刻に比較できます。</p>"
+    }
+  ],
+  "numericalResult": "\\(a=-2.5\\,\\mathrm{m/s^2}\\)（下向き）、\\(T_a=2.2\\,\\mathrm s,\\ T_b=1.7\\,\\mathrm s,\\ T_a\\gt T_0\\gt T_b\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "accelerating-pendulum",
+    "afterQuestion": 4,
+    "params": {
+      "g": 10,
+      "l": 0.9,
+      "theta0": 0.16,
+      "ratio": 0.25,
+      "duration": 6
+    },
+    "caption": "図3　箱に対する三つの小角振り子運動。加速度は下向き g/4、ゼロ、上向き g/4。自由落下は相対静止として別表示。角度の図示は実際の小角を使用。",
+    "learningGoal": "同じ時刻の振り子の角度と加速度・周期の関係を比較し、自由落下では復元力がなくなることを確認する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>振り子の周期は重力加速度に依存するので、長さが既知なら重力や加速度を測る方法になります。ただし単一の周期測定では重力と箱の加速度を分離できません。実際の加速度計は、ばねと質量の変位などを利用して比力を測定し、姿勢推定や重力補正と組み合わせます。</p><p>おじさんは箱の速度を測るのではなく、振り子が戻る時刻を数えました。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：地面と箱の運動方程式",
+    "html": "<p>地面から見た位置を \\(\\boldsymbol r(t)\\)、箱の基準点を \\(\\boldsymbol R(t)\\)、箱から見た位置を \\(\\boldsymbol \\rho=\\boldsymbol r-\\boldsymbol R\\) とします。箱は回転しないので時間微分を二回取れば</p>\\[m\\ddot{\\boldsymbol\\rho}=m\\ddot{\\boldsymbol r}-m\\ddot{\\boldsymbol R}=\\boldsymbol F-m\\ddot{\\boldsymbol R}.\\]<p>右辺第二項が慣性力です。円弧座標での厳密な式は</p>\\[\\ddot\\theta=-\\frac{g+a}{l}\\sin\\theta.\\]<p>小角近似は \\(\\sin\\theta=\\theta-\\theta^3/6+\\cdots\\) の第一項だけを残すことに相当します。振幅が大きくなると周期にも補正が生じます。なお \\(a=-g\\) では角度に対する復元力が消え、初期相対速度がゼロの場合に静止することと、任意の初期運動で糸が張り続けることとは別の条件です。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 1 §15.4 Pendulums",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums",
+      "scope": "2026-12-30本文確認。小角近似、復元力と周期の一般式。原文・図・例題は利用しない。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §6.3 Centripetal Force",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/6-3-centripetal-force",
+      "scope": "2026-12-30本文確認。加速座標系の慣性力と円運動の一般法則。原文・図は利用しない。"
+    }
+  ],
+  "rightsReview": "独自作問。一般法則のみ参照。周期比から加速度を逆算する二測定、速度方向と加速度方向の区別、自由落下極限の問い、数値・図を新規設計。特定過去問の本文や図を利用しない。別担当による独立レビュー未実施。",
+  "verification": "高校範囲での自己試解、符号と自由落下極限の確認、周期比の独立数値検算、固有単体テストと対象ブラウザCI。人間試解・実機目視は未実施。docs/audits/Q-SHM-102.md参照。"
+}

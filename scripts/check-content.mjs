@@ -1,3 +1,4 @@
+import {accelPendParams} from '../src/physics/accelerating-pendulum.mjs';
 import {inclineParams} from '../src/physics/incline-spring.mjs';
 import {treeParams} from '../src/physics/resistor-tree.mjs';
 import {weighParams} from '../src/physics/weigh-immersion.mjs';
@@ -152,3 +153,5 @@ for(const p of problems)if(p.animation.kind==='radial-pull')radialParams(p.anima
 for(const p of problems)if(p.animation.kind==='weigh-immersion')weighParams(p.animation.params);
 
 for(const p of problems)if(p.animation.kind==='incline-spring')inclineParams(p.animation.params);
+
+for(const p of problems)if(p.animation.kind==='accelerating-pendulum')accelPendParams(p.animation.params);
