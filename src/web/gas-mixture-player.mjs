@@ -1,11 +1,11 @@
 import {mixtureParams,mixtureState,mixtureGraphic,mixtureOutput} from './physics/gas-mixture.mjs';
 export function attachMixturePlayer(root){
  const p=mixtureParams(JSON.parse(root.dataset.animation)),slider=root.querySelector('[data-time]'),choice=root.querySelector('[data-mixture-choice]'),play=root.querySelector('[data-play]'),out=root.querySelector('[data-state]'),graphic=root.querySelector('[data-mixture-graphic]');
- let raf=0,playing=false,last=0;
+ let raf=0,playing=false,last=0,elapsed=0;
  function draw(){const x=Number(choice.value);graphic.innerHTML=mixtureGraphic(p,x,Number(slider.value)/1000);out.textContent=mixtureOutput(mixtureState(p,x));}
  function stop(){playing=false;cancelAnimationFrame(raf);play.textContent='再生';play.setAttribute('aria-pressed','false');}
- function tick(now){if(!playing)return;slider.value=String(Math.min(2,Number(slider.value)+(now-last)/2500));last=now;draw();if(Number(slider.value)>=2)stop();else raf=requestAnimationFrame(tick);}
- play.addEventListener('click',()=>{if(playing){stop();return;}if(Number(slider.value)>=2)slider.value='0';draw();playing=true;last=performance.now();play.textContent='停止';play.setAttribute('aria-pressed','true');raf=requestAnimationFrame(tick);});
+ function tick(now){if(!playing)return;elapsed=Math.min(2,elapsed+(now-last)/2500);last=now;slider.value=String(elapsed);draw();if(elapsed>=2)stop();else raf=requestAnimationFrame(tick);}
+ play.addEventListener('click',()=>{if(playing){stop();return;}if(Number(slider.value)>=2)slider.value='0';draw();playing=true;elapsed=Number(slider.value);last=performance.now();play.textContent='停止';play.setAttribute('aria-pressed','true');raf=requestAnimationFrame(tick);});
  root.querySelector('[data-reset]').addEventListener('click',()=>{stop();slider.value='0';draw();});
  slider.addEventListener('input',()=>{stop();draw();});choice.addEventListener('change',()=>{stop();draw();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
