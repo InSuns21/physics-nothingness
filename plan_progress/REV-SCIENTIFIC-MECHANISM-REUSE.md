@@ -1,6 +1,8 @@
 # REV-SCIENTIFIC-MECHANISM-REUSE — 実在装置の過剰な権利防御の再監査と分子モーターの採用
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261231-153645-mechanism
+着手: 2026-12-31T15:36:45+09:00
 依存: REF-JIKEI-RECENT, Q-EM-039, Q-EM-044
 成果物: docs/audits/REV-SCIENTIFIC-MECHANISM-REUSE.md、必要な個別改訂計画。分子モーター作問は Q-EM-044 で先行実施。
 
