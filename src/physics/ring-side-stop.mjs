@@ -35,8 +35,7 @@ export function ringTrajectory(p,mode,n=1200){
   }
  }
  if(mode==='free'){
-  // Split at the bottom to make the exact passage accessible.
-  // The bottom is not a turning point; use a separate single segment.
+  // The even default sample count includes the exact bottom angle.
   segment('free',-Math.PI/2,Math.PI/2);
  }else{
   segment('fixed',-Math.PI/2,0);tb=t;
