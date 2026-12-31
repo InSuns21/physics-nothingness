@@ -1,0 +1,142 @@
+{
+  "id": "EM-045",
+  "title": "長方形に曲げた導線を磁場の中で落とすおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "電磁誘導",
+    "磁場",
+    "運動方程式",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-FLUX-01",
+    "EM-FARADAY-01",
+    "EM-MAG-FORCE-01",
+    "EM-OHM-01",
+    "EM-POWER-01",
+    "MEC-NEWTON-01",
+    "MEC-POWER-01"
+  ],
+  "prerequisites": [
+    "磁束とファラデーの電磁誘導の法則",
+    "電流が磁場から受ける力",
+    "運動方程式と平方完成"
+  ],
+  "assumptions": [
+    "枠は水平を保ち、中心は \\(z\\) 軸上にある。枠を案内する機構は鉛直力を加えない。",
+    "導線の自己誘導・空気抵抗・導線自身の磁場は無視し、落下領域で与えた磁場が成り立つ。"
+  ],
+  "problem": "<p>あるおじさんは、一本の導線の両端をつないで長方形の枠を作った。この枠を水平に保ったまま静磁場中で落とし、落下の速さを測る。導線を曲げ直しても、周長 \\(L\\)、質量 \\(m\\)、全抵抗 \\(R\\) は変わらないものとする。</p><p>鉛直上向きを \\(z\\) 軸、水平面内の互いに直交する軸を \\(x,y\\) 軸とする。座標は右手系とし、枠の中心は常に \\(z\\) 軸上にある。図1のように \\(x\\) 方向の辺の長さを \\(a\\)、\\(y\\) 方向の辺の長さを \\(b\\) とする。</p><p>この装置の磁束密度の各成分は、落下領域内で次のように与えられる。</p>\\[\\begin{aligned}B_x&=-\\kappa x/2,\\quad B_y=-\\kappa y/2,\\\\B_z&=B_0+\\kappa z.\\end{aligned}\\]<p>ここで \\(\\kappa\\) は正の定数で、\\(B_0\\) は領域内で \\(B_z\\gt0\\) となるように定めた定数である。下向きの速さを \\(v\\)、重力加速度の大きさを \\(g\\) とする。水平を保つ案内機構は鉛直力を加えない。自己誘導、導線自身の磁場、空気抵抗は無視できるものとする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 220\" role=\"img\" aria-label=\"左は水平な導体枠の上面図、中心原点と辺長a,b、右は側面図、鉛直上向きz軸と下向きの速度\"><g fill=\"none\" stroke=\"#536879\" stroke-width=\"1.6\"><path d=\"M23 104H194l-6-4m6 4-6 4M106 186V25l-4 6m4-6 4 6\"/><rect x=\"48\" y=\"60\" width=\"116\" height=\"88\" rx=\"1\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M48 50v-7M164 50v-7M48 46H164M39 60h-7M39 148h-7M35 60v88\"/></g><g style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" font-size=\"15\" fill=\"#263746\"><text x=\"106\" y=\"39\" text-anchor=\"middle\">a</text><text x=\"24\" y=\"108\" text-anchor=\"middle\">b</text><text x=\"192\" y=\"119\">x</text><text x=\"116\" y=\"26\">y</text><text x=\"111\" y=\"119\">O</text></g><circle cx=\"106\" cy=\"104\" r=\"2.5\" fill=\"#344755\"/><g fill=\"#263746\" font-size=\"13\"><text x=\"105\" y=\"207\" text-anchor=\"middle\">上面図</text><text x=\"321\" y=\"207\" text-anchor=\"middle\">側面図</text></g><g fill=\"none\" stroke=\"#536879\" stroke-width=\"1.6\"><path d=\"M321 186V25l-4 6m4-6 4 6\"/><path d=\"M229 108H402\" stroke-dasharray=\"4 4\"/><path d=\"M245 108H396\" stroke=\"#195f99\" stroke-width=\"4\"/><path d=\"M365 121V163l-5-7m5 7 5-7\" stroke=\"#536879\" stroke-width=\"2.5\"/><path d=\"M321 65V36M311 73l-12-27M331 73l12-27\" stroke=\"#32785d\" stroke-dasharray=\"3 4\"/></g><g fill=\"#263746\" font-size=\"14\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\"><text x=\"329\" y=\"27\">z</text><text x=\"374\" y=\"151\">v</text></g><text x=\"241\" y=\"95\" font-size=\"13\" fill=\"#263746\">水平な枠</text></svg>",
+    "caption": "図1　水平な長方形の枠と座標軸。上面図の原点は枠の中心、側面図は模式図。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>枠を貫く磁束を求めよ。枠が短い時間に距離 \\(\\Delta h\\) だけ下がったときの磁束の変化量から、誘導起電力と電流を \\(a,b,\\kappa,R,v\\) の必要なものを用いて表せ。電流の向きも答えよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>四辺のうち、\\(y=-b/2\\) にある辺について、電流が磁場から受ける力の鉛直成分を求めよ。他の三辺も調べて、枠全体が受ける磁気力の鉛直成分を求めよ。水平成分の合計がゼロになる理由も述べよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>落下方向の運動方程式を立て、枠が一定の速さで落下するときの速さ \\(v_\\infty\\) を求めよ。この速さより遅い場合と速い場合に、速度がどのように変化するか説明せよ。さらに、任意の落下速度で、磁気力が奪う仕事率と抵抗での発熱率が等しいことを示せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>周長 \\(L\\) を固定したまま辺の長さを変えるとき、\\(v_\\infty\\) が最小となる形を求めよ。横軸を \\(a\\)、縦軸を \\(v_\\infty\\) としたグラフの概形を描け。さらに、非常に細長い枠の場合に、有限の実験領域で本問の終端速度を観測できるとは限らない理由を述べよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>おじさんは周長 \\(L=0.80\\,\\mathrm m\\)、質量 \\(m=0.010\\,\\mathrm{kg}\\)、抵抗 \\(R=0.10\\,\\Omega\\) の枠を正方形にして落とすと、終端速度が \\(0.25\\,\\mathrm{m/s}\\) になった。重力加速度を \\(g=10\\,\\mathrm{m/s^2}\\) として \\(\\kappa\\) を求めよ。次に、同じ枠を \\(a=0.10\\,\\mathrm m,\\ b=0.30\\,\\mathrm m\\) の長方形に曲げ直した場合の終端速度、正方形との速度比、二つの形における終端時の電流と発熱率を求めよ。数値は有効数字2桁程度で示せ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>枠の面積を \\(A=ab\\) とします。枠の面に垂直な磁場成分は、その高さでは枠内のどの点でも \\(B_z=B_0+\\kappa z\\) です。面の上向きを正に取れば、磁束は</p>\\[\\Phi=ab(B_0+\\kappa z).\\]<p>下降後の高さは \\(z-\\Delta h\\) なので、磁束の変化は</p>\\[\\begin{aligned}\\Delta\\Phi&=ab\\{B_0+\\kappa(z-\\Delta h)\\}-ab(B_0+\\kappa z)\\\\&=-\\kappa ab\\Delta h.\\end{aligned}\\]<p>短い時間 \\(\\Delta t\\) で \\(\\Delta h/\\Delta t\\) は下向きの速さ \\(v\\) に等しいと考えられます。ファラデーの法則とオームの法則より、上から見て反時計回りを正にすると</p>\\[\\boxed{\\mathcal E=\\kappa abv,\\qquad I=\\frac{\\kappa abv}{R}}.\\]<p>落下で上向き磁束が減るので、電流は上向き磁場をつくる反時計回りです。磁束自体に含まれる \\(B_0\\) は変化量には残りません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>問(1)の向きに電流が流れると、\\(y=-b/2\\) の辺の電流は \\(x\\) 正方向です。この辺の \\(y\\) 成分は一定で</p>\\[B_y=-\\frac{\\kappa y}{2}=\\frac{\\kappa b}{4}.\\]<p>電流に垂直なこの成分による力は、フレミング左手の法則から上向きです。大きさは \\(IaB_y=I\\kappa ab/4\\) です。辺に平行な磁場成分は力を生まず、\\(B_z\\) による力は水平です。</p><p>反対辺では電流と \\(B_y\\) が同時に反転するので鉛直力は同じ上向きです。残りの二辺でも、例えば \\(x=a/2\\) の辺は電流が \\(y\\) 正方向、\\(B_x=-\\kappa a/4\\) なので上向きに \\(Ib\\kappa a/4\\) の力を受けます。対辺も同じです。</p>\\[\\begin{aligned}F&=4\\cdot\\frac{I\\kappa ab}{4}\\\\&=\\kappa abI=\\boxed{\\frac{\\kappa^2a^2b^2}{R}v}.\\end{aligned}\\]<p>高さが同じ四辺に作用する \\(B_z\\) は共通であり、各対辺の電流の向きは逆なので、同じ長さの対辺に働く水平力は相殺されます。</p><figure><svg viewBox=\"0 0 420 205\" role=\"img\" aria-label=\"上面から見た反時計回りの電流と内向き磁場、四辺の上向き力。側面で重力下向き、合磁気力上向き、下向き正方向\"><g fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"><rect x=\"45\" y=\"43\" width=\"140\" height=\"112\"/><path d=\"M100 155h34l-7-5m7 5-7 5M185 114V83l-5 7m5-7 5 7M135 43h-34l7-5m-7 5 7 5M45 83v31l-5-7m5 7 5-7\"/></g><g stroke=\"#32785d\" stroke-width=\"2\" fill=\"none\"><path d=\"M115 143v-23l-4 6m4-6 4 6M174 99h-23l6-4m-6 4 6 4M115 55v23l-4-6m4 6 4-6M56 99h23l-6-4m6 4-6 4\"/></g><g fill=\"#a54f22\" stroke=\"#a54f22\"><circle cx=\"115\" cy=\"155\" r=\"6\" fill=\"white\"/><circle cx=\"115\" cy=\"155\" r=\"2\"/><circle cx=\"185\" cy=\"99\" r=\"6\" fill=\"white\"/><circle cx=\"185\" cy=\"99\" r=\"2\"/><circle cx=\"115\" cy=\"43\" r=\"6\" fill=\"white\"/><circle cx=\"115\" cy=\"43\" r=\"2\"/><circle cx=\"45\" cy=\"99\" r=\"6\" fill=\"white\"/><circle cx=\"45\" cy=\"99\" r=\"2\"/></g><g font-size=\"13\" fill=\"#263746\"><text x=\"34\" y=\"24\">上面：電流と力</text><text x=\"34\" y=\"180\" fill=\"#32785d\">緑：辺に垂直な水平磁場</text><text x=\"34\" y=\"196\" fill=\"#a54f22\">丸点：上向きの力</text><text x=\"255\" y=\"24\">側面：全体の力</text></g><path d=\"M246 100H390\" stroke=\"#195f99\" stroke-width=\"4\"/><g stroke-width=\"2.6\" fill=\"none\"><path d=\"M318 100V47l-6 8m6-8 6 8\" stroke=\"#a54f22\"/><path d=\"M318 100v53l-6-8m6 8 6-8\" stroke=\"#344755\"/><path d=\"M389 119v37l-4-6m4 6 4-6\" stroke=\"#536879\" stroke-dasharray=\"4 2\"/></g><g fill=\"#263746\" font-size=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\"><text x=\"330\" y=\"58\">F</text><text x=\"330\" y=\"150\">mg</text></g><text x=\"384\" y=\"177\" text-anchor=\"end\" font-size=\"12\" fill=\"#263746\">下向き正</text></svg><figcaption>図2　対辺の水平力は相殺されるため、全体では鉛直方向の二力を考える。水平ガイドの鉛直力はない。</figcaption></figure>"
+    },
+    {
+      "id": 3,
+      "html": "<p>図2のように下向きを正に取ります。重力は下向き、問(2)の力は上向きなので、下向き加速度を \\(\\alpha\\) とすると</p>\\[m\\alpha=mg-\\frac{\\kappa^2A^2}{R}v.\\]<p>終端速度では加速度がゼロであるため</p>\\[mg=\\frac{\\kappa^2A^2}{R}v_\\infty,\\qquad \\boxed{v_\\infty=\\frac{mgR}{\\kappa^2A^2}}.\\]<p>\\(v\\lt v_\\infty\\) なら \\(\\alpha\\gt0\\)、\\(v\\gt v_\\infty\\) なら \\(\\alpha\\lt0\\) です。いずれも速さは終端速度に近づく向きに変化します。</p><p>磁気力と速度は逆向きなので、力が奪う力学的エネルギーの単位時間当たりの量は \\(Fv\\) です。一方、発熱率は \\(I^2R\\) です。</p>\\[\\begin{aligned}Fv&=\\kappa A Iv\\\\&=I\\mathcal E\\\\&=I^2R.\\end{aligned}\\]<p>したがって両者は等しく、終端時には \\(I^2R=mgv_\\infty\\) になります。このモデルでは、失われた力学的エネルギーが抵抗のジュール熱に移ります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>枠の周長が一定なので \\(b=L/2-a\\) です。面積は</p>\\[\\begin{aligned}A&=a(L/2-a)\\\\&=(L/4)^2-(a-L/4)^2.\\end{aligned}\\]<p>問(3)の終端速度は面積の2乗に反比例し、面積は正です。したがって面積が最大となる条件 \\(a=L/4\\) で速さが最小になります。\\(b=L/4\\) でもあるので、最も遅いのは正方形です。</p>\\[\\boxed{v_{\\infty,\\min}=\\frac{256mgR}{\\kappa^2L^4}}.\\]<p>横軸を \\(a\\) とすると、曲線は \\(a=L/4\\) を中心に左右対称で、そこが最小点です。\\(a\\) が0または \\(L/2\\) に近づくと \\(A\\) が0に近づくため、理想モデルの終端速度は際限なく大きくなります。</p><p>細長い枠ほど磁気制動が弱く、落下距離や時間が足りずに実験領域を抜けることがあります。枠が実際に大きな終端速度を得るとまでは言えません。図3は問(5)の数値を使った曲線の一部分です。</p><figure><svg viewBox=\"0 0 420 230\" role=\"img\" aria-label=\"横軸a、縦軸終端速度。0.1mと0.3mで0.444m毎秒、0.2mで最小0.25m毎秒の対称曲線\"><g stroke=\"#c2cdd4\" stroke-dasharray=\"3 4\"><path d=\"M55 151.17H365M55 88.67H365M55 26.17H365M210 26V172\"/></g><path d=\"M55 22V172H365\" stroke=\"#536879\" fill=\"none\"/><path d=\"M55.00 70.15L60.17 77.98L65.33 85.09L70.50 91.55L75.67 97.43L80.83 102.80L86.00 107.70L91.17 112.19L96.33 116.29L101.50 120.05L106.67 123.50L111.83 126.65L117.00 129.54L122.17 132.19L127.33 134.61L132.50 136.81L137.67 138.83L142.83 140.65L148.00 142.31L153.17 143.79L158.33 145.13L163.50 146.32L168.67 147.36L173.83 148.27L179.00 149.05L184.17 149.70L189.33 150.23L194.50 150.64L199.67 150.93L204.83 151.11L210.00 151.17L215.17 151.11L220.33 150.93L225.50 150.64L230.67 150.23L235.83 149.70L241.00 149.05L246.17 148.27L251.33 147.36L256.50 146.32L261.67 145.13L266.83 143.79L272.00 142.31L277.17 140.65L282.33 138.83L287.50 136.81L292.67 134.61L297.83 132.19L303.00 129.54L308.17 126.65L313.33 123.50L318.50 120.05L323.67 116.29L328.83 112.19L334.00 107.70L339.17 102.80L344.33 97.43L349.50 91.55L354.67 85.09L359.83 77.98L365.00 70.15\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.6\"/><g fill=\"#195f99\"><circle cx=\"55\" cy=\"70.15\" r=\"3.7\"/><circle cx=\"210\" cy=\"151.17\" r=\"3.7\"/><circle cx=\"365\" cy=\"70.15\" r=\"3.7\"/></g><g fill=\"#263746\" font-size=\"13\"><text x=\"45\" y=\"176\" text-anchor=\"end\">0.20</text><text x=\"45\" y=\"155\" text-anchor=\"end\">0.25</text><text x=\"45\" y=\"93\" text-anchor=\"end\">0.40</text><text x=\"45\" y=\"30\" text-anchor=\"end\">0.55</text><text x=\"55\" y=\"190\" text-anchor=\"middle\">0.10</text><text x=\"210\" y=\"190\" text-anchor=\"middle\">0.20</text><text x=\"365\" y=\"190\" text-anchor=\"middle\">0.30</text><text x=\"216\" y=\"137\">最小</text></g><g fill=\"#263746\" font-size=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif\"><text x=\"56\" y=\"16\"><tspan font-style=\"italic\">v</tspan><tspan baseline-shift=\"sub\" font-size=\"75%\">∞</tspan> [m/s]</text><text x=\"365\" y=\"212\" text-anchor=\"end\"><tspan font-style=\"italic\">a</tspan> [m]</text></g></svg><figcaption>図3　数値条件を用いた終端速度のグラフ（表示範囲は一部）。</figcaption></figure>"
+    },
+    {
+      "id": 5,
+      "html": "<p>正方形の一辺は \\(L/4=0.20\\,\\mathrm m\\) なので、面積は \\(A_{\\rm s}=0.040\\,\\mathrm{m^2}\\) です。問(3)を \\(\\kappa\\) について解きます。正の値を取る条件より</p>\\[\\begin{aligned}\\kappa&=\\frac{1}{A_{\\rm s}}\\sqrt{\\frac{mgR}{v_{\\infty,\\rm s}}}\\\\&=\\frac{1}{0.040}\\sqrt{\\frac{0.010\\cdot10\\cdot0.10}{0.25}}\\\\&=\\boxed{5.0\\,\\mathrm{T/m}}.\\end{aligned}\\]<p>長方形の面積は \\(A_{\\rm r}=0.030\\,\\mathrm{m^2}\\) です。質量・抵抗・磁場は変えないので、速度の比は面積の比だけで決まります。</p>\\[\\begin{aligned}\\frac{v_{\\infty,\\rm r}}{v_{\\infty,\\rm s}}&=\\left(\\frac{A_{\\rm s}}{A_{\\rm r}}\\right)^2=\\frac{16}{9},\\\\v_{\\infty,\\rm r}&=\\frac{16}{9}\\cdot0.25\\simeq\\boxed{0.44\\,\\mathrm{m/s}}.\\end{aligned}\\]<p>電流は問(1)から \\(I=\\kappa Av/R\\)、発熱率は問(3)から \\(P=mgv_\\infty\\) です。途中で速度を丸めずに計算すると次のようになります。</p><table><thead><tr><th>形</th><th>終端時の電流</th><th>終端時の発熱率</th></tr></thead><tbody><tr><th>正方形</th><td>\\(0.50\\,\\mathrm A\\)</td><td>\\(0.025\\,\\mathrm W\\)</td></tr><tr><th>長方形</th><td>\\(0.67\\,\\mathrm A\\)</td><td>\\(0.044\\,\\mathrm W\\)</td></tr></tbody></table><p>例えば長方形では \\(I=5.0\\cdot0.030\\cdot(4/9)/0.10=2/3\\,\\mathrm A\\) なので、\\(I^2R=(4/9)\\cdot0.10\\,\\mathrm W\\) とも計算できます。長方形は面積が小さい分だけ速く落ち、終端時には正方形より大きな電流と発熱を生じます。</p>"
+    }
+  ],
+  "numericalResult": "問(5) \\(\\kappa=5.0\\,\\mathrm{T/m}\\)、長方形の終端速度 \\(0.44\\,\\mathrm{m/s}\\)、速度比 \\(16/9\\)、電流 \\(0.50,0.67\\,\\mathrm A\\)、発熱率 \\(0.025,0.044\\,\\mathrm W\\)（正方形、長方形の順）。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      4
+    ],
+    "qualitative": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "em-045",
+    "afterQuestion": 5,
+    "params": {
+      "L": 0.8,
+      "m": 0.01,
+      "R": 0.1,
+      "k": 5,
+      "g": 10,
+      "tMax": 1
+    },
+    "caption": "静止から落とした二つの枠を同時に比較。発展解説の時間変化を用いる。磁場のモデルが成り立つ範囲内の表示。",
+    "learningGoal": "周長を一定にして形を変え、面積、落下速度、電流、発熱率が連動することを確かめる。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは同じ一本の導線を曲げ直し、毎回、落下がどれだけ遅くなるかを調べました。最も遅い形は見つかりましたが、そもそも何を落とすための装置だったのかは分かりません。</p><p>現実の磁気ダンパーは、磁場と導体の相対運動がつくる誘導電流によって機械の振動を減衰させます。本問は閉じた導線の形が磁束変化率と制動力に及ぼす効果を取り出したモデルです。実際の導体では渦電流の分布や磁場の空間分布、自己誘導も設計に効くため、正方形があらゆる装置で最適という結論にはなりません。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：空間磁場と線形の磁気制動",
+    "html": "<p>なぜ鉛直磁場の変化と水平磁場の成分が関係するのでしょうか。磁場に湧き出しがないことは、電磁気学では \\(\\nabla\\cdot\\boldsymbol B=0\\) と書きます。発散は微小な直方体の各面から出る磁束の総和を体積で割った極限です。</p><p>例えば小さな箱の左右面から出る磁束の差を体積で割ると \\(\\partial B_x/\\partial x\\) となります。これは他の座標を固定して \\(x\\) だけ変えたときの変化率です。同様に上下・前後面を加えると</p>\\[\\nabla\\cdot\\boldsymbol B=\\frac{\\partial B_x}{\\partial x}+\\frac{\\partial B_y}{\\partial y}+\\frac{\\partial B_z}{\\partial z}.\\]<p>本問の磁場では \\(-\\kappa/2-\\kappa/2+\\kappa=0\\) です。下向きの磁束変化から求めた起電力と、四辺の水平磁場から求めた鉛直力が整合する背景には、この空間的な関係があります。これは局所的なモデルであり、無限に大きい磁場を仮定するものではありません。</p><p>次に落下中の速度を求めます。制動係数を \\(c=\\kappa^2A^2/R\\) とすると、通常解答の運動方程式は</p>\\[\\frac{dv}{dt}=g-\\frac{c}{m}v.\\]<p>終端速度 \\(v_\\infty=mg/c\\) からの差を \\(u=v-v_\\infty\\) と置くと、定数項が消えて</p>\\[\\frac{du}{dt}=-\\frac{c}{m}u.\\]<p>指数関数 \\(u=C\\exp(-ct/m)\\) を微分すればこの式を満たすと確認できます。静止から放した初期条件 \\(v(0)=0\\) では \\(C=-v_\\infty\\) です。時間定数 \\(\\tau=m/c\\) とすると</p>\\[\\boxed{v(t)=v_\\infty(1-e^{-t/\\tau})}.\\]<p>下向き変位 \\(h(0)=0\\) は速度の積分であるため</p>\\[\\begin{aligned}h(t)&=\\int_0^t v(s)\\,ds\\\\&=v_\\infty[t-\\tau(1-e^{-t/\\tau})].\\end{aligned}\\]<p>正方形では \\(\\tau=0.025\\,\\mathrm s\\)、長方形では \\(\\tau\\simeq0.044\\,\\mathrm s\\) です。形を細くすると終端速度と時間定数の両方が大きくなります。短時間の極限では \\(v(t)\\simeq gt\\) となり、初めは電流がゼロで重力だけが働くという事実に一致します。アニメーションはこの式を有限の時間範囲で使用しています。</p>"
+  },
+  "sources": [
+    {
+      "title": "九州大学 2018年度 一般前期物理 第II問（印刷4–7頁）",
+      "url": "https://shotosha.com/medical-school/kako/kyushu-u-kako",
+      "scope": "2026-12-31問題頁画像確認。水平落下導体枠・非一様磁場・磁束と辺の力という装置と論点。原問の設定・設問配列・図・数値の転載ではない。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 13.3 Motional Emf",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf",
+      "scope": "移動導線の起電力と磁気制動の一般法則。"
+    }
+  ],
+  "rightsReview": "確認済み原典の水平落下導体枠を保持し、異なる空間磁場、全周抵抗、固定周長の最適化・逆推定を独自に設計。原文・原図・数値・誘導・PDFは格納しない。大学利用条件・第三者権利の区別は一次監査参照。",
+  "verification": "全5小問を自己試解し、符号、四辺の力、エネルギー収支、平方完成、数値、極限、時間変化を検算。固有単体検査・ブラウザ検査を追加。実際の高校生・教員による独立試解および実物印刷は未実施。"
+}
