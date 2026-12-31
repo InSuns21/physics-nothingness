@@ -13,7 +13,7 @@ export function cylinderImageState(p,deg){
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export function cylinderImageGraphic(p,deg){
   const s=cylinderImageState(p,deg),cx=192,cy=120,scale=75,X=x=>cx+scale*x,Y=y=>cy-scale*y;
-  const x2=2.3,y2=s.py+(x2-s.px)*Math.tan(s.v);
+  const slope=Math.tan(s.v),x2=Math.min(2.3,s.px+(1.22-s.py)/slope),y2=s.py+(x2-s.px)*slope;
   const line=(a,b,c,d)=>'M'+X(a)+' '+Y(b)+'L'+X(c)+' '+Y(d);
   return '<svg viewBox="0 0 440 240" role="img" aria-label="円筒の円形断面、点光源、対称な二本の出射光、虚像の逆延長"><circle cx="'+cx+'" cy="'+cy+'" r="'+scale+'" fill="#e2f0f8" stroke="#435462" stroke-width="2"/><path d="M30 120H420" stroke="#89949e" stroke-dasharray="4 4"/><path d="M'+X(s.para)+' 35V205" stroke="#89949e" stroke-dasharray="3 4"/><g stroke="#1965a3" stroke-width="2" fill="none"><path d="'+line(p.x,0,s.px,s.py)+line(s.px,s.py,x2,y2)+line(p.x,0,s.px,-s.py)+line(s.px,-s.py,x2,-y2)+'"/></g><g stroke="#b04437" stroke-width="2" stroke-dasharray="5 4" fill="none"><path d="'+line(s.image,0,s.px,s.py)+line(s.image,0,s.px,-s.py)+'"/></g><circle cx="'+X(p.x)+'" cy="'+cy+'" r="4" fill="#1965a3"/><circle data-image-point cx="'+X(s.image)+'" cy="'+cy+'" r="4" fill="#b04437"/><g fill="#344652" font-size="13"><text x="'+X(p.x)+'" y="137" text-anchor="middle">光源</text><text x="'+X(s.image)+'" y="23" text-anchor="middle">逆延長の交点</text><text x="'+X(s.para)+'" y="222" text-anchor="middle">近軸像</text><text x="303" y="119">空気</text></g></svg>';
 }
