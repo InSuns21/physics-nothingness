@@ -1,0 +1,157 @@
+{
+  "id": "THM-020",
+  "title": "二つのピストンの片方だけを固定して気体を温めるおばさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "力のつり合い",
+    "拘束条件",
+    "保存則",
+    "断熱",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-PRESSURE-01",
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-WORK-01",
+    "THM-FIRST-01",
+    "THM-ADIABATIC-01"
+  ],
+  "prerequisites": [
+    "力のつり合いと圧力",
+    "理想気体の状態方程式",
+    "単原子分子理想気体の内部エネルギー",
+    "熱力学第一法則"
+  ],
+  "assumptions": [
+    "シリンダーの外壁とピストンは断熱材で、気体の漏れはない。ピストンは厚さ・質量・摩擦を無視できる。容器・固定具・ヒーターの熱容量は無視する。",
+    "ピストンは水平な円筒の軸に沿って動き、各操作は十分ゆっくり行い、各室内の圧力と温度は一様である。ヒーター以外からの熱の出入りはない。",
+    "単原子分子理想気体を準静的に断熱圧縮するとき、圧力 \\(p\\) と体積 \\(V\\) は \\(pV^{5/3}=\\text{一定}\\) を満たすものとする。"
+  ],
+  "problem": "<p>あるおばさんは、水平に固定した円筒を二枚のピストンで仕切り、左から A、B、C の三つの気室を作った。両ピストンの断面積は \\(S\\) で、それぞれ任意の位置で固定することができる。A と C にはヒーターが一つずつあり、B にはヒーターがない。</p><p>はじめ各室に同じ物質量 \\(n\\) の単原子分子理想気体を入れ、各室の圧力を \\(p_0\\)、温度を \\(T_0\\)、体積を \\(V_0\\) とした。円筒の全体積は \\(3V_0\\) のまま変わらない。気体定数を \\(R\\) とする。</p><p>まず両ピストンを自由にして、A、C のヒーターで左右対称に加熱する。常に A と C の状態が等しくなるよう加熱し、B の体積が \\(bV_0\\)（\\(0&lt;b&lt;1\\)）になったときに止める。このときを状態1、共通圧力を \\(p_1\\) と呼ぶ。</p><p>次に左ピストン（A と B の間）だけをその位置で固定する。A のヒーターは停止したまま、C のヒーターだけでさらに加熱し、右側二室の圧力が \\(p_2\\)（\\(p_2&gt;p_1\\)）に達したときを状態2とする。状態 \\(j\\) の各室の体積を \\(V_{\\mathrm A j},V_{\\mathrm B j},V_{\\mathrm C j}\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 192\" role=\"img\" aria-label=\"三つの気室A、B、Cを二枚の可動ピストンで区切った水平固定シリンダー。AとCのヒーター、ピストンの固定具、断熱壁。\"><rect x=\"30\" y=\"63\" width=\"360\" height=\"86\" rx=\"1\" fill=\"#edf2f6\" stroke=\"#344658\" stroke-width=\"5\"/><rect x=\"32.5\" y=\"65.5\" width=\"117.5\" height=\"81\" fill=\"#ffedd5\"/><rect x=\"150\" y=\"65.5\" width=\"120\" height=\"81\" fill=\"#dbeafe\"/><rect x=\"270\" y=\"65.5\" width=\"117.5\" height=\"81\" fill=\"#ffedd5\"/><g fill=\"#aab8c2\" stroke=\"#344658\" stroke-width=\"1.5\"><rect x=\"147\" y=\"65.5\" width=\"6\" height=\"81\"/><rect x=\"267\" y=\"65.5\" width=\"6\" height=\"81\"/></g><g stroke=\"#344658\" stroke-width=\"1.6\" fill=\"none\"><path d=\"M150 62V45m-10-8h20v8h-20zM270 62V45m-10-8h20v8h-20z\"/><path d=\"M73 54v9m274-9v9M30 157H390M30 153v8m360-8v8\"/></g><g stroke=\"#aa5128\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M54 132h10v-13h10v13h10v-13h10v13h10M296 132h10v-13h10v13h10v-13h10v13h10\"/></g><g fill=\"#263746\" font-size=\"13\" text-anchor=\"middle\"><text x=\"210\" y=\"18\">ピストン固定具（各々解除可能）</text><path d=\"M165 25L150 36M255 25L270 36\" stroke=\"#64748b\" fill=\"none\"/><text x=\"73\" y=\"50\">断熱壁</text><text x=\"347\" y=\"50\">断熱壁</text><text x=\"90\" y=\"92\">気室 A</text><text x=\"210\" y=\"92\">気室 B</text><text x=\"330\" y=\"92\">気室 C</text><text x=\"79\" y=\"113\" font-size=\"11\">ヒーター</text><text x=\"321\" y=\"113\" font-size=\"11\">ヒーター</text><text x=\"210\" y=\"180\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">3V<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">0</tspan></text></g></svg>",
+    "caption": "図1　初期状態の模式図。両ピストンは個別に固定・解除できる。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "状態1で三室の圧力が等しい理由を説明し、\\(V_{\\mathrm A1},V_{\\mathrm C1},p_1\\) を \\(V_0,p_0,b\\) で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "初期状態から状態1までに二つのヒーターから気体全体へ与えた熱量 \\(Q_1\\) と、B の気体が外からされた仕事 \\(W_{\\mathrm B1}\\) を求めよ。B の温度が上がる理由を述べよ。"
+    },
+    {
+      "id": 3,
+      "html": "状態2における A の圧力と \\(V_{\\mathrm B2},V_{\\mathrm C2}\\) を求めよ。さらに、左ピストンを固定するために固定具がピストンに及ぼす水平方向の力の大きさ \\(F\\) と向きを求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "状態1から状態2までに C に与えた熱量 \\(Q_{\\mathrm C2}\\) を求めよ。固定後の圧力 \\(p_2\\) を横軸として、\\(Q_{\\mathrm C2}\\) と \\(F\\) のグラフをそれぞれ描き、その傾きの物理的意味を述べよ。"
+    },
+    {
+      "id": 5,
+      "html": "状態1で \\(p_1=100\\,\\mathrm{kPa}\\)、\\(V_{\\mathrm B1}=0.60\\,\\mathrm L\\)、\\(V_{\\mathrm A1}=V_{\\mathrm C1}=1.20\\,\\mathrm L\\) であった。状態2で \\(p_2=200\\,\\mathrm{kPa}\\)、ピストンの断面積 \\(S=2.0\\times10^{-3}\\,\\mathrm{m^2}\\) とする。\\(V_{\\mathrm B2}, V_{\\mathrm C2}, F,Q_{\\mathrm C2}\\) と、この間に B の気体が外からされた仕事、C の気体の内部エネルギー増加を求めよ。ただし \\(2^{-3/5}\\simeq0.660\\) としてよい。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>自由なピストンが受ける軸方向の力は両側の気体の圧力による力です。準静的で摩擦がないので、面積 \\(S\\) の両面に働く力がつり合います。二枚について同じことを考えると \\(p_{\\mathrm A}=p_{\\mathrm B}=p_{\\mathrm C}=p_1\\) です。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 420 236\" role=\"img\" aria-label=\"自由なピストンの両向きの圧力による力、および固定後の左ピストンの右向き反力、右室側の大きい左向き圧力による力。\"><defs><marker id=\"thm020-force-tip\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#195f99\"/></marker><marker id=\"thm020-lock-tip\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0 0L10 5L0 10Z\" fill=\"#a64b21\"/></marker></defs><g fill=\"#263746\" font-size=\"14\" text-anchor=\"middle\"><text x=\"210\" y=\"19\">状態1：自由なピストン</text><text x=\"210\" y=\"116\">状態2：左ピストンを固定</text><text x=\"210\" y=\"230\">右向きが正。矢印はピストンに作用する力。</text></g><g fill=\"#aab8c2\" stroke=\"#344658\" stroke-width=\"1.5\"><rect x=\"205\" y=\"34\" width=\"10\" height=\"62\"/><rect x=\"205\" y=\"132\" width=\"10\" height=\"72\"/></g><g stroke=\"#195f99\" stroke-width=\"2.5\" marker-end=\"url(#thm020-force-tip)\" fill=\"none\"><path d=\"M205 52H270\"/><path d=\"M215 80H150\"/><path d=\"M205 145H270\"/><path d=\"M215 171H100\"/></g><path d=\"M210 195H260\" stroke=\"#a64b21\" stroke-width=\"2.5\" marker-end=\"url(#thm020-lock-tip)\"/><g fill=\"#263746\" font-size=\"15\" text-anchor=\"middle\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\"><text x=\"245\" y=\"44\">p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">1</tspan>S</text><text x=\"176\" y=\"73\">p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">1</tspan>S</text><text x=\"245\" y=\"139\">p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">1</tspan>S</text><text x=\"148\" y=\"163\">p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">2</tspan>S</text><text x=\"244\" y=\"188\" fill=\"#a64b21\">F</text></g><g fill=\"#263746\" font-size=\"12\"><text x=\"277\" y=\"56\">左室から</text><text x=\"92\" y=\"84\">右室から</text><text x=\"277\" y=\"149\">A 室から</text><text x=\"40\" y=\"175\">B 室から</text><text x=\"266\" y=\"199\" fill=\"#a64b21\">固定具から</text></g></svg><figcaption>図2　自由なピストンと固定後の左ピストンの自由物体図。下段は問(3)の状態。</figcaption></figure><p>体積の総和と左右対称性から、</p>\\[V_{\\mathrm A1}+bV_0+V_{\\mathrm C1}=3V_0,\\quad V_{\\mathrm A1}=V_{\\mathrm C1}\\]\\[\\boxed{V_{\\mathrm A1}=V_{\\mathrm C1}=\\frac{3-b}{2}V_0}\\]<p>B の気体は断熱圧縮されています。与えられた関係を初期状態と状態1に適用します。</p>\\[p_0V_0^{5/3}=p_1(bV_0)^{5/3}\\]\\[\\boxed{p_1=p_0b^{-5/3}}\\]<p>\\(b&lt;1\\) なので圧力は初期より大きくなります。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>単原子分子理想気体の内部エネルギーは \\(U=\\frac32 nRT=\\frac32 pV\\) です。三室全体を系とすると、ピストンを介する仕事は室の間のエネルギー移動であって、外部への仕事ではありません。剛体の外壁は移動しないため、外部への仕事は0です。</p>\\[\\begin{aligned}U_0&=\\frac32p_0(3V_0),\\\\U_1&=\\frac32p_1(V_{\\mathrm A1}+V_{\\mathrm B1}+V_{\\mathrm C1})\\\\&=\\frac92p_1V_0.\\end{aligned}\\]<p>熱力学第一法則を全体へ適用すると、</p>\\[\\boxed{Q_1=\\frac92(p_1-p_0)V_0=\\frac92p_0V_0(b^{-5/3}-1)}\\]<p>中央の B のみを系とすると受熱は0です。外からされた仕事を正に取ると \\(W_{\\mathrm B1}=\\Delta U_{\\mathrm B}\\) となるので、</p>\\[\\boxed{W_{\\mathrm B1}=\\frac32p_0V_0(b^{-2/3}-1)}\\]<p>これは正です。B に直接熱を与えていなくても、両側の気体がピストンを押し込む仕事によって B の内部エネルギーが増加し、温度が上がります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>A の体積は固定され、加熱も停止しています。熱の出入りも仕事も0なので内部エネルギー、温度、体積がいずれも変わらず、A の圧力は \\(\\boxed{p_1}\\) のままです。右ピストンは自由なので、B と C の圧力は共通の \\(p_2\\) になります。</p>\\[p_1V_{\\mathrm B1}^{5/3}=p_2V_{\\mathrm B2}^{5/3}\\]\\[\\boxed{V_{\\mathrm B2}=bV_0\\left(\\frac{p_1}{p_2}\\right)^{3/5}}\\]<p>左ピストンは動かないため、右側二室の総体積は状態1のままです。</p>\\[\\boxed{V_{\\mathrm C2}=\\frac{3+b}{2}V_0-V_{\\mathrm B2}}\\]<p>図2下段の左ピストンに働く力に注目します。右向きを正に取ると、A からの力は \\(+p_1S\\)、B からの力は \\(-p_2S\\) です。固定具から右向きの力 \\(F\\) が働き、</p>\\[p_1 S-p_2 S+F=0\\]\\[\\boxed{F=S(p_2-p_1)\\quad\\text{右向き}}\\]<p>固定具は力を加えますが、その作用点は動かないので仕事はしません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>B と C を合わせた系を考えます。左ピストンは固定され、右ピストンは B と C の内部にあるため、外部への仕事は0です。C のヒーターから受け取った熱は、この二室の内部エネルギー増加に等しくなります。</p>\\[\\begin{aligned}Q_{\\mathrm C2}&=\\frac32(p_2-p_1)(V_{\\mathrm B1}+V_{\\mathrm C1})\\\\&=\\boxed{\\frac34(3+b)V_0(p_2-p_1)}.\\end{aligned}\\]<p>したがって両グラフは \\(p_2=p_1\\) で0となり、右上がりの直線です。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 420 200\" role=\"img\" aria-label=\"固定後の共通圧力p2に対する加熱量と固定具の反力の概形。いずれもp1から増加する直線。\"><g stroke=\"#344658\" stroke-width=\"1.6\" fill=\"none\"><path d=\"M48 30V158H198M238 30V158H388\"/><path d=\"M44 35l4-7 4 7m140 119 7 4-7 4M234 35l4-7 4 7m140 119 7 4-7 4\"/></g><g stroke=\"#195f99\" stroke-width=\"2.6\" fill=\"none\"><path d=\"M48 158L177 55M238 158L367 55\"/></g><g fill=\"#263746\" font-size=\"15\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\"><text x=\"12\" y=\"24\">Q<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">C2</tspan></text><text x=\"224\" y=\"24\">F</text><text x=\"177\" y=\"177\">p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">2</tspan></text><text x=\"367\" y=\"177\">p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">2</tspan></text><text x=\"48\" y=\"177\" text-anchor=\"middle\">p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">1</tspan></text><text x=\"238\" y=\"177\" text-anchor=\"middle\">p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">1</tspan></text><text x=\"39\" y=\"157\" font-style=\"normal\" text-anchor=\"end\">0</text><text x=\"229\" y=\"157\" font-style=\"normal\" text-anchor=\"end\">0</text></g><g fill=\"#263746\" font-size=\"13\" text-anchor=\"middle\"><text x=\"123\" y=\"193\">加熱量</text><text x=\"313\" y=\"193\">固定具の力</text></g></svg><figcaption>図3　固定後の圧力と追加熱量・固定反力の関係（概形）。</figcaption></figure><p>熱量のグラフの傾きは \\(\\frac32(V_{\\mathrm B1}+V_{\\mathrm C1})\\) であり、右側二室の総体積の \\(3/2\\) 倍です。反力のグラフの傾きは断面積 \\(S\\) です。圧力の増加に対してどれだけエネルギーが増え、どれだけ固定力が増すかを別々に表しています。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>状態1から状態2にかけて、B の体積は断熱関係から</p>\\[V_{\\mathrm B2}=0.60\\times 2^{-3/5}\\simeq0.396\\,\\mathrm L.\\]\\[V_{\\mathrm C2}=0.60+1.20-0.396=1.404\\,\\mathrm L.\\]<p>固定具が加える力は右向きに</p>\\[F=(200-100)\\times10^3\\times2.0\\times10^{-3}=\\boxed{2.0\\times10^2\\,\\mathrm N}.\\]<p>また \\(1\\,\\mathrm{kPa\\,L}=1\\,\\mathrm J\\) を用いると、</p>\\[Q_{\\mathrm C2}=\\frac32(200-100)(0.60+1.20)=\\boxed{270\\,\\mathrm J}.\\]<p>B の受けた仕事は B の内部エネルギー増加に等しく、</p>\\[\\begin{aligned}W_{\\mathrm B2}&=\\frac32(200\\times0.396-100\\times0.60)\\\\&=28.8\\,\\mathrm J.\\end{aligned}\\]<p>C の内部エネルギー増加は</p>\\[\\begin{aligned}\\Delta U_{\\mathrm C}&=\\frac32(200\\times1.404-100\\times1.20)\\\\&=241.2\\,\\mathrm J.\\end{aligned}\\]<p>途中の値を丸めずに合計すると \\(28.8+241.2=270\\,\\mathrm J\\) となり、問(4)の全体の熱量と一致します。与えられた値の精度に合わせ、体積は約 \\(0.40\\,\\mathrm L,1.4\\,\\mathrm L\\)、仕事は約 \\(29\\,\\mathrm J\\)、C の内部エネルギー増加は約 \\(2.4\\times10^2\\,\\mathrm J\\) です。</p>"
+    }
+  ],
+  "numericalResult": "\\(V_{\\mathrm B2}\\simeq0.40\\,\\mathrm L,\\ V_{\\mathrm C2}\\simeq1.4\\,\\mathrm L,\\ F=2.0\\times10^2\\,\\mathrm N,\\ Q_{\\mathrm C2}=2.7\\times10^2\\,\\mathrm J\\)。Bへの仕事約 \\(29\\,\\mathrm J\\)、Cの内部エネルギー増加約 \\(2.4\\times10^2\\,\\mathrm J\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      4
+    ],
+    "qualitative": [
+      1,
+      2,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "thm-020",
+    "afterQuestion": 5,
+    "params": {
+      "V0": 0.001,
+      "b": 0.6,
+      "p1": 100000,
+      "p2": 200000,
+      "S": 0.002,
+      "duration": 10
+    },
+    "caption": "図4　初期→左右対称加熱→左ピストン固定・右室加熱。横軸の操作段階は実時間ではない。",
+    "learningGoal": "固定前後のピストン位置と各室の圧力・体積、右側二室への追加熱量を比較する。"
+  },
+  "lecture": {
+    "title": "断熱関係はどこから来るか",
+    "html": "<p>通常解答では与えられた断熱関係を使いました。ここではその式を熱力学第一法則から導きます。物質量 \\(n\\) の単原子分子理想気体について、\\(U=\\frac32nRT\\) と \\(pV=nRT\\) が成り立ちます。可逆な準静的断熱変化では、微小体積変化 \\(dV\\) に対して気体がする仕事は \\(p\\,dV\\)、受熱は0なので、</p>\\[\\frac32nR\\,dT=-p\\,dV=-\\frac{nRT}{V}dV.\\]<p>\\(nR\\) で割って変数を分けると、</p>\\[\\frac{dT}{T}=-\\frac23\\frac{dV}{V}.\\]<p>状態1から状態2へ積分すると</p>\\[\\log\\frac{T_2}{T_1}=-\\frac23\\log\\frac{V_2}{V_1},\\quad T_2V_2^{2/3}=T_1V_1^{2/3}.\\]<p>状態方程式から \\(T=pV/(nR)\\) を代入すれば、\\(pV^{5/3}=\\text{一定}\\) が得られます。一般には温度範囲で一定のモル比熱 \\(C_V\\) をもつ理想気体について指数は \\(\\gamma=1+R/C_V=C_p/C_V\\) です。</p><p>本問の B が同じ圧力比2で等温圧縮されたと仮定すれば、体積比は \\(1/2\\) です。断熱圧縮では温度も上がるので、同じ最終圧力に達するために必要な圧縮は小さく、体積比 \\(2^{-3/5}\\simeq0.660\\) になります。この比較は同じ始状態と圧力比での比較であり、ヒーターの供給熱量が同じという意味ではありません。急速・不可逆な圧縮や熱漏れがある場合に、準静的断熱の式をそのまま使うことはできません。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>密閉した気体を圧縮して力を得るガススプリングは、車のバックドアなどを支える装置に使われます。ピストンやロッドに働く力は圧力と有効面積に関係し、圧縮によって圧力が変化します。本問のように複数の気室を分けて考えることは、どの部分に仕事が伝わったかを調べるための基本です。実際のガススプリングは本問の断熱三室装置とは異なる構造で、摩擦や熱交換の影響も受けます。</p><p>おばさんは三つの部屋を作り、二枚のピストンを設け、片方をわざわざ止めてから残りを加熱しました。固定具にかかる力を測ったので、実験は終了です。何を固定したかったのかは、最後まで不明です。</p>"
+  },
+  "sources": [
+    {
+      "title": "大阪大学 2022年度 一般前期 物理 第III問 A",
+      "url": "https://buturi0117.com/oosaka-university-buturi2022-1/",
+      "scope": "2026-12-31に第三者掲載の問題画像p.8–10を照合。三室、二枚の固定可能な可動ピストン、両端加熱の一般機構を参考とした独立作問（改題相当、非公式解答）。"
+    },
+    {
+      "title": "大阪大学 入試問題等の利用条件",
+      "url": "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/dwmosh/@@download/file",
+      "scope": "2026-12-31確認。大学権利部分と第三者権利を区別し、原文・原図・解答は転載しない。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 3.3 First Law of Thermodynamics",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics",
+      "scope": "全系・部分系に適用する熱力学第一法則。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 3.6 Adiabatic Processes for an Ideal Gas",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-6-adiabatic-processes-for-an-ideal-gas",
+      "scope": "準静的断熱関係と適用条件、発展解説の検算。"
+    },
+    {
+      "title": "SUSPA Gas Springs FAQ",
+      "url": "https://www.suspa.com/global/products/gas-struts/faq/",
+      "scope": "ガススプリングの圧力と有効面積による力、実在技術との接続。"
+    }
+  ],
+  "rightsReview": "大阪大学2022年度一般前期物理III Aの機構を維持した独立作問（改題相当・非公式解答）。原典の図・文章・数値・誘導・解答を使用せず、左右対称加熱、片側固定、固定反力と追加熱量の関係を新規設計。大学利用条件を確認、第三者の編集物を転載しない。",
+  "verification": "文字式・数値の自己試解、両ピストン自由と固定後の拘束、全系と部分系の仕事、体積・エネルギー収支、圧力の極限を検算。人間による独立試解・実機試験は未実施。"
+}
