@@ -503,7 +503,8 @@
       "REV-SHM-107-FRICTION",
       "REV-EM-026-RC",
       "REV-EM-035-SHARED-BRANCH",
-      "REV-MEC-126-CAPSTAN-DERIVATION"
+      "REV-MEC-126-CAPSTAN-DERIVATION",
+      "REV-MEC-126-PROBLEM-FIGURES"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -4247,5 +4248,15 @@
       "Q-MEC-126"
     ],
     "detail": "物理チャレンジ2006第1問のp3–4を図版含め再確認。現行MEC-126は限界張力比を与式としているが、力のつり合い・静止摩擦・微小角から単一円柱の両側張力条件を導出する主問を復元する。独立した微小円弧の自由物体図と高校数学の対数微分・平均値の定理（または有限積の極限）で両方向の限界と静止可能性を導く。既存の二円柱実験・数値・グラフ・中間張力の範囲は応用として維持。原典の正多角柱の設問列・人物・数値・図を転用しない。"
+  },
+  {
+    "id": "REV-MEC-126-PROBLEM-FIGURES",
+    "kind": "revision",
+    "title": "MEC-126の問1・問2に設定図を配置",
+    "asset": "content/problems/mec/MEC-126.json, tests/browser-problems/MEC-126.mjs, docs/audits/REV-MEC-126-PROBLEM-FIGURES.md",
+    "dependencies": [
+      "REV-MEC-126-CAPSTAN-DERIVATION"
+    ],
+    "detail": "問1の単一円柱の全接触角・局所角と微小弧の幾何、問2の二円柱直列の張力・接触角をそれぞれ問題側に明示。力の分解・摩擦の向き・結論は解答側に保持。図番号・本文参照・SVG数式組版・PC/モバイル/印刷・固有ブラウザ検査を確認する。"
   }
 ]
