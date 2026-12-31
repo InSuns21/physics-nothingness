@@ -1,6 +1,10 @@
 import {expect} from '@playwright/test';
 export default async function check({page,ready}){
  const root=page.locator('[data-animation-kind="capstan-pair"]'),slider=root.locator('[data-time]'),out=root.locator('[data-state]'),a=root.locator('[data-capstan-a]'),b=root.locator('[data-capstan-b]');
+ const derivation=page.locator('#answer-1');
+ await expect(derivation.getByRole('img',{name:/微小円弧の自由物体図/})).toBeVisible();
+ await expect(derivation).toContainText('平均値の定理');
+ await expect(derivation).toContainText('静止摩擦の上限');
  for(const width of [1280,768,390]){
   await page.setViewportSize({width,height:900});await root.scrollIntoViewIfNeeded();await ready(page);
   await root.locator('[data-reset]').click();await expect(out).toContainText('限界 6.00');await expect(out).toContainText('静止限界');
