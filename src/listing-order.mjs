@@ -1,4 +1,4 @@
-import {categories,tags,difficultyLabels} from './schema.mjs';
+import {categories,tags,retiredTags,difficultyLabels} from './schema.mjs';
 
 // The visible taxonomy is independent of problem IDs, filenames and insertion order.
 // Each controlled tag has exactly one display group; unknown future tags remain visible.
@@ -10,10 +10,10 @@ const tagGroups=[
   ['光学・波動共通','屈折、レンズ、干渉、回折'],
   ['電磁気学','電場、電位、コンデンサー、直流回路、磁場、荷電粒子、電磁誘導、交流回路、加速器'],
   ['原子物理','光電効果、物質波、放射性崩壊'],
-  ['横断・数学','グラフ、場合分け、近似、微積分、全微分、数値計算、誤差']
+  ['横断・数学','グラフ、場合分け、近似、微積分、全微分、誤差']
 ].map(([label,values])=>({label,tags:values.split('、')}));
 export function groupedTags(values){
-  const remaining=new Set(values), result=[];
+  const remaining=new Set(values.filter(t=>!retiredTags.includes(t))), result=[];
   for(const group of tagGroups){
     const present=group.tags.filter(t=>remaining.delete(t));
     if(present.length)result.push({label:group.label,tags:present});

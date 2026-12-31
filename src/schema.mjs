@@ -2,7 +2,9 @@ import {animationPlugins,legacyAnimationKinds} from './animation-registry.mjs';
 import assert from 'node:assert/strict';
 export const categories={MEC:'力学',SHM:'単振動',THM:'熱力学',WAV:'波動',OPT:'光学',EM:'電磁気学',ATM:'原子物理',MIX:'横断'};
 export const formulaCategories={...categories,MATH:'数学・近似'};
-export const tags='運動方程式、力のつり合い、摩擦、拘束条件、相対運動、保存則、運動量、重心、衝突、円運動、剛体、万有引力、浮力、流体、変質量系、単振動、連成振動、共振、減衰、断熱、熱機関、気体分子運動論、定常波、ドップラー、干渉、回折、屈折、レンズ、電場、電位、コンデンサー、直流回路、交流回路、磁場、電磁誘導、荷電粒子、加速器、光電効果、物質波、放射性崩壊、微積分、近似、全微分、場合分け、グラフ、数値計算、誤差'.split('、');
+export const tags='運動方程式、力のつり合い、摩擦、拘束条件、相対運動、保存則、運動量、重心、衝突、円運動、剛体、万有引力、浮力、流体、変質量系、単振動、連成振動、共振、減衰、断熱、熱機関、気体分子運動論、定常波、ドップラー、干渉、回折、屈折、レンズ、電場、電位、コンデンサー、直流回路、交流回路、磁場、電磁誘導、荷電粒子、加速器、光電効果、物質波、放射性崩壊、微積分、近似、全微分、場合分け、グラフ、誤差'.split('、');
+// Accepted only for compatibility with already-authored problem JSON.
+export const retiredTags=['数値計算'];
 export const difficultyLabels={D1:'基礎',D2:'標準',D3:'難関',D4:'最難関'};
 export const levels={'high-school':'高校標準','guided':'入試誘導','advanced':'発展'};
 export const cardTypes={equation:'公式名・現象 → 式',condition:'式 → 条件',meaning:'式 → 意味',phenomenon:'現象 → 法則',graph:'グラフ → 法則'};
@@ -30,7 +32,7 @@ export function validate(problems,formulas){
     for(const k of ['title','problem','rightsReview','verification','numericalResult'])assert.ok(nonempty(p[k]),msg+k);
     assert.ok(isProblemTitle(p.title),msg+'title must end with an action verb + おじさん or おばさん: '+p.title);
     for(const k of ['prerequisites','assumptions'])assert.ok(Array.isArray(p[k])&&p[k].every(nonempty),msg+k);
-    assert.ok(unique(p.tags)&&p.tags.every(t=>tags.includes(t)),msg+'tags');
+    assert.ok(unique(p.tags)&&p.tags.every(t=>tags.includes(t)||retiredTags.includes(t)),msg+'tags');
     assert.ok(unique(p.formulaIds)&&p.formulaIds.every(id=>fids.has(id)),msg+'formula links');
     assert.ok(p.diagram&&(['shm-gates','immersed-cart','resistor-contacts'].includes(p.diagram.kind)||nonempty(p.diagram.svg))&&nonempty(p.diagram.caption),msg+'diagram');
     assert.ok(Array.isArray(p.questions)&&p.questions.length>0&&Array.isArray(p.solution)&&p.solution.length===p.questions.length,msg+'questions/answers');
