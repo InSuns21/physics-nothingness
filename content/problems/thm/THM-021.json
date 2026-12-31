@@ -1,0 +1,140 @@
+{
+  "id": "THM-021",
+  "title": "ピストンの上の水を別の筒に移して戻すおばさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "力のつり合い",
+    "流体",
+    "拘束条件",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 28,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-PRESSURE-01",
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-WORK-01",
+    "THM-FIRST-01"
+  ],
+  "prerequisites": [
+    "液体の静水圧と力のつり合い",
+    "理想気体の状態方程式",
+    "単原子分子理想気体の内部エネルギー",
+    "熱力学第一法則"
+  ],
+  "assumptions": [
+    "ピストンは薄く質量・摩擦を無視できる。気体は漏れない。水は密度一定で、蒸発・導管の体積を無視する。",
+    "筒は固定され、両水面は大気に接する。気体は単原子分子理想気体とし、加熱・冷却は準静的に行う。",
+    "コックを開いた後は水の運動が収まってから冷却を始める。気体と水・筒の間の熱の出入りは無視し、気体への熱の出入りは操作によるものだけとする。"
+  ],
+  "problem": "<p>あるおばさんは、図1のような鉛直な二つの筒を用意した。主筒の断面積は \\(S\\)、補助筒の断面積は \\(S'\\) である。主筒の底から高さ \\(h\\) の位置に軽いピストンがあり、その下に単原子分子理想気体、上に深さ \\(h\\) の水が入っている。主筒の底から高さ \\(2h\\) の位置にはピストンの上昇を止めるストッパーと、水を行き来させるコックがある。補助筒の底も高さ \\(2h\\) にあり、初めは空でコックは閉じている。</p><p>両筒の上端は開いており、大気圧を \\(P_0\\)、水の密度を \\(\\rho\\)、重力加速度の大きさを \\(g\\) とする。主筒は水面が最大で高さ \\(3h\\) になってもあふれない。ピストンがストッパーに達しても水の通路はふさがれない。気体はゆっくり加熱・冷却できる。以下、気体が外部にした仕事、気体が吸収した熱を正とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 480 310\" role=\"img\" aria-label=\"主筒の底から高さhのピストン、その上の深さhの水、ピストンの上限2hと同じ高さに底を持つ補助筒、閉じたコック。\"><g fill=\"none\" stroke=\"#344658\" stroke-width=\"2.4\"><path d=\"M70 36V265H174V36M272 36V145H438V36\"/><path d=\"M174 145H272\" stroke-width=\"5\"/><path d=\"M65 145H82M162 145H179\" stroke-width=\"5\"/></g><rect x=\"72\" y=\"207\" width=\"100\" height=\"56\" fill=\"#ffedd5\"/><rect x=\"72\" y=\"145\" width=\"100\" height=\"60\" fill=\"#dbeafe\"/><path d=\"M72 145H172\" stroke=\"#2563a0\" stroke-width=\"2\"/><rect x=\"71\" y=\"205\" width=\"102\" height=\"6\" fill=\"#9daebc\" stroke=\"#344658\"/><circle cx=\"223\" cy=\"145\" r=\"9\" fill=\"white\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M217 139L229 151M229 139L217 151\" stroke=\"#a64b21\" stroke-width=\"2\"/><g stroke=\"#8795a0\" fill=\"none\"><path d=\"M65 145H37M65 205H37M65 265H37\" stroke-dasharray=\"4 3\"/><path d=\"M43 145V265M38 145H48M38 205H48M38 265H48\"/></g><g font-size=\"14\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\" stroke-linejoin=\"round\"><text x=\"122\" y=\"26\" text-anchor=\"middle\">主筒</text><text x=\"355\" y=\"26\" text-anchor=\"middle\">補助筒</text><text x=\"120\" y=\"176\" text-anchor=\"middle\">水</text><text x=\"122\" y=\"243\" text-anchor=\"middle\">気体</text><text x=\"224\" y=\"124\" text-anchor=\"middle\">コック（閉）</text><text x=\"184\" y=\"163\">ストッパー</text><text x=\"183\" y=\"209\">ピストン</text><text x=\"34\" y=\"179\" text-anchor=\"end\" font-family=\"Times New Roman,serif\" font-style=\"italic\">h</text><text x=\"34\" y=\"239\" text-anchor=\"end\" font-family=\"Times New Roman,serif\" font-style=\"italic\">h</text><text x=\"122\" y=\"290\" text-anchor=\"middle\">断面積 <tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">S</tspan></text><text x=\"355\" y=\"171\" text-anchor=\"middle\">断面積 <tspan font-family=\"Times New Roman,serif\" font-style=\"italic\">S′</tspan></text><text x=\"355\" y=\"64\" text-anchor=\"middle\">大気</text><text x=\"122\" y=\"64\" text-anchor=\"middle\">大気</text></g></svg>",
+    "caption": "図1　初期状態。補助筒の底、コック、ストッパーは同じ高さ。筒の幅は模式的に示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>初期状態を A、コックを閉じたままゆっくり加熱し、ピストンがストッパーに達した瞬間を B とする。A、B における気体の圧力と体積を求め、A から B までの気体の仕事 \\(W_{AB}\\) と吸収熱 \\(Q_{AB}\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>B で熱の出入りを止め、コックを開く。水の運動が収まるまでピストンはストッパーに押しつけられている。主筒と補助筒の水面の高さがそろったときの水深 \\(y_0\\) を求めよ。次にコックを開いたまま気体を冷却し、ピストンがストッパーから離れ始める状態を C とする。C の圧力、B から C までの気体の仕事と吸収熱 \\(Q_{BC}\\) を求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>C からさらにゆっくり冷却する。ストッパーからのピストンの下降距離を \\(x\\)（\\(0\\le x\\le h\\)）、補助筒の水深を \\(y\\) とする。水量保存と力のつり合いから \\(y\\)、気体の圧力 \\(p\\) と体積 \\(V\\) を \\(x\\) の式で表せ。ピストンが初期位置に戻るまでの気体の仕事 \\(W_{CA}\\) を求め、\\(p\\)-\\(V\\) グラフを描け。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>水がすべて主筒に戻った時点でコックを閉じる。1サイクルで気体が外部にした正味仕事 \\(W\\) と吸収した正味熱 \\(Q\\) を求めよ。\\(S'\\) を非常に小さくした場合と非常に大きくした場合の \\(W\\) の極限を比較し、その理由を説明せよ。さらに、測定した \\(W\\) から \\(S'/S\\) を求める式を導け。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(S=0.010\\,\\mathrm{m^2}\\)、\\(S'=0.030\\,\\mathrm{m^2}\\)、\\(h=0.50\\,\\mathrm m\\)、\\(P_0=1.0\\times10^5\\,\\mathrm{Pa}\\)、\\(\\rho=1.0\\times10^3\\,\\mathrm{kg/m^3}\\)、\\(g=10\\,\\mathrm{m/s^2}\\) とする。\\(p_A,p_C,W_{AB},W_{CA},Q_{AB},Q_{BC},Q_{CA},W,Q\\) を計算せよ。また、同じ \\(S,h,P_0,\\rho,g\\) のもとで、正味仕事が \\(6.25\\,\\mathrm J\\) となる別の補助筒の断面積を求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>水深が \\(d\\) なら、水のピストン上面における圧力は \\(P_0+\\rho gd\\) である。ピストンは軽く、静止または準静的に移動しているから、下面の気体の力と上面の水圧による力がつり合う。</p><svg viewBox=\"0 0 440 230\" role=\"img\" aria-label=\"自由ピストンに作用する力は下から気体の圧力による上向きの力pS、上から水の圧力による下向きの力。停止中はストッパーの下向き反力Nが加わる。\"><g stroke=\"#344658\" stroke-width=\"2\" fill=\"#9daebc\"><rect x=\"55\" y=\"105\" width=\"110\" height=\"8\"/><rect x=\"275\" y=\"105\" width=\"110\" height=\"8\"/></g><g stroke=\"#2563a0\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M110 176V115l-5 10m5-10 5 10M330 176V115l-5 10m5-10 5 10\"/></g><g stroke=\"#a64b21\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M88 47V103l-5-10m5 10 5-10M308 47V103l-5-10m5 10 5-10M362 65V103l-5-10m5 10 5-10\"/></g><g font-size=\"14\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"110\" y=\"25\" text-anchor=\"middle\">自由</text><text x=\"330\" y=\"25\" text-anchor=\"middle\">停止中</text><text x=\"88\" y=\"40\" text-anchor=\"middle\">水圧による力</text><text x=\"308\" y=\"40\" text-anchor=\"middle\">水圧による力</text><text x=\"375\" y=\"63\">N</text><text x=\"110\" y=\"192\" text-anchor=\"middle\">気体の力</text><text x=\"330\" y=\"192\" text-anchor=\"middle\">気体の力</text><text x=\"220\" y=\"218\" text-anchor=\"middle\">ピストンの重力・摩擦は無視</text></g></svg><p>図2　自由ピストンとストッパーに接しているピストンの力。下向き反力 \\(N\\) は接触中だけ働く。</p>\\[pS=(P_0+\\rho gd)S.\\]<p>コックが閉じている間は水深 \\(h\\) が一定なので、定圧膨張である。初めの気体の高さは \\(h\\)、ストッパーまで上昇すると \\(2h\\) だから、</p>\\[p_A=p_B=P_0+\\rho gh,\\quad V_A=Sh,\\quad V_B=2Sh.\\]\\[W_{AB}=p_A(V_B-V_A)=p_ASh.\\]<p>単原子分子理想気体の内部エネルギーは \\(U=3pV/2\\)。気体のした仕事を正とする第一法則 \\(Q=\\Delta U+W\\) より、</p>\\[Q_{AB}=\\frac32 p_ASh+p_ASh=\\frac52p_ASh.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>ストッパーの高さを基準にすると、B では主筒の水の底と補助筒の底がともに同じ高さにある。開弁後は水量が保存され、両水面が同じ高さとなる。</p>\\[Sh=(S+S')y_0,\\quad \\boxed{y_0=\\frac{Sh}{S+S'}}.\\]<p>開弁時は気体への熱の出入りも体積変化もないため、気体の内部エネルギーと圧力は変わらない。水深が減った分、ストッパーの下向き反力が生じる。冷却によって \\(p\\) が下がり、反力がゼロとなるとピストンが離れ始める。</p>\\[p_C=P_0+\\rho gy_0=P_0+\\frac{\\rho ghS}{S+S'},\\quad V_C=2Sh.\\]<p>B から C は定積変化である。</p>\\[W_{BC}=0,\\quad Q_{BC}=\\frac32(p_C-p_A)2Sh=3Sh(p_C-p_A)<0.\\]<p>水が流れる過程の散逸を気体の受熱と取り違えない。ここでは気体と水の熱のやり取りを無視している。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>ピストンの上面は補助筒底より \\(x\\) だけ低い。共通の水面までの主筒水深は \\(x+y\\) なので、水量保存式は</p>\\[S(x+y)+S'y=Sh.\\]\\[\\boxed{y=\\frac{S(h-x)}{S+S'}},\\qquad x+y=\\frac{Sh+S'x}{S+S'}.\\]<p>自由ピストンの力のつり合いと幾何から</p>\\[p=P_0+\\rho g\\frac{Sh+S'x}{S+S'}=p_C+(p_A-p_C)\\frac{x}{h},\\]\\[V=S(2h-x).\\]<p>よって \\(x\\) が 0 から \\(h\\) に増すと、圧力は \\(p_C\\) から \\(p_A\\) に直線的に増え、体積は \\(2Sh\\) から \\(Sh\\) に減る。グラフ上の台形の面積に負の符号を付ける。</p>\\[\\boxed{W_{CA}=-\\frac{p_C+p_A}{2}Sh}.\\]<svg viewBox=\"0 0 420 245\" role=\"img\" aria-label=\"p-Vグラフ。AからBへ定圧膨張、BからCへ定積冷却、CからAへ直線で圧縮。三角形の面積が正味仕事。\"><path d=\"M65 20V205H398\" fill=\"none\" stroke=\"#344658\" stroke-width=\"1.8\"/><path d=\"M65 205V214M330 205V214M60 65H65M60 160H65\" stroke=\"#344658\"/><path d=\"M130 65H330V160Z\" fill=\"#dbeafe\" stroke=\"#2563a0\" stroke-width=\"2.6\"/><path d=\"M225 65h18l-7-4m7 4-7 4M330 112v18l-4-7m4 7 4-7M245 120l-15-7 9 0m-9 0 5 7\" stroke=\"#2563a0\" fill=\"none\" stroke-width=\"2\"/><g stroke=\"#8795a0\" stroke-dasharray=\"4 3\" fill=\"none\"><path d=\"M65 65H130M65 160H330M130 65V205M330 160V205\"/></g><g fill=\"#263746\" font-size=\"14\" font-family=\"Times New Roman,serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"53\" y=\"22\">p</text><text x=\"399\" y=\"224\">V</text><text x=\"58\" y=\"70\" text-anchor=\"end\">p<tspan baseline-shift=\"sub\" font-size=\"10\">A</tspan></text><text x=\"58\" y=\"165\" text-anchor=\"end\">p<tspan baseline-shift=\"sub\" font-size=\"10\">C</tspan></text><text x=\"130\" y=\"225\" text-anchor=\"middle\">Sh</text><text x=\"330\" y=\"225\" text-anchor=\"middle\">2Sh</text><text x=\"120\" y=\"55\">A</text><text x=\"339\" y=\"60\">B</text><text x=\"339\" y=\"166\">C</text></g><text x=\"243\" y=\"94\" font-size=\"13\" fill=\"#263746\">正味仕事</text><path d=\"M60 185l10 4-10 4 10 4\" fill=\"none\" stroke=\"#344658\"/></svg><p>図3　気体の状態変化。縦軸の下部は省略。矢印の向きは A→B→C→A。C→A の終点で \\(y=0\\)、主筒水深は \\(h\\) に復帰する。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>三角形の面積、または各過程の仕事の和を取れば、</p>\\[W=p_ASh-\\frac{p_A+p_C}{2}Sh=\\frac{(p_A-p_C)Sh}{2}.\\]\\[\\boxed{W=\\frac{\\rho gSh^2}{2}\\frac{S'}{S+S'}}.\\]<p>1サイクル後の気体は初めの状態に戻るので \\(\\Delta U=0\\)。第一法則から \\(\\boxed{Q=W}\\)。</p><p>\\(S'\\to0\\) なら水を逃がせず、下降時の圧力は加熱時と同じなので \\(W\\to0\\)。\\(S'\\to\\infty\\) なら停止直後の水深はほぼゼロとなり、膨張時と圧縮時の圧力差が最大になるため \\(W\\to W_{\\max}=\\rho gSh^2/2\\)。有限の正の断面積では \\(0<W<W_{\\max}\\)。</p><p>\\(r=S'/S\\) とすると \\(W/W_{\\max}=r/(1+r)\\) であるから、</p>\\[\\boxed{r=\\frac{W}{W_{\\max}-W}}.\\]<p>分母がゼロになる測定値は有限の補助筒では得られない。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(Sh=0.0050\\,\\mathrm{m^3}\\) より</p>\\[p_A=105000\\,\\mathrm{Pa}=105\\,\\mathrm{kPa},\\quad p_C=101250\\,\\mathrm{Pa}=101.25\\,\\mathrm{kPa}.\\]\\[W_{AB}=525\\,\\mathrm J,\\quad W_{CA}=-515.625\\,\\mathrm J.\\]\\[Q_{AB}=1312.5\\,\\mathrm J,\\quad Q_{BC}=-56.25\\,\\mathrm J.\\]<p>C から A の内部エネルギー変化は</p>\\[\\Delta U_{CA}=\\frac32(p_ASh-p_C\\,2Sh)=-731.25\\,\\mathrm J.\\]\\[Q_{CA}=-731.25-515.625=-1246.875\\,\\mathrm J.\\]<p>途中では丸めず、最後に和を取ると、</p>\\[W=525-515.625=9.375\\,\\mathrm J,\\]\\[Q=1312.5-56.25-1246.875=9.375\\,\\mathrm J.\\]<p>したがって正味仕事・正味熱はともに約 \\(9.4\\,\\mathrm J\\)。次に \\(W_{\\max}=12.5\\,\\mathrm J\\) なので、\\(W=6.25\\,\\mathrm J\\) なら \\(r=6.25/(12.5-6.25)=1\\)。求める補助筒の断面積は \\(\\boxed{S'=0.010\\,\\mathrm{m^2}}\\) である。</p>"
+    }
+  ],
+  "numericalResult": "p_A=105 kPa、p_C=101.25 kPa、正味仕事・正味熱9.375 J（約9.4 J）、別の補助筒の断面積0.010 m²。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "thm-021",
+    "afterQuestion": 5,
+    "params": {
+      "S": 0.01,
+      "SAux": 0.03,
+      "h": 0.5,
+      "P0": 100000,
+      "rho": 1000,
+      "g": 10,
+      "duration": 12
+    },
+    "caption": "図4　操作段階の模式図と圧力・体積グラフ。再生時間は実時間ではない。開弁中の水流の過渡現象は模式表示。",
+    "learningGoal": "水の移動による荷重の変化、ピストンの停止と復帰、正味仕事と熱の関係を対応させる。"
+  },
+  "lecture": {
+    "title": "水の位置エネルギーと開弁時の散逸",
+    "html": "<p>コック開放前後でピストンは動かず、気体の仕事はゼロである。一方、水の重心は下がる。ストッパーの高さを位置エネルギーの基準に取り、開弁前の水の位置エネルギーは \\(E_i=\\rho gSh^2/2\\)。開弁後は両筒の底が同じ高さなので \\(E_f=\\rho g(S+S')y_0^2/2\\)。</p>\\[E_i-E_f=\\frac{\\rho gSh^2}{2}\\frac{S'}{S+S'}=W.\\]<p>開弁時の水の位置エネルギーの減少量は、理想化した気体サイクルの正味仕事と一致する。現実には水流の粘性や乱れで散逸する。水と気体の熱交換を無視する設定なので、その散逸熱を気体の熱量に加えない。仕事は気体の境界を横切るエネルギーであり、装置が外部から取り出せる有用な仕事とは別である。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>このおばさんは、水を別の筒へ逃がして戻すだけで、気体が押すときと押し返されるときの負荷を変えたかったのである。圧力・体積グラフは熱機関の仕事を評価する基本的な道具だが、この装置には仕事を取り出す機構がない。水が落ち着くときの散逸まで考えると、図の面積がそのまま有用な出力になるわけではない。</p>"
+  },
+  "sources": [
+    {
+      "title": "東北大学2020年度 一般選抜前期 物理 第III問（改題相当）",
+      "url": "https://shotosha.com/medical-school/kako/tohoku-kako",
+      "scope": "2026-12-31、掲載原典の本文・図を照合。水載せピストン・ストッパー・コック・補助筒の主要機構を維持し、独自の寸法・数値・問い・図に再設計した。解答は東北大学公表のものではない。"
+    },
+    {
+      "title": "東北大学 入試問題の二次利用について",
+      "url": "https://admissions.tohoku.ac.jp/ja/adcms/wp-content/uploads/2025/10/secondaryuse.pdf",
+      "scope": "2026-12-31確認。2025年7月1日以降の条件付き事前承認不要、公開後1か月以内の報告、出典・改変・非公式解答の表示、第三者権利の処理。"
+    }
+  ],
+  "rightsReview": "原典の主要装置を維持した独立作問。原典の文章、図、数値、設問配列を転載しない。大学公式の二次利用条件を確認し、改題・年度・方式・非公式解答の表示を行った。公開後の利用報告は未送信（期限内に行う必要あり）。第三者配布版の表現・図は掲載しない。",
+  "verification": "高校物理の水量保存、静水圧、力のつり合い、定圧・定積過程、台形面積、第一法則による独立試解。各相の水量・状態量、圧力の連続性、正味仕事と熱、水の位置エネルギーによる検算、極限・逆算を固有テストで検証。独立人間試解・実機検証は未実施。"
+}
