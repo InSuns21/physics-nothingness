@@ -1,0 +1,158 @@
+{
+  "id": "MEC-127",
+  "title": "小物体が山を越えるたびに台車の加速度を変えるおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "運動方程式",
+    "摩擦",
+    "拘束条件",
+    "相対運動",
+    "円運動",
+    "保存則",
+    "場合分け"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-FRICTION-01",
+    "MEC-ACCEL-01",
+    "MEC-INERTIAL-01",
+    "MEC-CIRCULAR-01",
+    "MEC-ENERGY-01",
+    "MEC-WORK-01",
+    "MEC-POTENTIAL-01"
+  ],
+  "prerequisites": [
+    "摩擦力と運動方程式",
+    "仕事と運動エネルギー",
+    "円運動の半径方向の加速度",
+    "三角関数の合成"
+  ],
+  "assumptions": [
+    "台車は水平に並進し、指定した加速度を保つ。小物体は質点とみなす。",
+    "斜面は粗く円弧は滑らかで、接合部では接線方向が連続する。空気抵抗を無視する。",
+    "加速度の切替は瞬時だが台車と小物体の速度は連続する。接触が失われた試行は成功としない。"
+  ],
+  "problem": "<p>あるおじさんは、水平に移動する台車に、右上がりの粗い斜面と半径 \\(r\\) の滑らかな円弧状の山を固定した。円弧の中心Oは荷台の床面上にあり、斜面は荷台の床面から始まり、終点Qで円弧と接線が一致する。斜面の水平からの角を \\(\\theta\\)（\\(0\\lt\\theta\\lt\\pi/2\\)）、最高点をRとする。質量 \\(m\\) の小物体をQから斜面に沿って距離 \\(s\\) だけ下った点Pに置く。斜面の静止摩擦係数を \\(\\mu_s\\)、動摩擦係数を \\(\\mu_k\\)（\\(0\\leq\\mu_k\\lt\\mu_s\\)）とする。重力加速度の大きさを \\(g\\) とする。</p><p>おじさんは台車を左向きに大きさ \\(a\\) の加速度で動かし、Pで台車に対して静止していた小物体から手を離す。小物体がQに達した瞬間に台車の加速度をゼロにし、Rを通過した瞬間に今度は右向きに大きさ \\(b\\) の加速度を与える。すべての速さ・変位は特に断らない限り台車から見た値とする。円弧上の位置は鉛直上向きの半径から時計回りの角 \\(\\phi\\) で表し、Qでは \\(\\phi=-\\theta\\)、Rでは \\(\\phi=0\\) である。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 225\" role=\"img\" aria-label=\"台車上の粗い斜面から円弧外面へ接線で接続。PからQへ上り、頂点Rを経て右側Tへ進む。\"><rect x=\"32\" y=\"150\" width=\"355\" height=\"34\" rx=\"3\" fill=\"#e4edf3\" stroke=\"#344454\" stroke-width=\"2\"/><circle cx=\"87\" cy=\"197\" r=\"13\" fill=\"#fff\" stroke=\"#344454\" stroke-width=\"2\"/><circle cx=\"332\" cy=\"197\" r=\"13\" fill=\"#fff\" stroke=\"#344454\" stroke-width=\"2\"/><path d=\"M15 210H405\" stroke=\"#344454\" stroke-width=\"2\"/><path d=\"M85.33 150L192 70A100 100 0 0 1 352 150Z\" fill=\"#dce7ee\" stroke=\"#344454\" stroke-width=\"2\"/><path d=\"M85.33 150L192 70\" stroke=\"#a64b21\" stroke-width=\"4\" stroke-dasharray=\"3 3\"/><path d=\"M252 150L192 70M252 150V50M252 150L312 70\" stroke=\"#64748b\" stroke-dasharray=\"4 3\" fill=\"none\"/><path d=\"M252 118A32 32 0 0 1 271.2 124.4M110.33 150A25 25 0 0 0 105.33 135\" stroke=\"#64748b\" fill=\"none\"/><path d=\"M137 98L185 62\" stroke=\"#195f99\" stroke-width=\"1.4\"/><path d=\"M133 94l8 8M181 58l8 8\" stroke=\"#195f99\" stroke-width=\"1.4\"/><circle cx=\"144\" cy=\"106\" r=\"4\" fill=\"#195f99\"/><circle cx=\"192\" cy=\"70\" r=\"2.6\" fill=\"#263746\"/><circle cx=\"252\" cy=\"50\" r=\"2.6\" fill=\"#263746\"/><circle cx=\"312\" cy=\"70\" r=\"2.6\" fill=\"#263746\"/><circle cx=\"252\" cy=\"150\" r=\"2.6\" fill=\"#263746\"/><g font-size=\"13\" fill=\"#263746\"><text x=\"130\" y=\"126\">P</text><text x=\"178\" y=\"52\">Q</text><text x=\"245\" y=\"40\">R</text><text x=\"319\" y=\"65\">T</text><text x=\"245\" y=\"166\">O</text><text x=\"178\" y=\"176\">台車</text><text x=\"156\" y=\"75\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">s</text><text x=\"220\" y=\"119\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">r</text><text x=\"115\" y=\"144\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">θ</text><text x=\"263\" y=\"113\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">φ</text><text x=\"130\" y=\"95\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">m</text></g><path d=\"M79 29L27 29M34.02 25.16L27 29L34.02 32.84\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"90\" y=\"33\" font-size=\"12\">初めの台車の加速度</text></svg>",
+    "caption": "図1　粗い斜面（茶色の破線）と滑らかな円弧。Tは最高点通過後の観測位置。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>小物体が手を離した直後に斜面を上り始める条件を \\(a,g,\\theta,\\mu_s\\) で表せ。その条件を満たす \\(a\\) が存在するための \\(\\theta\\) の範囲も求めよ。上り始めた後の斜面に沿う加速度 \\(A\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>おじさんは最高点Rを指定の速さ \\(u\\)（\\(u\\gt0\\)）で通過させたい。Qまでの距離 \\(s\\) を \\(a,g,\\theta,\\mu_k,r,u\\) で表せ。さらに、QからRまで円弧から離れないための \\(u^2\\) の上限を求めよ。出発点が斜面上にあるための \\(s\\) の条件も記せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>Rから先では、Rでの速さ \\(u\\) が再び得られる円弧上の位置Tを、\\(0\\lt\\phi_T\\lt\\pi/2\\) に指定する。必要な右向き加速度 \\(b\\) を \\(g,\\phi_T\\) で表せ。途中で小物体が止まらずにTへ達するための \\(u^2\\) の条件も求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問3の加速度を用いるとき、RからTまでの垂直抗力 \\(N\\) を \\(m,r,u,g,b,\\phi\\) で表せ。この区間で抗力が最小となる位置を求め、問2の条件を満たしていればRからTまで離れないことを示せ。Qで加速度を切り替えるとき、速さは連続でも垂直抗力が変わる理由を説明せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>おじさんは \\(g=10\\,\\mathrm{m/s^2}\\)、\\(r=1.2\\,\\mathrm m\\)、\\(\\sin\\theta=3/5\\)、\\(\\cos\\theta=4/5\\)、\\(\\mu_s=1/4\\)、\\(\\mu_k=1/5\\)、\\(a=2g\\)、\\(u^2=gr/4\\) とし、観測位置を \\(\\sin\\phi_T=3/5\\)、\\(\\cos\\phi_T=4/5\\) に定めた。必要な \\(s,b\\)、Q通過直後の \\(N/(mg)\\)、RからTまでの最小の速さを求め、指定の運動が可能か判定せよ。数値は有効数字2桁、\\(\\sqrt{10}\\simeq3.162\\) を用いてよい。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<figure><svg viewBox=\"0 0 350 200\" role=\"img\" aria-label=\"斜面を上る小物体の自由物体図。重力は下、慣性力は右、抗力は左上、摩擦は左下。\"><path d=\"M35 163L275 43\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"155\" cy=\"103\" r=\"4\" fill=\"#263746\"/><path d=\"M155 103L155 172M151.16 164.98L155 172L158.84 164.98\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M155 103L245 103M237.98 106.84L245 103L237.98 99.16\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M155 103L115 23M121.57 27.56L115 23L114.71 30.99\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M155 103L95 133M99.56 126.43L95 133L102.99 133.29\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M190 80L230 60M225.44 66.57L230 60L222.01 59.71\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 3\"/><g font-size=\"14\" fill=\"#263746\"><text x=\"166\" y=\"171\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">mg</text><text x=\"251\" y=\"107\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">ma</text><text x=\"103\" y=\"20\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">N</text><text x=\"62\" y=\"143\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">f</text><text x=\"233\" y=\"56\">正方向</text><text x=\"200\" y=\"122\">慣性力</text></g></svg><figcaption>斜面を上るときの力。青い破線は斜面上向きの正方向。</figcaption></figure><p>台車に対しては重力と右向きの慣性力 \\(ma\\) が働きます。斜面から外向きを正とする法線方向の加速度はゼロなので</p>\\[N=m(g\\cos\\theta+a\\sin\\theta).\\]<p>静止状態で上向きに滑り出すには、重力と慣性力の接線方向の合力が最大静止摩擦力より大きくなる必要があります。</p>\\[ma\\cos\\theta-mg\\sin\\theta\\gt\\mu_s m(g\\cos\\theta+a\\sin\\theta).\\]\\[a(\\cos\\theta-\\mu_s\\sin\\theta)\\gt g(\\sin\\theta+\\mu_s\\cos\\theta).\\]<p>右辺は正なので、まず \\(\\cos\\theta-\\mu_s\\sin\\theta\\gt0\\)、すなわち</p>\\[\\boxed{\\tan\\theta\\lt1/\\mu_s}.\\]<p>この範囲で必要な加速度は</p>\\[\\boxed{a\\gt g\\frac{\\sin\\theta+\\mu_s\\cos\\theta}{\\cos\\theta-\\mu_s\\sin\\theta}}.\\]<p>上り始めれば摩擦は下向きの動摩擦になります。接線方向の運動方程式より</p>\\[\\boxed{A=a\\cos\\theta-g\\sin\\theta-\\mu_k(g\\cos\\theta+a\\sin\\theta)}.\\]<p>静止摩擦の限界を超え、\\(\\mu_k\\lt\\mu_s\\) なので \\(A\\gt0\\) です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>斜面上で初速はゼロ、加速度は一定です。Qでの速さを \\(v_Q\\) とおくと \\(v_Q^2=2As\\) です。QからRまでは台車が等速で動き、円弧の抗力は相対変位に垂直なので仕事をしません。Qの高さは \\(r\\cos\\theta\\)、Rの高さは \\(r\\) です。</p>\\[\\tfrac12mv_Q^2+mgr\\cos\\theta=\\tfrac12mu^2+mgr.\\]\\[\\boxed{s=\\frac{u^2+2gr(1-\\cos\\theta)}{2A}}.\\]<p>床からQまでの高さは \\(r\\cos\\theta\\) なので、斜面上にPを置くには \\(0\\lt s\\leq r\\cot\\theta\\) が必要です。</p><figure><svg viewBox=\"0 0 350 205\" role=\"img\" aria-label=\"円弧左側で重力は鉛直下向き、抗力は半径外向き。等速区間で慣性力なし。\"><path d=\"M65 174A100 100 0 0 1 265 174\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M165 174V74M165 174L105 94\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/><circle cx=\"105\" cy=\"94\" r=\"4\" fill=\"#263746\"/><path d=\"M105 94V164m-5 -8l5 8 5 -8M105 94L63 38m1 9l-1 -9 9 4\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M105 94L135 134m-8 -4l8 4 -1 -9\" stroke=\"#195f99\" stroke-dasharray=\"4 3\" stroke-width=\"2\" fill=\"none\"/><g font-size=\"14\" fill=\"#263746\"><text x=\"113\" y=\"163\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">mg</text><text x=\"44\" y=\"34\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">N</text><text x=\"143\" y=\"148\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">θ</text><text x=\"157\" y=\"194\">O</text><text x=\"195\" y=\"126\">中心向きが正</text></g></svg><figcaption>等速区間の円弧左側（Qでの力を例示）。青い破線は中心向きの正方向。</figcaption></figure><p>円弧の角 \\(-\\theta\\leq\\phi\\leq0\\) における速さは</p>\\[v^2=u^2+2gr(1-\\cos\\phi).\\]<p>中心向きを正に取ると重力の成分は \\(mg\\cos\\phi\\)、垂直抗力は外向きです。</p>\\[mg\\cos\\phi-N=mv^2/r.\\]\\[N=m\\{3g\\cos\\phi-2g-u^2/r\\}.\\]<p>この区間で \\(\\cos\\phi\\) は増加するため、抗力が最小なのはQです。抗力は負になれないので</p>\\[\\boxed{0\\lt u^2\\leq gr(3\\cos\\theta-2)}.\\]<p>したがって \\(\\cos\\theta\\gt2/3\\) でなければ、正の速さでRを通過する指定を実現できません。等号の場合はQで抗力がゼロになり、Qの直後には正に戻ります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>右向き加速では左向きの慣性力 \\(mb\\) が加わります。Rから角 \\(\\phi\\) までの水平変位は \\(r\\sin\\phi\\)、高さの減少は \\(r(1-\\cos\\phi)\\) です。重力の仕事は正、慣性力の仕事は負となります。</p>\\[v^2=u^2+2r\\{g(1-\\cos\\phi)-b\\sin\\phi\\}.\\]<p>Tで \\(v=u\\) とすると</p>\\[\\boxed{b=g\\frac{1-\\cos\\phi_T}{\\sin\\phi_T}=g\\tan(\\phi_T/2)}.\\]<p>ただし、速さの式が途中でゼロになればTには到達しません。 \\(G=\\sqrt{g^2+b^2}\\)、\\(\\tan\\delta=b/g\\)（\\(0\\lt\\delta\\lt\\pi/4\\)）とおくと</p>\\[g\\cos\\phi+b\\sin\\phi=G\\cos(\\phi-\\delta),\\qquad \\phi_T=2\\delta.\\]<p>よって速さの二乗は \\(\\phi=\\delta\\) で最小となり、値は \\(u^2-2r(G-g)\\) です。停止せず通過する条件は</p>\\[\\boxed{u^2\\gt2r(\\sqrt{g^2+b^2}-g)}.\\]<p>等号では有効重力の方向と中心向きが一致する位置で速度がゼロとなる限界です。正の速さで通り抜ける条件ではありません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<figure><svg viewBox=\"0 0 350 205\" role=\"img\" aria-label=\"円弧右側の小物体に重力、左向き慣性力、半径外向き抗力が働く。中心向きを破線で示す。\"><path d=\"M45 173A100 100 0 0 1 245 173\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M145 173V73M145 173L205 93\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/><circle cx=\"205\" cy=\"93\" r=\"4\" fill=\"#263746\"/><path d=\"M205 93L205 161M201.16 153.98L205 161L208.84 153.98\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M205 93L127 93M134.02 89.16L127 93L134.02 96.84\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M205 93L247 37M245.86 44.92L247 37L239.72 40.32\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M205 93L175 133M176.14 125.08L175 133L182.28 129.68\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"4 3\"/><g font-size=\"14\" fill=\"#263746\"><text x=\"134\" y=\"192\">O</text><text x=\"214\" y=\"162\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">mg</text><text x=\"94\" y=\"89\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">mb</text><text x=\"252\" y=\"37\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">N</text><text x=\"157\" y=\"148\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">φ</text></g></svg><figcaption>右向き加速中の円弧外面。青い破線は中心向きの正方向。等速区間では慣性力のみを除く。</figcaption></figure><p>半径の中心向きに取った重力と慣性力の成分はそれぞれ \\(mg\\cos\\phi,mb\\sin\\phi\\) です。したがって</p>\\[mg\\cos\\phi+mb\\sin\\phi-N=mv^2/r.\\]<p>問3の速さを代入して</p>\\[\\boxed{N=m\\{3(g\\cos\\phi+b\\sin\\phi)-2g-u^2/r\\}}.\\]<p> \\(g\\cos\\phi+b\\sin\\phi=G\\cos(\\phi-\\delta)\\) は \\(\\phi=0,2\\delta\\) で最小値 \\(g\\) を取ります。抗力の最小値はRとTでの</p>\\[\\boxed{N_{\\min}=m(g-u^2/r)}.\\]<p>問2では \\(u^2\\leq gr(3\\cos\\theta-2)\\lt gr\\) なので正です。ただし問3の到達条件も必要です。Qでは速度に有限の衝撃が働かないため接線方向の速さは連続ですが、台車の慣性力が消え、曲率もゼロから \\(1/r\\) に変わります。斜面側の抗力 \\(m(g\\cos\\theta+a\\sin\\theta)\\) と円弧側の抗力 \\(m(g\\cos\\theta-v_Q^2/r)\\) は異なります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問1の静止摩擦限界は</p>\\[\\frac ag\\gt\\frac{3/5+(1/4)(4/5)}{4/5-(1/4)(3/5)}=\\frac{16}{13}.\\]<p>したがって \\(a=2g\\) で上り始めます。動摩擦を含む斜面加速度は</p>\\[A=g(8/5-3/5-(1/5)(4/5+6/5))=3g/5.\\]<p>問2の逆設計式より</p>\\[s=\\frac{gr(1/4+2/5)}{6g/5}=\\frac{13r}{24}=\\boxed{0.65\\,\\mathrm m}.\\]<p>\\(r\\cot\\theta=1.6\\,\\mathrm m\\) よりPは斜面上です。 \\(v_Q^2=13gr/20=7.8\\,\\mathrm{m^2/s^2}\\)、Q直後の抗力は</p>\\[\\frac{N_Q}{mg}=\\frac45-\\frac{13}{20}=\\boxed{0.15}.\\]<p>これは正で、Rまでの最小抗力です。Tの条件から</p>\\[b=g\\frac{1-4/5}{3/5}=g/3\\simeq\\boxed{3.3\\,\\mathrm{m/s^2}}.\\]<p>RからTまでの最小速さの二乗は</p>\\[v_{\\min}^2=gr\\left(\\frac14-2\\left(\\frac{\\sqrt{10}}3-1\\right)\\right)\\simeq1.70\\,\\mathrm{m^2/s^2}.\\]\\[\\boxed{v_{\\min}\\simeq1.3\\,\\mathrm{m/s}}.\\]<p>正の速さを維持し、RからTの最小抗力も \\(N_{\\min}/(mg)=1-1/4=0.75\\) で正です。よって指定どおりの運動が可能です。</p>"
+    }
+  ],
+  "numericalResult": "\\(s=0.65\\,\\mathrm m\\)、\\(b\\simeq3.3\\,\\mathrm{m/s^2}\\)、\\(N_Q/(mg)=0.15\\)、\\(v_{\\min}\\simeq1.3\\,\\mathrm{m/s}\\)。指定の運動は可能。",
+  "animation": {
+    "kind": "accelerating-cart-hill",
+    "afterQuestion": 5,
+    "params": {
+      "r": 1.2,
+      "g": 10,
+      "theta": 0.6435011087932844,
+      "muS": 0.25,
+      "muK": 0.2,
+      "a": 20,
+      "u2": 3,
+      "phiT": 0.6435011087932844,
+      "duration": 7
+    },
+    "caption": "台車に対する小物体の運動。三つの区間の加速度、速さ、垂直抗力を表示する。",
+    "learningGoal": "台車の加速度切替で慣性力と垂直抗力がどう変化し、速さが連続するかを確認する。"
+  },
+  "lecture": {
+    "title": "発展：並進する座標系の有効ポテンシャル",
+    "html": "<p>地上の水平座標を \\(x_{\\rm lab}\\)、台車の原点を \\(X(t)\\)、相対座標を \\(x=x_{\\rm lab}-X(t)\\) とします。二回微分すると \\(\\ddot x=\\ddot x_{\\rm lab}-\\ddot X\\)。地上での運動方程式 \\(m\\ddot x_{\\rm lab}=F_x\\) を代入すれば \\(m\\ddot x=F_x-m\\ddot X\\) です。台車が並進だけを行う限り、これが慣性力の由来です。</p><p>台車の加速度が一定の区間では、慣性力も一定で、有効ポテンシャルを</p>\\[U_{\\rm eff}=mgy+m\\ddot X x\\]<p>と定義できます。接触中の円弧座標では \\(x=r\\sin\\phi,\\ y=r\\cos\\phi\\) なので、右加速区間の \\(U_{\\rm eff}=mrG\\cos(\\phi-\\delta)\\) です。極大は \\(\\phi=\\delta\\)。ここでのエネルギー障壁は \\(mr(G-g)\\) であり、問3の通過条件は初期運動エネルギーがこの値を上回ることです。極大付近で微小なずれ \\(\\eta=\\phi-\\delta\\) に対して接線方向の加速度は \\(G\\sin\\eta\\simeq G\\eta\\) となるため、極大点は不安定な平衡です。</p><p>加速度が変化する区間ではこのポテンシャル自体が時間依存になるので、切替をまたいだ同一の有効エネルギー保存は使えません。台車の座標系における速度は切替直前・直後で等しく、各区間の仕事を別々に扱います。また接触面は引くことができないため、ポテンシャルだけでは接触を保証できず、問4の抗力検査が必要です。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>加速する乗り物から見た見かけの重力は、重力と慣性力の合成で表せます。車両の加速・制動時の荷物の滑りや、曲面を通る部品の接触力の評価にも同じ考え方が使われます。実際の装置では加速度の切替に時間がかかり、摩擦や接触面の形状も精密に評価します。</p><p>おじさんは山の左右で小物体の速さが一致するように台車を加減速し、無事に一致したところで記録を終えました。そもそも同じ速さにしたかった理由は不明です。</p>"
+  },
+  "origin": "inspired",
+  "sources": [
+    {
+      "title": "東京工業大学 2006年度前期物理 第3問",
+      "url": "https://kgkrkgk.com/phys/tip06f.htm",
+      "scope": "2026-12-31 ユーザー提供画像の全2頁と第三者掲載の原題情報を確認。粗斜面・円弧外面・位置で加速度を切り替える機構の着想のみ。原文・画像・数値・設問配列不使用。"
+    },
+    {
+      "title": "東京科学大学 過去の入試問題および二次利用案内",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31 二次利用申請の案内を確認。2006年公式冊子および翻案許諾未確認。原題の二次利用は行わず一般機構・法則で独立設計。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 5.6 Common Forces / 7.3 Work-Energy Theorem",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces",
+      "scope": "2026-12-31 摩擦・慣性力の一般法則を確認。本文・図不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 7.3 Work-Energy Theorem",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/7-3-work-energy-theorem",
+      "scope": "2026-12-31 仕事と運動エネルギーの一般法則を確認。"
+    },
+    {
+      "title": "Martin, Neary, Rinaldo, Woodman, Introductory Physics, 5.7 Non-inertial frames of reference and inertial forces",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/Book%3A_Introductory_Physics_-_Building_Models_to_Describe_Our_World_%28Martin_Neary_Rinaldo_and_Woodman%29/05%3A_Newtons_Laws/5.07%3A_Non-inertial_frames_of_reference_and_inertial_forces",
+      "scope": "2026-12-31 並進加速系の慣性力を独立資料で確認。例題・図不使用。"
+    }
+  ],
+  "rightsReview": "inspired。提供画像の機構（粗斜面と円弧の接線接続、台車の三段階加速度）を保持。目標速さ・位置からの逆設計、途中停止条件、全区間抗力、独自数値・SVG・解説に再設計。原文・原図・原数値・設問順の再利用なし。公式の二次利用申請案内確認済み、2006公式原本・個別許諾は未確認。一般的な機構と物理法則のみ利用。独立の別担当レビューは未実施。",
+  "verification": "高校物理の摩擦、等加速度、仕事・エネルギー、中心向き運動方程式、三角関数合成で全問自己試解。数値例の斜面上の配置・始動・QとRでの接触・全区間速度正を検算。アニメーションの状態遷移、エネルギー、法線力を固有テストで確認する。人間による試解・実ブラウザ手動目視は未実施。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      4
+    ]
+  }
+}
