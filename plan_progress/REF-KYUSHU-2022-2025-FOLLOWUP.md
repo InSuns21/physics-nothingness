@@ -1,6 +1,10 @@
 # REF-KYUSHU-2022-2025-FOLLOWUP — 九州大学2022〜2025年度の未取得原典図版・小問追加照合
 
-状態: 未着手
+状態: 作業中
+
+担当: kyushu-followup-20261231-1147
+
+着手: 2026-12-31T11:48:29+09:00
 
 依存: REF-KYUSHU-2022-2025
 成果物: docs/audits/REF-KYUSHU-2022-2025-FOLLOWUP.md
