@@ -3928,5 +3928,15 @@
       "Q-MEC-107"
     ],
     "detail": "由来を監査し、原題未特定を明示。円軌道と重心・万有引力を維持し、投影像と分光測定から速さを復元する独立誘導、近似条件、虚無の行動、数値検算を追加。"
+  },
+  {
+    "id": "REV-MEC-013-TIDES",
+    "kind": "revision",
+    "title": "MEC-013の潮汐力・自転公転・近似誘導の復元",
+    "asset": "content/problems/mec/MEC-013.json, src/physics/mec-013.mjs, src/web/gravity-gradient-player.mjs, tests/mec-013.test.mjs, tests/browser-problems/MEC-013.mjs, docs/audits/REV-MEC-013-TIDES.md",
+    "dependencies": [
+      "Q-MEC-013"
+    ],
+    "detail": "2022東大物理Iの自然現象と学習目標を照合。地球・月の共通重心、公転による並進慣性力、自転、月・太陽の潮汐力比較、遠距離一次近似を独立誘導で復元。問題・図・アニメーション・固有検査・監査・CI。"
   }
 ]
