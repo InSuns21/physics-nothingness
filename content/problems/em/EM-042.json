@@ -1,0 +1,126 @@
+{
+  "id": "EM-042",
+  "title": "曲げた金属板の両面の抵抗を測るおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "直流回路",
+    "電位",
+    "数値計算",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 20,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-OHM-01",
+    "EM-RES-SERIES-01"
+  ],
+  "prerequisites": [
+    "オームの法則",
+    "直列回路の電圧分配",
+    "一次関数"
+  ],
+  "assumptions": [
+    "電源は理想電池、電圧計の抵抗は十分大きく電流を無視できる。導線の抵抗は無視する。",
+    "左右の基準抵抗は一定、二つの測定素子は同じ温度にある。"
+  ],
+  "problem": "<p>あるおじさんは、薄い金属板の両面に同じ抵抗素子を貼り、図1の回路を組んだ。板が曲がると一方の面は伸び、もう一方は縮む。上面の長さの変化率を符号付きの \\(\\varepsilon\\) とし、下面では \\(-\\varepsilon\\) になるとする。抵抗素子の抵抗値は</p>\\[R_+=R_0c(1+G\\varepsilon),\\quad R_-=R_0c(1-G\\varepsilon)\\]<p>で表される。ここで \\(R_0\\) は基準抵抗値、\\(G\\) は正の定数、\\(c\\) は温度だけで決まる正の係数であり、\\(|G\\varepsilon|\\lt1\\) とする。二つの素子を左枝の上下に置き、右枝には等しい一定抵抗 \\(R_0\\) を二つ置く。起電力を \\(E\\) とし、電圧計は右中点Qの電位から左中点Pの電位を引いた値 \\(D=V_{\\rm Q}-V_{\\rm P}\\) を読む。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 260\" role=\"img\" aria-label=\"金属板の上面と下面の抵抗素子を左の分圧枝に接続し、右の等抵抗枝との中点電圧を測る\"><g fill=\"#dce6ed\" stroke=\"#425563\" stroke-width=\"2\"><rect x=\"36\" y=\"39\" width=\"146\" height=\"12\"/><rect x=\"84\" y=\"29\" width=\"50\" height=\"10\" fill=\"#b9d4e8\"/><rect x=\"84\" y=\"51\" width=\"50\" height=\"10\" fill=\"#f0ccac\"/></g><g font-size=\"12\" fill=\"#263746\"><text x=\"36\" y=\"23\">金属板の側面</text><text x=\"143\" y=\"36\">R+</text><text x=\"143\" y=\"64\">R−</text></g><g fill=\"none\" stroke=\"#425563\" stroke-width=\"2\"><path d=\"M55 135V90H365V111M55 150V229H365V209M42 135H68M47 150H63M152 90V111M152 143V156H242M272 156H365M152 156V177M152 209V229M365 143V177\"/><rect x=\"140\" y=\"111\" width=\"24\" height=\"32\" fill=\"#b9d4e8\"/><rect x=\"140\" y=\"177\" width=\"24\" height=\"32\" fill=\"#f0ccac\"/><rect x=\"353\" y=\"111\" width=\"24\" height=\"32\" fill=\"white\"/><rect x=\"353\" y=\"177\" width=\"24\" height=\"32\" fill=\"white\"/><circle cx=\"257\" cy=\"156\" r=\"15\" fill=\"white\"/></g><g fill=\"#263746\" font-size=\"13\"><text x=\"27\" y=\"141\">+</text><text x=\"27\" y=\"155\">−</text><text x=\"78\" y=\"146\">E</text><text x=\"123\" y=\"130\">R+</text><text x=\"123\" y=\"197\">R−</text><text x=\"385\" y=\"130\">R₀</text><text x=\"385\" y=\"197\">R₀</text><text x=\"257\" y=\"161\" text-anchor=\"middle\">V</text><text x=\"228\" y=\"147\">−</text><text x=\"279\" y=\"147\">+</text><text x=\"162\" y=\"170\">P</text><text x=\"348\" y=\"170\">Q</text><text x=\"208\" y=\"250\" text-anchor=\"middle\">負極の電位を0とする</text><circle cx=\"152\" cy=\"156\" r=\"3\"/><circle cx=\"365\" cy=\"156\" r=\"3\"/></g></svg>",
+    "caption": "図1　金属板と回路。色は抵抗素子の対応を表す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>左右の枝の電流と中点の電位を \\(E,R_0,c,G,\\varepsilon\\) で表せ。さらに差電圧 \\(D\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>板の曲げ方を保ったまま温度だけを変えたとき、左枝の電流と差電圧はそれぞれどのように変わるか。曲げる向きを逆にした場合の差電圧も説明せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(E=5.0\\,\\mathrm V\\)、\\(G=2.0\\) とする。横軸を \\(\\varepsilon\\)（単位 \\(10^{-3}\\)）、縦軸を \\(D\\)（mV）として、\\(-2.0\\times10^{-3}\\le\\varepsilon\\le2.0\\times10^{-3}\\) のグラフを描け。差電圧が \\(+5.0\\,\\mathrm{mV}\\) のときの \\(\\varepsilon\\) を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>おじさんは下側の測定素子 \\(R_-\\) を温度によらない抵抗 \\(R_0\\) に交換した。新しい差電圧 \\(D_1\\) の一般式を求めよ。板を曲げずに温度だけを変えて \\(c=1.01\\) とした場合、問(3)の電源を用いて \\(D_1\\) を有効数字2桁で求めよ。また、元の回路の差電圧と比較せよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>電圧計には電流が流れないので、二つの枝は独立した直列回路として扱えます。左枝の合成抵抗は</p>\\[R_++R_-=2R_0c\\]<p>です。右枝の合成抵抗は \\(2R_0\\) ですから、オームの法則より</p>\\[I_{\\rm L}=\\frac{E}{2R_0c},\\qquad I_{\\rm R}=\\frac{E}{2R_0}.\\]<p>中点から負極までの電圧は各枝の下側抵抗による電圧降下です。よって</p>\\[\\begin{aligned}V_{\\rm P}&=I_{\\rm L}R_-\\\\&=\\frac{E}{2R_0c}R_0c(1-G\\varepsilon)\\\\&=\\frac E2(1-G\\varepsilon),\\\\ V_{\\rm Q}&=\\frac E2.\\end{aligned}\\]<p>QからPを引くので</p>\\[\\boxed{D=\\frac{EG\\varepsilon}{2}}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>温度が変わって \\(c\\) が大きくなると左枝全体の抵抗が増え、電流は \\(1/c\\) に比例して小さくなります。しかし下側抵抗にも同じ \\(c\\) が掛かるため、電圧降下 \\(I_{\\rm L}R_-\\) は変わりません。右枝も変わらず、差電圧は一定です。\\(c\\) が小さくなる場合は電流の増減が逆です。曲げの向きを逆にすると \\(\\varepsilon\\) の符号が反転し、差電圧は同じ大きさで逆符号になります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問(1)の一般式より、傾きは \\(EG/2\\)、切片は0です。数値を代入すると</p>\\[D=(5.0\\,\\mathrm V)\\varepsilon.\\]<p>したがって横軸の値が −2、0、2 のとき縦軸の値は −10、0、10 mV になります。これらを結ぶ原点を通る直線がグラフです。温度係数 \\(c\\) が違っても直線は同じです。</p><figure><svg viewBox=\"0 0 400 225\" role=\"img\" aria-label=\"ひずみを千分率で表した横軸に対して差電圧は原点を通る直線、温度因子によらず同じ\"><path d=\"M50 20V180H370M50 100H370M210 20V180\" stroke=\"#526575\" fill=\"none\"/><path d=\"M50 180L370 20\" stroke=\"#195f99\" stroke-width=\"3\"/><g fill=\"#263746\" font-size=\"12\"><text x=\"10\" y=\"15\">D [mV]</text><text x=\"44\" y=\"25\" text-anchor=\"end\">10</text><text x=\"44\" y=\"104\" text-anchor=\"end\">0</text><text x=\"44\" y=\"180\" text-anchor=\"end\">−10</text><text x=\"50\" y=\"198\" text-anchor=\"middle\">−2</text><text x=\"210\" y=\"198\" text-anchor=\"middle\">0</text><text x=\"370\" y=\"198\" text-anchor=\"middle\">2</text><text x=\"370\" y=\"218\" text-anchor=\"end\">ε [10⁻³]</text><text x=\"225\" y=\"47\">温度因子によらない</text></g></svg><figcaption>図2　ひずみと差電圧の関係。</figcaption></figure><p>逆に差電圧からひずみを求めるには</p>\\[\\varepsilon=\\frac{2D}{EG}.\\]<p>\\(5.0\\,\\mathrm{mV}=5.0\\times10^{-3}\\,\\mathrm V\\) を代入して、</p>\\[\\boxed{\\varepsilon=1.0\\times10^{-3}}.\\]<p>無次元の量で、上面の伸び率は0.10%です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>交換後の左枝の合成抵抗は \\(R_0\\{1+c(1+G\\varepsilon)\\}\\) です。下側の抵抗 \\(R_0\\) にかかる電圧が中点Pの電位なので</p>\\[V_{\\rm P}=\\frac E{1+c(1+G\\varepsilon)}.\\]<p>右枝は変わらないため</p>\\[\\boxed{D_1=\\frac E2-\\frac E{1+c(1+G\\varepsilon)}}.\\]<p>曲げていない場合は \\(\\varepsilon=0\\) です。一般式を整理すると</p>\\[D_1=\\frac{E(c-1)}{2(1+c)}.\\]<p>指定値を代入して</p>\\[D_1=\\frac{5.0\\times0.01}{2\\times2.01}\\,\\mathrm V\\]\\[\\boxed{D_1=12\\,\\mathrm{mV}}.\\]<p>元の回路では \\(D=0\\) です。交換後には曲げがないにもかかわらず温度変化による電圧が現れるため、差電圧を曲げだけの指標にはできません。</p>"
+    }
+  ],
+  "numericalResult": "問(3) \\(\\varepsilon=1.0\\times10^{-3}\\)。問(4) \\(D_1=12\\,\\mathrm{mV}\\)、元の回路では0。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      2,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "em-042",
+    "afterQuestion": 4,
+    "params": {
+      "E": 5,
+      "G": 2,
+      "R0": 120,
+      "limit": 0.002,
+      "duration": 6
+    },
+    "caption": "曲げの形は誇張して表示する。再生は定常状態の比較であり、温度や曲げの実時間変化ではない。",
+    "learningGoal": "同じ温度因子が掛かる二素子と、片側だけの素子を比較する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは板を曲げては戻し、温度を変えて同じ読みになるか確かめました。何を曲げて調べたいのかはまだ決めていません。</p><p>ひずみゲージは変形に伴う抵抗変化を利用します。二つの素子を適切に配置したブリッジ回路は、曲げの信号を強めると同時に共通の温度変化の影響を減らすことができます。実機では素子の温度差、接着、導線抵抗なども測定精度に影響します。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：共通モードと差動感度",
+    "html": "<p>二つの素子の温度係数が異なる場合を考えます。上側を \\(c(1+\\delta)\\)、下側を \\(c(1-\\delta)\\) とし、\\(u=G\\varepsilon\\) と置きます。共通の \\(R_0c\\) を消すと、左枝の下側電圧は</p>\\[V_{\\rm P}=E\\frac{(1-\\delta)(1-u)}{(1+\\delta)(1+u)+(1-\\delta)(1-u)}.\\]<p>分母を展開すると \\(2(1+\\delta u)\\) です。右中点との差を取れば</p>\\[\\begin{aligned}D&=\\frac E2-\\frac{E(1-\\delta)(1-u)}{2(1+\\delta u)}\\\\&=\\frac E2\\frac{u+\\delta}{1+\\delta u}.\\end{aligned}\\]<p>\\(\\delta=0\\) なら本問の厳密式に戻ります。\\(|u|,|\\delta|\\) が十分小さいときは \\(D\\simeq E(u+\\delta)/2\\) となり、温度係数の不一致がひずみと区別できない誤差になります。例えば曲げがなくても \\(\\delta=0.002\\)、\\(E=5.0\\,\\mathrm V\\) なら5.0 mVが現れます。共通成分の相殺は、両素子が同じ温度依存性を持つという条件に依存します。</p>"
+  },
+  "sources": [
+    {
+      "title": "物理チャレンジ2011 第2実験課題2（公式活動報告）",
+      "url": "https://www.jpho.jp/2011/",
+      "scope": "REF-JPHO-2010-2015-FOLLOWUP参照。一般的な二素子ひずみ測定機構のみ。原図未取得、原問題の表現・数値・問いは不使用。"
+    },
+    {
+      "title": "National Instruments: Half-Bridge Type II",
+      "url": "https://www.ni.com/docs/en-US/bundle/ni-daqmx/page/half-bridge-type-ii.html",
+      "scope": "二つのひずみゲージによる曲げ測定・温度補償の一般原理。掲載図・本文不使用。"
+    }
+  ],
+  "rightsReview": "独立作問。物理チャレンジ原典の図版・数値・表現・設問は再現しない。曲げ板両面の抵抗と二分圧枝による差動測定という一般機構を使い、温度因子の厳密相殺と片素子比較を独立設計。",
+  "verification": "全4小問を自己試解。電圧分配、符号反転、無ひずみ、温度係数の相殺、数値換算、グラフの両端を検算。固有単体・ブラウザテストを追加。人間による独立試解、実物印刷は未実施。"
+}
