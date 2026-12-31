@@ -502,7 +502,17 @@
       "Q-EM-048",
       "REV-SHM-107-FRICTION",
       "REV-EM-026-RC",
-      "REV-EM-035-SHARED-BRANCH"
+      "REV-EM-035-SHARED-BRANCH",
+      "REV-MEC-126-CAPSTAN-DERIVATION",
+      "REV-MEC-126-PROBLEM-FIGURES",
+      "REF-IPHO-2021-2026",
+      "REF-IPHO-2016-2020",
+      "REF-IPHO-2011-2015",
+      "REF-IPHO-2001-2010",
+      "REF-IPHO-1991-2000",
+      "REF-IPHO-1981-1990",
+      "REF-IPHO-1967-1980",
+      "Q-SHM-111"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -1212,7 +1222,14 @@
       "REF-JIKEI-OLDER-FOLLOWUP",
       "REF-JPHO-2010-2015-FOLLOWUP",
       "REF-JPHO-2016-2021-FOLLOWUP",
-      "REF-WASEDA-2015-2019-FOLLOWUP"
+      "REF-WASEDA-2015-2019-FOLLOWUP",
+      "REF-IPHO-2021-2026",
+      "REF-IPHO-2016-2020",
+      "REF-IPHO-2011-2015",
+      "REF-IPHO-2001-2010",
+      "REF-IPHO-1991-2000",
+      "REF-IPHO-1981-1990",
+      "REF-IPHO-1967-1980"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -4236,6 +4253,92 @@
       "Q-EM-035"
     ],
     "detail": "慶應医学部2024 II冊子5–7頁を再確認。二つのLC枝が共有自己誘導枝を持ち、相互誘導を無視する実機構を、既存の非接続・相互誘導モデルとの独立比較実験として追加。等しいL,Cと共有L_sの回路で同相モードの有効L+2L_s、逆相モードのL、共有電流のゼロ条件、エネルギー、うなりの周波数差を扱う。既存解答を維持し原文・図・数値・設問順を転用しない。高校LC周期との対応を使い微分方程式の解法不要。"
+  },
+  {
+    "id": "REV-MEC-126-CAPSTAN-DERIVATION",
+    "kind": "revision",
+    "title": "MEC-126のキャプスタン張力比の導出を主問に復元",
+    "asset": "content/problems/mec/MEC-126.json, docs/audits/REV-MEC-126-CAPSTAN-DERIVATION.md, tests/browser-problems/MEC-126.mjs",
+    "dependencies": [
+      "Q-MEC-126"
+    ],
+    "detail": "物理チャレンジ2006第1問のp3–4を図版含め再確認。現行MEC-126は限界張力比を与式としているが、力のつり合い・静止摩擦・微小角から単一円柱の両側張力条件を導出する主問を復元する。独立した微小円弧の自由物体図と高校数学の対数微分・平均値の定理（または有限積の極限）で両方向の限界と静止可能性を導く。既存の二円柱実験・数値・グラフ・中間張力の範囲は応用として維持。原典の正多角柱の設問列・人物・数値・図を転用しない。"
+  },
+  {
+    "id": "REV-MEC-126-PROBLEM-FIGURES",
+    "kind": "revision",
+    "title": "MEC-126の問1・問2に設定図を配置",
+    "asset": "content/problems/mec/MEC-126.json, tests/browser-problems/MEC-126.mjs, docs/audits/REV-MEC-126-PROBLEM-FIGURES.md",
+    "dependencies": [
+      "REV-MEC-126-CAPSTAN-DERIVATION"
+    ],
+    "detail": "問1の単一円柱の全接触角・局所角と微小弧の幾何、問2の二円柱直列の張力・接触角をそれぞれ問題側に明示。力の分解・摩擦の向き・結論は解答側に保持。図番号・本文参照・SVG数式組版・PC/モバイル/印刷・固有ブラウザ検査を確認する。"
+  },
+  {
+    "id": "REF-IPHO-2021-2026",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（2021〜2026年）",
+    "asset": "docs/audits/REF-IPHO-2021-2026.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度最優先。IPhO 2021〜2026年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-2016-2020",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（2016〜2020年）",
+    "asset": "docs/audits/REF-IPHO-2016-2020.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 2016〜2020年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-2011-2015",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（2011〜2015年）",
+    "asset": "docs/audits/REF-IPHO-2011-2015.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 2011〜2015年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-2001-2010",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（2001〜2010年）",
+    "asset": "docs/audits/REF-IPHO-2001-2010.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 2001〜2010年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-1991-2000",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（1991〜2000年）",
+    "asset": "docs/audits/REF-IPHO-1991-2000.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 1991〜2000年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-1981-1990",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（1981〜1990年）",
+    "asset": "docs/audits/REF-IPHO-1981-1990.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 1981〜1990年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-1967-1980",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（1967〜1980年）",
+    "asset": "docs/audits/REF-IPHO-1967-1980.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 1967〜1980年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "Q-SHM-111",
+    "kind": "problem",
+    "title": "ベルトコンベヤーの上で箱を往復させるおじさん",
+    "asset": "content/problems/shm/SHM-111.json, src/animations/shm-111.mjs, src/physics/shm-111.mjs, src/web/shm-111-player.mjs, tests/shm-111.test.mjs, docs/audits/Q-SHM-111.md",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "東工大2007第1問のベルト・各箱の固定ばね・箱間ばねを維持。独立資料の実在するBurridge–Knopoff装置を参照し、原文・図・数値・誘導を転用しない。最初から二箱を用い、結合なしの固着滑り周期と散逸、二箱の同時滑りの厳密対称解、片方だけ滑る条件と連鎖の判定、数値・定性を問う。結合強度を操作できる可視化。"
   },
   {
     "id": "Q-EM-049",
