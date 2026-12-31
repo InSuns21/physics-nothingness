@@ -15,7 +15,7 @@ for (const t of tasks) {
   assert.match(t.id,/^[A-Z][A-Z0-9-]+$/);
   assert.ok(!byId.has(t.id),'duplicate ID: '+t.id);
   for (const key of ['kind','title','asset','detail']) assert.ok(typeof t[key]==='string' && t[key].trim(),t.id+': '+key);
-  if(t.kind==='problem')assert.ok(isProblemTitle(t.title),t.id+': problem title must end with an action verb + おじさん or おばさん: '+t.title);
+  if(t.kind==='problem')assert.ok(isProblemTitle(t.title),t.id+': problem title must end with an action verb + おじさん, おばさん or おにいさん: '+t.title);
   assert.ok(Array.isArray(t.dependencies) && new Set(t.dependencies).size===t.dependencies.length,t.id+': dependencies');
   byId.set(t.id,t);
 }
