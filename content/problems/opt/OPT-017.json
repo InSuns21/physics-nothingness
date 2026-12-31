@@ -1,0 +1,136 @@
+{
+  "id": "OPT-017",
+  "title": "回折格子を切って貼るおじさん",
+  "category": "OPT",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "回折",
+    "干渉",
+    "レンズ",
+    "近似",
+    "場合分け"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "OPT-GRATING-01",
+    "OPT-SLIT-01",
+    "OPT-LENS-01",
+    "WAV-PHASE-01"
+  ],
+  "prerequisites": [
+    "回折格子の経路差",
+    "凸レンズの光路",
+    "波の重ね合わせと三角比",
+    "平面ベクトル"
+  ],
+  "assumptions": [
+    "単色平行光は格子に垂直入射し、照明は一様で位相がそろう。",
+    "薄レンズの開口は十分広く、近軸範囲の光を集める。スクリーンは後側焦点面にある。",
+    "多数スリットの回折を扱い、主極大と有限幅による消失を区別する。"
+  ],
+  "problem": "<p>あるおじさんは、水平なスリットを等間隔に並べた透過回折格子を用意した。スリットの幅を \\(a\\)、中心間隔を \\(d\\) とし、波長 \\(\\lambda\\) の単色平行光を垂直に当てた。</p><p>しばらく遠くの壁で回折光を見ていたが、今度は焦点距離 \\(f\\) の薄い凸レンズを格子から距離 \\(f\\) の位置に置き、レンズのさらに距離 \\(f\\) 先にスクリーンを取り付けた。光軸を \\(z\\) 軸とし、格子面の横・縦方向を \\(x,y\\)、受光面の対応する方向を \\(x',y'\\) とする。光軸との交点は両面の原点である。以下では \\(\\sin\\theta\\simeq\\tan\\theta\\) とできる小角の範囲を扱う。</p>",
+  "diagram": {
+    "kind": "svg",
+    "caption": "図1　格子・凸レンズ・スクリーンの配置（模式図）。",
+    "svg": "<svg viewBox=\"0 0 440 220\" role=\"img\" aria-label=\"左から平行光、透過格子、焦点距離fの凸レンズ、スクリーン。格子とスクリーンはレンズからそれぞれf。下に格子正面の水平スリットを示す。\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 78H427\" stroke=\"#85949c\" stroke-dasharray=\"4 4\"/><path d=\"M18 53H105M18 78H105M18 103H105\" stroke=\"#196c9b\" stroke-width=\"2\"/><path d=\"M96 49l8 4-8 4M96 74l8 4-8 4M96 99l8 4-8 4\" fill=\"none\" stroke=\"#196c9b\"/><path d=\"M110 30V49M110 57V74M110 82V99M110 107V126\" stroke=\"#344652\" stroke-width=\"4\"/><path d=\"M250 20Q222 78 250 136Q278 78 250 20Z\" fill=\"#c8e7f2\" stroke=\"#196c9b\" stroke-width=\"1.5\"/><path d=\"M390 26V130\" stroke=\"#344652\" stroke-width=\"4\"/><path d=\"M110 148H250M250 148H390M110 143V153M250 143V153M390 143V153\" stroke=\"#52616b\"/><text x=\"177\" y=\"164\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">f</text><text x=\"317\" y=\"164\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">f</text><text x=\"425\" y=\"70\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">z</text><text x=\"20\" y=\"35\">平行光</text><text x=\"110\" y=\"19\" text-anchor=\"middle\">格子</text><text x=\"250\" y=\"13\" text-anchor=\"middle\">凸レンズ</text><text x=\"390\" y=\"17\" text-anchor=\"middle\">受光面</text><rect x=\"83\" y=\"176\" width=\"76\" height=\"37\" fill=\"#344652\"/><path d=\"M83 180H159M83 190H159M83 200H159M83 210H159\" stroke=\"#fff\" stroke-width=\"2\"/><text x=\"170\" y=\"199\">格子の正面（水平な隙間）</text></svg>"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "焦点面の明点の位置を求める。レンズの中心を通る光線に着目し、<b>光軸に対し角度 \\(\\theta\\) の平行光束</b>がスクリーン上のどこへ集まるか、光路を作図して求めよ。隣接するスリットからの経路差を求め、近軸近似で第 \\(m\\) 次の明点の座標 \\((x',y')\\) を導け。"
+    },
+    {
+      "id": 2,
+      "html": "おじさんは幅の違うスリットを持つ格子を調べた。各スリットの幅が \\(a=d/4\\) のとき、第4次の方向ではスリットの内部の光が打ち消し合うことを示せ。その方向に第4次の明点が現れるか。また第1次では同じような完全な打ち消しが起きない理由を述べよ。"
+    },
+    {
+      "id": 3,
+      "html": "別の格子では幅 \\(a\\) が十分狭く、全開口で \\(N\\) 本（\\(N\\) は4の倍数）のスリットが照らされる。厚紙で下半分を覆い、連続する \\(N/2\\) 本だけが照らされるようにした。第1次の明点の位置と中心での強度はそれぞれどう変わるか。さらに、主極大から最も近い暗点までの距離を全開口・半開口で求めよ。各スリットからの光の振幅は等しいとし、強度は合成振幅の2乗に比例する。スリット幅による強度変化はこの狭い範囲で無視してよい。必要なら \\(\\sum_{j=0}^{n-1}\\cos((j-(n-1)/2)\\varphi)=\\sin(n\\varphi/2)/\\sin(\\varphi/2)\\) を用いてよい。厚紙を外し、格子を光軸のまわりに90度回したときの明点列の向きも答えよ。"
+    },
+    {
+      "id": 4,
+      "html": "次におじさんは3種類の格子片を不透明な板の三つの位置に貼った。各片は多数の細いスリットを持ち、周期と方向は未知である。各片の透過幅と周期の比は十分小さく、観測される次数に欠落はないものとする。各片の非零次の主極大は他の格子片の主極大と重ならず、幅は十分狭いため、主極大の中心だけを扱う。格子片の位置と照明の境界による微細な干渉は無視する。<figure><svg viewBox=\"0 0 330 166\" role=\"img\" aria-label=\"遮光板上に三枚の格子片を固定する配置。各片の格子方向は未知。\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"15\" y=\"10\" width=\"300\" height=\"145\" fill=\"#58656e\"/><g fill=\"#e7eef1\" stroke=\"#243844\" stroke-width=\"1.5\"><rect x=\"40\" y=\"28\" width=\"65\" height=\"65\"/><rect x=\"210\" y=\"28\" width=\"65\" height=\"65\"/><rect x=\"125\" y=\"76\" width=\"65\" height=\"65\"/></g><g fill=\"#344652\" text-anchor=\"middle\"><text x=\"72\" y=\"64\">格子片</text><text x=\"242\" y=\"64\">格子片</text><text x=\"157\" y=\"112\">格子片</text></g></svg><figcaption>図2　格子片の配置。片の線の向きは未知。</figcaption></figure>スクリーンの半辺を \\(c=6.5w\\) とすると、表と図3の13点が観察された。各座標は \\(w\\) を単位とする。<figure><svg viewBox=\"0 0 320 320\" role=\"img\" aria-label=\"格子点上の13個の主極大。原点と縦軸上±2、±4、±6、横軸上±3、±6、対角方向(3,4)と(-3,-4)。\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"30\" y=\"30\" width=\"260\" height=\"260\" fill=\"none\" stroke=\"#344652\" stroke-width=\"2\"/><path d=\"M40 30V290M30 40H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M60 30V290M30 60H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M80 30V290M30 80H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M100 30V290M30 100H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M120 30V290M30 120H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M140 30V290M30 140H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M160 30V290M30 160H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M180 30V290M30 180H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M200 30V290M30 200H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M220 30V290M30 220H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M240 30V290M30 240H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M260 30V290M30 260H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M280 30V290M30 280H290\" stroke=\"#a3afb5\" stroke-dasharray=\"2 3\" stroke-width=\".7\"/><path d=\"M20 160H302M160 302V18\" stroke=\"#52616b\" stroke-width=\"1.5\"/><circle data-spot=\"1\" cx=\"160\" cy=\"160\" r=\"5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"160\" cy=\"280\" r=\"3.5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"160\" cy=\"240\" r=\"3.5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"160\" cy=\"200\" r=\"3.5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"160\" cy=\"120\" r=\"3.5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"160\" cy=\"80\" r=\"3.5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"160\" cy=\"40\" r=\"3.5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"40\" cy=\"160\" r=\"3.5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"100\" cy=\"160\" r=\"3.5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"220\" cy=\"160\" r=\"3.5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"280\" cy=\"160\" r=\"3.5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"220\" cy=\"80\" r=\"3.5\" fill=\"#196c9b\"/><circle data-spot=\"1\" cx=\"100\" cy=\"240\" r=\"3.5\" fill=\"#196c9b\"/><text x=\"305\" y=\"154\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">x′</text><text x=\"165\" y=\"16\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">y′</text><text x=\"168\" y=\"176\">O</text><path d=\"M240 303H260M240 299V307M260 299V307\" stroke=\"#52616b\"/><text x=\"246\" y=\"318\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">w</text></svg><figcaption>図3　観測された主極大。</figcaption></figure><table><thead><tr><th>明点の組</th><th>座標</th></tr></thead><tbody><tr><td>中央</td><td>(0, 0)</td></tr><tr><td>縦軸</td><td>(0, ±2), (0, ±4), (0, ±6)</td></tr><tr><td>横軸</td><td>(±3, 0), (±6, 0)</td></tr><tr><td>斜め</td><td>(3, 4), (−3, −4)</td></tr></tbody></table>三つの周期を大きい順に \\(d_1,d_2,d_3\\) として、\\(f,\\lambda,w\\) で表せ。各格子のスリットに沿う直線が \\(x\\) 軸となす方向を示せ（向きの反転は同一とみなす）。またスクリーンの半辺を \\(3.5w\\) に縮めた場合、残る明点の座標と総数を求めよ。"
+    },
+    {
+      "id": 5,
+      "html": "最後に \\(f=0.300\\,\\mathrm m\\)、\\(\\lambda=500\\,\\mathrm{nm}\\)、\\(w=1.00\\,\\mathrm{mm}\\) とする。三つの格子定数を有効数字3桁で求めよ。さらに、図3の最も遠い明点での \\(\\tan\\theta\\) を求め、小角近似の妥当性を確認せよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>凸レンズは同じ傾きの平行光を後側焦点面の同一点へ集める。レンズ中心を通る光線は向きを変えないので、その直線と焦点面の交点が集光位置になる。水平方向には傾きがなく、格子の隙間に直交する鉛直方向にのみ回折次数が並ぶ。</p><figure><svg viewBox=\"0 0 420 180\" role=\"img\" aria-label=\"斜めに進む平行光束の中央光線が薄レンズ中心を直進し、後側焦点面のPに集まる。\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M16 105H404\" stroke=\"#85949c\" stroke-dasharray=\"4 4\"/><path d=\"M205 22Q181 105 205 160Q229 105 205 22Z\" fill=\"#c8e7f2\" stroke=\"#196c9b\"/><path d=\"M365 20V150\" stroke=\"#344652\" stroke-width=\"3\"/><path d=\"M35 139L205 105L365 73M35 105L205 71L365 73M35 165L205 131L365 73\" stroke=\"#196c9b\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"365\" cy=\"73\" r=\"4\" fill=\"#196c9b\"/><text x=\"375\" y=\"75\">P</text><text x=\"375\" y=\"110\">O</text><path d=\"M205 164H365M205 159V169M365 159V169M397 73V105M392 73H402M392 105H402\" stroke=\"#52616b\"/><text x=\"278\" y=\"177\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">f</text><text x=\"400\" y=\"92\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">y′</text><text x=\"139\" y=\"112\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">θ</text><text x=\"21\" y=\"25\">一つの回折方向</text></svg><figcaption>図4　中心を通る光線と平行光束。光路は模式図。</figcaption></figure><p>光軸からの符号付き角度を \\(\\theta\\) とすると、三角形の関係から</p>\\[y'=f\\tan\\theta,\\qquad x'=0.\\]<p>隣のスリット中心との距離 \\(d\\) を光の進行方向に射影した経路差は \\(d\\sin\\theta\\) である。すべてのスリットの中心からの光が同位相になる条件は</p>\\[d\\sin\\theta_m=m\\lambda\\quad(m=0,\\pm1,\\pm2,\\ldots).\\]<p>\\(|m\\lambda/d|\\ll1\\) なら \\(\\tan\\theta_m\\simeq\\sin\\theta_m\\) である。よって主極大の位置は</p>\\[\\boxed{(x',y')=\\left(0,\\frac{mf\\lambda}{d}\\right)}.\\]<p>スリット内の打ち消しにより見えなくなる次数は、この位置条件だけでは判定できない。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>第4次の方向では \\(d\\sin\\theta_4=4\\lambda\\) である。幅 \\(a=d/4\\) のスリットを二等分し、上半分と下半分の対応点を組にする。各組の経路差は</p>\\[\\frac a2\\sin\\theta_4=\\frac{d}{8}\\frac{4\\lambda}{d}=\\frac{\\lambda}{2}.\\]<p>対応点の振幅は等しく位相差が \\(\\pi\\) なので、各組の光が打ち消し合う。スリットごとの振幅が0となるため、スリット中心間の強め合い条件が成り立っていても、<b>第4次の明点は現れない。</b></p><p>第1次の方向ではスリット両端の経路差が \\(a\\sin\\theta_1=\\lambda/4\\) にすぎない。すべての光の位相が幅 \\(\\pi/2\\) の範囲内にあり、その中間位相方向への振幅成分は正なので、合成振幅は0にはならない。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>遮光後も隣り合う透過スリットの間隔 \\(d\\) は変わらない。従って主極大の位置は変わらず、第1次は \\(y'=\\pm f\\lambda/d\\) に残る。全開口で同位相の振幅が \\(NA\\) なら、半開口では \\((N/2)A\\) なので、中心強度の比は</p>\\[\\boxed{\\frac{I_{\\rm half}}{I_{\\rm full}}=\\frac14}.\\]<p>これはピークの強度の比較であり、透過する全光量の比較ではない。</p><p>次に第1次の中心からの微小変位を \\(\\Delta y'\\) とする。隣接スリット間の、整数周期分を除いた位相差を \\(\\varphi\\) とおくと、問1の近軸関係より</p>\\[\\varphi\\simeq\\frac{2\\pi d}{\\lambda f}\\Delta y'.\\]<p>照明されるスリット数が \\(n\\) の場合、中心の位相を基準に対称な点を組にすると正弦成分が消え、合成振幅の比は与式より</p>\\[\\frac{A_n}{A}=\\frac{\\sin(n\\varphi/2)}{\\sin(\\varphi/2)}.\\]<p>\\(\\varphi=0\\) では比は極限で \\(n\\)。最初の正の零点は分子が初めて0になる \\(\\varphi=2\\pi/n\\) で、このとき分母は0ではない。従って中心から最も近い暗点までの距離は</p>\\[\\Delta y'_{\\rm full}=\\frac{f\\lambda}{Nd},\\qquad \\boxed{\\Delta y'_{\\rm half}=\\frac{2f\\lambda}{Nd}}.\\]<p>主極大の位置は変わらないが、幅は2倍になる。格子を90度回すとスリットに直交する方向も90度回り、明点列は横軸上に並ぶ。間隔は変化しない。</p><figure><svg viewBox=\"0 0 420 155\" role=\"img\" aria-label=\"三つの状態。全開口、下半分を遮光、格子を反時計回り90度回転。光点の列は全開口と半遮光で縦、回転後に横。\" xmlns=\"http://www.w3.org/2000/svg\"><g><rect x=\"12\" y=\"22\" width=\"50\" height=\"64\" fill=\"#344652\"/><g stroke=\"#fff\" stroke-width=\"2\"><path d=\"M12 27h50\"/><path d=\"M12 37h50\"/><path d=\"M12 47h50\"/><path d=\"M12 57h50\"/><path d=\"M12 67h50\"/><path d=\"M12 77h50\"/></g><path d=\"M67 54h15\" stroke=\"#52616b\"/><rect x=\"87\" y=\"29\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"#52616b\"/><circle cx=\"112\" cy=\"74\" r=\"3.5\" fill=\"#196c9b\"/><circle cx=\"112\" cy=\"64\" r=\"3.5\" fill=\"#196c9b\"/><circle cx=\"112\" cy=\"54\" r=\"3.5\" fill=\"#196c9b\"/><circle cx=\"112\" cy=\"44\" r=\"3.5\" fill=\"#196c9b\"/><circle cx=\"112\" cy=\"34\" r=\"3.5\" fill=\"#196c9b\"/><text x=\"74\" y=\"108\" text-anchor=\"middle\">全開口</text><rect x=\"152\" y=\"22\" width=\"50\" height=\"64\" fill=\"#344652\"/><g stroke=\"#fff\" stroke-width=\"2\"><path d=\"M152 27h50\"/><path d=\"M152 37h50\"/><path d=\"M152 47h50\"/><path d=\"M152 57h50\"/><path d=\"M152 67h50\"/><path d=\"M152 77h50\"/></g><rect x=\"152\" y=\"54\" width=\"50\" height=\"32\" fill=\"#89949a\" stroke=\"#344652\"/><path d=\"M207 54h15\" stroke=\"#52616b\"/><rect x=\"227\" y=\"29\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"#52616b\"/><circle cx=\"252\" cy=\"74\" r=\"2\" fill=\"#196c9b\"/><circle cx=\"252\" cy=\"64\" r=\"2\" fill=\"#196c9b\"/><circle cx=\"252\" cy=\"54\" r=\"2\" fill=\"#196c9b\"/><circle cx=\"252\" cy=\"44\" r=\"2\" fill=\"#196c9b\"/><circle cx=\"252\" cy=\"34\" r=\"2\" fill=\"#196c9b\"/><text x=\"214\" y=\"108\" text-anchor=\"middle\">半分を遮光</text><rect x=\"292\" y=\"22\" width=\"50\" height=\"64\" fill=\"#344652\"/><g stroke=\"#fff\" stroke-width=\"2\"><path d=\"M297 22V86\"/><path d=\"M305 22V86\"/><path d=\"M313 22V86\"/><path d=\"M321 22V86\"/><path d=\"M329 22V86\"/><path d=\"M337 22V86\"/></g><path d=\"M347 54h15\" stroke=\"#52616b\"/><rect x=\"367\" y=\"29\" width=\"50\" height=\"50\" fill=\"none\" stroke=\"#52616b\"/><circle cx=\"372\" cy=\"54\" r=\"3.5\" fill=\"#196c9b\"/><circle cx=\"382\" cy=\"54\" r=\"3.5\" fill=\"#196c9b\"/><circle cx=\"392\" cy=\"54\" r=\"3.5\" fill=\"#196c9b\"/><circle cx=\"402\" cy=\"54\" r=\"3.5\" fill=\"#196c9b\"/><circle cx=\"412\" cy=\"54\" r=\"3.5\" fill=\"#196c9b\"/><text x=\"354\" y=\"108\" text-anchor=\"middle\">90度回転</text></g><text x=\"210\" y=\"140\" text-anchor=\"middle\">格子（左）と焦点面の明点（右）</text></svg><figcaption>図5　遮光前後と回転後の格子・焦点面。点の大きさはピーク強度の違いを模式的に示し、光点の幅そのものではない。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>各格子は、隙間に直交する方向に等間隔で明点を生じる。格子間隔が \\(d_i\\) のとき、明点間隔の大きさは \\(s_i=f\\lambda/d_i\\) である。欠落次数がないため、各直線上で原点に最も近い点を第1次としてよい。図3では、異なる3直線の第1次ベクトルを</p>\\[\\boldsymbol{s}_1=w(0,2),\\quad\\boldsymbol{s}_2=w(3,0),\\quad\\boldsymbol{s}_3=w(3,4)\\]<p>と読める。長さは順に \\(2w,3w,5w\\) である。周期は明点間隔に反比例するので、大きい順に</p>\\[\\boxed{d_1=\\frac{f\\lambda}{2w},\\quad d_2=\\frac{f\\lambda}{3w},\\quad d_3=\\frac{f\\lambda}{5w}}.\\]<p>スリットに沿う方向は第1次ベクトルと直交する。例えば第3の格子では \\((3,4)\\cdot(4,-3)=12-12=0\\) なので、方向ベクトルは \\((4,-3)\\) とできる。</p><table><thead><tr><th>格子</th><th>スリットの向き</th></tr></thead><tbody><tr><td>1</td><td>\\(x\\) 軸に平行</td></tr><tr><td>2</td><td>\\(y\\) 軸に平行</td></tr><tr><td>3</td><td>傾き \\(-3/4\\)</td></tr></tbody></table><p>この観測だけではどの位置にどの格子片を貼ったかは決まらない。</p><p>正方形のスクリーンに入る条件は \\(|x'|\\le c\\) かつ \\(|y'|\\le c\\) である。半辺を \\(3.5w\\) とすると縦軸上では \\((0,\\pm2w)\\)、横軸上では \\((\\pm3w,0)\\) が残る。斜めの点は \\(y'\\) の絶対値が \\(4w\\) のため消える。中央の一点を合わせて、残るのは \\(\\boxed{5\\text{点}}\\) である。中央では3格子の振幅が重なるので、強度の単純加算はしていない。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>共通の長さ \\(f\\lambda/w\\) を先に計算する。</p>\\[\\frac{f\\lambda}{w}=\\frac{0.300(500\\times10^{-9})}{1.00\\times10^{-3}}=1.50\\times10^{-4}\\,\\mathrm m.\\]<p>問4の結果に代入すると</p>\\[\\boxed{d_1=75.0\\,\\mathrm{\\mu m},\\ d_2=50.0\\,\\mathrm{\\mu m},\\ d_3=30.0\\,\\mathrm{\\mu m}}.\\]<p>原点から最も遠い点は縦軸・横軸上の距離 \\(6w\\) の点である。斜めの点は距離 \\(5w\\) である。よって</p>\\[\\tan\\theta=\\frac{6w}{f}=\\frac{6.00\\times10^{-3}}{0.300}=0.0200.\\]<p>\\(\\tan\\theta/\\sin\\theta=\\sqrt{1+\\tan^2\\theta}\\simeq1.00020\\) であり、両者の相対差は約0.0200%である。近軸近似は指定の有効数字3桁の計算に十分小さな誤差となる。</p>"
+    }
+  ],
+  "numericalResult": "格子定数は \\(75.0,\\ 50.0,\\ 30.0\\,\\mathrm{\\mu m}\\)。小スクリーンには5点が残る。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      2,
+      3
+    ]
+  },
+  "animation": {
+    "kind": "none",
+    "omissionReason": "本問の比較対象は定常照明下の離散的な配置と静止した回折強度・座標であり、時間経過ではない。遮光前後・回転後の対応図と座標表で各比較を同時に確認でき、補間中の分布は出題しない。",
+    "staticAlternative": "図3の観測座標、図4の光路、図5の全開口・半開口・90度回転の三状態比較。"
+  },
+  "lecture": {
+    "title": "焦点面で見る空間周波数",
+    "html": "<p>通常解答では、等間隔のスリットからの経路差を調べて主極大を求めた。これを任意の透過板へ拡張する。板の複素透過振幅を \\(t(x,y)\\) とし、入射光を一様な単色平面波とする。小角の方向成分は、焦点面の座標に対し \\(x'/f,y'/f\\) で近似できる。原点と板上の点 \\((x,y)\\) の間の進行方向への射影は \\((xx'+yy')/f\\) である。波数 \\(k=2\\pi/\\lambda\\) とおくと、それによる位相差は \\(k(xx'+yy')/f\\) である。</p><p>各微小面積からの振幅を、伝播位相の符号を負とする規約で重ね合わせる。薄レンズ・前後焦点面・近軸回折・一様照明を仮定すると、共通の係数 \\(C\\) を除いて</p>\\[U(x',y')=C\\iint t(x,y)e^{-2\\pi i(ux+vy)}\\,dx\\,dy,\\qquad u=\\frac{x'}{\\lambda f},\\quad v=\\frac{y'}{\\lambda f}.\\]<p>これが透過振幅の二次元フーリエ変換である。\\(u,v\\) の単位は \\(\\mathrm{m}^{-1}\\) で、長さ当たりの繰り返し数を表す。透過板を例えば \\(x\\) 方向に周期 \\(d\\) で変化する格子にすると、空間周波数 \\(u=m/d\\) の成分が生じる。この成分は焦点面の \\(x'=mf\\lambda/d\\) に対応し、問1を再現する。</p><p>有限本の格子の場合は、単一スリットの透過関数を周期 \\(d\\) ずつ平行移動した和になる。幅方向を \\(y\\) とし、スリットの中心を対称に配置すると、変換の振幅は</p>\\[\\frac{U(v)}{C'}=\\frac{\\sin(\\pi av)}{\\pi v}\\frac{\\sin(N\\pi dv)}{\\sin(\\pi dv)}.\\]<p>最初の因子は一つの幅 \\(a\\) のスリットを積分した結果、後の因子は \\(N\\) 本の位相和である。零点と極限は通常解答の欠落次数・ピーク幅に対応する。半開口では後の因子の \\(N\\) が半分になる。格子片を平行移動すると変換に位置依存の位相因子が付くが、その片だけの強度分布は移動しない。複数片では振幅が加わってから強度 \\(I\\propto |U|^2\\) をとるため、原点や分布が重なる部分では干渉し得る。本問では分離した主極大の中心だけを使用した。</p><p>実際のレンズの有限開口、収差、照明の不均一さやスリット端の回折があると理想分布からずれる。像の細かな構造ほど高い空間周波数に対応するという考え方は、顕微鏡の解像や空間フィルタリングにつながる。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>格子を貼り合わせたおじさんは、明点の数が13個になったので記録を終えた。13という数に用途があったかは分からない。実際には凸レンズの後側焦点面は光の角度分布、すなわち空間周波数の分布を調べる面として使われる。顕微鏡の解像や光学的な画像処理では、回折光のどの成分を通すかが重要になる。おじさんはその先に画像を作るためのレンズを置かなかった。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2018年度 物理 第3問（着想元）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "提示された問題画像7–10頁を2026-12-31に確認。リンク先は現大学の入試問題・二次利用申請案内であり2018原冊子の掲載先ではない。原図・原文・データは使用しない。"
+    },
+    {
+      "title": "York University, PHYS 4210: Fourier Optics",
+      "url": "https://physwiki.apps01.yorku.ca/index.php?title=Main_Page/PHYS_4210/Fourier_Optics",
+      "scope": "2026-12-31本文確認。レンズの焦点面、格子の空間周波数、有限周期構造、二次元分布。"
+    },
+    {
+      "title": "University of Tennessee, PHYS 421 Lab 8",
+      "url": "https://labs.phys.utk.edu/mbreinig/phys421/labs/Lab8.html",
+      "scope": "2026-12-31公開資料検索本文確認。単レンズの焦点面の空間周波数とメッシュの周期。"
+    },
+    {
+      "title": "UCLA, Diffraction Gratings and Spectroscopy",
+      "url": "https://dbauer.physics.ucla.edu/5b/31-diffraction-gratings/",
+      "scope": "2026-12-31公開資料検索本文確認。格子の経路差と主極大。"
+    }
+  ],
+  "rightsReview": "原典は提示画像で確認、公式2018冊子との照合・二次利用許諾は未取得。現大学に二次利用申請案内があるため原文・原図・数値・特徴的な設問配列を使用しない。一般的な格子と薄レンズの機能的構造、遮光・回転・独立格子片の回折原理を維持し、欠落次数・ピーク強度/幅・13点の逆問題・画面切断という問いと独自図・観測座標を作成した。独立資料で一般機構を照合。原典未接触者のレビューなし。",
+  "verification": "高校標準の経路差、凸レンズ作図、位相和、三角比、直交ベクトルで自己試解。第4次欠落、半開口の強度1/4・幅2倍、13点・5点、数値・近軸誤差を独立計算。別担当レビュー、人間の試解、手動目視は未実施。固有Node検査・ブラウザ検査を登録。"
+}
