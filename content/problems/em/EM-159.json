@@ -1,0 +1,138 @@
+{
+  "id": "EM-159",
+  "title": "酸素原子核の運動エネルギーを操作するおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "磁場",
+    "荷電粒子",
+    "円運動",
+    "直流回路",
+    "グラフ",
+    "誤差"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-LORENTZ-01",
+    "EM-OHM-01",
+    "EM-KIRCHHOFF-01",
+    "EM-CURRENT-01"
+  ],
+  "prerequisites": [
+    "ローレンツ力と等速円運動",
+    "運動エネルギー",
+    "オームの法則と電流の分岐"
+  ],
+  "assumptions": [
+    "真空中で重力と粒子間の相互作用を無視する。磁場は境界の上側だけに存在し、紙面から手前に向く。",
+    "抵抗体は均質で断面積一定。電流計と導線の抵抗は無視する。検出時に流入した正電荷は両端へ流れ、抵抗体に蓄積しない理想モデルとする。"
+  ],
+  "problem": "<p>おじさんは酸素原子核を何度も入射させ、入射時の運動エネルギーを変えながら二つの電流計の指示を記録した。</p><p>図1のように、境界を \\(x\\) 軸とし、上半平面に磁束密度 \\(B\\) の一様な磁場がある。質量 \\(m\\)、正電荷 \\(q\\)、運動エネルギー \\(E\\) の粒子が原点 O を \\(y\\) 軸の正方向へ通過する。再び境界に達する点を F、距離 OF を \\(d\\) とする。</p><p>境界上の \\(x=a\\) から \\(x=a+L\\) まで、全抵抗 \\(R\\) の抵抗体 PQ が置かれ、両端はそれぞれ電流計を介して接地されている。粒子が抵抗体に当たると、衝突点から両端へ電流 \\(I_P,I_Q\\) が流れる。同じ条件の粒子を繰り返し入射させ、両電流の平均値を測る。粒子が抵抗体を外れた場合は両電流ともゼロとする。\\(a,L,B,q,E\\) は正とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 300\" role=\"img\" aria-label=\"上半平面の一様磁場と原点から上向きの入射。半円軌道で右側の抵抗体に達する。抵抗体両端は各電流計を経て接地。\"><rect x=\"35\" y=\"18\" width=\"310\" height=\"154\" rx=\"2\" fill=\"#e8f0f5\"/><g fill=\"#527c99\" font-size=\"14\"><text x=\"54\" y=\"38\">⊙</text><text x=\"90\" y=\"38\">⊙</text><text x=\"126\" y=\"38\">⊙</text><text x=\"162\" y=\"38\">⊙</text><text x=\"198\" y=\"38\">⊙</text><text x=\"234\" y=\"38\">⊙</text><text x=\"270\" y=\"38\">⊙</text><text x=\"306\" y=\"38\">⊙</text><text x=\"334\" y=\"38\">⊙</text><text x=\"54\" y=\"68\">⊙</text><text x=\"90\" y=\"68\">⊙</text><text x=\"126\" y=\"68\">⊙</text><text x=\"162\" y=\"68\">⊙</text><text x=\"198\" y=\"68\">⊙</text><text x=\"234\" y=\"68\">⊙</text><text x=\"270\" y=\"68\">⊙</text><text x=\"306\" y=\"68\">⊙</text><text x=\"334\" y=\"68\">⊙</text><text x=\"54\" y=\"98\">⊙</text><text x=\"90\" y=\"98\">⊙</text><text x=\"126\" y=\"98\">⊙</text><text x=\"162\" y=\"98\">⊙</text><text x=\"198\" y=\"98\">⊙</text><text x=\"234\" y=\"98\">⊙</text><text x=\"270\" y=\"98\">⊙</text><text x=\"306\" y=\"98\">⊙</text><text x=\"334\" y=\"98\">⊙</text><text x=\"54\" y=\"128\">⊙</text><text x=\"90\" y=\"128\">⊙</text><text x=\"126\" y=\"128\">⊙</text><text x=\"162\" y=\"128\">⊙</text><text x=\"198\" y=\"128\">⊙</text><text x=\"234\" y=\"128\">⊙</text><text x=\"270\" y=\"128\">⊙</text><text x=\"306\" y=\"128\">⊙</text><text x=\"334\" y=\"128\">⊙</text></g><g fill=\"none\" stroke=\"#344454\" stroke-width=\"1.5\"><path d=\"M20 172H348l-7 -4m7 4l-7 4M42 200V10l-4 7m4 -7l4 7\"/><path d=\"M42 172A122 122 0 0 1 286 172\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M159 50l10 1 -8 5\" stroke=\"#195f99\"/><path d=\"M42 233V182l-5 8m5 -8l5 8\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M238 172H244l5 -6 8 12 8 -12 8 12 8 -12 8 12 8 -12 8 12 8 -12 8 12 8 -6H334\" stroke-width=\"2\"/><path d=\"M238 172V201M334 172V201M238 225V249H334V225M286 249V261M274 261H298M278 266H294M282 271H290\"/><circle cx=\"238\" cy=\"213\" r=\"12\" fill=\"white\"/><circle cx=\"334\" cy=\"213\" r=\"12\" fill=\"white\"/><path d=\"M42 282H238M42 277V287M238 277V287M238 282H334M334 277V287\" stroke=\"#64748b\"/></g><g fill=\"#195f99\"><circle cx=\"42\" cy=\"235\" r=\"4\"/><circle cx=\"286\" cy=\"172\" r=\"4\"/></g><g font-size=\"13\" fill=\"#243444\"><text x=\"28\" y=\"186\">O</text><text x=\"349\" y=\"164\">x</text><text x=\"28\" y=\"13\">y</text><text x=\"315\" y=\"16\" class=\"svg-math-label\">B</text><text x=\"238\" y=\"155\" text-anchor=\"middle\">P</text><text x=\"286\" y=\"155\" text-anchor=\"middle\">F</text><text x=\"334\" y=\"155\" text-anchor=\"middle\">Q</text><text x=\"238\" y=\"217\" text-anchor=\"middle\">A</text><text x=\"334\" y=\"217\" text-anchor=\"middle\">A</text><text x=\"58\" y=\"225\">正荷電粒子</text><text x=\"140\" y=\"276\" text-anchor=\"middle\" class=\"svg-math-label\">a</text><text x=\"286\" y=\"276\" text-anchor=\"middle\" class=\"svg-math-label\">L</text></g></svg>",
+    "caption": "図1　磁場内の軌道と抵抗体の接続。図は模式図。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>磁場による粒子の速さの変化の有無を説明し、境界に戻る距離 \\(d\\) を \\(m,q,B,E\\) で表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>検出されるときの規格化電流を \\(s=I_Q/(I_P+I_Q)\\) とする。オームの法則を用いて \\(s\\) と \\(d\\) の関係を導け。さらに、横軸を \\(\\sqrt E\\)、縦軸を \\(s\\) とするグラフを描き、検出される横軸の範囲を文字式で示せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>質量 \\(m_0\\)、電荷 \\(q\\) の既知の酸素原子核を用い、運動エネルギー \\(E_0\\) で \\(s=1/2\\) を得た。磁束密度 \\(B\\) を求めよ。その後、磁場を変えず、同じ電荷の未知の酸素原子核について、別のエネルギー \\(E_1\\) で同じ \\(s\\) を得た。未知の質量 \\(m_1\\) を \\(m_0,E_0,E_1\\) で表せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>今度は両種の原子核を同じエネルギー \\(E_0\\) で別々に入射する。両種が抵抗体の範囲内に当たるとして、規格化電流の差の絶対値を \\(a,L,m_0,m_1\\) で表せ。各測定の誤差が絶対値で最大 \\(\\varepsilon\\) のとき、測定値の取り得る区間が重ならない条件も示せ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(a=L=0.20\\,\\mathrm m\\)、\\(m_0=16\\,\\mathrm u\\)、\\(q=8e\\)、\\(E_0=3.6\\times10^{-15}\\,\\mathrm J\\)、\\(E_1=3.2\\times10^{-15}\\,\\mathrm J\\) とする。\\(1\\,\\mathrm u=1.66\\times10^{-27}\\,\\mathrm{kg}\\)、\\(e=1.60\\times10^{-19}\\,\\mathrm C\\) とする。質量数は質量を u で表した値に最も近い整数とする。</p><p>磁束密度、未知原子核の質量数、同じ \\(E_0\\) で入射した未知核の \\(s\\) を求めよ。さらに \\(\\varepsilon=0.020\\) で区別できるか判定せよ。必要なら \\(\\sqrt2=1.414\\) を用いてよい。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>磁気力は速度に垂直で仕事をしないため、速さは一定です。入射時には右向きの磁気力が働き、軌道は右側を中心とする半円になります。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 150\" role=\"img\" aria-label=\"入射点で速度は上向き、ローレンツ力は右向き。中心へ向かう力。\"><g fill=\"none\" stroke=\"#344454\" stroke-width=\"2\"><path d=\"M75 118A105 105 0 0 1 285 118\" stroke-dasharray=\"4 4\"/><path d=\"M75 118V44l-5 9m5 -9l5 9\" stroke=\"#195f99\"/><path d=\"M75 118H180l-8 -5m8 5l-8 5\" stroke=\"#9b4d19\"/></g><circle cx=\"75\" cy=\"118\" r=\"4\" fill=\"#195f99\"/><circle cx=\"180\" cy=\"118\" r=\"3\" fill=\"#344454\"/><g font-size=\"14\"><text x=\"87\" y=\"47\" class=\"svg-math-label\">v</text><text x=\"120\" y=\"108\" class=\"svg-math-label\">qvB</text><text x=\"180\" y=\"137\" text-anchor=\"middle\">中心</text><text x=\"240\" y=\"35\">⊙ 磁場</text></g></svg><figcaption>入射時の速度と磁気力。円の中心は境界上にあります。</figcaption></figure><p>半径を \\(r\\)、速さを \\(v\\) とすると、向心力の式と運動エネルギーの式は</p>\\[qvB=\\frac{mv^2}{r},\\qquad E=\\frac12mv^2.\\]<p>境界に戻るまでの軌道は半円なので、求める距離は直径です。</p>\\[d=2r=\\frac{2mv}{qB}=\\frac{2\\sqrt{2mE}}{qB}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>F の座標は \\(d\\) で、P からの距離は \\(d-a\\) です。左右の抵抗は</p>\\[R_P=\\frac{R(d-a)}{L},\\quad R_Q=\\frac{R(a+L-d)}{L}.\\]<p>両端は同電位なので \\(I_PR_P=I_QR_Q\\) です。電流の和を \\(I=I_P+I_Q\\) として整理すると、</p>\\[I_Q(R_P+R_Q)=IR_P,\\quad s=\\frac{d-a}{L}.\\]<p>したがって、(1) の結果を代入すれば</p>\\[s=\\frac{2\\sqrt{2m}}{qBL}\\sqrt E-\\frac aL.\\]<p>傾きが正の直線です。ただし検出器に当たる条件 \\(a\\le d\\le a+L\\) が必要です。</p>\\[\\frac{aqB}{2\\sqrt{2m}}\\le\\sqrt E\\le\\frac{(a+L)qB}{2\\sqrt{2m}}.\\]<figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 220\" role=\"img\" aria-label=\"横軸は運動エネルギーの平方根、縦軸は規格化電流。検出範囲の間だけ右上がりの直線で、範囲外は検出なし。\"><g stroke=\"#344454\" fill=\"none\" stroke-width=\"1.5\"><path d=\"M48 184V20l-4 7m4 -7l4 7M48 184H318l-7 -4m7 4l-7 4\"/><path d=\"M122 184L254 47\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M48 47H254V184\" stroke-dasharray=\"4 4\"/></g><g fill=\"#195f99\"><circle cx=\"122\" cy=\"184\" r=\"4\"/><circle cx=\"254\" cy=\"47\" r=\"4\"/></g><g font-size=\"13\"><text x=\"31\" y=\"24\" class=\"svg-math-label\">s</text><text x=\"34\" y=\"51\">1</text><text x=\"33\" y=\"189\">0</text><text x=\"122\" y=\"203\" text-anchor=\"middle\">P 到達</text><text x=\"254\" y=\"203\" text-anchor=\"middle\">Q 到達</text><text x=\"303\" y=\"174\" class=\"svg-math-label\">√E</text><text x=\"55\" y=\"143\">検出なし</text><text x=\"259\" y=\"102\">検出なし</text></g></svg><figcaption>検出される区間のみ規格化電流が定義されます。端点を含む理想モデルです。</figcaption></figure><p>端点は理想的に全電流が一方の計器へ流れる極限として含めます。範囲外では両電流がゼロであり、\\(s=0\\) ではなく \\(s\\) が定義できません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>同じ規格化電流は同じ衝突位置を意味します。中央の位置を \\(d_0=a+L/2\\) とすると、(1) より</p>\\[B=\\frac{2\\sqrt{2m_0E_0}}{qd_0}.\\]<p>未知核も同じ位置に達するので、\\(q,B\\) が同じことから</p>\\[\\sqrt{m_1E_1}=\\sqrt{m_0E_0},\\qquad m_1=m_0\\frac{E_0}{E_1}.\\]<p>この方法では磁場の絶対値を改めて測定せずに質量比を決定できます。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>同じエネルギー・電荷では距離は質量の平方根に比例するので、未知核の距離は \\(d_1=d_0\\sqrt{m_1/m_0}\\) です。位置と規格化電流の関係より、</p>\\[\\Delta s=\\frac{a+L/2}{L}\\left|\\sqrt{\\frac{m_1}{m_0}}-1\\right|.\\]<p>各測定の誤差区間の半幅は \\(\\varepsilon\\) です。区間の間に隙間が生じるには中心間隔が両半幅の和より大きい必要があるので、条件は \\(\\Delta s>2\\varepsilon\\) です。等号では区間の端が接します。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>基準の衝突位置は \\(d_0=0.30\\,\\mathrm m\\)、質量は \\(m_0=2.656\\times10^{-26}\\,\\mathrm{kg}\\)、電荷は \\(q=1.28\\times10^{-18}\\,\\mathrm C\\) です。磁束密度は</p>\\[B=\\frac{2\\sqrt{2(2.656\\times10^{-26})(3.6\\times10^{-15})}}{(1.28\\times10^{-18})(0.30)}\\simeq0.072\\,\\mathrm T.\\]<p>未知核の質量は</p>\\[m_1=16\\,\\mathrm u\\times\\frac{3.6}{3.2}=18\\,\\mathrm u.\\]<p>よって質量数は 18 です。同じ \\(E_0\\) では</p>\\[d_1=0.30\\sqrt{18/16}\\simeq0.318\\,\\mathrm m,\\]<p>これは抵抗体の範囲 \\(0.20\\)〜\\(0.40\\,\\mathrm m\\) に入っています。</p>\\[s_1=\\frac{0.318\\ldots-0.20}{0.20}\\simeq0.59.\\]<p>差は約 \\(0.091\\)、誤差区間の半幅の和は \\(0.040\\) です。前者の方が大きいため、二つの原子核を区別できます。</p>"
+    }
+  ],
+  "numericalResult": "\\(B=0.072\\,\\mathrm T\\)、質量数18、\\(s_1=0.59\\)、規格化電流差は約0.091で区別可能。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      2
+    ],
+    "qualitative": [
+      1
+    ]
+  },
+  "animation": {
+    "kind": "none",
+    "omissionReason": "各粒子の半円軌道と定常的な規格化信号の関係が主題であり、時間経過の再生より軌道図と検出範囲グラフの比較が直接的。",
+    "staticAlternative": "設定図、解答1の力・速度図、解答2の規格化電流グラフ。"
+  },
+  "lecture": {
+    "title": "位置検出器の入力抵抗と質量分解能",
+    "html": "<p>実際の読み出し回路では、抵抗体の両端につながる回路の入力抵抗が完全にゼロとは限りません。ここでは両端に等しい抵抗 \\(r_e\\) が直列に付くモデルを考えます。左右の有効抵抗が \\(R_P+r_e,R_Q+r_e\\) なので、規格化電流は</p>\\[s_e=\\frac{R_P+r_e}{R+2r_e}=\\frac{R(d-a)/L+r_e}{R+2r_e}.\\]<p>位置が中央なら \\(s_e=1/2\\) のままですが、位置の変化に対する信号変化は小さくなります。</p>\\[s_e-\\frac12=\\frac{R}{R+2r_e}\\left(s-\\frac12\\right).\\]<p>例えば \\(r_e=R/2\\) なら位置感度は理想値の半分です。本問の電流差約0.091は約0.0455になり、同じ誤差幅0.040に対する余裕が小さくなります。質量が基準値に近いとき、\\(\\sqrt{1+\\delta}\\simeq1+\\delta/2\\) を用いると、\\(\\delta=(m-m_0)/m_0\\) に対して</p>\\[\\Delta s_e\\simeq\\frac{R}{R+2r_e}\\frac{d_0}{2L}|\\delta|.\\]<p>従って小さな質量差を見分けるには、読み出し抵抗や雑音を考慮する必要があります。実際の検出器では容量、信号増幅、電荷収集、粒子のエネルギー広がりも分解能を左右し、この単純な抵抗回路だけでは応答時間や雑音を予測できません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、既知の酸素原子核と未知の酸素原子核を同じ位置に当て、エネルギーの比から同位体を識別していました。磁場で荷電粒子を曲げる質量分析の原理と、抵抗性電極の両端に分かれる信号から位置を読む電荷分割法を組み合わせた装置です。実在の分析器や放射線検出器にもそれぞれの原理が使われます。</p><p>極稀に起こる意味のある行動です。おじさんは酸素原子核を何度も曲げていたばかりか、実際に質量数まで突き止めてしまいました。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学 2003年 物理 第1問（提示画像1–4頁）／大学の過去問公開・利用条件",
+      "url": "https://www.waseda.jp/inst/admission/undergraduate/past-test/",
+      "scope": "着想元は提示画像。磁場半平面と抵抗体の両端読み出しを確認。公式2003年冊子は未照合。URLは大学の利用条件であり原題掲載先ではない。2027-01-01確認。"
+    },
+    {
+      "title": "JEOL USA, Mass Spectrometry Basics, Magnetic Sector Mass Analyzers",
+      "url": "https://www.jeolusa.com/RESOURCES/Analytical-Instruments/Mass-Spectrometry-Basics",
+      "scope": "磁気セクター内の等速円運動とエネルギー掃引、質量分析の実用途。本文を2027-01-01確認。"
+    },
+    {
+      "title": "Two-point position measurements with multi-element detectors: resistive or capacitive charge division?",
+      "url": "https://air.unimi.it/handle/2434/208134",
+      "scope": "大学研究リポジトリの検索取得要旨で両端の信号分割法を独立確認。2027-01-01。全文取得不可。"
+    },
+    {
+      "title": "The Large-Area Detector for Small-Angle Neutron Scattering on iMATERIA at J-PARC",
+      "url": "https://www.mdpi.com/2412-382X/4/4/32",
+      "scope": "検索取得本文抜粋で抵抗性電極の電荷分割による位置検出を確認。2027-01-01。全文取得不可。"
+    }
+  ],
+  "rightsReview": "大学公式の現行利用条件は二次利用に別途許諾処理を求める。2003年原典の個別許諾・第三者権利は未確認。提示画像の原文・選択肢・図・数値・設問配列は利用しない。一般的な磁気偏向と抵抗性電極の信号分割を独立資料で確認し、規格化信号のグラフ・校正・等位置エネルギー比・分解能を新規設計した。",
+  "verification": "高校範囲の向心力、仕事、オームの法則、比例関係、誤差区間で自己試解。式・数値・端点を固有Nodeテストで検査。独立担当・人間試解、原典公式冊子の照合は未実施。"
+}
