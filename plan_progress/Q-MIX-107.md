@@ -1,6 +1,8 @@
 # Q-MIX-107 — 円筒を回して光の点を記録するおじさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261231-153727-mix107
+着手: 2026-12-31T15:47:29+09:00
 依存: FORM-WAV, FORM-MEC
 成果物: content/problems/mix/MIX-107.json、docs/audits/Q-MIX-107.md、自作図・検証
 
