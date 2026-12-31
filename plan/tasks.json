@@ -504,7 +504,14 @@
       "REV-EM-026-RC",
       "REV-EM-035-SHARED-BRANCH",
       "REV-MEC-126-CAPSTAN-DERIVATION",
-      "REV-MEC-126-PROBLEM-FIGURES"
+      "REV-MEC-126-PROBLEM-FIGURES",
+      "REF-IPHO-2021-2026",
+      "REF-IPHO-2016-2020",
+      "REF-IPHO-2011-2015",
+      "REF-IPHO-2001-2010",
+      "REF-IPHO-1991-2000",
+      "REF-IPHO-1981-1990",
+      "REF-IPHO-1967-1980"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -1214,7 +1221,14 @@
       "REF-JIKEI-OLDER-FOLLOWUP",
       "REF-JPHO-2010-2015-FOLLOWUP",
       "REF-JPHO-2016-2021-FOLLOWUP",
-      "REF-WASEDA-2015-2019-FOLLOWUP"
+      "REF-WASEDA-2015-2019-FOLLOWUP",
+      "REF-IPHO-2021-2026",
+      "REF-IPHO-2016-2020",
+      "REF-IPHO-2011-2015",
+      "REF-IPHO-2001-2010",
+      "REF-IPHO-1991-2000",
+      "REF-IPHO-1981-1990",
+      "REF-IPHO-1967-1980"
     ],
     "detail": "既存候補のD3/D4の推論深度を公開入試問題と照合し、難関・最難関だけで約100題の初期目標を監査。基礎・標準は別集計、総題数の上限なし。"
   },
@@ -4258,5 +4272,61 @@
       "REV-MEC-126-CAPSTAN-DERIVATION"
     ],
     "detail": "問1の単一円柱の全接触角・局所角と微小弧の幾何、問2の二円柱直列の張力・接触角をそれぞれ問題側に明示。力の分解・摩擦の向き・結論は解答側に保持。図番号・本文参照・SVG数式組版・PC/モバイル/印刷・固有ブラウザ検査を確認する。"
+  },
+  {
+    "id": "REF-IPHO-2021-2026",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（2021〜2026年）",
+    "asset": "docs/audits/REF-IPHO-2021-2026.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度最優先。IPhO 2021〜2026年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-2016-2020",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（2016〜2020年）",
+    "asset": "docs/audits/REF-IPHO-2016-2020.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 2016〜2020年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-2011-2015",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（2011〜2015年）",
+    "asset": "docs/audits/REF-IPHO-2011-2015.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 2011〜2015年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-2001-2010",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（2001〜2010年）",
+    "asset": "docs/audits/REF-IPHO-2001-2010.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 2001〜2010年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-1991-2000",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（1991〜2000年）",
+    "asset": "docs/audits/REF-IPHO-1991-2000.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 1991〜2000年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-1981-1990",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（1981〜1990年）",
+    "asset": "docs/audits/REF-IPHO-1981-1990.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 1981〜1990年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "REF-IPHO-1967-1980",
+    "kind": "research",
+    "title": "国際物理オリンピックの有意義な装置の虚無化調査（1967〜1980年）",
+    "asset": "docs/audits/REF-IPHO-1967-1980.md, plan/candidates.md, 採用・改訂子計画",
+    "dependencies": [],
+    "detail": "優先度高。IPhO 1967〜1980年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
   }
 ]
