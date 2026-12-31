@@ -1,0 +1,142 @@
+{
+  "id": "SHM-111",
+  "title": "ベルトコンベヤーの上で箱を往復させるおじさん",
+  "category": "SHM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "単振動",
+    "連成振動",
+    "摩擦",
+    "相対運動",
+    "運動方程式",
+    "近似",
+    "場合分け"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-HOOKE-01",
+    "MEC-FRICTION-01",
+    "MEC-NEWTON-01",
+    "MEC-WORK-01",
+    "SHM-PERIOD-01",
+    "SHM-ENERGY-01",
+    "SHM-INITIAL-01",
+    "SHM-COUPLED-01"
+  ],
+  "prerequisites": [
+    "静止摩擦と動摩擦",
+    "ばねの弾性力",
+    "単振動の周期とエネルギー",
+    "相対速度と仕事"
+  ],
+  "assumptions": [
+    "水平ベルトの速さは外部駆動により一定。箱の回転・浮き上がり・衝突はない。",
+    "ばねは軽く、水平でフックの法則に従う。摩擦係数は速度によらず一定。",
+    "滑走時間が十分短いとする近似は問4に限る。"
+  ],
+  "problem": "<p>あるおじさんは、一定の速さ \\(V\\) で右向きに動く水平なベルトコンベヤーの上に、質量がともに \\(m\\) の箱A、Bを置いた。天井から下げた固定梁と各箱を、ばね定数 \\(k_1,k_2\\) の水平なばねでそれぞれつないだ。さらに箱同士をばね定数 \\(k_0\\) の水平なばねでつないだ。</p><p>3本のばねがすべて自然長となる各箱の位置を、それぞれの変位 \\(x_A,x_B\\) の原点とする。右向きを正とし、箱AはBより左にある。各箱とベルトの静止摩擦係数を \\(\\mu_s\\)、動摩擦係数を \\(\\mu_d\\)（\\(0\\lt\\mu_d\\lt\\mu_s\\)）、重力加速度を \\(g\\) とする。箱は浮き上がらず、ばねは互いに干渉しない。ベルトは外部駆動により一定速度を保つ。</p><p>最初は全ばねが自然長で、両箱はベルトと同じ速度で動いている。おじさんはそれぞれの箱の位置を記録した。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 440 174\" role=\"img\" aria-label=\"水平ベルト上の二つの箱と、天井から下がる二つの固定梁。各箱を左側の梁に水平ばねでつなぎ、箱同士を別のばねで連結する。ベルトは右向き。\"><rect x=\"38\" y=\"10\" width=\"354\" height=\"12\" fill=\"#aab4be\"/><path d=\"M56 22V82H67V22M237 22V82H248V22\" fill=\"#aab4be\"/><rect x=\"24\" y=\"96\" width=\"392\" height=\"35\" rx=\"17.5\" fill=\"none\" stroke=\"#526575\" stroke-width=\"5\"/><circle cx=\"43\" cy=\"113.5\" r=\"12\" fill=\"#b8c4ce\" stroke=\"#526575\"/><circle cx=\"397\" cy=\"113.5\" r=\"12\" fill=\"#b8c4ce\" stroke=\"#526575\"/><rect x=\"139\" y=\"66\" width=\"44\" height=\"27.5\" fill=\"#dbe7f0\" stroke=\"#195f99\"/><rect x=\"319\" y=\"66\" width=\"44\" height=\"27.5\" fill=\"#f3dfcb\" stroke=\"#a4521c\"/><polyline points=\"67,79 72,79 76.42857142857143,74 80.85714285714286,84 85.28571428571429,74 89.71428571428572,84 94.14285714285714,74 98.57142857142857,84 103,74 107.42857142857143,84 111.85714285714286,74 116.28571428571428,84 120.71428571428572,74 125.14285714285714,84 129.57142857142856,74 134,79 139,79\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.6\"/><polyline points=\"248,79 253,79 257.35714285714283,74 261.7142857142857,84 266.07142857142856,74 270.42857142857144,84 274.7857142857143,74 279.14285714285717,84 283.5,74 287.85714285714283,84 292.2142857142857,74 296.57142857142856,84 300.92857142857144,74 305.2857142857143,84 309.64285714285717,74 314,79 319,79\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.6\"/><polyline points=\"183,88 188,88 197,83 206,93 215,83 224,93 233,83 242,93 251,83 260,93 269,83 278,93 287,83 296,93 305,83 314,88 319,88\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.6\"/><text x=\"94\" y=\"71\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">k<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">1</tspan></text><text x=\"270\" y=\"71\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">k<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">2</tspan></text><text x=\"205\" y=\"62\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">k<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">0</tspan></text><text x=\"154\" y=\"85\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">m</text><text x=\"334\" y=\"85\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">m</text><text x=\"160\" y=\"57\" text-anchor=\"middle\">A</text><text x=\"341\" y=\"57\" text-anchor=\"middle\">B</text><path d=\"M72 113L115 113l-6.143077933232609 3.355978770229421M115 113l-6.143077933232609 -3.355978770229421\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.8\"/><text x=\"82\" y=\"139\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">V</text><path d=\"M330 149L405 149l-6.143077933232609 3.355978770229421M405 149l-6.143077933232609 -3.355978770229421\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.8\"/><text x=\"410\" y=\"153\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">x</text><text x=\"200\" y=\"164\" text-anchor=\"middle\" font-size=\"12\">水平に動くベルト</text></svg>",
+    "caption": "図1　箱A・B、固定梁と各箱のばね、箱間のばね。固定梁と箱間ばねは奥行き方向にずらし、干渉しないようにしてある。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>各箱が受ける水平方向のばねの合力を、符号を含めて \\(x_A,x_B,k_1,k_2,k_0\\) で表せ。両箱がベルトに対して静止したまま運ばれる間に必要な摩擦力を求め、\\(k_1\\gt k_2\\) の場合、どちらの箱が最初に滑り出すか、その瞬間の変位と時刻を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>ここでは \\(k_1=k_2=k\\) とし、両箱は対称な運動をするものとする。滑走が始まった直後から、次にベルトとの相対速度が0になるまでを考える。各箱の運動方程式を立て、単振動の中心 \\(c\\)、角振動数 \\(\\omega\\)、滑り始めの変位 \\(x_+\\) を求めよ。また、次にベルトと同じ速度になる変位 \\(x_-\\) を求め、その位置で再びベルトと一体で動けることを確かめよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問2の状態で、1回の滑走に要する時間を \\(\\tau\\) とする。再固着後から次の滑走開始までの時間、1周期 \\(T\\)、1周期に箱2個とベルトとの間で発生する熱量 \\(Q\\) を求めよ。摩擦は箱とベルトの相対的な滑りによって発熱することに注意せよ。</p><p>さらに \\(V\\) が十分小さいときの \\(\\tau\\) の近似値を求め、\\(T,Q\\) の主要項を示せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>今度は \\(k_1\\gt k_2\\) とする。最初に箱Aが滑り出す瞬間の両箱の変位を \\(b\\) とおく。滑走中にベルトが進む距離を無視できるほど \\(V\\) が小さいとし、箱Bがベルトに固着したままの場合を仮定する。箱Aの単振動の中心と、最初に左へ最も戻るまでの距離 \\(D\\) を求めよ。</p><p>この間に箱Bに必要な静止摩擦力の最大値を求め、箱Bの滑りが誘発されないための条件を \\(k_0,k_1,k_2,\\mu_s,\\mu_d\\) で表せ。等号の場合は滑り出す限界とする。結合ばねが強いほど箱Bの滑りを誘発しやすくなる理由も述べよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>おじさんは \\(m=1.0\\,\\mathrm{kg}\\)、\\(g=10\\,\\mathrm{m/s^2}\\)、\\(\\mu_s=0.60\\)、\\(\\mu_d=0.40\\)、\\(V=0.010\\,\\mathrm{m/s}\\) とした。</p><p>まず \\(k_1=k_2=20\\,\\mathrm{N/m}\\) の場合の周期と1周期の発熱量を問3の主要項で求めよ。次に \\(k_1=20\\,\\mathrm{N/m},\\,k_2=10\\,\\mathrm{N/m}\\) の場合、\\(k_0=20\\,\\mathrm{N/m}\\) と \\(100\\,\\mathrm{N/m}\\) の各設定で、箱Bの滑りが最初の箱Aの滑走中に誘発されるかを判定せよ。限界の結合ばね定数も求めよ。有効数字2桁で答えよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>箱間のばねの伸びは \\(x_B-x_A\\) です。Aには右向き、Bには左向きを正の伸びに対する力として作用するので、ばね合力の符号付き成分は</p>\\[F_A=-k_1x_A+k_0(x_B-x_A),\\quad F_B=-k_2x_B-k_0(x_B-x_A).\\]<figure><svg viewBox=\"0 0 420 174\" role=\"img\" aria-label=\"滑走中の箱A、Bの重力、垂直抗力、ばね合力と摩擦力を示す。ばね合力の矢印は左向きの例。\"><rect x=\"83\" y=\"67\" width=\"50\" height=\"38\" fill=\"#dbe7f0\" stroke=\"#195f99\"/><rect x=\"285\" y=\"67\" width=\"50\" height=\"38\" fill=\"#f3dfcb\" stroke=\"#a4521c\"/><path d=\"M108 67L108 22l3.3559787702294206 6.143077933232609M108 22l-3.3559787702294215 6.143077933232608\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.8\"/><path d=\"M108 86L108 145l-3.3559787702294215 -6.143077933232608M108 145l3.3559787702294206 -6.143077933232609\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.8\"/><path d=\"M83 82L32 82l6.143077933232608 -3.355978770229422M32 82l6.143077933232609 3.35597877022942\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.8\"/><path d=\"M108 105L165 105l-6.143077933232609 3.355978770229421M165 105l-6.143077933232609 -3.355978770229421\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.8\"/><path d=\"M310 67L310 22l3.3559787702294206 6.143077933232609M310 22l-3.3559787702294215 6.143077933232608\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.8\"/><path d=\"M310 86L310 145l-3.3559787702294215 -6.143077933232608M310 145l3.3559787702294206 -6.143077933232609\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.8\"/><path d=\"M285 82L234 82l6.143077933232608 -3.355978770229422M234 82l6.143077933232609 3.35597877022942\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.8\"/><path d=\"M310 105L365 105l-6.143077933232609 3.355978770229421M365 105l-6.143077933232609 -3.355978770229421\" fill=\"none\" stroke=\"#526575\" stroke-width=\"1.8\"/><text x=\"114\" y=\"25\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">N</text><text x=\"114\" y=\"150\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">mg</text><text x=\"27\" y=\"72\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">F<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">A</tspan></text><text x=\"166\" y=\"111\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">f<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">A</tspan></text><text x=\"316\" y=\"25\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">N</text><text x=\"316\" y=\"150\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">mg</text><text x=\"229\" y=\"72\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">F<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">B</tspan></text><text x=\"366\" y=\"111\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">f<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">B</tspan></text><text x=\"108\" y=\"88\" text-anchor=\"middle\">A</text><text x=\"310\" y=\"88\" text-anchor=\"middle\">B</text></svg><figcaption>図2　ばね合力と摩擦力が反対向きの状態の自由物体図。F は符号付きのばね合力（矢印は左向きの場合）、f は摩擦力。固着・滑走に応じ摩擦の値が変わる。</figcaption></figure><p>鉛直方向はつり合い、各垂直抗力は \\(mg\\) です。固着中は速度一定で \\(x_A=x_B=Vt\\)。箱間ばねは自然長なので必要な静止摩擦力は右向きに \\(k_1Vt,k_2Vt\\) です。最大静止摩擦力はともに \\(\\mu_smg\\) であり、\\(k_1\\gt k_2\\) ならAが先に限界に達します。</p>\\[\\boxed{b=\\frac{\\mu_smg}{k_1},\\quad t_b=\\frac{\\mu_smg}{k_1V}}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>両箱の変位が等しい対称運動では箱間ばねの力は0です。滑り始めの変位は \\(x_+=\\mu_smg/k\\)。直後には左向きの加速度が生じ、箱はベルトより遅くなるので動摩擦力は右向きに \\(\\mu_dmg\\) です。問1の力の図に対応し、各箱について</p>\\[ma=-kx+\\mu_dmg=-k(x-c),\\quad \\boxed{c=\\frac{\\mu_dmg}{k}},\\quad\\boxed{\\omega=\\sqrt{\\frac{k}{m}}}.\\]<p>この滑走区間では一定の動摩擦力を中心の移動に含められます。単振動として \\(\\frac12mv^2+\\frac12k(x-c)^2\\) が一定です。滑走開始と再び同速になる時点はいずれも \\(v=V\\) なので、中心からの変位の絶対値は同じです。単振動の位相を考えると最初の再同速は中心の反対側です。\\(a_0=x_+-c=(\\mu_s-\\mu_d)mg/k\\gt0\\) とおくと</p>\\[\\boxed{x_+=c+a_0,\\quad x_-=c-a_0=\\frac{(2\\mu_d-\\mu_s)mg}{k}}.\\]<p>再固着に必要な摩擦力は \\(kx_-\\)（符号付き）で、\\(|2\\mu_d-\\mu_s|\\lt\\mu_s\\) より最大静止摩擦力の範囲内です。したがって再固着できます。滑走中に箱が一瞬停止してもベルトは右に動き続けるため、摩擦の向きはその停止で反転しません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>固着中は速度 \\(V\\) で距離 \\(2a_0\\) を進むので、固着時間は \\(2a_0/V\\) です。</p>\\[\\boxed{T=\\frac{2a_0}{V}+\\tau}.\\]<p>滑走中にベルトは \\(V\\tau\\) 進み、箱は正味 \\(x_--x_+=-2a_0\\) 移動します。その間ずっと箱の速度はベルトより小さいので、相対的な滑り距離は \\(V\\tau+2a_0\\)。2個分の動摩擦力を掛け、</p>\\[\\boxed{Q=2\\mu_dmg(V\\tau+2a_0)}.\\]<p>固着時には相対的な滑りがないため、この理想模型では発熱しません。滑走開始からの時刻を \\(u\\) とすると、高校の単振動の初期条件から</p>\\[x-c=a_0\\cos\\omega u+\\frac V\\omega\\sin\\omega u.\\]<p>速度は \\(-a_0\\omega\\sin\\omega u+V\\cos\\omega u\\)。\\(V/(a_0\\omega)\\) が十分小さいとき、振幅はほぼ \\(a_0\\) で、中心の反対側までの時間はほぼ半周期 \\(\\pi/\\omega\\) です。厳密には再同速の条件を半角公式で整理すると \\(\\tan(\\omega\\tau/2)=-a_0\\omega/V\\)、\\(\\pi\\lt\\omega\\tau\\lt2\\pi\\) となります。</p><p>\\(V\\tau\\ll2a_0\\) なら滑走時間も固着時間より十分短く、</p>\\[\\boxed{\\tau\\simeq\\frac{\\pi}{\\omega},\\quad T\\simeq\\frac{2a_0}{V},\\quad Q\\simeq4\\mu_dmg\\,a_0}.\\]<p>1周期後の箱とばねの力学的状態は元に戻るため、この熱は外部駆動装置の仕事によって供給されます。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>箱Bが固着していると仮定し、その滑走時間中の変位を \\(b\\) に固定して近似します。Aの滑り出し直後の動摩擦は右向きです。Aに対し</p>\\[ma=-(k_1+k_0)x_A+k_0b+\\mu_dmg.\\]<p>中心 \\(c_A=(k_0b+\\mu_dmg)/(k_1+k_0)\\)、角振動数 \\(\\sqrt{(k_1+k_0)/m}\\) です。初速度は十分小さいので、左端は中心から反対側に同じ距離だけ離れた位置。\\(k_1b=\\mu_smg\\) を使うと</p>\\[\\boxed{D=2(b-c_A)=\\frac{2(\\mu_s-\\mu_d)mg}{k_1+k_0}}.\\]<p>Aが左へ戻るほど箱間ばねが伸び、Bを左へ引く力が増えます。Bのばね合力は \\(-k_2b-k_0(b-x_A)\\)。必要な右向き静止摩擦力はAが左端にあるとき最大で、</p>\\[f_{B,\\max}=k_2b+k_0D.\\]<p>これが最大静止摩擦力を超えない条件を代入して整理すると</p>\\[\\boxed{\\frac{k_2}{k_1}+\\frac{2k_0}{k_1+k_0}\\left(1-\\frac{\\mu_d}{\\mu_s}\\right)\\le1}.\\]<p>等号は限界です。不等式を破る場合は、仮定したBの固着が途中で破れます。それ以降はA、Bを別々の運動方程式で扱う必要があり、ここで求めた左端までAが到達するとは限りません。\\(k_0/(k_1+k_0)\\) は \\(k_0\\) とともに増すので、Bへ伝わる力の増加分が大きくなります。ただし強い結合でも摩擦係数比・ばね定数比によっては限界に達しない場合があり、必ず同期するわけではありません。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>対称の場合は \\(a_0=(0.60-0.40)10/20=0.10\\,\\mathrm m\\)。したがって</p>\\[\\boxed{T\\simeq20\\,\\mathrm s},\\quad \\boxed{Q\\simeq1.6\\,\\mathrm J}.\\]<p>滑走時間は約 \\(\\pi/\\sqrt{20}=0.70\\,\\mathrm s\\) で、固着時間の約3.5%です。主要項の近似は妥当ですが、有限速度での正確な周期は約20.71 sです。</p><p>非対称の場合は \\(b=0.30\\,\\mathrm m\\)。箱Bの必要摩擦力の最大値は仮に固着が継続すると</p>\\[f_{B,\\max}=3.0+\\frac{4.0k_0}{20+k_0}\\quad(\\mathrm N).\\]<p>\\(k_0=20\\,\\mathrm{N/m}\\) では \\(f_{B,\\max}=5.0\\,\\mathrm N\\lt6.0\\,\\mathrm N\\) なので誘発されません。\\(k_0=100\\,\\mathrm{N/m}\\) では最大値の予測が \\(6.3\\,\\mathrm N\\gt6.0\\,\\mathrm N\\) なので、それに達する前にBが滑ります。等号から \\(3(20+k_0)=4k_0\\)、よって</p>\\[\\boxed{k_{0,\\mathrm{lim}}=60\\,\\mathrm{N/m}}.\\]<p>この限界は低速近似の値です。有限のベルト速度ではBも移動するため、限界付近ではその影響を無視できません。</p>"
+    }
+  ],
+  "numericalResult": "低速近似で周期20 s、2箱の発熱1.6 J。結合20 N/mでは誘発なし、100 N/mでは誘発あり、限界60 N/m。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "shm-111",
+    "afterQuestion": 5,
+    "params": {
+      "m": 1,
+      "g": 10,
+      "muS": 0.6,
+      "muD": 0.4,
+      "k1": 20,
+      "k2": 10,
+      "V": 0.01,
+      "k0": 20,
+      "total": 100,
+      "duration": 12
+    },
+    "caption": "図3　有限速度での二箱の運動の数値計算。青がA、茶がB。固着・滑走の切替と結合の影響を比較する。水平変位は表示用に拡大。再生時間は物理時間と異なる。",
+    "learningGoal": "結合ばねを強くすると、先に滑る箱の変位が他方の静止摩擦限界を超えさせることがある。対称条件では結合ばねが変形しないことも確認する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>ばねと摩擦による固着・滑りの繰り返しはスティックスリップ現象と呼ばれます。複数の箱をばねで結合した装置は、断層の一部分が滑ったときに隣の部分の滑りを引き起こす過程を研究するBurridge–Knopoff模型の実験にも利用されています。実際に複数の箱をばねでつないでベルト上に載せた実験が報告されています。実際の断層では摩擦の速度・状態依存性なども重要で、本問の一定摩擦係数は単純化です。</p><p>おじさんはベルトの上に箱を載せ、運ばれないようにばねを取り付け、二つの箱がいつ戻るのかを記録していました。ベルトは今日も何も運ばずに動いています。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2007年度 物理 第1問（提示画像）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31に提示された第1問[A][B]の図・問題を確認。公式リンクは現行の過去問・二次利用窓口であり、2007年の原本URLではない。装置の着想元。"
+    },
+    {
+      "title": "Experiments on Burridge-Knopoff Model with Sandpaper Covered Surfaces",
+      "url": "https://www.jstage.jst.go.jp/article/trol/3/5/3_5_289/_article/-char/ja",
+      "scope": "移動ベルト、固定天井へのばね、箱間ばねからなる実在研究装置の独立確認。図・実験データの転載なし。"
+    }
+  ],
+  "rightsReview": "origin: inspired。現行Science Tokyo公式の過去問二次利用申請窓口を2026-12-31確認。原典の創作的表現の二次利用許諾は未取得。実在の一般的なばね・箱・ベルト機構を独立学術資料で確認し、その機能的構造のみ維持。問題文・図・数値・誘導は新規作成。最初から二箱で一般式を立て、対称モードと相対滑り距離・発熱を新設。原典画像は掲載しない。",
+  "verification": "高校範囲の自己試解、単振動エネルギー、再固着条件、熱収支、低速近似の成立条件、有限速度との区別、結合の極限を検算。固有単体・ブラウザ検査を追加。独立した人間の試解・目視は未実施。",
+  "lecture": {
+    "title": "大学入門：結合振動と摩擦による状態遷移",
+    "html": "<p>対称な \\(k_1=k_2=k\\) の場合に、二箱がともにベルトより遅く滑る区間を考えます。\\(X=(x_A+x_B)/2\\)、\\(d=x_B-x_A\\) と定義します。2本の運動方程式を足し、引くと、</p>\\[m\\ddot X=-kX+\\mu_dmg,\\quad m\\ddot d=-(k+2k_0)d.\\]<p>和のモードの角振動数は \\(\\sqrt{k/m}\\)、差のモードは \\(\\sqrt{(k+2k_0)/m}\\)。問2の完全対称な運動は初期条件 \\(d=\\dot d=0\\) なので差のモードが励起されません。結合ばねを強くしても、この対称解の周期自体は変わりません。</p><p>片方が固着すると、その箱の速度は \\(V\\) に拘束されるので、同じモード分解はそのまま使えません。一般には固着なら \\(\\dot x_i=V,\\ |F_i|\\le\\mu_smg\\)、滑走なら \\(m\\ddot x_i=F_i-\\mu_dmg\\,\\mathrm{sgn}(\\dot x_i-V)\\) とし、摩擦限界・相対速度0のイベントで状態を切り替えます。位置と速度は連続ですが加速度は跳ぶことがあります。このような区分力学系では、各区間が単振動であっても全時間の運動は単一の正弦波ではありません。</p><p>問4はBが固着している区間に限ってAの単振動を解き、仮定の自己整合性を検査したものです。限界を超えた後の連鎖、長時間の同期や不規則な運動は両方の状態を追う必要があります。有限速度・摩擦の履歴・実際の断層の構造を含むモデルではさらに複雑になります。</p>"
+  }
+}
