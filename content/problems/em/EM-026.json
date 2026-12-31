@@ -10,7 +10,7 @@
     "電磁誘導",
     "グラフ",
     "数値計算",
-    "交流",
+    "交流回路",
     "コンデンサー"
   ],
   "difficulty": "D3",
@@ -166,9 +166,14 @@
       "scope": "渦電流の技術応用。2026-12-30検索結果確認。"
     },
     {
-      "title": "OpenStax University Physics Volume 2, 15.3 Simple AC Circuits",
-      "url": "https://openstax.org/books/university-physics-volume-2/pages/15-3-simple-ac-circuits",
-      "scope": "抵抗と容量の交流応答、実効値と位相の一般法則。既存公式集と照合。"
+      "title": "OpenStax University Physics Volume 2, 15.2 Simple AC Circuits",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/15-2-simple-ac-circuits",
+      "scope": "抵抗・容量の交流応答、実効値と位相の一般法則。2026-12-31検索結果と既存公式集を照合。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 15.3 RLC Series Circuits with AC",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/15-3-rlc-series-circuits-with-ac",
+      "scope": "直列交流回路のインピーダンスと位相。2026-12-31検索結果確認。"
     }
   ],
   "rightsReview": "固定枠・時間変化磁場・抵抗および容量をつなぐ一般機構を維持した独立設計。原典の文章、図、数値、特徴的な操作列・誘導は不使用。非対称磁場の局所力積、固定周波数での抵抗電力最大化を独立課題にする。ブリッジは別問題。原典の転載・翻案許諾は未取得。",
