@@ -1,0 +1,146 @@
+{
+  "id": "EM-049",
+  "title": "磁場を強くして糸をたるませるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "磁場",
+    "電磁誘導",
+    "電場",
+    "荷電粒子",
+    "円運動",
+    "拘束条件",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-FLUX-01",
+    "EM-FARADAY-01",
+    "EM-FIELD-01",
+    "EM-LORENTZ-01",
+    "MEC-CIRCULAR-01",
+    "MEC-NEWTON-01"
+  ],
+  "prerequisites": [
+    "磁束とレンツの法則",
+    "ローレンツ力",
+    "円運動の向心加速度"
+  ],
+  "assumptions": [
+    "非相対論的な理想粒子と伸びない軽い絶縁糸。重力・放射・糸の太さ・粒子が作る電磁場は無視する。",
+    "磁場は軌道を含む円盤内で一様、面に垂直。誘導電場は軸対称で接線方向のみとする。糸は引くことだけができる。"
+  ],
+  "problem": "<p>あるおじさんは、中心 O に固定した長さ \\(L\\) の糸の先に、質量 \\(M\\)、正電荷 \\(q\\) の粒子をつないだ。水平面の手前向きに一様な磁束密度 \\(B_i>0\\) の磁場をかけ、粒子を上から見て時計回りに速さ \\(u\\) で円運動させた。初めは糸が張っている。</p><p>時刻 \\(t=0\\) から磁束密度を \\(B=B_i+st\\)（\\(s>0\\)）と変化させる。おじさんは初速を変えて同じ操作を繰り返し、糸の張力が初めてゼロになる時刻を記録した。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"水平円軌道、固定点O、糸、正電荷、時計回りの初速度、手前向き磁場\"><rect x=\"12\" y=\"12\" width=\"376\" height=\"196\" rx=\"4\" fill=\"#edf5fa\"/><g fill=\"#39785d\" font-size=\"18\"><text x=\"45\" y=\"35\">⊙</text><text x=\"45\" y=\"185\">⊙</text><text x=\"95\" y=\"35\">⊙</text><text x=\"95\" y=\"185\">⊙</text><text x=\"145\" y=\"35\">⊙</text><text x=\"145\" y=\"185\">⊙</text><text x=\"195\" y=\"35\">⊙</text><text x=\"195\" y=\"185\">⊙</text><text x=\"245\" y=\"35\">⊙</text><text x=\"245\" y=\"185\">⊙</text><text x=\"295\" y=\"35\">⊙</text><text x=\"295\" y=\"185\">⊙</text><text x=\"345\" y=\"35\">⊙</text><text x=\"345\" y=\"185\">⊙</text></g><circle cx=\"190\" cy=\"110\" r=\"72\" fill=\"none\" stroke=\"#708391\" stroke-dasharray=\"5 4\"/><path d=\"M190 110H262\" stroke=\"#263746\" stroke-width=\"2.5\"/><circle cx=\"190\" cy=\"110\" r=\"4\" fill=\"#263746\"/><circle cx=\"262\" cy=\"110\" r=\"7\" fill=\"#195f99\"/><path d=\"M262 122V162l-5-8m5 8 5-8\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"174\" y=\"105\" font-size=\"14\">O</text><text x=\"221\" y=\"101\" font-size=\"16\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">L</text><text x=\"276\" y=\"106\" font-size=\"16\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">+q</text><text x=\"272\" y=\"147\" font-size=\"16\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">u</text><text x=\"34\" y=\"95\" font-size=\"16\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">B</text></svg>",
+    "caption": "図1　円軌道の上面図。⊙は紙面の手前向きの磁場。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>磁場が一定のとき、糸が張ったまま円運動できる初速の条件を求めよ。次に磁場が増加するとき、円周上に生じる誘導電場の向きと大きさを求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>糸が張っている間の速さ \\(v(t)\\) と張力 \\(T(t)\\) を導け。張力が初めてゼロとなる時刻 \\(t_*\\) を求め、そのとき速さがゼロでない理由を述べよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(0\\le t\\le t_*\\) における張力のグラフを概形で描け。初期値、零点、増減と曲線の形を示せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>初速 \\(u_1,u_2\\)（\\(u_2>u_1\\)）の二試行で張力がゼロになる時刻を \\(t_1,t_2\\) と測った。これらから \\(s,B_i\\) を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(L=0.20\\,\\mathrm m,\\ M=2.0\\times10^{-15}\\,\\mathrm{kg},\\ q=2.0\\times10^{-12}\\,\\mathrm C,\\ u_1=3.0\\,\\mathrm{m/s},\\ u_2=4.0\\,\\mathrm{m/s},\\ t_1=2.0\\,\\mathrm s,\\ t_2=4.0\\,\\mathrm s\\) とする。\\(s,B_i\\)、第1試行の \\(t=1.0\\,\\mathrm s\\) の張力と、張力がゼロになる瞬間の速さを単位付きで求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>正電荷は時計回りに進むので、右ねじの関係から磁気力 \\(qvB\\) は中心向きです。糸の張力も中心向きであり、磁場が一定の初期状態では</p><figure><svg viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"粒子への内向き張力と磁気力、接線方向の電気力\"><circle cx=\"250\" cy=\"76\" r=\"8\" fill=\"#195f99\"/><path d=\"M250 76H90l8-5m-8 5 8 5M250 76H168l8-5m-8 5 8 5M250 76V160l-5-8m5 8 5-8\" stroke=\"#263746\" stroke-width=\"2\" fill=\"none\"/><path d=\"M250 76H90\" stroke=\"#32785d\" stroke-width=\"2.5\"/><path d=\"M250 76H168\" stroke=\"#a54f22\" stroke-width=\"3\"/><text x=\"35\" y=\"76\" font-size=\"14\">中心方向</text><text x=\"95\" y=\"65\" font-size=\"16\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">qvB</text><text x=\"180\" y=\"98\" font-size=\"16\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">T</text><text x=\"263\" y=\"134\" font-size=\"16\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">qE</text><text x=\"264\" y=\"166\" font-size=\"14\">接線方向</text><text x=\"38\" y=\"207\" font-size=\"13\">糸が張っているとき、重力は無視</text></svg><figcaption>図2　粒子の力。磁場一定時には接線方向の電気力はゼロ。</figcaption></figure>\\[\\frac{Mu^2}{L}=T(0)+quB_i\\]<p>したがって \\(u>0\\) に対して \\(T(0)>0\\) となる条件は</p>\\[\\boxed{u>\\frac{qLB_i}{M}}\\]<p>磁場の増加を打ち消す向きの電流を想像すると、誘導電場は時計回りです。円周の長さは \\(2\\pi L\\)、磁束の増加率は \\(\\pi L^2s\\) なので、</p>\\[2\\pi L E=\\pi L^2s,\\qquad \\boxed{E=\\frac{Ls}{2}}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>図2の接線方向には電気力だけが働くので、速さの増加率は一定です。\\(a=qLs/(2M)\\) と置くと、</p>\\[M\\frac{\\Delta v}{\\Delta t}=qE,\\qquad \\boxed{v(t)=u+at}.\\]<p>中心方向の加速度の大きさは \\(v^2/L\\) です。張力と磁気力を足して</p>\\[\\frac{Mv^2}{L}=T+qv(B_i+st).\\]<p>ここで \\(D=u-qLB_i/M>0\\) と置けば、\\(qLs/M=2a\\) であるため</p>\\[\\begin{aligned}T&=\\frac{Mv}{L}\\left(v-\\frac{qL(B_i+st)}M\\right)\\\\&=\\boxed{\\frac{M}{L}(u+at)(D-at)}.\\end{aligned}\\]<p>\\(u+at>0\\) なので最初の零点は \\(D-at=0\\) です。</p>\\[\\boxed{t_*=\\frac{D}{a}=\\frac{2}{s}\\left(\\frac{Mu}{qL}-B_i\\right)}.\\]<p>このとき \\(v=u+D>0\\)。磁気力だけで必要な向心力を供給できるため糸の張力が不要になります。以後は糸が押せないので、同じ半径の式を延長しません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>張力は \\(T=(M/L)[uD+a(D-u)t-a^2t^2]\\)。\\(0<D<u\\) より一次の係数も二次の係数も負です。したがって初期値 \\(MuD/L\\) から単調に減少する上に凸の放物線となり、\\(t_*\\) でゼロになります。</p>\\[\\frac{T}{T(0)}=\\left(1+\\frac Du\\frac{t}{t_*}\\right)\\left(1-\\frac{t}{t_*}\\right).\\]<figure><svg viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"張力が単調減少し下に凸ではなく上に凸の曲線で零に達する規格化模式図\"><path d=\"M55 22V178H370\" fill=\"none\" stroke=\"#263746\" stroke-width=\"1.5\"/><path d=\"M55 43H345M345 43V178\" stroke=\"#83939e\" stroke-dasharray=\"4 4\" fill=\"none\"/><path d=\"M55 43 Q200 88 345 178\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><text x=\"42\" y=\"48\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"43\" y=\"194\" font-size=\"13\">0</text><text x=\"345\" y=\"194\" font-size=\"13\">1</text><text x=\"65\" y=\"19\" font-size=\"16\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">T/T(0)</text><text x=\"355\" y=\"211\" font-size=\"16\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">t/t<tspan baseline-shift='sub' font-size='11'>*</tspan></text></svg><figcaption>図3　規格化した張力の概形（曲率は D/u に依存）。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>各試行について張力消失条件を適用します。</p>\\[\\frac{Mu_1}{qL}=B_i+\\frac{st_1}{2},\\qquad \\frac{Mu_2}{qL}=B_i+\\frac{st_2}{2}.\\]<p>差を取ると未知の初期磁場が消え、変化率が決まります。これを一式目に戻します。</p>\\[\\boxed{s=\\frac{2M(u_2-u_1)}{qL(t_2-t_1)}},\\qquad \\boxed{B_i=\\frac{Mu_1}{qL}-\\frac{st_1}{2}}.\\]"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(qL/M=200\\,\\mathrm{m/(s\\,T)}\\) より</p>\\[s=\\frac{2(4.0-3.0)}{200(4.0-2.0)}=\\boxed{5.0\\times10^{-3}\\,\\mathrm{T/s}},\\]\\[B_i=\\frac{3.0}{200}-\\frac{(5.0\\times10^{-3})2.0}{2}=\\boxed{1.0\\times10^{-2}\\,\\mathrm T}.\\]<p>加速度 \\(a=0.50\\,\\mathrm{m/s^2}\\)、第1試行の \\(D=1.0\\,\\mathrm{m/s}\\)。従って \\(t=1.0\\,\\mathrm s\\) では</p>\\[T=\\frac{2.0\\times10^{-15}}{0.20}(3.5)(0.50)=\\boxed{1.8\\times10^{-14}\\,\\mathrm N}\\]<p>（丸め前は \\(1.75\\times10^{-14}\\,\\mathrm N\\)）。消失瞬間には</p>\\[v=3.0+0.50\\times2.0=\\boxed{4.0\\,\\mathrm{m/s}}.\\]<p>確認するとその時刻の磁束密度は \\(0.020\\,\\mathrm T\\) で、\\(qLB/M=4.0\\,\\mathrm{m/s}\\) と一致します。</p>"
+    }
+  ],
+  "numericalResult": "問(5)：\\(s=5.0\\times10^{-3}\\,\\mathrm{T/s}, B_i=1.0\\times10^{-2}\\,\\mathrm T,T=1.8\\times10^{-14}\\,\\mathrm N,v=4.0\\,\\mathrm{m/s}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      2
+    ]
+  },
+  "animation": {
+    "kind": "em-049",
+    "afterQuestion": 5,
+    "params": {
+      "L": 0.2,
+      "M": 2e-15,
+      "q": 2e-12,
+      "Bi": 0.01,
+      "s": 0.005,
+      "u1": 3,
+      "u2": 4
+    },
+    "caption": "糸が張っている期間だけを表示。時間を各試行の消失時刻で規格化した比較。",
+    "learningGoal": "二つの初速で粒子が加速しながら張力がゼロに近づく様子を比較する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは粒子を加速させて、糸が引かなくなるまでの時間を二回も測ったらしい。磁場の時間変化を逆算できる理想的な測定ではあるが、粒子に糸を結ぶ必要があったのかは謎である。</p><p>実在の粒子加速器では、時間変化する磁場に伴う電場で荷電粒子へ仕事をする方法がある。磁気力自体は速度に垂直で仕事をしない。ここでの糸は紙上の拘束で、実際の加速器の部品ではない。</p>"
+  },
+  "lecture": {
+    "title": "誘導電場と粒子のエネルギー",
+    "html": "<p>軸対称な場では、円周に沿った電場の積分が磁束変化率の負になります。反時計回りを正とすると</p>\\[\\oint_C\\boldsymbol E\\cdot d\\boldsymbol l=-\\frac{d\\Phi}{dt},\\qquad E_\\theta(r)=-\\frac{rs}{2}.\\]<p>糸の張力と磁気力は速度に垂直なので、運動エネルギーの変化率は電気力の仕事率だけです。</p>\\[\\frac{d}{dt}\\left(\\frac12Mv^2\\right)=qEv=qE(u+at).\\]<p>積分すると増加量は \\(qE(ut+at^2/2)\\) となり、\\(Ma=qE\\) を使えば \\(\\frac12M[(u+at)^2-u^2]\\) に一致します。粒子が磁場から直接エネルギーを得るのではなく、磁場を変える外部装置がつくる電場を介してエネルギーを得るのです。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田理工物理2022年 第1問 問1–2（提示画像1–2頁）",
+      "url": "https://ameblo.jp/yama-ryu-0413/entry-12809373285.html",
+      "scope": "2026-12-31ユーザー提示画像を目視確認。機構の着想。公式冊子との同一性・利用条件は未確認。解説未参照。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 13.4 Induced Electric Fields",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-4-induced-electric-fields",
+      "scope": "軸対称な誘導電場の一般原理。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 11.3 Motion of a Charged Particle in a Magnetic Field",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field",
+      "scope": "磁気力と円運動の一般原理。"
+    }
+  ],
+  "rightsReview": "一般物理法則と糸による円運動拘束を独立構成。原典の画像、表現、数値、選択肢、誘導順は転載せず、二試行の逆問題・張力グラフを中心に新規設計。画像そのものは格納しない。",
+  "verification": "自己試解で力の方向、張力境界、次元、二試行逆代入、数値を検算。固有単体・ブラウザ検査を追加。独立担当・人間の初見試解、画像目視・公式冊子照合は未実施。"
+}
