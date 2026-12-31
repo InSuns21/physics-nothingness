@@ -39,7 +39,7 @@
   "diagram": {
     "kind": "svg",
     "svg": "<svg viewBox=\"0 0 420 235\" role=\"img\" aria-label=\"天井に糸でつるされた鉛直長方形コイル。上辺の初期高さが原点、鉛直下向きがx軸。切断後も同じ姿勢で落下し、紙面手前向き磁場は下ほど強い。\"><rect x=\"38\" y=\"20\" width=\"344\" height=\"12\" fill=\"#aebac2\"/><path d=\"M135 32V65\" stroke=\"#52616b\" stroke-width=\"2\"/><rect x=\"75\" y=\"65\" width=\"120\" height=\"62\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M285 32V46m0 20v30\" stroke=\"#52616b\" stroke-width=\"2\"/><rect x=\"225\" y=\"96\" width=\"120\" height=\"62\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><g stroke=\"#748694\" stroke-width=\"1\" fill=\"none\"><path d=\"M65 65H52M65 127H52M57 65V127M75 135v12M195 135v12M75 142H195\"/><path d=\"M195 65H370M345 96H370\" stroke-dasharray=\"4 4\"/><path d=\"M370 65V190l-4-7m4 7 4-7\"/></g><g fill=\"#263746\" font-size=\"14\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\"><text x=\"45\" y=\"99\">h</text><text x=\"135\" y=\"157\" text-anchor=\"middle\">ℓ</text><text x=\"377\" y=\"190\">x</text><text x=\"378\" y=\"98\">x</text></g><g font-size=\"12\" fill=\"#263746\"><text x=\"378\" y=\"65\">O</text><text x=\"135\" y=\"15\" text-anchor=\"middle\">切断前</text><text x=\"285\" y=\"15\" text-anchor=\"middle\">切断後</text><text x=\"210\" y=\"220\" text-anchor=\"middle\">紙面の手前向きの磁場は下ほど強い</text></g><g stroke=\"#32785d\" fill=\"#32785d\"><circle cx=\"24\" cy=\"82\" r=\"5\" fill=\"none\"/><circle cx=\"24\" cy=\"82\" r=\"1.5\"/><circle cx=\"24\" cy=\"130\" r=\"7\" fill=\"none\"/><circle cx=\"24\" cy=\"130\" r=\"2\"/><circle cx=\"24\" cy=\"184\" r=\"9\" fill=\"none\"/><circle cx=\"24\" cy=\"184\" r=\"2.5\"/><circle cx=\"210\" cy=\"184\" r=\"9\" fill=\"none\"/><circle cx=\"210\" cy=\"184\" r=\"2.5\"/></g></svg>",
-    "caption": "図1　切断前と切断後のコイル。巻線を重ねた長方形として示す。"
+    "caption": "図1　切断前と切断後のコイル。巻線を重ねた長方形として示す。 寸法と変位は模式的に示す。"
   },
   "questions": [
     {
@@ -114,7 +114,7 @@
       "L": 0.01,
       "tMax": 0.12
     },
-    "caption": "実線は自己誘導あり、破線は自己誘導なし。速度と電流をそれぞれの終端値で割って示す。",
+    "caption": "実線は自己誘導あり、破線は自己誘導なし。速度と電流をそれぞれの終端値で割って示す。 位置図の変位は見やすく拡大しており、コイルの寸法との縮尺は異なる。時間表示は物理時間。",
     "learningGoal": "電流の遅れが落下速度の行き過ぎを生み、速度・電流が異なる時刻に極値を取ることを確かめる。"
   },
   "column": {
