@@ -235,6 +235,11 @@ test('introduction is separate from study pages and accessible at both viewport 
       await page.goto(url);
       const nav=page.getByRole('navigation',{name:'共通ナビ'});
       const link=nav.getByRole('link',{name:'はじめに',exact:true});
+      const base=url===problem||url.startsWith('/categories/')?'../':'';
+      const header=page.locator('header.site-header');
+      await expect(header.locator('.brand')).toHaveAttribute('href',base+'index.html');
+      await expect(header.getByRole('link',{name:'問題一覧',exact:true})).toHaveCount(0);
+      await expect(header.locator('a[href="'+base+'index.html"]')).toHaveCount(1);
       await expect(link).toBeVisible();
       await expect(page.getByText(copy,{exact:true})).toHaveCount(0);
       const bounds=await nav.evaluate(el=>Array.from(el.querySelectorAll('a'),a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1;}));
@@ -246,10 +251,12 @@ test('introduction is separate from study pages and accessible at both viewport 
       await expect(page).toHaveURL(/\/about\.html$/);
       await expect(page.getByRole('heading',{name:'はじめに',exact:true})).toBeVisible();
       await expect(page.getByText(copy,{exact:true})).toBeVisible();
-      for(const [url,label] of [['index.html','問題一覧'],['formulas.html','公式集'],['extra.html','番外編']]){
+      for(const [url,label] of [['formulas.html','公式集'],['extra.html','番外編']]){
         await expect(page.locator('main').getByRole('link',{name:label,exact:true})).toHaveCount(0);
         await expect(page.getByRole('navigation',{name:'共通ナビ'}).getByRole('link',{name:label,exact:true})).toHaveAttribute('href',url);
       }
+      await expect(page.locator('header.site-header').getByRole('link',{name:'問題一覧',exact:true})).toHaveCount(0);
+      await expect(page.locator('main').getByRole('link',{name:'問題一覧',exact:true})).toHaveCount(0);
     }
     await page.screenshot({path:info.outputPath('about-'+width+'.png'),fullPage:true});
   }
