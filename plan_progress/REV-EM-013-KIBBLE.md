@@ -1,6 +1,9 @@
 # REV-EM-013-KIBBLE — EM-013のキッブルばかり機構・近似誘導の復元
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-em013-20261231T124523JST
+着手: 2026-12-31T12:45:23+09:00
+成果物パス: content/problems/em/EM-013.json、docs/audits/REV-EM-013-KIBBLE.md、固有アニメーション・テスト
 
 ## 指摘と優先度
 
