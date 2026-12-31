@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {capstanParams,capstanState,capstanAnimation,capstanGraphic} from '../src/physics/capstan-pair.mjs';
-const p={muA:2*Math.LN2/Math.PI,muB:2*Math.LN3/Math.PI,low:.2};
+const p={muA:2*Math.LN2/Math.PI,muB:2*Math.log(3)/Math.PI,low:.2};
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,String(a)+' != '+b);
 test('independent contact angles determine the static limits',()=>{
  for(const [a,b,r] of [[90,90,6],[180,90,12],[90,180,18],[0,90,3],[0,0,1],[180,180,36]]){
