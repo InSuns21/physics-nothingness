@@ -1,0 +1,9 @@
+import {angleParams,angleState,angleGraphic,angleOutput} from './physics/arrival-angle.mjs';
+export function attachAnglePlayer(root){
+ const p=angleParams(JSON.parse(root.dataset.animation)),slider=root.querySelector('[data-time]'),ratio=root.querySelector('[data-angle-ratio]'),play=root.querySelector('[data-play]'),graphic=root.querySelector('[data-angle-graphic]'),out=root.querySelector('[data-state]');let timer=null;
+ function draw(){const s=angleState(p,Number(slider.value),Number(ratio.value));slider.setAttribute('aria-valuetext',s.x.toFixed(4)+' / '+s.theta.toFixed(1)+'°');graphic.innerHTML=angleGraphic(p,s);out.textContent=angleOutput(s);}
+ function stop(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='再生';play.setAttribute('aria-pressed','false');}
+ play.addEventListener('click',()=>{if(timer!==null){stop();return;}if(Number(slider.value)>=p.maxTick)slider.value='0';const start=performance.now(),initial=Number(slider.value);play.textContent='停止';play.setAttribute('aria-pressed','true');timer=setInterval(()=>{slider.value=String(Math.min(p.maxTick,Math.floor(initial+p.maxTick*(performance.now()-start)/(1000*p.duration))));draw();if(Number(slider.value)>=p.maxTick)stop();},50);});
+ slider.addEventListener('input',()=>{stop();draw();});ratio.addEventListener('change',()=>{stop();draw();});root.querySelector('[data-reset]').addEventListener('click',()=>{stop();slider.value='0';ratio.value=String(p.longRatio);draw();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});root.closest('details')?.addEventListener('toggle',e=>{if(!e.target.open)stop();});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',stop);if('IntersectionObserver'in window)new IntersectionObserver(es=>{if(!es[0].isIntersecting)stop();}).observe(root);return stop;
+}
