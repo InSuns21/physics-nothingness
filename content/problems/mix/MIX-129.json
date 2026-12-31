@@ -44,7 +44,7 @@
   "problem": "<p>おじさんは崖の上に水平なばねと押し板を置き、崖から離れた地面に円筒を埋めた。円筒には質量 \\(M\\) のピストンがあり、その下に単原子分子理想気体 \\(n\\) mol が密封されている。ピストンの上には大気圧 \\(p_0\\) がかかる。初めは静止しており、上面は地面と同じ高さ、気体柱の長さは \\(\\ell\\) である。円筒とピストンは断熱性で、ピストンは摩擦なく鉛直方向にのみ動く。ピストンの半径を \\(r\\)、崖の端から円筒の中心までの水平距離を \\(L\\)、崖の高さを \\(h\\) とする。</p><p>おじさんは質量 \\(m\\)（\\(0<m<M\\)）の大きさを無視できる小球を押し板に当て、ばねを圧縮して静止させた後に放す。ばねの自然長で板が崖の端に達する。ばね定数を \\(k\\)、小球と崖の水平面との静止摩擦係数を \\(\\mu_{\\mathrm s}\\)、動摩擦係数を \\(\\mu_{\\mathrm d}\\)（\\(0\\le\\mu_{\\mathrm d}\\le\\mu_{\\mathrm s}\\)）とする。ばねと板の質量、板と面の摩擦、空気抵抗は無視する。小球がピストンに当たるとき、上面からの力積は鉛直方向のみで、衝突は弾性衝突である。運動は円筒の中心軸を含む鉛直面内に限り、小球は円筒の壁には当たらず、ピストンとは一度だけ衝突する。重力加速度の大きさを \\(g\\)、気体定数を \\(R\\) とする。</p>",
   "diagram": {
     "kind": "svg",
-    "svg": "<svg viewBox=\"0 0 490 270\" role=\"img\" aria-label=\"崖の上のばねと小球、崖から離れた地中の断熱ピストン\"><g stroke=\"#334155\" stroke-width=\"1.6\" fill=\"none\"><path d=\"M12 60H160V180H310M370 180H480\"/><path d=\"M310 180V250H370V180\" stroke-width=\"5\"/><path d=\"M28 60V33H42V60\" fill=\"#dbe3e9\"/><path d=\"M42 48h8l6 -9 10 18 10 -18 10 18 10 -18 10 18 10 -9h10\"/><path d=\"M126 35V60\" stroke-width=\"4\"/><circle cx=\"133\" cy=\"54\" r=\"6\" fill=\"#24678b\"/><rect x=\"313\" y=\"180\" width=\"54\" height=\"5\" fill=\"#94a3b8\"/><path d=\"M313 185H367V247H313Z\" fill=\"#dbeafe\" stroke=\"none\"/><path d=\"M160 180H300M340 170V255\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><path d=\"M175 60V180m-4 -5 4 5 4 -5m-8 -110 4 -5 4 5M160 211H300m-135 -4 -5 4 5 4M295 207l5 4 -5 4M300 211H340M340 208V214M340 169H367m-22 -4 -5 4 5 4m17 -8 5 4 -5 4M386 185V247m-4 -5 4 5 4 -5m-8 -52 4 -5 4 5\"/><path d=\"M160 55V65M160 205V217M340 205V217\" stroke=\"#94a3b8\"/></g><g font-size=\"13\" fill=\"#1e293b\"><text x=\"65\" y=\"27\">ばね <tspan class=\"svg-math-label\">k</tspan></text><text x=\"127\" y=\"24\">板</text><text x=\"140\" y=\"42\" class=\"svg-math-label\">m</text><text x=\"185\" y=\"124\" class=\"svg-math-label\">h</text><text x=\"248\" y=\"205\" class=\"svg-math-label\">L</text><text x=\"348\" y=\"164\" class=\"svg-math-label\">r</text><text x=\"392\" y=\"219\" class=\"svg-math-label\">ℓ</text><text x=\"340\" y=\"200\" text-anchor=\"middle\">気体</text><text x=\"340\" y=\"237\" text-anchor=\"middle\" class=\"svg-math-label\">n</text><text x=\"374\" y=\"146\">ピストン <tspan class=\"svg-math-label\">M</tspan></text><text x=\"193\" y=\"174\">地表</text><text x=\"260\" y=\"44\">大気 <tspan class=\"svg-math-label\">p<tspan baseline-shift=\"sub\" font-size=\"70%\" font-style=\"normal\">0</tspan></tspan></text></g></svg>",
+    "svg": "<svg viewBox=\"0 0 490 270\" role=\"img\" aria-label=\"崖の上のばねと小球、崖から離れた地中の断熱ピストン\"><g stroke=\"#334155\" stroke-width=\"1.6\" fill=\"none\"><path d=\"M12 60H160V180H310M370 180H480\"/><path d=\"M310 180V250H370V180\" stroke-width=\"5\"/><path d=\"M28 60V33H42V60\" fill=\"#dbe3e9\"/><path d=\"M42 48h8l6 -9 10 18 10 -18 10 18 10 -18 10 18 10 -9h10\"/><path d=\"M126 35V60\" stroke-width=\"4\"/><circle cx=\"133\" cy=\"54\" r=\"6\" fill=\"#24678b\"/><rect x=\"313\" y=\"180\" width=\"54\" height=\"5\" fill=\"#94a3b8\"/><path d=\"M313 185H367V247H313Z\" fill=\"#dbeafe\" stroke=\"none\"/><path d=\"M160 180H300M340 170V255\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><path d=\"M175 60V180m-4 -5 4 5 4 -5m-8 -110 4 -5 4 5M160 211H340m-175 -4 -5 4 5 4M335 207l5 4 -5 4M340 169H367m-22 -4 -5 4 5 4m17 -8 5 4 -5 4M386 185V247m-4 -5 4 5 4 -5m-8 -52 4 -5 4 5\"/><path d=\"M160 55V65M160 205V217M340 205V217\" stroke=\"#94a3b8\"/></g><g font-size=\"13\" fill=\"#1e293b\"><text x=\"65\" y=\"27\">ばね <tspan class=\"svg-math-label\">k</tspan></text><text x=\"127\" y=\"24\">板</text><text x=\"140\" y=\"42\" class=\"svg-math-label\">m</text><text x=\"185\" y=\"124\" class=\"svg-math-label\">h</text><text x=\"248\" y=\"205\" class=\"svg-math-label\">L</text><text x=\"348\" y=\"164\" class=\"svg-math-label\">r</text><text x=\"392\" y=\"219\" class=\"svg-math-label\">ℓ</text><text x=\"340\" y=\"200\" text-anchor=\"middle\">気体</text><text x=\"340\" y=\"237\" text-anchor=\"middle\" class=\"svg-math-label\">n</text><text x=\"374\" y=\"146\">ピストン <tspan class=\"svg-math-label\">M</tspan></text><text x=\"193\" y=\"174\">地表</text><text x=\"260\" y=\"44\">大気 <tspan class=\"svg-math-label\">p<tspan baseline-shift=\"sub\" font-size=\"70%\" font-style=\"normal\">0</tspan></tspan></text></g></svg>",
     "caption": "図1　崖上の射出装置と埋設された円筒。距離・大きさは模式的。ばねは圧縮状態を示す。"
   },
   "questions": [
@@ -119,7 +119,8 @@
     },
     "caption": "崖端からの飛行・弾性衝突・気体による振動。右のピストン変位は拡大表示。",
     "learningGoal": "水平速度が変わらず鉛直速度だけが衝突で変わることと、圧縮から始まる気体ばねの振動を確かめる。",
-    "staticAlternative": "設定図1と問2・3の速度、復元力および単振動の式。"
+    "staticAlternative": "設定図1と問2・3の速度、復元力および単振動の式。",
+    "afterQuestion": 5
   },
   "column": {
     "person": "おじさん",
@@ -132,7 +133,8 @@
   "sources": [
     {
       "title": "東京工業大学 2023年 物理 第1問（ユーザー提示画像1–3頁）",
-      "scope": "2026-12-31提示資料を確認。装置の着想と学習目標のみ。原文・原図・数値・設問配列は不使用。"
+      "scope": "2026-12-31提示画像1–3頁と第三者掲載の問題記述を照合。装置の着想と学習目標のみ。原文・原図・数値・設問配列は不使用。",
+      "url": "https://kgkrkgk.com/phys/tip23f.htm"
     },
     {
       "title": "OpenStax University Physics Volume 1, 4.3 Projectile Motion",
