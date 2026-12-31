@@ -66,7 +66,7 @@
     },
     {
       "id": 6,
-      "html": "ここで \\(\\varepsilon_0S=3.60\\times10^{-13}\\,\\mathrm{F\\,m}\\)、\\(m=1.00\\,\\mathrm{g}\\)、\\(g=10.0\\,\\mathrm{m/s^2}\\)、\\(k=20.0\\,\\mathrm{N/m}\\)、\\(D=3.00\\,\\mathrm{mm}\\) とする。Ⅱの振幅は \\(0.750\\,\\mathrm{mm}\\) だった。Ⅲでは \\(h=1.00\\,\\mathrm{mm}, a=0.500\\,\\mathrm{mm}, V=12.0\\,\\mathrm V,T=0.400\\,\\mathrm s\\)、測定比 \\(r=1.44\\) であった。\\(Q,\\kappa\\)、上昇中の平均電流と電流の絶対値の最大・最小を求めよ。"
+      "html": "ここで \\(\\varepsilon_0S=3.60\\times10^{-13}\\,\\mathrm{F\\,m}\\)、\\(m=1.00\\,\\mathrm{g}\\)、\\(g=10.0\\,\\mathrm{m/s^2}\\)、\\(k=20.0\\,\\mathrm{N/m}\\)、\\(D=3.00\\,\\mathrm{mm}\\) とする。Ⅱの振幅は \\(0.750\\,\\mathrm{mm}\\) だった。Ⅲでは \\(h=1.00\\,\\mathrm{mm}\\)、\\(a=0.500\\,\\mathrm{mm}\\)、\\(V=12.0\\,\\mathrm V\\)、\\(T=0.400\\,\\mathrm s\\)、測定比 \\(r=1.44\\) であった。\\(Q,\\kappa\\)、上昇中の平均電流と電流の絶対値の最大・最小を求めよ。"
     }
   ],
   "solution": [
@@ -95,7 +95,7 @@
       "html": "<p>振幅から求める静電引力は \\(kA-mg=0.0150-0.0100=0.00500\\,\\mathrm N\\)。</p>\\[\\boxed{Q=\\sqrt{2(3.60\\times10^{-13})(0.00500)}=6.00\\times10^{-8}\\,\\mathrm C}.\\]<p>最小間隔は \\(D-2A=1.50\\,\\mathrm{mm}\\) であり接触しない。電流比から</p>\\[L=\\frac{0.500}{1.20-1}=2.50\\,\\mathrm{mm},\\qquad \\boxed{\\kappa=\\frac{1.00}{2.50-3.00+1.00}=2.00}.\\]<p>\\(u=2a/T=2.50\\times10^{-3}\\,\\mathrm{m/s}\\)、\\(K=4.32\\times10^{-12}\\,\\mathrm{C\\,m}\\)。問(3)に代入すると</p>\\[\\boxed{\\bar I_{\\uparrow}=-1.44\\,\\mathrm{nA}}.\\]\\[\\boxed{|I|_{\\max}=1.728\\,\\mathrm{nA}\\simeq1.73\\,\\mathrm{nA},\\quad |I|_{\\min}=1.20\\,\\mathrm{nA}}.\\]<p>最大値は下端、最小値は上端の片側極限。近似矩形波の絶対値は1.73 nAであり、今回は \\(a/L=0.200\\) なので厳密波形との差が見える。</p>"
     }
   ],
-  "numericalResult": "\\(Q=60.0\\,\\mathrm{nC},\\ \\kappa=2.00,\\ \\bar I_{\\uparrow}=-1.44\\,\\mathrm{nA},\\ |I|_{\\max}=1.73\\,\\mathrm{nA},\\ |I|_{\\min}=1.20\\,\\mathrm{nA}\\)。",
+  "numericalResult": "\\(Q=60.0\\,\\mathrm{nC}\\)、\\(\\kappa=2.00\\)、\\(\\bar I_{\\uparrow}=-1.44\\,\\mathrm{nA}\\)、\\(|I|_{\\max}=1.73\\,\\mathrm{nA}\\)、\\(|I|_{\\min}=1.20\\,\\mathrm{nA}\\)。",
   "questionFormats": [
     "numerical",
     "graph",
