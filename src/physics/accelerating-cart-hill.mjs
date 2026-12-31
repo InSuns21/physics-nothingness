@@ -22,6 +22,7 @@ function angle(table,t){
 export function cartState(p,t){
  if(!Number.isFinite(t)||t<0||t>p.end+1e-9)throw new RangeError('cart hill time');
  const {r,g,a,b,theta,A,s,u2,tQ,tR,end}=p;
+ if(Math.abs(t-tQ)<1e-12)t=tQ;if(Math.abs(t-tR)<1e-12)t=tR;
  const XQ=-a*tQ*tQ/2,UQ=-a*tQ,XR=XQ+UQ*(tR-tQ);
  let X,U,acc,x,y,v,N,phase,phi=null;
  if(t<tQ){const l=s-A*t*t/2;X=-a*t*t/2;U=-a*t;acc=-a;x=-r*Math.sin(theta)-l*Math.cos(theta);y=r*Math.cos(theta)-l*Math.sin(theta);v=A*t;N=Math.cos(theta)+(a/g)*Math.sin(theta);phase='斜面';}
