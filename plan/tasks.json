@@ -479,6 +479,7 @@
       "REV-SYMBOLIC-FIRST",
       "Q-EM-039",
       "REF-JIKEI-2023-FOLLOWUP",
+      "Q-MEC-126",
       "Q-EM-040",
       "REF-OSAKA-ORIGINAL-GAPS"
     ],
@@ -3725,6 +3726,17 @@
       "REF-JIKEI-RECENT"
     ],
     "detail": "2023年度二つの掲載PDFで画像取得失敗。原本の大問・設問・図・条件を照合し二次資料の不確実性を解消。取得不能なら未確認のまま記録し、権利確認と採否を再判定。"
+  },
+  {
+    "id": "Q-MEC-126",
+    "kind": "problem",
+    "title": "二本の円柱に糸を回して張力を比べるおばさん",
+    "asset": "content/problems/mec/MEC-126.json, docs/audits/Q-MEC-126.md, 固有テスト・図・解説アニメーション",
+    "dependencies": [
+      "FORM-MEC",
+      "FORM-MATH"
+    ],
+    "detail": "固定粗面円柱を直列に配置し、限界張力比 exp(μθ) を問題内で与える。二つの接触角条件の限界測定から摩擦係数を分離し第三条件を予測、静止中は等号が必須でないことを確認。2006物理チャレンジ第1理論の一般的な固定円柱機構と独立教科書を参照。D3候補。"
   },
   {
     "id": "Q-EM-040",
