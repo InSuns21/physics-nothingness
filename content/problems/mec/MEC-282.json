@@ -1,0 +1,152 @@
+{
+  "id": "MEC-282",
+  "title": "両手で糸を引いて小球を回すおばさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "円運動",
+    "力のつり合い",
+    "運動方程式",
+    "拘束条件",
+    "保存則",
+    "単振動",
+    "近似",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-CIRCULAR-01",
+    "MEC-POTENTIAL-01",
+    "MEC-ENERGY-01",
+    "MEC-IMPULSE-01",
+    "MEC-WORK-01",
+    "SHM-RESTORING-01",
+    "SHM-PENDULUM-01"
+  ],
+  "prerequisites": [
+    "力の分解",
+    "円運動",
+    "力学的エネルギー保存",
+    "単振動と小角近似",
+    "運動量と力積"
+  ],
+  "assumptions": [
+    "板と穴は固定され、穴の摩擦、糸の質量と伸び、小球の大きさ、空気抵抗を無視する。",
+    "左右の穴から球までの糸の長さは等しく保つ。糸が張っている間、球は二つの穴を結ぶ軸の垂直二等分面内を動く。"
+  ],
+  "problem": "<p>あるおばさんは、向かい合う二枚の板に同じ高さの穴を設け、二本の軽く伸びない糸の一端を質量 \\(m\\) の小球に結び、他端をそれぞれの穴から外へ出して両手で持った。穴間の距離を \\(2d\\)、その中点を O、穴から球までの各糸の長さを \\(\\ell\\)、O と球の距離を \\(r\\) とする。両手は板の外で穴の高さを保ち、左右同じ長さずつ糸を操作する。</p><p>最初は球を O の真下に静止させる。その後、糸を固定して球に軸と鉛直方向の両方に垂直な初速度を与え、鉛直面内で回転させる。片方の手が支える張力の大きさを \\(F\\)、重力加速度を \\(g\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 450 215\" role=\"img\" aria-label=\"二枚の固定板の等高の穴から中央の小球に糸が伸びる。右側面では小球が円軌道を描く。\"><g fill=\"#dce4eb\" stroke=\"#475569\"><path d=\"M68 30H84V91H68ZM68 109H84V184H68ZM242 30H258V91H242ZM242 109H258V184H242Z\"/></g><g fill=\"none\" stroke=\"#475569\" stroke-width=\"2.2\"><path d=\"M26 100H76L163 165.25L250 100H300\"/><path d=\"M26 94V106M300 94V106\" stroke-width=\"4\"/></g><g stroke=\"#94a3b8\" fill=\"none\" stroke-dasharray=\"4 4\"><path d=\"M76 100H250M163 100V165.25\"/><circle cx=\"369\" cy=\"100\" r=\"65.25\"/></g><g fill=\"#e3ad68\" stroke=\"#754f23\"><circle cx=\"163\" cy=\"165.25\" r=\"6\"/><circle cx=\"369\" cy=\"165.25\" r=\"6\"/></g><circle cx=\"369\" cy=\"100\" r=\"3\" fill=\"#475569\"/><g stroke=\"#64748b\" fill=\"none\"><path d=\"M76 22V12H163V22M163 12H250V22M369 100V159\"/></g><g font-size=\"13\" fill=\"#334155\"><text x=\"163\" y=\"205\" text-anchor=\"middle\">正面</text><text x=\"369\" y=\"205\" text-anchor=\"middle\">右側面</text><text x=\"119\" y=\"10\" text-anchor=\"middle\" class=\"svg-math-label\">d</text><text x=\"207\" y=\"10\" text-anchor=\"middle\" class=\"svg-math-label\">d</text><text x=\"110\" y=\"145\" class=\"svg-math-label\">ℓ</text><text x=\"172\" y=\"130\" class=\"svg-math-label\">r</text><text x=\"171\" y=\"181\" class=\"svg-math-label\">m</text><text x=\"354\" y=\"95\">O</text><text x=\"378\" y=\"137\" class=\"svg-math-label\">r</text><text x=\"8\" y=\"86\">左手</text><text x=\"274\" y=\"86\">右手</text></g></svg>",
+    "caption": "図1　静止時の正面と右側面。破線は糸を固定したときの円軌道。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "静止時の \\(r,F\\) を \\(d,\\ell,m,g\\) で表せ。静止に近い状態を保ちながら両手で引き、球の O からの距離を \\(r_1\\) から \\(r_2\\) (\\(0&lt;r_2&lt;r_1\\)) に変えた。各手の移動距離と、各手が糸にした仕事を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "糸を固定して球を最下点で速さ \\(V\\) で発進させ、一周させる。最下点から測った高さを \\(z\\)、その位置での速さを \\(v\\) とする。\\(v^2,F\\) を \\(z,r,\\ell,V,m,g\\) で表し、横軸 \\(z\\)、縦軸 \\(F\\) のグラフを描け。最下点と最上点の張力を \\(F_{\\mathrm B},F_{\\mathrm T}\\) とする。糸がたるまず許容張力 \\(F_{\\mathrm c}\\) を超えないで回り続ける \\(V^2\\) の範囲と、その範囲が存在する \\(F_{\\mathrm c}\\) の条件を求めよ。一瞬だけ張力0となる境界は許す。"
+    },
+    {
+      "id": 3,
+      "html": "ある試行では \\(m=0.200\\,\\mathrm{kg},\\ d=0.400\\,\\mathrm m,\\ g=10.0\\,\\mathrm{m/s^2}\\) であり、片方の手の張力計で \\(F_{\\mathrm B}=12.0\\,\\mathrm N,\\ F_{\\mathrm T}=2.00\\,\\mathrm N\\) を得た。円の半径、穴から球までの糸の長さ、最下点の速さを求めよ。\\(F_{\\mathrm c}=15.0\\,\\mathrm N\\) の糸を用いるとき、同じ半径で一周できる最下点の速さの下限・上限も求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "問3の長さに糸を固定したまま、別の試行で球をわずかに横へずらして静かに放した。横方向変位が十分小さいときの周期 \\(P\\) を文字式で導き、問3の数値で予測せよ。回転中の張力を測らなくても、この周期から半径を決定できる理由を述べよ。"
+    },
+    {
+      "id": 5,
+      "html": "再び球を回転させ、両手で引き始めた。球が最下点を通る瞬間の接線方向の速さを \\(w\\)、O 向きの速度成分の大きさを \\(u\\) とする。その直後の極めて短い時間 \\(\\Delta t\\) に各手が長さ \\(\\delta\\) ずつ引いた。力と速度は有限で、二次以上の微小量は無視してよい。接線方向の速度成分の増加量を \\(\\Delta w\\) とするとき、\\(\\Delta w/w\\) を \\(\\ell,r,\\delta\\) で表せ。新しい接線が回転することに注意せよ。問3の半径付近で \\(\\delta=1.00\\,\\mathrm{mm}\\) とすると、その割合は何 % か。操作中の全速さと接線成分は区別する。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>球と O と片方の穴を結ぶ直角三角形から</p>\\[\\boxed{r=\\sqrt{\\ell^2-d^2}}\\quad(\\ell>d).\\]<figure><svg viewBox=\"0 0 350 170\" role=\"img\" aria-label=\"静止小球に働く左右の張力と重力。\"><g stroke=\"#94a3b8\" stroke-dasharray=\"4 4\" fill=\"none\"><path d=\"M87 23H263M175 23V89\"/></g><g stroke=\"#a34c26\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M175 89L95 29m4 13-4-13 13 1M175 89L255 29m-13 1 13-1-4 13M175 89V149m-5-9 5 9 5-9\"/></g><circle cx=\"175\" cy=\"89\" r=\"5\" fill=\"#e3ad68\"/><g fill=\"#334155\" font-size=\"14\"><text x=\"100\" y=\"22\" class=\"svg-math-label\">F</text><text x=\"244\" y=\"22\" class=\"svg-math-label\">F</text><text x=\"184\" y=\"145\" class=\"svg-math-label\">mg</text><text x=\"175\" y=\"15\" text-anchor=\"middle\">軸</text><text x=\"185\" y=\"59\" class=\"svg-math-label\">r</text></g></svg><figcaption>図2　静止した小球の自由物体図。</figcaption></figure><p>左右の張力の鉛直成分は各 \\(Fr/\\ell\\)、水平方向成分は相殺する。鉛直上向きを正として</p>\\[2F\\frac r\\ell=mg,\\quad\\boxed{F=\\frac{mg\\ell}{2r}}.\\]<p>各手が引いた距離は穴から球までの長さの減少量である。</p>\\[\\boxed{\\sqrt{d^2+r_1^2}-\\sqrt{d^2+r_2^2}}.\\]<p>始点と終点で球は静止し、高さが \\(r_1-r_2\\) だけ増す。固定穴は仕事をせず、左右の手の仕事は対称性から等しい。エネルギーの増加を二等分すると</p>\\[\\boxed{W=\\frac12mg(r_1-r_2)}.\\]<p>張力は途中で増すので、初めの張力に全移動距離を掛けてはならない。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>糸を固定すると張力の合力は常に O 向きで仕事をしない。最下点を基準に力学的エネルギー保存より</p>\\[\\tfrac12mV^2=\\tfrac12mv^2+mgz,\\quad\\boxed{v^2=V^2-2gz}.\\]<figure><svg viewBox=\"0 0 350 205\" role=\"img\" aria-label=\"側面の自由物体図。張力の合力はO向き、重力は鉛直下向き。\"><circle cx=\"139\" cy=\"93\" r=\"65\" fill=\"none\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><path d=\"M139 93V164M139 93L195 125.8\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><path d=\"M139 121A28 28 0 0 0 163.2 107\" stroke=\"#64748b\" fill=\"none\"/><g stroke=\"#a34c26\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M195 125.8L153 101m7 10-7-10 12-1M195 125.8V185m-5-9 5 9 5-9\"/></g><circle cx=\"139\" cy=\"93\" r=\"3\" fill=\"#475569\"/><circle cx=\"195\" cy=\"125.8\" r=\"5\" fill=\"#e3ad68\"/><g fill=\"#334155\" font-size=\"14\"><text x=\"126\" y=\"84\">O</text><text x=\"163\" y=\"139\" class=\"svg-math-label\">θ</text><text x=\"206\" y=\"108\" class=\"svg-math-label\">2Fr/ℓ</text><text x=\"205\" y=\"181\" class=\"svg-math-label\">mg</text></g></svg><figcaption>図3　側面へ投影した自由物体図。軸方向の張力成分は相殺する。</figcaption></figure><p>鉛直下向きからの角度を \\(\\theta\\) とすると \\(z=r(1-\\cos\\theta)\\)。中心向きを正にした運動方程式は</p>\\[2F\\frac r\\ell-mg\\cos\\theta=\\frac{mv^2}{r}.\\]<p>エネルギー式と幾何を代入する。</p>\\[\\boxed{F(z)=\\frac{m\\ell}{2r}\\left(\\frac{V^2}{r}+g-\\frac{3gz}{r}\\right)}.\\]<p>傾きは負の一定値であり、高さ0で最大、\\(2r\\) で最小をとる。</p>\\[F_{\\mathrm B}=\\frac{m\\ell}{2r}\\left(\\frac{V^2}{r}+g\\right),\\quad F_{\\mathrm T}=\\frac{m\\ell}{2r}\\left(\\frac{V^2}{r}-5g\\right).\\]<figure><svg viewBox=\"0 0 340 200\" role=\"img\" aria-label=\"高さzに対して張力は最下点の値から最上点の値まで直線的に減少。\"><path d=\"M56 15V162H308\" stroke=\"#475569\" fill=\"none\"/><path d=\"M56 35H284M56 128H284V162\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\" fill=\"none\"/><path d=\"M56 35L284 128\" stroke=\"#236b99\" stroke-width=\"3\"/><g fill=\"#236b99\"><circle cx=\"56\" cy=\"35\" r=\"4\"/><circle cx=\"284\" cy=\"128\" r=\"4\"/></g><g font-size=\"14\" fill=\"#334155\"><text x=\"20\" y=\"16\" class=\"svg-math-label\">F</text><text x=\"43\" y=\"39\" text-anchor=\"end\"><tspan class=\"svg-math-label\">F</tspan><tspan baseline-shift=\"sub\" font-size=\"10\">B</tspan></text><text x=\"43\" y=\"132\" text-anchor=\"end\"><tspan class=\"svg-math-label\">F</tspan><tspan baseline-shift=\"sub\" font-size=\"10\">T</tspan></text><text x=\"48\" y=\"181\">0</text><text x=\"284\" y=\"181\" text-anchor=\"middle\">2<tspan class=\"svg-math-label\">r</tspan></text><text x=\"316\" y=\"181\" class=\"svg-math-label\">z</text></g></svg><figcaption>図4　回転中の張力と高さ。</figcaption></figure><p>\\(F_{\\mathrm T}\\ge0\\) と \\(F_{\\mathrm B}\\le F_{\\mathrm c}\\) を同時に満たすことが必要である。最上点の速さの二乗は \\(V^2-4gr\\ge gr>0\\) なので、これらの条件で全周の運動も可能になる。</p>\\[\\boxed{5gr\\le V^2\\le\\frac{2r^2F_{\\mathrm c}}{m\\ell}-gr}.\\]<p>上限が下限以上であればよいから</p>\\[\\boxed{F_{\\mathrm c}\\ge\\frac{3mg\\ell}{r}}.\\]<p>等号では最下点が許容張力、最上点が張力0となる。これ未満では初速度を変えるだけでは一周できない。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問2の二つの端点の張力を引くと初速度が消える。</p>\\[F_{\\mathrm B}-F_{\\mathrm T}=\\frac{3mg\\ell}{r}.\\]<p>比 \\(k=\\ell/r\\) は</p>\\[k=\\frac{12.0-2.00}{3(0.200)(10.0)}=\\frac53.\\]<p>\\(\\ell^2=d^2+r^2\\) より \\((k^2-1)r^2=d^2\\) なので</p>\\[r=\\frac d{\\sqrt{k^2-1}}=\\boxed{0.300\\,\\mathrm m},\\quad\\ell=kr=\\boxed{0.500\\,\\mathrm m}.\\]<p>最下点の張力式から</p>\\[V^2=r\\left(\\frac{2rF_{\\mathrm B}}{m\\ell}-g\\right)=18.6\\,\\mathrm{m^2/s^2},\\quad\\boxed{V=4.31\\,\\mathrm{m/s}}.\\]<p>最上点での張力式に戻すと2.00 Nとなる。問2の速度条件に数値を入れると</p>\\[15.0\\le V^2\\le24.0\\quad(\\mathrm{m^2/s^2}).\\]\\[\\boxed{3.87\\,\\mathrm{m/s}\\le V\\le4.90\\,\\mathrm{m/s}}\\quad\\text{（端点は丸め前の値で判定）}.\\]<p>許容張力の最小値は \\(3mg\\ell/r=10.0\\,\\mathrm N\\) である。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>図3の張力の合力は中心方向のみ。円弧に沿う変位を \\(x=r\\theta\\) とすると、接線方向の力は小角近似より</p>\\[-mg\\sin\\theta\\simeq-mg\\theta=-\\frac{mg}{r}x.\\]<p>したがって単振動の加速度 \\(a=-\\omega^2x\\) と比較して</p>\\[\\omega^2=g/r,\\qquad\\boxed{P=2\\pi\\sqrt{r/g}}.\\]<p>問3の値を代入する。</p>\\[P=2\\pi\\sqrt{0.300/10.0}=\\boxed{1.09\\,\\mathrm s}.\\]<p>周期の測定から \\(r=gP^2/(4\\pi^2)\\) と逆算できる。質量や張力計を必要としないが、小角近似が成立する振幅で測る必要がある。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<figure><svg viewBox=\"0 0 350 200\" role=\"img\" aria-label=\"最下点で接線は右向き。移動直後には右上向きとなり、内向き速度成分が新しい接線への射影に寄与する。\"><g stroke=\"#94a3b8\" stroke-dasharray=\"4 4\" fill=\"none\"><path d=\"M100 30V155M100 30L152 132\"/></g><g fill=\"#e3ad68\"><circle cx=\"100\" cy=\"155\" r=\"5\"/><circle cx=\"152\" cy=\"132\" r=\"5\"/></g><circle cx=\"100\" cy=\"30\" r=\"3\" fill=\"#475569\"/><g stroke=\"#24678b\" stroke-width=\"2.3\" fill=\"none\"><path d=\"M100 155H190m-8-5 8 5-8 5M100 155V95m-5 8 5-8 5 8M152 132L230 92.24m-10 0 10 0-6 8\"/></g><g fill=\"#334155\" font-size=\"13\"><text x=\"86\" y=\"22\">O</text><text x=\"194\" y=\"160\" class=\"svg-math-label\">w</text><text x=\"81\" y=\"99\" class=\"svg-math-label\">u</text><text x=\"232\" y=\"88\">新しい接線</text><text x=\"100\" y=\"184\" text-anchor=\"middle\">操作中の最下点</text><text x=\"153\" y=\"116\">直後</text></g><path d=\"M100 66A36 36 0 0 0 116.4 62\" stroke=\"#64748b\" fill=\"none\"/><text x=\"118\" y=\"77\" font-size=\"13\" class=\"svg-math-label\" fill=\"#334155\">Δθ</text></svg><figcaption>図5　新しい接線への射影。角度は説明のため誇張。</figcaption></figure><p>半径が \\(r-\\Delta r\\)（\\(\\Delta r>0\\)）、糸が \\(\\ell-\\delta\\) となるので</p>\\[(\\ell-\\delta)^2=d^2+(r-\\Delta r)^2.\\]<p>初めの幾何式との差を取り、二次の項を捨てる。</p>\\[\\ell\\delta\\simeq r\\Delta r,\\qquad\\Delta r\\simeq\\frac{\\ell\\delta}{r}.\\]<p>最下点で合力は鉛直方向である。短時間の力積の水平成分は一次の精度で0。一方、接線は \\(\\Delta\\theta\\simeq w\\Delta t/r\\) だけ回転する。旧速度を新しい接線に射影すると</p>\\[w+\\Delta w\\simeq w\\cos\\Delta\\theta+u\\sin\\Delta\\theta\\simeq w+u\\Delta\\theta.\\]<p>この区間の鉛直速度変化と角度変化の積は二次の微小量なので無視した。\\(\\Delta r\\simeq u\\Delta t\\) より</p>\\[\\frac{\\Delta w}{w}\\simeq\\frac{u\\Delta t}{r}=\\frac{\\Delta r}{r},\\qquad\\boxed{\\frac{\\Delta w}{w}\\simeq\\frac{\\ell\\delta}{r^2}}.\\]<p>数値を代入すると</p>\\[\\frac{0.500(0.00100)}{0.300^2}=5.56\\times10^{-3},\\quad\\boxed{0.556\\,\\%}.\\]<p>張力が接線方向に直接力を及ぼすわけではなく、接線の向きが変化する。最下点直後の一次近似であり、一周全体で角運動量が保存されるという意味ではない。</p>"
+    }
+  ],
+  "numericalResult": "半径0.300 m、糸0.500 m、最下点4.31 m/s、許容速度3.87–4.90 m/s、微小振動周期1.09 s、接線速度の増加割合0.556 %。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4,
+      5
+    ],
+    "graph": [
+      2
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "mec-282",
+    "afterQuestion": 3,
+    "params": {
+      "mass": 0.2,
+      "d": 0.4,
+      "r": 0.3,
+      "g": 10,
+      "k": 6.2,
+      "limit": 15
+    },
+    "caption": "問3の固定半径での一周。半径と初速度の設定は別試行を表し、回転中の引き込みそのものは再現しない。",
+    "learningGoal": "正面と右側面の球の位置、片手の張力、速さ、高さの変化を対応させ、許容張力の境界を調べる。"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんは二枚の板の外から小球をぐるぐる回し、張力計を見ながら両手の引き方を研究した。小球を回すだけなら板は二枚もいらなかった。</p><p>フィギュアスケートのスピンでは腕を引き寄せると回転が速くなる。OpenStaxの力学教材にも角運動量と回転慣性の関係が紹介されている。ただし本問では軸が水平なので、重力が軸まわりにモーメントを作り、一周全体で角運動量が一定とは限らない。</p>"
+  },
+  "lecture": {
+    "title": "半径を操作する回転と角運動量",
+    "html": "<p>側面の平面内で O を原点、鉛直下向きを角度0、回転方向を正とする。\\(r(t),\\theta(t)\\) を半径と角度とすれば、接線速度は \\(w=r\\dot\\theta\\)、軸まわりの角運動量は</p>\\[L_x=mr^2\\dot\\theta=mrw.\\]<p>左右の張力は軸まわりのモーメントを作らない。重力のモーメントは \\(-mgr\\sin\\theta\\) だから、角運動量の変化率は</p>\\[\\frac{d}{dt}(mrw)=-mgr\\sin\\theta.\\]<p>積を微分して整理する。</p>\\[\\dot w=-g\\sin\\theta-\\frac{\\dot r}{r}w.\\]<p>最下点では重力項が消え、\\(\\dot w/w=-\\dot r/r\\)。さらに \\(\\ell^2=d^2+r^2\\) を微分すれば \\(r\\dot r=\\ell\\dot\\ell\\)。問5の局所近似と一致する。一般の角度では重力項を残す。</p><p>外向きを正とすると半径方向加速度は \\(\\ddot r-r\\dot\\theta^2\\) なので</p>\\[m(\\ddot r-r\\dot\\theta^2)=mg\\cos\\theta-\\frac{2Fr}{\\ell},\\quad F=\\frac{m\\ell}{2r}\\left(\\frac{w^2}{r}+g\\cos\\theta-\\ddot r\\right).\\]<p>固定半径なら \\(\\ddot r=0\\) となり問2の式に戻る。引き込みの途中にこの加速度項を無視できるとは限らず、糸が押せないため \\(F\\ge0\\) も必要である。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学2012年物理 第2問（提示画像7–9頁）",
+      "url": "https://www.waseda.jp/inst/admission/undergraduate/past-test/",
+      "scope": "二枚板・穴・左右の糸・鉛直回転・引き込みを画像で確認。公式サイトの二次利用条件を2026-12-31確認。年度原本の公式URL・個別許諾は未確認。原文・図・設問配列を用いない。"
+    },
+    {
+      "title": "OpenStax, University Physics Volume 1, 11.2 Angular Momentum",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/11-2-angular-momentum",
+      "scope": "2026-12-31確認。角運動量と軸まわりのモーメントの一般原理。文・図の転載なし。"
+    },
+    {
+      "title": "OpenStax, University Physics Volume 1, 11.3 Conservation of Angular Momentum",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/11-3-conservation-of-angular-momentum",
+      "scope": "2026-12-31確認。回転慣性を変えるスケーターの一般例。文・図の転載なし。"
+    }
+  ],
+  "rightsReview": "inspired。二点支持と対称な引き込みという機能的機構を保持し、一般の穴間隔、張力差による逆問題、許容速度範囲、周期による独立測定、操作中の接線成分の局所近似を独自設計。原文・原図・数値・九問の配列は使用しない。大学の二次利用条件を確認、個別許諾未取得。",
+  "verification": "高校範囲の自己試解と教員役の別式による検算。端点、幾何、局所近似、数値を照合。固有単体・ブラウザ検査を追加。独立した人間による試解・実機・目視は未実施。CI証跡はPRを参照。"
+}
