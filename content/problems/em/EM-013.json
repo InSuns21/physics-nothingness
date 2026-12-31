@@ -1,6 +1,6 @@
 {
   "id": "EM-013",
-  "title": "導体棒を上下させて電圧と電流を記録するおじさん",
+  "title": "円盤をつり下げて光と電流を測るおじさん",
   "category": "EM",
   "track": "normal",
   "status": "formal",
@@ -9,72 +9,89 @@
     "電磁誘導",
     "磁場",
     "力のつり合い",
+    "運動方程式",
+    "干渉",
+    "近似",
+    "減衰",
     "グラフ",
-    "数値計算"
+    "数値計算",
+    "誤差"
   ],
-  "difficulty": "D3",
-  "estimatedMinutes": 25,
+  "difficulty": "D4",
+  "estimatedMinutes": 40,
   "mathLevel": "high-school",
   "formulaIds": [
     "EM-MOTIONAL-01",
     "EM-MAG-FORCE-01",
     "EM-OHM-01",
-    "MEC-NEWTON-01"
+    "EM-MAG-FIELD-01",
+    "MEC-NEWTON-01",
+    "EM-POWER-01",
+    "OPT-SPEED-01"
   ],
   "prerequisites": [
-    "導体棒の運動による起電力",
-    "電流が磁場から受ける力",
+    "導体の運動起電力と電磁力",
     "オームの法則",
-    "力のつり合い"
+    "滑車で結ばれた物体の運動方程式",
+    "光の干渉と三角関数の近似",
+    "ソレノイドの磁場"
   ],
   "assumptions": [
-    "レールと棒の接触抵抗、摩擦、電圧計を流れる電流は無視する。棒以外の回路部分に働く磁気力は固定された支持部が受ける。",
-    "棒と追加物体は水平を保つ。速度モードでは外部の駆動装置で等速運動させ、力モードでは駆動装置を外し静止させる。",
-    "特に断らない限り磁場は二モードで同じであり、電圧計のゼロ点ずれは一定とする。"
+    "糸・滑車・鏡・巻線の質量は円盤とおもりの質量に含めるか無視できる。滑車の慣性・摩擦、空気抵抗、導線の自己誘導と抵抗は無視する。糸は伸びず、円盤は水平のまま鉛直方向に動く。",
+    "円盤の動く範囲で巻線位置の磁束密度は大きさが一定で半径方向外向き。巻線以外の導線への磁気力・誘導は無視できる。レーザーの波長は真空中の値とする。",
+    "おもりと円盤を同じ質量 M に調整してある。追加物体は円盤に固定し、巻線の電磁力を受ける部分は円盤だけとする。"
   ],
-  "problem": "<p>あるおじさんは、図1のような鉛直に平行な二本の導体レールと、その間を上下する水平な導体棒を用意した。レール間隔を \\(L\\)、棒の運動範囲にある一様な磁場の磁束密度の大きさを \\(B\\) とする。磁場は紙面の奥向きで、棒以外に働く磁気力は棒の運動に影響しない。上向きを速度 \\(v\\) の正方向、棒を左から右に流れる電流を \\(I\\) の正方向とする。重力加速度の大きさを \\(g\\) とする。</p><p>おじさんは次の二種類の測定を行った。</p><p><strong>速度モード：</strong>電源を接続せず、左レールを電圧計の正端子につなぐ。外部の駆動装置で棒だけを等速運動させる。電圧計の表示 \\(U\\) には一定のゼロ点ずれ \\(d\\) があり、真の電位差を \\(E\\) とすると \\(U=E+d\\) である。</p><p><strong>力モード：</strong>電圧計と外部駆動装置を外し、電流を調節できる電源に切り替える。棒を静止させるのに必要な電流を、棒だけのとき \\(I_0\\)、質量 \\(m\\) の物体を棒に載せたとき \\(I_1\\) とする。棒の質量を \\(m_0\\) とする。</p>",
+  "problem": "<p>あるおじさんは、軽い滑車の一方に半径 \\(r\\)、質量 \\(M\\) の円盤をつり、他方に同じ質量のおもりをつり下げた。円盤の縁には導線を \\(N\\) 回巻き、円盤の上下に固定した磁極で、巻線の位置に半径方向外向きの磁場を作った。その磁束密度の大きさを \\(B\\) とする。円盤の基準位置から下向きの変位を \\(x\\)、速度を \\(v\\) とし、上から見て時計回りに巻線を流れる電流 \\(I\\) を正とする。重力加速度を \\(g\\) とする。</p><p>おじさんは円盤に小さな鏡を取り付け、レーザー光を半鏡で二分し、可動鏡と固定鏡で反射させて再び重ねた。円盤が下へ \\(x\\) 動くと可動鏡側の往復光路が \\(2x\\) 増える。波長 \\(\\lambda\\) の光を用い、基準位置を調節して光検出器の電圧から作った信号を \\(S=S_0\\sin(4\\pi x/\\lambda)\\) とした。ここで \\(S_0\\) は正の定数である。</p><p>巻線は開回路にして起電力を測ることも、信号を受けた可変電源と抵抗 \\(R\\) につなぐこともできる。可変電源は時計回りに電流を流そうとする向きを正として、電圧 \\(U_s\\sin(4\\pi x/\\lambda)\\)（\\(U_s>0\\)）を出す。おじさんは質量の分からない小さな金属片を机に置いたまま、装置の調整を始めた。</p>",
   "diagram": {
     "kind": "svg",
-    "svg": "<svg viewBox=\"0 0 440 245\" role=\"img\" aria-label=\"左は開回路の速度モード、右は電源と電流計を直列につないだ力モード。磁場は紙面の奥向き。\"><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"105\" y=\"18\" text-anchor=\"middle\">速度モード</text><text x=\"330\" y=\"18\" text-anchor=\"middle\">力モード</text><g stroke=\"#64748b\" stroke-width=\"4\" fill=\"none\"><path d=\"M47 68V188M163 68V188\"/></g><rect x=\"43\" y=\"119\" width=\"124\" height=\"12\" rx=\"2\" fill=\"#b98b43\" stroke=\"#334155\" stroke-width=\"1.5\"/><g fill=\"#64748b\" font-size=\"14\"><text x=\"67\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"67\" y=\"174\" text-anchor=\"middle\">⊗</text><text x=\"105\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"105\" y=\"174\" text-anchor=\"middle\">⊗</text><text x=\"143\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"143\" y=\"174\" text-anchor=\"middle\">⊗</text></g><g stroke=\"#64748b\" stroke-width=\"4\" fill=\"none\"><path d=\"M272 68V188M388 68V188\"/></g><rect x=\"268\" y=\"119\" width=\"124\" height=\"12\" rx=\"2\" fill=\"#b98b43\" stroke=\"#334155\" stroke-width=\"1.5\"/><g fill=\"#64748b\" font-size=\"14\"><text x=\"292\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"292\" y=\"174\" text-anchor=\"middle\">⊗</text><text x=\"330\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"330\" y=\"174\" text-anchor=\"middle\">⊗</text><text x=\"368\" y=\"93\" text-anchor=\"middle\">⊗</text><text x=\"368\" y=\"174\" text-anchor=\"middle\">⊗</text></g><g stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"><path d=\"M47 68V48H83M127 48H163V68\"/><circle cx=\"105\" cy=\"48\" r=\"22\"/><path d=\"M272 68V43H309M347 43H388V68\"/><path d=\"M309 28V58M347 34V52\"/></g><text x=\"105\" y=\"53\" text-anchor=\"middle\">V</text><text x=\"74\" y=\"43\">＋</text><text x=\"132\" y=\"43\">−</text><text x=\"298\" y=\"31\">＋</text><text x=\"350\" y=\"31\">−</text><circle cx=\"272\" cy=\"68\" r=\"13\" fill=\"white\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"272\" y=\"73\" text-anchor=\"middle\">A</text><rect x=\"311\" y=\"101\" width=\"38\" height=\"18\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#334155\"/><text x=\"330\" y=\"96\" text-anchor=\"middle\">追加物体</text><path d=\"M25 153V103l-5 8m5-8 5 8\" stroke=\"#334155\" fill=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"168\">＋</text><text x=\"105\" y=\"214\" text-anchor=\"middle\">⊗：紙面の奥向きの磁場</text><text x=\"330\" y=\"214\" text-anchor=\"middle\">棒の左→右を電流の正方向</text><text x=\"105\" y=\"235\" text-anchor=\"middle\">電圧計の＋は左</text></g></svg>",
-    "caption": "図1　速度モードと力モード。レール、電源、計器は固定し、棒と追加物体だけが運動できる。磁場は棒の運動範囲に作用する。"
+    "svg": "<svg viewBox=\"0 0 520 345\" role=\"img\" aria-label=\"滑車でつり合う巻線円盤、放射状磁場、干渉計の光路と帰還回路。\"><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\">\n<path d=\"M40 22H242\" stroke=\"#64748b\" stroke-width=\"4\"/><path d=\"M142 22V33\" stroke=\"#64748b\" stroke-width=\"5\"/><circle cx=\"142\" cy=\"60\" r=\"27\" fill=\"#e2e8f0\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"142\" cy=\"60\" r=\"4\" fill=\"#334155\"/><path d=\"M115 60A27 27 0 0 1 169 60V128L145 158M169 128L193 158M115 60V110\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/>\n<rect x=\"91\" y=\"110\" width=\"48\" height=\"37\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#334155\"/><text x=\"115\" y=\"132\" text-anchor=\"middle\">M</text>\n<path d=\"M130 159H208V176H130Z\" fill=\"#e2e8f0\" stroke=\"#334155\"/><path d=\"M130 163H208M130 168H208M130 173H208\" stroke=\"#a66f24\" stroke-width=\"2\"/><rect x=\"153\" y=\"145\" width=\"32\" height=\"14\" fill=\"#cbd5e1\" stroke=\"#334155\"/><text x=\"169\" y=\"142\" text-anchor=\"middle\">m</text><path d=\"M194 176V183H210\" stroke=\"#334155\" fill=\"none\"/><rect x=\"205\" y=\"183\" width=\"25\" height=\"5\" fill=\"#94a3b8\" stroke=\"#334155\"/>\n<rect x=\"151\" y=\"100\" width=\"36\" height=\"17\" rx=\"2\" fill=\"#e7b9b9\" stroke=\"#334155\"/><rect x=\"151\" y=\"213\" width=\"36\" height=\"17\" rx=\"2\" fill=\"#e7b9b9\" stroke=\"#334155\"/><text x=\"169\" y=\"112\" text-anchor=\"middle\" font-size=\"11\">磁極</text><text x=\"169\" y=\"225\" text-anchor=\"middle\" font-size=\"11\">磁極</text>\n<path d=\"M152 190H126l7-5m-7 5 7 5M186 190H202l-7-5m7 5-7 5\" stroke=\"#64748b\" fill=\"none\" stroke-width=\"2\"/><text x=\"122\" y=\"205\">B</text><path d=\"M89 166V211l-5-7m5 7 5-7\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"/><text x=\"77\" y=\"222\">x</text><path d=\"M95 166H130\" stroke=\"#94a3b8\" stroke-dasharray=\"4 3\"/><text x=\"34\" y=\"161\">基準面</text>\n<text x=\"28\" y=\"63\">滑車</text><text x=\"29\" y=\"122\">おもり</text><text x=\"121\" y=\"248\">巻線円盤（側面）</text>\n<path d=\"M218 188V258H307V201H366\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2\"/><path d=\"M307 258V303H371\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2\"/><path d=\"M276 258H307\" stroke=\"#195f99\" stroke-width=\"2\"/><rect x=\"238\" y=\"247\" width=\"38\" height=\"22\" fill=\"#e5edf4\" stroke=\"#334155\"/><text x=\"257\" y=\"260\" text-anchor=\"middle\" font-size=\"11\">光源</text><path d=\"M298 267L316 249\" stroke=\"#334155\" stroke-width=\"3\"/><path d=\"M366 190V212\" stroke=\"#334155\" stroke-width=\"4\"/><rect x=\"371\" y=\"292\" width=\"54\" height=\"22\" fill=\"#e5edf4\" stroke=\"#334155\"/><text x=\"398\" y=\"306\" text-anchor=\"middle\" font-size=\"11\">検出器</text><text x=\"311\" y=\"246\">半鏡</text><text x=\"373\" y=\"205\">固定鏡</text><text x=\"230\" y=\"181\">可動鏡</text><text x=\"248\" y=\"281\" font-size=\"11\">光路を展開して表示</text>\n<rect x=\"430\" y=\"245\" width=\"77\" height=\"34\" fill=\"#e5edf4\" stroke=\"#334155\"/><text x=\"468\" y=\"266\" text-anchor=\"middle\">可変電源</text><path d=\"M425 303H468V279\" stroke=\"#a64b21\" fill=\"none\" stroke-width=\"1.8\" stroke-dasharray=\"5 3\"/><path d=\"M468 245V232H265V169H208\" stroke=\"#334155\" fill=\"none\" stroke-width=\"1.8\"/><path d=\"M430 245V220H255V161H208\" stroke=\"#334155\" fill=\"none\" stroke-width=\"1.8\"/><rect x=\"330\" y=\"225\" width=\"39\" height=\"14\" fill=\"white\" stroke=\"#334155\"/><text x=\"349\" y=\"221\" text-anchor=\"middle\">R</text><text x=\"415\" y=\"332\">破線：信号</text>\n<circle cx=\"399\" cy=\"86\" r=\"49\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"399\" cy=\"86\" r=\"37\" fill=\"none\" stroke=\"#a66f24\" stroke-width=\"4\"/><path d=\"M410 86H458l-7-5m7 5-7 5M388 86H340l7-5m-7 5 7 5M399 75V29l-5 7m5-7 5 7M399 97V143l-5-7m5 7 5-7\" stroke=\"#64748b\" stroke-width=\"2\" fill=\"none\"/><text x=\"399\" y=\"90\" text-anchor=\"middle\">B</text><text x=\"399\" y=\"159\" text-anchor=\"middle\">円盤（上から）</text><text x=\"399\" y=\"173\" text-anchor=\"middle\" font-size=\"11\">磁場は半径方向外向き</text>\n</g></svg>",
+    "caption": "図1　巻線円盤、つり合いおもり、放射状磁場と光の検出・帰還回路。光路は読みやすく展開した模式図で、可動鏡までの往復距離が円盤の変位に応じて変わる。電源・抵抗を切り離した状態でも測定できる。 青い光路は折返し光路を示し、途中の固定折返し鏡は省略した。"
   },
   "questions": [
     {
       "id": 1,
-      "html": "棒が上昇する場合、棒の左右のどちらの電位が高いか。理由を述べ、\\(U\\) と \\(v\\) の関係式を \\(B,L,d\\) を用いて表せ。同じ速さ \\(v_s\\) で上下させたときの表示を \\(U_+,U_-\\) として、\\(BL,d\\) を文字式で表せ。<p>上昇時 \\(v=+0.20\\,\\mathrm{m/s}\\) では \\(U=+0.13\\,\\mathrm V\\)、下降時 \\(v=-0.20\\,\\mathrm{m/s}\\) では \\(U=-0.11\\,\\mathrm V\\) だった。</p>二つの測定値から \\(BL,d\\) を求め、\\(U\\)-\\(v\\) グラフを描け。"
+      "html": "<p>巻線の有効長を \\(\\ell\\) とする。円盤を開回路のまま下向きに等速で動かすとき、誘導起電力の向きと大きさ \\(E\\) を求めよ。光検出器の信号が一周期変化する間に円盤が動く距離を求め、その変化を \\(q\\) 周期数えるのに時間 \\(\\tau\\) かかったときの速さ \\(v_c\\) を表せ。以後 \\(K=B\\ell\\) とおく。</p><p>\\(\\lambda=600\\,\\mathrm{nm}\\)、\\(q=1000\\)、\\(\\tau=0.300\\,\\mathrm{s}\\) であり、起電力の大きさは \\(0.100\\,\\mathrm V\\) であった。\\(v_c,K\\) を求めよ。</p>"
     },
     {
       "id": 2,
-      "html": "<p>力モードにおける棒と物体に働く鉛直方向の力を示し、棒だけの場合と物体を載せた場合のつり合いの式を立てよ。\\(m_0,m\\) を文字式で求め、速度モードの測定量 \\(v_s,U_+,U_-\\) を使って \\(BL\\) を含まない \\(m\\) の式を導け。</p><p>\\(g=10\\,\\mathrm{m/s^2}\\)、\\(I_0=0.50\\,\\mathrm A\\)、\\(I_1=2.00\\,\\mathrm A\\) として \\(m_0,m\\) を数値で求めよ。</p>"
+      "html": "<p>円盤を基準位置に戻し、可変電源・抵抗・巻線を接続してから金属片（質量 \\(m\\)）を円盤に固定した。可変電源による電圧と運動起電力の両方を考え、任意の \\(x,v\\) での \\(I\\) を表せ。巻線が受ける電磁力の鉛直成分を求め、円盤側・おもり側それぞれの運動方程式を立てて糸の張力を消去せよ。</p><p>円盤が下向きに動くとき、運動起電力による力は運動を妨げる向きか。その力による単位時間あたりの仕事を求めよ。</p>"
     },
     {
       "id": 3,
-      "html": "力モードの電流計の代わりに、直列に接続した抵抗 \\(R=2.0\\,\\mathrm\\Omega\\) の両端の電圧を測ることにした。棒だけの場合と物体を載せた場合の電圧差を求めよ。実際の抵抗が \\(2.0\\,\\mathrm\\Omega\\) であるのに、おじさんが \\(2.5\\,\\mathrm\\Omega\\) と誤認して電圧から電流を計算したとき、求める質量はいくらになるか。"
+      "html": "<p>\\(|4\\pi x/\\lambda|\\ll1\\) の範囲に注目する。ここで \\(\\sin\\theta\\simeq\\theta\\) を用いてよい。可変電源の電圧を \\(Gx\\) と近似するときの比例係数 \\(G\\) を求めよ。つり合いの変位 \\(x_e\\) と、つり合いからさらに下向きに \\(y\\) ずれたときの合力を \\(y,v\\) の式で表せ。両物体に働く力を運動の向きに合わせて加えた量を \\(F\\) とし、\\(v=0\\) と一定の \\(v>0\\) の場合の \\(F\\)-\\(x\\) グラフを同じ座標上に描け。</p><p>運動のエネルギーが次第に減る理由を説明せよ。また、静止時の位相 \\(4\\pi x_e/\\lambda\\) が十分小さいために必要な \\(mgR/(KU_s)\\) の条件を示せ。</p>"
     },
     {
       "id": 4,
-      "html": "別の測定で、速度モードの速さを \\(0.30\\,\\mathrm{m/s}\\) にすると電圧表示は上昇時 \\(+0.19\\,\\mathrm V\\)、下降時 \\(-0.17\\,\\mathrm V\\) だった。ところが、力モードに切り替えた際に磁場の大きさが速度モードより20%大きくなり、追加物体を載せる前後の電流差が \\(1.25\\,\\mathrm A\\) になった。速度モードの \\(BL\\) をそのまま用いた質量と、磁場変化を考慮した質量を求めよ。なぜ磁場が変わると二モードの係数をそのまま消去できないのか説明せよ。"
+      "html": "<p>おじさんは抵抗 \\(R\\) を取り外し、別の回路で校正することにした。ホール素子に電流 \\(I_H\\) を流すと、電流経路とは別の電圧端子に \\(V_H=R_HI_H\\) が生じる。量子ホール効果が生じている条件では \\(R_H\\) は既知の抵抗標準として扱える。別の電源で抵抗 \\(R\\) に電流 \\(I_R\\) を流す。</p><p>同一の軸に巻いた長い三つのソレノイドにそれぞれ \\(I_H,I_R,I_t\\) を流す。単位長さあたりの巻数は \\(n_H,n_R,n_t\\) とし、前者と補正用の第3巻線は同方向、第2巻線は逆方向に磁場を作る。重なった部分の磁束密度の符号付きの値と電圧差 \\(V_H-RI_R\\) がともにゼロになったとき、\\(R\\) を \\(R_H,n_H,n_R,n_t,I_t/I_H\\) で表せ。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 500 260\" role=\"img\" aria-label=\"ホール素子、測定抵抗、共通磁場比較器に巻いた三巻線と零位検出器。\"><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><path d=\"M22 48H172V98H22Z M328 48H478V98H328Z\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.5\"/><text x=\"97\" y=\"69\" text-anchor=\"middle\">ホール素子</text><text x=\"97\" y=\"88\" text-anchor=\"middle\">V_H = R_H I_H</text><text x=\"403\" y=\"69\" text-anchor=\"middle\">測定抵抗 R</text><text x=\"403\" y=\"88\" text-anchor=\"middle\">V_R = R I_R</text><path d=\"M172 73H218M282 73H328\" stroke=\"#334155\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"73\" r=\"31\" fill=\"white\" stroke=\"#334155\"/><text x=\"250\" y=\"69\" text-anchor=\"middle\">差電圧</text><text x=\"250\" y=\"85\" text-anchor=\"middle\">検出器</text><rect x=\"35\" y=\"153\" width=\"430\" height=\"23\" rx=\"5\" fill=\"#e2e8f0\" stroke=\"#64748b\"/><g stroke=\"#195f99\" fill=\"none\" stroke-width=\"3\"><path d=\"M82 136v56q12 8 24 0v-56q12-8 24 0v56q12 8 24 0v-56\"/><path d=\"M226 136v56q12 8 24 0v-56q12-8 24 0v56q12 8 24 0v-56\"/></g><path d=\"M372 136v56q12 8 24 0v-56q12-8 24 0v56\" fill=\"none\" stroke=\"#a64b21\" stroke-width=\"3\"/><text x=\"118\" y=\"126\" text-anchor=\"middle\">n_H, I_H</text><text x=\"262\" y=\"126\" text-anchor=\"middle\">n_R, I_R</text><text x=\"396\" y=\"126\" text-anchor=\"middle\">n_t, I_t</text><path d=\"M84 211H153l-8-5m8 5-8 5M296 211H227l8-5m-8 5 8 5M371 211H420l-8-5m8 5-8 5\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"250\" y=\"235\" text-anchor=\"middle\">各巻線の磁場の向き（共通の軸）</text><text x=\"250\" y=\"253\" text-anchor=\"middle\" font-size=\"11\">各巻線には独立の調整電流を流す（電源・配線略）</text></g></svg><figcaption>図4　抵抗の比較機構。差電圧と磁場の和を同時にゼロにする。</figcaption></figure><p>\\(R_H=12.9\\,\\mathrm{k\\Omega}\\)、\\(n_H:n_R:n_t=128:1:1\\)、\\(I_t=I_H\\) の条件で、\\(R\\) を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>校正した抵抗を元に戻し、金属片を載せて十分に時間が経ったとき、抵抗両端の電圧の大きさを \\(U\\) とする。磁場の大きさや巻数の値を直接用いず、速度測定の \\(E,v_c\\) と \\(U,R,g\\) から \\(m\\) を表せ。</p><p>\\(U=0.0400\\,\\mathrm V\\)、\\(U_s=0.500\\,\\mathrm V\\)、\\(g=10.0\\,\\mathrm{m/s^2}\\) であった。金属片の質量と近似したつり合い変位を求め、近似条件を確かめよ。さらに第3巻線の電流を無視して抵抗値を計算した場合の質量の相対誤差を求めよ。</p>"
     }
   ],
   "solution": [
     {
       "id": 1,
-      "html": "<p>上向きに動く正電荷には、紙面の奥向きの磁場によって左向きのローレンツ力が働きます。そのため棒の左側の電位が高くなります。下降時は逆です。真の電位差は \\(E=BLv\\) なので、表示は</p>\\[U=BLv+d\\]<p>上下の表示について \\(U_+=BLv_s+d\\)、\\(U_-=-BLv_s+d\\) となるので、差と和から</p>\\[BL=\\frac{U_+-U_-}{2v_s},\\qquad d=\\frac{U_++U_-}{2}.\\]<p>二つの測定値を代入すると</p>\\[0.13=0.20BL+d,\\qquad -0.11=-0.20BL+d\\]\\[BL=\\frac{0.13-(-0.11)}{0.40}=0.60\\,\\mathrm{T\\,m}\\]\\[d=\\frac{0.13+(-0.11)}{2}=0.010\\,\\mathrm V\\]<p>すなわち傾きが \\(0.60\\,\\mathrm{V/(m/s)}\\)、切片が \\(0.010\\,\\mathrm V\\) の直線です。正負の測定を使えば、起電力の符号だけが反転するので一定のずれを分離できます。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 245\" role=\"img\" aria-label=\"電圧表示と速度の直線。速度ゼロで0.01V、傾き0.60 V/(m/s)。\"><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><path d=\"M48 126H408M228 23V225\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.8\"/><path d=\"M48 211L408 31\" stroke=\"#195f99\" stroke-width=\"3\" fill=\"none\"/><g fill=\"#195f99\" stroke=\"white\" stroke-width=\"1\"><circle cx=\"108\" cy=\"181\" r=\"5\"/><circle cx=\"228\" cy=\"121\" r=\"5\"/><circle cx=\"348\" cy=\"61\" r=\"5\"/></g><text x=\"405\" y=\"145\" text-anchor=\"end\">v (m/s)</text><text x=\"238\" y=\"22\">U (V)</text><text x=\"108\" y=\"199\" text-anchor=\"middle\">−0.20, −0.11</text><text x=\"238\" y=\"113\">0.01</text><text x=\"348\" y=\"51\" text-anchor=\"middle\">0.20, 0.13</text><text x=\"218\" y=\"143\" text-anchor=\"end\">0</text><text x=\"58\" y=\"242\">傾き 0.60 V/(m/s)</text></g></svg><figcaption>図2　速度と電圧表示の関係。電圧表示がゼロになる速度は、棒が静止する速度とはわずかに異なる。</figcaption></figure>"
+      "html": "<p>巻線の長さは \\(\\ell=2\\pi rN\\) です。円盤の下降速度と外向き磁場の両方に垂直な向きに、正電荷は時計回りのローレンツ力を受けます。巻線の各部分の起電力は同じ回転方向に加わるので、</p>\\[E=B\\ell v_c=Kv_c.\\]<p>一周期の位相差は \\(2\\pi\\) です。光路が往復で変化するため、円盤の移動距離は光の波長の半分です。</p>\\[\\Delta x=\\frac{\\lambda}{2},\\qquad v_c=\\frac{q\\lambda}{2\\tau}.\\]<p>測定値から</p>\\[v_c=\\frac{1000(600\\times10^{-9})}{2(0.300)}=1.00\\times10^{-3}\\,\\mathrm{m/s},\\]\\[K=\\frac{E}{v_c}=1.00\\times10^{2}\\,\\mathrm{T\\,m}.\\]<p>磁場や巻数を一つずつ測らなくても、運動起電力と干渉縞の計数で電磁力の係数を調べられます。</p>"
     },
     {
       "id": 2,
-      "html": "<figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 245\" role=\"img\" aria-label=\"力モードで棒と物体を一つの系とした自由物体図。上向き電磁力と下向き重力。\"><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><rect x=\"174\" y=\"105\" width=\"92\" height=\"40\" rx=\"5\" fill=\"#e5edf4\" stroke=\"#334155\"/><text x=\"220\" y=\"130\" text-anchor=\"middle\">棒＋物体</text><g stroke-width=\"3\" fill=\"none\"><path d=\"M220 103V37l-7 11m7-11 7 11\" stroke=\"#195f99\"/><path d=\"M220 147V212l-7-11m7 11 7-11\" stroke=\"#a64b21\"/></g><text x=\"235\" y=\"55\">BLI</text><text x=\"235\" y=\"209\">(m₀ + m)g</text><path d=\"M66 155V87l-6 10m6-10 6 10\" stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"/><text x=\"77\" y=\"100\">正方向</text><text x=\"220\" y=\"235\" text-anchor=\"middle\">鉛直方向の力のつり合い（静止）</text></g></svg><figcaption>図3　力モードの自由物体図。棒だけの場合は m=0 とする。</figcaption></figure><p>左から右の電流と奥向き磁場から、棒が受ける電磁力は上向きで大きさは \\(BLI\\) です。摩擦を無視すると、鉛直方向の力は電磁力と重力だけです。棒だけの場合と物体を載せた場合にそれぞれ</p>\\[BLI_0=m_0g,\\qquad BLI_1=(m_0+m)g\\]\\[m_0=\\frac{BLI_0}{g}.\\]<p>二式を引くと棒の質量が消えます。</p>\\[m=\\frac{BL(I_1-I_0)}{g}.\\]<p>速度モードでは \\(U_+-U_-=2BLv_s\\) です。これを力モードに代入すると</p>\\[m=\\frac{(U_+-U_-)(I_1-I_0)}{2gv_s}\\]<p>数値を代入すると、</p>\\[m_0=\\frac{0.60\\times0.50}{10}=0.030\\,\\mathrm{kg},\\]\\[m=\\frac{0.60(2.00-0.50)}{10}=0.090\\,\\mathrm{kg}.\\]<p>別々の測定から得た量だけで質量が求まります。例えば \\(mgv_s=0.18\\,\\mathrm W\\) は、真の起電力の大きさ \\(0.12\\,\\mathrm V\\) と電流差 \\(1.50\\,\\mathrm A\\) の積に一致します。ただし、二モードを同時に行った実際の電力収支ではなく、二種類の測定値の積です。</p>"
+      "html": "<figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 220\" role=\"img\" aria-label=\"円盤側とおもり側の自由物体図。円盤側の正方向は下、おもり側は上。\"><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><g stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"><path d=\"M110 102V30l-6 9m6-9 6 9M110 132V203l-6-9m6 9 6-9M316 102V30l-6 9m6-9 6 9M316 132V203l-6-9m6 9 6-9\"/><path d=\"M78 102V55l-6 9m6-9 6 9\" stroke=\"#195f99\"/></g><rect x=\"68\" y=\"102\" width=\"84\" height=\"30\" fill=\"#e2e8f0\" stroke=\"#334155\"/><rect x=\"289\" y=\"102\" width=\"54\" height=\"30\" fill=\"#e2e8f0\" stroke=\"#334155\"/><text x=\"110\" y=\"121\" text-anchor=\"middle\">M+m</text><text x=\"316\" y=\"121\" text-anchor=\"middle\">M</text><text x=\"119\" y=\"40\">T</text><text x=\"87\" y=\"58\">KI</text><text x=\"119\" y=\"193\">(M+m)g</text><text x=\"325\" y=\"40\">T</text><text x=\"325\" y=\"193\">Mg</text><path d=\"M25 93V154l-5-8m5 8 5-8M382 154V93l-5 8m5-8 5 8\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"18\" y=\"169\">＋</text><text x=\"373\" y=\"86\">＋</text></g></svg><figcaption>図2　円盤側とおもり側。糸が伸びないので、両者の正方向の加速度は等しい。</figcaption></figure><p>下降を正とすると、運動起電力の符号は \\(Kv\\) です。可変電源の電圧と同じ向きに加わる場合も反対に働く場合も、符号を保ってオームの法則を適用できます。</p>\\[I=\\frac{U_s\\sin(4\\pi x/\\lambda)+Kv}{R}.\\]<p>時計回りの電流と外向き磁場による力は上向きです。巻線全体で大きさ \\(KI\\)（符号付きの上向き成分）となります。円盤側の下向き、おもり側の上向きをそれぞれ正とし、糸の張力を \\(T\\)、両者の加速度を \\(a\\) とすると、</p>\\[(M+m)a=(M+m)g-T-KI,\\]\\[Ma=T-Mg.\\]<p>両式を足すと糸の張力が消えます。</p>\\[(2M+m)a=mg-\\frac{K}{R}\\{U_s\\sin(4\\pi x/\\lambda)+Kv\\}.\\]<p>運動起電力だけに由来する下向きの力は \\(-K^2v/R\\) です。したがって仕事率は</p>\\[P=-\\frac{K^2}{R}v^2\\leq0.\\]<p>速度の向きに関係なく、この項は運動エネルギーを減らす側に働きます。電源から流れる電流による力まで常に負の仕事をするという意味ではありません。</p>"
     },
     {
       "id": 3,
-      "html": "<p>抵抗の電圧を \\(W=RI\\) とおくと、棒だけの場合 \\(W_0=1.0\\,\\mathrm V\\)、物体を載せた場合 \\(W_1=4.0\\,\\mathrm V\\) です。</p>\\[\\Delta W=W_1-W_0=3.0\\,\\mathrm V\\]<p>誤認した値を \\(R'=2.5\\,\\mathrm\\Omega\\) とすれば、電流差は \\(\\Delta I'=3.0/2.5=1.2\\,\\mathrm A\\) と計算されます。したがって</p>\\[m'=\\frac{BL\\Delta W}{gR'}=\\frac{0.60\\times1.2}{10}=0.072\\,\\mathrm{kg}\\]<p>抵抗値を実際より25%大きく見積もると、質量は \\(2.0/2.5=0.80\\) 倍、すなわち20%小さくなります。電流を電圧と抵抗から求める際には、抵抗値の校正が質量の精度に直結します。</p>"
+      "html": "<p>微小変位で</p>\\[G=\\frac{4\\pi U_s}{\\lambda},\\qquad F=mg-\\frac{KG}{R}x-\\frac{K^2}{R}v.\\]<p>つり合いでは \\(v=0,F=0\\) なので</p>\\[x_e=\\frac{mgR}{KG}.\\]<p>\\(x=x_e+y\\) を代入すると定数項が打ち消されます。</p>\\[F=-\\frac{KG}{R}y-\\frac{K^2}{R}v.\\]<p>第1項はつり合いから離れた方向と逆の復元力、第2項は速度と逆の減衰力です。静止時のグラフは切片 \\(mg\\)、傾き \\(-KG/R\\) の直線で、一定の下降速度では \\(K^2v/R\\) だけ下へ平行移動します。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 420 220\" role=\"img\" aria-label=\"合力と変位の直線。下降中は静止時の直線より下に平行移動する。\"><g font-size=\"13\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><path d=\"M32 108H396M135 18V204\" stroke=\"#334155\" stroke-width=\"1.8\" fill=\"none\"/><path d=\"M70 34L341 180\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M70 75L286 192\" stroke=\"#a64b21\" stroke-width=\"3\" stroke-dasharray=\"7 4\"/><text x=\"142\" y=\"20\">F</text><text x=\"391\" y=\"125\">x</text><text x=\"127\" y=\"125\" text-anchor=\"end\">0</text><text x=\"207.4\" y=\"125\" text-anchor=\"middle\">xₑ</text><circle cx=\"207.4\" cy=\"108\" r=\"4\" fill=\"#195f99\"/><text x=\"142\" y=\"67\">mg</text><text x=\"286\" y=\"146\">v = 0</text><text x=\"260\" y=\"192\">v &gt; 0</text></g></svg><figcaption>図3　微小変位の範囲の合力。傾きは負で、下向きに運動すると合力はより上向きになる。</figcaption></figure><p>近似した復元力に対応する位置エネルギーを \\((KG/2R)y^2\\) とすれば、復元力と運動エネルギーの間でエネルギーが交換される一方で、減衰力は常に負の仕事をします。したがって運動は静止へ向かいます。つり合い位置の位相は</p>\\[\\frac{4\\pi x_e}{\\lambda}=\\frac{mgR}{KU_s}.\\]<p>右辺が1より十分小さいことが必要です。振動中もこの近似を使うには、つり合い位置だけでなく最大変位での位相の大きさも十分小さくなければなりません。</p>"
     },
     {
       "id": 4,
-      "html": "<p>別の速度測定でも</p>\\[K_v=BL=\\frac{0.19-(-0.17)}{0.60}=0.60\\,\\mathrm{T\\,m}\\]<p>となり、初回と一致します。しかし力モードの係数は \\(K_f=1.20K_v=0.72\\,\\mathrm{T\\,m}\\) です。</p><p>速度モードの値をそのまま使うと</p>\\[m_{\\mathrm{誤}}=\\frac{K_v\\Delta I}{g}=\\frac{0.60\\times1.25}{10}=0.075\\,\\mathrm{kg}\\]<p>実際には力モードのつり合いに \\(K_f\\) を使わなければなりません。</p>\\[m=\\frac{K_f\\Delta I}{g}=\\frac{0.72\\times1.25}{10}=0.090\\,\\mathrm{kg}\\]<p>初回の値を再現しました。一般には \\(mg=K_f\\Delta I=(K_f/K_v)E\\Delta I/v_s\\) となるため、二モードの係数が等しい場合だけ比 \\(K_f/K_v\\) が1になります。磁場が変わる場合にはその比を別途知る必要があります。</p>"
+      "html": "<p>真空の透磁率を \\(\\mu_0\\) とします。第1・第3巻線が作る磁場の向きを正にとると、合成磁場は</p>\\[B_{\\rm sum}=\\mu_0(n_HI_H-n_RI_R+n_tI_t).\\]<p>磁場ゼロの条件から \\(n_RI_R=n_HI_H+n_tI_t\\)。電圧差ゼロの条件から \\(RI_R=R_HI_H\\) です。したがって、\\(I_H\\ne0\\) として</p>\\[R=\\frac{R_Hn_R}{n_H+n_t(I_t/I_H)}.\\]<p>数値を代入すると</p>\\[R=\\frac{12.9\\times10^3}{128+1}=1.00\\times10^2\\,\\Omega.\\]<p>電圧差だけをゼロにしても電流比が未知なら抵抗値は決まりません。巻線の磁場の打ち消しが、二つの電流の比を別の方法で決める役割を持ちます。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>静止した円盤では運動起電力がゼロです。糸の張力を消去したつり合いの式は \\(mg=KI\\) となり、抵抗電圧から \\(I=U/R\\) です。問1の \\(K=E/v_c\\) を代入すると、</p>\\[m=\\frac{EU}{Rgv_c}.\\]<p>測定値から</p>\\[m=\\frac{0.100(0.0400)}{100(10.0)(1.00\\times10^{-3})}=4.00\\times10^{-3}\\,\\mathrm{kg}=4.00\\,\\mathrm g.\\]<p>力モードでの電流は \\(4.00\\times10^{-4}\\,\\mathrm A\\)、電磁力は \\(0.0400\\,\\mathrm N\\) です。つり合いの位相と変位は</p>\\[\\theta_e\\simeq\\frac{U}{U_s}=0.0800,\\qquad x_e\\simeq\\frac{\\lambda}{4\\pi}\\frac{U}{U_s}=3.82\\times10^{-9}\\,\\mathrm m.\\]<p>位相は1より十分小さく、厳密な静止条件は \\(\\sin\\theta_e=0.0800\\) です。例えば \\(\\sin0.0800/0.0800\\simeq0.99893\\) で、一次近似の相対的なずれは約0.11%です。ここで得られた微小変位は検出位置の近似であり、質量の式そのものにはこの近似を使っていません。</p><p>補正巻線を無視すると \\(R'=R_H/128\\) となるため、求めた質量を \\(m'\\) として</p>\\[\\frac{m'}{m}=\\frac{R}{R'}=\\frac{128}{129},\\qquad \\frac{m'-m}{m}=-\\frac{1}{129}\\simeq-0.775\\%.\\]<p>つまり金属片を約 \\(3.97\\,\\mathrm g\\) と過小評価します。質量がわずか4 gでも、電流比を決める第3巻線の役割は無視できません。</p>"
     }
   ],
-  "numericalResult": "\\(BL=0.60\\,\\mathrm{T\\,m}\\)、\\(d=0.010\\,\\mathrm V\\)、\\(m_0=0.030\\,\\mathrm{kg}\\)、\\(m=0.090\\,\\mathrm{kg}\\)。抵抗誤認時は \\(0.072\\,\\mathrm{kg}\\)、磁場変化を無視すると \\(0.075\\,\\mathrm{kg}\\)。補正後は \\(0.090\\,\\mathrm{kg}\\)。",
+  "numericalResult": "\\(v_c=1.00\\times10^{-3}\\,\\mathrm{m/s}\\)、\\(K=100\\,\\mathrm{T\\,m}\\)、\\(R=100\\,\\Omega\\)、\\(m=4.00\\,\\mathrm g\\)、\\(x_e\\simeq3.82\\,\\mathrm{nm}\\)。補正巻線を無視した相対誤差 \\(-0.775\\%\\)。",
   "questionFormats": [
     "numerical",
     "graph",
@@ -83,69 +100,79 @@
   "formatEvidence": {
     "numerical": [
       1,
-      2,
-      3,
-      4
+      4,
+      5
     ],
     "graph": [
-      1
+      3
     ],
     "qualitative": [
-      1,
-      4
+      2,
+      3
     ]
   },
   "animation": {
-    "kind": "balance-calibration",
-    "afterQuestion": 4,
+    "kind": "kibble-feedback",
+    "afterQuestion": 5,
     "params": {
-      "K": 0.6,
-      "offset": 0.01,
+      "K": 100,
+      "R": 100,
+      "lambda": 6e-7,
+      "Us": 0.5,
+      "M": 0.01,
+      "m": 0.004,
       "g": 10,
-      "m0": 0.03,
-      "m": 0.09,
-      "speeds": [
-        -0.3,
-        -0.2,
-        0,
-        0.2,
-        0.3
-      ],
-      "ratios": [
-        1,
-        1.2
-      ],
-      "duration": 2
+      "vc": 0.001,
+      "duration": 0.0015
     },
-    "caption": "図4　速度モードでは棒の位置と表示電圧、力モードでは静止した棒の荷重と電流を示す。切替時の過渡現象は扱わない。",
-    "learningGoal": "正負の速度からゼロ点を分離し、磁場の変化に伴う力モードの電流差と質量推定の誤差を比較する。"
+    "caption": "図5　巻線円盤とおもりは逆向きに動く。微小変位近似での帰還・減衰の計算結果。変位はナノメートル尺度を拡大し、再生時間と物理時間を分ける。",
+    "learningGoal": "光信号、円盤の変位、電流、復元力と減衰力の時間変化を対応させ、帰還の強さで振動とつり合いがどう変わるか理解する。"
   },
   "column": {
     "person": "おじさん",
-    "html": "<p>おじさんは、重さをばねの伸びや分銅との比較ではなく、電圧と電流から決められないかと考えていました。実際の精密測定装置であるキッブルばかりでは、コイルを磁場中で動かす速度モードと、電磁力で重力を支える力モードを組み合わせ、共通の磁気的係数を消去します。</p><p>2019年のSI改定以来、プランク定数 \\(h\\) の数値は正確に定義されており、電圧・抵抗を量子電気標準と結び付けることで質量の単位を実現できます。本問はその測定原理だけを水平な棒とレールで表したものであり、実際の装置には磁場、速度、重力加速度などの精密な管理が必要です。</p>"
+    "html": "<p>おじさんは、机の上にあった金属片一個の重さが気になったのでした。滑車、磁石、巻線、レーザー、制御電源、さらに別の抵抗校正装置を準備して、ようやく4 gと分かりました。その金属片を何に使うのかは、最後まで決まっていませんでした。</p><p>実際のキッブルばかりには、質量を電気的な量と結び付けるという明確な意義があります。米国NISTの装置にも滑車に相当する輪、磁場中のコイル、レーザー干渉計が備わり、速度モードと力モードを別々に測定します。量子ホール効果に基づく抵抗標準と電流比較器も現実の電気計測技術です。2019年のSI改定でプランク定数の値が固定されたことにより、こうした量子電気標準を通じて質量の単位を実現できます。本問の装置はそれらの一般原理を高校物理のモデルにしたものです。</p>"
   },
   "sources": [
     {
-      "title": "東京大学 2023年度物理第2問（アトリエファクトリー掲載の書き起こし）",
+      "title": "東京大学2023年度前期物理 第2問（第三者書き起こし）",
       "url": "https://atelierfactory.jp/exam/u-tokyo/2023/physics/q2.html",
-      "scope": "2026-12-29に第三者掲載の本文を確認。二モードによる係数消去という一般原理のみ着想。公式原本未確認。円盤、滑車、干渉計、量子ホール抵抗校正の構成は使用しない。"
+      "scope": "2026-12-31確認。原典の装置機構と近似の学習目標の照合。大学原本未確認。問題文・図・小問の転載なし。"
     },
     {
-      "title": "NIST: Kilogram — The Kibble Balance",
+      "title": "東京大学第2次学力試験入学試験問題等の2次利用について（2024年7月1日改定）",
+      "url": "https://www.u-tokyo.ac.jp/content/400243232.pdf",
+      "scope": "2026-12-31確認。二次利用条件、報告・改変明示・第三者権利処理。"
+    },
+    {
+      "title": "NIST: Mass Revolution: Kibble Balances for All",
+      "url": "https://www.nist.gov/news-events/news/2023/03/mass-revolution-kibble-balances-all",
+      "scope": "実在装置の滑車、コイル、磁場、レーザー干渉計と二モード測定。"
+    },
+    {
+      "title": "NIST: Kilogram: The Kibble Balance",
       "url": "https://www.nist.gov/si-redefinition/kilogram/kilogram-kibble-balance",
-      "scope": "速度モード・力モード、プランク定数と質量標準の関係。"
+      "scope": "質量と電気量の測定原理、現行SI。"
     },
     {
-      "title": "OpenStax University Physics Volume 2, 13.3 Motional Emf",
-      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf",
-      "scope": "運動起電力と符号の一般法則。"
+      "title": "NIST: Metrology of the Ohm",
+      "url": "https://www.nist.gov/programs-projects/metrology-ohm",
+      "scope": "量子ホール抵抗標準と電流比較器による抵抗校正。"
     },
     {
-      "title": "OpenStax University Physics Volume 2, 11.4 Magnetic Force on a Current-Carrying Conductor",
-      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-4-magnetic-force-on-a-current-carrying-conductor",
-      "scope": "電流が受ける磁気力と方向。"
+      "title": "NIST: Direct Resistance Comparisons From the QHR to 100 Megohm Using a Cryogenic Current Comparator",
+      "url": "https://www.nist.gov/publications/direct-resistance-comparisons-qhr-100-megohm-using-cryogenic-current-comparator-0",
+      "scope": "巻数比による抵抗比較の独立技術資料。"
+    },
+    {
+      "title": "Preliminary characterization of anelastic effects in the flexure mechanism for a new Kibble balance at NIST",
+      "url": "https://iopscience.iop.org/article/10.1088/1361-6501/ad4731",
+      "scope": "レーザー干渉計と電流による帰還制御の独立技術資料。"
     }
   ],
-  "rightsReview": "一般原理のみを参照し、レール装置、正負測定によるゼロ点分離、抵抗誤認と磁場変化の逆問題、数値・設問・図・解答を独自作成。原問や資料の図・文章の転載・翻案は行わない。公式原本および原問の個別利用条件は未確認。",
-  "verification": "高校生役・教員役の自己試解、再代入、力と電圧の符号、単位、別速度と磁場変化の検算。物理モデルの単体テストと限定ブラウザ操作検査を追加。人間・別エージェントによる独立試解と手元目視は未実施。 REV-SYMBOLIC-FIRST 第5回：数値の初出・初使用、一般式・図・単位の自己照合。独立担当・人間試解、全幅目視は未実施。"
+  "rightsReview": "原典の主要機構を実在するキッブルばかり・電流比較器の独立技術資料および一般物理法則から再設計した。第三者書き起こしは機構・学習目標の照合のみ。原文、原図、数値、特徴的な小問配列は転載せず、干渉縞による速度計数、補正巻線による抵抗校正誤差と微小変位の妥当性を独立に設計。東京大学の二次利用条件を確認。大学原本未確認。原典そのものの二次利用と実在機構・法則の利用を区別し、二次利用該当時は所定の報告を必要とする。",
+  "verification": "2026-12-31 REV-EM-013-KIBBLE。高校標準のローレンツ力・電流・力のつり合い・ニュートン運動方程式・光干渉・具体的な一次近似を用いる。符号、次元、数値、厳密静止式、補正巻線の誤差を自己検算。固有モデルとブラウザ検査を追加。大学原本、人間・別担当による独立試解と手元実画面の目視は未実施。",
+  "lecture": {
+    "title": "発展・大学入門：位置帰還と減衰振動",
+    "html": "<p>つり合い点近傍のモデルでは、総慣性質量 \\(M_\\mathrm{eff}=2M+m\\)、復元係数 \\(\\kappa=KG/R\\)、減衰係数 \\(b=K^2/R\\) として</p>\\[M_\\mathrm{eff}\\ddot y+b\\dot y+\\kappa y=0.\\]<p>これは線形の二階微分方程式です。\\(y=e^{st}\\) を代入すると \\(M_\\mathrm{eff}s^2+bs+\\kappa=0\\)。\\(\\gamma=b/(2M_\\mathrm{eff})\\)、\\(\\omega_0^2=\\kappa/M_\\mathrm{eff}\\) と定義すると \\(s=-\\gamma\\pm\\sqrt{\\gamma^2-\\omega_0^2}\\) となります。正の \\(\\kappa,b\\) のもとで解は減衰します。特に \\(\\gamma<\\omega_0\\) の場合、\\(\\omega_d=\\sqrt{\\omega_0^2-\\gamma^2}\\) とおけば</p>\\[y(t)=e^{-\\gamma t}(C\\cos\\omega_dt+D\\sin\\omega_dt).\\]<p>基準位置から静かに荷重を加えて \\(x(0)=0,v(0)=0\\) とする場合、\\(C=-x_e,D=-\\gamma x_e/\\omega_d\\) です。これを微分すると</p>\\[v(t)=\\frac{x_e\\omega_0^2}{\\omega_d}e^{-\\gamma t}\\sin\\omega_dt.\\]<p>振幅は \\(e^{-\\gamma t}\\) に従って小さくなります。両物体の有効な運動エネルギーと復元力の位置エネルギーの和を \\(\\mathcal E=M_\\mathrm{eff}v^2/2+\\kappa y^2/2\\) とすると、</p>\\[\\frac{d\\mathcal E}{dt}=v(M_\\mathrm{eff}\\ddot y+\\kappa y)=-bv^2.\\]<p>この関係は回路の運動起電力に起因する減衰を定量化します。アニメーションはこの近似式を使用します。光信号は微小変位の範囲でのみ線形なので、大変位・電源の飽和・巻線の自己誘導・制御器の遅れがある実機にそのまま適用することはできません。実際の精密装置では位置と速度の信号を用いた制御や電流の安定化、磁場・抵抗・重力加速度の精密測定が必要です。</p>"
+  }
 }
