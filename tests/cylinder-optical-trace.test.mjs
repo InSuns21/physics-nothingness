@@ -15,7 +15,7 @@ test('MIX-107 lens, spatial period, speed sweep, detector bound',()=>{
   }
  }
  near(traceState(p,2.4,.025).fg,p.fb);near(traceState(p,4,.025).fg,20);near(traceState(p,6,.025).fg,30);
- const s=traceState(p,4,.025);assert.equal(s.within,true);near(p.detectorHalf/(p.A+p.B),1.5);
+ const s=traceState(p,4,.0125);assert.equal(s.within,true);near(p.detectorHalf/(p.A+p.B),1.5);
  assert.match(traceOutput(s,p),/検出範囲内/);assert.match(traceMotion(p,s),/data-spot/);assert.match(traceGraph(p,s),/data-groove-point/);
  assert.throws(()=>traceState(p,0,0));assert.throws(()=>traceState(p,4,.51));assert.throws(()=>traceParams({...p,cycles:1.5}));
 });

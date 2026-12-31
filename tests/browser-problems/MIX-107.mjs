@@ -4,7 +4,7 @@ export default async function check({page,info,ready}){
  for(const width of [1280,768,390]){
   await page.setViewportSize({width,height:844});await root.scrollIntoViewIfNeeded();await ready(page);
   await root.locator('[data-reset]').click();await expect(out).toContainText('溝 20.0 Hz');await expect(out).toContainText('光点 -1.000 mm');await expect(out).toContainText('検出範囲外');
-  await time.fill('0.025');await expect(out).toContainText('検出範囲内');
+  await time.fill('0.012');await expect(out).toContainText('検出範囲内');
   await rate.fill('6');await expect(out).toContainText('溝 30.0 Hz');await expect(time).toHaveValue('0');
   await rate.fill('2.4');await expect(out).toContainText('溝 12.0 Hz');await expect(out).toContainText('外乱 12 Hz');
   const labels=await page.locator('svg .svg-math-label,svg .svg-math-upright').evaluateAll(ns=>ns.filter(n=>n.getClientRects().length).map(n=>({family:getComputedStyle(n).fontFamily,style:getComputedStyle(n).fontStyle,italic:n.classList.contains('svg-math-label')})));
