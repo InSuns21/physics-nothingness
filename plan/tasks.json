@@ -486,7 +486,8 @@
       "Q-EM-042",
       "Q-THM-019",
       "Q-EM-043",
-      "REF-WASEDA-2010-2014-FOLLOWUP"
+      "REF-WASEDA-2010-2014-FOLLOWUP",
+      "REV-APPROXIMATION-PRESERVATION"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -3817,5 +3818,15 @@
       "REF-WASEDA-2010-2014"
     ],
     "detail": "2010〜2013原典全頁、2014図版・番号・小問を照合。ぶんぶんゴマ、曲面反発と固定解除、球形膜の装置の採否・権利確認。取得できない場合は未完了として記録。"
+  },
+  {
+    "id": "REV-APPROXIMATION-PRESERVATION",
+    "kind": "revision",
+    "title": "近似誘導の維持・消失した学習目標の横断再監査",
+    "asset": "docs/audits/REV-APPROXIMATION-PRESERVATION.md, content/problems/ の対象問題・固有検査",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "通常編・番外編高校段階の原典・旧版・現行版を照合。MEC-003を初期例として微小変位、微小角、一次・二次近似等の消失を点検し、高校範囲の独立誘導として必要改訂。権利・近似条件・誤差・検算・CI・マージまで。新規作問より優先。"
   }
 ]
