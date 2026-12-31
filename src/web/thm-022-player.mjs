@@ -1,0 +1,8 @@
+import {thm022Params,thm022State,thm022Graphic,thm022Graph,thm022Output} from './physics/thm-022.mjs';
+export function attachThm022Player(root){
+ const p=thm022Params(JSON.parse(root.dataset.animation)),slider=root.querySelector('[data-time]'),play=root.querySelector('[data-play]'),graphic=root.querySelector('[data-thm022-graphic]'),graph=root.querySelector('[data-thm022-graph]'),out=root.querySelector('[data-state]');let timer=null;
+ function draw(){const s=thm022State(p,Number(slider.value));graphic.innerHTML=thm022Graphic(p,s);graph.innerHTML=thm022Graph(p,s);out.textContent=thm022Output(s);}
+ function stop(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='再生';play.setAttribute('aria-pressed','false');}
+ play.addEventListener('click',()=>{if(timer!==null){stop();return;}if(Number(slider.value)>=1)slider.value='0';draw();play.textContent='停止';play.setAttribute('aria-pressed','true');timer=setInterval(()=>{slider.value=String(Math.min(1,Math.round((Number(slider.value)+.01)*100)/100));draw();if(Number(slider.value)>=1)stop();},p.duration*10);});
+ root.querySelector('[data-reset]').addEventListener('click',()=>{stop();slider.value='0';draw();});slider.addEventListener('input',()=>{stop();draw();});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});root.closest('details')?.addEventListener('toggle',e=>{if(!e.target.open)stop();});matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',stop);if('IntersectionObserver'in window)new IntersectionObserver(es=>{if(!es[0].isIntersecting)stop();}).observe(root);return stop;
+}
