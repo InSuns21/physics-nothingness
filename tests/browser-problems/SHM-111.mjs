@@ -7,6 +7,7 @@ export default async function check({page,info,ready}){
     await slider.fill('0.32');await expect(out).toContainText('初回A滑走中にBは固着');
     await root.locator('[data-coupling]').selectOption('100');await expect(out).toContainText('初回A滑走中にBも滑走');
     await root.locator('[data-symmetry]').selectOption('equal');await expect(out).toContainText('初回A滑走中にBも滑走');
+    await root.locator('[data-window]').selectOption('first');await expect(out).toContainText('時刻 29.50 s');await slider.fill('0.6');await expect(out).toContainText('時刻 31.00 s');await root.locator('[data-window]').selectOption('full');
     await expect(root.locator('[data-motion] svg')).toBeVisible();await expect(root.locator('[data-graph] svg')).toBeVisible();
     await expect(page.locator('#setup svg text').filter({hasText:/^m$/}).first()).toHaveCSS('font-style','italic');
     await root.screenshot({path:info.outputPath('shm111-'+width+'.png')});await page.locator('#setup svg').first().screenshot({path:info.outputPath('shm111-setup-'+width+'.png')});
