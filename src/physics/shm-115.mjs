@@ -14,7 +14,7 @@ export function motion(p,s){
  const Lpx=245,scale=Lpx/p.L,x0=95+scale*s.X,y0=160-Lpx*s.s,dx=Lpx*s.c,dy=Lpx*s.s;
  const at=(l,n=0)=>[x0+scale*l*s.c+n*s.s,y0+scale*l*s.s-n*s.c],A=at(p.L/4,9),B=at(p.L/2+s.q,9),end=[B[0]-9*s.c,B[1]-9*s.s];
  const path='M'+A.join(' ')+' '+Array.from({length:14},(_,i)=>{const f=(i+1)/15,n=i%2?4:-4;return 'L'+(A[0]+f*(end[0]-A[0])+n*s.s)+' '+(A[1]+f*(end[1]-A[1])-n*s.c);}).join(' ')+' L'+end.join(' ');
- const bx=25+scale*s.v*s.t;
+ const bx=95-15+scale*s.v*s.t;
  return '<svg viewBox="0 0 420 186" role="img" aria-label="三角台が並進し、小球が斜面に沿って振動する模式図"><path d="M'+x0+' '+y0+'L'+(x0+dx)+' 160H'+x0+'Z" fill="#dae5ed" stroke="#526575" stroke-width="2"/><g fill="#526575"><path d="M'+(x0+10)+' 160a6 6 0 0 0 12 0Z"/><path d="M'+(x0+dx-22)+' 160a6 6 0 0 0 12 0Z"/></g><path d="M0 166H420" stroke="#526575" stroke-width="2"/><path d="'+path+'" stroke="#526575" stroke-width="2" fill="none"/><path d="M'+at(p.L/4).join(' ')+'L'+A.join(' ')+'" stroke="#526575" stroke-width="2"/><circle cx="'+B[0]+'" cy="'+B[1]+'" r="9" fill="#195f99"/><rect x="'+bx+'" y="151" width="15" height="15" fill="#ad6b3c"/><text x="'+(x0+70)+'" y="145" class="svg-math-label">M</text><text x="'+(B[0]+13)+'" y="'+(B[1]-8)+'" class="svg-math-label">m</text><text x="12" y="182" font-size="11">衝突直後からの変位・球は模式表示</text></svg>';
 }
 export function graph(p,s,f){

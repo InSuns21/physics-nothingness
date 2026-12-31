@@ -58,11 +58,11 @@
     },
     {
       "id": 4,
-      "html": "<p>台の速度 \\(u\\) を時刻 \\(t\\) の関数として表せ。横軸を \\(t\\)、縦軸を \\(u\\) とし、1周期のグラフを描け。初期値・最小値・平均値と各時刻を記せ。台が左に動く瞬間があるための質量 \\(M\\) の条件を求め、系の水平運動量が右向きのままでもなぜ逆走できるか説明せよ。</p>"
+      "html": "<p>台の速度 \\(u\\) を時刻 \\(t\\) の関数として表せ。横軸を \\(t\\)、縦軸を \\(u\\) とし、1周期のグラフを描け。初期値・最小値・平均値と、それらを取る時刻を記せ。台が左に動く瞬間があるための質量 \\(M\\) の条件を求め、系の水平運動量が右向きのままでもなぜ逆走できるか説明せよ。</p>"
     },
     {
       "id": 5,
-      "html": "<p>\\(L=3.0\\,\\mathrm m,\\ m=2.0\\,\\mathrm{kg},\\ M=0.50\\,\\mathrm{kg},\\ p=0.50\\,\\mathrm{kg},\\ k=20\\,\\mathrm{N/m},\\ \\theta=30^\\circ,\\ V=0.60\\,\\mathrm{m/s},\\ g=10\\,\\mathrm{m/s^2}\\) とする。衝突後の入射物体の速度、振幅、周期、台の最小速度、1周期の台の移動距離を有効数字2桁で求めよ。また、入射物体が再び台に接触しないことと、球の法線抗力が正に保たれることを確認せよ。</p>"
+      "html": "<p>\\(L=3.0\\,\\mathrm m,\\ m=2.0\\,\\mathrm{kg},\\ M=0.50\\,\\mathrm{kg},\\ p=0.50\\,\\mathrm{kg},\\ k=20\\,\\mathrm{N/m},\\ \\theta=30^\\circ,\\ V=0.60\\,\\mathrm{m/s},\\ g=10\\,\\mathrm{m/s^2}\\) とする。衝突後の入射物体の速度、振幅、周期、台の最小速度、1周期の台の正味の変位を有効数字2桁で求めよ。また、入射物体が再び台に接触しないことと、球の法線抗力が正に保たれることを確認せよ。</p>"
     }
   ],
   "solution": [
@@ -80,7 +80,7 @@
     },
     {
       "id": 4,
-      "html": "<p>初期条件から \\(q=-A\\sin\\omega t,\\ w=-Uc\\cos\\omega t\\)。問3の(1)より</p>\\[\\boxed{u=\\frac{U}{B}(D+mc^2\\cos\\omega t)}.\\]<p>平均値は \\(UD/B\\)。最大値は \\(t=0,T\\) に \\(U\\)、最小値は \\(t=T/2\\) に \\(U(D-mc^2)/B\\)。グラフは正の平均値を中心とした余弦曲線である。</p><figure><svg viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"逆走する場合の台速度グラフ。時刻ゼロと周期Tで最大U、半周期で負の最小値、平均値は正。\"><g fill=\"none\" stroke=\"#526575\" stroke-width=\"1.5\"><path d=\"M55 12V180M45 140H377l-7-4m7 4-7 4\"/><path d=\"M55 90H370\" stroke-dasharray=\"5 4\"/><path d=\"M55 20L370 20M55 160H212\" stroke-dasharray=\"3 4\"/><path d=\"M55 20C107 20 160 160 212.5 160S318 20 370 20\" stroke=\"#195f99\" stroke-width=\"3\"/></g><text x=\"40\" y=\"20\" class=\"svg-math-label\">U</text><text x=\"7\" y=\"92\">平均</text><text x=\"40\" y=\"143\">0</text><text x=\"7\" y=\"165\">最小</text><text x=\"45\" y=\"198\">0</text><text x=\"196\" y=\"198\" class=\"svg-math-label\">T/2</text><text x=\"365\" y=\"198\" class=\"svg-math-label\">T</text><text x=\"380\" y=\"144\" class=\"svg-math-label\">t</text><text x=\"22\" y=\"11\" class=\"svg-math-label\">u</text></svg><figcaption>逆走がある場合の模式グラフ。平均線を軸に上下対称。</figcaption></figure><p>最小値が負になる条件は \\(D-mc^2=M-m\\cos2\\theta\\lt0\\) である。</p>\\[\\boxed{M\\lt m\\cos2\\theta}.\\]<p>台が左向きに動くときにも球の水平運動量がそれを上回る右向きの値を持ち、全体の水平運動量は一定である。等号では台の速度は一瞬0になるだけで逆走しない。</p>"
+      "html": "<p>初期条件から \\(q=-A\\sin\\omega t,\\ w=-Uc\\cos\\omega t\\)。問3の(1)より</p>\\[\\boxed{u=\\frac{U}{B}(D+mc^2\\cos\\omega t)}.\\]<p>平均値は \\(UD/B\\) であり、\\(t=T/4,3T/4\\) にこの値を取る。最大値は \\(t=0,T\\) に \\(U\\)、最小値は \\(t=T/2\\) に \\(U(D-mc^2)/B\\)。グラフは正の平均値を中心とした余弦曲線である。</p><figure><svg viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"逆走する場合の台速度グラフ。時刻ゼロと周期Tで最大U、半周期で負の最小値、平均値は正。\"><g fill=\"none\" stroke=\"#526575\" stroke-width=\"1.5\"><path d=\"M55 12V180M45 140H377l-7-4m7 4-7 4\"/><path d=\"M55 90H370\" stroke-dasharray=\"5 4\"/><path d=\"M55 20L370 20M55 160H212\" stroke-dasharray=\"3 4\"/><path d=\"M55 20C107 20 160 160 212.5 160S318 20 370 20\" stroke=\"#195f99\" stroke-width=\"3\"/></g><text x=\"40\" y=\"20\" class=\"svg-math-label\">U</text><text x=\"7\" y=\"92\">平均</text><text x=\"40\" y=\"143\">0</text><text x=\"7\" y=\"165\">最小</text><text x=\"45\" y=\"198\">0</text><text x=\"196\" y=\"198\" class=\"svg-math-label\">T/2</text><text x=\"365\" y=\"198\" class=\"svg-math-label\">T</text><text x=\"380\" y=\"144\" class=\"svg-math-label\">t</text><text x=\"22\" y=\"11\" class=\"svg-math-label\">u</text></svg><figcaption>逆走がある場合の模式グラフ。平均線を軸に上下対称。</figcaption></figure><p>最小値が負になる条件は \\(D-mc^2=M-m\\cos2\\theta\\lt0\\) である。</p>\\[\\boxed{M\\lt m\\cos2\\theta}.\\]<p>台が左向きに動くときにも球の水平運動量がそれを上回る右向きの値を持ち、全体の水平運動量は一定である。等号では台の速度は一瞬0になるだけで逆走しない。</p>"
     },
     {
       "id": 5,
