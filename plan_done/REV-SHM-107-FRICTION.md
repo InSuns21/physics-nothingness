@@ -17,5 +17,5 @@
 
 ## 実施記録
 
-PR: #700（claim、実装PR番号は作成後追記）
+PR: #704（実装）、#700（claim）
 成果物: SHM-107追加3小問・固有図・操作・検査、[監査](../docs/audits/REV-SHM-107-FRICTION.md)。CIと図の証跡は実装PRで確認。
