@@ -21,7 +21,7 @@ export function immersedGraphic(p,w){
   let body='';
   for(const v of spots.filter(v=>v.visible)){
     const x=X(v.x);
-    body+='<path d="M'+x+' 49V76" stroke="#b73535" stroke-width="3" data-order="'+v.m+'"/><text x="'+x+'" y="40" text-anchor="middle">'+v.m+'</text>';
+    body+='<rect x="'+(x-1.5)+'" y="49" width="3" height="27" fill="#b73535" data-order="'+v.m+'"/><text x="'+x+'" y="40" text-anchor="middle">'+v.m+'</text>';
   }
   return '<svg viewBox="0 0 440 155" role="img" aria-label="スクリーン上の回折輝点。数値は次数。"><rect x="45" y="49" width="350" height="27" rx="2" fill="#eef2f5" stroke="#435462"/>'+body+'<path d="M45 96H395M45 91V101M220 91V101M395 91V101" fill="none" stroke="#435462"/><g text-anchor="middle"><text x="45" y="119">−'+p.halfWidth+'</text><text x="220" y="119">0</text><text x="395" y="119">'+p.halfWidth+'</text><text x="220" y="143">位置 x (mm)</text></g></svg>';
 }
