@@ -5,7 +5,7 @@ export default async function check({page,info,ready}){
     await page.setViewportSize({width,height:844});await root.scrollIntoViewIfNeeded();await ready(page);
     await root.locator('[data-reset]').click();await expect(out).toContainText('投球・飛行');
     await slider.fill('0.08');await expect(out).toContainText('捕球後・たるみ');
-    await slider.fill('0.30');await expect(out).toContainText('張力あり');
+    await slider.fill('0.3');await expect(out).toContainText('張力あり');
     await slider.fill('0.75');await expect(out).toContainText('再びたるみ');
     await slider.fill('1');await expect(out).toContainText('台車衝突');await expect(out).toContainText('間隔 = 0.00 m');
     await expect(root.locator('[data-motion] svg')).toBeVisible();await expect(root.locator('[data-graph] svg')).toBeVisible();
