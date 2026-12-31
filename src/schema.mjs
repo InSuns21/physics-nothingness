@@ -15,7 +15,7 @@ const nonempty=x=>typeof x==='string'&&x.trim().length>0;
 const unique=a=>Array.isArray(a)&&new Set(a).size===a.length;
 // A structural guard, not Japanese morphological analysis: review must confirm a genuine action.
 export function isProblemTitle(title){
-  return typeof title==='string'&&title===title.trim()&&/^[^<>\r\n]+(?:[うくぐすつぬぶむる]|ない)(?:おじさん|おばさん)$/u.test(title)&&!/[\r\n]/u.test(title);
+  return typeof title==='string'&&title===title.trim()&&/^[^<>\r\n]+(?:[うくぐすつぬぶむる]|ない)(?:おじさん|おばさん|おにいさん)$/u.test(title)&&!/[\r\n]/u.test(title);
 }
 export function validate(problems,formulas){
   assert.ok(Array.isArray(problems)&&Array.isArray(formulas));
@@ -30,7 +30,7 @@ export function validate(problems,formulas){
     assert.ok(Number.isFinite(p.estimatedMinutes)&&p.estimatedMinutes>0,msg+'time');
     if(p.track==='normal') {assert.equal(p.mathLevel,'high-school',msg+'normal scope');assert.ok(Object.hasOwn(reclassifiedProblemIds,p.id) ? p.category===reclassifiedProblemIds[p.id] : p.id.startsWith(p.category+'-'),msg+'ID prefix / reclassified category');}
     for(const k of ['title','problem','rightsReview','verification','numericalResult'])assert.ok(nonempty(p[k]),msg+k);
-    assert.ok(isProblemTitle(p.title),msg+'title must end with an action verb + おじさん or おばさん: '+p.title);
+    assert.ok(isProblemTitle(p.title),msg+'title must end with an action verb + おじさん, おばさん or おにいさん: '+p.title);
     for(const k of ['prerequisites','assumptions'])assert.ok(Array.isArray(p[k])&&p[k].every(nonempty),msg+k);
     assert.ok(unique(p.tags)&&p.tags.every(t=>tags.includes(t)||retiredTags.includes(t)),msg+'tags');
     assert.ok(unique(p.formulaIds)&&p.formulaIds.every(id=>fids.has(id)),msg+'formula links');
@@ -41,7 +41,7 @@ export function validate(problems,formulas){
     assert.deepEqual(Object.keys(p.formatEvidence).sort(),[...p.questionFormats].sort(),msg+'format evidence keys');
     for(const ns of Object.values(p.formatEvidence))assert.ok(unique(ns)&&ns.length>0&&ns.every(n=>p.questions.some(q=>q.id===n)),msg+'format evidence questions');
     if(!p.questionFormats.includes('numerical'))assert.ok(nonempty(p.numericalExceptionReason),msg+'numerical exception');
-    assert.ok(p.column&&['おじさん','おばさん'].includes(p.column.person)&&nonempty(p.column.html),msg+'column');
+    assert.ok(p.column&&['おじさん','おばさん','おにいさん'].includes(p.column.person)&&nonempty(p.column.html),msg+'column');
     assert.ok(p.title.endsWith(p.column.person),msg+'title/column person mismatch: '+p.title+' / '+p.column.person);
     const kind=p.animation?.kind;
     assert.ok(p.animation&&(animationPlugins.has(kind)||legacyAnimationKinds.has(kind)
