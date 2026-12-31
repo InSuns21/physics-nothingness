@@ -60,7 +60,7 @@ test('editorial copy appears only on the introduction page',()=>{
   assert.ok(about.includes('<h1>はじめに</h1>'));
   assert.ok(about.includes('href="about.html">はじめに</a>'));
   const main=about.split('<main id="main">')[1].split('</main>')[0];
-  for(const [url,label] of [['index.html','問題一覧'],['formulas.html','公式集'],['extra.html','番外編']]){
+  for(const [url,label] of [['formulas.html','公式集'],['extra.html','番外編']]){
     assert.equal(about.split('href="'+url+'">'+label+'</a>').length-1,1);
     assert.ok(!main.includes('href="'+url+'"'));
   }
@@ -69,6 +69,15 @@ test('editorial copy appears only on the introduction page',()=>{
   for(const html of [...root,...nested]){assert.ok(!html.includes(copy));assert.ok(!html.includes('<footer'));assert.ok(!html.includes('目的不明の装置を、物理法則で解き明かします。'));}
   for(const html of root)assert.ok(html.includes('href="about.html">はじめに</a>'));
   for(const html of nested)assert.ok(html.includes('href="../about.html">はじめに</a>'));
+  for(const [html,base] of [...[about,...root].map(html=>[html,'']),...nested.map(html=>[html,'../'])]){
+    const header=html.split('<header class="site-header">')[1].split('</header>')[0];
+    assert.equal(header.split('href="'+base+'index.html"').length-1,1);
+    assert.ok(header.includes('class="brand" href="'+base+'index.html"'));
+    assert.ok(!header.includes('>問題一覧</a>'));
+    const nav=header.split('<nav aria-label="共通ナビ">')[1].split('</nav>')[0];
+    assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['formulas.html','extra.html','about.html'].map(p=>base+p));
+  }
+  assert.ok(!main.includes('href="index.html"'));
 });
 
 test('home has a single shared sidebar with category and study links',()=>{
