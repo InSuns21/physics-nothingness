@@ -1,7 +1,7 @@
 # Q-SHM-114 — ばねを楽しむおじさん
 
 状態: 完了（マージで確定）
-PR: #776（claim、実装PR番号は作成後更新）
+PR: #784（claim #776）
 
 依存: FORM-MEC
 成果物: content/problems/shm/SHM-114.json, docs/audits/Q-SHM-114.md, 専用アニメーション・固有検査
