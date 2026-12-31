@@ -1,6 +1,8 @@
 # REF-OSAKA-ORIGINAL-GAPS — 大阪大学物理の残存未取得原典・図版の再照合
 
-状態: 未着手
+状態: 作業中
+担当: agent-osaka-gaps-20261231-153654
+着手: 2026-12-31T15:36:54+09:00
 依存: REF-OSAKA-2007-2026-FOLLOWUP
 成果物: docs/audits/REF-OSAKA-ORIGINAL-GAPS.md
 
