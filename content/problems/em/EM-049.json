@@ -59,7 +59,7 @@
     },
     {
       "id": 5,
-      "html": "<p>\\(L=0.20\\,\\mathrm m,\\ M=2.0\\times10^{-15}\\,\\mathrm{kg},\\ q=2.0\\times10^{-12}\\,\\mathrm C,\\ u_1=3.0\\,\\mathrm{m/s},\\ u_2=4.0\\,\\mathrm{m/s},\\ t_1=2.0\\,\\mathrm s,\\ t_2=4.0\\,\\mathrm s\\) とする。\\(s,B_i\\)、第1試行の \\(t=1.0\\,\\mathrm s\\) の張力と、張力がゼロになる瞬間の速さを単位付きで求めよ。</p>"
+      "html": "<p>\\(L=0.20\\,\\mathrm m\\)、\\(M=2.0\\times10^{-15}\\,\\mathrm{kg}\\)、\\(q=2.0\\times10^{-12}\\,\\mathrm C\\) とする。第1試行は \\(u_1=3.0\\,\\mathrm{m/s}\\)、\\(t_1=2.0\\,\\mathrm s\\)、第2試行は \\(u_2=4.0\\,\\mathrm{m/s}\\)、\\(t_2=4.0\\,\\mathrm s\\) であった。</p><p>\\(s,B_i\\)、第1試行の \\(t=1.0\\,\\mathrm s\\) の張力と、張力がゼロになる瞬間の速さを単位付きで求めよ。</p>"
     }
   ],
   "solution": [
@@ -77,14 +77,14 @@
     },
     {
       "id": 4,
-      "html": "<p>各試行について張力消失条件を適用します。</p>\\[\\frac{Mu_1}{qL}=B_i+\\frac{st_1}{2},\\qquad \\frac{Mu_2}{qL}=B_i+\\frac{st_2}{2}.\\]<p>差を取ると未知の初期磁場が消え、変化率が決まります。これを一式目に戻します。</p>\\[\\boxed{s=\\frac{2M(u_2-u_1)}{qL(t_2-t_1)}},\\qquad \\boxed{B_i=\\frac{Mu_1}{qL}-\\frac{st_1}{2}}.\\]"
+      "html": "<p>各試行について張力消失条件を適用します。</p>\\[\\frac{Mu_1}{qL}=B_i+\\frac{st_1}{2},\\qquad \\frac{Mu_2}{qL}=B_i+\\frac{st_2}{2}.\\]<p>差を取ると未知の初期磁場が消え、変化率が決まります。これを一式目に戻します。</p>\\[\\boxed{s=\\frac{2M(u_2-u_1)}{qL(t_2-t_1)}}.\\]\\[ \\boxed{B_i=\\frac{Mu_1}{qL}-\\frac{st_1}{2}}.\\]"
     },
     {
       "id": 5,
       "html": "<p>\\(qL/M=200\\,\\mathrm{m/(s\\,T)}\\) より</p>\\[s=\\frac{2(4.0-3.0)}{200(4.0-2.0)}=\\boxed{5.0\\times10^{-3}\\,\\mathrm{T/s}},\\]\\[B_i=\\frac{3.0}{200}-\\frac{(5.0\\times10^{-3})2.0}{2}=\\boxed{1.0\\times10^{-2}\\,\\mathrm T}.\\]<p>加速度 \\(a=0.50\\,\\mathrm{m/s^2}\\)、第1試行の \\(D=1.0\\,\\mathrm{m/s}\\)。従って \\(t=1.0\\,\\mathrm s\\) では</p>\\[T=\\frac{2.0\\times10^{-15}}{0.20}(3.5)(0.50)=\\boxed{1.8\\times10^{-14}\\,\\mathrm N}\\]<p>（丸め前は \\(1.75\\times10^{-14}\\,\\mathrm N\\)）。消失瞬間には</p>\\[v=3.0+0.50\\times2.0=\\boxed{4.0\\,\\mathrm{m/s}}.\\]<p>確認するとその時刻の磁束密度は \\(0.020\\,\\mathrm T\\) で、\\(qLB/M=4.0\\,\\mathrm{m/s}\\) と一致します。</p>"
     }
   ],
-  "numericalResult": "問(5)：\\(s=5.0\\times10^{-3}\\,\\mathrm{T/s}, B_i=1.0\\times10^{-2}\\,\\mathrm T,T=1.8\\times10^{-14}\\,\\mathrm N,v=4.0\\,\\mathrm{m/s}\\)。",
+  "numericalResult": "問(5)：\\(s=5.0\\times10^{-3}\\,\\mathrm{T/s}\\)、\\(B_i=1.0\\times10^{-2}\\,\\mathrm T\\)、\\(T=1.8\\times10^{-14}\\,\\mathrm N\\)、\\(v=4.0\\,\\mathrm{m/s}\\)。",
   "questionFormats": [
     "numerical",
     "graph",
