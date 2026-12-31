@@ -18,6 +18,6 @@ test('MIX-106 particle conservation, equal fluxes, voltage and approximation',()
  }
  const zero=microscopicState(p,0);near(zero.pC,1);near(zero.pH,1);near(zero.classical,0);
  const s=microscopicState(p,12);near(s.dp,.01961349888333347);near(s.approx,.02);near(s.classical,517.5);near(s.observed,5.2);near(s.ratio,99.51923076923077);
- assert.match(microscopicOutput(s),/517.5 μV/);assert.match(microscopicMotion(p,s),/正味の電流 0/);assert.match(microscopicGraph(p,s),/data-classical-point/);
+ assert.match(microscopicOutput(s),/517.5 μV/);assert.match(microscopicMotion(p,s),/正味の電流 (?:<tspan[^>]*>)?0/);assert.match(microscopicGraph(p,s),/data-classical-point/);
  assert.throws(()=>microscopicState(p,-1));assert.throws(()=>microscopicState(p,25));assert.throws(()=>microscopicParams({...p,T:0}));
 });
