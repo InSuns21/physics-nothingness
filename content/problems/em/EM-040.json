@@ -52,7 +52,7 @@
     },
     {
       "id": 4,
-      "html": "\\(P=12\\,\\mathrm W,\\ U=6.0\\,\\mathrm V,\\ r=1.0\\,\\Omega,\\ \\omega=1.0\\times10^3\\,\\mathrm{rad/s},\\ C=5.0\\times10^{-4}\\,\\mathrm F\\) とする。コイルなし、\\(L=2.0\\,\\mathrm{mH}\\)、\\(L=4.0\\,\\mathrm{mH}\\) の各場合の枝電流の実効値、導線の平均発熱電力、送電効率を求めよ。"
+      "html": "負荷の平均消費電力を \\(P=12\\,\\mathrm W\\)、受電端の実効電圧を \\(U=6.0\\,\\mathrm V\\)、導線の合成抵抗を \\(r=1.0\\,\\Omega\\) とする。角周波数は \\(\\omega=1.0\\times10^3\\,\\mathrm{rad/s}\\)、電気容量は \\(C=5.0\\times10^{-4}\\,\\mathrm F\\) とする。コイルなし、\\(L=2.0\\,\\mathrm{mH}\\)、\\(L=4.0\\,\\mathrm{mH}\\) の各場合の枝電流の実効値、導線の平均発熱電力、送電効率を求めよ。"
     },
     {
       "id": 5,
@@ -66,7 +66,7 @@
     },
     {
       "id": 2,
-      "html": "<p>分岐点で電流の和をとります。実効値を単純に加算せず、同時刻の瞬時電流を加算します。</p>\\[i=\\sqrt2\\left\\{\\frac PU\\sin\\omega t+U\\left(\\omega C-\\frac1{\\omega L}\\right)\\cos\\omega t\\right\\}\\]<p>正弦・余弦の合成では振幅の二乗が係数の二乗和になります。実効値は振幅を \\(\\sqrt2\\) で割った量です。</p>\\[I^2=\\left(\\frac PU\\right)^2+U^2\\left(\\omega C-\\frac1{\\omega L}\\right)^2\\]\\[P_\\ell=rI^2,\\qquad P_s=P+P_\\ell,\\qquad \\eta=\\frac{P}{P+P_\\ell}\\]<p>理想コンデンサーと理想コイルは電源との間でエネルギーを往復させますが、一周期の平均消費電力は0です。コイルを外すと</p>\\[P_{\\ell,0}=r\\left\\{\\left(\\frac PU\\right)^2+(\\omega CU)^2\\right\\}\\]<p>となります。受電端の電圧と電源端の電圧は区別しています。</p>"
+      "html": "<p>分岐点で電流の和をとります。実効値を単純に加算せず、同時刻の瞬時電流を加算します。</p>\\[i=\\sqrt2\\left\\{\\frac PU\\sin\\omega t+U\\left(\\omega C-\\frac1{\\omega L}\\right)\\cos\\omega t\\right\\}\\]<p>正弦・余弦の合成では振幅の二乗が係数の二乗和になります。実効値は振幅を \\(\\sqrt2\\) で割った量です。</p>\\[I^2=\\left(\\frac PU\\right)^2+U^2\\left(\\omega C-\\frac1{\\omega L}\\right)^2\\]\\[P_\\ell=rI^2,\\qquad P_s=P+P_\\ell\\]\\[\\eta=\\frac{P}{P+P_\\ell}\\]<p>理想コンデンサーと理想コイルは電源との間でエネルギーを往復させますが、一周期の平均消費電力は0です。コイルを外すと</p>\\[P_{\\ell,0}=r\\left\\{\\left(\\frac PU\\right)^2+(\\omega CU)^2\\right\\}\\]<p>となります。受電端の電圧と電源端の電圧は区別しています。</p>"
     },
     {
       "id": 3,
@@ -74,7 +74,7 @@
     },
     {
       "id": 4,
-      "html": "<p>抵抗枝の実効値は \\(12/6=2\\,\\mathrm A\\)、容量枝は \\(1000\\times5.0\\times10^{-4}\\times6=3\\,\\mathrm A\\) です。コイル枝は \\(U/(\\omega L)\\) から順に \\(0,3,1.5\\,\\mathrm A\\) です。問2の式で各条件を比較します。</p>\\[P_{\\ell,0}=1(2^2+3^2)=13\\,\\mathrm W\\]\\[P_{\\ell,2}=1\\{2^2+(3-3)^2\\}=4\\,\\mathrm W\\]\\[P_{\\ell,4}=1\\{2^2+(3-1.5)^2\\}=6.25\\,\\mathrm W\\]<p>効率は順に \\(12/25,\\ 12/16,\\ 12/18.25\\) です。</p><table><thead><tr><th>コイル</th><th>抵抗枝 [A]</th><th>容量枝 [A]</th><th>コイル枝 [A]</th><th>発熱 [W]</th><th>効率</th></tr></thead><tbody><tr><td>なし</td><td>2.0</td><td>3.0</td><td>0</td><td>13</td><td>48%</td></tr><tr><td>2.0 mH</td><td>2.0</td><td>3.0</td><td>3.0</td><td>4.0</td><td>75%</td></tr><tr><td>4.0 mH</td><td>2.0</td><td>3.0</td><td>1.5</td><td>約6.3</td><td>約66%</td></tr></tbody></table>"
+      "html": "<p>抵抗枝の実効値は \\(12/6=2\\,\\mathrm A\\)、容量枝は \\(1000\\times5.0\\times10^{-4}\\times6=3\\,\\mathrm A\\) です。コイル枝は \\(U/(\\omega L)\\) から順に \\(0,3,1.5\\,\\mathrm A\\) です。問2の式で各条件を比較します。</p>\\[P_{\\ell,0}=1(2^2+3^2)=13\\,\\mathrm W\\]\\[P_{\\ell,2}=1\\{2^2+(3-3)^2\\}=4\\,\\mathrm W\\]\\[P_{\\ell,4}=1\\{2^2+(3-1.5)^2\\}=6.25\\,\\mathrm W\\]<p>効率は順に \\(12/25,\\ 12/16,\\ 12/18.25\\) です。</p><table><thead><tr><th>コイル</th><th>コイル枝 [A]</th><th>発熱 [W]</th><th>効率</th></tr></thead><tbody><tr><td>なし</td><td>0</td><td>13</td><td>48%</td></tr><tr><td>2.0 mH</td><td>3.0</td><td>4.0</td><td>75%</td></tr><tr><td>4.0 mH</td><td>1.5</td><td>約6.3</td><td>約66%</td></tr></tbody></table>"
     },
     {
       "id": 5,
