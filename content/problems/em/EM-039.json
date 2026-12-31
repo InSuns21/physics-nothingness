@@ -52,7 +52,7 @@
     },
     {
       "id": 4,
-      "html": "ここで \\(E=12\\,\\mathrm{V},\\ r_{\\rm m}=1.0\\,\\Omega,\\ r_{\\rm g}=2.0\\,\\Omega,\\ k=0.20\\,\\mathrm{V\\,s/rad}\\) とする。負荷電力最大の抵抗値、両電流、角速度、負荷電力、電源の供給電力および各機械の内部抵抗での消費電力を求めよ。さらに \\(R=0\\) のときの角速度を求めよ。"
+      "html": "ここで \\(E=12\\,\\mathrm{V}\\)、\\(r_{\\rm m}=1.0\\,\\Omega\\)、\\(r_{\\rm g}=2.0\\,\\Omega\\)、\\(k=0.20\\,\\mathrm{V\\,s/rad}\\) とする。負荷電力最大の抵抗値、両電流、角速度、負荷電力、電源の供給電力および各機械の内部抵抗での消費電力を求めよ。さらに \\(R=0\\) のときの角速度を求めよ。"
     }
   ],
   "solution": [
@@ -62,7 +62,7 @@
     },
     {
       "id": 2,
-      "html": "<p>発電機側の式から \\(k\\omega=(r_{\\rm g}+R)I_{\\rm g}/2\\) です。これと問(1)の電流比を電動機側へ代入します。</p>\\[E=2r_{\\rm m}I_{\\rm g}+\\frac{r_{\\rm g}+R}{2}I_{\\rm g}.\\]\\[\\boxed{I_{\\rm g}=\\frac{2E}{4r_{\\rm m}+r_{\\rm g}+R},\\qquad I_{\\rm m}=\\frac{4E}{4r_{\\rm m}+r_{\\rm g}+R}}.\\]<p>これを発電機側の式に戻すと角速度が求まります。</p>\\[\\boxed{\\omega=\\frac{E(r_{\\rm g}+R)}{k(4r_{\\rm m}+r_{\\rm g}+R)}}.\\]<p>各抵抗の消費電力を合計します。\\(I_{\\rm m}=2I_{\\rm g}\\) に注意すると、</p>\\[\\begin{aligned}P_{\\rm sum}&=r_{\\rm m}I_{\\rm m}^2+(r_{\\rm g}+R)I_{\\rm g}^2\\\\&=(4r_{\\rm m}+r_{\\rm g}+R)I_{\\rm g}^2\\\\&=\\frac{4E^2}{4r_{\\rm m}+r_{\\rm g}+R}=EI_{\\rm m}.\\end{aligned}\\]<p>したがって電源の供給電力は、三抵抗の消費電力としてすべて説明できます。</p>"
+      "html": "<p>発電機側の式から \\(k\\omega=(r_{\\rm g}+R)I_{\\rm g}/2\\) です。これと問(1)の電流比を電動機側へ代入します。</p>\\[E=2r_{\\rm m}I_{\\rm g}+\\frac{r_{\\rm g}+R}{2}I_{\\rm g}.\\]\\[\\boxed{I_{\\rm g}=\\frac{2E}{4r_{\\rm m}+r_{\\rm g}+R}}.\\]\\[\\boxed{I_{\\rm m}=\\frac{4E}{4r_{\\rm m}+r_{\\rm g}+R}}.\\]<p>これを発電機側の式に戻すと角速度が求まります。</p>\\[\\boxed{\\omega=\\frac{E(r_{\\rm g}+R)}{k(4r_{\\rm m}+r_{\\rm g}+R)}}.\\]<p>各抵抗の消費電力を合計します。\\(I_{\\rm m}=2I_{\\rm g}\\) に注意すると、</p>\\[\\begin{aligned}P_{\\rm sum}&=r_{\\rm m}I_{\\rm m}^2+(r_{\\rm g}+R)I_{\\rm g}^2\\\\&=(4r_{\\rm m}+r_{\\rm g}+R)I_{\\rm g}^2\\\\&=\\frac{4E^2}{4r_{\\rm m}+r_{\\rm g}+R}=EI_{\\rm m}.\\end{aligned}\\]<p>したがって電源の供給電力は、三抵抗の消費電力としてすべて説明できます。</p>"
     },
     {
       "id": 3,
@@ -73,7 +73,7 @@
       "html": "<p>最大条件は問(3)から \\(R=a=4r_{\\rm m}+r_{\\rm g}=6.0\\,\\Omega\\) です。この条件を問(2)の式へ代入すると</p>\\[I_{\\rm g}=\\frac{2\\times12}{6+6}=2.0\\,\\mathrm A,\\qquad I_{\\rm m}=4.0\\,\\mathrm A.\\]\\[\\omega=\\frac{12(2+6)}{0.20(6+6)}=40\\,\\mathrm{rad/s}.\\]<p>電力は電流と抵抗から求めます。</p><table><thead><tr><th>項目</th><th>式</th><th>結果</th></tr></thead><tbody><tr><td>負荷</td><td>\\(RI_{\\rm g}^2\\)</td><td>24 W</td></tr><tr><td>電源</td><td>\\(EI_{\\rm m}\\)</td><td>48 W</td></tr><tr><td>Mの内部抵抗</td><td>\\(r_{\\rm m}I_{\\rm m}^2\\)</td><td>16 W</td></tr><tr><td>Gの内部抵抗</td><td>\\(r_{\\rm g}I_{\\rm g}^2\\)</td><td>8.0 W</td></tr></tbody></table><p>負荷と内部消費電力の合計は \\(24+16+8=48\\,\\mathrm W\\) です。短絡 \\(R=0\\) では問(2)より</p>\\[\\boxed{\\omega=\\frac{12\\times2}{0.20\\times6}=20\\,\\mathrm{rad/s}}.\\]<p>負荷電力は0でも内部抵抗には電流が流れ、供給エネルギーは内部発熱になります。</p>"
     }
   ],
-  "numericalResult": "\\(R=6.0\\,\\Omega,\\ I_{\\rm m}=4.0\\,\\mathrm A,\\ I_{\\rm g}=2.0\\,\\mathrm A,\\ \\omega=40\\,\\mathrm{rad/s},\\ P=24\\,\\mathrm W\\)。供給48 W、内部16 Wと8.0 W。短絡時20 rad/s。",
+  "numericalResult": "\\(R=6.0\\,\\Omega\\)、\\(I_{\\rm m}=4.0\\,\\mathrm A\\)、\\(I_{\\rm g}=2.0\\,\\mathrm A\\)、\\(\\omega=40\\,\\mathrm{rad/s}\\)、\\(P=24\\,\\mathrm W\\)。供給48 W、内部16 Wと8.0 W。短絡時20 rad/s。",
   "questionFormats": [
     "numerical",
     "graph",
