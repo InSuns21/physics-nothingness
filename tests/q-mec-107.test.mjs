@@ -11,3 +11,30 @@ test('MEC-107 mass inversion independently satisfies both gravitational equation
  const equal=binaryParams({u:30000,v:30000,T:628000,G:6.67e-11,duration:8});near(equal.mA,equal.mB);near(equal.M,p.M);
  assert.match(binaryGraphic(p,.25),/data-binary-star="A"/);assert.throws(()=>binaryParams({...p,T:0}));assert.throws(()=>binaryState(p,1.1));
 });
+
+test('MEC-107 projected positions and spectral extrema recover the animation parameters',()=>{
+ const c=3e8,lambda=600,rho=.600;
+ const A=[-.0120,.0520],B=[-.0440,.0840];
+ const half=a=>(a[1]-a[0])/2,mid=a=>(a[0]+a[1])/2;
+ const s=Math.sqrt(1-rho*rho),W=c*mid(A)/lambda;
+ near(mid(A),mid(B));near(W,1e4);
+ const u=c*half(A)/(lambda*s),v=c*half(B)/(lambda*s);
+ near(u,20000);near(v,40000);
+ const p=binaryParams({u,v,T:628000,G:6.67e-11,duration:8});
+ near(p.mA/p.mB,half(B)/half(A));
+ // Project the actual orbit onto the plane of the sky (x,rho*y);
+ // the line-of-sight velocity is W+s*vy. Recompute all extrema independently.
+ const sep=[],a=[],b=[];
+ for(let j=0;j<=400;j++){
+  const q=binaryState(p,j/400);
+  sep.push(Math.hypot(q.B.x-q.A.x,rho*(q.B.y-q.A.y)));
+  a.push(lambda*(W+s*q.A.vy)/c);
+  b.push(lambda*(W+s*q.B.vy)/c);
+ }
+ near(Math.min(...sep)/Math.max(...sep),rho);
+ near(Math.min(...a),A[0]);near(Math.max(...a),A[1]);
+ near(Math.min(...b),B[0]);near(Math.max(...b),B[1]);
+ const edge=binaryParams({u:u*s,v:v*s,T:628000,G:6.67e-11,duration:8});
+ near(edge.M/p.M,s**3);near(edge.M,1.66e29,.004);
+ near(edge.mA/edge.mB,p.mA/p.mB);
+});
