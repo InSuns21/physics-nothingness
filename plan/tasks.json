@@ -372,6 +372,16 @@
     "detail": "番外編の導入順・教材依存、通常編との分離、公開ナビ、数学・物理・数値シミュレーションの横断監査記録。 機械工学番外編と共通数学の正本・差分・導入順も監査。 流体・制御・工業熱力学・材料工学の出典、共有数学、専門前提、重複、数値モデルを横断監査。"
   },
   {
+    "id": "REV-SYMBOLIC-FIRST",
+    "kind": "revision",
+    "title": "文字式優先・測定値の提示順の先行横断監査と改訂",
+    "asset": "content/problems/、番外編高校段階の問題正本、docs/audits/REV-SYMBOLIC-FIRST.md、必要な個別図・テスト",
+    "dependencies": [
+      "BASE"
+    ],
+    "detail": "最優先で既存問題を古い作成順から全件通読し、測定値の初出と使用小問、一般式→数値代入の順を照合。不適合をまとめて改訂・検算・CI・マージ。追加分はAUDITで確認。進行中の同一問題改訂と調整する。"
+  },
+  {
     "id": "AUDIT",
     "kind": "audit",
     "title": "公開品質監査",
@@ -465,7 +475,8 @@
       "REF-WASEDA-2015-2019-FOLLOWUP",
       "Q-THM-017",
       "Q-THM-018",
-      "REF-OSAKA-2007-2026-FOLLOWUP"
+      "REF-OSAKA-2007-2026-FOLLOWUP",
+      "REV-SYMBOLIC-FIRST"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
