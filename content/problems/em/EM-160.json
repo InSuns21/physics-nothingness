@@ -1,0 +1,132 @@
+{
+  "id": "EM-160",
+  "title": "コンデンサーを充電して配線をつなぎ替えずにはいられないおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "コンデンサー",
+    "直流回路",
+    "保存則",
+    "電位"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-CAPACITANCE-01",
+    "EM-CAP-SERIES-01",
+    "EM-CAP-PARALLEL-01",
+    "EM-CAP-ENERGY-01",
+    "EM-OHM-01",
+    "EM-POWER-01",
+    "EM-KIRCHHOFF-01"
+  ],
+  "prerequisites": [
+    "直列・並列接続と電荷保存",
+    "静電エネルギーとジュール熱",
+    "等比数列"
+  ],
+  "assumptions": [
+    "電気容量は一定。導線・電池の内部抵抗、漏れ電流、放射、自己誘導は無視する。",
+    "切替時には先に旧接続をすべて外し、極板の電荷を保ったまま新接続を作る。各段階では電流が無視できるまで待つ。"
+  ],
+  "problem": "<p>あるおじさんは図1の二つの枝 A、B を用意した。A には容量 \\(C\\) のコンデンサーの両側にそれぞれ抵抗 \\(R\\) を入れ、B には容量 \\(kC\\) のコンデンサーだけを入れた。\\(k>1\\) とする。A の端子を左から a、b、B の端子を左から c、d と名付けた。</p><p>最初は両コンデンサーとも無電荷である。おじさんは b と c を結び、a と d の間に起電力 \\(V\\) の電池（d 側が正）を接続して充電した。充電完了後に電池と b–c の導線を外す。</p><p>次に接続 P（a–c、b–d）を作り、電流が止まるまで待った。その後、接続 P と接続 X（a–d、b–c）を交互に作る。初めの P の終了を \\(n=0\\)、以後の切替終了を \\(n=1,2,\\ldots\\) と数える。</p><p>各コンデンサーの右極板の符号付き電荷を \\(q_A,q_B\\)、A の右極板の電位から左極板の電位を引いた値を \\(v_A\\) とする。各段階の静電エネルギーの合計を考える。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 380 205\" role=\"img\" aria-label=\"端子aから抵抗R、コンデンサーC、抵抗Rを経て端子b。別の枝は端子cからコンデンサーkCを経て端子d。\"><g fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\" stroke-linejoin=\"round\"><path d=\"M30 55H67l6 -8 10 16 10 -16 10 16 10 -16 6 8H175M187 55H244l6 -8 10 16 10 -16 10 16 10 -16 6 8H350M175 38V72M187 38V72M30 130H175M187 130H350M175 113V147M187 113V147\"/><g fill=\"white\"><circle cx=\"30\" cy=\"55\" r=\"4\"/><circle cx=\"350\" cy=\"55\" r=\"4\"/><circle cx=\"30\" cy=\"130\" r=\"4\"/><circle cx=\"350\" cy=\"130\" r=\"4\"/></g></g><g fill=\"#263746\" font-size=\"15\" text-anchor=\"middle\"><text x=\"30\" y=\"35\">a</text><text x=\"350\" y=\"35\">b</text><text x=\"30\" y=\"110\">c</text><text x=\"350\" y=\"110\">d</text><text x=\"93\" y=\"30\"><tspan class=\"svg-math-label\" font-style=\"italic\">R</tspan></text><text x=\"270\" y=\"30\"><tspan class=\"svg-math-label\" font-style=\"italic\">R</tspan></text><text x=\"181\" y=\"30\"><tspan class=\"svg-math-label\" font-style=\"italic\">C</tspan></text><text x=\"181\" y=\"105\"><tspan class=\"svg-math-label\" font-style=\"italic\">kC</tspan></text><text x=\"181\" y=\"92\">A</text><text x=\"181\" y=\"169\">B</text><text x=\"190\" y=\"193\" font-size=\"12\">各コンデンサーの右極板を電荷の符号の基準とする</text></g></svg>",
+    "caption": "図1　二つの枝の端子配置。電池を接続するのは初回のみ。接続 P は同じ側、接続 X は反対側の端子を結ぶ。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "電池を外した直後の \\(q_A,q_B\\) および静電エネルギーの合計 \\(E_{\\mathrm{s}}\\) を求めよ。また、接続 P を作る直後に A の二つの抵抗を流れる電流の向きと大きさを求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "接続 P の終了時の \\(v_A\\) を \\(u_0\\)、静電エネルギーを \\(E_0\\) とする。\\(u_0\\) と比 \\(E_0/E_{\\mathrm{s}}\\) を求め、P の接続中に各抵抗で発生するジュール熱を \\(E_{\\mathrm{s}}\\) と \\(k\\) で表せ。"
+    },
+    {
+      "id": 3,
+      "html": "第 \\(n\\) 回の切替終了時の \\(v_A\\) を \\(u_n\\)、エネルギーを \\(E_n\\) とする。P から X、X から P のどちらでも成り立つ \\(u_n\\) と \\(u_{n-1}\\) の関係を導き、\\(E_n/E_0\\) を求めよ。容量を等しくした極限で何が起こるかも述べよ。"
+    },
+    {
+      "id": 4,
+      "html": "おじさんの記録では、初めの P 以後、切替のたびに静電エネルギーが直前の \\(1/4\\) になった。容量比 \\(k\\) を推定せよ。さらに \\(C=8.0\\,\\mu\\mathrm F\\)、\\(V=16\\,\\mathrm V\\)、\\(R=100\\,\\Omega\\) として、初めの X の接続直後の電流、最初の充電完了時からエネルギーが初めて1%未満になる切替回数 \\(n\\)、その時点までに二つの抵抗で生じた熱の合計（充電中を除く）を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>初回の充電では b–c 側の二極板の合計電荷は 0 なので、両右極板の電荷は等しく正です。これを \\(q\\) とします。</p>\\[\\frac qC+\\frac q{kC}=V,\\qquad q=\\frac{k}{1+k}CV\\]\\[E_{\\mathrm{s}}=\\frac{q^2}{2C}+\\frac{q^2}{2kC}=\\frac{k}{2(1+k)}CV^2\\]<p>P の接続直後には極板電圧が変わらず、A は B より右極板の電位が高い状態です。A の抵抗を左から右に流れる電流を正に取ると、a と c、b と d はそれぞれ等電位なので、閉回路の電圧関係は</p>\\[2RI=\\frac qC-\\frac q{kC}\\]\\[I=\\frac{k-1}{2R(k+1)}V\\]<p>正なので両抵抗とも左から右へ流れます。右極板から正電荷が流れ出し、A の電荷が減ります。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>P で b と d を結ぶと、両右極板を含む導体群の全電荷 \\(2q\\) が保存されます。電流が止まると両容量の電圧は同じです。</p>\\[(1+k)Cu_0=2q,\\quad u_0=\\frac{2k}{(1+k)^2}V\\]\\[E_0=\\frac12(1+k)Cu_0^2\\]\\[\\frac{E_0}{E_{\\mathrm{s}}}=\\frac{4k}{(1+k)^2}\\]<p>電源はなく、切替後のエネルギー減少は抵抗のジュール熱になります。二つの抵抗は常に同じ電流が流れ、抵抗値も等しいので各抵抗で同じ熱が発生します。</p>\\[H_{\\mathrm{P},1}=H_{\\mathrm{P},2}=\\frac{E_{\\mathrm{s}}-E_0}{2}\\]\\[=\\frac12\\left(\\frac{k-1}{k+1}\\right)^2 E_{\\mathrm{s}}\\]"
+    },
+    {
+      "id": 3,
+      "html": "<p>P の終了時は右極板電荷が \\(Cu_{n-1},kCu_{n-1}\\) です。X への切替では A の右極板と B の左極板が同じ導体群となるため、その合計電荷は \\((1-k)Cu_{n-1}\\) です。X の終了時には B の電圧は A と逆符号になり、この導体群の電荷は \\((1+k)Cu_n\\) となります。</p><p>逆に X の終了時の右極板電荷は \\(Cu_{n-1},-kCu_{n-1}\\) です。P へ切り替えると右極板同士が同じ導体群となり、合計電荷はやはり \\((1-k)Cu_{n-1}\\) です。したがって両方向とも</p>\\[u_n=-\\frac{k-1}{k+1}u_{n-1}\\]<p>\\(r=(k-1)/(k+1)\\) とおけば \\(0&lt;r&lt;1\\) なので</p>\\[u_n=(-r)^nu_0,\\qquad \\frac{E_n}{E_0}=r^{2n}\\]<p>各回で A の極性は反転し、残存エネルギーは等比数列に従い減ります。\\(k=1\\) の場合は初めの P では電圧が等しく発熱せず、最初の X で電荷が完全に打ち消し合い、両コンデンサーのエネルギーは 0 になります。以後は切り替えても電流が流れません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(r^2=1/4\\)、\\(r>0\\) なので \\(r=1/2\\) です。</p>\\[\\frac{k-1}{k+1}=\\frac12,\\qquad k=3\\]<p>初めの P の終了時には \\(u_0=3V/8=6.0\\,\\mathrm V\\) です。X では A と B の右極板の電圧が逆向きに直列加算されるため、二つの抵抗にかかる電圧の合計は \\(2u_0\\) です。</p>\\[I_X=\\frac{2u_0}{2R}=\\frac{6.0}{100}=0.060\\,\\mathrm A\\]<p>A の両抵抗で電流は左から右へ流れます。初回充電後のエネルギーと P 終了時のエネルギーは</p>\\[E_{\\mathrm{s}}=\\frac38 CV^2=768\\,\\mu\\mathrm J\\]\\[E_0=\\frac34 E_{\\mathrm{s}}=576\\,\\mu\\mathrm J\\]<p>求める条件は \\((3/4)4^{-n}&lt;0.01\\) です。\\(n=3\\) では \\(3/256\\)、\\(n=4\\) では \\(3/1024\\) なので、最小は4回です。</p>\\[E_4=\\frac{576}{256}\\,\\mu\\mathrm J=2.25\\,\\mu\\mathrm J\\]\\[H=E_{\\mathrm{s}}-E_4=765.75\\,\\mu\\mathrm J\\]<p>有効数字2桁で \\(H=7.7\\times10^{-4}\\,\\mathrm J\\) です。充電中の熱は含みません。</p>"
+    }
+  ],
+  "numericalResult": "\\(k=3\\)、初めの X の電流 \\(0.060\\,\\mathrm A\\)、4回、発熱合計 \\(7.7\\times10^{-4}\\,\\mathrm J\\)（充電中を除く）。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "none",
+    "omissionReason": "各接続の平衡状態と切替直後の比較が中心。時間変化は通常解答に不要であり、端子図と符号付き電荷の関係で区別する。",
+    "staticAlternative": "図1と接続 P・X の端子指定および解答の電荷保存式。"
+  },
+  "lecture": {
+    "title": "電荷再分配の緩和時間と散逸",
+    "html": "<p>通常解答では端点の比較だけで熱を求めました。ここでは一度接続した後の途中の時刻を扱います。新しく同じ二つの導体群に属する極板の電圧を \\(v_1,v_2\\) とし、正方向をそろえます。容量は \\(C,kC\\) です。電圧差を \\(w=v_1-v_2\\)、A から B の対応する極板へ移る電流を \\(i\\) と定義します。閉回路には抵抗 \\(2R\\) があるため \\(i=w/(2R)\\) です。</p>\\[C\\frac{dv_1}{dt}=-i,\\quad kC\\frac{dv_2}{dt}=i\\]\\[\\frac{dw}{dt}=-\\frac{1+k}{2RkC}w\\]<p>この式の解は \\(w=w(0)e^{-t/\\tau}\\) で、微分して元の式を満たすことが確かめられます。</p>\\[\\tau=\\frac{2RkC}{1+k}\\]<p>熱の総量は電力 \\(2Ri^2\\) を時間積分しても求まります。</p>\\[H=\\int_0^\\infty\\frac{w(0)^2}{2R}e^{-2t/\\tau}\\,dt=\\frac{kC}{2(1+k)}w(0)^2\\]<p>初めの P では \\(w(0)=(k-1)V/(1+k)\\) を入れると問2の熱の合計になります。P から X への切替では \\(w(0)=2u_0\\) となり、問3のエネルギー減少に一致します。\\(R\\) は熱の総量でなく緩和時間を決めます。ただし \\(R=0\\) はこの抵抗モデルの仮定外で、自己誘導などが無視できるとは限りません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは電荷を蓄えると、電池を外し、接続を交差させたり戻したりしていました。実際の回路では電荷再分配は容量式の信号処理や電圧変換に利用されます。しかし本問では有用な負荷も電力の回収先もありません。おじさんは配線を元に戻すたびに、充電したはずのエネルギーを少しずつ熱に変えていました。次の充電を始める理由だけは十分にできました。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学 2002年度物理 第1問（提供画像）",
+      "url": "https://www.waseda.jp/inst/admission/undergraduate/past-test/",
+      "scope": "2027-01-01、提示画像1–2頁の接続機構を確認。リンクは大学の現行公開案内であり2002年の原本ではない。公式原本との同一性・個別許諾未確認。公式案内の二次利用注意を確認。画像・原文・原典数値・選択肢は不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 8.2 Capacitors in Series and in Parallel",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-2-capacitors-in-series-and-in-parallel",
+      "scope": "2027-01-01、直列・並列容量と電荷保存の一般法則。図・文章不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 8.3 Energy Stored in a Capacitor",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor",
+      "scope": "2027-01-01、静電エネルギーの一般式。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 10.5 RC Circuits",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits",
+      "scope": "2027-01-01、RC回路の過渡応答の一般法則。"
+    },
+    {
+      "title": "J. Tatum, Electricity and Magnetism, 5.13 Sharing a Charge Between Two Capacitors",
+      "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electricity_and_Magnetism_%28Tatum%29/05%253A_Capacitors/5.13%253A__Sharing_a_Charge_Between_Two_Capacitors",
+      "scope": "2027-01-01、検索結果で電荷再分配・散逸の一般論点を確認。"
+    }
+  ],
+  "rightsReview": "提供画像の機能的な2抵抗・2容量、直列充電、電源除去後の接続反転を維持。容量比を一般化し、反復エネルギーの逆推定と熱量閾値を独立設計。原図・原文・原典数値・選択肢・特徴的な穴埋め誘導を使用しない。原典の転載・翻案許諾未確認。独立担当レビュー未実施。",
+  "verification": "高校範囲の電荷保存・オームの法則・静電エネルギー・等比数列で自己試解。容量比3の電荷・電圧とエネルギーを個別容量から再計算し、符号・極限・単位を確認。人間による独立試解と手動の実画面目視は未実施。"
+}
