@@ -1,0 +1,135 @@
+{
+  "id": "EM-052",
+  "title": "金属棒をつるして目盛を刻むおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "磁場",
+    "力のつり合い",
+    "直流回路",
+    "グラフ",
+    "誤差"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-MAG-FORCE-01",
+    "MEC-NEWTON-01",
+    "EM-OHM-01",
+    "EM-RES-SERIES-01",
+    "EM-RES-PARALLEL-01"
+  ],
+  "prerequisites": [
+    "電流が磁場から受ける力",
+    "フックの法則・力のつり合い",
+    "直列・並列回路とオームの法則"
+  ],
+  "assumptions": [
+    "ばねはフックの法則に従い、鉛直導体棒は端子と電気的接触を保ったまま摩擦なく上下する。横方向の磁気力は支持部が受け持ち、鉛直方向のつり合いには寄与しない。",
+    "十分に静止してから定規を読む。自己誘導・接触抵抗の変化・温度変化は無視し、測定回路を切り替える間は電源を切る。"
+  ],
+  "problem": "<p>あるおじさんは、天井に固定したばね定数 \\(k\\) のばねの下端に長さ \\(\\ell\\) の水平金属棒 MN を取り付けた。MN の両端から鉛直に伸びる導体棒は、固定台の筒状金属端子 P、Q の中を上下できる。外部回路は P、Q に接続し、可動部分は常に水平を保つ。図1の紙面の手前向きに、磁束密度 \\(B\\) の一様な磁場を加える。</p><p>おじさんは装置の脇に下向きに数値が増える定規を置いた。電流が流れていないときの金属棒の位置を定規の読み \\(y_0\\) とし、通電して静止したときの読みを \\(y\\)、下向き変位を \\(x=y-y_0\\) とする。定規に二種類の目盛を刻み、何度か抵抗を取り替えることにした。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 360 254\" role=\"img\" aria-label=\"天井からばねで吊った水平金属棒MNと、左右の鉛直導体棒、固定された筒状端子PQ、紙面手前向きの磁場。\"><g stroke=\"#354657\" fill=\"none\" stroke-width=\"2\"><path d=\"M128 16H232M135 16l8 -9m7 9 8 -9m7 9 8 -9m7 9 8 -9m7 9 8 -9m7 9 8 -9M180 16V30l-9 6 18 8-18 8 18 8-18 8 18 8-9 6V105\"/><path d=\"M85 105H275\" stroke-width=\"5\"/><path d=\"M85 105V235M275 105V235\" stroke-width=\"4\"/><rect x=\"65\" y=\"208\" width=\"230\" height=\"13\" fill=\"#e2e8ee\"/><rect x=\"77\" y=\"184\" width=\"16\" height=\"24\" rx=\"3\" fill=\"#aebbc7\"/><rect x=\"267\" y=\"184\" width=\"16\" height=\"24\" rx=\"3\" fill=\"#aebbc7\"/><path d=\"M77 195H45V233H22M283 195H315V233H338\"/><path d=\"M32 65V160M32 70H40M32 90H38M32 110H40M32 130H38M32 150H40\"/><path d=\"M42 85H85\" stroke-dasharray=\"4 3\"/><path d=\"M42 105H85\" stroke-dasharray=\"4 3\"/><path d=\"M55 85V105m-4-15 4-5 4 5m-8 10 4 5 4-5\"/><circle cx=\"222\" cy=\"56\" r=\"7\"/><circle cx=\"222\" cy=\"56\" r=\"2\" fill=\"#354657\"/><path d=\"M120 94H240l-8-5m8 5-8 5\" stroke=\"#176b91\"/></g><g fill=\"#243442\" font-size=\"13\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"72\" y=\"99\">M</text><text x=\"280\" y=\"101\">N</text><text x=\"61\" y=\"183\">P</text><text x=\"286\" y=\"183\">Q</text><text x=\"234\" y=\"60\" class=\"svg-math-label\">B</text><text x=\"170\" y=\"92\" class=\"svg-math-label\">I</text><text x=\"178\" y=\"120\" text-anchor=\"middle\" class=\"svg-math-label\">ℓ</text><text x=\"194\" y=\"42\" class=\"svg-math-label\">k</text><text x=\"9\" y=\"87\" class=\"svg-math-label\">y<tspan baseline-shift=\"sub\" font-size=\"10\" font-style=\"normal\">0</tspan></text><text x=\"15\" y=\"109\" class=\"svg-math-label\">y</text><text x=\"60\" y=\"101\" class=\"svg-math-label\">x</text><text x=\"180\" y=\"241\" text-anchor=\"middle\">固定台・摺動端子</text></g></svg>",
+    "caption": "図1　水平金属棒と鉛直導体棒、固定台の摺動端子。磁場は紙面手前向き。電流の向きと変位を示した模式図。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>金属棒に M から N に向かう電流 \\(I\\) を流す。静止時の \\(x=y-y_0\\) と \\(I\\) の関係を求め、電流感度 \\(s=x/I\\) を \\(B,\\ell,k\\) で表せ。無通電時のばねの張力を使って重力の項が消えることも示せ。</p><p>定規を貼り直したため \\(y_0\\) が分からなくなった。既知の電流 \\(I_1,I_2\\)（\\(I_2\\gt I_1\\)）に対する定規の読み \\(y_1,y_2\\) から、\\(s,y_0\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>金属棒の許容変位を \\(x_{\\max}\\)、金属棒と導体棒を含む計器 D の内部抵抗を \\(r\\) とする。おじさんは D に抵抗 \\(R_s\\) を並列接続し、外部回路の電流の上限を D 単独の \\(n\\) 倍（\\(n\\gt1\\)）にしたい。\\(R_s\\) と並列部分全体の合成抵抗を求めよ。</p><p>起電力 \\(E_L\\)、直列抵抗 \\(R_L\\) の回路にこの並列部分を挿入すると、挿入前の電流の何倍になるか。\\(n\\) を増すと挿入による影響はどうなるか、理由も述べよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>分流抵抗を外し、D、直列抵抗 \\(R_a\\)、電池（実際の起電力 \\(E\\)）、交換可能な抵抗 \\(R\\) を直列につなぐ。電池の内部抵抗は無視できる。\\(A=r+R_a\\) とおく。\\(R=0\\) のときの変位 \\(x_0\\) および \\(x/x_0\\) を求めよ。\\(x_0\\leq x_{\\max}\\) とする。</p><p>横軸 \\(R/A\\)、縦軸 \\(x/x_0\\) として \\(0\\leq R/A\\leq4\\) のグラフを描け。さらに抵抗を \\(R\\) から \\(R+\\Delta R\\)（\\(\\Delta R\\gt0\\)）へ増やすときの定規上の間隔を求め、抵抗値を大きくするほど等しい抵抗差を区別しにくくなる理由を述べよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>電池の起電力が表示値 \\(E_{\\mathrm{nom}}\\) と異なっている疑いがある。おじさんは直列測定回路で \\(R=0\\)、既知の抵抗 \\(R_c\\)、未知抵抗 \\(R_u\\) の順に接続し、変位 \\(x_0,x_c,x_u\\) を得た。\\(x_0\\gt x_c\\gt0,\\ x_u\\gt0\\) とする。この三つの変位から \\(A,E,R_u\\) を表せ。</p><p>校正時の読みは \\(I_1=20\\,\\mathrm{mA},\\,y_1=2.8\\,\\mathrm{cm},\\,I_2=60\\,\\mathrm{mA},\\,y_2=4.4\\,\\mathrm{cm}\\) であった。\\(x_{\\max}=6.0\\,\\mathrm{cm},\\,r=12\\,\\Omega,\\,n=4\\) とする。分流抵抗と拡張後の最大電流を求めよ。</p><p>分流を外した後、\\(R_c=30\\,\\Omega\\) を使用し、定規の読みは順に \\(6.0,4.0,3.5\\,\\mathrm{cm}\\) であった。\\(R_a,E,R_u\\) を求めよ。また \\(E_{\\mathrm{nom}}=3.6\\,\\mathrm V\\) を信じて校正後の \\(A\\) と最後の読みだけを用いた場合の抵抗値を求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<figure class=\"teaching-figure\"><svg viewBox=\"0 0 310 178\" role=\"img\" aria-label=\"可動部分に働く鉛直力。上向きばねの力、下向き重力と磁気力。\"><path d=\"M90 73H220\" stroke=\"#354657\" stroke-width=\"5\"/><circle cx=\"155\" cy=\"73\" r=\"4\" fill=\"#354657\"/><g stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"><path d=\"M155 73V18l-5 8m5-8 5 8\"/><path d=\"M155 73V132l-5-8m5 8 5-8\"/><path d=\"M155 73L202 73V150l-5-8m5 8 5-8\" stroke-dasharray=\"3 3\"/></g><g font-size=\"14\" fill=\"#243442\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"166\" y=\"22\" class=\"svg-math-label\">T</text><text x=\"125\" y=\"145\" class=\"svg-math-label\">mg</text><text x=\"211\" y=\"150\" class=\"svg-math-label\">BIℓ</text><text x=\"12\" y=\"25\">下向き正</text><path d=\"M38 35V67l-4-6m4 6 4-6\" stroke=\"#354657\" fill=\"none\"/></g></svg><figcaption>図2　可動部分の鉛直方向の力。磁気力の矢印は重力との区別のため作用線をずらして示した。</figcaption></figure><p>紙面の手前向きの磁場に対し右向き電流を流すと、磁気力は下向きで大きさ \\(BI\\ell\\) です。可動部分の質量を \\(m\\)、無通電時のばねの張力を \\(T_0\\) とすれば \\(T_0=mg\\)。電流を流して静止したときには張力が \\(T_0+kx\\) に増えます。</p>\\[T_0+kx=mg+BI\\ell,\\qquad \\boxed{x=sI,\\quad s=\\frac{B\\ell}{k}}.\\]<p>定規の読みは \\(y=y_0+sI\\) です。二つの測定式を引き算すると、</p>\\[\\boxed{s=\\frac{y_2-y_1}{I_2-I_1}},\\qquad \\boxed{y_0=\\frac{I_2y_1-I_1y_2}{I_2-I_1}}.\\]<p>感度の単位は \\(\\mathrm{m/A}\\)。ゼロ点と傾きは二回の校正で独立に決まります。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<figure class=\"teaching-figure\"><svg viewBox=\"0 0 340 152\" role=\"img\" aria-label=\"左は計器Dと分流抵抗Rsの並列回路。右は電池、直列抵抗Ra、計器D、未知抵抗Rの直列回路。\"><g fill=\"none\" stroke=\"#354657\" stroke-width=\"1.8\"><path d=\"M12 80H28V40H65M95 40H132V80H148M28 80V119H65M95 119H132V80\"/><rect x=\"65\" y=\"110\" width=\"30\" height=\"18\" fill=\"white\"/><circle cx=\"80\" cy=\"40\" r=\"15\" fill=\"white\"/><circle cx=\"28\" cy=\"80\" r=\"2\" fill=\"#354657\"/><circle cx=\"132\" cy=\"80\" r=\"2\" fill=\"#354657\"/><path d=\"M184 40H211M223 40H310V62M310 91V119H275M245 119H184V91M184 61V40M211 27V53M223 32V48\"/><circle cx=\"184\" cy=\"76\" r=\"15\" fill=\"white\"/><rect x=\"302\" y=\"62\" width=\"16\" height=\"29\" fill=\"white\"/><rect x=\"245\" y=\"111\" width=\"30\" height=\"16\" fill=\"white\"/></g><g font-size=\"13\" fill=\"#243442\" text-anchor=\"middle\"><text x=\"80\" y=\"44\">D</text><text x=\"80\" y=\"143\" class=\"svg-math-label\">R<tspan baseline-shift=\"sub\" font-size=\"10\" font-style=\"normal\">s</tspan></text><text x=\"80\" y=\"18\">分流</text><text x=\"184\" y=\"80\">D</text><text x=\"217\" y=\"19\" class=\"svg-math-label\">E</text><text x=\"288\" y=\"81\" class=\"svg-math-label\">R</text><text x=\"260\" y=\"143\" class=\"svg-math-label\">R<tspan baseline-shift=\"sub\" font-size=\"10\" font-style=\"normal\">a</tspan></text><text x=\"278\" y=\"18\">直列測定</text></g></svg><figcaption>図3　分流抵抗を接続した回路と、分流抵抗を外して直列抵抗・電池を接続した回路。</figcaption></figure><p>D に流せる最大電流は \\(I_{\\max}=x_{\\max}/s\\) です。外部電流が \\(nI_{\\max}\\) のとき、分流抵抗には残りの \\((n-1)I_{\\max}\\) が流れます。並列接続では電圧が等しいため、</p>\\[r I_{\\max}=R_s(n-1)I_{\\max},\\qquad \\boxed{R_s=\\frac{r}{n-1}}.\\]<p>並列部分の電圧は全電流の \\(1/n\\) に相当する D の電流に \\(r\\) を掛けたものなので、合成抵抗は \\(\\boxed{r/n}\\) です。挿入前と挿入後の電流はそれぞれ \\(E_L/R_L,\\ E_L/(R_L+r/n)\\) であり、比は</p>\\[\\boxed{\\frac{R_L}{R_L+r/n}}.\\]<p>レンジを広げるほど計器の合成抵抗が小さくなり、この比は 1 に近づきます。ただし同じ外部電流での変位は \\(1/n\\) に減り、読み取り感度を犠牲にします。変位を機械的に止めても過電流が自動的に止まるとは限りません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>図3右の直列回路では \\(I=E/(A+R)\\)。問(1)より</p>\\[x=\\frac{sE}{A+R},\\quad \\boxed{x_0=\\frac{sE}{A}},\\quad \\boxed{\\frac{x}{x_0}=\\frac{1}{1+R/A}}.\\]<p>横軸が 0,1,2,3,4 のとき縦軸は順に \\(1,1/2,1/3,1/4,1/5\\) となります。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 340 180\" role=\"img\" aria-label=\"横軸R/A、縦軸x/x0。0で1、1で0.5、2で1/3、3で0.25、4で0.2へ減少する曲線。\"><path d=\"M44 14V144H315\" stroke=\"#354657\" fill=\"none\" stroke-width=\"1.6\"/><path d=\"M44 24H304M44 84H304M109 24V144M174 24V144M239 24V144M304 24V144\" stroke=\"#ccd5df\" stroke-dasharray=\"3 4\" fill=\"none\"/><path d=\"M44.00 24.00 L47.25 29.71 L50.50 34.91 L53.75 39.65 L57.00 44.00 L60.25 48.00 L63.50 51.69 L66.75 55.11 L70.00 58.29 L73.25 61.24 L76.50 64.00 L79.75 66.58 L83.00 69.00 L86.25 71.27 L89.50 73.41 L92.75 75.43 L96.00 77.33 L99.25 79.14 L102.50 80.84 L105.75 82.46 L109.00 84.00 L112.25 85.46 L115.50 86.86 L118.75 88.19 L122.00 89.45 L125.25 90.67 L128.50 91.83 L131.75 92.94 L135.00 94.00 L138.25 95.02 L141.50 96.00 L144.75 96.94 L148.00 97.85 L151.25 98.72 L154.50 99.56 L157.75 100.36 L161.00 101.14 L164.25 101.89 L167.50 102.62 L170.75 103.32 L174.00 104.00 L177.25 104.66 L180.50 105.29 L183.75 105.90 L187.00 106.50 L190.25 107.08 L193.50 107.64 L196.75 108.18 L200.00 108.71 L203.25 109.22 L206.50 109.71 L209.75 110.20 L213.00 110.67 L216.25 111.12 L219.50 111.57 L222.75 112.00 L226.00 112.42 L229.25 112.83 L232.50 113.23 L235.75 113.62 L239.00 114.00 L242.25 114.37 L245.50 114.73 L248.75 115.08 L252.00 115.43 L255.25 115.76 L258.50 116.09 L261.75 116.41 L265.00 116.73 L268.25 117.03 L271.50 117.33 L274.75 117.63 L278.00 117.91 L281.25 118.19 L284.50 118.47 L287.75 118.74 L291.00 119.00 L294.25 119.26 L297.50 119.51 L300.75 119.76 L304.00 120.00\" fill=\"none\" stroke=\"#176b91\" stroke-width=\"2.5\"/><g fill=\"#243442\" font-size=\"12\" text-anchor=\"middle\"><text x=\"31\" y=\"28\">1</text><text x=\"26\" y=\"88\">0.5</text><text x=\"35\" y=\"158\">0</text><text x=\"109\" y=\"159\">1</text><text x=\"174\" y=\"159\">2</text><text x=\"239\" y=\"159\">3</text><text x=\"304\" y=\"159\">4</text><text x=\"310\" y=\"176\" class=\"svg-math-label\">R/A</text><text x=\"22\" y=\"12\" class=\"svg-math-label\">x/x<tspan baseline-shift=\"sub\" font-size=\"9\" font-style=\"normal\">0</tspan></text></g></svg><figcaption>図4　抵抗を増やしたときの相対変位。等しい抵抗の増分に対する変位差は次第に小さくなる。</figcaption></figure><p>定規上の間隔は二つの変位の差の絶対値です。抵抗を増すと変位は減るので、</p>\\[\\boxed{x(R)-x(R+\\Delta R)=\\frac{x_0 A\\Delta R}{(A+R)(A+R+\\Delta R)}}.\\]<p>\\(\\Delta R\\) が一定なら分母が大きくなるため、抵抗が大きいほど目盛間隔が狭まります。開放極限では \\(x\\to0\\) です。電流の目盛と異なり、抵抗の目盛は等間隔にはなりません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問(3)から \\(x_c/x_0=A/(A+R_c)\\) です。これを整理し、短絡時の変位式と未知抵抗の変位式を使うと</p>\\[\\boxed{A=\\frac{R_c x_c}{x_0-x_c}},\\quad \\boxed{E=\\frac{Ax_0}{s}},\\quad \\boxed{R_u=A\\left(\\frac{x_0}{x_u}-1\\right)}.\\]<p>未知抵抗の式は \\(E\\) が消えているため、三回の測定中に起電力が変化しない限り、表示値に頼らず抵抗を得られます。</p><p>まず定規の校正から、</p>\\[s=\\frac{0.044-0.028}{0.060-0.020}=0.40\\,\\mathrm{m/A},\\quad y_0=0.020\\,\\mathrm m.\\]<p>最大電流は \\(0.060/0.40=0.15\\,\\mathrm A\\)。したがって</p>\\[R_s=\\frac{12}{4-1}=\\boxed{4.0\\,\\Omega},\\qquad nI_{\\max}=\\boxed{0.60\\,\\mathrm A}.\\]<p>直列測定時には定規の読みからゼロ点を引くので、\\(x_0=4.0\\,\\mathrm{cm}, x_c=2.0\\,\\mathrm{cm}, x_u=1.5\\,\\mathrm{cm}\\) です。一般式に代入して</p>\\[A=30\\frac{2.0}{4.0-2.0}=30\\,\\Omega,\\quad \\boxed{R_a=18\\,\\Omega},\\]<p>実際の起電力と未知抵抗は</p>\\[E=\\frac{30\\times0.040}{0.40}=\\boxed{3.0\\,\\mathrm V},\\qquad R_u=30\\left(\\frac{4.0}{1.5}-1\\right)=\\boxed{50\\,\\Omega}.\\]<p>表示値をそのまま用いると \\(x_u=sE_{\\mathrm{nom}}/(A+R_{\\mathrm{wrong}})\\) より</p>\\[R_{\\mathrm{wrong}}=\\frac{0.40\\times3.6}{0.015}-30=\\boxed{66\\,\\Omega}.\\]<p>実際の電流は \\(3.0/(30+50)=0.0375\\,\\mathrm A\\) であり、変位は \\(0.40\\times0.0375=0.015\\,\\mathrm m\\)。短絡時でも \\(0.10\\,\\mathrm A\\) なので可動範囲内です。</p>"
+    }
+  ],
+  "numericalResult": "\\(s=0.40\\,\\mathrm{m/A}\\)、\\(y_0=2.0\\,\\mathrm{cm}\\)、\\(R_s=4.0\\,\\Omega\\)、最大外部電流 \\(0.60\\,\\mathrm A\\)、\\(R_a=18\\,\\Omega\\)、\\(E=3.0\\,\\mathrm V\\)、\\(R_u=50\\,\\Omega\\)（表示値だけでは \\(66\\,\\Omega\\)）。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      2,
+      3
+    ]
+  },
+  "animation": {
+    "kind": "spring-meter",
+    "afterQuestion": 4,
+    "params": {
+      "s": 0.4,
+      "A": 30,
+      "E": 3,
+      "maxX": 0.06,
+      "maxR": 120,
+      "duration": 6
+    },
+    "caption": "抵抗を切り替えて静止するたびに、金属棒が別の高さに移る。左が電流目盛、右が抵抗目盛。連続表示は静止位置の比較であり過渡運動ではない。",
+    "learningGoal": "同じ変位でも電流の目盛は等間隔、抵抗の目盛は非等間隔であることを確かめる。"
+  },
+  "lecture": {
+    "title": "読み取り分解能と抵抗計の感度",
+    "html": "<p>定規の読み取り誤差を \\(\\delta x\\) とすると、抵抗の誤差は \\(R=sE/x-A\\) の非線形性に支配されます。\\(s,E,A\\) が既知で、\\(|\\delta x|\\ll x\\) なら、</p>\\[R(x+\\delta x)-R(x)=-\\frac{sE\\,\\delta x}{x(x+\\delta x)}\\simeq-\\frac{sE}{x^2}\\delta x.\\]<p>\\(x=sE/(A+R)\\) を代入すると、誤差の絶対値はおよそ \\((A+R)^2|\\delta x|/(sE)\\) です。相対誤差は \\(R\\gt0\\) で \\((A+R)^2|\\delta x|/(sER)\\)。\\((A+R)^2/R=R+2A+A^2/R\\geq4A\\) なので、\\(R=A\\) で相対誤差が最小になります。これは定規の絶対読み取り誤差だけを考えた場合の結果です。</p><p>本問の校正後の回路で \\(|\\delta x|=0.5\\,\\mathrm{mm}\\) とすれば \\(R=30\\,\\Omega\\) のとき約 \\(1.5\\,\\Omega\\)（5%）、\\(R=90\\,\\Omega\\) では約 \\(6\\,\\Omega\\)（7%）です。実際には電池の内部抵抗、ゼロ点のずれ、摩擦や温度変化も別の誤差要因になります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>電流の磁気力を機械的変位に変換する仕組みは、指針式計器の基本原理に通じます。分流抵抗で電流レンジを拡張でき、電池と抵抗を組み合わせれば非線形な抵抗目盛を構成できます。実際の計器では回路への影響や読み取り精度も重要です。</p><p>おじさんは抵抗値を測りたかったらしい。天井にばねを固定し、磁場を用意し、目盛を刻み直し、ようやく一つの抵抗の値を得た。次に測る抵抗については特に決めていなかった。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2005年 物理 第2問（提示画像、冊子3–5頁）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31 提示画像で機構を確認。URLは現大学の二次利用案内（2005年原本の公開URLではない）。許諾未取得。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 11.4 Magnetic Force on a Current-Carrying Conductor",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-4-magnetic-force-on-a-current-carrying-conductor",
+      "scope": "2026-12-31 確認。磁気力と支持された導線の力のつり合い。"
+    },
+    {
+      "title": "OpenStax College Physics 2e, 21.4 DC Voltmeters and Ammeters",
+      "url": "https://openstax.org/books/college-physics-2e/pages/21-4-dc-voltmeters-and-ammeters",
+      "scope": "2026-12-31 確認。分流抵抗によるレンジ拡張と計器の負荷効果。"
+    }
+  ],
+  "rightsReview": "提示画像のばね・水平棒・左右の摺動導体と固定端子、垂直磁場、分流と直列抵抗測定という機能的機構を維持。原文・原図・数値・設問配列は使用せず、ゼロ点の二点校正、負荷効果、抵抗目盛の間隔と電池低下の三点逆推定を独立設計した。二次利用案内確認、原典の転載・翻案許諾は未取得。独立第三者レビュー未実施。",
+  "verification": "全小問を高校標準の力のつり合い、オームの法則、代数、グラフで試解。校正値・電流限界・分流・抵抗逆算・開放極限を独立数値計算で照合。固有単体・ブラウザ検査を追加。手元の実ブラウザ目視は未実施。"
+}
