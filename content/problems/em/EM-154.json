@@ -1,0 +1,167 @@
+{
+  "id": "EM-154",
+  "title": "誘電体を斜めに差し込んで往復させるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "コンデンサー",
+    "電位",
+    "単振動",
+    "保存則",
+    "場合分け",
+    "グラフ",
+    "近似"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 40,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-CAPACITANCE-01",
+    "EM-CAP-SERIES-01",
+    "EM-CAP-ENERGY-01",
+    "EM-CAP-FORCE-01",
+    "MEC-NEWTON-01",
+    "SHM-PERIOD-01"
+  ],
+  "prerequisites": [
+    "平行板コンデンサー・直列と並列の合成容量",
+    "仕事とエネルギー",
+    "単振動",
+    "二次関数の接線"
+  ],
+  "assumptions": [
+    "真空中で極板間隔 \\(2g+h\\) は \\(L\\) に比べ十分小さい。端効果は容量の計算で無視する。電気力はこの容量モデルのエネルギー変化から求める。",
+    "誘電体は質量一定で変形・回転しない。絶縁性の案内により水平の一方向だけに摩擦なく移動し、案内は仕事をしない。回路の抵抗・自己誘導・漏電・放射・誘電損失は無視し、充電と分極は板の運動より十分速い。電源はエネルギーを供給も吸収もできる理想電源とする。"
+  ],
+  "problem": "<p>あるおじさんは同じ一辺 \\(L\\) の正方形金属極板を水平に二枚固定した。その間に厚さ \\(h\\)、質量 \\(m\\)、比誘電率 \\(\\kappa\\gt1\\) の正方形誘電体を置いた。誘電体の対角線の長さを \\(L\\) とし、極板の辺に対して誘電体の辺は45°をなす。上下の真空のすき間はそれぞれ \\(g\\) である。</p><p>誘電体の中心と極板の中心が一致する位置を \\(x=0\\) とし、誘電体の中心の水平変位を \\(x\\) とする。移動方向は極板の一辺に平行である。極板を起電力 \\(V\\gt0\\) の直流電源につなぎ、スイッチを開くと極板の電荷が保存される。真空の誘電率を \\(\\varepsilon_0\\) とする。各試行は同じ装置を用い、指定の初期状態から独立に行う。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 225\" role=\"img\" aria-label=\"左は上面図。正方形極板と45度回転した誘電体。右は側面図で上下の真空層と電池、スイッチ。\"><g stroke=\"#435462\" stroke-width=\"1.5\" fill=\"none\"><rect x=\"25\" y=\"45\" width=\"140\" height=\"140\" fill=\"#d9e8f0\"/><polygon points=\"65,115 135,45 205,115 135,185\" fill=\"#e7cfa8\" fill-opacity=\".75\" stroke=\"#9b642c\"/><path d=\"M15 202H225l-8-4m8 4-8 4M25 32H165M25 27v10m140-10v10M95 188v18m40-18v18M95 194h40\"/><path d=\"M95 40V185\" stroke-dasharray=\"4 4\"/><rect x=\"260\" y=\"82\" width=\"100\" height=\"8\" fill=\"#d9e8f0\"/><rect x=\"260\" y=\"146\" width=\"100\" height=\"8\" fill=\"#d9e8f0\"/><rect x=\"288\" y=\"110\" width=\"100\" height=\"16\" fill=\"#e7cfa8\" stroke=\"#9b642c\"/><path d=\"M310 82V42h66m0 0 19-13m2 13h10v45m0 11v48H360M396 87h22m-18 11h14\"/><circle cx=\"376\" cy=\"42\" r=\"2\" fill=\"#435462\"/><circle cx=\"397\" cy=\"42\" r=\"2\" fill=\"#435462\"/><path d=\"M252 90v20m-4-20h8m-8 20h8M252 110v16m-4 16h8M252 126v20m-4 20h8\" stroke-width=\"1\"/></g><g fill=\"#263746\" font-size=\"12\" stroke=\"white\" stroke-width=\"2\" paint-order=\"stroke fill\"><text x=\"25\" y=\"16\">上面</text><text x=\"260\" y=\"16\">側面（厚さを誇張）</text><text class=\"svg-math-label\" x=\"95\" y=\"28\" text-anchor=\"middle\">L</text><text x=\"34\" y=\"66\">極板</text><text x=\"135\" y=\"119\" text-anchor=\"middle\">誘電体</text><text class=\"svg-math-label\" x=\"115\" y=\"192\" text-anchor=\"middle\">x</text><text x=\"95\" y=\"219\" text-anchor=\"middle\">0</text><text class=\"svg-math-label\" x=\"223\" y=\"217\">x</text><text class=\"svg-math-label\" x=\"239\" y=\"104\">g</text><text class=\"svg-math-label\" x=\"239\" y=\"122\">h</text><text class=\"svg-math-label\" x=\"239\" y=\"141\">g</text><text x=\"305\" y=\"75\">固定極板</text><text x=\"338\" y=\"122\" text-anchor=\"middle\">誘電体</text><text class=\"svg-math-label\" x=\"393\" y=\"80\">V</text><text x=\"344\" y=\"58\">スイッチ</text></g></svg>",
+    "caption": "図1　上面と側面。破線は固定極板の中心。誘電体の中心の変位を x とする。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "上から見て極板と誘電体が重なる面積 \\(S(x)\\) を全ての \\(x\\) について求めよ。次に厚さ方向の直列接続と面積方向の並列接続を用いて容量 \\(C(x)\\) を導き、概形を描け。誘電体が全く重ならないときの容量を \\(C_{\\rm e}\\)、中央の容量を \\(C_*\\) と名付ける。"
+    },
+    {
+      "id": 2,
+      "html": "中央で電圧 \\(V\\) にした後、外力で板を正の向きにゆっくり動かして \\(x=b\\)（\\(0\\lt b\\lt L/2\\)）に保持する。電源をつないだままの場合と、中央で切り離してから動かした場合について、外力の仕事を比較せよ。また、位置 \\(b\\) で必要な外力の大きさの比（切断時／接続時）を求めよ。力は仕事と変位のグラフの接線の傾きから求めてよい。"
+    },
+    {
+      "id": 3,
+      "html": "電源をつないで \\(x=b\\) から静かに放す。運動が単振動になることを示し、周期 \\(T\\) を導け。周期の記録から未知の比誘電率 \\(\\kappa\\) を逆算する式と、有限の \\(\\kappa\\gt1\\) に対応する周期の範囲を求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "問(3)と同じ運動を始めた板が初めて中央を通る瞬間に、おじさんはスイッチを開いた。以後初めて停止する位置を求め、スイッチを開かなかった場合と振幅を比較せよ。また、切断後も厳密な単振動になるか説明せよ。"
+    },
+    {
+      "id": 5,
+      "html": "別の試行では中央で板に水平初速度 \\(u\\) を与える。電源を接続したままの場合と、中央で充電した直後に切断した場合それぞれについて、板が有限時間で極板から完全に出るための \\(u\\) の条件を求めよ。等号のときの運動にも注意する。"
+    },
+    {
+      "id": 6,
+      "html": "ここで \\(L=0.20\\,\\mathrm m\\)、\\(g=0.050\\,\\mathrm{mm}\\)、\\(h=0.10\\,\\mathrm{mm}\\)、\\(m=0.90\\,\\mathrm g\\)、\\(V=200\\,\\mathrm V\\)、\\(\\varepsilon_0=9.0\\times10^{-12}\\,\\mathrm{F/m}\\) とする。記録した周期は \\(T=2\\pi\\,\\mathrm s\\) であった。比誘電率、中央容量、\\(b=0.080\\,\\mathrm m\\) から放したときの切断後の振幅、および問(5)の二つの速さの閾値を求めよ。数値は教材用の理想値である。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>板の対角線の長さはどちらも \\(L\\)。中央では板全体が重なり面積は \\(L^2/2\\) である。\\(z=|x|\\) とおく。\\(0\\le z\\le L/2\\) では外へ出た部分は高さ \\(z\\)、底辺 \\(2z\\) の三角形、\\(L/2\\le z\\le L\\) では逆に重なる部分が高さ \\(L-z\\)、底辺 \\(2(L-z)\\) の三角形になる。</p>\\[S(x)=\\begin{cases} L^2/2-x^2 &(0\\le z\\le L/2),\\\\ (L-z)^2 &(L/2\\le z\\le L),\\\\0 &(L\\le z).\\end{cases}\\]<p>面積 \\(S\\) の部分は厚さ \\(g,h,g\\) の三層直列で、逆容量の和は \\((2g+h/\\kappa)/(\\varepsilon_0 S)\\)。残りは厚さ \\(2g+h\\) の真空であり、両部分は共通の極板を持つので並列である。</p>\\[\\begin{aligned} C_{\\rm e}&=\\frac{\\varepsilon_0 L^2}{2g+h},\\\\ \\alpha&=\\varepsilon_0\\left(\\frac1{2g+h/\\kappa}-\\frac1{2g+h}\\right)\\gt0,\\\\ C(x)&=C_{\\rm e}+\\alpha S(x),\\\\ C_*&=C_{\\rm e}+\\frac{\\alpha L^2}{2}.\\end{aligned}\\]<p>中央では \\(C=C_*-\\alpha x^2\\)。外側では \\(C=C_{\\rm e}+\\alpha(L-|x|)^2\\)。容量は偶関数で、中央最大、左右の \\(L/2\\) で二つの放物線が同じ傾きでつながり、\\(|x|=L\\) で水平の \\(C_{\\rm e}\\) に接続する。</p><figure><svg viewBox=\"0 0 340 174\" role=\"img\" aria-label=\"容量は中央最大で左右に二次曲線で減少し絶対変位L以遠は一定\"><g stroke=\"#435462\" fill=\"none\"><path d=\"M30 20V145H327\"/><path d=\"M30 123H320M175 22V145\" stroke-dasharray=\"4 4\"/><path d=\"M30 123H55 Q85 123 115 75 Q175 -21 235 75 Q265 123 295 123H320\" stroke=\"#195f99\" stroke-width=\"2.5\"/></g><g fill=\"#263746\" font-size=\"12\" stroke=\"white\" stroke-width=\"2\" paint-order=\"stroke fill\"><text class=\"svg-math-label\" x=\"15\" y=\"18\">C</text><text class=\"svg-math-label\" x=\"181\" y=\"23\">C<tspan baseline-shift=\"sub\" font-size=\"9\">*</tspan></text><text class=\"svg-math-label\" x=\"34\" y=\"117\">C<tspan baseline-shift=\"sub\" font-size=\"9\" font-style=\"normal\">e</tspan></text><text class=\"svg-math-label\" x=\"55\" y=\"160\" text-anchor=\"middle\">−L</text><text class=\"svg-math-label\" x=\"115\" y=\"160\" text-anchor=\"middle\">−L/2</text><text x=\"175\" y=\"160\" text-anchor=\"middle\">0</text><text class=\"svg-math-label\" x=\"235\" y=\"160\" text-anchor=\"middle\">L/2</text><text class=\"svg-math-label\" x=\"295\" y=\"160\" text-anchor=\"middle\">L</text><text class=\"svg-math-label\" x=\"327\" y=\"141\">x</text></g></svg><figcaption>容量の概形（縦軸は原点を省略した模式図）。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<p>接続時の容量差は \\(C(b)-C_*=-\\alpha b^2\\)。静電エネルギー変化は \\(\\Delta U=V^2[C(b)-C_*]/2\\)。電源の仕事は \\(W_{\\rm bat}=V\\Delta Q=V^2[C(b)-C_*]\\) で負（電源がエネルギーを受け取る）。ゆっくり動かすので運動エネルギー変化は無視でき、外力の仕事と電源の仕事の和が \\(\\Delta U\\) に等しい。</p>\\[\\boxed{W_V=\\Delta U-W_{\\rm bat}=\\tfrac12\\alpha V^2 b^2}.\\]<p>切断後の電荷は \\(Q_*=C_*V\\) で一定。外力の仕事は静電エネルギーの増加そのものになる。</p>\\[\\boxed{W_Q=\\frac{Q_*^2}{2}\\left(\\frac1{C(b)}-\\frac1{C_*}\\right)=\\frac12\\alpha V^2 b^2\\frac{C_*}{C(b)}}.\\]<p>\\(C(b)\\lt C_*\\) なので切断時の仕事の方が大きい。各仕事を変位 \\(b\\) の関数とみなし接線の傾きを求める。\\(dC/db=-2\\alpha b\\) より、必要な外力はそれぞれ</p>\\[f_V=\\alpha V^2 b,\\qquad f_Q=\\frac{Q_*^2\\alpha b}{C(b)^2}.\\]\\[\\boxed{\\frac{f_Q}{f_V}=\\left(\\frac{C_*}{C(b)}\\right)^2}.\\]<p>いずれも正向きの外力が必要であり、板に働く電気力は逆向き。切断時には引き出すにつれ電圧が上昇するため引力もより大きい。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問(2)の接続時の外力は \\(\\alpha V^2x\\)（負側も対称）。手を放せば電気力のみが働くので</p>\\[ma_x=-\\alpha V^2 x.\\]<p>ばね定数に相当する量は \\(\\alpha V^2\\)。振幅 \\(b\\lt L/2\\) の間はこの式が成立するから、単振動の標準公式より</p>\\[\\boxed{T=2\\pi\\sqrt{\\frac{m}{\\alpha V^2}}}.\\]<p>周期から \\(\\alpha=4\\pi^2m/(V^2T^2)\\) を得る。問(1)の定義を変形すると</p>\\[D_{\\rm eff}=\\left(\\frac{\\alpha}{\\varepsilon_0}+\\frac{1}{2g+h}\\right)^{-1}=2g+\\frac h\\kappa,\\quad \\boxed{\\kappa=\\frac{h}{D_{\\rm eff}-2g}}.\\]<p>有限の \\(\\kappa\\gt1\\) に対して \\(2g\\lt D_{\\rm eff}\\lt 2g+h\\) だから</p>\\[0\\lt\\alpha\\lt\\alpha_\\infty=\\varepsilon_0\\left(\\frac1{2g}-\\frac1{2g+h}\\right),\\quad \\boxed{T\\gt2\\pi\\sqrt{\\frac m{\\alpha_\\infty V^2}}}.\\]<p>上限はなく、\\(\\kappa\\to1\\) で復元力が消え周期は無限大に発散する。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>中央通過の速さは単振動の標準式から \\(v=b\\sqrt{\\alpha V^2/m}\\)。スイッチを開いても位置・速度・電荷は瞬間には変わらない。切断後の電荷は \\(Q_*=C_*V\\) で固定される。最初の停止位置を \\(-B\\) とすると、エネルギー保存より</p>\\[\\frac12\\alpha V^2 b^2=\\frac{Q_*^2}{2}\\left(\\frac1{C(-B)}-\\frac1{C_*}\\right).\\]<p>\\(B=b\\) のとき右辺は左辺の \\(C_*/C(b)\\gt1\\) 倍であり、右辺は \\(B\\) とともに単調増加する。よって停止位置は \\(0\\lt B\\lt b\\lt L/2\\)。そこで \\(C(-B)=C_*-\\alpha B^2\\) を代入して</p>\\[b^2=\\frac{C_*B^2}{C_*-\\alpha B^2},\\qquad \\boxed{x_{\\rm turn}=-B=-b\\sqrt{\\frac{C_*}{C_*+\\alpha b^2}}}.\\]<p>切断しなければ停止位置は \\(-b\\)。切断すると振幅は小さくなる。電気力は</p>\\[F_Q(x)=-\\frac{Q_*^2\\alpha x}{(C_*-\\alpha x^2)^2}\\]<p>であり、比例係数が位置によって変化するため厳密には単振動ではない。ただし \\(\\alpha x^2/C_*\\ll1\\) なら分母を \\(C_*^2\\) と近似でき、接続時と同じ周期に近づく。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>中央から \\(|x|=L\\) までのエネルギー障壁は、問(2)の仕事の一般形で \\(C(b)\\) を \\(C_{\\rm e}\\) に置き換えて求める（中央域の二次式を外側まで延長しない）。</p>\\[\\Delta W_V=\\frac{V^2}{2}(C_*-C_{\\rm e}),\\quad \\Delta W_Q=\\frac{V^2}{2}(C_*-C_{\\rm e})\\frac{C_*}{C_{\\rm e}}.\\]<p>初めの運動エネルギー \\(mu^2/2\\) が障壁を超えれば端で正の速さを持ち、外へ出る。有限時間で完全に出る条件は</p>\\[\\boxed{|u|\\gt u_V=V\\sqrt{\\frac{C_*-C_{\\rm e}}m}},\\qquad \\boxed{|u|\\gt u_Q=u_V\\sqrt{\\frac{C_*}{C_{\\rm e}}}}.\\]<p>閾値より小さい場合は手前で折り返す。等号の場合、外縁付近では \\(C-C_{\\rm e}=\\alpha(L-|x|)^2\\) だから、接続時には残る運動エネルギーが \\(\\alpha V^2(L-|x|)^2/2\\) となる。速さは残距離に比例し、残距離が半分になる時間が一定のため有限時間では外縁に着かない。切断時も残る運動エネルギーは \\(Q_*^2(C-C_{\\rm e})/(2C_{\\rm e}C)\\) で、速さは残距離に比例する量に近づく。有限の比例係数で速さを上から抑えられるので同様に漸近する。これは端効果を無視した理想モデルの結論である。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>周期から \\(\\alpha=m/V^2=2.25\\times10^{-8}\\,\\mathrm{F/m^2}\\)。有効間隔は</p>\\[D_{\\rm eff}=\\left(\\frac{2.25\\times10^{-8}}{9.0\\times10^{-12}}+\\frac1{2.0\\times10^{-4}}\\right)^{-1}=\\frac1{7500}\\,\\mathrm m.\\]<p>したがって \\(\\kappa=h/(D_{\\rm eff}-2g)=3.0\\)。また</p>\\[C_{\\rm e}=1.8\\times10^{-9}\\,\\mathrm F,\\quad C_*-C_{\\rm e}=\\alpha L^2/2=4.5\\times10^{-10}\\,\\mathrm F.\\]\\[\\boxed{C_*=2.25\\,\\mathrm{nF}\\simeq2.3\\,\\mathrm{nF}}.\\]<p>切断後の振幅は</p>\\[B=0.080\\sqrt{\\frac{2.25}{2.25+0.144}}\\,\\mathrm m\\simeq\\boxed{0.078\\,\\mathrm m}.\\]<p>閾値は</p>\\[u_V=200\\sqrt{\\frac{4.5\\times10^{-10}}{9.0\\times10^{-4}}}=0.1414\\ldots\\,\\mathrm{m/s},\\quad u_Q=u_V\\sqrt{\\frac{2.25}{1.8}}=0.1581\\ldots\\,\\mathrm{m/s}.\\]\\[\\boxed{u_V\\simeq0.14\\,\\mathrm{m/s},\\quad u_Q\\simeq0.16\\,\\mathrm{m/s}}.\\]<p>切断後の振幅が小さく、切断時の閾値が高いことも確認できる。</p>"
+    }
+  ],
+  "numericalResult": "\\(\\kappa=3.0,\\ C_*=2.3\\,\\mathrm{nF},\\ B=0.078\\,\\mathrm m,\\ u_V=0.14\\,\\mathrm{m/s},\\ u_Q=0.16\\,\\mathrm{m/s}\\)（閾値）",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      6
+    ],
+    "graph": [
+      1
+    ],
+    "qualitative": [
+      4,
+      5
+    ]
+  },
+  "animation": {
+    "kind": "diamond-capacitor",
+    "afterQuestion": 6,
+    "params": {
+      "L": 0.2,
+      "g": 0.00005,
+      "h": 0.0001,
+      "m": 0.0009,
+      "V": 200,
+      "kappa": 3,
+      "eps": 9e-12,
+      "b": 0.08
+    },
+    "caption": "手動では全移動範囲の力を比較できる。再生は定電圧・振幅8 cmの単振動を1周期表示。破線は中央で切断したときの力（同じ位置で比較）であり、切断時の時間軌跡ではない。",
+    "learningGoal": "重複面積が減ると容量が減り中央に戻す力が働くこと、電源切断で力の位置依存性が変わることを確認する。"
+  },
+  "lecture": {
+    "title": "電源を含めた電気機械系の有効ポテンシャル",
+    "html": "<p>一般化座標 \\(x\\) と電荷 \\(Q\\) を独立変数とすると、静電エネルギーは \\(U(Q,x)=Q^2/[2C(x)]\\)。微小な変化では電源の仕事は \\(V\\,dQ\\)、電気力の仕事は \\(F\\,dx\\) であり、損失のないとき \\(dU=V\\,dQ-F\\,dx\\)。従って電圧は \\(\\partial U/\\partial Q=Q/C\\)、力は \\(-(\\partial U/\\partial x)_Q=Q^2C'(x)/(2C^2)\\) である。</p><p>電圧を固定した場合は電源のエネルギー変化を含めるためルジャンドル変換 \\(G=U-VQ=-CV^2/2\\) を考える。\\(dG=-Q\\,dV-F\\,dx\\) より \\(F=-(\\partial G/\\partial x)_V=V^2C'(x)/2\\)。同一の \\(Q,C,V\\) なら二つの力の値は一致するが、切断後は電圧が位置依存になる。問(2)の有限仕事はこれらのポテンシャル差に一致する。</p><p>中央近傍の孤立系は \\(U-U(0)=\\tfrac12 \\alpha V^2x^2/(1-\\alpha x^2/C_*)\\) で、\\(\\alpha x^2/C_*\\ll1\\) なら \\(\\tfrac12\\alpha V^2 x^2+\\tfrac12(\\alpha^2V^2/C_*)x^4+\\cdots\\) となる。正の四次項は大振幅で復元力が強くなる非線形性を表す。電気機械結合のエネルギー法は容量式アクチュエーター・センサーの解析にも用いられる。実際の水平力は端付近の非一様な電場と分極に由来するため、端効果を全く存在しないものとするのではなく、容量の主要項に基づく近似として理解する必要がある。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>静電容量は位置や誘電率に応じて変化するので、容量式センサーでは位置や材質の変化を電気信号として検出する。電源と機械系のエネルギー収支を利用した静電駆動もある。</p><p>おじさんは正方形の板をわざわざ斜めにし、電源を入れたり切ったりして往復させた。ばねを使わずに板を振動させることには成功した。ばねを使ってはいけない理由は特になかった。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2021年物理 第2問（着想元）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31、提示冊子5–8頁を全問目視。URLは現行二次利用案内で2021年冊子への直接リンクではない。公式冊子との同一性・二次利用許諾未確認。原文・図・設問配列不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 8.2",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-2-capacitors-in-series-and-in-parallel",
+      "scope": "2026-12-31確認。直並列容量の一般法則。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 8.3",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor",
+      "scope": "2026-12-31確認。電気エネルギーと電源の仕事の一般法則。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 8.4",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-4-capacitor-with-a-dielectric",
+      "scope": "2026-12-31確認。誘電率と容量式センサーの一般法則。"
+    },
+    {
+      "title": "D. H. Staelin, Electromagnetics and Applications, 3.1 Resistors and Capacitors",
+      "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_and_Applications_(Staelin)/03:_Electromagnetic_fields_in_simple_devices_and_circuits/3.01:_Resistors_and_capacitors",
+      "scope": "2026-12-31確認。平行板と誘電体の容量モデル。外部資料の文章・図は転載しない。"
+    }
+  ],
+  "rightsReview": "旧東工大2021第2問の45度配置・上下真空層・水平移動・電源切替を機能的構造として維持。厚さ比を一般化し、中心座標、逆推定、中央通過での切断、脱出閾値という独立設問・数値・自作図で構成。原文・原図・穴埋め・設問配列不使用。大学現行二次利用申請案内確認、許諾未取得。第三者独立レビュー未実施。",
+  "verification": "全小問を高校物理と高校数学IIIで試解。容量の境界、符号、次元、エネルギー、閾値等号の極限、数値を検算。固有モデル単体・ブラウザ検査を追加。CI・目視・公開は別に確認する。"
+}
