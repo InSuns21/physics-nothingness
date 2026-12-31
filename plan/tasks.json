@@ -511,7 +511,8 @@
       "REF-IPHO-2001-2010",
       "REF-IPHO-1991-2000",
       "REF-IPHO-1981-1990",
-      "REF-IPHO-1967-1980"
+      "REF-IPHO-1967-1980",
+      "Q-SHM-111"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -4328,5 +4329,15 @@
     "asset": "docs/audits/REF-IPHO-1967-1980.md, plan/candidates.md, 採用・改訂子計画",
     "dependencies": [],
     "detail": "優先度高。IPhO 1967〜1980年の公開理論・実験原典を調査。科学技術としての目的を架空人物の操作から取り除き、主要機構・現象・物理的推論は保持する。高校範囲試解、原典・利用条件・重複・独立性の確認後、採用分をQ/REVに登録。"
+  },
+  {
+    "id": "Q-SHM-111",
+    "kind": "problem",
+    "title": "ベルトコンベヤーの上で箱を往復させるおじさん",
+    "asset": "content/problems/shm/SHM-111.json, src/animations/shm-111.mjs, src/physics/shm-111.mjs, src/web/shm-111-player.mjs, tests/shm-111.test.mjs, docs/audits/Q-SHM-111.md",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "東工大2007第1問のベルト・各箱の固定ばね・箱間ばねを維持。独立資料の実在するBurridge–Knopoff装置を参照し、原文・図・数値・誘導を転用しない。最初から二箱を用い、結合なしの固着滑り周期と散逸、二箱の同時滑りの厳密対称解、片方だけ滑る条件と連鎖の判定、数値・定性を問う。結合強度を操作できる可視化。"
   }
 ]
