@@ -1,0 +1,148 @@
+{
+  "id": "EM-046",
+  "title": "ピストンを往復させて電圧を高くするおばさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "コンデンサー",
+    "電位",
+    "保存則",
+    "力のつり合い",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-CAPACITANCE-01",
+    "EM-CAP-PARALLEL-01",
+    "EM-CAP-ENERGY-01",
+    "EM-CAP-FORCE-01",
+    "EM-POWER-01"
+  ],
+  "prerequisites": [
+    "平行板コンデンサーの容量とエネルギー",
+    "電荷保存",
+    "等比数列",
+    "力のつり合い"
+  ],
+  "assumptions": [
+    "真空中、平行板近似、端効果・ピストン質量・摩擦を無視。外力で準静的に位置を変える。",
+    "位置接点は同時に接続しない。充電・移送では有限抵抗を通じ十分待つ。固定底板と受取側負極は共通。"
+  ],
+  "problem": "<p>おばさんは絶縁体の筒に、面積が同じ二枚の円形金属板を取り付けた。下の板は固定し、上の板は絶縁棒を介してゆっくり上下させることができる。二枚は常に平行で、板間は真空とする。</p><p>図1のように、板間隔 \\(b\\) で可動極板は電圧 \\(V>0\\) の電池の正極へつながり、板間隔 \\(c\\) で抵抗を介して別のコンデンサー（受取コンデンサー）の上側極板につながる。\\(0<b<c\\) である。固定底板、電池の負極、受取コンデンサーの下側極板は共通の導線でつなぐ。二つの接点は間隔 \\(b,c\\) の位置だけで接続し、移動中にはどちらとも接続しない。</p><p>最初は受取コンデンサーが無電荷である。おばさんは次の操作を何度も行う。</p><ol><li>間隔 \\(b\\) で充電接点につなぎ、十分待つ。</li><li>接点から離れ、可動極板をゆっくり間隔 \\(c\\) まで引き上げる。</li><li>間隔 \\(c\\) を保って移送接点につなぎ、十分待つ。</li><li>接点から離れ、ゆっくり間隔 \\(b\\) まで戻す。</li></ol><p>充電接点の回路にも小さな有限抵抗があるとする。容量の端効果、棒・ピストンの質量や摩擦、放電や絶縁破壊を無視する。受取コンデンサーに外部の負荷をつながない。操作1〜4を1回と数えるが、受取電圧は操作3の終了時点で記録する。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 460 280\" role=\"img\" aria-label=\"絶縁筒内の金属ピストンと固定底板、低い位置bの電池側接点と高い位置cの受取コンデンサー側接点、共通の底板回路\"><g stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"><path d=\"M40 40V221H204V40\" fill=\"#f2f5f7\"/><rect x=\"43\" y=\"211\" width=\"158\" height=\"10\" fill=\"#84949e\"/><rect x=\"43\" y=\"145\" width=\"158\" height=\"10\" fill=\"#84949e\"/><rect x=\"111\" y=\"18\" width=\"22\" height=\"127\" fill=\"#e2e7ea\"/><path d=\"M44 78H201\" stroke-dasharray=\"5 4\"/><path d=\"M204 150H220\" stroke=\"#1965a3\" stroke-width=\"5\"/><path d=\"M204 78H220\" stroke=\"#a54f22\" stroke-width=\"5\"/><path d=\"M220 150H286V174M275 174H297M280 184H292M286 184V247H122V221M220 78H380V102L369 110L391 118L369 126L391 134L380 142V165M366 165H394M366 174H394M380 174V247H286\"/><path d=\"M25 211V150M20 150H30M20 211H30M13 211V78M8 78H18M8 211H18\" stroke-width=\"1\"/><path d=\"M122 247V256M108 256H136M113 261H131M118 266H126\"/></g><g fill=\"#263746\" font-size=\"13\"><text x=\"31\" y=\"183\" class=\"svg-math-label\">b</text><text x=\"19\" y=\"111\" class=\"svg-math-label\">c</text><text x=\"72\" y=\"32\">絶縁棒</text><text x=\"60\" y=\"139\">可動極板</text><text x=\"50\" y=\"236\">固定底板</text><text x=\"222\" y=\"68\">移送接点</text><text x=\"223\" y=\"140\">充電接点</text><text x=\"300\" y=\"176\" class=\"svg-math-upright\">+</text><text x=\"300\" y=\"192\" class=\"svg-math-label\">V</text><text x=\"397\" y=\"126\">抵抗</text><text x=\"400\" y=\"169\" class=\"svg-math-label\">C<tspan baseline-shift=\"sub\" class=\"svg-math-script\">r</tspan></text><text x=\"317\" y=\"33\">金属ピストンを上下</text><text x=\"317\" y=\"49\">させて接続を切り替える</text></g></svg>",
+    "caption": "図1　位置接点を持つ可動極板と受取回路。破線は間隔cの可動極板位置。電池と受取コンデンサーは同時につながらない。電池側の小抵抗は省略した。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>可動極板と固定底板の間隔を \\(x\\)、真空の誘電率を \\(\\varepsilon_0\\)、極板面積を \\(S\\) とする。電気容量 \\(C(x)\\) と、二つの接点の位置での容量 \\(C_b=C(b), C_c=C(c)\\) を表せ。充電接点で十分に時間が経った直後の電荷 \\(Q\\) と、孤立したまま間隔を \\(c\\) まで広げた直後の電圧 \\(U\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>充電後、電池から切り離した状態で間隔を \\(b\\) から \\(c\\) まで広げるとき、可動極板に働く静電引力の向きと大きさ、おばさんの加える外力がする仕事 \\(W\\) を求めよ。仕事を静電エネルギーの変化からも確認せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>受取コンデンサーの容量を \\(C_r\\) とする。\\(n\\) 回目の移送を終えたときの受取電圧を \\(V_n\\) とし、初期値は \\(V_0=0\\) とする。次の移送を始める直前の電荷と、移送後の電荷保存から、\\(V_{n+1}\\) を \\(V_n,C_c,C_r,U\\) で表せ。移送時に抵抗で発生する熱 \\(H_n\\) も求めよ。ただしピストンは移送中動かない。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>差 \\(U-V_{n+1}\\) と \\(U-V_n\\) の比を求め、\\(n\\) 回移送後の \\(V_n\\) を表せ。繰り返しによる電圧の上限を求め、受取容量 \\(C_r\\) を大きくすると上限への近づき方がどうなるか説明せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>装置の容量 \\(C_b=4.0\\,\\mathrm{\\mu F}, C_c=2.0\\,\\mathrm{\\mu F}\\)、電池の電圧 \\(V=3.0\\,\\mathrm V\\) とする。受取容量は不明だが、第1回、第2回の移送終了時にそれぞれ \\(V_1=1.500\\,\\mathrm V,\\ V_2=2.625\\,\\mathrm V\\) と観測された。増分の比を利用して \\(C_r\\) を求めよ。また最初の孤立拡張での仕事、最初の移送での発熱、受取電圧の上限を求めよ。横軸を移送回数 \\(n\\)、縦軸を \\(V_n\\) として \\(0\\le n\\le 8\\) の点と上限を描け。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>端効果を無視した平行板コンデンサーでは</p>\\[\\boxed{C(x)=\\frac{\\varepsilon_0S}{x}},\\quad C_b=\\frac{\\varepsilon_0S}{b},\\quad C_c=\\frac{\\varepsilon_0S}{c}.\\]<p>\\(b<c\\) なので \\(C_b>C_c\\) です。電池接続中は電圧が \\(V\\) であり、可動極板にある正電荷は \\(\\boxed{Q=C_bV}\\) です。切り離すとその極板から電荷が移動できなくなるため、容量が減っても \\(Q\\) は変わりません。</p>\\[\\boxed{U=\\frac{Q}{C_c}=\\frac{C_b}{C_c}V=\\frac cbV>V}.\\]<p>電圧が増えた原因は電荷を追加したことではなく、極板間隔を広げたことです。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>固定底板は負、可動極板は正に帯電しています。したがって静電引力は下向きです。固定電荷 \\(Q\\) の平行板の一方が他方に及ぼす力の大きさは</p>\\[F_{\\mathrm e}=\\frac{Q^2}{2\\varepsilon_0 S}.\\]<p>これは他方の極板がつくる電場 \\(Q/(2\\varepsilon_0S)\\) による力です。二枚の合成電場を用いて2倍にしないことに注意します。質量と運動エネルギーの変化を無視するため、外力は同じ大きさで上向きです。</p><figure><svg viewBox=\"0 0 380 165\" role=\"img\" aria-label=\"孤立した正の可動極板に上向き外力と下向き静電引力、負の固定底板\"><g stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"><rect x=\"94\" y=\"69\" width=\"190\" height=\"10\" fill=\"#e8edf0\"/><rect x=\"94\" y=\"136\" width=\"190\" height=\"10\" fill=\"#84949e\"/><path d=\"M189 69V21l-5 8m5-8 5 8\" stroke=\"#1965a3\"/><path d=\"M189 79V121l-5 -8m5 8 5 -8\" stroke=\"#a54f22\"/></g><g fill=\"#263746\" font-size=\"13\"><text x=\"202\" y=\"28\">外力</text><text x=\"202\" y=\"109\">静電引力</text><text x=\"104\" y=\"65\" class=\"svg-math-label\">+Q</text><text x=\"104\" y=\"132\" class=\"svg-math-label\">−Q</text><text x=\"15\" y=\"78\">可動極板</text><text x=\"15\" y=\"145\">固定底板</text></g></svg><figcaption>図2　孤立拡張中の可動極板の力。固定底板への作用反作用は可動極板の式に加えない。</figcaption></figure><p>力が一定なので仕事は</p>\\[\\boxed{W=\\frac{Q^2(c-b)}{2\\varepsilon_0 S}=\\frac{Q^2}{2}\\left(\\frac1{C_c}-\\frac1{C_b}\\right)>0}.\\]<p>静電エネルギーは \\(Q^2/(2C)\\) であり、外力の仕事は増加分 \\(Q^2/(2C_c)-Q^2/(2C_b)\\) と一致します。この区間では電池からエネルギーが供給されていません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>移送前、ピストン側の正電荷は \\(C_cU\\)、受取側の正電荷は \\(C_rV_n\\) です。電池は切り離され、二つの上側極板だけが抵抗を介してつながります。十分待つと共通電圧 \\(V_{n+1}\\) になります。</p>\\[C_cU+C_rV_n=(C_c+C_r)V_{n+1}.\\]\\[\\boxed{V_{n+1}=\\frac{C_cU+C_rV_n}{C_c+C_r}}.\\]<p>移送中は間隔一定で外力の仕事はゼロ、電池も接続されていません。抵抗に発生する熱は静電エネルギーの減少分です。</p>\\[H_n=\\frac12C_cU^2+\\frac12C_rV_n^2-\\frac12(C_c+C_r)V_{n+1}^2.\\]<p>漸化式を代入し通分すると、分子の二乗項の差は \\(C_cC_r(U-V_n)^2\\) になります。</p>\\[\\boxed{H_n=\\frac{C_cC_r}{2(C_c+C_r)}(U-V_n)^2}.\\]<p>移送電圧差がゼロなら電荷移送も発熱もゼロです。この熱は戻し後の電池による再充電で生じる熱を含みません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問(3)の式の両辺を \\(U\\) から引きます。</p>\\[U-V_{n+1}=\\frac{C_r}{C_c+C_r}(U-V_n).\\]<p>\\(r=C_r/(C_c+C_r)\\) とおくと \\(0<r<1\\) で、最初の差は \\(U-V_0=U\\) です。差は操作ごとに \\(r\\) 倍されるので</p>\\[\\boxed{\\frac{U-V_{n+1}}{U-V_n}=r},\\qquad\\boxed{V_n=U(1-r^n)}.\\]<p>従って \\(V_n\\) は下から \\(\\boxed{U=C_bV/C_c}\\) に近づきます。\\(C_r\\) を大きくすると \\(r\\) が1に近くなり、1回当たりの電圧増加は小さく、上限への接近は遅くなります。容量を大きくしても上限自体は変わりません。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>電圧増分を \\(D_n=V_{n+1}-V_n\\) とすると、前問より \\(D_n=(1-r)(U-V_n)\\) です。したがって \\(D_1/D_0=r\\)。観測値を用いると</p>\\[r=\\frac{2.625-1.500}{1.500-0}=0.75,\\qquad C_r=\\frac{r}{1-r}C_c=\\boxed{6.0\\,\\mathrm{\\mu F}}.\\]<p>\\(Q=C_bV=12\\,\\mathrm{\\mu C}\\)、\\(U=Q/C_c=6.0\\,\\mathrm V\\) です。孤立拡張での仕事は</p>\\[W=\\frac{12^2}{2}\\left(\\frac12-\\frac14\\right)\\,\\mathrm{\\mu J}=\\boxed{18\\,\\mathrm{\\mu J}}.\\]<p>最初の移送では \\(V_0=0\\) なので</p>\\[H_0=\\frac{2\\times6}{2(2+6)}(6-0)^2\\,\\mathrm{\\mu J}=\\boxed{27\\,\\mathrm{\\mu J}}.\\]<p>例えば移送直前のピストン側エネルギーは36 μJ、直後の二容量の合計は9 μJとなり差は27 μJです。上限は \\(\\boxed{6.0\\,\\mathrm V}\\)。発熱が孤立拡張の仕事より大きくても矛盾しません。充電時にすでに18 μJの静電エネルギーが蓄えられているからです。</p><p>点を描く式は \\(V_n=6(1-0.75^n)\\,\\mathrm V\\) です。</p><figure><svg viewBox=\"0 0 460 235\" role=\"img\" aria-label=\"操作回数と受取コンデンサー電圧。電圧は増加し6ボルトに近づく\"><g stroke=\"#435462\" fill=\"none\"><path d=\"M55 24V174H419\"/><path d=\"M55 42H391\" stroke-dasharray=\"5 4\"/><path d=\"M55 174 L97 141 L139 116.25 L181 97.6875 L223 83.765625 L265 73.32421875 L307 65.4931640625 L349 59.619873046875 L391 55.21490478515625\" stroke=\"#1965a3\" stroke-width=\"2\" stroke-dasharray=\"3 3\"/></g><g fill=\"#1965a3\"><circle cx=\"55\" cy=\"174\" r=\"4\"/><circle cx=\"97\" cy=\"141\" r=\"4\"/><circle cx=\"139\" cy=\"116.25\" r=\"4\"/><circle cx=\"181\" cy=\"97.6875\" r=\"4\"/><circle cx=\"223\" cy=\"83.765625\" r=\"4\"/><circle cx=\"265\" cy=\"73.32421875\" r=\"4\"/><circle cx=\"307\" cy=\"65.4931640625\" r=\"4\"/><circle cx=\"349\" cy=\"59.619873046875\" r=\"4\"/><circle cx=\"391\" cy=\"55.21490478515625\" r=\"4\"/></g><g font-size=\"13\" fill=\"#263746\"><text x=\"7\" y=\"20\" class=\"svg-math-label\">V<tspan baseline-shift=\"sub\" class=\"svg-math-script\">n</tspan><tspan font-style=\"normal\"> [V]</tspan></text><text x=\"45\" y=\"46\" text-anchor=\"end\" class=\"svg-math-upright\">6</text><text x=\"45\" y=\"178\" text-anchor=\"end\" class=\"svg-math-upright\">0</text><text x=\"55\" y=\"194\" text-anchor=\"middle\" class=\"svg-math-upright\">0</text><text x=\"97\" y=\"194\" text-anchor=\"middle\" class=\"svg-math-upright\">1</text><text x=\"139\" y=\"194\" text-anchor=\"middle\" class=\"svg-math-upright\">2</text><text x=\"181\" y=\"194\" text-anchor=\"middle\" class=\"svg-math-upright\">3</text><text x=\"223\" y=\"194\" text-anchor=\"middle\" class=\"svg-math-upright\">4</text><text x=\"265\" y=\"194\" text-anchor=\"middle\" class=\"svg-math-upright\">5</text><text x=\"307\" y=\"194\" text-anchor=\"middle\" class=\"svg-math-upright\">6</text><text x=\"349\" y=\"194\" text-anchor=\"middle\" class=\"svg-math-upright\">7</text><text x=\"391\" y=\"194\" text-anchor=\"middle\" class=\"svg-math-upright\">8</text><text x=\"419\" y=\"216\" text-anchor=\"end\">回数 <tspan class=\"svg-math-label\">n</tspan></text><text x=\"299\" y=\"35\">上限 6 V</text></g></svg><figcaption>図3　整数回の観測点。点線は傾向を示す補助線で、回数は連続量ではない。</figcaption></figure>"
+    }
+  ],
+  "numericalResult": "受取容量6.0 μF、孤立拡張仕事18 μJ、初回移送熱27 μJ、上限6.0 V、Vn=6(1−0.75ⁿ) V。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      5
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "piston-charge-pump",
+    "afterQuestion": 5,
+    "params": {
+      "Cb": 4,
+      "Cc": 2,
+      "Cr": 6,
+      "V": 3,
+      "cycles": 8,
+      "playSeconds": 12
+    },
+    "caption": "μF・V・μC・μJによる段階表示。スライダーは実時間ではなく、充電・孤立拡張・移送・戻しの終了状態を表す。",
+    "learningGoal": "ピストン位置と電池／受取回路の接続、可動極板の電圧・受取電圧・仕事・移送熱の関係を比較する。"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>おばさんはピストンを引き上げ、戻しました。コンデンサーの電圧が徐々に上がりました。上限に近づいていることを確かめ、ピストンを止めました。</p><p>電気容量を機械的に変え、電荷を移送する方式は静電型の電力変換や可変容量型のエネルギーハーベスティングと原理を共有します。電圧を高くすることとエネルギーを無償で増やすことは異なります。機械的な仕事と電池からの供給があり、抵抗で熱が発生します。実機では耐電圧、寄生容量、接点の損失を無視できません。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：電圧差の離散的な緩和",
+    "html": "<p>本問の差 \\(\\Delta_n=U-V_n\\) は \\(\\Delta_n=r^n\\Delta_0\\) です。指数関数を用いると</p>\\[\\Delta_n=\\Delta_0\\exp(n\\log r)=\\Delta_0e^{-n/N},\\qquad N=-1/\\log r.\\]<p>\\(N\\) は差が \\(1/e\\) 倍になる回数の尺度であり、時定数の離散版です。\\(C_c/C_r\\) が十分小さければ、\\(r=1/(1+C_c/C_r)\\) より \\(N\\simeq C_r/C_c\\) となります。</p><p>ただし1回の操作時間は本問では規定されていません。実時間のRC過渡現象とは区別します。移送中の固定容量・有限抵抗に対して電圧差は実時間に依存して減衰し、十分待った場合だけ通常問題の漸化式が成り立ちます。</p>"
+  },
+  "sources": [
+    {
+      "title": "東北大学 2018年度前期物理 第II問（第三者掲載冊子）",
+      "url": "https://shotosha.com/medical-school/wp-content/uploads/sites/4/2020/03/%E6%9D%B1%E5%8C%97%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8_%E5%89%8D%E6%9C%9F_%E7%89%A9%E7%90%86%E9%81%8E%E5%8E%BB%E5%95%8F%EF%BC%882018%E5%B9%B4%E5%BA%A6%EF%BC%89.pdf",
+      "scope": "印刷10〜12頁、2026-12-31画像確認。位置接点付きピストン極板の装置を参考にし、接点範囲・数値・設問・図・解答を独立制作。大学公式解答ではない。"
+    },
+    {
+      "title": "東北大学入学試験問題の2次利用について（2025-07-01）",
+      "url": "https://admissions.tohoku.ac.jp/ja/adcms/wp-content/uploads/2025/10/secondaryuse.pdf",
+      "scope": "2026-12-31確認。原典の表現を二次利用する場合の出典・改変・非公式解答明示・報告・第三者権利条件。"
+    },
+    {
+      "title": "OpenStax University Physics 2, 8.2 Capacitors in Series and in Parallel",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-2-capacitors-in-series-and-in-parallel",
+      "scope": "電荷保存と並列容量の一般法則。2026-12-31確認。"
+    },
+    {
+      "title": "OpenStax University Physics 2, 8.3 Energy Stored in a Capacitor",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor",
+      "scope": "平行板容量と固定電荷での静電エネルギー、2026-12-31確認。"
+    }
+  ],
+  "rightsReview": "東北大学の原典は第三者掲載冊子で確認し、大学の二次利用規定も確認。原典の図・文章・数値・小問配列は転載・翻案せず、実在の可変容量・位置接点・電荷再分配の物理機構を独立図と新設問で扱う。原典利用の報告は未送信。大学公表解答ではない。第三者資料の図は使用しない。",
+  "verification": "全5問の文字式、電荷保存、力の向き、エネルギー収支、増分比、数値と極限を自己試解。固有Node・ブラウザテストを追加。人間の独立試解、実機・印刷実測は未実施。"
+}
