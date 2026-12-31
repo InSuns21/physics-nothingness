@@ -4538,8 +4538,7 @@
     "asset": "content/problems/mix/MIX-129.json, docs/audits/Q-MIX-129.md, 固有検査",
     "dependencies": [
       "FORM-MEC",
-      "FORM-THM",
-      "FORM-SHM"
+      "FORM-THM"
     ],
     "detail": "旧東工大2023第1問（提示画像1–3頁）着想。崖上のばね射出・地中断熱ピストン・弾性衝突を維持し、ピストンの命中幅に対応する圧縮量の範囲、振幅と周期から初期圧力・気体柱長を逆推定、測定誤差を独立設計。原文・原図・設問配列不使用。D4。"
   }
