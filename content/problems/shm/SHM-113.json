@@ -1,0 +1,150 @@
+{
+  "id": "SHM-113",
+  "title": "台車に乗ってボールを投げるおじさん",
+  "category": "SHM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "運動量",
+    "重心",
+    "相対運動",
+    "単振動",
+    "場合分け",
+    "保存則"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-PROJECTILE-01",
+    "MEC-MOMENTUM-01",
+    "MEC-COM-01",
+    "MEC-RELATIVE-01",
+    "MEC-NEWTON-01",
+    "MEC-HOOKE-01",
+    "SHM-PERIOD-01",
+    "SHM-ENERGY-01",
+    "SHM-INITIAL-01"
+  ],
+  "prerequisites": [
+    "斜方投射",
+    "水平方向の運動量保存",
+    "重心の位置と速度",
+    "単振動の周期と初期条件"
+  ],
+  "assumptions": [
+    "台車と人は点として扱い、各人の投球・捕球位置は同じ一定の高さにある。レールは水平で抵抗がない。",
+    "ゴムひもは質量を無視でき、自然長を超えたときだけ伸びに比例した張力を及ぼす。空気抵抗は無視する。",
+    "捕球は瞬間的で、球を放す操作は台車の水平速度を変えない。台車の最初の衝突までを扱う。"
+  ],
+  "problem": "<p>おじさんは水平レールに台車AとBを並べ、両者を自然長 \\(L\\)、ばね定数 \\(k\\) のゴムひもでつないだ。Aにおじさん、Bにおばさんが乗る。人と台車を合わせた質量はAが \\(M\\)、Bが \\(2M\\) であり、ボールの質量 \\(m\\) はこれらに含めない。</p><p>最初はAが \\(x=0\\)、Bが \\(x=d\\) で静止し、ひもはたるんでいる。おじさんがボールを地面からそっと拾い、地面を基準として水平成分 \\(u\\gt0\\)、鉛直成分 \\(w\\gt0\\) の速度で投げる。投げた瞬間を時刻0とする。おばさんは投球と同じ高さでボールを受け取る。捕球直後、球を鉛直にそっと放し、以後は球が台車に接触しないものとする（放した球はその瞬間のBと同じ水平速度を持つ）。投球から捕球直後まで、ひもはたるんでいる。</p><p>おじさんは二台車の速さと、捕球後の最大間隔を記録することにした。重力加速度を \\(g\\) とする。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 420 180\" role=\"img\" aria-label=\"水平レール上の二台車。左はおじさん、右はおばさん。両台車をたるんだゴムひもで連結し、左から右へボールを投げる\"><path d=\"M18 126H402M390 122l12 4-12 4\" stroke=\"#526575\" fill=\"none\" stroke-width=\"2\"/><g stroke=\"#526575\" stroke-width=\"2\" fill=\"none\"><rect x=\"60\" y=\"101\" width=\"50\" height=\"13\" fill=\"#e2e9ef\"/><circle cx=\"68\" cy=\"120\" r=\"6\"/><circle cx=\"102\" cy=\"120\" r=\"6\"/><circle cx=\"85\" cy=\"62\" r=\"9\"/><path d=\"M85 71V88m-12-10 12 4 12-8M85 88l-10 13m10-13 10 13\"/></g><text x=\"85\" y=\"142\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:normal;font-size:15px;stroke-width:1px\">A</text><text x=\"85\" y=\"157\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1px\">M</text><g stroke=\"#526575\" stroke-width=\"2\" fill=\"none\"><rect x=\"310\" y=\"101\" width=\"50\" height=\"13\" fill=\"#e2e9ef\"/><circle cx=\"318\" cy=\"120\" r=\"6\"/><circle cx=\"352\" cy=\"120\" r=\"6\"/><circle cx=\"335\" cy=\"62\" r=\"9\"/><path d=\"M335 71V88m-12-10 12 4 12-8M335 88l-10 13m10-13 10 13\"/></g><text x=\"335\" y=\"142\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:normal;font-size:15px;stroke-width:1px\">B</text><text x=\"335\" y=\"157\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1px\">2M</text><path d=\"M110 107Q140 145 170 107T230 107T290 107L310 107\" stroke=\"#9a622c\" fill=\"none\" stroke-width=\"2.5\"/><circle cx=\"105\" cy=\"76\" r=\"5\" fill=\"#195f99\"/><path d=\"M109 72l42-34-11 2m11-2-4 10\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><text x=\"151\" y=\"29\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1px\">u, w</text><text x=\"210\" y=\"100\" text-anchor=\"middle\" style=\"font-size:12px;stroke-width:1px\">ゴムひも</text><path d=\"M85 164V171M335 164V171M85 168H335\" stroke=\"#526575\" fill=\"none\"/><text x=\"210\" y=\"165\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1px\">d</text><text x=\"401\" y=\"142\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1px\">x</text></svg>",
+    "caption": "図1　投球直後の模式図。人と台車は点とし、図中の寸法・ひものたるみは模式的に示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>投球直後のAの速度が \\(-a\\)、捕球直後のBの速度が \\(+b\\)（\\(a,b\\gt0\\)）であった。二つの操作での水平運動量の式を立て、観測値 \\(a,b\\) と \\(M\\) からボールの質量 \\(m\\) および水平初速度 \\(u\\) を逆算せよ。この測定が正の質量を与える条件も示せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>捕球までの時間を \\(\\tau\\) とする。初期間隔 \\(d\\) から \\(\\tau,w\\) を求めよ。また捕球時の間隔 \\(s_c\\) と、捕球までひもが張らないための \\(L\\) の条件を求めよ。捕球後、ひもが張るまでの時間を求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>ボールを放した後の重心速度 \\(V\\) と台車の離間速度 \\(r\\) を \\(a,b\\) で表せ。ひもが張った後の間隔を \\(s=x_B-x_A\\) とし、両台車の運動方程式から間隔の運動が単振動になることを示せ。捕球後の最大間隔を \\(D\\) として、測定値 \\(D\\) からばね定数 \\(k\\) を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>捕球から台車が最初に衝突するまでの時間 \\(\\Delta t\\) と、地面から見た衝突地点 \\(x_*\\) を求めよ。衝突地点は捕球時の二台車の重心位置より左右どちらにずれるか。ボールを放した後に重心が静止しない理由を説明せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>測定値は \\(M=60.0\\,\\mathrm{kg}\\)、\\(a=0.420\\,\\mathrm{m/s}\\)、\\(b=0.200\\,\\mathrm{m/s}\\)、\\(d=2.10\\,\\mathrm m\\)、\\(L=2.62\\,\\mathrm m\\)、\\(D=3.24\\,\\mathrm m\\)、\\(g=10.0\\,\\mathrm{m/s^2}\\) であった。\\(m,u,w,s_c,k,\\Delta t,x_*\\) を有効数字3桁で求めよ。さらにひもが張っている時間を求め、実験条件との整合性を確認せよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>投球前にはAと球の水平運動量は0です。投球時はひもがたるんでいるため、Aと球だけを系に選べます。捕球前のBは静止しており、捕球の瞬間はBと球を系に選びます。</p>\\[Ma=mu,\\qquad (2M+m)b=mu.\\]<p>両式の右辺を消去し、\\(Ma=(2M+m)b\\) を \\(m\\) について解きます。</p>\\[\\boxed{m=M\\left(\\frac ab-2\\right)},\\qquad \\boxed{u=\\frac{ab}{a-2b}}.\\]<p>したがって \\(a\\gt2b\\) が必要です。球が飛行中に失うのは鉛直方向の運動量だけで、水平方向の運動量は変わりません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>Bが静止している間、球の水平変位は \\(u\\tau\\)、鉛直変位は \\(w\\tau-g\\tau^2/2\\) です。同じ高さで捕るので</p>\\[d=u\\tau,\\qquad 0=w\\tau-\\frac12g\\tau^2.\\]\\[\\boxed{\\tau=\\frac du},\\qquad \\boxed{w=\\frac{gd}{2u}}.\\]<p>Aは投球直後から左へ等速運動するため、捕球時の位置は \\(x_A=-a\\tau\\)、Bは \\(x_B=d\\) です。</p>\\[\\boxed{s_c=d+a\\tau}.\\]<p>間隔は投球から捕球まで単調に増えるので、捕球時にもたるみが残る条件は \\(L\\gt s_c\\) です。球を放した直後の離間速度は \\(a+b\\) で一定。張力開始までの時間は</p>\\[\\boxed{t_s=\\frac{L-s_c}{a+b}}.\\]"
+    },
+    {
+      "id": 3,
+      "html": "<p>球を放した後は、AとBだけの水平方向の外力が0です。重心速度と間隔の増加速度は</p>\\[\\boxed{V=\\frac{-a+2b}{3}},\\qquad \\boxed{r=a+b}.\\]<p>ひもが張ったときの伸びを \\(y=s-L\\) とします。張力の大きさは \\(F=ky\\) であり、Aには右向き、Bには左向きに作用します。</p><figure><svg viewBox=\"0 0 420 175\" role=\"img\" aria-label=\"ひもが張ったとき、左の台車Aには右向き張力、右の台車Bには左向き張力が働く。両台車には鉛直上向き垂直抗力と鉛直下向き重力が働く\"><g fill=\"#e2e9ef\" stroke=\"#526575\"><rect x=\"65\" y=\"70\" width=\"60\" height=\"32\"/><rect x=\"295\" y=\"70\" width=\"60\" height=\"32\"/></g><g stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M125 86H174l-8-4m8 4-8 4M295 86H246l8-4m-8 4 8 4M95 70V25l-4 8m4-8 4 8M325 70V25l-4 8m4-8 4 8\"/><path d=\"M95 102V147l-4-8m4 8 4-8M325 102V147l-4-8m4 8 4-8\"/></g><text x=\"95\" y=\"91\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:normal;font-size:15px;stroke-width:1px\">A</text><text x=\"325\" y=\"91\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:normal;font-size:15px;stroke-width:1px\">B</text><text x=\"158\" y=\"75\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1px\">F</text><text x=\"262\" y=\"75\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1px\">F</text><text x=\"115\" y=\"24\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1px\">N<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">A</tspan></text><text x=\"345\" y=\"24\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1px\">N<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">B</tspan></text><text x=\"115\" y=\"160\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1px\">Mg</text><text x=\"345\" y=\"160\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1px\">2Mg</text></svg><figcaption>図2　ひもが張っている間の自由物体図。鉛直方向はつり合う。</figcaption></figure>\\[M a_A=ky,\\qquad 2M a_B=-ky.\\]<p>間隔の加速度はBの加速度からAの加速度を引いた量です。自然長は一定なので伸びの加速度も同じです。</p>\\[a_y=a_B-a_A=-\\frac{3k}{2M}y.\\]<p>これは単振動の条件 \\(a_y=-\\omega^2y\\) そのものです。したがって</p>\\[\\omega=\\sqrt{\\frac{3k}{2M}}.\\]<p>張り始めの伸びは0、離間速度は \\(r\\) なので、単振動の最大速さと振幅の関係より \\(r=\\omega(D-L)\\)。</p>\\[\\boxed{k=\\frac{2M}{3}\\left(\\frac{a+b}{D-L}\\right)^2}.\\]<p>この関係は張り始めの重心に対する運動エネルギー \\(\\frac12(2M/3)r^2\\) が最大伸びで \\(\\frac12k(D-L)^2\\) に変わることからも得られます。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>捕球後は、間隔が \\(s_c\\) から \\(L\\) になる等速区間、伸びが0から最大になって再び0になる半周期、間隔が \\(L\\) から0になる等速区間の三段階です。伸びが0に戻る瞬間の間隔の変化速度は \\(-r\\)。ひもは圧縮力を及ぼさないので、その後も \\(-r\\) で間隔が減ります。</p>\\[\\boxed{\\Delta t=\\frac{L-s_c}{r}+\\frac{\\pi}{\\omega}+\\frac Lr}.\\]<p>捕球時の重心位置は \\(X_c=(-a\\tau+2d)/3\\)。衝突時は二台車の位置が一致するため、その座標は重心位置と同じです。</p>\\[\\boxed{x_*=\\frac{2d-a\\tau}{3}+V\\Delta t}.\\]<p>問1より \\(a\\gt2b\\) なので \\(V\\lt0\\)。したがって衝突位置は捕球時の重心より左です。投球前には全体の水平運動量は0でしたが、捕球後に捨てた球が右向き運動量 \\(mb\\) を持ち去ります。残った二台車の運動量は \\(-mb=3MV\\) となり、重心は左へ移動し続けます。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問1・2から</p>\\[m=60.0(0.420/0.200-2)=\\boxed{6.00\\,\\mathrm{kg}},\\]\\[u=\\frac{60.0\\times0.420}{6.00}=\\boxed{4.20\\,\\mathrm{m/s}},\\]\\[\\tau=\\frac{2.10}{4.20}=0.500\\,\\mathrm s,\\qquad w=\\boxed{2.50\\,\\mathrm{m/s}},\\]\\[s_c=2.10+0.420(0.500)=\\boxed{2.31\\,\\mathrm m}.\\]<p>自然長 \\(2.62\\,\\mathrm m\\) より短いため、捕球時にもひもはたるんでいます。離間速度は \\(r=0.620\\,\\mathrm{m/s}\\)、振幅は \\(D-L=0.620\\,\\mathrm m\\) です。</p>\\[\\omega=\\frac{r}{D-L}=1.00\\,\\mathrm{rad/s},\\qquad k=\\boxed{40.0\\,\\mathrm{N/m}}.\\]<p>捕球から張り始めまで0.500 s、張っている時間は \\(\\pi/\\omega=\\boxed{3.14\\,\\mathrm s}\\)、自然長に戻ってから衝突までは \\(2.62/0.620=4.2258\\ldots\\,\\mathrm s\\) です。</p>\\[\\Delta t=0.500+\\pi+4.2258\\ldots=\\boxed{7.87\\,\\mathrm s}.\\]<p>捕球時の重心は \\(X_c=(4.20-0.210)/3=1.33\\,\\mathrm m\\)、重心速度は \\(V=(-0.420+0.400)/3=-0.006666\\ldots\\,\\mathrm{m/s}\\) です。丸めずに代入すると</p>\\[x_*=1.33-0.006666\\ldots\\times7.867399\\ldots=\\boxed{1.28\\,\\mathrm m}.\\]<p>最大間隔は自然長より大きく、予測された衝突地点は捕球時の重心より約5.24 cm左です。</p>"
+    }
+  ],
+  "numericalResult": "m=6.00 kg、u=4.20 m/s、w=2.50 m/s、s_c=2.31 m、k=40.0 N/m、捕球後7.87 s、衝突位置1.28 m、張力区間3.14 s。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "shm-113",
+    "afterQuestion": 5,
+    "params": {
+      "M": 60,
+      "m": 6,
+      "u": 4.2,
+      "w": 2.5,
+      "g": 10,
+      "L": 2.62,
+      "k": 40,
+      "duration": 9
+    },
+    "caption": "図3　投球から台車衝突まで。台車・人物・ひもの形状は模式表示。球は捕球後に放され、以後の球の運動は表示しない。",
+    "learningGoal": "ひもの張力が働かない区間と働く区間、重心の移動、球の運動を時刻に合わせて確認する。"
+  },
+  "lecture": {
+    "title": "大学入門：片側だけに働く弾性力と換算質量",
+    "html": "<p>二台車の位置を重心 \\(X=(x_A+2x_B)/3\\) と間隔 \\(s=x_B-x_A\\) で表すと、\\(x_A=X-2s/3\\)、\\(x_B=X+s/3\\) です。速度も同じ係数で分解できるので、平方を展開して運動エネルギーを</p>\\[K=\\frac12(3M)V^2+\\frac12\\frac{2M}{3}\\dot s^2\\]<p>と分離できます。相対運動を換算質量 \\(\\mu=2M/3\\) の一物体の運動とみなせます。ひもの弾性エネルギーは</p>\\[U(s)=\\begin{cases}0 &amp; s\\le L\\\\ \\frac12k(s-L)^2 &amp; s\\gt L.\\end{cases}\\]<p>力が連続でも、復元力の傾きが切り替わるため、全区間が単振動になるわけではありません。接触やたるみなど片側だけに働く拘束では、状態の切替点を見つけることが重要です。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>移動する物体への物資の受け渡しでは、受け取った質量と運動量、離した物体が持ち去る運動量を区別する必要があります。また、たるみのある連結部は常に力を伝えるわけではありません。この遊びでは、二人がボールをやり取りしたのは一度だけです。おばさんは受け取ったボールを放し、最後に二人の台車が出会いました。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2003年 物理 第1問（提示画像、1–2頁）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31にユーザー提示画像の装置と操作を確認。リンクは現大学の入試問題・二次利用案内であり、2003年原本の掲載は未確認。原図・原文・数値・誘導は使用しない。質量比、逆推定、衝突地点を独立に構成。"
+    },
+    {
+      "title": "OpenStax College Physics §3.4 Projectile Motion",
+      "url": "https://openstax.org/books/college-physics/pages/3-4-projectile-motion",
+      "scope": "2026-12-31確認。水平・鉛直運動の標準法則のみ参照。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §9.3 Conservation of Linear Momentum",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/9-3-conservation-of-linear-momentum",
+      "scope": "2026-12-31確認。水平運動量保存。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 Chapter 15 Summary",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-summary",
+      "scope": "2026-12-31確認。単振動の周期・エネルギー。"
+    }
+  ],
+  "rightsReview": "origin: inspired。現大学公式に二次利用申請窓口があることを確認したが2003年原本の利用許諾は未取得。一般的な力学機構を参考とし、原典の表現・図・設問配列は再利用しない。二台車の質量を異ならせ、測定から質量・ばね定数を逆推定し衝突位置を予測する独立問題。",
+  "verification": "高校範囲で全問試解。運動量、区分境界、エネルギー、符号、数値を別経路で検算。独立人間試解・実物印刷は未実施。"
+}
