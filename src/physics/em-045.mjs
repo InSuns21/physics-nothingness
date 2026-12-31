@@ -12,7 +12,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceA
 const f=x=>x.toFixed(3);
 export function loopOutput(s){return '面積 '+f(s.A)+' m² ／ 終端速度 '+f(s.terminal)+' m/s ／ 速さ '+f(s.v)+' m/s ／ 電流 '+f(s.I)+' A ／ 発熱率 '+f(s.P)+' W';}
 export function loopMotion(p,s){
- const q=loopState(p,p.L/4,s.t),H=loopState(p,p.aMin,p.tMax).h*1.08,scale=115/(p.L/2),Y=h=>27+110*h/H;
+ const q=loopState(p,p.L/4,s.t),H=loopState(p,p.aMin,p.tMax).h*1.08,scale=100/(p.L/2),Y=h=>27+82*h/H;
  const shape=(x,y,state,color)=>{const w=state.a*scale,d=state.b*scale*.42;return '<path d="M'+(x-w/2)+' '+y+'l'+w+' 0 '+(-d/2)+' '+d+' '+(-w)+' 0 Z" fill="none" stroke="'+color+'" stroke-width="3"/>';};
  return '<svg viewBox="0 0 420 176" role="img" aria-label="静止から落下する選択形状と正方形の比較"><rect x="26" y="22" width="368" height="126" rx="4" fill="#edf5fa"/><path d="M210 23V148" stroke="#8c9ca5" stroke-dasharray="4 4"/><path d="M26 27H394" stroke="#83939e" stroke-dasharray="3 3"/>'+shape(123,Y(s.h),s,'#195f99')+shape(308,Y(q.h),q,'#a54f22')+'<g font-size="13" fill="#263746" text-anchor="middle"><text x="123" y="16">選んだ長方形</text><text x="308" y="16">正方形</text><text x="123" y="166">'+f(s.h)+' m 落下</text><text x="308" y="166">'+f(q.h)+' m 落下</text></g></svg>';
 }
