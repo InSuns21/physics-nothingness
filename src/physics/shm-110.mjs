@@ -16,13 +16,13 @@ export function output(s){return '衝突 '+s.n+' 回 ／ 時刻 '+s.t.toFixed(2)
 export function motion(p,s){
   const scale=45/((p.u+p.w)/s.omega+Math.abs(s.V)/s.omega),pivot=210,top=18,R=110;
   const A=pivot+scale*s.xA-7,B=pivot+scale*s.xB+7,y=x=>top+Math.sqrt(R*R-(x-pivot)**2);
-  return '<svg viewBox="0 0 420 168" role="img" aria-label="共通支点に下げた二振り子。水平変位を誇張して衝突の様子を表示"><path d="M165 18H255M210 18V145" stroke="#aab4be" stroke-dasharray="4 4" fill="none"/><path d="M210 18L'+A+' '+y(A)+'M210 18L'+B+' '+y(B)+'" stroke="#526575" stroke-width="2" fill="none"/><circle cx="210" cy="18" r="4" fill="#526575"/><circle cx="'+A+'" cy="'+y(A)+'" r="7" fill="#195f99"/><circle cx="'+B+'" cy="'+y(B)+'" r="7" fill="#a4521c"/>'+text(A-12,y(A)+21,'A',true)+text(B+3,y(B)+21,'B',true)+text(15,30,'水平変位を拡大')+text(15,48,'青：A　茶：B')+text(15,160,'点球近似（球の大きさは模式表示）')+'</svg>';
+  return '<svg viewBox="0 0 420 168" role="img" aria-label="共通支点に下げた二振り子。水平変位を誇張して衝突の様子を表示"><path d="M165 18H255M210 18V145" stroke="#aab4be" stroke-dasharray="4 4" fill="none"/><path d="M210 18L'+A+' '+y(A)+'M210 18L'+B+' '+y(B)+'" stroke="#526575" stroke-width="2" fill="none"/><circle cx="210" cy="18" r="4" fill="#526575"/><circle cx="'+A+'" cy="'+y(A)+'" r="7" fill="#195f99"/><circle cx="'+B+'" cy="'+y(B)+'" r="7" fill="#a4521c"/>'+text(A-12,y(A)+21,'<tspan class="svg-math-upright">A</tspan>')+text(B+3,y(B)+21,'<tspan class="svg-math-upright">B</tspan>')+text(15,30,'水平変位を拡大')+text(15,48,'青：A　茶：B')+text(15,160,'点球近似（球の大きさは模式表示）')+'</svg>';
 }
 export function graph(p,s){
   const max=(p.u+p.w)/s.omega,px=f=>55+340*f,py=d=>173-135*d/max;
   const path=Array.from({length:241},(_,i)=>{const f=i/240;return (i?'L':'M')+px(f).toFixed(2)+' '+py(state(p,f,s.e).d).toFixed(2)}).join(' ');
   const guides=Array.from({length:p.collisions},(_,i)=>{const x=px(i/(p.collisions-1));return '<path d="M'+x+' 173V28" stroke="#c4cdd6" stroke-dasharray="3 4"/>'+text(x-4,193,String(i+1));}).join('');
-  return '<svg viewBox="0 0 430 230" role="img" aria-label="衝突ごとに最大間隔が等比減少する間隔対時刻グラフ"><path d="M55 20V173H398l-7 -4m7 4 -7 4M55 20l-4 7m4 -7 4 7" fill="none" stroke="#526575"/>'+guides+'<path d="'+path+'" stroke="#195f99" stroke-width="2.5" fill="none"/><circle cx="'+px(s.t/((p.collisions-1)*s.half))+'" cy="'+py(s.d)+'" r="4" fill="#a4521c"/>'+text(6,19,'d (cm)',true)+text(19,43,(max*100).toFixed(1))+text(37,177,'0')+text(60,216,'横軸：時刻（数字は衝突回数）')+text(332,216,((p.collisions-1)*s.half).toFixed(2)+' s')+'</svg>';
+  return '<svg viewBox="0 0 430 230" role="img" aria-label="衝突ごとに最大間隔が等比減少する間隔対時刻グラフ"><path d="M55 20V173H398l-7 -4m7 4 -7 4M55 20l-4 7m4 -7 4 7" fill="none" stroke="#526575"/>'+guides+'<path d="'+path+'" stroke="#195f99" stroke-width="2.5" fill="none"/><circle cx="'+px(s.t/((p.collisions-1)*s.half))+'" cy="'+py(s.d)+'" r="4" fill="#a4521c"/>'+text(6,19,'<tspan class="svg-math-label">d</tspan><tspan class="svg-math-upright"> (cm)</tspan>')+text(19,43,(max*100).toFixed(1))+text(37,177,'0')+text(60,216,'横軸：時刻（数字は衝突回数）')+text(332,216,((p.collisions-1)*s.half).toFixed(2)+' s')+'</svg>';
 }
 export function animation(a){
   const p=params(a.params),s=state(p,0);
