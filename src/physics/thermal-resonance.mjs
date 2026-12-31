@@ -18,7 +18,7 @@ export function resonanceGraphic(p,s){
   return '<path d="M42 '+(y-19)+'H'+fmt(end)+'V'+(y+19)+'H42" fill="#edf5f8" stroke="#344658"/><path d="M'+fmt(open)+' '+(y-24)+'V'+(y+24)+'" stroke="#697986" stroke-dasharray="3 2"/><path d="'+curve(1)+' '+curve(-1)+'" fill="none" stroke="#236b99" stroke-width="1.8"/><path data-resonance-piston="'+n+'" d="M'+fmt(end)+' '+(y-19)+'V'+(y+19)+'" stroke="#344658" stroke-width="4"/><text x="42" y="'+(y-29)+'">第'+n+'共鳴</text>';
  };
  const x1=X(s.L1),x2=X(s.L2);
- return '<svg viewBox="0 0 340 226" role="img" aria-label="固定振動数の第1第2共鳴位置と共鳴間隔を比較"><g font-size="13" fill="#263746">'+row(s.L1,1,58)+row(s.L2,2,139)+'<path data-resonance-gap d="M'+fmt(x1)+' 177V187H'+fmt(x2)+'V177" stroke="#a64b21" stroke-width="2" fill="none"/><text x="'+fmt((x1+x2)/2)+'" y="203" text-anchor="middle">間隔 d</text><text x="42" y="221">左：開口端　右：閉端　破線：有効端</text></g></svg>';
+ return '<svg viewBox="0 0 340 226" role="img" aria-label="固定振動数の第1第2共鳴位置と共鳴間隔を比較"><g font-size="13" fill="#263746">'+row(s.L1,1,58)+row(s.L2,2,139)+'<path data-resonance-gap d="M'+fmt(x1)+' 177V187H'+fmt(x2)+'V177" stroke="#a64b21" stroke-width="2" fill="none"/><text x="'+fmt((x1+x2)/2)+'" y="203" text-anchor="middle">間隔 <tspan class="svg-math-label">d</tspan></text><text x="42" y="221">左：開口端　右：閉端　破線：有効端</text></g></svg>';
 }
 export function resonanceAnimation(a){
  const p=resonanceParams(a.params),s=resonanceState(p,p.t0,p.e0);
