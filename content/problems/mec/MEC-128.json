@@ -1,0 +1,135 @@
+{
+  "id": "MEC-128",
+  "title": "三つの天体を並べて回すおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "万有引力",
+    "円運動",
+    "運動方程式",
+    "重心",
+    "保存則"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-COM-01",
+    "MEC-CIRCULAR-01",
+    "MEC-GRAVITY-01"
+  ],
+  "prerequisites": [
+    "万有引力",
+    "等速円運動の加速度",
+    "重心",
+    "ベクトルの一次独立性"
+  ],
+  "assumptions": [
+    "三天体は質点とみなし、他の天体や外力の影響はない。",
+    "三天体は同じ平面内にあり、互いに衝突せず、一直線上にはない。",
+    "回転中心Oは慣性系で静止し、三天体の角速度は同じ正の一定値で、互いの位置関係は回転以外に変化しない。"
+  ],
+  "problem": "<p>あるおじさんは、質量 \\(M\\) の天体Aと、いずれも質量 \\(m\\) の天体B、Cを用意し、互いの万有引力だけで同じ角速度 \\(\\omega\\) で回転するようにした。三天体が作る三角形は回転中に形も大きさも変わらない。万有引力定数を \\(G\\)、全質量を \\(S=M+2m\\) とする。</p><p>Oを原点とする静止した座標系で、各天体の位置ベクトルを \\(\\boldsymbol r_A,\\boldsymbol r_B,\\boldsymbol r_C\\)、距離AB、AC、BCをそれぞれ \\(d_{AB},d_{AC},d_{BC}\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 245\" role=\"img\" aria-label=\"三天体A、B、Cと回転中心O。配置は模式的であり辺の長さは未確定。\"><path d=\"M200 35L310 200L90 200Z\" fill=\"none\" stroke=\"#718096\" stroke-dasharray=\"5 4\" stroke-width=\"1.5\"/><path d=\"M200 130L200 35\" fill=\"none\" stroke=\"#8494a3\" stroke-dasharray=\"3 4\"/><path d=\"M200 130L310 200\" fill=\"none\" stroke=\"#8494a3\" stroke-dasharray=\"3 4\"/><path d=\"M200 130L90 200\" fill=\"none\" stroke=\"#8494a3\" stroke-dasharray=\"3 4\"/><circle cx=\"200\" cy=\"35\" r=\"7\" fill=\"#a4521c\"/><circle cx=\"310\" cy=\"200\" r=\"6\" fill=\"#216b99\"/><circle cx=\"90\" cy=\"200\" r=\"6\" fill=\"#216b99\"/><circle cx=\"200\" cy=\"130\" r=\"3\" fill=\"#263746\"/><g fill=\"#263746\" font-size=\"15\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.5\"><text x=\"210\" y=\"25\" text-anchor=\"start\">A, <tspan style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">M</tspan></text><text x=\"326\" y=\"205\" text-anchor=\"start\">B, <tspan style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">m</tspan></text><text x=\"74\" y=\"205\" text-anchor=\"end\">C, <tspan style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">m</tspan></text><text x=\"210\" y=\"125\" text-anchor=\"start\">O</text></g></svg>",
+    "caption": "図1　三天体と回転中心O。破線は位置関係を示す模式線であり、辺の等しさや角度は仮定しない。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>三天体の加速度ベクトルをそれぞれ位置ベクトルと角速度で表せ。三天体に働く力をすべて足し合わせた結果に着目し、Oが三天体の重心であることを示せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>AからB、Cへの変位ベクトルを \\(\\boldsymbol u=\\boldsymbol r_B-\\boldsymbol r_A,\\ \\boldsymbol v=\\boldsymbol r_C-\\boldsymbol r_A\\) とする。</p><p>(a) Aの加速度を万有引力から \\(\\boldsymbol u,\\boldsymbol v\\) で表せ。また問1の重心の関係から、同じ加速度を \\(\\omega,S,m,\\boldsymbol u,\\boldsymbol v\\) で表せ。</p><p>(b) この二つの表示を比較し、\\(d_{AB},d_{AC}\\) が満たす条件を求めよ。Bについても同様に考え、三角形の形を決定せよ。なお、一直線上にない二つのベクトルの一次結合が零になるとき、それぞれの係数は零である。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問2で求めた三角形の一辺を \\(d\\) とする。重心を原点とし、各天体に働く万有引力の合力が円運動に必要な向心力と一致することを確認せよ。回転周期 \\(T\\) を \\(G,S,d\\) で表せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>BCの中点をDとし、ADの長さを \\(h\\)、AOの長さを \\(b\\) とする。OからB、Cまでの距離が等しい理由を説明せよ。\\(h,b\\) を \\(M,m,d\\) で表し、Bの軌道半径とA、Bの速さの比 \\(v_A/v_B\\) を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>おじさんは三天体の間隔 \\(d=1.00\\times10^{11}\\,\\mathrm m\\)、周期 \\(T=6.28\\times10^6\\,\\mathrm s\\)、比 \\(b/h=1/31\\) を得た。全質量 \\(S\\) と各天体の質量 \\(M,m\\) を有効数字3桁で求めよ。\\(G=6.67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\)、\\(\\pi=3.14\\) としてよい。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>円運動の加速度は回転中心へ向かい、大きさは軌道半径と角速度の2乗の積です。位置ベクトルはOから外向きなので、各天体について</p>\\[\\boldsymbol a_A=-\\omega^2\\boldsymbol r_A,\\quad \\boldsymbol a_B=-\\omega^2\\boldsymbol r_B,\\quad \\boldsymbol a_C=-\\omega^2\\boldsymbol r_C.\\]<figure><svg viewBox=\"0 0 420 155\" role=\"img\" aria-label=\"A、B、Cそれぞれの自由物体図。各天体には他の二天体に向かう万有引力が働く。\"><g transform=\"translate(0 0)\"><path d=\"M65 30L105 100L25 100Z\" fill=\"none\" stroke=\"#a0aab3\" stroke-dasharray=\"4 4\"/><circle cx=\"65\" cy=\"30\" r=\"4\" fill=\"#263746\"/><circle cx=\"105\" cy=\"100\" r=\"2.5\" fill=\"#a0aab3\"/><circle cx=\"25\" cy=\"100\" r=\"2.5\" fill=\"#a0aab3\"/><path d=\"M65 30L82.36486284248919 60.388509974356076l-0.49613893835683376 -8.93050089042301M82.36486284248919 60.388509974356076l-7.442084075352508 -4.9613893835683385\" fill=\"none\" stroke=\"#a34436\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M65 30L47.63513715751081 60.388509974356076l7.442084075352508 -4.9613893835683385M47.63513715751081 60.388509974356076l0.49613893835683376 -8.93050089042301\" fill=\"none\" stroke=\"#a34436\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><g fill=\"#263746\" font-size=\"15\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.5\"><text x=\"65\" y=\"20\" text-anchor=\"middle\">A</text><text x=\"108\" y=\"114\" text-anchor=\"start\">B</text><text x=\"21\" y=\"114\" text-anchor=\"end\">C</text><text x=\"65\" y=\"143\" text-anchor=\"middle\">A に働く力</text></g></g><g transform=\"translate(140 0)\"><path d=\"M65 30L105 100L25 100Z\" fill=\"none\" stroke=\"#a0aab3\" stroke-dasharray=\"4 4\"/><circle cx=\"65\" cy=\"30\" r=\"2.5\" fill=\"#a0aab3\"/><circle cx=\"105\" cy=\"100\" r=\"4\" fill=\"#263746\"/><circle cx=\"25\" cy=\"100\" r=\"2.5\" fill=\"#a0aab3\"/><path d=\"M105 100L87.63513715751081 69.61149002564392l0.49613893835683376 8.93050089042301M87.63513715751081 69.61149002564392l7.442084075352508 4.9613893835683385\" fill=\"none\" stroke=\"#a34436\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M105 100L70 100l8 4M70 100l8 -4\" fill=\"none\" stroke=\"#a34436\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><g fill=\"#263746\" font-size=\"15\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.5\"><text x=\"65\" y=\"20\" text-anchor=\"middle\">A</text><text x=\"108\" y=\"114\" text-anchor=\"start\">B</text><text x=\"21\" y=\"114\" text-anchor=\"end\">C</text><text x=\"65\" y=\"143\" text-anchor=\"middle\">B に働く力</text></g></g><g transform=\"translate(280 0)\"><path d=\"M65 30L105 100L25 100Z\" fill=\"none\" stroke=\"#a0aab3\" stroke-dasharray=\"4 4\"/><circle cx=\"65\" cy=\"30\" r=\"2.5\" fill=\"#a0aab3\"/><circle cx=\"105\" cy=\"100\" r=\"2.5\" fill=\"#a0aab3\"/><circle cx=\"25\" cy=\"100\" r=\"4\" fill=\"#263746\"/><path d=\"M25 100L42.36486284248919 69.61149002564392l-7.442084075352508 4.9613893835683385M42.36486284248919 69.61149002564392l-0.49613893835683376 8.93050089042301\" fill=\"none\" stroke=\"#a34436\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><path d=\"M25 100L60 100l-8 -4M60 100l-8 4\" fill=\"none\" stroke=\"#a34436\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><g fill=\"#263746\" font-size=\"15\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.5\"><text x=\"65\" y=\"20\" text-anchor=\"middle\">A</text><text x=\"108\" y=\"114\" text-anchor=\"start\">B</text><text x=\"21\" y=\"114\" text-anchor=\"end\">C</text><text x=\"65\" y=\"143\" text-anchor=\"middle\">C に働く力</text></g></g></svg><figcaption>図2　各天体に働く二つの万有引力。矢印の長さは大きさを表さない。向心力はこれらの合力であり、別の力ではない。</figcaption></figure><p>万有引力は対ごとに作用・反作用となり、三天体の力を合計すると零です。運動方程式を足すと</p>\\[-\\omega^2(M\\boldsymbol r_A+m\\boldsymbol r_B+m\\boldsymbol r_C)=\\boldsymbol 0.\\]<p>\\(\\omega\\ne0\\) より、質量で重み付けした位置の和が零です。</p>\\[\\frac{M\\boldsymbol r_A+m\\boldsymbol r_B+m\\boldsymbol r_C}{S}=\\boldsymbol 0.\\]<p>左辺は重心の位置ベクトルなので、重心はOにあります。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p><strong>(a) Aの加速度の二通りの表示</strong></p><p>AがBから受ける力の大きさは \\(GMm/d_{AB}^2\\)、向きは \\(\\boldsymbol u/d_{AB}\\) です。Cからの力も同様です。Aの質量で割ると</p>\\[\\boldsymbol a_A=\\frac{Gm}{d_{AB}^3}\\boldsymbol u+\\frac{Gm}{d_{AC}^3}\\boldsymbol v.\\]<p>重心の関係に \\(\\boldsymbol r_B=\\boldsymbol r_A+\\boldsymbol u,\\ \\boldsymbol r_C=\\boldsymbol r_A+\\boldsymbol v\\) を代入すると</p>\\[S\\boldsymbol r_A+m\\boldsymbol u+m\\boldsymbol v=\\boldsymbol 0.\\]<p>したがって円運動からも加速度を表せます。</p>\\[\\boldsymbol a_A=-\\omega^2\\boldsymbol r_A=\\frac{\\omega^2 m}{S}(\\boldsymbol u+\\boldsymbol v).\\]<p><strong>(b) 辺の長さの決定</strong></p><p>二つの式の差を取ると</p>\\[m\\left(\\frac{G}{d_{AB}^3}-\\frac{\\omega^2}{S}\\right)\\boldsymbol u+m\\left(\\frac{G}{d_{AC}^3}-\\frac{\\omega^2}{S}\\right)\\boldsymbol v=\\boldsymbol 0.\\]<p>三天体が一直線上にないため、二つの係数がともに零でなければなりません。質量は正なので</p>\\[\\frac{G}{d_{AB}^3}=\\frac{G}{d_{AC}^3}=\\frac{\\omega^2}{S}.\\]<p>Bを基準として \\(\\boldsymbol r_A-\\boldsymbol r_B,\\boldsymbol r_C-\\boldsymbol r_B\\) を使って同じ計算を行うと、前者の係数には \\(M\\)、後者には \\(m\\) が掛かりますが、いずれも正です。よって</p>\\[\\frac{G}{d_{AB}^3}=\\frac{G}{d_{BC}^3}=\\frac{\\omega^2}{S}.\\]<p>距離は正なので \\(d_{AB}=d_{AC}=d_{BC}\\)。三天体は<strong>正三角形</strong>を作ります。ここで非共線という条件が必要です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>正三角形の一辺が \\(d\\) なら、たとえばBの加速度は</p>\\[\\boldsymbol a_B=\\frac{G}{d^3}\\{M(\\boldsymbol r_A-\\boldsymbol r_B)+m(\\boldsymbol r_C-\\boldsymbol r_B)\\}.\\]<p>重心の式から中括弧は \\(-S\\boldsymbol r_B\\) です。A、Cでも同じ整理ができ、いずれも \\(\\boldsymbol a_i=-(GS/d^3)\\boldsymbol r_i\\) となります。したがって各天体に位置ベクトルと直交する速度を与え、その大きさを \\(\\omega|\\boldsymbol r_i|\\) とすれば、形を保つ円運動の解が存在します。</p>\\[\\boxed{\\omega^2=\\frac{GS}{d^3}},\\qquad\\boxed{T=2\\pi\\sqrt{\\frac{d^3}{GS}}}.\\]<p>一辺 \\(d\\) が同じなら質量の内訳ではなく合計質量が周期を決めます。\\(GS/d^3\\) の次元は \\(\\mathrm{s^{-2}}\\) です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<figure><svg viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"正三角形ABCの高さh、底辺の中点D、回転中心O、距離b=AO、c=OD。\"><path d=\"M200 35L300 208.205L100 208.205Z\" fill=\"none\" stroke=\"#718096\" stroke-width=\"1.6\"/><path d=\"M200 35V208.205M200 95L300 208.205\" fill=\"none\" stroke=\"#8494a3\" stroke-dasharray=\"4 3\"/><path d=\"M200 198h10v10\" fill=\"none\" stroke=\"#526474\"/><circle cx=\"200\" cy=\"35\" r=\"6\" fill=\"#a4521c\"/><circle cx=\"300\" cy=\"208.205\" r=\"6\" fill=\"#216b99\"/><circle cx=\"100\" cy=\"208.205\" r=\"6\" fill=\"#216b99\"/><circle cx=\"200\" cy=\"95\" r=\"3\" fill=\"#263746\"/><circle cx=\"200\" cy=\"208.205\" r=\"3\" fill=\"#263746\"/><g stroke=\"#526474\" stroke-width=\"1.2\" fill=\"none\"><path d=\"M181 35H171V95H181M181 95H171V208.205H181M140 35H130V208.205H140\"/></g><g fill=\"#263746\" font-size=\"15\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.5\"><text x=\"211\" y=\"28\" text-anchor=\"start\">A</text><text x=\"310\" y=\"212\" text-anchor=\"start\">B</text><text x=\"90\" y=\"212\" text-anchor=\"end\">C</text><text x=\"210\" y=\"90\" text-anchor=\"start\">O</text><text x=\"210\" y=\"227\" text-anchor=\"start\">D</text><text x=\"162\" y=\"66\" text-anchor=\"end\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">b</text><text x=\"162\" y=\"158\" text-anchor=\"end\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">c</text><text x=\"121\" y=\"123\" text-anchor=\"end\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">h</text><text x=\"250\" y=\"230\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">d/2</text></g></svg><figcaption>図3　導出後の正三角形の幾何。Oの位置は質量比によって変化する。</figcaption></figure><p>B、Cの質量は等しいので、その二天体だけの重心はDです。全体の重心は質量 \\(M\\) のAと質量 \\(2m\\) を集めたDの間にあります。ADはBCの垂直二等分線なのでOB=OCです。</p>\\[h=\\frac{\\sqrt3}{2}d,\\qquad Mb=2m(h-b).\\]<p>したがって</p>\\[\\boxed{b=\\frac{2m}{S}h=\\frac{\\sqrt3 md}{S}},\\qquad OD=h-b=\\frac{M}{S}h.\\]<p>直角三角形ODBから、Bの軌道半径を \\(r_B\\) とすると</p>\\[\\boxed{r_B=\\sqrt{(d/2)^2+(Mh/S)^2}=\\frac d{2S}\\sqrt{S^2+3M^2}}.\\]<p>角速度は等しいので速さは半径に比例します。</p>\\[\\boxed{\\frac{v_A}{v_B}=\\frac{2\\sqrt3 m}{\\sqrt{S^2+3M^2}}}.\\]<p>\\(M=m\\) なら速さの比は1です。\\(M\\) が \\(m\\) より十分大きいとAは重心に近付き、B、Cはおよそ半径 \\(d\\) の軌道を回ります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問3、4の結果を観測量について解き直します。</p>\\[S=\\frac{4\\pi^2d^3}{GT^2},\\qquad m=\\frac{S}{2}\\frac bh,\\qquad M=S-2m.\\]<p>与えられた周期を用いると \\(T/(2\\pi)=1.00\\times10^6\\,\\mathrm s\\) です。</p>\\[S=\\frac{(1.00\\times10^{11})^3}{6.67\\times10^{-11}(1.00\\times10^6)^2}\\simeq\\boxed{1.50\\times10^{31}\\,\\mathrm{kg}}.\\]<p>また \\(2m/S=1/31\\) より \\(M=60m,\\ S=62m\\) です。丸め前の全質量から計算すると</p>\\[\\boxed{m=2.42\\times10^{29}\\,\\mathrm{kg}},\\qquad\\boxed{M=1.45\\times10^{31}\\,\\mathrm{kg}}.\\]<p>三天体の質量を直接量らなくても、距離・周期・重心位置の組合せから推定できました。</p>"
+    }
+  ],
+  "numericalResult": "全質量 1.50×10³¹ kg、A 1.45×10³¹ kg、B・C 各2.42×10²⁹ kg（質量比60:1:1）。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "three-star-triangle",
+    "afterQuestion": 4,
+    "params": {
+      "ratio": 4,
+      "duration": 8
+    },
+    "caption": "図4　質量比4:1:1の厳密な円運動例（問5とは異なる）。天体の大きさは模式的。摂動を加えない理想解を表示し、安定性は示さない。",
+    "learningGoal": "回転角を変えても辺長が等しく、重心が動かず、質量の違いによって軌道半径が異なることを確かめる。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>三天体のこの特殊な運動はラグランジュの正三角形解と呼ばれます。現実には太陽・木星・トロヤ群小惑星の配置や、太陽・地球系のL4・L5近傍の運動を理解する上で関係する原理です。小惑星などの質量が小さい場合と、三天体の質量をすべて考慮する本問とでは条件が異なります。</p><p>おじさんは恒星規模の天体工学を駆使し、三天体が作る三角形の三辺が等しいことを確かめたかったようです。観測を終えたあとも三天体は回り続けました。次に何をするかは決まっていません。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：ラグランジュ解の存在と摂動安定性",
+    "html": "<p>問3で得た解は、回転する座標系では静止する「相対平衡」です。正三角形が存在することと、少し乱れても形が大きく崩れないことは別です。平面内の小さな摂動を調べます。</p><p>辺長 \\(d\\)、質量比 \\(x=M/m\\) とし、AからB、Cへの相対位置を回転座標系で \\(\\boldsymbol u,\\boldsymbol v\\) とします。長さを \\(d\\)、時間を \\(1/\\omega\\) で無次元化し、以後の微分は無次元時間について取ります。平面で90度反時計回りに回す行列を \\(J=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\)、\\(f(\\boldsymbol w)=\\boldsymbol w/|\\boldsymbol w|^3\\) とします。BとAの加速度の差を取り、遠心項とコリオリ項を加えると</p>\\[\\boldsymbol u''=-2J\\boldsymbol u'+\\boldsymbol u+\\frac{-(x+1)f(\\boldsymbol u)+f(\\boldsymbol v-\\boldsymbol u)-f(\\boldsymbol v)}{x+2}.\\]<p>\\(\\boldsymbol v\\) の式は \\(\\boldsymbol u,\\boldsymbol v\\) を交換したものです。平衡では \\(\\boldsymbol u_0=(1,0),\\boldsymbol v_0=(1/2,\\sqrt3/2)\\) と座標を選べます。単位ベクトル \\(\\boldsymbol n\\) において、微小な変位 \\(\\boldsymbol e\\) で引力の方向と大きさが変わる一次の項は</p>\\[f(\\boldsymbol n+\\boldsymbol e)\\simeq \\boldsymbol n+K(\\boldsymbol n)\\boldsymbol e,\\quad K(\\boldsymbol n)=I-3\\boldsymbol n\\boldsymbol n^{\\mathsf T}.\\]<p>これは \\(|\\boldsymbol n+\\boldsymbol e|^{-3}\\simeq1-3\\boldsymbol n\\cdot\\boldsymbol e\\) を掛けて二次以上を捨てた結果です。\\(U=K(\\boldsymbol u_0), V=K(\\boldsymbol v_0), W=K(\\boldsymbol v_0-\\boldsymbol u_0)\\) とし、変位をまとめた4成分の列ベクトルを \\(\\boldsymbol q\\) とすると、線形化された方程式は</p>\\[\\boldsymbol q''+2J_4\\boldsymbol q'-(I_4+H)\\boldsymbol q=0,\\quad J_4=\\operatorname{diag}(J,J),\\]\\[H=\\frac1{x+2}\\begin{pmatrix}-(x+1)U-W&W-V\\\\W-U&-(x+1)V-W\\end{pmatrix}.\\]<p>各小行列は2行2列です。たとえば \\(U=\\operatorname{diag}(-2,1)\\)、\\(V\\) は対角成分 \\(1/4,-5/4\\)、非対角成分 \\(-3\\sqrt3/4\\)、\\(W\\) は同じ対角成分で非対角成分 \\(+3\\sqrt3/4\\) です。変位が \\(e^{z\\tau}\\) に比例するモードを代入し、4行4列の行列式を展開すると</p>\\[\\det(z^2I_4+2zJ_4-I_4-H)=z^2(z^2+1)\\left(z^4+z^2+\\frac{27(2x+1)}{4(x+2)^2}\\right).\\]<p>前二因子には回転位相等の自由度が含まれます。形を変えるモードの四次式に対して \\(y=z^2\\) とおくと、</p>\\[y^2+y+\\frac{27(2x+1)}{4(x+2)^2}=0.\\]<p>二根が異なる負の実数なら形のモードに指数増大がなく、二組の振動になります。判別式を正とする条件は</p>\\[\\boxed{\\frac{27(2x+1)}{(x+2)^2}<1}\\quad\\Longleftrightarrow\\quad\\boxed{x>25+18\\sqrt2\\simeq50.46}.\\]<p>これが質量 \\(M,m,m\\) に特化したラウスの安定条件の厳密不等号側です。等号は重根となる境界なのでここでは安定と断定しません。問5の \\(x=60\\) は条件を満たす一方、等質量 \\(x=1\\) やアニメーションの \\(x=4\\) では、厳密な正三角形解は存在しても微小な形の摂動が指数的に増えるモードがあります。ここでの判定は平面内の線形化の範囲であり、大きな摂動・恒星の有限サイズ・潮汐や長期の非線形安定性を保証しません。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2004年度物理 第1問（提示画像）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31 提示画像1頁で問題と図を確認。三天体の相互万有引力と共通角速度を着想として記録。リンクは現大学の入試問題・二次利用案内であり、2004年原本URLではない。"
+    },
+    {
+      "title": "The Geometry of Celestial Mechanics, Chapter 7: The three-body problem",
+      "url": "https://doi.org/10.1017/CBO9781316410486.008",
+      "scope": "2026-12-31 Cambridge University Pressの定理7.1と相対平衡の説明を確認。非共線三体の正三角形解とトロヤ群の科学的事実のみ参照。"
+    },
+    {
+      "title": "Richard Moeckel, Topics in Celestial Mechanics, §7.6, Proposition 7.18",
+      "url": "https://www-users.cse.umn.edu/~rmoeckel/notes/Math8520Notes.Latest.pdf",
+      "scope": "2026-12-31 本文p.103の形モードの特性多項式およびラウスの条件を確認。相対座標の導出は独自に計算。図・文章不使用。"
+    }
+  ],
+  "rightsReview": "原典画像を確認した着想元。科学大入試ページに二次利用申請案内あり、個別許諾未取得。三体のラグランジュ解は独立学術資料で確認できる一般科学的事実であるため、質量M,m,mの相互万有引力・非共線の共通回転を維持し、静止座標のベクトル係数比較・重心位置と周期から質量の逆推定・相対座標の線形化を独立設計。原文・原図・原典の成分分解の設問列・原本画像は掲載しない。",
+  "verification": "全問を高校ベクトル・円運動・作用反作用・重心・三平方で自己試解。非共線性、正質量、角速度、距離の条件を点検。等質量・大質量極限、次元、問5数値、発展の4×4行列式を独立に記号計算して照合。問題図と解答図を座標検算。独立した人間試解・権利審査と手元実ブラウザ目視は未実施。CI・表示確認は実装PRに記録。"
+}
