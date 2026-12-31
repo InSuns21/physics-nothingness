@@ -2036,10 +2036,10 @@
     "detail": "水平回転台の異なる半径で、半径方向・接線方向の加速度を合成し静止摩擦限界と逆問題を扱う。点状物体で転倒なし。独立作問。"
   },
   {
-    "id": "Q-MEC-282",
+    "id": "Q-MEC-583",
     "kind": "problem",
     "title": "斜面に多数の粒子を当てるおじさん",
-    "asset": "content/problems/mec/MEC-282.json, docs/audits/Q-MEC-282.md, 固有図・検査",
+    "asset": "content/problems/mec/MEC-583.json, docs/audits/Q-MEC-583.md, 固有図・アニメーション・検査",
     "dependencies": [
       "FORM-MEC"
     ],
