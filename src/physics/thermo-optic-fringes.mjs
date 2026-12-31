@@ -20,8 +20,8 @@ export function thermoOpticGraphic(p,s){
     return '<rect x="'+x+'" y="30" width="1.05" height="36" fill="rgb('+v+','+v+','+v+')"/>';
   }).join('');
   const limit=thermoOpticState(p,p.maxTemp).delta,scale=220/limit;
-  const bar=(y,label,val,color)=>'<text x="16" y="'+(y-5)+'">'+label+'</text><rect x="110" y="'+(y-17)+'" width="'+(scale*val).toFixed(4)+'" height="14" fill="'+color+'"/><text x="110" y="'+(y+12)+'">'+(val*1e6).toFixed(4)+' μm</text>';
-  return '<svg viewBox="0 0 360 252" role="img" aria-label="スクリーン上の明暗と光路差の二つの寄与"><g font-size="13" fill="#263746"><text x="16" y="17">スクリーンの縞（等振幅）</text>'+strip+'<rect x="36" y="30" width="288" height="36" fill="none" stroke="#344658"/><path d="M180 68V78" stroke="#a64b21" stroke-width="2"/><text x="180" y="92" text-anchor="middle">P</text><text x="16" y="112">光路差の変化（共通尺度）</text>'+bar(143,'屈折率',s.index,'#236b99')+bar(184,'熱膨張',s.expansion,'#a64b21')+'<text x="16" y="225">二次項</text><text x="110" y="225">'+(s.cross*1e9).toFixed(3)+' nm</text><text x="16" y="245">二次項は小さいため数値表示</text></g></svg>';
+  const bar=(y,label,val,color)=>'<text x="16" y="'+(y-5)+'">'+label+'</text><rect x="110" y="'+(y-17)+'" width="'+(scale*val).toFixed(4)+'" height="14" fill="'+color+'"/><text x="110" y="'+(y+12)+'" class="svg-math-upright">'+(val*1e6).toFixed(4)+' μm</text>';
+  return '<svg viewBox="0 0 360 252" role="img" aria-label="スクリーン上の明暗と光路差の二つの寄与"><g font-size="13" fill="#263746"><text x="16" y="17">スクリーンの縞（等振幅）</text>'+strip+'<rect x="36" y="30" width="288" height="36" fill="none" stroke="#344658"/><path d="M180 68V78" stroke="#a64b21" stroke-width="2"/><text x="180" y="92" text-anchor="middle" class="svg-math-label">P</text><text x="16" y="112">光路差の変化（共通尺度）</text>'+bar(143,'屈折率',s.index,'#236b99')+bar(184,'熱膨張',s.expansion,'#a64b21')+'<text x="16" y="225">二次項</text><text x="110" y="225" class="svg-math-upright">'+(s.cross*1e9).toFixed(3)+' nm</text><text x="16" y="245">二次項は小さいため数値表示</text></g></svg>';
 }
 export function thermoOpticAnimation(a){
   const p=thermoOpticParams(a.params),s=thermoOpticState(p,0);
