@@ -8,8 +8,7 @@
   "tags": [
     "交流回路",
     "コンデンサー",
-    "コイル",
-    "電力",
+    "電磁誘導",
     "グラフ",
     "数値計算"
   ],
@@ -126,7 +125,7 @@
   "sources": [
     {
       "title": "大阪大学 2021年度 前期物理 第II問（松濤舎掲載冊子）",
-      "url": "https://shotosha.com/medical-school/kako/osaka-u-kako",
+      "url": "https://shotosha.com/medical-school/wp-content/uploads/sites/4/2024/04/%E5%A4%A7%E9%98%AA%E5%A4%A7%E5%AD%A6%E5%8C%BB%E5%AD%A6%E9%83%A8_%E5%89%8D%E6%9C%9F_%E7%89%A9%E7%90%86%E9%81%8E%E5%8E%BB%E5%95%8F%EF%BC%882021%E5%B9%B4%E5%BA%A6%EF%BC%89.pdf",
       "scope": "2026-12-31印刷p.8–10、問1–7・図1–3確認。二線式送電・集中線間容量・抵抗負荷を継承。並列コイルによる相殺・周波数変更、図・問題文・数値・誘導は独立設計。"
     },
     {
