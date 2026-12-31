@@ -15,4 +15,10 @@ test('EM-052 static scale, calibration and shunt',()=>{
  assert.ok(springMeterState(p,0).x-springMeterState(p,30).x>springMeterState(p,30).x-springMeterState(p,60).x);
  assert.throws(()=>springMeterState(p,-1));assert.throws(()=>springMeterParams({...p,maxX:.01}));
  assert.match(springMeterDevice(p,springMeterState(p,50)),/data-spring-rod/);
+ for(const R of [0,30,50,120]){
+   const svg=springMeterDevice(p,springMeterState(p,R));
+   const m=svg.match(/M85 ([\d.]+)V([\d.]+)M275 ([\d.]+)V([\d.]+)" stroke-width="4" data-guide/);
+   assert.ok(m);close(Number(m[2])-Number(m[1]),150);close(Number(m[4])-Number(m[3]),150);
+   assert.ok(Number(m[1])<202&&Number(m[2])>235);
+ }
 });
