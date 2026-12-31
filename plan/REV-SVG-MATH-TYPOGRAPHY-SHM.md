@@ -2,7 +2,7 @@
 
 状態: 未着手
 
-親計画: REV-SVG-MATH-TYPOGRAPHY（完了条件・規約を継承）。基準commit: 3915a70fe2e2d0ef89e5bcf25b9776478b46021b。対象 12 件（正本配置で分類し、再分類済みATM-015は力学側）。成果物: docs/audits/REV-SVG-MATH-TYPOGRAPHY-SHM.md。
+親計画: REV-SVG-MATH-TYPOGRAPHY（完了条件・規約を継承）。基準commit: 3915a70fe2e2d0ef89e5bcf25b9776478b46021b。対象 13 件（正本配置で分類し、再分類済みATM-015は力学側）。成果物: docs/audits/REV-SVG-MATH-TYPOGRAPHY-SHM.md。
 
 - content/problems/shm/SHM-002.json
 - content/problems/shm/SHM-003.json
