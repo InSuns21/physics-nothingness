@@ -1,0 +1,170 @@
+{
+  "id": "MEC-170",
+  "title": "台の固定を外してから加速させるおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "保存則",
+    "運動量",
+    "重心",
+    "相対運動",
+    "円運動",
+    "単振動",
+    "近似",
+    "運動方程式",
+    "グラフ"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 45,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-RELATIVE-01",
+    "MEC-COM-01",
+    "MEC-MOMENTUM-01",
+    "MEC-POTENTIAL-01",
+    "MEC-PROJECTILE-01",
+    "MEC-NEWTON-01",
+    "MEC-INERTIAL-01",
+    "MEC-WORK-01",
+    "SHM-PERIOD-01",
+    "SHM-RESTORING-01"
+  ],
+  "prerequisites": [
+    "力学的エネルギー・水平運動量の保存",
+    "相対速度と重心",
+    "単振動と微小角近似",
+    "加速座標系の慣性力"
+  ],
+  "assumptions": [
+    "台は回転せず水平に並進し、床から離れない。小物体は質点とみなす。",
+    "すべての接触面は滑らかで空気抵抗は無視する。接続点で接線は連続する。",
+    "各実験は独立に初期状態を設定する。左斜面は指定の出発点を含む長さをもつ。"
+  ],
+  "problem": "<p>あるおじさんは、質量 \\(M\\) の台の上面を五つの区間に加工した。左から、下り斜面AB、凹円弧BC、水平面CD、凹円弧DE、上り斜面EFが並ぶ。二つの斜面は水平となす角の大きさが \\(\\theta\\)（\\(0\\lt\\theta\\lt\\pi/2\\)）、円弧の半径はともに \\(R\\)、水平面の長さは \\(\\ell\\)、右斜面の長さは \\(L\\) である。隣り合う区間は滑らかにつながっている。</p><p>質量 \\(m\\) の小物体を台に置き、固定、自由移動、強制加速の順に実験する。右向きを水平座標の正、上向きを鉛直座標の正とし、CDの高さを高さの基準にする。重力加速度の大きさは \\(g\\) とする。微小角はラジアンで表し、必要に応じて \\(\\sin\\phi\\simeq\\phi,\\ \\cos\\phi\\simeq1-\\phi^2/2\\) を用いてよい。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 212\" role=\"img\" aria-label=\"左右の直線斜面、半径Rの凹円弧二つと中央水平面を備えた台。左からA B C D E F。\"><path d=\"M22 49L110 115A100 100 0 0 0 170 135H240A100 100 0 0 0 300 115L380 55V178H22Z\" fill=\"#dce7ee\" stroke=\"#344454\" stroke-width=\"2\"/><path d=\"M12 178H408M24 178l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10m28 -10l-8 10\" stroke=\"#64748b\"/><path d=\"M170 35V135L170 35L110 115M240 35V135M240 35L300 115\" stroke=\"#64748b\" stroke-dasharray=\"4 3\" fill=\"none\"/><path d=\"M170 146H240M170 141V151M240 141V151M312 104L392 44M309 100l6 8M389 40l6 8\" stroke=\"#64748b\" fill=\"none\"/><circle cx=\"62\" cy=\"79\" r=\"4\" fill=\"#195f99\"/><g font-size=\"13\" fill=\"#263746\"><text x=\"13\" y=\"40\">A</text><text x=\"99\" y=\"132\">B</text><text x=\"160\" y=\"151\">C</text><text x=\"243\" y=\"151\">D</text><text x=\"298\" y=\"132\">E</text><text x=\"382\" y=\"57\">F</text><text x=\"135\" y=\"77\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">R</text><text x=\"267\" y=\"76\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">R</text><text x=\"201\" y=\"161\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">ℓ</text><text x=\"350\" y=\"63\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">L</text><text x=\"70\" y=\"70\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">m</text><text x=\"194\" y=\"174\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">M</text><text x=\"25\" y=\"204\">水平な床</text><text x=\"163\" y=\"27\">O</text><text x=\"233\" y=\"27\">O′</text></g><path d=\"M302 115H339M325 115A25 25 0 0 0 320 100\" fill=\"none\" stroke=\"#64748b\"/><text x=\"337\" y=\"108\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">θ</text></svg>",
+    "caption": "図1　五区間の台。O、O′は円弧の中心。右端Fから小物体は飛び出せる。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>台を固定し、左円弧で鉛直下向きの半径から左に角 \\(\\phi\\) だけ離れた点に小物体を静かに置いて放す。\\(0\\lt2\\phi\\ll1\\)、\\(2\\phi\\lt\\theta\\) とする。往復の周期 \\(P(\\phi)\\) を円弧部分と水平部分に分けて近似的に求めよ。横軸を \\(1/\\phi\\)、縦軸を周期としたグラフを描き、切片と傾きから \\(R,\\ell\\) をどのように求めるか説明せよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>次に固定を外し、静止している台の左斜面上の高さ \\(h\\) の位置から小物体を静かに放す。右端Fの高さを \\(H\\) として \\(H\\) を求めよ。\\(h\\gt H\\) のとき、小物体がFに達するまでに台が地上に対してどれだけ左へ移動するか求めよ。また、質量を変えてもFに到達して飛び出すための高さの境界が変わらない理由を述べよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問2の実験で、Fを離れる瞬間の小物体の台に対する速さを \\(u\\) とする。台の速度 \\(V\\)、小物体の地上から見た速度の水平・鉛直成分を \\(u\\) で表し、保存則から \\(u\\) を求めよ。Fを離れた後の最高点のFからの高さについて、台を固定した同じ高さからの実験との比を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>今度は外力を調整して台を右向きに一定の加速度 \\(a\\) で動かす。\\(0\\lt a\\lt g\\tan\\theta\\) とする。左円弧上で小物体が台に対して静止できる位置の角 \\(\\phi_0\\)（鉛直下向きの半径から左向きに測る）を求めよ。その近くで円弧から出ない微小振動の周期 \\(P_a\\) を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問4と同じ加速度を保ち、小物体が左斜面ABにある間に台が地上に対して右へ距離 \\(s\\) だけ進んだ。おじさんが台に加える水平外力の仕事 \\(W\\) を求めよ。小物体がCD上にある間に同じ距離だけ進む別の試行の仕事との差も求めよ。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>各実験について \\(g=10\\,\\mathrm{m/s^2}\\)、\\(R=0.40\\,\\mathrm m\\)、\\(\\ell=0.20\\,\\mathrm m\\)、\\(\\sin\\theta=3/5,\\ \\cos\\theta=4/5\\)、\\(L=0.50\\,\\mathrm m\\)、\\(M=3.0\\,\\mathrm{kg}\\)、\\(m=1.0\\,\\mathrm{kg}\\) とする。問1の \\(\\phi=0.10\\)、問2・3の \\(h=0.58\\,\\mathrm m\\)、問4・5の \\(a=5.0\\,\\mathrm{m/s^2}\\)、\\(s=0.80\\,\\mathrm m\\) としたとき、周期 \\(P(\\phi)\\)、自由台の左向き移動距離、射出後の上昇高さ、周期 \\(P_a\\)、仕事の差を有効数字2桁で求めよ。必要なら \\(\\pi=3.14,\\sqrt5=2.24\\) を用いてよい。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>円弧上では、左に測った角を \\(\\alpha\\) とすると接線方向の復元加速度は \\(-g\\sin\\alpha\\simeq-g\\alpha\\) です。弧長変位 \\(R\\alpha\\) に比例するので、円弧だけの微小振動の角振動数は \\(\\sqrt{g/R}\\)。一方の折返し点から円弧の最下点までの時間は周期の4分の1、\\(\\frac{\\pi}{2}\\sqrt{R/g}\\) です。</p><p>最下点ではエネルギー保存より \\(\\frac12mv_c^2=mgR(1-\\cos\\phi)\\)。したがって \\(v_c\\simeq\\phi\\sqrt{gR}\\)。水平面では等速です。1往復には円弧の4分の1周期が4回、水平区間の通過が2回あります。</p>\\[\\boxed{P(\\phi)\\simeq 2\\pi\\sqrt{\\frac Rg}+\\frac{2\\ell}{\\phi\\sqrt{gR}}}.\\]<p>グラフは正の傾きの直線（微小角近似が成立する範囲）です。切片を \\(B\\)、傾きを \\(K\\) とすると</p>\\[R=g(B/2\\pi)^2,\\qquad \\ell=\\frac{K\\sqrt{gR}}2.\\]<p>切片は近似直線を外挿した量で、実際に無限大の振幅で測る量ではありません。</p><figure><svg viewBox=\"0 0 300 145\" role=\"img\" aria-label=\"周期対振幅逆数の直線。正の切片と正の傾き。\"><path d=\"M36 12V118H279\" fill=\"none\" stroke=\"#344454\"/><path d=\"M36 92L115 65\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/><path d=\"M115 65L257 16\" stroke=\"#195f99\" stroke-width=\"2\"/><g font-size=\"13\"><text x=\"14\" y=\"18\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">P</text><text x=\"17\" y=\"94\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">B</text><text x=\"260\" y=\"137\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">1/φ</text><text x=\"23\" y=\"134\">0</text></g></svg><figcaption>破線は近似直線の外挿。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<p>接合点B、Eの高さは \\(R(1-\\cos\\theta)\\) です。従って</p>\\[H=R(1-\\cos\\theta)+L\\sin\\theta.\\]<p>初期位置からFまでの台に対する水平変位 \\(d\\) は左斜面の残り、二つの円弧、水平面、右斜面の水平射影を足して</p>\\[d=\\{h-R(1-\\cos\\theta)\\}\\cot\\theta+2R\\sin\\theta+\\ell+L\\cos\\theta.\\]<p>台の地上変位を \\(\\Delta X\\) とすれば、小物体の地上変位は \\(\\Delta X+d\\) です。水平外力がなく重心の水平位置は変わらないので</p>\\[M\\Delta X+m(\\Delta X+d)=0.\\]<p>よって左への移動距離は</p>\\[\\boxed{-\\Delta X=\\frac{m}{M+m}d}.\\]<p>高さが最大のFに達するために必要な位置エネルギーは \\(mgH\\) です。初期の全エネルギーは \\(mgh\\)。\\(h\\gt H\\) なら途中で運動エネルギーがゼロになる高さはなく、Fで正の相対速さを持ちます。\\(h\\lt H\\) では到達できません。\\(h=H\\) は速さゼロの境界です。質量比は運動エネルギーの分配を変えますが、この境界を変えません。凹円弧・斜面では接触が保たれることは発展で確認します。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>台に対してFで小物体は斜面方向に進むので、地上速度の成分は \\(v_x=V+u\\cos\\theta,\\ v_y=u\\sin\\theta\\) です。水平運動量保存から</p>\\[(M+m)V+mu\\cos\\theta=0.\\]\\[\\boxed{V=-\\frac{m}{M+m}u\\cos\\theta},\\qquad v_x=\\frac{M}{M+m}u\\cos\\theta.\\]<p>全運動エネルギーは \\(\\frac12MV^2+\\frac12m(v_x^2+v_y^2)\\)。これを整理すると</p>\\[mg(h-H)=\\frac12m u^2 K_0,\\quad K_0=\\sin^2\\theta+\\frac{M}{M+m}\\cos^2\\theta.\\]\\[\\boxed{u=\\sqrt{\\frac{2g(h-H)}{K_0}}}.\\]<p>放物運動の最高点では鉛直速度がゼロなので、上昇高さは \\(v_y^2/(2g)\\) です。</p>\\[\\Delta H_{\\rm free}=\\frac{(h-H)\\sin^2\\theta}{K_0}.\\]<p>固定台では同じ計算で \\(\\Delta H_{\\rm fixed}=(h-H)\\sin^2\\theta\\)。従って比は \\(\\boxed{1/K_0}\\)。有限の正の質量と指定の角度では \\(K_0\\lt1\\) なので、自由台の方が高く飛びます。全エネルギーが増えたのではなく、水平運動エネルギーへの配分が変わった結果です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<figure><svg viewBox=\"0 0 330 160\" role=\"img\" aria-label=\"左の凹円弧上の小物体。重力は下、慣性力は左、垂直抗力は円の中心へ。\"><path d=\"M62 37A100 100 0 0 0 162 137\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><path d=\"M162 37L102 117M162 37V137\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/><circle cx=\"102\" cy=\"117\" r=\"4\" fill=\"#263746\"/><path d=\"M102 117V151m-4 -7l4 7 4 -7M102 117H31m7 -4l-7 4 7 4M102 117L138 69m-8 4l8 -4 -2 9\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><g font-size=\"14\" fill=\"#263746\"><text x=\"110\" y=\"150\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">mg</text><text x=\"20\" y=\"108\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">ma</text><text x=\"142\" y=\"68\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">N</text><text x=\"140\" y=\"100\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">φ</text><text x=\"166\" y=\"34\">O</text></g></svg><figcaption>加速する台から見た力。慣性力を含め、抗力は円の中心向き。</figcaption></figure><p>台から見ると小物体には重力 \\(mg\\) と左向き慣性力 \\(ma\\) が働きます。左向きの角 \\(\\alpha\\) が増える方向を正とすると接線方向の合力は</p>\\[F_t=m(a\\cos\\alpha-g\\sin\\alpha).\\]<p>静止条件 \\(F_t=0\\) から \\(\\boxed{\\tan\\phi_0=a/g}\\) です。指定条件により \\(0\\lt\\phi_0\\lt\\theta\\) となります。</p><p> \\(G=\\sqrt{g^2+a^2}\\) とすると \\(F_t=-mG\\sin(\\alpha-\\phi_0)\\)。平衡点からの弧長変位を \\(q=R(\\alpha-\\phi_0)\\) とすれば、微小振動では \\(F_t\\simeq-mGq/R\\) です。単振動の標準式から</p>\\[\\boxed{P_a=2\\pi\\sqrt{\\frac{R}{\\sqrt{g^2+a^2}}}}.\\]<p>振幅は両端B、Cまでの角距離より十分小さい必要があります。\\(a=0\\) では平衡がCに移り、水平部に出ない有限振幅の振動という条件が失われます。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<figure><svg viewBox=\"0 0 330 155\" role=\"img\" aria-label=\"左斜面上の小物体。抗力は右上、重力は下、慣性力は左。台には反作用の左向き成分が働く。\"><path d=\"M35 30L195 150\" stroke=\"#64748b\" stroke-width=\"2\"/><circle cx=\"115\" cy=\"90\" r=\"4\" fill=\"#263746\"/><path d=\"M115 90L151 42m-8 4l8 -4 -2 9M115 90V139m-4 -7l4 7 4 -7M115 90H47m7 -4l-7 4 7 4\" fill=\"none\" stroke=\"#a64b21\" stroke-width=\"2\"/><g font-size=\"14\" fill=\"#263746\"><text x=\"157\" y=\"42\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">N</text><text x=\"123\" y=\"139\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">mg</text><text x=\"28\" y=\"82\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">ma</text><text x=\"207\" y=\"139\">台から見た力</text></g></svg><figcaption>左斜面に沿う運動では法線方向の相対加速度はゼロ。</figcaption></figure><p>台から見た小物体の左斜面の法線方向の加速度はゼロ。力を法線方向に射影すると</p>\\[N=m(g\\cos\\theta+a\\sin\\theta).\\]<p>台に対する反作用の水平成分は左向き \\(N\\sin\\theta\\)。右向き外力を \\(F\\) とすると台の運動方程式は \\(F-N\\sin\\theta=Ma\\) です。外力は一定なので</p>\\[\\boxed{W=\\{Ma+m(g\\cos\\theta+a\\sin\\theta)\\sin\\theta\\}s}.\\]<p>CD上では抗力は鉛直で、外力は \\(Ma\\) のみです。仕事の差は</p>\\[\\boxed{W-W_{\\rm CD}=ms(g\\cos\\theta+a\\sin\\theta)\\sin\\theta}.\\]<p>なおCDでは小物体は台に対して左向きの相対加速度を持ちますが、地上では水平外力を受けないため、台に水平反作用を与えません。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>\\(\\sqrt{gR}=2.0\\,\\mathrm{m/s}\\)、\\(\\sqrt{R/g}=0.20\\,\\mathrm s\\) より</p>\\[P\\simeq2\\pi(0.20)+\\frac{0.40}{0.10(2.0)}=3.256\\ldots\\simeq\\boxed{3.3\\,\\mathrm s}.\\]<p>\\(H=0.40(1-0.8)+0.50(0.6)=0.38\\,\\mathrm m\\)、\\(d=0.50(4/3)+0.48+0.20+0.40=1.7466\\ldots\\,\\mathrm m\\) です。</p>\\[-\\Delta X=d/4\\simeq\\boxed{0.44\\,\\mathrm m}.\\]<p>また \\(K_0=0.36+0.75(0.64)=0.84\\) なので</p>\\[\\Delta H_{\\rm free}=\\frac{0.20(0.36)}{0.84}\\simeq\\boxed{0.086\\,\\mathrm m}.\\]<p>\\(G=5\\sqrt5\\simeq11.2\\,\\mathrm{m/s^2}\\) で、\\(\\tan\\phi_0=0.5\\lt0.75=\\tan\\theta\\)。</p>\\[P_a=2\\pi\\sqrt{0.40/G}\\simeq\\boxed{1.2\\,\\mathrm s}.\\]\\[W-W_{\\rm CD}=1.0(0.80)(8.0+3.0)(0.60)\\simeq\\boxed{5.3\\,\\mathrm J}.\\]"
+    }
+  ],
+  "numericalResult": "\\(P\\simeq3.3\\,\\mathrm s\\)、台の左向き移動距離 \\(0.44\\,\\mathrm m\\)、上昇高さ \\(0.086\\,\\mathrm m\\)、\\(P_a\\simeq1.2\\,\\mathrm s\\)、仕事の差 \\(5.3\\,\\mathrm J\\)。",
+  "animation": {
+    "kind": "five-section-track",
+    "afterQuestion": 6,
+    "params": {
+      "R": 0.4,
+      "ell": 0.2,
+      "L": 0.5,
+      "theta": 0.6435011087932844,
+      "g": 10,
+      "M": 3,
+      "m": 1,
+      "h": 0.58,
+      "a": 5,
+      "phi": 0.1
+    },
+    "caption": "固定・自由移動・強制加速の各試行。時間と台の地上変位を確認する。",
+    "learningGoal": "同じ台の上でも拘束条件によって周期・射出・平衡位置が変化することを比較する。"
+  },
+  "lecture": {
+    "title": "発展：自由台の有効質量と接触条件",
+    "html": "<p>台に沿う弧長座標を \\(q\\)、接線の水平からの角を \\(\\beta\\)（右上がりを正）、台の水平位置を \\(X\\) とします。小物体の速度は \\((\\dot X+\\dot q\\cos\\beta,\\dot q\\sin\\beta)\\)。水平運動量ゼロの条件で \\(\\dot X=-m\\dot q\\cos\\beta/(M+m)\\) を代入すると</p>\\[K=\\frac12m_{\\rm eff}(\\beta)\\dot q^2,\\qquad m_{\\rm eff}(\\beta)=m\\left(1-\\frac{m}{M+m}\\cos^2\\beta\\right).\\]<p>自由台では弧長方向の有効質量は接線角に依存します。円弧底の近くでは \\(\\beta\\simeq0\\) なので有効質量は \\(mM/(M+m)\\)、ポテンシャルは \\(mgq^2/(2R)\\) です。円弧部分の微小振動角振動数は \\(\\sqrt{g(M+m)/(RM)}\\)。中央水平面でも同じ有効質量となり、相対速さは固定台の \\(\\sqrt{(M+m)/M}\\) 倍です。したがって微小振幅の自由台の往復周期は問1の周期の \\(\\sqrt{M/(M+m)}\\) 倍です。有限振幅では有効質量の角依存を無視できません。</p><p>接触条件も確認します。上向き法線の水平成分を \\(-\\sin\\beta\\) とし、曲率を \\(\\kappa\\)（円弧で \\(1/R\\)、直線で0）とします。台は抗力の反作用で \\(M\\ddot X=N\\sin\\beta\\)。小物体の法線方向の運動方程式は \\(N-mg\\cos\\beta=m(-\\ddot X\\sin\\beta+\\kappa\\dot q^2)\\)。従って</p>\\[N=\\frac{m(g\\cos\\beta+\\kappa\\dot q^2)}{1+(m/M)\\sin^2\\beta}.\\]<p>すべての区間で \\(\\cos\\beta\\gt0,\\kappa\\ge0\\) なので抗力は正です。端Fまでは接触が維持されます。接線が連続でも曲率は不連続なので接続点では抗力が跳ぶことがあります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>曲面と移動支持台を組み合わせたモデルは、搬送装置の荷物の運動や、加速する車両内での物体の平衡と接触力を考える際にも役立ちます。現実には摩擦や台の転倒も検討します。</p><p>おじさんは台を固定して往復時間を測り、固定を外して台の移動距離を測り、最後に台を加速させるための仕事まで調べました。必要な数値はすべてそろいましたが、そもそも何を運ぶ予定だったのかは明らかになりませんでした。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2020年度前期物理 第1問",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31 ユーザー提示画像1–3頁を確認。五区間の機能的構造・拘束切替を着想に使用。公式2020冊子と許諾は未確認。原図・原文・画像・設問列は使用しない。リンクは大学の二次利用案内。"
+    },
+    {
+      "title": "OpenStax University Physics Vol. 1, 9.3 Conservation of Linear Momentum",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/9-3-conservation-of-linear-momentum",
+      "scope": "2026-12-31 水平運動量保存の一般原理を確認。本文・図不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Vol. 1, 15.4 Pendulums",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums",
+      "scope": "2026-12-31 微小角振動の一般原理を確認。本文・図不使用。"
+    },
+    {
+      "title": "Martin, Neary, Rinaldo, Woodman, Introductory Physics 5.7 Non-inertial frames of reference and inertial forces",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/Book%3A_Introductory_Physics_-_Building_Models_to_Describe_Our_World_%28Martin_Neary_Rinaldo_and_Woodman%29/05%3A_Newtons_Laws/5.07%3A_Non-inertial_frames_of_reference_and_inertial_forces",
+      "scope": "2026-12-31 並進加速座標系の一般原理を確認。本文・図不使用。"
+    }
+  ],
+  "rightsReview": "大学の二次利用申請案内を確認。原題の転載・翻案許諾は取得していない。一般物理機構・法則に限定し、原図・本文・設問配列・解答を転載しない。逆推定・変位・射出高さ比・仕事差を独自の中心問いとする。別担当の独立レビュー未実施。",
+  "verification": "全6問を保存則、幾何、標準単振動、法線方向の力で検算。自由台の接触条件と質量極限を確認。独自SVG・固有モデル検査・ブラウザ検査を用意。手動目視・人間の試解は未実施。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      6
+    ],
+    "graph": [
+      1
+    ],
+    "qualitative": [
+      2
+    ]
+  }
+}
