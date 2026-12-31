@@ -1,0 +1,155 @@
+{
+  "id": "MIX-129",
+  "title": "崖から小球を飛ばしてピストンを揺らすおじさん",
+  "category": "MIX",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "摩擦",
+    "運動量",
+    "衝突",
+    "断熱",
+    "単振動",
+    "近似",
+    "保存則"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 40,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-FRICTION-01",
+    "MEC-HOOKE-01",
+    "MEC-ENERGY-01",
+    "MEC-PROJECTILE-01",
+    "MEC-MOMENTUM-01",
+    "MEC-RESTITUTION-01",
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-FIRST-01",
+    "SHM-PERIOD-01",
+    "SHM-ENERGY-01"
+  ],
+  "prerequisites": [
+    "静止摩擦と動摩擦",
+    "水平投射と弾性衝突",
+    "理想気体の状態方程式と熱力学第一法則",
+    "単振動"
+  ],
+  "assumptions": [
+    "小球・板・容器間の条件は本文の通り。衝突中の気体・重力による力積は無視する。",
+    "気体は単原子分子理想気体、断熱かつ圧力が一様とみなせる微小振動。",
+    "衝突後の小球は容器やピストンに再衝突しない。"
+  ],
+  "problem": "<p>おじさんは崖の上に水平なばねと押し板を置き、崖から離れた地面に円筒を埋めた。円筒には質量 \\(M\\) のピストンがあり、その下に単原子分子理想気体 \\(n\\) mol が密封されている。ピストンの上には大気圧 \\(p_0\\) がかかる。初めは静止しており、上面は地面と同じ高さ、気体柱の長さは \\(\\ell\\) である。円筒とピストンは断熱性で、ピストンは摩擦なく鉛直方向にのみ動く。ピストンの半径を \\(r\\)、崖の端から円筒の中心までの水平距離を \\(L\\)、崖の高さを \\(h\\) とする。</p><p>おじさんは質量 \\(m\\)（\\(0<m<M\\)）の大きさを無視できる小球を押し板に当て、ばねを圧縮して静止させた後に放す。ばねの自然長で板が崖の端に達する。ばね定数を \\(k\\)、小球と崖の水平面との静止摩擦係数を \\(\\mu_{\\mathrm s}\\)、動摩擦係数を \\(\\mu_{\\mathrm d}\\)（\\(0\\le\\mu_{\\mathrm d}\\le\\mu_{\\mathrm s}\\)）とする。ばねと板の質量、板と面の摩擦、空気抵抗は無視する。小球がピストンに当たるとき、上面からの力積は鉛直方向のみで、衝突は弾性衝突である。運動は円筒の中心軸を含む鉛直面内に限り、小球は円筒の壁には当たらず、ピストンとは一度だけ衝突する。重力加速度の大きさを \\(g\\)、気体定数を \\(R\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 490 270\" role=\"img\" aria-label=\"崖の上のばねと小球、崖から離れた地中の断熱ピストン\"><g stroke=\"#334155\" stroke-width=\"1.6\" fill=\"none\"><path d=\"M12 60H160V180H310M370 180H480\"/><path d=\"M310 180V250H370V180\" stroke-width=\"5\"/><path d=\"M28 60V33H42V60\" fill=\"#dbe3e9\"/><path d=\"M42 48h8l6 -9 10 18 10 -18 10 18 10 -18 10 18 10 -9h10\"/><path d=\"M126 35V60\" stroke-width=\"4\"/><circle cx=\"133\" cy=\"54\" r=\"6\" fill=\"#24678b\"/><rect x=\"313\" y=\"180\" width=\"54\" height=\"5\" fill=\"#94a3b8\"/><path d=\"M313 185H367V247H313Z\" fill=\"#dbeafe\" stroke=\"none\"/><path d=\"M160 180H300M340 170V255\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><path d=\"M175 60V180m-4 -5 4 5 4 -5m-8 -110 4 -5 4 5M160 211H300m-135 -4 -5 4 5 4M295 207l5 4 -5 4M300 211H340M340 208V214M340 169H367m-22 -4 -5 4 5 4m17 -8 5 4 -5 4M386 185V247m-4 -5 4 5 4 -5m-8 -52 4 -5 4 5\"/><path d=\"M160 55V65M160 205V217M340 205V217\" stroke=\"#94a3b8\"/></g><g font-size=\"13\" fill=\"#1e293b\"><text x=\"65\" y=\"27\">ばね <tspan class=\"svg-math-label\">k</tspan></text><text x=\"127\" y=\"24\">板</text><text x=\"140\" y=\"42\" class=\"svg-math-label\">m</text><text x=\"185\" y=\"124\" class=\"svg-math-label\">h</text><text x=\"248\" y=\"205\" class=\"svg-math-label\">L</text><text x=\"348\" y=\"164\" class=\"svg-math-label\">r</text><text x=\"392\" y=\"219\" class=\"svg-math-label\">ℓ</text><text x=\"340\" y=\"200\" text-anchor=\"middle\">気体</text><text x=\"340\" y=\"237\" text-anchor=\"middle\" class=\"svg-math-label\">n</text><text x=\"374\" y=\"146\">ピストン <tspan class=\"svg-math-label\">M</tspan></text><text x=\"193\" y=\"174\">地表</text><text x=\"260\" y=\"44\">大気 <tspan class=\"svg-math-label\">p<tspan baseline-shift=\"sub\" font-size=\"70%\" font-style=\"normal\">0</tspan></tspan></text></g></svg>",
+    "caption": "図1　崖上の射出装置と埋設された円筒。距離・大きさは模式的。ばねは圧縮状態を示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>最初のばねの圧縮量を \\(d\\) とする。小球が静止状態から動き出す条件を示し、崖の端まで達して正の速さ \\(u\\) で飛び出す条件と \\(u\\) を求めよ。次に、ピストンの上面の縁を含む範囲に最初に到達するための \\(d\\) の範囲を求めよ。以下では \\(L>r\\) とし、衝突の条件を満たす圧縮量が存在するとする。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>小球がピストンの中心に当たったとする。衝突の直前と直後の小球の鉛直速度、衝突直後のピストンの鉛直速度を求めよ。鉛直上向きを正とする。また、衝突直前の小球の鉛直方向の運動エネルギーのうち、ピストンの運動エネルギーに移った割合を求めよ。水平方向の速さは衝突の前後で変わらないものとする。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>ピストンの断面積を \\(S=\\pi r^2\\) とする。衝突前の気体の圧力 \\(P\\) を求めよ。衝突後、ピストンが初期位置から上向きに \\(y\\) だけ移動したとき、気体の圧力変化を \\(\\Delta p\\)、絶対温度の変化を \\(\\Delta T\\) とする。初期体積を \\(V_0=S\\ell\\)、初期絶対温度を \\(T_0\\) とし、\\(|y|/\\ell\\ll1\\) のもとで状態方程式と熱力学第一法則を用い、一次の近似でピストンに働く合力と単振動の周期 \\(\\mathcal T\\) を導け。気体の圧力・温度は各時刻で一様とみなす。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>おじさんはピストンが振動し始めた直後の振幅 \\(A\\) と周期 \\(\\mathcal T\\) だけを記録した。既知の \\(m,M,r,p_0,g\\) とこの二つの記録値を使い、崖の高さ \\(h\\) と初期の気体柱の長さ \\(\\ell\\) を逆算する式を求めよ。さらに \\(A\\) が同じとき、周期を実際より大きく読み取ると、推定した \\(h,\\ell\\) はそれぞれ過大・過小のどちらになるか、理由を述べよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>記録値は \\(A=0.800\\,\\mathrm{mm}\\)、\\(\\mathcal T=0.0628\\,\\mathrm{s}\\) であった。\\(m=0.0200\\,\\mathrm{kg},\\,M=0.980\\,\\mathrm{kg},\\,r=0.100\\,\\mathrm m,\\,p_0=1.00\\times10^5\\,\\mathrm{Pa},\\,g=10.0\\,\\mathrm{m/s^2}\\)、\\(L=1.00\\,\\mathrm m,\\,k=100\\,\\mathrm{N/m},\\,\\mu_{\\mathrm s}=0.300,\\,\\mu_{\\mathrm d}=0.200\\) とする。 \\(\\pi=3.14\\) として \\(h,\\ell\\)、命中する圧縮量の下限・上限、および \\(A/\\ell\\) を有効数字2桁で求めよ。最後の比から問3の微小変位近似が妥当か判断せよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>動き出す条件は初めの弾性力が最大静止摩擦力を超えることである。</p>\\[kd>\\mu_{\\mathrm s}mg.\\]<figure><svg viewBox=\"0 0 360 155\" role=\"img\" aria-label=\"右へ滑る小球のばねの力、動摩擦力、重力、垂直抗力\"><circle cx=\"180\" cy=\"76\" r=\"12\" fill=\"#dbeafe\" stroke=\"#334155\"/><g stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"><path d=\"M192 76H265m-8 -5 8 5 -8 5M168 76H90m8 -5 -8 5 8 5M180 64V20m-5 8 5 -8 5 8M180 88V135m-5 -8 5 8 5 -8\"/></g><g font-size=\"14\" fill=\"#1e293b\"><text x=\"240\" y=\"65\" class=\"svg-math-label\">kx</text><text x=\"66\" y=\"64\" class=\"svg-math-label\">μ<tspan baseline-shift=\"sub\" font-size=\"70%\" font-style=\"normal\">d</tspan>mg</text><text x=\"190\" y=\"24\" class=\"svg-math-label\">N</text><text x=\"190\" y=\"140\" class=\"svg-math-label\">mg</text></g></svg><figcaption>ばねの圧縮量が x のとき、右へ滑る小球に働く力。</figcaption></figure><p>動摩擦力は移動距離 \\(d\\) にわたり負の仕事をする。自然長の位置における仕事と運動エネルギーの関係は</p>\\[\\frac12 mu^2=\\frac12 kd^2-\\mu_{\\mathrm d}mgd.\\]<p>したがって、正の速さで射出する条件は \\(d>2\\mu_{\\mathrm d}mg/k\\) も満たすことである。途中の圧縮量を \\(x\\) とすると運動エネルギーは \\((d-x)[k(d+x)/2-\\mu_{\\mathrm d}mg]\\) であり、この条件のもとでは途中で停止しない。</p>\\[u=\\sqrt{\\frac{k}{m}d^2-2\\mu_{\\mathrm d}gd}.\\]<p>落下時間を \\(t_f=\\sqrt{2h/g}\\) とすると、地面の高さでの水平位置は \\(ut_f\\)。よって</p>\\[u_-\\le u\\le u_+,\\qquad u_\\pm=(L\\pm r)\\sqrt{\\frac{g}{2h}}.\\]<p> \\(u>0\\) のとき \\(d\\) の正の解は</p>\\[D(u)=\\frac{\\mu_{\\mathrm d}mg}{k}+\\sqrt{\\left(\\frac{\\mu_{\\mathrm d}mg}{k}\\right)^2+\\frac{mu^2}{k}}.\\]<p> \\(D(u)\\) は正の \\(u\\) について増加するため、答えは \\(\\boxed{D(u_-)\\le d\\le D(u_+)}\\) と \\(d>\\mu_{\\mathrm s}mg/k\\) の共通部分である。下限が静止摩擦の限界で決まる場合、その端点は含まない。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>鉛直の落下速度の大きさは \\(w=gt_f=\\sqrt{2gh}\\) である。衝突直後の小球とピストンの鉛直速度を \\(v_b,v_p\\) とする。衝突時間が十分短いので、鉛直方向の運動量保存と反発係数1の式は</p>\\[-mw=mv_b+Mv_p,\\qquad v_b-v_p=w.\\]<p>連立して</p>\\[\\boxed{v_b=\\frac{M-m}{M+m}w},\\quad\\boxed{v_p=-\\frac{2m}{M+m}w}.\\]<p>ピストンは下降を始め、小球は \\(M>m\\) なので上向きに跳ねる。移った割合は</p>\\[\\boxed{\\eta=\\frac{Mv_p^2}{mw^2}=\\frac{4Mm}{(M+m)^2}}.\\]<p>水平方向の速度は変化せず、この割合の分母に小球の水平運動エネルギーを含めない。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>断面積を \\(S\\) として、衝突前の静止状態の力のつり合いより</p>\\[PS=p_0S+Mg,\\qquad \\boxed{P=p_0+\\frac{Mg}{S}}.\\]<figure><svg viewBox=\"0 0 390 180\" role=\"img\" aria-label=\"ピストンに働く大気圧、重力、気体圧力の自由物体図\"><rect x=\"125\" y=\"78\" width=\"140\" height=\"20\" rx=\"2\" fill=\"#cbd5e1\" stroke=\"#334155\"/><g stroke=\"#334155\" stroke-width=\"2\" fill=\"none\"><path d=\"M155 36V78m-5 -8 5 8 5 -8M155 145V98m-5 8 5 -8 5 8M235 88V132m-5 -8 5 8 5 -8M305 111V38m-5 8 5 -8 5 8\"/></g><g font-size=\"14\" fill=\"#1e293b\"><text x=\"155\" y=\"26\" text-anchor=\"middle\" class=\"svg-math-label\">p<tspan baseline-shift=\"sub\" font-size=\"70%\" font-style=\"normal\">0</tspan>S</text><text x=\"246\" y=\"132\" class=\"svg-math-label\">Mg</text><text x=\"166\" y=\"158\" class=\"svg-math-label\">pS</text><text x=\"315\" y=\"45\" class=\"svg-math-label\">y</text></g></svg><figcaption>気体の力は上向き、大気による力と重力は下向き。大気圧は上面に分布し、合力は p₀S である。</figcaption></figure><p>変位 \\(y\\) に対する体積変化は \\(\\Delta V=Sy\\)。断熱なので外部から気体に加わる熱は0である。圧力の微小変化に伴う仕事の補正は二次の量となるため、第一法則と単原子分子気体の内部エネルギーより</p>\\[\\frac32 nR\\Delta T\\simeq -P\\Delta V.\\]<p>状態方程式を変化前後で差し引く。積 \\(\\Delta p\\,\\Delta V\\) は二次なので無視する。</p>\\[V_0\\Delta p+P\\Delta V\\simeq nR\\Delta T.\\]<p>二式を合わせると、</p>\\[\\Delta p\\simeq-\\frac{5P}{3V_0}\\Delta V=-\\frac{5P}{3\\ell}y.\\]<p>静止時の力のつり合いを引けば、上向きを正とする合力は</p>\\[\\boxed{F_y=S\\Delta p\\simeq-Ky},\\quad K=\\frac{5PS}{3\\ell}>0.\\]<p>よって単振動である。角振動数と周期は</p>\\[\\omega=\\sqrt{\\frac{K}{M}},\\quad\\boxed{\\mathcal T=2\\pi\\sqrt{\\frac{3M\\ell}{5PS}}}.\\]"
+    },
+    {
+      "id": 4,
+      "html": "<p>衝突の瞬間を時刻0とすると、ピストンは振動中心から下向きに速さ \\(|v_p|\\) で出発する。単振動の最大速さは \\(A\\omega\\) なので</p>\\[A\\omega=\\frac{2m}{M+m}\\sqrt{2gh}.\\]<p> \\(\\omega=2\\pi/\\mathcal T\\) を代入して高さを逆算する。</p>\\[\\boxed{h=\\frac{1}{2g}\\left(\\frac{M+m}{2m}\\frac{2\\pi A}{\\mathcal T}\\right)^2}.\\]<p>問3の周期の式を \\(\\ell\\) について解く。</p>\\[\\boxed{\\ell=\\frac{5(p_0S+Mg)\\mathcal T^2}{12\\pi^2M}}.\\]<p>したがって他の値を固定したとき \\(h\\propto\\mathcal T^{-2}\\)、\\(\\ell\\propto\\mathcal T^2\\)。周期を過大に読み取ると高さは過小、気体柱の長さは過大に推定される。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>振幅をメートルに直すと \\(A=8.00\\times10^{-4}\\,\\mathrm m\\)、角振動数は \\(\\omega=100\\,\\mathrm{s^{-1}}\\)。問4の式から</p>\\[w=\\frac{1.00}{0.0400}\\times100\\times8.00\\times10^{-4}=2.00\\,\\mathrm{m/s},\\]\\[\\boxed{h=0.20\\,\\mathrm m}.\\]<p> \\(S=0.0314\\,\\mathrm{m^2}\\) だから \\(PS=p_0S+Mg=3149.8\\,\\mathrm N\\)。</p>\\[\\ell=\\frac{5\\times3149.8}{3\\times0.980\\times100^2}\\simeq\\boxed{0.54\\,\\mathrm m}.\\]<p>落下時間は \\(0.200\\,\\mathrm s\\)。縁への命中に必要な水平速度は \\(4.50\\) から \\(5.50\\,\\mathrm{m/s}\\)。問1の式に代入すると、</p>\\[D(u_-)=0.0004+\\sqrt{0.0004^2+0.0002\\times4.50^2},\\]\\[D(u_+)=0.0004+\\sqrt{0.0004^2+0.0002\\times5.50^2}.\\]<p>それぞれ \\(0.06404\\ldots,0.07818\\ldots\\,\\mathrm m\\)。静止摩擦の限界は \\(0.000600\\,\\mathrm m\\) なので範囲全体で動き出す。</p>\\[\\boxed{d_{\\min}=0.064\\,\\mathrm m,\\quad d_{\\max}=0.078\\,\\mathrm m}.\\]<p>丸め前の気体柱の長さを用いると</p>\\[\\boxed{\\frac{A}{\\ell}=1.5\\times10^{-3}}.\\]<p>約0.15%と十分小さく、微小変位の仮定に整合する。ただし、断熱かつ気体の圧力が空間的に一様とみなせる時間尺度という別の仮定も必要である。</p>"
+    }
+  ],
+  "numericalResult": "問5：h=0.20 m、ℓ=0.54 m、d_min=0.064 m、d_max=0.078 m、A/ℓ=1.5×10⁻³。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      4,
+      5
+    ]
+  },
+  "animation": {
+    "kind": "cliff-piston-129",
+    "params": {
+      "m": 0.02,
+      "M": 0.98,
+      "g": 10,
+      "h": 0.2,
+      "L": 1,
+      "r": 0.1,
+      "p0": 100000,
+      "ell": 0.536
+    },
+    "caption": "崖端からの飛行・弾性衝突・気体による振動。右のピストン変位は拡大表示。",
+    "learningGoal": "水平速度が変わらず鉛直速度だけが衝突で変わることと、圧縮から始まる気体ばねの振動を確かめる。",
+    "staticAlternative": "設定図1と問2・3の速度、復元力および単振動の式。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは崖の下に円筒を埋め、わざわざ崖から小球を飛ばした。ピストンが揺れたので、振幅と周期を記録した。崖の高さは既にそこにあった。測定は終了した。</p><p>実際には圧縮気体をばねとして用いる空気ばねは振動の支持・緩衝に使われる。圧力・体積・熱交換の時間尺度がばねの硬さを左右する。本問のように単純な断熱・微小変位モデルでは圧力が変位に比例する復元力を作る。崖から射出する必要はない。</p>"
+  },
+  "lecture": {
+    "title": "気体ばねの非線形性と断熱・等温の違い",
+    "html": "<p>問3で得た復元力は一次近似だった。準静的断熱変化で気体の圧力と体積が \\(pV^\\gamma=PV_0^\\gamma\\) に従うとき（単原子分子では \\(\\gamma=5/3\\)）、\\(V=S(\\ell+y)\\) より圧力は</p>\\[p(y)=P(1+y/\\ell)^{-\\gamma}.\\]<p>大気圧と重力の定数項を初期の力のつり合いで消すと厳密な合力は</p>\\[F_y=PS\\{(1+y/\\ell)^{-\\gamma}-1\\}.\\]<p> \\(z=y/\\ell\\) の関数 \\(f(z)=(1+z)^{-\\gamma}\\) は \\(f(0)=1,f'(0)=-\\gamma,f''(0)=\\gamma(\\gamma+1)\\)。二次まで展開して</p>\\[F_y\\simeq-PS\\gamma z+\\frac{PS\\gamma(\\gamma+1)}2z^2.\\]<p>第1項は問3の結果で、第2項は上下で同符号となる。圧縮側は膨張側より同じ変位でも復元力が大きく、振幅が大きいと正弦波からずれる。問5の振幅では二次項と一次項の大きさの比は \\((\\gamma+1)A/(2\\ell)\\simeq0.0020\\) である。温度が外部と常に等しく保たれる等温変化なら、代わりに \\(\\gamma=1\\) を用いて \\(K_{\\mathrm{iso}}=PS/\\ell\\) が得られ、同じ平衡状態で断熱周期より \\(\\sqrt{5/3}\\) 倍長い。実在の空気ばねでは振動周期と熱交換時間の比較が重要になる。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2023年 物理 第1問（ユーザー提示画像1–3頁）",
+      "scope": "2026-12-31提示資料を確認。装置の着想と学習目標のみ。原文・原図・数値・設問配列は不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 4.3 Projectile Motion",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/4-3-projectile-motion",
+      "scope": "水平投射の独立確認（2026-12-31）。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 3.6 Adiabatic Processes for an Ideal Gas",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-6-adiabatic-processes-for-an-ideal-gas",
+      "scope": "断熱変化・気体の圧力と体積の関係を独立確認（2026-12-31）。"
+    },
+    {
+      "title": "東京科学大学 過去の入試問題及び出題の意図等",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "二次利用申請案内確認（2026-12-31）。許諾未取得。"
+    }
+  ],
+  "rightsReview": "inspired。崖・ばね発射・埋設断熱ピストン・衝突という機能的構成を保持。独立した命中範囲、エネルギー移行率、振動記録からの逆推定・誤差評価、新規数値・図・文章・解説を制作。原典の原文・原図・穴埋め誘導・設問配列不使用。二次利用許諾未取得、未接触者レビューなし。",
+  "verification": "全5問を高校範囲で自己試解。命中範囲と静止摩擦、衝突の運動量・エネルギー、断熱仕事の符号、一次近似、逆算、単位・有効数字、二次項を検算。固有Node/ブラウザ検査を追加。人間の独立試解・印刷目視・実機検証は未実施。"
+}
