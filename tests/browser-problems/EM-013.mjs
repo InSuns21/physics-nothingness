@@ -6,6 +6,13 @@ export default async function check({page,info,ready,p}){
  async function checkTypography(){
   await expect(comparator.locator('tspan[baseline-shift="sub"]')).toHaveCount(11);
   await expect(graph.locator('tspan[baseline-shift="sub"]')).toHaveCount(1);
+  const mg=graph.locator('text.svg-math-label').filter({hasText:/^mg$/});
+  await expect(mg).toHaveCount(1);
+  await expect(mg).toHaveCSS('font-style','italic');
+  await expect(mg).toHaveCSS('stroke-width','1.1px');
+  const zero=graph.locator('text.svg-math-upright');
+  await expect(zero).toHaveCSS('font-style','normal');
+  await expect(zero).toHaveCSS('font-family','"Times New Roman", "Liberation Serif", Times, serif');
   for(const figure of [comparator,graph]){
    const labels=await figure.locator('text.svg-math-label').evaluateAll(nodes=>nodes.map(n=>{
     const style=getComputedStyle(n),base=n.getStartPositionOfChar(0).y,box=n.getBBox(),view=n.ownerSVGElement.viewBox.baseVal;

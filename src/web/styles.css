@@ -92,3 +92,12 @@ main :is(h1,h2,h3,h4){text-wrap:balance}
   .animation-graph svg{max-height:18rem;max-height:min(18rem,45svh)}
 }
 @media print{.animation-focus{break-inside:avoid}.animation-graph{break-inside:avoid}}
+
+/* Opt-in SVG mathematical labels; Japanese labels and MathJax are unchanged. */
+svg .svg-math-label,svg .svg-math-upright{
+  font-family:"Times New Roman","Liberation Serif",Times,serif;
+  stroke-width:1.1px;
+}
+svg .svg-math-label{font-style:italic}
+svg .svg-math-upright{font-style:normal}
+svg tspan.svg-math-script{font-size:72%;stroke-width:.65px}
