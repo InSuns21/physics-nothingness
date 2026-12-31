@@ -1,0 +1,132 @@
+{
+  "id": "EM-041",
+  "title": "電流計の目盛を切り替えて元の電流を推定するおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "直流回路",
+    "誤差",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-OHM-01",
+    "EM-RES-SERIES-01",
+    "EM-RES-PARALLEL-01",
+    "EM-KIRCHHOFF-01",
+    "EM-POWER-01"
+  ],
+  "prerequisites": [
+    "オームの法則",
+    "直列・並列接続",
+    "電力",
+    "連立方程式"
+  ],
+  "assumptions": [
+    "すべての抵抗は正で一定とし、導線の抵抗は無視する。理想直流電源を用いる。",
+    "接続端子を変更するときは電源を外す。各接続後の定常状態だけを扱う。",
+    "計器Gの指針の振れはGを流れる電流に比例し、正方向はAからBとする。外部端子の正極側は常にAとする。"
+  ],
+  "problem": "<p>あるおじさんは、内部抵抗が \\(r\\) の指針式電流計 \\(\\mathrm G\\) と二つの抵抗 \\(a,b\\) を図1のように閉じた回路に組み、三つの端子 A, B, C を取り付けた。Gを流れる電流が \\(i\\) のとき、指針が目盛の最大位置を指す。</p><p>外部回路にはAとBを接続する低レンジ、AとCを接続する高レンジの二通りを使う。接続しない端子は開放する。それぞれ外部から流れ込む電流が \\(I_{\\mathrm L},I_{\\mathrm H}\\) のときにGの指針が最大位置となるように抵抗 \\(a,b\\) を調整する。ここで \\(2i\\leq I_{\\mathrm L}\\lt I_{\\mathrm H}\\) とする。各レンジの目盛はGの振れを外部回路の全電流に換算した値を表示する。</p><p>その後おじさんは、起電力 \\(E\\) が未知の電源と抵抗 \\(X\\) が未知の負荷に、この計器を直列に挿入して二通りの端子で電流を測定した。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"AからBに電流計G、BからCに抵抗a、CからAに抵抗bをつないだ閉回路。外部接続はAとBまたはAとC。\"><g fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"><path d=\"M60 65H180M220 65H322V106M322 138V172H220M180 172H60V65\"/><circle cx=\"200\" cy=\"65\" r=\"20\" fill=\"#fff\"/><rect x=\"311\" y=\"106\" width=\"22\" height=\"32\" fill=\"#fff\"/><rect x=\"180\" y=\"161\" width=\"40\" height=\"22\" fill=\"#fff\"/><path d=\"M60 65H24M322 65H366M322 172H366\"/></g><g fill=\"#334155\"><circle cx=\"60\" cy=\"65\" r=\"4\"/><circle cx=\"322\" cy=\"65\" r=\"4\"/><circle cx=\"322\" cy=\"172\" r=\"4\"/><circle cx=\"24\" cy=\"65\" r=\"4\"/><circle cx=\"366\" cy=\"65\" r=\"4\"/><circle cx=\"366\" cy=\"172\" r=\"4\"/></g><g fill=\"#263746\" font-size=\"15\" text-anchor=\"middle\"><text x=\"24\" y=\"49\">A</text><text x=\"366\" y=\"49\">B</text><text x=\"366\" y=\"196\">C</text><text x=\"200\" y=\"70\">G</text><text x=\"200\" y=\"35\">内部抵抗 r</text><text x=\"345\" y=\"126\">a</text><text x=\"200\" y=\"153\">b</text><text x=\"200\" y=\"211\">A–B または A–C に外部回路を接続</text></g></svg>",
+    "caption": "図1　端子を二つ選ぶ閉ループの分流回路。外部端子を変更してもGに並列となる抵抗経路がある。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>低レンジで最大目盛を指すとき、抵抗 \\(a,b\\) を流れる電流を求め、和 \\(S=a+b\\) を \\(r,i,I_{\\mathrm L}\\) で表せ。高レンジについてもGの枝と \\(b\\) の枝を流れる電流を求め、\\(a,b\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>低レンジと高レンジで外部端子から見た計器全体の合成抵抗をそれぞれ \\(R_{\\mathrm L},R_{\\mathrm H}\\) とする。これらを \\(r,a,b\\) で表し、\\(R_{\\mathrm L}\\gt R_{\\mathrm H}\\) であることを示せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>計器を直列に挿入したときの全電流の読値を低レンジで \\(J_{\\mathrm L}\\)、高レンジで \\(J_{\\mathrm H}\\) とする。両読値はそれぞれ最大目盛以下である。\\(E,X\\) および計器なしの電流 \\(J_0\\) を \\(R_{\\mathrm L},R_{\\mathrm H},J_{\\mathrm L},J_{\\mathrm H}\\) で表せ。また、読値をそのまま \\(J_0\\) とみなすとどちらも過小評価になる理由を述べよ。計器全体の合成抵抗が0に近づく理想的な場合に、二回の電流測定のみで \\(E,X\\) を別々に求められるかも説明せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(r=90\\,\\Omega,\\ i=1.0\\,\\mathrm{mA},\\ I_{\\mathrm L}=10\\,\\mathrm{mA},\\ I_{\\mathrm H}=20\\,\\mathrm{mA}\\) とする。\\(a,b,R_{\\mathrm L},R_{\\mathrm H}\\) を求めよ。続いて \\(J_{\\mathrm L}=6.0\\,\\mathrm{mA},\\ J_{\\mathrm H}=8.0\\,\\mathrm{mA}\\) と測定したとき、\\(X,E,J_0\\) を求めよ。低レンジにおける電源の供給電力と負荷・計器の消費電力を求め、電力の収支を確認せよ。測定値はこの理想モデルの正確な値とし、小数は計算途中で丸めないこと。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>低レンジではAとBの間にGと直列抵抗 \\(a+b\\) が並列につながっています。最大目盛時のGの電流は \\(i\\)、抵抗側の電流は \\(I_{\\mathrm L}-i\\) です。二枝の端子電圧は等しいので、</p>\\[ri=(I_{\\mathrm L}-i)S,\\qquad \\boxed{S=\\frac{ri}{I_{\\mathrm L}-i}}.\\]<p>高レンジではAとCをつなぎます。AからBを経てCへ流れる枝はGと \\(a\\) の直列、もう一方は \\(b\\) だけです。最大目盛時は前者に \\(i\\)、後者に \\(I_{\\mathrm H}-i\\) が流れます。</p>\\[(r+a)i=(I_{\\mathrm H}-i)b.\\]<p>\\(a=S-b\\) を代入すると \\(i(r+S)=I_{\\mathrm H}b\\) となります。</p>\\[\\boxed{b=\\frac{i(r+S)}{I_{\\mathrm H}},\\qquad a=S-b}.\\]<p>\\(i(r+S)=I_{\\mathrm L}S\\) なので \\(b/S=I_{\\mathrm L}/I_{\\mathrm H}\\) です。高レンジの方が大きいという条件から \\(0\\lt b\\lt S\\) となり、両抵抗は正です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>低レンジの並列回路と高レンジの並列回路から、</p>\\[\\boxed{R_{\\mathrm L}=\\frac{r(a+b)}{r+a+b}},\\qquad \\boxed{R_{\\mathrm H}=\\frac{b(r+a)}{r+a+b}}.\\]<p>差を計算すると、</p>\\[R_{\\mathrm L}-R_{\\mathrm H}=\\frac{a(r-b)}{r+a+b}.\\]<p>問(1)より \\(S=ri/(I_{\\mathrm L}-i)\\leq r\\) です（\\(I_{\\mathrm L}\\geq2i\\)）。また \\(0\\lt b\\lt S\\) なので \\(r\\gt b\\) です。したがって分子・分母は正であり、\\(\\boxed{R_{\\mathrm L}\\gt R_{\\mathrm H}}\\) となります。最大目盛と合成抵抗の区別に注意しましょう。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>二回の測定で同じ電源と負荷を用いるので、オームの法則から</p>\\[E=J_{\\mathrm L}(X+R_{\\mathrm L})=J_{\\mathrm H}(X+R_{\\mathrm H}).\\]<p>整理して、二読値が異なる場合、</p>\\[\\boxed{X=\\frac{J_{\\mathrm L}R_{\\mathrm L}-J_{\\mathrm H}R_{\\mathrm H}}{J_{\\mathrm H}-J_{\\mathrm L}}},\\qquad\\boxed{E=J_{\\mathrm L}(X+R_{\\mathrm L})}.\\]<p>計器なしでは負荷だけがつながるので、</p>\\[\\boxed{J_0=\\frac EX}.\\]<p>どちらの端子でも計器の合成抵抗は正です。したがって \\(X+R_{\\mathrm L}\\gt X,\\ X+R_{\\mathrm H}\\gt X\\) となり、実際に流れる電流はどちらも計器なしより小さくなります。理想的な電流計で両合成抵抗が0なら二読値は同じ \\(E/X\\) になります。独立な情報が一つしかないため、電源電圧と負荷抵抗を個別には決められません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問(1)の一般式に数値を入れます。電流の比では mA の単位が約分されます。</p>\\[S=\\frac{90\\times1}{10-1}=10\\,\\Omega,\\quad b=\\frac{1(90+10)}{20}=5.0\\,\\Omega.\\]\\[\\boxed{a=b=5.0\\,\\Omega}.\\]<p>問(2)より、</p>\\[R_{\\mathrm L}=\\frac{90\\times10}{100}=\\boxed{9.0\\,\\Omega},\\quad R_{\\mathrm H}=\\frac{5\\times95}{100}=\\boxed{4.75\\,\\Omega}.\\]<p>この場合には \\(r\\gt b\\) が成り立ちます。問(3)の式より、</p>\\[X=\\frac{6\\times9-8\\times4.75}{8-6}=\\boxed{8.0\\,\\Omega}.\\]\\[E=0.006(8+9)=\\boxed{0.102\\,\\mathrm V}.\\]\\[J_0=\\frac{0.102}{8}=\\boxed{12.75\\,\\mathrm{mA}}.\\]<p>逆に \\(0.102/(8+4.75)=0.008\\,\\mathrm A\\) で、高レンジの読値を再現します。低レンジの供給電力と消費電力は、</p>\\[P_{\\mathrm{in}}=EJ_{\\mathrm L}=0.612\\,\\mathrm{mW},\\]\\[P_X=J_{\\mathrm L}^2X=0.288\\,\\mathrm{mW},\\quad P_{\\mathrm L}=J_{\\mathrm L}^2R_{\\mathrm L}=0.324\\,\\mathrm{mW}.\\]<p>よって \\(P_X+P_{\\mathrm L}=P_{\\mathrm{in}}\\) です。さらに低レンジのGの電流は \\(iJ_{\\mathrm L}/I_{\\mathrm L}=0.60\\,\\mathrm{mA}\\)、抵抗側は \\(5.40\\,\\mathrm{mA}\\) です。枝ごとの消費電力の和も \\(90(0.0006)^2+10(0.0054)^2=0.324\\,\\mathrm{mW}\\) になります。計器自体にも電力が消費されることが負荷効果の一面です。</p>"
+    }
+  ],
+  "numericalResult": "問(4) a=b=5.0 Ω、低9.0 Ω・高4.75 Ω、X=8.0 Ω、E=0.102 V、計器なし12.75 mA。低レンジ供給0.612 mW、負荷0.288 mW、計器0.324 mW。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "meter-burden",
+    "afterQuestion": 4,
+    "params": {
+      "r": 90,
+      "i": 1,
+      "IL": 10,
+      "IH": 20,
+      "E": 0.102,
+      "initialX": 8,
+      "maxX": 40,
+      "duration": 6
+    },
+    "caption": "図2　負荷抵抗を変え、二レンジの読値と計器なしの電流を比較する。再生は定常状態の掃引であり、実際の時間変化ではない。",
+    "learningGoal": "同じ電源・負荷でも計器の内部抵抗によって測定電流が変わることを確認する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは電流計を二度つなぎ直して、電流計をつながないときの電流を求めました。その電流を使って何かを動かす予定はなかったようです。</p><p>実際には、電流計の分流抵抗は微小な指針電流を利用して大きな電流を測るためのものです。常時分流型では切替端子の位置を変えて測定範囲を変更します。電流計には端子間の電圧降下（負荷電圧）があり、小電圧の回路ではそれを無視できません。精密計測では内部抵抗を校正して補正するか、負荷電圧の小さい計器を選びます。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：測定器の負荷効果と逆問題",
+    "html": "<p>計器の合成抵抗を \\(R_A\\) とすると、\\(J=E/(X+R_A)\\) です。逆数を取れば</p>\\[\\frac1J=\\frac XE+\\frac{R_A}{E}.\\]<p>横軸を \\(R_A\\)、縦軸を \\(1/J\\) とするグラフは直線になります。傾き \\(1/E\\) と切片 \\(X/E\\) から電源電圧と負荷を求められます。二点なら問(3)と同じ式ですが、測定誤差があれば点は必ずしも一つの直線に乗りません。二レンジの差が小さいと傾きの推定は誤差に敏感になります。</p><p>例えば \\(R_A\\) の差が \\(\\Delta R\\) の二点に、それぞれ逆電流の誤差 \\(\\epsilon_1,\\epsilon_2\\) が加わった場合、推定した傾きの誤差は \\((\\epsilon_2-\\epsilon_1)/\\Delta R\\) です。差が小さいと同じ読取誤差でも傾きが大きくずれます。問(4)では傾き \\( (1/0.006-1/0.008)/(9-4.75)=1/0.102\\) であり、切片は \\(8/0.102\\) です。これは計測工学でいう負荷効果の補正と、逆問題の条件の悪さの一例です。</p><p>現実には電源自体の内部抵抗があれば、この測定で推定される抵抗は負荷と電源内部抵抗の和になります。それらを別々に同定するには追加の測定が必要です。</p>"
+  },
+  "sources": [
+    {
+      "title": "物理チャレンジ2025 第1チャレンジ 理論コース",
+      "url": "https://www.jpho.jp/challenge/media-download/475/f417f866a1823c34/PDF/",
+      "scope": "PDF p18 Q21、2026-12-31画像確認。常時分流の一般的機構のみ。原題の三レンジ・数値・図・問順は不使用。"
+    },
+    {
+      "title": "Vinay Gupta, Analog Ammeters and Voltmeters II",
+      "url": "https://ebooks.inflibnet.ac.in/msp04/chapter/analog-ammeters-and-voltmeters-ii/",
+      "scope": "多レンジ分流器の一般的回路法則を確認。本文・図は不使用。"
+    },
+    {
+      "title": "Analog DC Ammeter Basics for Accurate Current Measurement",
+      "url": "https://eepower.com/technical-articles/analog-dc-ammeter-basics-for-accurate-current-measurement/",
+      "scope": "電流計の負荷効果、分流器の技術的背景を確認。"
+    }
+  ],
+  "rightsReview": "一般的な常時分流器の機構を保ち、二レンジでの未知電源・負荷の同定と電力収支を独立設計。原典の文章・図・数値・特徴的な誘導は転載しない。",
+  "verification": "自己試解と枝電流・電力収支の独立検算。固有単体テストとブラウザ検査を追加。人間による独立試解・実物印刷は未実施。"
+}
