@@ -1,6 +1,8 @@
 # REF-JPHO-2005-2009-FOLLOWUP — 物理チャレンジ2005〜2009年の原典図版・未精査設問の追加調査
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261231-114656-jikei
+着手: 2026-12-31T11:50:12+09:00
 
 依存: REF-JPHO-2005-2009（台帳を正とする）
 成果物: docs/audits/REF-JPHO-2005-2009-FOLLOWUP.md, plan/candidates.md, plan/tasks.json（採用分）
