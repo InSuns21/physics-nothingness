@@ -1,0 +1,140 @@
+{
+  "id": "WAV-017",
+  "title": "支柱に受信器を増設するおじさん",
+  "category": "WAV",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "場合分け",
+    "グラフ",
+    "誤差"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "WAV-BASIC-01",
+    "WAV-PHASE-01"
+  ],
+  "prerequisites": [
+    "波速・波長・振動数",
+    "波面と進行方向",
+    "三角比",
+    "整数の場合分け"
+  ],
+  "assumptions": [
+    "電磁波は反射のない単一の正弦平面波とし、三受信器の検出遅延と導線の伝達遅延の差は無視する。",
+    "仰角は水平から鉛直上向きまで。電磁波の進行方向は発信器から受信器へ向かう。"
+  ],
+  "problem": "<p>あるおじさんは庭に鉛直な支柱を立て、受信器 A と B を取り付けた。A の真下にある B までの距離を \\(D\\) とする。しばらく測定した後、A の真下に距離 \\(s\\)（\\(0\\lt s\\lt D\\)）を隔てて受信器 C を増設した。</p><p>遠方の発信器から振動数 \\(f\\)、波長 \\(\\lambda\\)、速さ \\(c\\) の電磁波が届く。発信器の仰角を \\(\\theta\\)（\\(0\\leq\\theta\\leq90^\\circ\\)）、周期を \\(T\\) とする。各受信器は電場の山を検出する。計測器は A で山を検出した瞬間から、B または C で次の山を検出するまでの時間を測る。同時なら 0 とする。表示は一定の時間刻みで切り捨てられる。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 300\" role=\"img\" aria-label=\"鉛直の支柱に上からA、C、Bの受信器を取り付ける。AとCの間隔がs、AとBの間隔がD。遠方左上から平面波が到来し、各受信器は時差計につながる。\"><defs><marker id=\"wav017-arrow\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><path d=\"M0 0L7 3.5L0 7Z\" fill=\"#256b93\"/></marker></defs><g fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"><path d=\"M190 274H388M238 274V29\" stroke-width=\"5\"/><path d=\"M213 55H238M213 104H238M213 236H238\"/><path d=\"M205 63V74H282V215H310M205 112V124H268V231H310M205 244V256H310V247\"/><rect x=\"310\" y=\"196\" width=\"79\" height=\"65\" rx=\"4\" fill=\"#e8eef4\"/><rect x=\"320\" y=\"206\" width=\"59\" height=\"19\" fill=\"white\"/><circle cx=\"205\" cy=\"55\" r=\"9\" fill=\"#b8d6e8\"/><circle cx=\"205\" cy=\"104\" r=\"9\" fill=\"#b8d6e8\"/><circle cx=\"205\" cy=\"236\" r=\"9\" fill=\"#b8d6e8\"/></g><g stroke=\"#758495\" stroke-width=\"1.2\" fill=\"none\"><path d=\"M153 55H194M153 104H194M153 236H194M168 55V104M162 55H174M162 104H174M153 55V236M147 55H159M147 236H159\"/><path d=\"M34 53H125\" stroke-dasharray=\"4 4\"/><path d=\"M67 53A33 33 0 0 1 61 72\"/></g><g stroke=\"#256b93\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#wav017-arrow)\"><path d=\"M34 53L112 108\"/><path d=\"M34 115L112 170\"/><path d=\"M34 177L112 232\"/></g><g fill=\"#263746\" font-size=\"14\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"22\" y=\"30\">電磁波</text><text x=\"77\" y=\"68\"><tspan class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">θ</tspan></text><text x=\"183\" y=\"85\"><tspan class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">s</tspan></text><text x=\"133\" y=\"157\"><tspan class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">D</tspan></text><text x=\"250\" y=\"48\">A</text><text x=\"250\" y=\"98\">C</text><text x=\"250\" y=\"230\">B</text><text x=\"350\" y=\"220\" text-anchor=\"middle\">時差</text><text x=\"350\" y=\"279\" text-anchor=\"middle\">計測器</text></g></svg>",
+    "caption": "図1　鉛直に並ぶ三受信器と時差計。間隔・角度は模式的に表示している。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "ある受信器が A の真下に距離 \\(d\\) だけ離れている。この受信器に A と同じ波面が届くまでの時間 \\(t_d\\) を \\(d,c,\\theta\\) で表せ。さらに、計測器が切り捨てを行う前の周期内時間差 \\(\\tau_d\\) と \\(t_d,T\\) の関係を、非負整数 \\(n\\) を使って表せ。"
+    },
+    {
+      "id": 2,
+      "html": "\\(x=\\sin\\theta\\) とする。\\(D=6\\lambda\\) とした場合について、横軸 \\(x\\)、縦軸 \\(\\tau_D/T\\) のグラフを \\(0\\leq x\\leq1\\) で描け。計測器の刻みを \\(h\\)（\\(0\\lt h\\lt T\\)、\\(T/h\\) は整数）とし、表示が \\(r\\) だった場合に許される \\(x\\) の区間を \\(d,\\lambda,T,h,r,n\\) で表せ。"
+    },
+    {
+      "id": 3,
+      "html": "ここで \\(c=3.0\\times10^8\\,\\mathrm{m/s}\\)、\\(f=5.0\\times10^8\\,\\mathrm{Hz}\\)、\\(s=0.45\\,\\mathrm m\\)、\\(D=3.6\\,\\mathrm m\\)、\\(h=0.10\\,\\mathrm{ns}\\) とする。A と C の表示が \\(0.90\\,\\mathrm{ns}\\)、A と B の表示が \\(1.60\\,\\mathrm{ns}\\) だった。周期と波長を求め、二つの表示から \\(\\sin\\theta\\) の許される区間を求めよ。角度の境界も小数第1位まで求めよ。必要なら \\(\\sin39.3^\\circ\\simeq0.6334,\\ \\sin39.9^\\circ\\simeq0.6414\\) を用いてよい。"
+    },
+    {
+      "id": 4,
+      "html": "別の日、おじさんは B を A の真下 \\(12\\,\\mathrm m\\) の位置へ移し、発信器の位置も変えた。C の位置は変えない。表示は A–C が \\(0.90\\,\\mathrm{ns}\\)、A–B が \\(0.50\\,\\mathrm{ns}\\) であった。許される \\(x\\) の区間をすべて求め、長い間隔にすれば必ず一意に測定できるわけではない理由を説明せよ。"
+    },
+    {
+      "id": 5,
+      "html": "短い間隔を \\(s\\lt \\lambda\\) として固定し、長い間隔を \\(D\\gt s\\) とする。短い側の一つの表示に対応する区間が、長い側の同じ表示に対応する二つの異なる区間に同時に重ならないための十分条件を \\(D/s,h/T\\) の不等式で表せ（境界の等号は考えなくてよい）。問(3)の刻みと \\(s\\) では、この条件を満たす \\(D\\) の上限値を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>波面に垂直な方向が波の進む方向です。受信器間の鉛直距離 \\(d\\) を進行方向へ投影すると、同じ波面が進む距離は \\(d\\sin\\theta\\) です。</p>\\[\\boxed{t_d=\\frac{d\\sin\\theta}{c}}\\]<p>A の山から下側の受信器の最初の山までを測ると、周期 \\(T\\) の整数倍は区別できません。同時に山を検出する場合は 0 とします。</p>\\[\\boxed{t_d=nT+\\tau_d,\\quad 0\\leq\\tau_d\\lt T,\\quad n=0,1,2,\\ldots}\\]<p>また \\(T=1/f,\\ cT=\\lambda\\) です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>問(1)の式を周期で割ると \\(t_d/T=dx/\\lambda\\) なので</p>\\[\\frac{\\tau_d}{T}=\\frac{d}{\\lambda}x-n.\\]<p>長い側は \\(D=6\\lambda\\) だから、各整数 \\(n=0,\\ldots,5\\) について \\(n/6\\leq x\\lt (n+1)/6\\) で縦軸は \\(6x-n\\)。\\(x=1\\) では 0 です。</p><figure><svg viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"横軸は仰角の正弦x、縦軸は周期で規格化した表示時間差。6区間の右上がりの鋸歯状グラフ。各上端は白丸、下端は黒丸。\"><g fill=\"none\" stroke=\"#334155\" stroke-width=\"1.5\"><path d=\"M45 20V165H375\"/><path d=\"M45 35H365\" stroke-dasharray=\"4 4\"/></g><g stroke=\"#256b93\" stroke-width=\"2\" fill=\"none\"><path d=\"M45 165L98 35\"/><circle cx=\"98\" cy=\"35\" r=\"3\" fill=\"white\"/><circle cx=\"45\" cy=\"165\" r=\"3\" fill=\"#256b93\"/><path d=\"M98 165L151 35\"/><circle cx=\"151\" cy=\"35\" r=\"3\" fill=\"white\"/><circle cx=\"98\" cy=\"165\" r=\"3\" fill=\"#256b93\"/><path d=\"M151 165L204 35\"/><circle cx=\"204\" cy=\"35\" r=\"3\" fill=\"white\"/><circle cx=\"151\" cy=\"165\" r=\"3\" fill=\"#256b93\"/><path d=\"M204 165L257 35\"/><circle cx=\"257\" cy=\"35\" r=\"3\" fill=\"white\"/><circle cx=\"204\" cy=\"165\" r=\"3\" fill=\"#256b93\"/><path d=\"M257 165L310 35\"/><circle cx=\"310\" cy=\"35\" r=\"3\" fill=\"white\"/><circle cx=\"257\" cy=\"165\" r=\"3\" fill=\"#256b93\"/><path d=\"M310 165L363 35\"/><circle cx=\"363\" cy=\"35\" r=\"3\" fill=\"white\"/><circle cx=\"310\" cy=\"165\" r=\"3\" fill=\"#256b93\"/><circle cx=\"363\" cy=\"165\" r=\"3\" fill=\"#256b93\"/></g><g font-size=\"13\" fill=\"#263746\" text-anchor=\"middle\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"30\" y=\"39\">1</text><text x=\"30\" y=\"170\">0</text><text x=\"45\" y=\"185\">0</text><text x=\"98\" y=\"185\">1/6</text><text x=\"151\" y=\"185\">2/6</text><text x=\"204\" y=\"185\">3/6</text><text x=\"257\" y=\"185\">4/6</text><text x=\"310\" y=\"185\">5/6</text><text x=\"363\" y=\"185\">1</text><text x=\"370\" y=\"202\"><tspan class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">x</tspan></text><text x=\"65\" y=\"18\"><tspan class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">τ</tspan>/<tspan class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">T</tspan></text></g></svg><figcaption>図2　周期内の真の時間差（切り捨て前）。上端の白丸は含まない。</figcaption></figure><p>表示値 \\(r\\) は真の周期内時間差が \\(r\\leq\\tau_d\\lt r+h\\) の場合に生じます。</p>\\[\\boxed{\\frac{\\lambda}{d}\\left(n+\\frac rT\\right)\\leq x\\lt \\frac{\\lambda}{d}\\left(n+\\frac{r+h}{T}\\right)}\\]<p>この区間と \\(0\\leq x\\leq1\\) の共通部分だけを候補とします。表示が同じでも整数 \\(n\\) が異なれば別の区間です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>まず周期と波長を求めます。</p>\\[T=\\frac1f=2.0\\,\\mathrm{ns},\\quad\\lambda=cT=0.60\\,\\mathrm m.\\]<p>C は \\(s/\\lambda=3/4\\) なので折り返しがなく \\(n=0\\)。</p>\\[\\frac{0.90}{2.0}\\frac43\\leq x\\lt \\frac{1.00}{2.0}\\frac43\\quad\\Longrightarrow\\quad\\frac35\\leq x\\lt \\frac23.\\]<p>B は \\(D/\\lambda=6\\)。表示から</p>\\[\\frac{n+0.80}{6}\\leq x\\lt \\frac{n+0.85}{6}.\\]<p>短い側の範囲を 6 倍すると \\(3.6\\leq6x\\lt 4\\)。従って整数 \\(n=3\\) だけが残ります。両区間の共通部分は</p>\\[\\boxed{\\frac{19}{30}\\leq\\sin\\theta\\lt \\frac{77}{120}}\\]<p>正弦はこの角度範囲で単調増加します。角度の厳密な境界はそれぞれの逆正弦であり、約 \\(39.3^\\circ\\) と \\(39.9^\\circ\\)（下端を含み上端を含まない）です。丸めた角度そのものを厳密な境界とはみなしません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>短い側の区間は前問と同じです。今度は \\(D/\\lambda=20\\) なので</p>\\[12\\leq20x\\lt \\frac{40}{3},\\quad n+0.25\\leq20x\\lt n+0.30.\\]<p>整数 \\(n=12,13\\) が残り、どちらの区間も短い側の範囲に含まれます。</p>\\[\\boxed{0.6125\\leq x\\lt 0.6150\\quad\\text{または}\\quad0.6625\\leq x\\lt 0.6650}\\]<p>長い間隔では一つの表示が許す区間は細くなります。しかし別の整数周期に対応する区間同士も近づきます。短い側の精度が同じなら、長い側の候補を一つに絞れなくなることがあります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>短い側の区間幅は、端で切り詰められることを除けば \\(\\lambda h/(sT)\\) です。長い側の隣り合う候補区間では、先の上端から次の下端までの空白の幅が \\(\\lambda(1-h/T)/D\\) です。短い区間がこの空白より狭ければ二つに同時に重なることはありません。</p>\\[\\frac{\\lambda h}{sT}\\lt \\frac{\\lambda}{D}\\left(1-\\frac hT\\right)\\quad\\Longrightarrow\\quad\\boxed{\\frac Ds\\lt \\frac{T-h}{h}}\\]<p>これは十分条件であり、条件を破った測定が必ず多義的になるわけではありません。問(3)では \\(h/T=0.05\\) だから \\(D/s\\lt 19\\)。上限は</p>\\[\\boxed{19s=8.55\\,\\mathrm m\\simeq8.6\\,\\mathrm m}\\]<p>等号を除いた条件なので上限そのものは含みません。問(3)の \\(D=3.6\\,\\mathrm m\\) は条件を満たし、問(4)の \\(12\\,\\mathrm m\\) は満たしません。</p>"
+    }
+  ],
+  "numericalResult": "\\(T=2.0\\,\\mathrm{ns},\\lambda=0.60\\,\\mathrm m,19/30\\leq\\sin\\theta\\lt 77/120,\\ D_{\\rm sup}=8.55\\,\\mathrm m\\)",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4,
+      5
+    ],
+    "graph": [
+      2
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "arrival-angle",
+    "afterQuestion": 4,
+    "params": {
+      "shortRatio": 0.75,
+      "longRatio": 6,
+      "alternateRatio": 20,
+      "step": 0.05,
+      "maxTick": 400,
+      "duration": 8
+    },
+    "caption": "図3　仰角の正弦と二つの周期内時間差。縦線は現在位置、実線は切り捨て前の値、表示は刻みで切り捨てた値。",
+    "learningGoal": "受信器間隔を切り替え、折り返しと表示の曖昧性を確かめます。"
+  },
+  "lecture": {
+    "title": "複数基線と位相アンラッピング",
+    "html": "<p>角周波数 \\(2\\pi f\\) を使うと、真の位相遅れは \\(\\phi_d=2\\pi d\\sin\\theta/\\lambda\\) です。位相を一周期の範囲で測ると整数倍の \\(2\\pi\\) は失われます。短い基線で大まかな方向を決め、長い基線で整数周期を選び直す処理を位相アンラッピングと呼びます。</p><p>一つの時間差の誤差を \\(\\delta t\\) とすれば \\(\\delta x=c\\delta t/d\\) です。小さい角度誤差については \\(\\delta x\\simeq\\cos\\theta\\,\\delta\\theta\\)（ラジアン）だから、鉛直に近いほど角度誤差が大きくなります。実際の測角には受信回路の位相校正、反射波の除去、複数方向の基線なども必要です。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは受信器を増やし、支柱の長さまで変えて電波が来る角度を絞り込みました。仰角を記録すると計測器の電源を切りました。その角度を何に使う予定だったのかは分かりません。</p><p>一方、実際には複数のアンテナで電波の位相を比較する干渉計は、電波源の到来方向推定などに使われます。長短の基線を組み合わせる手法は、周期の曖昧性と測定精度を両立するための工夫です。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2007年 物理 第3問（提供画像 p.7–9）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31に提供画像を目視。公式URLは大学の二次利用案内。公式原本との照合・転載翻案許諾は未確認。一般的な鉛直受信器と時差測定の機構を着想元とし、原文・図・値・設問配列は使用しない。"
+    },
+    {
+      "title": "High-Accuracy Wave Direction Estimation Using Kalman Fusion of Interferometric Measurements and Energy Field Reconstruction, Sensors 26 (2026), 1852, §3.1",
+      "url": "https://www.mdpi.com/1424-8220/26/6/1852",
+      "scope": "2026-12-31確認。短長基線の位相差・整数周期曖昧性解消という実在機構を参照。本文・図・データ不使用。"
+    },
+    {
+      "title": "Airborne direction finding method based on Doppler-phase measurement (2010)",
+      "url": "https://journal.hep.com.cn/fee/EN/10.1007/s11460-010-0116-9",
+      "scope": "2026-12-31確認。複数基線の精度と非曖昧角度の関係を独立に照合。本文・図不使用。"
+    }
+  ],
+  "rightsReview": "科学的事実・一般的機構を独立学術資料で確認。原典の鉛直支柱・三受信器・周期内時差を維持し、量子化グラフ、異なる観測値、過長基線の多義性と十分条件を独立設計。原典の表現・図・数値・設問順は不使用。転載翻案の許諾未取得。",
+  "verification": "自己試解、整数候補列挙、端点と単位、独立数値検算。固有検査とCI・実描画は監査記録参照。独立した人間の試解なし。"
+}
