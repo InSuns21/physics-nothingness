@@ -112,13 +112,18 @@
   "sources": [
     {
       "title": "物理チャレンジ2011 第2実験課題2（公式活動報告）",
-      "url": "https://www.jpho.jp/2011/",
+      "url": "https://www.jpho.jp/2011/2011-activity-report-final.pdf#page=54",
       "scope": "REF-JPHO-2010-2015-FOLLOWUP参照。一般的な二素子ひずみ測定機構のみ。原図未取得、原問題の表現・数値・問いは不使用。"
     },
     {
       "title": "National Instruments: Half-Bridge Type II",
-      "url": "https://www.ni.com/docs/en-US/bundle/ni-daqmx/page/half-bridge-type-ii.html",
+      "url": "https://www.ni.com/docs/sw-UG/bundle/ni-daqmx/page/half2.html",
       "scope": "二つのひずみゲージによる曲げ測定・温度補償の一般原理。掲載図・本文不使用。"
+    },
+    {
+      "title": "LabJack: Strain Gauges Application Note",
+      "url": "https://support.labjack.com/docs/strain-gauges-app-note",
+      "scope": "差動ひずみ測定の一般原理。原文・図は使用しない。"
     }
   ],
   "rightsReview": "独立作問。物理チャレンジ原典の図版・数値・表現・設問は再現しない。曲げ板両面の抵抗と二分圧枝による差動測定という一般機構を使い、温度因子の厳密相殺と片素子比較を独立設計。",
