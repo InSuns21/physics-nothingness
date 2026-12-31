@@ -3889,5 +3889,15 @@
       "REV-HOME-LISTING-UNIFICATION"
     ],
     "detail": "ブランドリンクを通常編の唯一のヘッダー導線とし、旧URL、本文・パンくずの一覧導線を維持する。"
+  },
+  {
+    "id": "REV-LISTING-CURRICULUM",
+    "kind": "revision",
+    "title": "問題一覧・タグを高校物理の学習単元順に整理",
+    "asset": "src/render.mjs, src/listing-order.mjs, tests/listing-order.test.mjs, DESIGN.md",
+    "dependencies": [
+      "REV-HOME-LISTING-UNIFICATION"
+    ],
+    "detail": "統制タグを分野・学習順に配置し、通常問題を主分野・主単元・難度・恒久IDの順に表示。トップ・分野別一覧・前後リンクで規則を共有。番外編コース順とID・URL・AND検索を保持。"
   }
 ]
