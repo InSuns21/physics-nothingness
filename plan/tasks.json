@@ -489,7 +489,8 @@
       "REF-WASEDA-2010-2014-FOLLOWUP",
       "REV-APPROXIMATION-PRESERVATION",
       "REV-SCIENTIFIC-MECHANISM-REUSE",
-      "Q-MIX-106"
+      "Q-MIX-106",
+      "REV-SVG-MATH-TYPOGRAPHY"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -3938,16 +3939,147 @@
       "Q-MEC-013"
     ],
     "detail": "2022東大物理Iの自然現象と学習目標を照合。地球・月の共通重心、公転による並進慣性力、自転、月・太陽の潮汐力比較、遠距離一次近似を独立誘導で復元。問題・図・アニメーション・固有検査・監査・CI。"
-  }
-,
+  },
   {
     "id": "REV-SVG-MATH-TYPOGRAPHY",
     "kind": "revision",
     "title": "全既存問題のSVG数式書体・上下添字の遡及修正",
     "asset": "content/problems/ 全通常編・番外編、問題用SVG・アニメーション描画、固有検査、docs/audits/REV-SVG-MATH-TYPOGRAPHY.md",
     "dependencies": [
-      "REV-EM013-SVG-SCRIPTS"
+      "REV-EM013-SVG-SCRIPTS",
+      "REV-SVG-MATH-TYPOGRAPHY-SHARED",
+      "REV-SVG-MATH-TYPOGRAPHY-ATM",
+      "REV-SVG-MATH-TYPOGRAPHY-EM-A",
+      "REV-SVG-MATH-TYPOGRAPHY-EM-B",
+      "REV-SVG-MATH-TYPOGRAPHY-MEC-A",
+      "REV-SVG-MATH-TYPOGRAPHY-MEC-B",
+      "REV-SVG-MATH-TYPOGRAPHY-MEC-C",
+      "REV-SVG-MATH-TYPOGRAPHY-MIX",
+      "REV-SVG-MATH-TYPOGRAPHY-OPT",
+      "REV-SVG-MATH-TYPOGRAPHY-SHM",
+      "REV-SVG-MATH-TYPOGRAPHY-THM",
+      "REV-SVG-MATH-TYPOGRAPHY-WAV"
     ],
     "detail": "全既存問題の設定図・解答図・発展図・アニメーション・印刷代替を網羅。Times New Roman優先、変数斜体、数字・単位・説明添字立体、tspanの実上下添字。ASCII添字、分数・根号・記号・文字重なりを点検し修正。分野別に並行可能な単位で実施し、全IDの判定・実描画・CI・マージを確認。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-ATM",
+    "kind": "revision",
+    "title": "原子物理のSVG数式組版監査・改訂",
+    "asset": "対象問題JSON・専用描画・固有ブラウザ検査・docs/audits/REV-SVG-MATH-TYPOGRAPHY-ATM.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "基準ツリーの担当問題15件。静的・動的・印刷図の数式組版を実表示で照合し修正。共有レンダラーはSHAREDと調整。問題別判定・検証証拠を記録。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-EM-A",
+    "kind": "revision",
+    "title": "電磁気前半のSVG数式組版監査・改訂",
+    "asset": "対象問題JSON・専用描画・固有ブラウザ検査・docs/audits/REV-SVG-MATH-TYPOGRAPHY-EM-A.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "基準ツリーの担当問題22件。静的・動的・印刷図の数式組版を実表示で照合し修正。共有レンダラーはSHAREDと調整。問題別判定・検証証拠を記録。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-EM-B",
+    "kind": "revision",
+    "title": "電磁気後半のSVG数式組版監査・改訂",
+    "asset": "対象問題JSON・専用描画・固有ブラウザ検査・docs/audits/REV-SVG-MATH-TYPOGRAPHY-EM-B.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "基準ツリーの担当問題21件。静的・動的・印刷図の数式組版を実表示で照合し修正。共有レンダラーはSHAREDと調整。問題別判定・検証証拠を記録。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-MEC-A",
+    "kind": "revision",
+    "title": "力学基礎・再分類題のSVG数式組版監査・改訂",
+    "asset": "対象問題JSON・専用描画・固有ブラウザ検査・docs/audits/REV-SVG-MATH-TYPOGRAPHY-MEC-A.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "基準ツリーの担当問題14件。静的・動的・印刷図の数式組版を実表示で照合し修正。共有レンダラーはSHAREDと調整。問題別判定・検証証拠を記録。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-MEC-B",
+    "kind": "revision",
+    "title": "力学難関前半のSVG数式組版監査・改訂",
+    "asset": "対象問題JSON・専用描画・固有ブラウザ検査・docs/audits/REV-SVG-MATH-TYPOGRAPHY-MEC-B.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "基準ツリーの担当問題13件。静的・動的・印刷図の数式組版を実表示で照合し修正。共有レンダラーはSHAREDと調整。問題別判定・検証証拠を記録。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-MEC-C",
+    "kind": "revision",
+    "title": "力学難関後半のSVG数式組版監査・改訂",
+    "asset": "対象問題JSON・専用描画・固有ブラウザ検査・docs/audits/REV-SVG-MATH-TYPOGRAPHY-MEC-C.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "基準ツリーの担当問題13件。静的・動的・印刷図の数式組版を実表示で照合し修正。共有レンダラーはSHAREDと調整。問題別判定・検証証拠を記録。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-MIX",
+    "kind": "revision",
+    "title": "横断のSVG数式組版監査・改訂",
+    "asset": "対象問題JSON・専用描画・固有ブラウザ検査・docs/audits/REV-SVG-MATH-TYPOGRAPHY-MIX.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "基準ツリーの担当問題8件。静的・動的・印刷図の数式組版を実表示で照合し修正。共有レンダラーはSHAREDと調整。問題別判定・検証証拠を記録。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-OPT",
+    "kind": "revision",
+    "title": "光学のSVG数式組版監査・改訂",
+    "asset": "対象問題JSON・専用描画・固有ブラウザ検査・docs/audits/REV-SVG-MATH-TYPOGRAPHY-OPT.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "基準ツリーの担当問題15件。静的・動的・印刷図の数式組版を実表示で照合し修正。共有レンダラーはSHAREDと調整。問題別判定・検証証拠を記録。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-SHM",
+    "kind": "revision",
+    "title": "単振動のSVG数式組版監査・改訂",
+    "asset": "対象問題JSON・専用描画・固有ブラウザ検査・docs/audits/REV-SVG-MATH-TYPOGRAPHY-SHM.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "基準ツリーの担当問題12件。静的・動的・印刷図の数式組版を実表示で照合し修正。共有レンダラーはSHAREDと調整。問題別判定・検証証拠を記録。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-THM",
+    "kind": "revision",
+    "title": "熱のSVG数式組版監査・改訂",
+    "asset": "対象問題JSON・専用描画・固有ブラウザ検査・docs/audits/REV-SVG-MATH-TYPOGRAPHY-THM.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "基準ツリーの担当問題18件。静的・動的・印刷図の数式組版を実表示で照合し修正。共有レンダラーはSHAREDと調整。問題別判定・検証証拠を記録。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-WAV",
+    "kind": "revision",
+    "title": "波動のSVG数式組版監査・改訂",
+    "asset": "対象問題JSON・専用描画・固有ブラウザ検査・docs/audits/REV-SVG-MATH-TYPOGRAPHY-WAV.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "基準ツリーの担当問題14件。静的・動的・印刷図の数式組版を実表示で照合し修正。共有レンダラーはSHAREDと調整。問題別判定・検証証拠を記録。"
+  },
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY-SHARED",
+    "kind": "revision",
+    "title": "共通・複数分野のSVG数学ラベル描画監査",
+    "asset": "src/render.mjs, 共通描画・プレイヤー、共有kind、docs/audits/REV-SVG-MATH-TYPOGRAPHY-SHARED.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "共通CSS・診断は分割PRで導入。残る共通描画、共有kind、Canvas、印刷代替の数学ラベルを監査・改訂し、全利用問題の回帰を確認。"
   }
 ]

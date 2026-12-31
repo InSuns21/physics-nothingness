@@ -1,8 +1,6 @@
 # REV-SVG-MATH-TYPOGRAPHY — 全既存問題のSVG数式書体・上下添字の遡及修正
 
-状態: 作業中
-担当: agent-20261231-145736-svg
-着手: 2026-12-31T15:02:03+09:00
+状態: 未着手
 
 ## 目的・優先度
 
@@ -24,3 +22,22 @@
 ## 成果物・完了条件
 
 docs/audits/REV-SVG-MATH-TYPOGRAPHY.md および必要な分野別記録に、着手時の基準commit・対象総数・問題ID別の図数・不適合箇所・修正済み/元から適合/該当なし/未確認・検証証拠・PRを記録。着手後の追加・改訂問題も漏れなく照合し、未確認や未修正が残る場合は完了としない。抽出・方針策定だけで完了にせず、必要改訂・検証・CI・マージを実施する。子計画に分割した場合は全子計画の完了と網羅性確認を条件とする。以後の追加問題は AUDIT で同じ規約を確認する。
+
+## 分割実装（claim #664）
+
+基準commit: 3915a70fe2e2d0ef89e5bcf25b9776478b46021b。正本 165 ファイル（番外編正本がこの時点で存在しない場合は最終照合で追加分を確認）。共通CSS・診断・EM-013の残存ラベルを先行整備し、次の子計画の完了を待つ状態に戻す。子計画間で同じファイルを並行編集しない。
+
+- REV-SVG-MATH-TYPOGRAPHY-ATM — 15件
+- REV-SVG-MATH-TYPOGRAPHY-EM-A — 22件
+- REV-SVG-MATH-TYPOGRAPHY-EM-B — 21件
+- REV-SVG-MATH-TYPOGRAPHY-MEC-A — 14件
+- REV-SVG-MATH-TYPOGRAPHY-MEC-B — 13件
+- REV-SVG-MATH-TYPOGRAPHY-MEC-C — 13件
+- REV-SVG-MATH-TYPOGRAPHY-MIX — 8件
+- REV-SVG-MATH-TYPOGRAPHY-OPT — 15件
+- REV-SVG-MATH-TYPOGRAPHY-SHM — 12件
+- REV-SVG-MATH-TYPOGRAPHY-THM — 18件
+- REV-SVG-MATH-TYPOGRAPHY-WAV — 14件
+- REV-SVG-MATH-TYPOGRAPHY-SHARED — 共通描画・共有kind
+
+依存は台帳を正とする。子計画完了後に親を再claimし、基準commit以降の追加・移動・改訂、番外編の追加を照合して全体を完了する。共通基盤のみで全図修正完了とはしない。
