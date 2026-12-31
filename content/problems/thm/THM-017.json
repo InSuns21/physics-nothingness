@@ -1,0 +1,150 @@
+{
+  "id": "THM-017",
+  "title": "二つのピストンをつないで液面の高さを測るおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "力のつり合い",
+    "流体",
+    "拘束条件",
+    "場合分け",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 27,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-PRESSURE-01",
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-WORK-01",
+    "THM-FIRST-01"
+  ],
+  "prerequisites": [
+    "液体の静水圧と力のつり合い",
+    "理想気体の状態方程式",
+    "単原子分子理想気体の内部エネルギー",
+    "熱力学第一法則"
+  ],
+  "assumptions": [
+    "シリンダーは空間に固定し、ピストンと連結棒の摩擦・漏れ・連結棒の断面積と体積は無視する。ピストン上面にはともに大気圧が作用する。",
+    "液体は密度一定で蒸発を無視し、液柱は負の絶対圧を支えないものとする。水槽は十分大きく、外の液面は一定である。",
+    "加熱中は準静的に動き、圧力は各室内で一様とする（液体の静水圧分布を除く）。シリンダーAの壁からの熱の出入り、ヒーター・容器の熱容量は無視する。"
+  ],
+  "problem": "<p>あるおじさんは、上下に並べた固定シリンダーにピストンを入れ、その二つを一本の硬い棒でつないだ。上のピストンを A、下のピストンを B と呼ぶ。A の下面にはヒーターで加熱できる単原子分子理想気体を閉じ込め、B の下の筒は大きな水槽の液体中に開口させてある。二つのピストンの上面は大気に接している。</p><p>ピストンの断面積をそれぞれ \\(S_{\\mathrm A},S_{\\mathrm B}\\)、連結棒を含む可動部分の全質量を \\(M\\)、大気圧を \\(P_0\\)、液体の密度を \\(\\rho\\)、重力加速度の大きさを \\(g\\) とする。はじめ B の下面は外の液面と同じ高さにある。この位置からのピストンの上向き変位を \\(x\\) とし、筒内の液面の高さを外の液面から測って \\(h\\) とする。上の気体の体積は初期状態で \\(V_0\\) である。</p><p>おじさんはヒーターを使ってゆっくりピストンを上げながら、A の下面の気体の絶対圧 \\(p_{\\mathrm A}\\) と B の下面に作用する絶対圧 \\(p_{\\mathrm B}\\) を記録した。液体が B の下面から離れた後は、その隙間の圧力をゼロとみなす。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 310\" role=\"img\" aria-label=\"固定された上下二つのシリンダー。上側は気体とヒーター、下側は水槽につながる液柱。二つのピストンは連結棒で一体に動く。下側ピストンの下面の高さを外の液面から測る。\">\n<g fill=\"none\" stroke=\"#344658\" stroke-width=\"2.5\"><path d=\"M166 15V125H274V15M182 153V274M258 153V274\"/><path d=\"M72 250V286H368V250\"/></g>\n<path d=\"M73 250H367V285H73Z\" fill=\"#dbeafe\"/><rect x=\"183.5\" y=\"210\" width=\"73\" height=\"40\" fill=\"#dbeafe\"/><rect x=\"167.5\" y=\"85\" width=\"105\" height=\"38.5\" fill=\"#ffedd5\"/>\n<g fill=\"#aab8c2\" stroke=\"#344658\" stroke-width=\"2\"><rect x=\"167\" y=\"74\" width=\"106\" height=\"11\"/><rect x=\"183\" y=\"199\" width=\"74\" height=\"11\"/></g>\n<path d=\"M220 85V199\" stroke=\"#344658\" stroke-width=\"5\"/><rect x=\"214\" y=\"122\" width=\"12\" height=\"6\" rx=\"1\" fill=\"#65798a\"/><path d=\"M257 115h10v-12h-10v12\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M267 109H298\" stroke=\"#a64b21\" fill=\"none\"/>\n<g stroke=\"#8795a0\" fill=\"none\"><path d=\"M259 210H324M259 250H324\" stroke-dasharray=\"4 4\"/><path d=\"M316 210V250M311 210H321M311 250H321\"/><path d=\"M99 42V17l-4 7m4-7 4 7\" stroke=\"#344658\" stroke-width=\"1.5\"/><path d=\"M126 66H166M126 193H183\"/></g>\n<g fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.4\" stroke-linejoin=\"round\"><text x=\"98\" y=\"12\" text-anchor=\"middle\">上向き</text><text x=\"136\" y=\"62\" text-anchor=\"end\">A</text><text x=\"136\" y=\"189\" text-anchor=\"end\">B</text><text x=\"286\" y=\"53\">大気 P₀</text><text x=\"286\" y=\"177\">大気 P₀</text><text x=\"176\" y=\"105\">気体 pₐ</text><text x=\"187\" y=\"237\">液体</text><text x=\"301\" y=\"114\">ヒーター</text><text x=\"284\" y=\"139\">気密な貫通部</text><text x=\"325\" y=\"234\">x</text><text x=\"78\" y=\"245\">外の液面</text><text x=\"79\" y=\"303\">大きな水槽</text><text x=\"126\" y=\"111\" text-anchor=\"end\">面積 Sₐ</text><text x=\"136\" y=\"217\" text-anchor=\"end\">面積 Sᵦ</text><text x=\"283\" y=\"263\">密度 ρ</text></g><path d=\"M139 107H166M139 213H182M279 136L226 125\" stroke=\"#8795a0\" fill=\"none\"/>\n</svg>",
+    "caption": "図1　液体が B に接している途中の状態。ピストン同士の変位は常に等しい。寸法は模式的に示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>外の液面と筒内の液面の圧力の差から、液体が B に接しているときの \\(p_{\\mathrm B}\\) を \\(P_0,\\rho,g,x\\) で表せ。液体が B から離れ始める変位を \\(H\\) とし、\\(H\\) と液面の高さ \\(h\\) を求めよ。なお、\\(h\\) は \\(x\\) の値によって場合分けして示せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>A、B、連結棒を一つの物体として考え、力のつり合いから \\(p_{\\mathrm A}\\) を求めよ。さらに \\(x\\) が \\(H\\) より小さいときの \\(p_{\\mathrm A}\\) の増加率（変位に対するグラフの傾き）と、\\(H\\) を超えた後の \\(p_{\\mathrm A}\\) の値を求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>断面積 \\(S_{\\mathrm A}=1.0\\times10^{-2}\\,\\mathrm{m^2}\\)、大気圧 \\(P_0=1.0\\times10^5\\,\\mathrm{Pa}\\)、液体の密度 \\(\\rho=1.0\\times10^3\\,\\mathrm{kg/m^3}\\)、重力加速度 \\(g=10\\,\\mathrm{m/s^2}\\) の条件で、次の値を得た。</p><table><thead><tr><th>\\(x\\) (\\(\\mathrm m\\))</th><th>0</th><th>4.0</th><th>14</th></tr></thead><tbody><tr><th>\\(p_{\\mathrm A}\\) (\\(\\mathrm{kPa}\\))</th><td>120</td><td>140</td><td>170</td></tr></tbody></table><p>\\(M\\) と \\(S_{\\mathrm B}\\) を逆算し、\\(0\\le x\\le14\\,\\mathrm m\\) で \\(p_{\\mathrm A},p_{\\mathrm B}\\) のグラフを同じ座標平面に描け。折れ点を明示せよ。さらに同じ装置で大気圧を \\(80\\,\\mathrm{kPa}\\) に変えた場合、\\(H\\) と \\(p_{\\mathrm A}\\) の最大値はそれぞれいくらになるか。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>初期状態から任意の変位 \\(x\\) までに、気体が外部にした仕事を \\(W_{\\mathrm{out}}\\) とする。圧力と体積の関係を使い、\\(0\\le x\\le H\\) および \\(x\\ge H\\) の \\(W_{\\mathrm{out}}\\) をそれぞれ文字式で求めよ。問3の最初の大気圧の条件で \\(x=H\\) および \\(x=14\\,\\mathrm m\\) の仕事を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問3の最初の大気圧の条件で、初期体積 \\(V_0=2.0\\times10^{-2}\\,\\mathrm{m^3}\\) とする。\\(x=H\\) および \\(x=14\\,\\mathrm m\\) までに気体に与えた熱量をそれぞれ求めよ。液面が上がらなくなった後も加熱を続けるとピストンは動く。追加の熱がどのようなエネルギー変化や仕事に使われるのか、熱力学第一法則を用いて説明せよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>外の液面には大気圧 \\(P_0\\) が作用しています。筒内では、同じ高さにある液体の圧力も \\(P_0\\) です。そこから高さ \\(x\\) だけ上がると液柱の重さに相当する圧力 \\(\\rho gx\\) が減ります。B の下面に液体が接する間は \\(h=x\\) なので、</p>\\[p_{\\mathrm B}=P_0-\\rho gx.\\]<p>液体は負の絶対圧を支えないという条件から、接触したまま上がれる限界は \\(p_{\\mathrm B}=0\\) となる高さです。</p>\\[\\boxed{H=\\frac{P_0}{\\rho g}}.\\]<p>それ以上 B を上げても液面は \\(H\\) にとどまり、ピストンと液面の間に隙間ができます。したがって</p>\\[\\boxed{h=\\begin{cases}x&(0\\le x\\le H),\\\\H&(x\\ge H),\\end{cases}\\quad p_{\\mathrm B}=\\begin{cases}P_0-\\rho gx&(0\\le x\\le H),\\\\0&(x\\ge H).\\end{cases}}\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>二つのピストンと棒を一体として扱うと、棒と各ピストンの間の力は内部の力なので、全体のつり合いの式には現れません。上向きに A、B の下面の圧力による力、下向きにそれぞれの上面の大気圧による力と全体の重力が働きます。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 420 258\" role=\"img\" aria-label=\"連結された二つのピストンと棒に働く力。各ピストンの上面に下向きの大気圧の力、下面に上向きの圧力の力、全体に下向きの重力。上を正とする。\"><g fill=\"#dce4ea\" stroke=\"#344658\" stroke-width=\"2\"><rect x=\"159\" y=\"62\" width=\"102\" height=\"13\"/><rect x=\"178\" y=\"202\" width=\"64\" height=\"13\"/></g><path d=\"M210 75V202\" stroke=\"#344658\" stroke-width=\"5\"/><g fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"><path d=\"M176 112V75l-5 8m5-8 5 8M191 247V215l-5 8m5-8 5 8\"/></g><g stroke=\"#a64b21\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M245 29V62l-5-8m5 8 5-8M229 169V202l-5-8m5 8 5-8M210 126V159l-5-8m5 8 5-8\"/></g><g stroke=\"#344658\" fill=\"none\"><path d=\"M53 100V58l-4 7m4-7 4 7\"/></g><g fill=\"#263746\" font-size=\"14\" stroke=\"white\" stroke-width=\"2\" paint-order=\"stroke fill\"><text x=\"48\" y=\"51\">+</text><text x=\"149\" y=\"101\" text-anchor=\"end\">pₐSₐ</text><text x=\"263\" y=\"38\">P₀Sₐ</text><text x=\"150\" y=\"239\" text-anchor=\"end\">pᵦSᵦ</text><text x=\"249\" y=\"178\">P₀Sᵦ</text><text x=\"228\" y=\"143\">Mg</text><text x=\"280\" y=\"75\">A</text><text x=\"253\" y=\"215\">B</text></g><path d=\"M150 98H170M150 235H185\" fill=\"none\" stroke=\"#8795a0\"/></svg><figcaption>図2　可動部全体の自由物体図。矢印は作用面を区別するために横にずらして表示した。下側が真空の場合は \\(p_{\\mathrm B}S_{\\mathrm B}=0\\)。</figcaption></figure><p>上向きを正として、準静的な力のつり合いは</p>\\[p_{\\mathrm A}S_{\\mathrm A}+p_{\\mathrm B}S_{\\mathrm B}-P_0S_{\\mathrm A}-P_0S_{\\mathrm B}-Mg=0.\\]<p>上の気体の圧力について解きます。</p>\\[p_{\\mathrm A}=P_0+\\frac{Mg}{S_{\\mathrm A}}+\\frac{S_{\\mathrm B}}{S_{\\mathrm A}}(P_0-p_{\\mathrm B}).\\]<p>初期圧を \\(p_i=P_0+Mg/S_{\\mathrm A}\\) とおき、問1の結果を代入すれば</p>\\[\\boxed{p_{\\mathrm A}=\\begin{cases}p_i+\\dfrac{S_{\\mathrm B}}{S_{\\mathrm A}}\\rho gx&(0\\le x\\le H),\\\\p_i+\\dfrac{S_{\\mathrm B}}{S_{\\mathrm A}}P_0&(x\\ge H).\\end{cases}}\\]<p>液柱が上がる間の傾きは \\(\\boxed{(S_{\\mathrm B}/S_{\\mathrm A})\\rho g}\\) です。限界後は B の下の圧力がゼロのまま変わらないため、気体の圧力も一定になります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>初期状態では B の上下とも大気圧が作用しているので、B の断面積による寄与はありません。問2の初期圧から</p>\\[\\begin{aligned}M&=\\frac{(p_i-P_0)S_{\\mathrm A}}g\\\\&=\\frac{(120-100)\\times10^3\\times0.010}{10}\\\\&=\\boxed{20\\,\\mathrm{kg}}.\\end{aligned}\\]<p>液面が離れ始める高さは</p>\\[H=\\frac{100000}{1000\\times10}=\\boxed{10\\,\\mathrm m}.\\]<p>したがって最初の二点はいずれも液体が B に接している領域の測定値です。傾きから断面積を求めると、</p>\\[\\begin{aligned}\\frac{S_{\\mathrm B}}{S_{\\mathrm A}}\\rho g&=\\frac{(140-120)\\times10^3}{4.0}\\\\&=5000\\,\\mathrm{Pa/m},\\\\ S_{\\mathrm B}&=\\frac{5000\\times0.010}{1000\\times10}\\\\&=\\boxed{5.0\\times10^{-3}\\,\\mathrm{m^2}}.\\end{aligned}\\]<p>この面積比は \\(0.50\\) です。上の気体の限界圧は \\(120+0.50\\times100=170\\,\\mathrm{kPa}\\) と予測され、14 m の測定値と一致します。下側は \\(100\\,\\mathrm{kPa}\\) から 1 m あたり \\(10\\,\\mathrm{kPa}\\) ずつ減少し、10 m でゼロになります。両方とも折れ点以後は一定です。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 420 245\" role=\"img\" aria-label=\"圧力対ピストン変位。上室は120 kPaから10 mで170 kPaまで上昇し、その後一定。下側は100 kPaから10 mでゼロとなり、その後ゼロ。\"><g fill=\"none\" stroke=\"#344658\" stroke-width=\"1.5\"><path d=\"M58 25V190H390\"/><path d=\"M58 190V195M286 190V195M377 190V195M53 190H58M53 101H58M53 83H58M53 38H58\"/></g><path d=\"M286 190V38\" stroke=\"#8795a0\" stroke-dasharray=\"4 4\"/><path d=\"M58 83L286 38H377\" stroke=\"#195f99\" stroke-width=\"3\" fill=\"none\"/><path d=\"M58 101L286 190H377\" stroke=\"#a64b21\" stroke-width=\"3\" stroke-dasharray=\"8 4\" fill=\"none\"/><g fill=\"#263746\" font-size=\"13\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"10\" y=\"14\">p (kPa)</text><text x=\"51\" y=\"194\" text-anchor=\"end\">0</text><text x=\"51\" y=\"105\" text-anchor=\"end\">100</text><text x=\"51\" y=\"87\" text-anchor=\"end\">120</text><text x=\"51\" y=\"42\" text-anchor=\"end\">170</text><text x=\"58\" y=\"209\" text-anchor=\"middle\">0</text><text x=\"286\" y=\"209\" text-anchor=\"middle\">10</text><text x=\"377\" y=\"209\" text-anchor=\"middle\">14</text><text x=\"393\" y=\"231\" text-anchor=\"end\">x (m)</text><text x=\"319\" y=\"30\" fill=\"#195f99\">pₐ（実線）</text><text x=\"105\" y=\"146\" fill=\"#a64b21\">pᵦ（破線）</text></g></svg><figcaption>図3　圧力と変位のグラフ。折れ点は \\(x=10\\,\\mathrm m\\)。</figcaption></figure><p>大気圧のみを \\(80\\,\\mathrm{kPa}\\) に変えると、初期圧は \\(80+20=100\\,\\mathrm{kPa}\\) となります。液面が追随できる高さは</p>\\[H'=\\frac{80000}{1000\\times10}=\\boxed{8.0\\,\\mathrm m},\\]<p>上の気体の最大圧力は</p>\\[p'_{\\mathrm A,max}=100+0.50\\times80=\\boxed{140\\,\\mathrm{kPa}}.\\]<p>傾き自体は断面積比、密度、重力加速度で決まるため変化しません。大気圧は折れ点の位置を変えます。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>気体の体積は \\(V=V_0+S_{\\mathrm A}x\\) です。したがって気体がした仕事は \\(p_{\\mathrm A}\\)–\\(V\\) グラフの面積であり、問3の圧力–変位グラフの面積に \\(S_{\\mathrm A}\\) を掛けても求められます。</p><p>\\(0\\le x\\le H\\) では圧力が直線的に増えるので台形の面積を使います。</p>\\[\\begin{aligned}W_{\\mathrm{out}}&=\\frac{p_i+p_{\\mathrm A}(x)}2 S_{\\mathrm A}x\\\\&=p_i S_{\\mathrm A}x+\\frac12\\rho g S_{\\mathrm B}x^2. \\end{aligned}\\]<p>よって最初の範囲では</p>\\[\\boxed{W_{\\mathrm{out}}=(P_0S_{\\mathrm A}+Mg)x+\\frac12\\rho g S_{\\mathrm B}x^2}.\\]<p>\\(x\\ge H\\) では、まず限界までの台形、その後の一定圧力の長方形を足します。限界での圧力を \\(p_* = p_i+(S_{\\mathrm B}/S_{\\mathrm A})P_0\\) とおけば</p>\\[\\boxed{W_{\\mathrm{out}}=W_{\\mathrm{out}}(H)+p_*S_{\\mathrm A}(x-H)}.\\]<p>ここで \\(W_{\\mathrm{out}}(H)=(P_0S_{\\mathrm A}+Mg)H+\\rho gS_{\\mathrm B}H^2/2\\) です。</p><p>数値を代入すると、10 m までは</p>\\[\\begin{aligned}W_{\\mathrm{out}}(H)&=\\frac{120+170}{2}\\times10^3\\\\&\\quad\\times0.010\\times10\\\\&=\\boxed{14.5\\,\\mathrm{kJ}},\\end{aligned}\\]<p>14 m まではさらに \\(170\\times10^3\\times0.010\\times4.0=6800\\,\\mathrm J\\) を加えて</p>\\[\\boxed{W_{\\mathrm{out}}(14\\,\\mathrm m)=21.3\\,\\mathrm{kJ}}.\\]<p>限界までの式の二次の項は、持ち上がった液体（質量 \\(\\rho S_{\\mathrm B}x\\)）の重心が \\(x/2\\) だけ上がったことによる位置エネルギーの増加にも等しくなります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>単原子分子理想気体の内部エネルギーは \\(U=3nRT/2=3p_{\\mathrm A}V/2\\) です。温度を個別に求めなくても、圧力と体積から内部エネルギーの増加が分かります。</p>\\[\\Delta U(x)=\\frac32\\{p_{\\mathrm A}(x)(V_0+S_{\\mathrm A}x)-p_iV_0\\}.\\]<p>気体が外部にした仕事を \\(W_{\\mathrm{out}}\\)、外部が気体にした仕事を \\(W_{\\mathrm{on}}\\) とすると \\(W_{\\mathrm{on}}=-W_{\\mathrm{out}}\\) です。熱力学第一法則 \\(\\Delta U=Q+W_{\\mathrm{on}}\\) より、</p>\\[Q=\\Delta U+W_{\\mathrm{out}}.\\]<p>10 m での体積は \\(0.020+0.010\\times10=0.120\\,\\mathrm{m^3}\\) なので</p>\\[\\begin{aligned}\\Delta U(H)&=\\frac32(170000\\times0.120-120000\\times0.020)\\\\&=27.0\\,\\mathrm{kJ},\\\\Q(H)&=27.0+14.5=\\boxed{41.5\\,\\mathrm{kJ}}.\\end{aligned}\\]<p>14 m での体積は \\(0.160\\,\\mathrm{m^3}\\) です。同じように</p>\\[\\begin{aligned}\\Delta U(14\\,\\mathrm m)&=\\frac32(170000\\times0.160-120000\\times0.020)\\\\&=37.2\\,\\mathrm{kJ},\\\\Q(14\\,\\mathrm m)&=37.2+21.3=\\boxed{58.5\\,\\mathrm{kJ}}.\\end{aligned}\\]<p>10 m から 14 m までの追加熱は \\(58.5-41.5=17.0\\,\\mathrm{kJ}\\) です。そのうち \\(10.2\\,\\mathrm{kJ}\\) は膨張している気体の内部エネルギーの増加、\\(6.8\\,\\mathrm{kJ}\\) は外部への仕事です。</p><p>この区間では液柱の高さは一定なので、その重力による位置エネルギーは増えません。それでも、連結したピストンを大気圧と重力に逆らって上げる必要があります。つまり仕事は \\(P_0(S_{\\mathrm A}+S_{\\mathrm B})(x-H)+Mg(x-H)\\) に使われます。上の気体が一定圧力で膨張するには温度も上がるため、内部エネルギーも増えます。</p>"
+    }
+  ],
+  "numericalResult": "M=20 kg、Sᵦ=5.0×10⁻³ m²、H=10 m、pₐ,max=170 kPa。80 kPaではH'=8.0 m、p'ₐ,max=140 kPa。仕事14.5 kJ・21.3 kJ、熱41.5 kJ・58.5 kJ。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      3,
+      4,
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      5
+    ]
+  },
+  "animation": {
+    "kind": "thm-017",
+    "afterQuestion": 5,
+    "params": {
+      "SA": 0.01,
+      "SB": 0.005,
+      "M": 20,
+      "P0": 100000,
+      "rho": 1000,
+      "g": 10,
+      "V0": 0.02,
+      "maxX": 14,
+      "duration": 10
+    },
+    "caption": "図4　準静的な位置の変化。再生時間は実際の加熱時間ではない。模式図の寸法は画面に収まるよう縮めている。",
+    "learningGoal": "同じ変位で上がる二つのピストン、途中で止まる液面、二つの圧力と仕事・熱量の変化を対応させる。"
+  },
+  "lecture": {
+    "title": "液面の限界を決める静水圧と蒸気圧",
+    "html": "<p>高校解答では、液体の密度を一定として圧力差を \\(\\rho gh\\) で表しました。より一般に、鉛直座標を \\(z\\) として、断面積 \\(S\\)、厚さ \\(\\Delta z\\) の薄い液体層を切り出します。下面からの上向きの圧力による力、上面からの下向きの力、重力のつり合いは</p>\\[p(z)S-p(z+\\Delta z)S-\\rho(z)gS\\Delta z=0.\\]<p>断面積を消去して \\(\\Delta z\\) で割り、層を薄くすると、鉛直方向の圧力勾配が得られます。</p>\\[\\frac{dp}{dz}=-\\rho(z)g.\\]<p>外の液面 \\(z=0\\) で \\(p(0)=P_0\\) という境界条件から</p>\\[p(h)=P_0-\\int_0^h \\rho(z)g\\,dz.\\]<p>密度が一定なら問1の結果に戻ります。ただし実在の液体では蒸気圧 \\(p_v\\) があるので、静的な液面の上にその圧力の蒸気が存在すると考えれば、限界は</p>\\[H_v=\\frac{P_0-p_v}{\\rho g}.\\]<p>この場合、限界後の下面圧はゼロではなく \\(p_v\\) です。問2の力のつり合いに代入すると、上の気体の圧力の一定値も \\(p_i+(S_{\\mathrm B}/S_{\\mathrm A})(P_0-p_v)\\) に変わります。蒸気圧は液体の温度に依存します。実際の装置では液体の流れ、摩擦、漏れ、気泡の生成なども関係するため、静的な理想値がそのまま動的な吸上げ高さになるとは限りません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>このおじさんは、二つのピストンを連動させれば液面をどこまで高くできるか、加熱による仕事の行き先とともに調べていました。大気圧が液柱を支えられる高さには限界があり、圧力測定に用いる液柱式の気圧計も同じ静水圧の関係を利用します。実際の吸上げ装置では蒸気圧や流動損失のため、理想的な上限より低くなることがあります。おじさんは限界を超えてピストンを動かすための熱量まで計算しましたが、そこで液体は増えませんでした。</p>"
+  },
+  "sources": [
+    {
+      "title": "大阪大学 2007年度 一般前期 物理 第III問（改題相当）",
+      "url": "https://shotosha.com/medical-school/kako/osaka-u-kako",
+      "scope": "2026-12-30〜31、提供問題冊子の印刷p.7–9を画像照合。上下連結ピストンと液柱の一般機構を参考に独立作問した。解答は大阪大学公表のものではない。第三者配布版の文章・図・解答用紙は掲載しない。"
+    },
+    {
+      "title": "大阪大学 入学試験問題等の利用について（2026年11月）",
+      "url": "https://www.osaka-u.ac.jp/ja/admissions/faculty/general/files/dwmosh/@@download/file",
+      "scope": "2026-12-31画像確認。大学の権利部分は条件付き利用、改題・年度・入試種別・非公式解答の明示。第三者素材は別権利。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 14.2 Measuring Pressure",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure",
+      "scope": "2026-12-31確認。絶対圧、液柱と大気圧の一般関係。"
+    }
+  ],
+  "rightsReview": "大阪大学2007年度一般前期物理IIIの一般的な上下連結ピストン機構・動作・液柱の追随限界を維持。異なる断面積と可動部質量、測定値からの逆算、大気圧比較、限界後の熱量を独立設計。原典文章・図・数値・穴埋め誘導・第三者編集物を使用せず、改題相当と非公式解答を明記。大学の2026年11月条件を確認。2007年度の訂正公開資料は探索で発見できず、不存在を断定しない。",
+  "verification": "高校標準の静水圧、力のつり合い、台形面積、状態方程式、熱力学第一法則で全問自己試解。独立したエネルギー分解、折れ点連続性、圧力と断面積の逆算、数値・単位・境界を固有テストで検証する。独立人間試解・実機検証は未実施。"
+}
