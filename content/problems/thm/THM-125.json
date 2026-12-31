@@ -1,0 +1,151 @@
+{
+  "id": "THM-125",
+  "title": "二つのピストンを操って圧力を戻すおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "保存則",
+    "熱機関",
+    "近似",
+    "グラフ"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-WORK-01",
+    "THM-FIRST-01",
+    "THM-CYCLE-01",
+    "THM-ENGINE-01"
+  ],
+  "prerequisites": [
+    "理想気体の状態方程式",
+    "単原子分子理想気体の内部エネルギー",
+    "圧力と体積のグラフの面積",
+    "熱力学第一法則"
+  ],
+  "assumptions": [
+    "管・再生器の気体の体積は無視する。温度差はあるが、操作を十分ゆっくり行い、気体の圧力は両容器で同一とする。",
+    "再生器は気体が低温側から高温側へ移るときに熱を渡し、逆方向では受け取る。各容器について、連通管を通る気体の移動とそれに伴う熱・仕事によるエネルギーの出入りは一周で正味ゼロとする。再生器と容器の外部との直接の熱交換、熱源間の直接伝熱、摩擦はない。"
+  ],
+  "problem": "<p>あるおじさんは、独立して動かせるピストンを備えた二つの同形の縦型容器を細い管でつなぎ、管の途中に熱を蓄えたり渡したりする再生器を取り付けた。容器と管には合計 \\(n\\) mol の単原子分子理想気体を封入した。容器底面はそれぞれ高温熱源、低温熱源に接しており、気体の絶対温度は高温側が \\(rT\\)、低温側が \\(T\\) に保たれる。ただし \\(r>1\\) とし、気体定数を \\(R\\) とする。両容器の体積を \\(V_{\\mathrm h},V_{\\mathrm c}\\)、総体積を \\(V\\)、共通圧力を \\(p\\) とする。</p><p>初め（状態 A）は \\(V_{\\mathrm h}=2L,\\ V_{\\mathrm c}=L,\\ p=P\\) である。おじさんは次の三段階の操作をゆっくり繰り返した。</p><ol><li>A→B：圧力を \\(P\\) に保ち、総体積を \\((3+b)L\\) に増やす。</li><li>B→C：総体積を \\((3+b)L\\) に保ち、圧力を \\((1-\\varepsilon)P\\) に下げる。</li><li>C→A：圧力が総体積の一次関数となるように両ピストンを調整し、初期状態に戻す。</li></ol><p>ただし \\(0&lt;b&lt;r-1\\)、\\(0&lt;\\varepsilon&lt;1-(1+2/r)/3\\) とする。気体が外にする仕事を正とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 245\" role=\"img\" aria-label=\"高温側と低温側の縦型シリンダーを底部の連通管と再生器で接続。独立したピストンと熱源。\"><g stroke=\"#344658\" stroke-width=\"2\" fill=\"none\"><path d=\"M40 30V183H164V169 M164 151V30 M256 30V151 M256 169V183H380V30\"/><path d=\"M164 151H256M164 169H256\" stroke-width=\"2\"/><path d=\"M102 12V66 M318 54V108\" stroke-width=\"5\"/></g><path d=\"M42 77H162V181H42Z\" fill=\"#ffedd5\"/><path d=\"M258 119H378V181H258Z\" fill=\"#dbeafe\"/><rect x=\"40\" y=\"66\" width=\"124\" height=\"11\" fill=\"#aab8c2\" stroke=\"#344658\"/><rect x=\"256\" y=\"108\" width=\"124\" height=\"11\" fill=\"#aab8c2\" stroke=\"#344658\"/><rect x=\"164\" y=\"152\" width=\"92\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"193\" y=\"143\" width=\"34\" height=\"34\" rx=\"4\" fill=\"#aab8c2\" stroke=\"#344658\"/><path d=\"M199 148v24m7-24v24m7-24v24m7-24v24\" stroke=\"#566b7a\"/><rect x=\"40\" y=\"183\" width=\"124\" height=\"38\" rx=\"4\" fill=\"#ffedd5\" stroke=\"#a64b21\"/><rect x=\"256\" y=\"183\" width=\"124\" height=\"38\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#195f99\"/><g fill=\"#263746\" font-size=\"13\" text-anchor=\"middle\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"102\" y=\"100\">高温側</text><text x=\"102\" y=\"123\" font-family=\"Times New Roman,serif\" font-style=\"italic\">V<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">h</tspan></text><text x=\"318\" y=\"137\">低温側</text><text x=\"318\" y=\"155\" font-family=\"Times New Roman,serif\" font-style=\"italic\">V<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">c</tspan></text><text x=\"210\" y=\"134\">再生器</text><text x=\"102\" y=\"207\">高温熱源</text><text x=\"318\" y=\"207\">低温熱源</text></g></svg>",
+    "caption": "図1　二つの独立ピストンと連通管・再生器。容器内の高さは模式的に表す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "初めの圧力を \\(\\displaystyle P\\) とする。初期状態の物質量 \\(n\\) と \\(P,L,T,r,R\\) の関係を求めよ。一般の状態について、総体積 \\(V=V_{\\mathrm h}+V_{\\mathrm c}\\) と圧力 \\(p\\) から高温側・低温側の体積を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "状態 A、B、C の各容器の体積を \\(L,r,b,\\varepsilon\\) で表せ。また、気体全体の内部エネルギーの A から B、B から C への変化を求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "横軸を総体積 \\(V\\)、縦軸を圧力 \\(p\\) とするグラフに一周の経路を描き、気体全体が両ピストンにする正味の仕事 \\(W\\) を求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "B から C では総体積が変わらない。高温側ピストンに気体がする仕事 \\(Y_{\\mathrm{BC}}\\) を \\(\\varepsilon\\) の一次まで求めよ。ただし、圧力の変化が小さい場合、仕事を変化前の圧力と符号付き体積変化の積で近似できる。二次以上を無視する。"
+    },
+    {
+      "id": 5,
+      "html": "サイクル全体で高温側ピストンに気体がする正味の仕事を \\(Y_{\\mathrm h}\\) とする。B→C と C→A の圧力範囲を同じ細かな区間に分けることを考え、問(1)の体積の式を利用して \\(Y_{\\mathrm h}/W\\) を求めよ。低温側の正味の仕事の符号も求めよ。"
+    },
+    {
+      "id": 6,
+      "html": "高温熱源から気体への正味の熱量 \\(Q_{\\mathrm h}\\)、低温熱源が受け取る正味の熱量 \\(Q_{\\mathrm c}\\) と効率 \\(\\eta=W/Q_{\\mathrm h}\\) を求めよ。ここで \\(r=3\\)、\\(P=2.0\\times10^5\\,\\mathrm{Pa}\\)、\\(L=3.0\\times10^{-3}\\,\\mathrm{m^3}\\)、\\(b=0.50\\)、\\(\\varepsilon=0.020\\) として、各熱量と仕事を有効数字2桁、効率を百分率で求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>高温側と低温側の物質量をそれぞれ \\(n_{\\mathrm h},n_{\\mathrm c}\\) とすると、温度は違っても圧力は共通です。状態方程式を各容器に適用して足します。</p>\\[n=n_{\\mathrm h}+n_{\\mathrm c}=\\frac{pV_{\\mathrm h}}{rRT}+\\frac{pV_{\\mathrm c}}{RT}.\\]<p>状態 A では高温側が \\(2L\\)、低温側が \\(L\\) なので</p>\\[nRT=P L(1+2/r).\\]<p>以後 \\(K=nRT=PL(1+2/r)\\) とおきます。一般の状態では \\(V_{\\mathrm h}/r+V_{\\mathrm c}=K/p\\) と \\(V_{\\mathrm h}+V_{\\mathrm c}=V\\) が同時に成り立ちます。後者から前者を引くと、</p>\\[\\begin{aligned}V_{\\mathrm h}&=\\frac{r}{r-1}\\left(V-\\frac Kp\\right),\\\\ V_{\\mathrm c}&=\\frac{rK/p-V}{r-1}.\\end{aligned}\\]<p>圧力と総体積を決めると、各ピストンの位置が決まることになります。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>問(1)の式に各状態の圧力と総体積を代入します。A は初期条件そのものです。B は圧力が同じで総体積が \\(bL\\) 増えます。</p>\\[\\begin{aligned}V_{\\mathrm{hA}}&=2L,&V_{\\mathrm{cA}}&=L,\\\\ V_{\\mathrm{hB}}&=2L+\\frac{rbL}{r-1},\\\\ V_{\\mathrm{cB}}&=L-\\frac{bL}{r-1}.\\end{aligned}\\]<p>C では B から総体積を保ち、圧力だけを \\((1-\\varepsilon)P\\) に下げます。したがって高温側の体積は減り、その分だけ低温側が増えます。</p>\\[\\begin{aligned}d&=\\frac{(r+2)L}{r-1}\\frac{\\varepsilon}{1-\\varepsilon},\\\\ V_{\\mathrm{hC}}&=V_{\\mathrm{hB}}-d,\\\\ V_{\\mathrm{cC}}&=V_{\\mathrm{cB}}+d.\\end{aligned}\\]<p>単原子分子理想気体の内部エネルギーは、両容器の物質量が変わっても、各室で \\(U_i=3pV_i/2\\) です。よって全体では \\(U=3pV/2\\) となります。</p>\\[\\Delta U_{\\mathrm{AB}}=\\frac32 PbL,\\qquad \\Delta U_{\\mathrm{BC}}=-\\frac32\\varepsilon P(3+b)L.\\]<p>これは気体だけの内部エネルギーの変化であり、再生器の蓄熱量の変化を含みません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>両ピストンにする微小な仕事の和は、共通圧力に総体積の増分を掛けたものです。したがって全体の仕事は総体積のグラフの符号付き面積で求められます。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"総体積と圧力のグラフ。AからBは水平右向き、BからCは垂直下向き、CからAは斜め左上向き。三角形の面積が正味の仕事。\"><path d=\"M65 18V190H380m-7-4 7 4-7 4M65 18l-4 7m4-7 4 7\" stroke=\"#344658\" fill=\"none\"/><path d=\"M130 50H320V140Z\" fill=\"#dbeafe\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M219 45l8 5-8 5M315 90l5 8 5-8M235 94l-8-4 1 9\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M65 50H130M65 140H320M130 50V190M320 140V190\" stroke=\"#8795a0\" stroke-dasharray=\"4 4\" fill=\"none\"/><g fill=\"#263746\" font-size=\"12\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"49\" y=\"53\" text-anchor=\"end\" font-style=\"italic\">P</text><text x=\"59\" y=\"144\" text-anchor=\"end\" font-family=\"Times New Roman,serif\">(1−ε)P</text><text x=\"130\" y=\"208\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">3L</text><text x=\"320\" y=\"208\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\">(3+b)L</text><text x=\"121\" y=\"42\">A</text><text x=\"326\" y=\"42\">B</text><text x=\"327\" y=\"150\">C</text><text x=\"51\" y=\"18\" font-style=\"italic\">p</text><text x=\"378\" y=\"222\" text-anchor=\"end\" font-style=\"italic\">V</text><text x=\"250\" y=\"80\" text-anchor=\"middle\">正味の仕事</text></g></svg><figcaption>図2　状態の経路。縦方向の変化では総体積が変わらず、全体の仕事はゼロです。</figcaption></figure>\\[\\begin{aligned}W_{\\mathrm{AB}}&=PbL,\\\\W_{\\mathrm{BC}}&=0,\\\\W_{\\mathrm{CA}}&=-\\frac{P+(1-\\varepsilon)P}{2}bL.\\end{aligned}\\]<p>圧縮に要する仕事は台形の面積なので負です。差を取ると、三角形の面積になります。</p>\\[W=\\frac12\\varepsilon PbL>0.\\]"
+    },
+    {
+      "id": 4,
+      "html": "<p>総体積が一定でも個々のピストンは動きます。問(2)の結果から高温側の符号付き体積変化は \\(-d\\) です。変化前の圧力を使うと</p>\\[Y_{\\mathrm{BC}}\\simeq-Pd=-\\frac{P(r+2)L}{r-1}\\frac{\\varepsilon}{1-\\varepsilon}.\\]<p>\\(\\varepsilon/(1-\\varepsilon)=\\varepsilon+\\varepsilon^2/(1-\\varepsilon)\\) なので、二次以上を捨てれば</p>\\[Y_{\\mathrm{BC}}\\simeq-\\frac{r+2}{r-1}PL\\varepsilon.\\]<p>負号は高温側の気体が圧縮されることを示します。圧力を初めの値で代表させる誤差も、体積変化が一次で圧力差が一次なので二次です。低温側には逆符号の仕事が生じ、全体では正確にゼロになります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問(1)の式の係数を \\(a=r/(r-1)\\) とおくと、高温側の体積変化は、任意の短い区間で</p>\\[\\Delta V_{\\mathrm h}=a\\Delta V-aK\\Delta(1/p).\\]<p>圧力をその区間の代表値 \\(p_*\\) とすると、仕事は \\(p_*\\Delta V_{\\mathrm h}=a p_*\\Delta V-aKp_*\\Delta(1/p)\\) に近づきます。第1項は全体の仕事の \\(a\\) 倍です。第2項については A→B では圧力一定なのでゼロです。B→C と C→A では同じ圧力区間を逆順に通るので、同じ代表圧力を選べば各区間の \\(\\Delta(1/p)\\) が正負反対になり、すべて相殺します。</p><p>区間を十分細かくした極限ではこの仕事の計算は厳密になります。したがって</p>\\[Y_{\\mathrm h}=\\frac r{r-1}W,\\qquad Y_{\\mathrm c}=W-Y_{\\mathrm h}=-\\frac{W}{r-1}.\\]<p>高温側から得る仕事の一部を低温側の圧縮に使い、差だけが外部に残ります。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>高温側の気体は一周後に物質量・温度・体積が元に戻るので内部エネルギーの変化はゼロです。また、問題の理想的再生条件では連通管経由のエネルギー収支は一周でゼロです。第一法則から、熱源からの正味の受熱が高温側の仕事に等しくなります。低温側については外に放出する熱を正にとります。</p>\\[\\begin{aligned}Q_{\\mathrm h}&=Y_{\\mathrm h}=\\frac r{r-1}W,\\\\Q_{\\mathrm c}&=-Y_{\\mathrm c}=\\frac W{r-1},\\\\\\eta&=\\frac{W}{Q_{\\mathrm h}}=1-\\frac1r.\\end{aligned}\\]<p>ここで数値を代入します。</p>\\[\\begin{aligned}W&=\\frac12(0.020)(2.0\\times10^5)\\\\&\\quad\\times(0.50)(3.0\\times10^{-3})\\\\&=3.0\\,\\mathrm J.\\end{aligned}\\]\\[\\begin{aligned}Q_{\\mathrm h}&=4.5\\,\\mathrm J,\\\\Q_{\\mathrm c}&=1.5\\,\\mathrm J,\\\\\\eta&=\\frac23\\simeq67\\%.\\end{aligned}\\]<p>熱量の差が仕事と一致します。再生器は一周で元に戻るため、繰り返しても内部に熱が蓄積し続けることはありません。</p>"
+    }
+  ],
+  "numericalResult": "正味仕事 3.0 J、高温側からの受熱 4.5 J、低温側への放熱 1.5 J、効率67%。",
+  "questionFormats": [
+    "numerical",
+    "graph"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      6
+    ],
+    "graph": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "thm-125",
+    "afterQuestion": 5,
+    "params": {
+      "r": 3,
+      "P": 200000,
+      "L": 0.003,
+      "b": 0.5,
+      "e": 0.02,
+      "duration": 10
+    },
+    "caption": "図3　準静的な操作の進み具合と総体積・圧力の状態点。実時間ではない。",
+    "learningGoal": "総体積が一定でも各ピストンが動くことと、気体の移動、圧力の変化を比較する。"
+  },
+  "lecture": {
+    "title": "再生器とエントロピー収支",
+    "html": "<p>通常解答では、移動した気体が運ぶエネルギーの一周での相殺を仮定しました。大学熱力学では開いた系の流入・流出を扱う際、内部エネルギーに流体を押し込む仕事を加えたエンタルピー \\(H=U+pV\\) を使います。単原子分子理想気体の1 molについて、\\(U=3RT/2,\\ pV=RT\\) ですから、温度 \\(\\Theta\\) におけるモルエンタルピーは \\(h=5R\\Theta/2\\) になります。</p><p>高温容器の境界で流入する気体も流出する気体も温度は \\(rT\\) です。従って一周で流入・流出した物質量が等しければ、輸送エネルギーも等しくなります。低温側も同様です。再生器は温度の差に応じたエンタルピーを蓄え、逆向きの移動で回収するという理想化です。</p><p>エントロピーは可逆な熱の移動 \\(\\delta Q_{\\mathrm{rev}}\\) に対して \\(dS=\\delta Q_{\\mathrm{rev}}/\\Theta\\) と定義される状態量です。外部の二つの熱源の温度は一定なので、一周のエントロピー変化は</p>\\[\\Delta S_{\\rm reservoirs}=-\\frac{Q_{\\mathrm h}}{rT}+\\frac{Q_{\\mathrm c}}{T}=0.\\]<p>気体と再生器も一周で元に戻る理想条件では、全系のエントロピー増加はゼロです。実機では有限温度差の伝熱、流路抵抗、摩擦などによってエントロピーが生成されます。高温熱源からの受熱を \\(Q_{\\mathrm h}>0\\)、一周のエントロピー生成を \\(S_{\\mathrm{gen}}\\ge0\\) とすると</p>\\[\\begin{aligned}S_{\\mathrm{gen}}&=Q_{\\mathrm c}/T-Q_{\\mathrm h}/(rT),\\\\ \\eta&=1-1/r-TS_{\\mathrm{gen}}/Q_{\\mathrm h}.\\end{aligned}\\]<p>従って理想値 \\(1-1/r\\) は上限です。三角形の経路そのものがカルノーサイクルという意味ではなく、損失のない再生条件で熱効率がその上限に等しくなることを示しています。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>高温部と低温部にピストンを持つアルファ型スターリング機関では、気体を二つの空間の間で行き来させ、再生器で熱を回収します。外部の熱源から仕事を得る方式で、廃熱回収などへの応用が研究されています。本問の三角形の経路は実際のクランク機構の運動ではなく、二つのピストンを独立制御した理想的な操作です。おじさんは圧力と体積を毎回元に戻すことに成功しました。得られた仕事を何に使うかは、決めていなかったようです。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学2009年物理 第2問（ユーザー提示画像5–7頁）",
+      "url": "https://www.waseda.jp/inst/admission/undergraduate/past-test/",
+      "scope": "2026-12-31画像確認。リンクは大学の過去問案内・二次利用条件であり、2009年原本の公式掲載は未確認。二室・連通管・再生器の機能的構成のみ着想。原文・図・数値・設問配列を転用しない。"
+    },
+    {
+      "title": "Ohio University, Israel Urieli, Stirling Engine Configurations",
+      "url": "https://people.ohio.edu/urieli/stirling/engines/engines.html",
+      "scope": "2026-12-31本文確認。アルファ型の独立ピストン、再生器・熱交換器、廃熱利用の科学的根拠。図・文章不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 3.2 Work, Heat, and Internal Energy",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-2-work-heat-and-internal-energy",
+      "scope": "2026-12-31本文確認。仕事と状態図、内部エネルギーの一般法則。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 4.5 The Carnot Cycle",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/4-5-the-carnot-cycle",
+      "scope": "2026-12-31本文確認。可逆熱機関の効率上限。"
+    }
+  ],
+  "rightsReview": "原典起点の独立制作。大学の二次利用許諾注意を確認、許諾取得はしていない。一般的なアルファ型再生機関の二容器・独立ピストン・連通管・熱源・再生器のみ維持。原典の四辺長方形経路、同体積初期条件・固定温度比・設問配列は採用せず、三角形の経路と可変温度比、内部エネルギー・圧力区間の相殺証明・数値を独立設計。画像・文章の転載なし。",
+  "verification": "自己試解：状態方程式・代数・三角形と台形の面積・一次近似・同一圧力区間の仕事の相殺・第一法則。別経路の数値積分と保存量を固有単体検査で確認する。独立人間試解・実機検証は未実施。"
+}
