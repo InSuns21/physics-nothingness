@@ -1,0 +1,152 @@
+{
+  "id": "EM-050",
+  "title": "磁場の分布を変えて導体棒を回し続けるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "磁場",
+    "電磁誘導",
+    "直流回路",
+    "電位",
+    "グラフ",
+    "場合分け"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-MOTIONAL-01",
+    "EM-LORENTZ-01",
+    "EM-FLUX-01",
+    "EM-FARADAY-01",
+    "EM-OHM-01",
+    "EM-POWER-01",
+    "MEC-CIRCULAR-01"
+  ],
+  "prerequisites": [
+    "導体の運動による起電力",
+    "磁束と扇形の面積",
+    "電力とジュール熱"
+  ],
+  "assumptions": [
+    "円形導線・導体棒・接点の電気抵抗、摩擦、自己誘導を無視する。負荷抵抗だけが有限の抵抗を持つ。",
+    "磁場は各試行中は定常で、軸対称。磁場変更中の過渡現象は観測しない。"
+  ],
+  "problem": "<p>あるおじさんは、半径 \\(L\\) の水平な円形導線を用意した。中心 O を軸として長さ \\(L\\) の導体棒を回転させると、棒の先端は円形導線に接したまま滑る。円形導線上の固定端子 P と軸 O は抵抗 \\(R\\) でつながっており、O を接地する。棒は上から見て反時計回りに一定角速度 \\(\\omega>0\\) で回る。</p><p>磁束密度の上向き成分 \\(B(r)\\) は、中心からの距離 \\(r\\) により次のように定まる。境界半径 \\(a\\) は \\(0<a<L\\)、\\(B_c>0\\) とする。</p>\\[B(r)=\\begin{cases}B_c &(0\\le r<a)\\\\ \\lambda B_c a/r &(a\\le r\\le L).\\end{cases}\\]<p>おじさんは外側の係数 \\(\\lambda\\) を \\(-1\\le\\lambda\\le1\\) の範囲で変更し、各定常状態における P の電位 \\(V_\\lambda\\) を測った。電流は棒の中心から先端へ流れる向きを正とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"中心Oで回転する導体棒、円形導線の固定端子P、中心とPを結ぶ負荷抵抗、二つの磁場領域\"><circle cx=\"132\" cy=\"100\" r=\"72\" fill=\"#faedda\" stroke=\"#344755\" stroke-width=\"3\"/><circle cx=\"132\" cy=\"100\" r=\"30\" fill=\"#deebf4\" stroke=\"#718291\" stroke-dasharray=\"4 3\"/><path d=\"M132 100V190H167\" fill=\"none\" stroke=\"#526474\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><rect x=\"167\" y=\"183\" width=\"48\" height=\"14\" fill=\"white\" stroke=\"#344755\" stroke-width=\"2\"/><path d=\"M215 190H244V100H204\" fill=\"none\" stroke=\"#344755\" stroke-width=\"2\"/><path d=\"M132 100L189.6 56.8\" stroke=\"#195f99\" stroke-width=\"5\"/><circle cx=\"132\" cy=\"100\" r=\"4\" fill=\"#263746\"/><circle cx=\"204\" cy=\"100\" r=\"4\" fill=\"#263746\"/><circle cx=\"189.6\" cy=\"56.8\" r=\"4\" fill=\"#195f99\"/><path d=\"M132 100H102\" stroke=\"#536879\" stroke-width=\"1.5\"/><path d=\"M203 70l-13-17 2 9m-2-9 9 3\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"1.8\"/><g font-size=\"13\" fill=\"#263746\"><text x=\"120\" y=\"117\">O</text><text x=\"211\" y=\"92\">P</text><text x=\"266\" y=\"38\">上面図</text><text x=\"266\" y=\"66\">内側：一様</text><text x=\"266\" y=\"87\">外側：半径依存</text><text x=\"266\" y=\"116\">円形導線</text><text x=\"266\" y=\"137\">青：回転導体棒</text><text x=\"15\" y=\"217\">破線：軸の下の配線（円形導線と非接触）</text></g><text x=\"109\" y=\"91\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">a</text><text x=\"158\" y=\"71\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">L</text><text x=\"208\" y=\"57\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">ω</text><text x=\"187\" y=\"178\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">R</text></svg>",
+    "caption": "図1　装置の上面図。中心と円周上の端子は軸の下の配線で抵抗につながる。磁場の境界と棒は同じ平面上に投影している。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>棒の各位置における速さと、正電荷に働く磁気力の半径方向成分を表せ。内側と外側の起電力への寄与を分けて計算し、\\(V_\\lambda\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>微小時間 \\(\\Delta t\\) に棒が横切る領域の磁束を、内側の扇形と外側の細い環状扇形に分けて求めよ。この磁束の変化から問(1)の電位を再現せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(V_\\lambda=0\\) となる係数 \\(\\lambda_0\\) を求めよ。調整範囲内で実現できる \\(a\\) の条件を示し、零点が範囲の内部にある場合の \\(V_\\lambda\\) のグラフの概形を描け。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(a,B_c\\) は未知とする。おじさんは \\(\\lambda=+1,-1\\) の二状態でそれぞれ \\(V_+,V_-\\) を測った。和と差を用いて \\(a,B_c\\) を表せ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>棒が1回転する間に外部から棒に供給する仕事 \\(W_\\lambda\\) を求めよ。電流が負の場合にも、回転を続けるための仕事が正になる理由を述べよ。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>\\(L=0.30\\,\\mathrm m\\)、\\(\\omega=20\\,\\mathrm{rad/s}\\)、\\(R=3.0\\,\\Omega\\) とする。測定値は \\(V_+=0.20\\,\\mathrm V\\)、\\(V_-=-0.12\\,\\mathrm V\\) であった。</p><p>\\(a,B_c,\\lambda_0\\) と、二状態での1回転あたりの仕事を単位に注意して求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>中心から距離 \\(r\\) の部分は速さ \\(\\omega r\\) で動きます。正電荷 \\(q\\) に働く磁気力の外向き成分は \\(q\\omega rB(r)\\) です。\\(B(r)>0\\) なら外向き、負なら内向きとなります。</p><p>半径方向の短い区間の長さを \\(\\Delta r\\) とすると、その区間の運動起電力は符号付きで \\(B(r)\\omega r\\Delta r\\)。これは動く棒の起電力への寄与であり、磁気力が粒子の全速度に対して仕事をするという意味ではありません。</p><p>内側では磁場が一定で、速さは 0 から \\(\\omega a\\) まで直線的に増加します。平均の速さは \\(\\omega a/2\\) なので、長さ \\(a\\) の部分の起電力は</p>\\[V_{\\mathrm{in}}=B_c\\frac{\\omega a}{2}\\,a=\\frac{\\omega B_ca^2}{2}.\\]<p>外側では \\(\\omega rB(r)=\\lambda\\omega B_ca\\) が一定です。したがって</p>\\[V_{\\mathrm{out}}=\\lambda\\omega B_ca(L-a).\\]<p>棒と円形導線の抵抗は無視でき、中心を電位0とするので、二つの符号付き起電力の和が P の電位です。</p>\\[\\boxed{V_\\lambda=\\omega B_c\\left[\\frac{a^2}{2}+\\lambda a(L-a)\\right]}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>回転角は \\(\\Delta\\theta=\\omega\\Delta t\\)。図2のように、棒が横切る領域を内外に分けます。</p><figure><svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"棒が微小角だけ回転して掃く扇形と外側の細い環状扇形\"><circle cx=\"135\" cy=\"107\" r=\"82\" fill=\"#faedda\" stroke=\"#60717e\"/><circle cx=\"135\" cy=\"107\" r=\"35\" fill=\"#deebf4\" stroke=\"#60717e\"/><path d=\"M135 107H217 A82 82 0 0 0 193 49 Z\" fill=\"#d6a35e\" fill-opacity=\".65\" stroke=\"#a54f22\"/><path d=\"M135 107H170 A35 35 0 0 0 159.75 82.25 Z\" fill=\"#74a7ca\" stroke=\"#195f99\"/><path d=\"M180 107 A45 45 0 0 0 166.82 75.18 L171.77 70.23 A52 52 0 0 1 187 107 Z\" fill=\"#fff\" stroke=\"#344755\"/><path d=\"M135 107H217M135 107L193 49\" stroke=\"#344755\" stroke-width=\"2\" fill=\"none\"/><text x=\"120\" y=\"125\" font-size=\"13\">O</text><text x=\"148\" y=\"101\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">Δθ</text><text x=\"168\" y=\"128\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">r</text><text x=\"222\" y=\"100\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">L</text><text x=\"155\" y=\"145\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">a</text><path d=\"M182 85L261 52\" stroke=\"#60717e\" fill=\"none\"/><text x=\"266\" y=\"52\" font-size=\"13\">細い環状扇形</text><text x=\"266\" y=\"73\" font-size=\"13\">幅 Δr</text><rect x=\"266\" y=\"107\" width=\"17\" height=\"11\" fill=\"#74a7ca\"/><text x=\"290\" y=\"117\" font-size=\"13\">内側</text><rect x=\"266\" y=\"132\" width=\"17\" height=\"11\" fill=\"#d6a35e\"/><text x=\"290\" y=\"142\" font-size=\"13\">外側</text><text x=\"20\" y=\"214\" font-size=\"13\">角度と幅は説明のため拡大</text></svg><figcaption>図2　棒が横切る扇形と、その中の細い環状扇形。</figcaption></figure><p>内側の面積は \\(a^2\\Delta\\theta/2\\) で、上向きを正とした磁束は</p>\\[\\Delta\\Phi_{\\mathrm{in}}=\\frac12B_ca^2\\Delta\\theta.\\]<p>外側の半径 \\(r\\) の細い環状扇形の面積は \\(r\\Delta\\theta\\Delta r\\) と近似できます。磁束は</p>\\[\\lambda B_c\\frac ar\\cdot r\\Delta\\theta\\Delta r=\\lambda B_ca\\Delta\\theta\\Delta r.\\]<p>半径によらないため幅 \\(L-a\\) の分を加えると</p>\\[\\Delta\\Phi_{\\mathrm{out}}=\\lambda B_ca(L-a)\\Delta\\theta.\\]<p>棒を O から先端へ進み、円弧に沿って回転前の位置へ戻る微小閉路は時計回りです。この閉路に対応する正の磁束は下向きなので、上向きを正として数えた掃過磁束を時間で割った量が外向き起電力になります。</p>\\[V_\\lambda=\\frac{\\Delta\\Phi_{\\mathrm{in}}+\\Delta\\Phi_{\\mathrm{out}}}{\\Delta t}\\]\\[=\\omega B_c\\left[\\frac{a^2}{2}+\\lambda a(L-a)\\right].\\]<p>問(1)と一致します。磁場が定常でも、導体棒が磁場を横切ることによって起電力が生じます。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(A=\\omega B_ca^2/2\\)、\\(C=\\omega B_ca(L-a)>0\\) と置くと \\(V_\\lambda=A+C\\lambda\\) です。</p>\\[\\boxed{\\lambda_0=-\\frac{A}{C}=-\\frac{a}{2(L-a)}}.\\]<p>負側の調整限界が \\(-1\\) なので、零点を実現できる条件は</p>\\[\\frac{a}{2(L-a)}\\le1,\\qquad \\boxed{a\\le\\frac{2L}{3}}.\\]<p>等号のとき零点は \\(\\lambda=-1\\)。厳密な不等号なら図3のように範囲内で符号が反転します。縦軸との交点は \\(A\\)、傾きは \\(C\\) です。</p><figure><svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"外側磁場係数と端子電圧の直線グラフ、零点が負側にある場合\"><path d=\"M42 111H365l-7-4m7 4-7 4M202 205V22l-4 7m4-7 4 7\" stroke=\"#344755\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M52 163L352 31\" stroke=\"#195f99\" stroke-width=\"3\" fill=\"none\"/><path d=\"M52 163V111M352 31V111\" stroke=\"#8293a1\" stroke-dasharray=\"3 4\" fill=\"none\"/><text x=\"52\" y=\"129\" font-size=\"13\" text-anchor=\"middle\">−1</text><text x=\"352\" y=\"129\" font-size=\"13\" text-anchor=\"middle\">1</text><text x=\"208\" y=\"128\" font-size=\"13\">0</text><text x=\"208\" y=\"20\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">V</text><text x=\"369\" y=\"102\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">λ</text><text x=\"209\" y=\"88\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">A</text><text x=\"158\" y=\"102\" font-size=\"15\" class=\"svg-math-label\" style=\"font-family:'Times New Roman',serif;font-style:italic;paint-order:stroke fill;stroke:white;stroke-width:2px\">λ<tspan font-size='11' baseline-shift='sub'>0</tspan></text></svg><figcaption>図3　零点が調整範囲内にある場合の模式グラフ。A/C によって零点の位置は変わる。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(S=V_++V_-\\)、\\(D=V_+-V_-\\) と置きます。問(1)の二式を加減すると</p>\\[S=\\omega B_ca^2,\\qquad D=2\\omega B_ca(L-a).\\]<p>比を取れば \\(B_c\\) が消え、</p>\\[\\frac DS=\\frac{2(L-a)}a,\\qquad \\boxed{a=\\frac{2LS}{D+2S}}.\\]<p>求めた \\(a\\) を和の式に代入して</p>\\[\\boxed{B_c=\\frac{S}{\\omega a^2}}.\\]<p>この理想モデルでは \\(S,D\\) はともに正です。\\(V_-\\) が負でも、その絶対値を使わず符号付きで加減することが重要です。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>電流は \\(I=V_\\lambda/R\\)。抵抗の発熱率は \\(RI^2\\) で、1回転の時間は \\(2\\pi/\\omega\\) です。回転速度が一定で摩擦もないため外部の仕事は発生熱量に等しく、</p>\\[\\boxed{W_\\lambda=\\frac{2\\pi V_\\lambda^2}{R\\omega}}.\\]<p>\\(I<0\\) のときにも電力 \\(V_\\lambda I=V_\\lambda^2/R\\) は正になります。電流の向きが変わるのと同時に磁場各部による力の合計も変化し、棒全体には回転を妨げるモーメントが働きます。零電圧では理想的には仕事がゼロです。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>測定値の和と差は \\(S=0.080\\,\\mathrm V\\)、\\(D=0.32\\,\\mathrm V\\) です。問(4)に代入します。</p>\\[a=\\frac{2(0.30)(0.080)}{0.32+2(0.080)}\\]\\[=\\boxed{0.10\\,\\mathrm m}.\\]\\[B_c=\\frac{0.080}{20(0.10)^2}=\\boxed{0.40\\,\\mathrm T}.\\]<p>零点は \\(\\lambda_0=-0.10/[2(0.30-0.10)]\\) なので</p>\\[\\boxed{\\lambda_0=-0.25}.\\]<p>問(5)より、二つの仕事は</p>\\[W_+=\\frac{2\\pi(0.20)^2}{3.0\\times20}\\]\\[=\\boxed{4.2\\times10^{-3}\\,\\mathrm J},\\]\\[W_-=\\frac{2\\pi(0.12)^2}{3.0\\times20}\\]\\[=\\boxed{1.5\\times10^{-3}\\,\\mathrm J}.\\]<p>検算として、求めた値を \\(V_\\lambda\\) の式に代入すると、内側の寄与は \\(0.040\\,\\mathrm V\\)、外側の寄与は \\(\\lambda(0.16\\,\\mathrm V)\\)。和は \\(+0.20\\,\\mathrm V\\) と \\(-0.12\\,\\mathrm V\\) になり、測定値を再現します。</p>"
+    }
+  ],
+  "numericalResult": "問(6)：\\(a=0.10\\,\\mathrm m\\)、\\(B_c=0.40\\,\\mathrm T\\)、\\(\\lambda_0=-0.25\\)、\\(W_+=4.2\\,\\mathrm{mJ}\\)、\\(W_-=1.5\\,\\mathrm{mJ}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      6
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      5
+    ]
+  },
+  "animation": {
+    "kind": "em-050",
+    "afterQuestion": 6,
+    "params": {
+      "L": 0.3,
+      "a": 0.1,
+      "Bc": 0.4,
+      "omega": 20,
+      "R": 3
+    },
+    "caption": "各磁場設定は別の定常試行。角度は1回転内の位相で、画面の再生速度は実時間と異なる。",
+    "learningGoal": "外側磁場の符号を変えると起電力と電流が反転し、零点でも棒の回転は続くことを比較する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは導体棒を回し続け、外側の磁場をわざわざ反転させた。発電できる装置で電圧がゼロになる設定まで探したらしい。</p><p>中心と円周から電流を取り出す実際の単極発電機は、回転する導体と磁場の相互作用を利用する。ここでは円盤の代わりに一本の棒を使い、さらに磁場を領域ごとに調整できる理想モデルとしている。電圧が相殺されても、装置が停止したわけではない。</p>"
+  },
+  "lecture": {
+    "title": "局所的な磁気力と回転軸のモーメント",
+    "html": "<p>棒の半径方向に流れる電流を \\(I\\) とし、反時計回りのモーメントを正とします。細い区間の磁気力は接線方向で、モーメントは \\(-IrB(r)\\Delta r\\) です。内側の \\(rB\\) は直線、外側では一定なので、全体を加えると</p>\\[\\tau_{\\mathrm{mag}}=-IB_c\\left[\\frac{a^2}{2}+\\lambda a(L-a)\\right].\\]<p>問(1)の結果を用いると</p>\\[\\tau_{\\mathrm{mag}}=-\\frac{IV_\\lambda}{\\omega}=-\\frac{V_\\lambda^2}{R\\omega}.\\]<p>外側で磁場が反転した場合、内外の区間ではモーメントの符号が異なり得ます。しかし合計は必ず0以下です。これを打ち消す外力の仕事率は \\(-\\omega\\tau_{\\mathrm{mag}}=V_\\lambda^2/R\\) であり、ジュール熱の結果と一致します。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田理工物理2022年 第1問 問3–4（提示画像3–5頁）",
+      "url": "https://ameblo.jp/yama-ryu-0413/entry-12809373285.html",
+      "scope": "2026-12-31ユーザー提供画像を目視確認。装置の着想。問4後続頁・公式冊子同一性・利用条件未確認。解説未参照。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 13.3 Motional Emf",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf",
+      "scope": "2026-12-31本文確認。回転導体棒、磁束、モーメントと仕事率の一般原理。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 13.1 Faraday’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+      "scope": "磁束と誘導起電力の一般原理。"
+    }
+  ],
+  "rightsReview": "円形導線と回転導体棒は独立資料でも確認できる一般機構。磁場係数を正負に調整して二測定から未知境界と磁場を逆推定する独立設計。原題の文・図・数値・選択肢・誘導順は使用せず、自作図・新規データ・独立解答を使用。",
+  "verification": "起電力の二経路、内外寄与、極限・符号・次元・逆代入・仕事率を自己検算。固有単体とブラウザ検査を追加。独立担当・人間の初見試解・実描画の目視・公式冊子の照合は未実施。"
+}
