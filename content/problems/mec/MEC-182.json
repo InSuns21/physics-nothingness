@@ -1,0 +1,146 @@
+{
+  "id": "MEC-182",
+  "title": "半円形レールから物体を台へ戻すおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "保存則",
+    "摩擦",
+    "円運動",
+    "相対運動",
+    "数値計算",
+    "場合分け"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-RELATIVE-01",
+    "MEC-COM-01",
+    "MEC-MOMENTUM-01",
+    "MEC-ENERGY-01",
+    "MEC-POTENTIAL-01",
+    "MEC-FRICTION-01",
+    "MEC-CIRCULAR-01",
+    "MEC-INERTIAL-01",
+    "MEC-PROJECTILE-01"
+  ],
+  "prerequisites": [
+    "運動量保存",
+    "相対速度",
+    "力学的エネルギー",
+    "円運動の向心加速度",
+    "水平投射"
+  ],
+  "assumptions": [
+    "台は回転せず水平並進だけを行う。床・水平案内から水平方向の力を受けない。",
+    "水平面 AB の動摩擦係数は \\(\\mu\\)、円弧 BCD は滑らかで内側から物体を押すことだけができる。レールの質量は台の質量に含める。",
+    "物体は質点とみなし、重力加速度は \\(g\\)、空気抵抗は無視する。着地直前までを考え、衝突後は扱わない。"
+  ],
+  "problem": "<p>あるおじさんは、長さ \\(\\ell\\) の水平な台の右端 B に、半径 \\(r\\) の鉛直半円形レールを接続しました。台とレールの合計質量は \\(M\\)、物体の質量は \\(m\\) です。B は円弧の最下点、C は最右点、D は最上点です。D の鉛直下方に B があります。</p><p>初め静止している台の左端 A で物体だけに右向きの初速度 \\(u_0\\) を与えます。おじさんは初速度を変えて、物体が途中で円弧から離れずに D まで登り、そこから飛び出した後に台の上面へ戻る場合を調べました。以下、円弧上では B から測った中心角を \\(\\theta\\)、物体の台に対する速さを \\(w\\)、台の地上速度を \\(V\\) とし、右向きを正とします。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 380 210\" role=\"img\" aria-label=\"粗い水平面の右端に半円形レールがついた水平移動台。AからB、C、Dへ進む。\"><path d=\"M12 178H368\" stroke=\"#334155\" stroke-width=\"2\"/><rect x=\"34\" y=\"151\" width=\"240\" height=\"27\" fill=\"#e5edf3\" stroke=\"#334155\" stroke-width=\"1.6\"/><path d=\"M34 151H274\" stroke=\"#9a5427\" stroke-width=\"3\" stroke-dasharray=\"4 3\"/><path d=\"M274 151 A40 40 0 0 0 274 71\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.6\"/><path d=\"M274 71V151M274 111H314\" fill=\"none\" stroke=\"#64748b\" stroke-dasharray=\"4 3\"/><circle cx=\"34\" cy=\"151\" r=\"3.5\" fill=\"#195f99\"/><path d=\"M43 141H85m-7 -4 7 4-7 4\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.8\"/><path d=\"M34 181V199M274 181V199M34 193H274\" stroke=\"#64748b\" fill=\"none\"/><g font-size=\"13\" fill=\"#1e293b\" style=\"paint-order:stroke fill;stroke:#fff;stroke-width:2px;stroke-linejoin:round\"><text x=\"19\" y=\"143\">A</text><text x=\"279\" y=\"166\">B</text><text x=\"320\" y=\"115\">C</text><text x=\"264\" y=\"63\">D</text><text x=\"260\" y=\"115\">O</text><text x=\"294\" y=\"104\" class=\"svg-math-label\">r</text><text x=\"58\" y=\"130\" class=\"svg-math-label\">u<tspan baseline-shift=\"sub\" font-size=\"9\">0</tspan></text><text x=\"154\" y=\"189\" text-anchor=\"middle\" class=\"svg-math-label\">ℓ</text><text x=\"141\" y=\"169\" text-anchor=\"middle\">台 <tspan class=\"svg-math-label\">M</tspan></text><text x=\"20\" y=\"107\">物体 <tspan class=\"svg-math-label\">m</tspan></text><path d=\"M48 111L34 145\" fill=\"none\" stroke=\"#64748b\"/><text x=\"20\" y=\"20\">床：水平外力なし</text></g></svg>",
+    "caption": "図1　可動台と半円形レール。B で水平面に接続し、D は B の真上にある。図は模式図。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>水平運動量から全体の重心の水平速度 \\(U\\) を求めてください。また円弧上での物体の地上速度の水平・鉛直成分を \\(V,w,\\theta\\) で表し、台を含む全運動エネルギーが</p>\\[K=\\frac12(M+m)U^2+\\frac12 m(1-\\beta\\cos^2\\theta)w^2,\\quad \\beta=\\frac{m}{M+m}\\]<p>となることを示してください。粗い区間を通りきる際の散逸エネルギーも求めてください。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>円弧の内側から受ける垂直抗力を \\(N\\) とします。台の加速度は \\(N\\sin\\theta/M\\) です。地上から見た物体の加速度の内向き成分が \\(w^2/r-(N/M)\\sin^2\\theta\\) であることを用いて、\\(N\\) を求めてください。D での相対速さを \\(w_D\\) とし、D に達するまで接触を保つための条件が \\(w_D^2\\ge gr\\) であることを、エネルギーと全円弧の抗力の符号から示してください。</p><p>ただし \\(w_D\\) は全円弧を滑らかに進めたと仮定したエネルギー収支から求める値です。後半の角度では \\(c=-\\cos\\theta\\) とおいてよいものとします。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>D から台の上面と同じ高さに達するまでの時間と、着地直前の位置が台の右端から左へ離れた距離 \\(d\\) を求めてください。物体が円弧から途中で離脱せず、D から水平に離脱して台に戻るための初速度 \\(u_0\\) の範囲を求めてください。端点への着地も含めます。範囲が存在するための \\(\\ell/r\\) の条件と、動摩擦係数を大きくしたとき範囲の両端がどう変わるか説明してください。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(r=0.20\\,\\mathrm m,\\ \\ell=1.20\\,\\mathrm m,\\ \\mu=1/6,\\ g=10\\,\\mathrm{m/s^2}\\) とします。台の質量が \\(2m\\) の場合と \\(3m\\) の場合について、問3の初速度の範囲を有効数字2桁で求めてください。さらに \\(u_0=\\sqrt{35}\\,\\mathrm{m/s}\\) の試行では、それぞれの物体が台のどこに戻るか、あるいは台を通り越すかを判定してください。距離の比較は丸め前の値で行ってください。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>床からの水平外力がないので、摩擦やレールの抗力は二物体間の内力です。運動量保存より</p>\\[U=\\frac{mu_0}{M+m}=\\beta u_0.\\]<p>接線方向は右上から左上へ変わり、相対速度成分は \\((w\\cos\\theta,w\\sin\\theta)\\) です。地上速度は \\((V+w\\cos\\theta,w\\sin\\theta)\\)。水平運動量の式を整理すると</p>\\[V=U-\\beta w\\cos\\theta.\\]<p>地上の運動エネルギーに代入します。</p>\\[\\begin{aligned}K&=\\tfrac12 MV^2+\\tfrac12m[(V+w\\cos\\theta)^2+w^2\\sin^2\\theta]\\\\&=\\tfrac12(M+m)V^2+ mVw\\cos\\theta+\\tfrac12mw^2\\\\&=\\tfrac12(M+m)U^2+\\tfrac12m(1-\\beta\\cos^2\\theta)w^2.\\end{aligned}\\]<p>粗い水平面では物体に働く動摩擦力の大きさは \\(\\mu mg\\) です。台と物体への仕事の和は、両者の地上変位の差（相対変位 \\(\\ell\\)）に負の摩擦力を掛けたものです。散逸は \\(\\boxed{Q=\\mu mg\\ell}\\)。重心運動のエネルギーは一定なので B での相対速さ \\(w_B\\) は</p>\\[\\tfrac12m(1-\\beta)w_B^2=\\tfrac12m(1-\\beta)u_0^2-\\mu mg\\ell.\\]<p>高さ \\(r(1-\\cos\\theta)\\) の円弧上では、以後摩擦がないので</p>\\[\\boxed{(1-\\beta\\cos^2\\theta)w^2=(1-\\beta)u_0^2-2g[\\mu\\ell+r(1-\\cos\\theta)]}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>円弧の内向き単位ベクトルは \\((-\\sin\\theta,\\cos\\theta)\\)。台の水平加速度を足した地上での内向き加速度は問題の与式の通りです。図2のように、物体に働く力は垂直抗力と重力の二つです。</p><figure><svg viewBox=\"0 0 360 180\" role=\"img\" aria-label=\"円弧上の物体に内向き抗力Nと下向き重力mg。台には反作用、重力と床支持力。右向き正。\"><g stroke=\"#64748b\" fill=\"none\"><path d=\"M24 144H92m-6-4 6 4-6 4\"/><path d=\"M86 53L135 110\" stroke-dasharray=\"3 3\"/></g><g fill=\"#e5edf3\" stroke=\"#334155\"><circle cx=\"135\" cy=\"110\" r=\"4\"/><rect x=\"226\" y=\"92\" width=\"65\" height=\"17\"/></g><g stroke=\"#24678b\" stroke-width=\"2\" fill=\"none\"><path d=\"M135 110L86 53m2 9-2-9 9 3\"/><path d=\"M258 100l44 51m-2-9 2 9-9-3\"/><path d=\"M258 100V31m-4 7 4-7 4 7\"/></g><g stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"><path d=\"M135 110v52m-4-7 4 7 4-7\"/><path d=\"M246 100v53m-4-7 4 7 4-7\"/></g><g font-size=\"12\" fill=\"#1e293b\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"21\" y=\"137\">右向き正</text><text x=\"70\" y=\"43\" class=\"svg-math-label\">N</text><text x=\"145\" y=\"161\" class=\"svg-math-label\">mg</text><text x=\"135\" y=\"92\">物体</text><text x=\"221\" y=\"86\">台</text><text x=\"267\" y=\"28\">支持力</text><text x=\"220\" y=\"166\" class=\"svg-math-label\">Mg</text><text x=\"306\" y=\"156\" class=\"svg-math-label\">N</text></g></svg><figcaption>図2　円弧右下部での力（台への反作用と支持力・重力。作用点は並進のみを表す模式図）。</figcaption></figure>\\[N-mg\\cos\\theta=m\\left(\\frac{w^2}{r}-\\frac{N}{M}\\sin^2\\theta\\right).\\]<p>抗力を含む項を左へ移すと</p>\\[\\boxed{N=\\frac{m(w^2/r+g\\cos\\theta)}{1+(m/M)\\sin^2\\theta}}.\\]<p>D では \\(\\theta=\\pi\\)、よって \\(N_D=m(w_D^2/r-g)\\) です。抗力が負にならない必要条件は \\(w_D^2\\ge gr\\) です。これが途中でも十分か確かめます。問1の式を D での式と差し引くと</p>\\[(1-\\beta\\cos^2\\theta)w^2=(1-\\beta)w_D^2+2gr(1+\\cos\\theta).\\]<p>右辺は正なので前進する相対速さは消えません。前半は \\(\\cos\\theta\\ge0\\) なので抗力は正です。後半で \\(c=-\\cos\\theta\\)（\\(0\\le c\\le1\\)）とおくと、抗力が非負になる条件は \\(w^2\\ge grc\\)。上の式と \\(w_D^2\\ge gr\\) を用いると</p>\\[\\begin{aligned}(1-\\beta c^2)(w^2-grc)&\\ge gr[(1-\\beta)+2(1-c)-c(1-\\beta c^2)]\\\\&=gr(1-c)[3-\\beta(1+c+c^2)]\\ge0.\\end{aligned}\\]<p>\\(0&lt;\\beta&lt;1\\) なので角括弧内は正であり、D より前では接触が保たれます。従って \\(\\boxed{w_D^2\\ge gr}\\) が必要十分条件です。等号の場合だけ頂点の抗力がゼロになります。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>D で相対速度は左向きで、大きさ \\(w_D\\)。離脱後は台にも物体にも水平外力がなく、双方の水平速度が一定なので相対速度は \\(-w_D\\) のままです。鉛直方向の初速度はゼロ、高さは \\(2r\\) なので</p>\\[2r=\\frac12gt_f^2,\\qquad \\boxed{t_f=2\\sqrt{r/g}},\\quad\\boxed{d=2w_D\\sqrt{r/g}}.\\]<p>接触条件と台に戻る条件 \\(0\\le d\\le\\ell\\) を合わせると</p>\\[gr\\le w_D^2\\le \\frac{g\\ell^2}{4r}.\\]<p>問1のエネルギー式に \\(\\theta=\\pi\\) を入れると</p>\\[w_D^2=u_0^2-\\frac{2g(\\mu\\ell+2r)}{1-\\beta}.\\]<p>ここで \\(H=2g(\\mu\\ell+2r)/(1-\\beta)\\) と置けば、求める範囲は</p>\\[\\boxed{\\sqrt{H+gr}\\le u_0\\le\\sqrt{H+g\\ell^2/(4r)}}.\\]<p>範囲が存在するのは \\(\\ell\\ge2r\\) のとき。等号では一つの初速度だけが可能で、左端に戻ります。下限に達する試行では \\(d=2r\\)、上限では \\(d=\\ell\\) です。摩擦を大きくすると \\(H\\) が増え、初速度の下限と上限はともに大きくなります。二乗速度の範囲の幅 \\(g(\\ell^2/(4r)-r)\\) は変わりませんが、速度自体の幅は狭くなります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(\\ell=6r,\\ \\mu\\ell=r\\) なので \\(H=6gr/(1-\\beta)\\)、\\(gr=2.0\\,\\mathrm{m^2/s^2}\\)。</p><table><thead><tr><th>台質量</th><th>\\(H\\) (\\(\\mathrm{m^2/s^2}\\))</th><th>下限</th><th>上限</th></tr></thead><tbody><tr><td>\\(2m\\)</td><td>18</td><td>\\(\\sqrt{20}\\)</td><td>\\(\\sqrt{36}\\)</td></tr><tr><td>\\(3m\\)</td><td>16</td><td>\\(\\sqrt{18}\\)</td><td>\\(\\sqrt{34}\\)</td></tr></tbody></table><p>従って \\(2m\\) では約 \\(4.5\\)〜\\(6.0\\,\\mathrm{m/s}\\)、\\(3m\\) では約 \\(4.2\\)〜\\(5.8\\,\\mathrm{m/s}\\)。試行の二乗速度は35なので \\(2m\\) では範囲内、\\(3m\\) では上限超過です。</p>\\[\\begin{array}{c|cc}M& w_D^2&d\\\\ \\hline 2m&17&2\\sqrt{0.02\\times17}\\\\3m&19&2\\sqrt{0.02\\times19}\\end{array}\\]<p>前者は右端から左へ約 \\(1.2\\,\\mathrm m\\)（丸め前 \\(1.166\\,\\mathrm m\\)、左端より約 \\(0.034\\,\\mathrm m\\) 右）に着地します。後者は上面の高さで右端から左へ約 \\(1.2\\,\\mathrm m\\)（丸め前 \\(1.233\\,\\mathrm m\\)）となり、左端を約 \\(0.033\\,\\mathrm m\\) 通り越します。台を重くすると同じ初速度でより大きい相対速さが頂点に残るため、この例ではかえって台に戻らなくなります。</p>"
+    }
+  ],
+  "numericalResult": "\\(M=2m\\)：約 \\(4.5\\)〜\\(6.0\\,\\mathrm{m/s}\\)、\\(M=3m\\)：約 \\(4.2\\)〜\\(5.8\\,\\mathrm{m/s}\\)。\\(\\sqrt{35}\\,\\mathrm{m/s}\\) では前者は着地、後者は左端を通過。",
+  "animation": {
+    "kind": "mec-182",
+    "afterQuestion": 3,
+    "params": {
+      "m": 1,
+      "M": 2,
+      "r": 0.2,
+      "l": 1.2,
+      "mu": 0.16666666666666666,
+      "g": 10,
+      "u0": 5.0990195135927845,
+      "duration": 7
+    },
+    "caption": "地上座標で台と物体を表示。円弧時間は相対速さから数値積分し、離脱後は水平投射。着地直前で停止。",
+    "learningGoal": "台の移動、円弧上の相対速さ、頂点離脱と水平投射を同じ時間で確認する。"
+  },
+  "lecture": {
+    "title": "発展：重心座標と位置に依存する有効質量",
+    "html": "<p>地上で台の位置を \\(X\\)、物体の台に対する位置を \\((x,y)\\) とします。円弧上では \\(x=\\ell+r\\sin\\theta,\\ y=r(1-\\cos\\theta)\\)。水平重心座標は \\(X_G=X+\\beta x\\) です。速度の関係 \\(\\dot X=\\dot X_G-\\beta\\dot x\\) を全運動エネルギーに代入すると</p>\\[K=\\frac12(M+m)\\dot X_G^2+\\frac12m[(1-\\beta)\\dot x^2+\\dot y^2].\\]<p>重心は等速直線運動なので、相対運動だけを取り出せます。円弧上で \\(\\dot x=r\\cos\\theta\\,\\dot\\theta,\\ \\dot y=r\\sin\\theta\\,\\dot\\theta\\) ですから</p>\\[E_{\\rm rel}=\\tfrac12 I(\\theta)\\dot\\theta^2+mgr(1-\\cos\\theta),\\quad I(\\theta)=mr^2(1-\\beta\\cos^2\\theta).\\]<p>\\(I\\) は角速度に対する運動エネルギーの係数で、台が反動するため角度に依存します。接触中に時間微分し、\\(\\dot\\theta\\ne0\\) の区間で割ると</p>\\[I\\ddot\\theta+\\tfrac12 I'(\\theta)\\dot\\theta^2+mgr\\sin\\theta=0.\\]<p>\\(I'=2mr^2\\beta\\cos\\theta\\sin\\theta\\) を代入すれば、円弧上の角運動を記述する二階の方程式になります。台が非常に重い極限 \\(\\beta\\to0\\) では \\(I\\to mr^2\\)、固定円弧上の運動に戻ります。時間微分で得た式は接触中だけの運動を表し、抗力がゼロになって離脱した後は水平投射の方程式に切り替える必要があります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>移動する支持台と曲面を通る物体を合わせて解析すると、固定した曲面では見えない反動や接触力の変化を評価できます。運動量保存と相対運動は、移動する搬送装置の内部で部品を受け渡すときにも重要です。実際には支持台の回転・曲面の摩擦・着地時の衝撃も考慮します。</p><p>おじさんは半円形レールを使って、物体を同じ台に戻しました。最初から台のその場所に置かなかった理由は不明です。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学 2022年物理 第2問（ユーザー提示画像7–8頁）",
+      "url": "https://www.waseda.jp/inst/admission/undergraduate/past-test/",
+      "scope": "2026-12-31提示画像確認。可動台・半円レールの一般機構を着想に使用。公式ページは二次利用許諾処理の必要性を明示。2022年公式冊子との同一性と翻案許諾は未確認。原題の文章、図、数値、誘導を不使用。"
+    },
+    {
+      "title": "OpenStax College Physics 2e, 8.3 Conservation of Momentum",
+      "url": "https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum",
+      "scope": "2026-12-31 運動量保存の一般法則を確認。"
+    },
+    {
+      "title": "OpenStax College Physics, 3.4 Projectile Motion",
+      "url": "https://openstax.org/books/college-physics/pages/3-4-projectile-motion",
+      "scope": "2026-12-31 水平・鉛直運動の独立性を確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, Ch. 6 Summary",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/6-summary",
+      "scope": "2026-12-31 動摩擦・向心力・慣性力の一般法則を確認。"
+    }
+  ],
+  "rightsReview": "一般的な可動台と滑らかな円弧の機構および高校物理法則を使用。原題の個別速度比、質量比、落下点指定、10問の誘導・文言・図を転用せず、接触全区間の証明と初速度の許容範囲・質量比較を独自に設計。公式の二次利用許諾は取得していない。原題画像非公開。",
+  "verification": "全4問自己試解・相対エネルギーと抗力式の符号、接触全域、数値・次元・固定台極限を検算。固有単体・ブラウザ検査追加。独立した人間の試解・実機実験は未実施。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      3,
+      4
+    ]
+  }
+}
