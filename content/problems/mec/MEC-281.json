@@ -1,0 +1,142 @@
+{
+  "id": "MEC-281",
+  "title": "ピン遊びをするおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "円運動",
+    "拘束条件",
+    "保存則",
+    "運動方程式",
+    "衝突",
+    "運動量",
+    "場合分け",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-CIRCULAR-01",
+    "MEC-POTENTIAL-01",
+    "MEC-MOMENTUM-01",
+    "MEC-RESTITUTION-01",
+    "MEC-PROJECTILE-01"
+  ],
+  "prerequisites": [
+    "力学的エネルギー保存",
+    "円運動の中心方向の運動方程式",
+    "運動量保存と反発係数",
+    "斜方投射"
+  ],
+  "assumptions": [
+    "糸は軽く伸びず、引く力のみを伝える。ピン・球は点とみなし、空気抵抗・ピンとの摩擦を無視する。",
+    "糸がOに触れるとき速度の接線方向は変わらず、衝突による損失は問4で指定したものだけとする。"
+  ],
+  "problem": "<p>あるおじさんは壁の上下にピンP、Oを打ち、Pに長さ \\(L\\) の糸で質量 \\(m\\) の球Aを結んだ。PからOまでの鉛直距離は \\(d\\) (\\(0&lt;d&lt;L\\))、糸がOに引っ掛かった後の球の運動半径を \\(r=L-d\\) とする。</p><p>おじさんは球AをPより左側に、糸を張ったまま最下点Bから高さ \\(H\\) (\\(0&lt;H\\le L\\)) まで持ち上げ、静かに手を離す。Bを通過した糸はOに引っ掛かり、球Aは右側へ上昇する。Bを高さ0、水平右向きと鉛直上向きを正とし、重力加速度の大きさを \\(g\\) とする。各試行で、球が上側のピンに触れた場合はその直前までを考える。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 248\" role=\"img\" aria-label=\"上のピンPに糸を結び、下のピンOをその真下に置く。左から振り下ろすと最下点BでOに糸が触れ、右側では短い半径で上昇する。\"><rect x=\"10\" y=\"12\" width=\"400\" height=\"220\" rx=\"5\" fill=\"#f1f5f9\" stroke=\"#cbd5e1\"/><path d=\"M192 36V192M37.22 55.5H192\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/><path d=\"M192 36L37.22 55.5\" stroke=\"#334155\" stroke-width=\"2.3\"/><path d=\"M37.22 55.5A156 156 0 0 0 192 192\" fill=\"none\" stroke=\"#94a3b8\" stroke-dasharray=\"5 5\"/><path d=\"M192 192A78 78 0 0 0 270 114\" fill=\"none\" stroke=\"#94a3b8\" stroke-dasharray=\"5 5\"/><path d=\"M192 36V114L259.55 153\" fill=\"none\" stroke=\"#64748b\" stroke-width=\"2\"/><g fill=\"#334155\"><circle cx=\"192\" cy=\"36\" r=\"4\"/><circle cx=\"192\" cy=\"114\" r=\"4\"/></g><g fill=\"#e3ad68\" stroke=\"#754f23\" stroke-width=\"1.5\"><circle cx=\"37.22\" cy=\"55.5\" r=\"6\"/><circle cx=\"259.55\" cy=\"153\" r=\"6\" fill=\"#f1f5f9\" stroke-dasharray=\"3 2\"/></g><circle cx=\"192\" cy=\"192\" r=\"5\" fill=\"#f1f5f9\" stroke=\"#64748b\"/><g stroke=\"#475569\" fill=\"none\"><path d=\"M292 36V114m-5-78h10m-10 78h10M292 114V192m-5 0h10\"/><path d=\"M27 55.5V192m-5-136.5h10m-10 136.5h10\"/></g><g font-size=\"14\" fill=\"#334155\"><text x=\"203\" y=\"31\">P</text><text x=\"177\" y=\"109\">O</text><text x=\"199\" y=\"211\">B</text><text x=\"115\" y=\"36\" class=\"svg-math-label\">L</text><text x=\"302\" y=\"80\" class=\"svg-math-label\">d</text><text x=\"302\" y=\"159\" class=\"svg-math-label\">r</text><text x=\"34\" y=\"127\" class=\"svg-math-label\">H</text><text x=\"48\" y=\"73\" class=\"svg-math-label\">m</text><text x=\"273\" y=\"145\">上昇途中</text><text x=\"50\" y=\"215\">初期位置</text><text x=\"345\" y=\"205\">高さ0</text></g><path d=\"M208 192H386\" stroke=\"#94a3b8\" stroke-dasharray=\"4 4\"/></svg>",
+    "caption": "図1　上下二本のピンと球A。破線は円弧、右の白抜きの球は引っ掛かった後の位置の例。図は一例で、寸法比は一般とする。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>最下点Bを通過する直前・直後に、糸が球Aを引く力の大きさをそれぞれ \\(F_-\\)、\\(F_+\\) とする。Bでの速さ \\(u\\) と二つの張力を文字式で表せ。さらに、おじさんが糸の長さ \\(L\\) と張力二つを記録したとき、ピン間の距離 \\(d\\) を \\(m,g,L,F_-,F_+\\) で表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>Bから上昇中、球Aの高さを \\(z\\)、糸が張っている間の速さと張力を \\(v,T\\) とする。 \\(v^2,T\\) を \\(z,H,r,m,g\\) で表せ。糸が張ったまま折り返す場合、途中で糸がたるみ始める場合、短い円の頂点まで張力が負にならずに進む場合の三つに、 \\(H/r\\) の範囲を分けよ。境界の場合も説明せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>単独の球Aについて \\(H=7r/4\\) とする。糸の張力が初めて0になる高さと、その瞬間の速度の水平・鉛直成分を求めよ。その後、糸が再び張る前に到達する最初の最高点の高さを求め、横軸 \\(z/r\\)、縦軸 \\(T/(mg)\\) のグラフをB通過直後から最高点まで描け。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>別の試行では \\(L=2r\\) とし、Oに長さ \\(r\\) の糸で結んだ質量 \\(\\alpha m\\) の球C (\\(\\alpha>0\\)) をBに静止させる。球Aを同じ高さ \\(H\\) から放し、BでCと瞬間的な正面衝突をさせる。衝突中の水平方向の外力の力積を無視できる。反発係数を \\(e\\) (\\(0\\le e\\le1\\)) とし、 \\(e=0\\) の場合には二球が付着して一体となる。衝突後の両球の水平速度（右向きを正）と失われる運動エネルギーを求めよ。球C（付着時は一体となった二球）が、糸をたるませずにPに達する条件を \\(H/r,\\alpha,e\\) で表せ。衝突後は最初の上昇だけを考え、他の球との再衝突はないものとする。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(L=0.400\\,\\mathrm m,\\ H=0.350\\,\\mathrm m,\\ m=0.200\\,\\mathrm{kg},\\ g=10.0\\,\\mathrm{m/s^2}\\) とする。単独試行で \\(F_-=5.50\\,\\mathrm N,\\ F_+=9.00\\,\\mathrm N\\) だった。ピン間距離と、球Aの最高点の高さを数値で求めよ。次に \\(\\alpha=0.250\\) の球Cを追加する。Pまで到達するために必要な反発係数の最小値を求め、 \\(e=0,\\ 0.500,\\ 1\\) の各場合の到達可否を判定せよ。 \\(e=0.500\\) の場合、Pに触れる直前の球Cの速さと張力を求めよ。反発係数の境界値は有効数字3桁で表せ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>高さの基準はBで、球Aは静止から高さ \\(H\\) だけ下がる。糸の力は運動方向と垂直なので仕事をせず、力学的エネルギー保存より</p>\\[\\frac12mu^2=mgH,\\qquad \\boxed{u=\\sqrt{2gH}}.\\]<p>糸が下のピンに触れる瞬間、軌道の接線はその前後で同じ水平線であり、理想的には速さは変わらない。向心加速度の大きさだけが変わる。</p><figure><svg viewBox=\"0 0 400 170\" role=\"img\" aria-label=\"最下点では張力が上向き、重力が下向き。上昇途中では張力が下側ピンの方向、重力が鉛直下向き。\"><g stroke=\"#475569\" fill=\"none\" stroke-width=\"1.5\"><path d=\"M85 20V70M280 99L336 67\" stroke-dasharray=\"4 4\"/><path d=\"M85 70V30m-5 8 5-8 5 8M85 70V125m-5-8 5 8 5-8M336 67L288 95m9 0-9 0 4-8M336 67V125m-5-8 5 8 5-8\" stroke-width=\"2\"/></g><g fill=\"#e3ad68\" stroke=\"#754f23\"><circle cx=\"85\" cy=\"70\" r=\"5\"/><circle cx=\"336\" cy=\"67\" r=\"5\"/></g><circle cx=\"280\" cy=\"99\" r=\"4\" fill=\"#475569\"/><g font-size=\"14\" fill=\"#334155\"><text x=\"95\" y=\"40\" class=\"svg-math-label\">T</text><text x=\"95\" y=\"119\" class=\"svg-math-label\">mg</text><text x=\"305\" y=\"84\" class=\"svg-math-label\">T</text><text x=\"346\" y=\"119\" class=\"svg-math-label\">mg</text><text x=\"265\" y=\"114\">O</text><text x=\"85\" y=\"151\" text-anchor=\"middle\">最下点</text><text x=\"315\" y=\"151\" text-anchor=\"middle\">上昇途中</text></g><path d=\"M280 99V144\" stroke=\"#94a3b8\" stroke-dasharray=\"3 3\"/><path d=\"M280 125A26 26 0 0 0 302.5 86\" stroke=\"#64748b\" fill=\"none\"/><text x=\"300\" y=\"120\" class=\"svg-math-label\">θ</text></svg><figcaption>張力はそのときの円の中心に向かう。上昇途中の角度は鉛直下向きから測る。</figcaption></figure><p>Bで中心向き（鉛直上向き）を正とすると、重力は下向きである。直前の円の半径は \\(L\\)、直後は \\(r=L-d\\) だから、</p>\\[F_- -mg=\\frac{mu^2}{L},\\qquad F_+ -mg=\\frac{mu^2}{r}.\\]\\[\\boxed{F_-=mg(1+2H/L)},\\quad \\boxed{F_+=mg(1+2H/r)}.\\]<p>二式の差ではなく、重力分を引いた値の比を取ると \\(u^2\\) が消える。</p>\\[\\frac{F_--mg}{F_+-mg}=\\frac rL,\\qquad \\boxed{d=L\\left(1-\\frac{F_--mg}{F_+-mg}\\right)}.\\]<p>\\(d>0\\) なら \\(F_+>F_-\\)。張力の段差はエネルギーが増えたことを意味しない。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>糸が張っている間は重力以外が仕事をしないので、Bを基準に</p>\\[\\frac12mv^2+mgz=mgH,\\qquad \\boxed{v^2=2g(H-z)}.\\]<p>図2（問1の右図）のように、Oから球Aへの向きを鉛直下向きから角度 \\(\\theta\\) で表す。幾何から \\(z=r(1-\\cos\\theta)\\)。中心向きの重力成分は \\(-mg\\cos\\theta\\) だから、中心向きを正にして</p>\\[T-mg\\cos\\theta=\\frac{mv^2}{r}.\\]<p>速さと余弦を代入し整理する。</p>\\[\\boxed{T=mg\\left(1+\\frac{2H}{r}-\\frac{3z}{r}\\right)}.\\]<p>もし糸が張ったままなら速さが0になる高さは \\(z=H\\)、張力が0になる高さは \\(z_s=(r+2H)/3\\)。円の頂点は \\(z=2r\\)。初めにどの高さに達するかを比べる。</p><table><thead><tr><th>条件</th><th>最初の到達状態</th></tr></thead><tbody><tr><td>\\(0&lt;H/r&lt;1\\)</td><td>\\(H&lt;z_s\\)。速さ0で折返し、張力は正。</td></tr><tr><td>\\(H/r=1\\)</td><td>\\(z=H=r\\) で速さと張力が同時に0。重力で戻り始め、有限時間の自由飛行はない。</td></tr><tr><td>\\(1&lt;H/r&lt;5/2\\)</td><td>\\(z_s&lt;H\\)、かつ \\(z_s&lt;2r\\)。速さが正のまま張力0、以後円運動を続けられない。</td></tr><tr><td>\\(H/r\\ge5/2\\)</td><td>頂点まで \\(T\\ge0\\)。等号では頂点の張力だけが0。</td></tr></tbody></table><p>最後の範囲は装置の条件 \\(H\\le L\\) のもとで実現できるときに限る。糸は押せないので、負の張力をそのまま採用してはいけない。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問2の張力式に \\(H=7r/4\\) を代入すると、</p>\\[z_s=\\frac{r+2H}{3}=\\boxed{\\frac32r},\\quad v_s^2=2g(H-z_s)=\\frac{gr}{2}.\\]<p>このとき \\(\\cos\\theta_s=1-z_s/r=-1/2\\)、右側の円弧なので \\(\\sin\\theta_s=\\sqrt3/2\\)。接線は左上向きであり、右向き・上向きを正とすれば</p>\\[\\boxed{v_x=-\\frac12\\sqrt{\\frac{gr}{2}}},\\qquad \\boxed{v_z=\\frac{\\sqrt3}{2}\\sqrt{\\frac{gr}{2}}}.\\]<p>張力消失後は重力だけで運動する。鉛直速度が0になるまでに増す高さは \\(v_z^2/(2g)=3r/16\\)。したがって</p>\\[\\boxed{z_{\\max}=\\frac{27}{16}r}.\\]<p>この計算が再緊張より前か確かめる。Oを基準に張力消失点の位置を \\(\\boldsymbol q\\)、速度を \\(\\boldsymbol v\\) とすると、 \\(|\\boldsymbol q|=r\\)、\\(\\boldsymbol q\\cdot\\boldsymbol v=0\\)、\\(v^2=gq_z\\)。消失から時間 \\(t\\) の位置は \\(\\boldsymbol q+\\boldsymbol v t-(0,gt^2/2)\\)。その距離の二乗を展開すると</p>\\[|\\boldsymbol q(t)|^2-r^2=-g v_z t^3+\\frac{g^2t^4}{4}.\\]<p>最高点まで \\(0&lt;t\\le v_z/g\\) なので右辺は負であり、糸はたるんだままである。水平位置も最高点で \\(7\\sqrt3 r/16>0\\) なのでその前にピンの鉛直線を横切らない。張力のグラフは直線 \\(T/(mg)=9/2-3z/r\\) を \\(z/r=3/2\\) まで描き、以後は0とする。</p><figure><svg viewBox=\"0 0 400 240\" role=\"img\" aria-label=\"張力をmgで割った値は高さをrで割った値に対して4.5から傾きマイナス3で減り、1.5で0。以後、最高点までは糸がたるみ張力0。\"><g stroke=\"#64748b\" fill=\"none\"><path d=\"M58 25V188H361\"/><path d=\"M58 43H58M58 188H361\" stroke-dasharray=\"3 4\"/><path d=\"M58 43H323M283 43V188\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 4\"/></g><path d=\"M58 43L283 188\" fill=\"none\" stroke=\"#24678b\" stroke-width=\"3\"/><path d=\"M283 188H311.125\" stroke=\"#b45309\" stroke-width=\"3\"/><circle cx=\"283\" cy=\"188\" r=\"4\" fill=\"#24678b\"/><circle cx=\"311.125\" cy=\"188\" r=\"4\" fill=\"#b45309\"/><g font-size=\"13\" fill=\"#334155\"><text x=\"48\" y=\"47\" text-anchor=\"end\">4.5</text><text x=\"48\" y=\"192\" text-anchor=\"end\">0</text><text x=\"283\" y=\"208\" text-anchor=\"middle\">1.5</text><text x=\"313\" y=\"223\" text-anchor=\"middle\">27/16</text><text x=\"60\" y=\"17\"><tspan class=\"svg-math-label\">T/mg</tspan></text><text x=\"361\" y=\"208\" text-anchor=\"end\"><tspan class=\"svg-math-label\">z/r</tspan></text><text x=\"126\" y=\"94\" fill=\"#24678b\">糸が張る</text><text x=\"310\" y=\"169\" text-anchor=\"middle\" fill=\"#b45309\">たるむ</text></g></svg><figcaption>最下点通過直後から最初の最高点まで。負の張力を延長しない。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>衝突中の水平方向の力積は無視できる。衝突後のA、Cの水平速度を \\(w_A,w_C\\) として、運動量保存と反発係数の定義を使う。</p>\\[mu=mw_A+\\alpha m w_C,\\qquad w_C-w_A=eu.\\]<p>後式を前式に代入して \\(w_A\\) を消去すると</p>\\[\\boxed{w_C=\\frac{1+e}{1+\\alpha}u},\\qquad \\boxed{w_A=\\frac{1-\\alpha e}{1+\\alpha}u}.\\]<p>\\(e=0\\) では共通速度であり、負の \\(w_A\\) は左向きの反発を意味する。減少する運動エネルギーを \\(\\Delta K\\) とすると、</p>\\[\\begin{aligned}\\Delta K&=\\frac12mu^2-\\frac12mw_A^2-\\frac12\\alpha m w_C^2\\\\&=\\frac12mu^2\\left[1-\\frac{(1-\\alpha e)^2+\\alpha(1+e)^2}{(1+\\alpha)^2}\\right]\\\\&=\\boxed{\\frac{\\alpha m}{2(1+\\alpha)}(1-e^2)u^2}.\\end{aligned}\\]<p>\\(L=2r\\) ではOから上のピンPまでの距離も \\(r\\) なので、短い円の頂点がPである。Cの衝突直後の運動エネルギーを基準に考えると、問2の高さ \\(H\\) に相当する量は \\(H_C=w_C^2/(2g)\\) である。二球が付着しても同じ式が成立する（質量は約分される）。頂点まで張力が非負である条件は \\(H_C\\ge5r/2\\)。</p>\\[\\boxed{\\frac{H}{r}\\left(\\frac{1+e}{1+\\alpha}\\right)^2\\ge\\frac52}.\\]<p>等号ならP直前の張力は0であり、頂点の速さは \\(\\sqrt{gr}\\)。単に位置エネルギー分の \\(2mgr\\) を持っているだけでは足りない。なお \\(H\\le2r\\) かつ \\(\\alpha>0\\) なので、この条件のもとでは付着試行はPに達しない。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問1の式より \\(mg=2.00\\,\\mathrm N\\)。</p>\\[r=0.400\\,\\frac{5.50-2.00}{9.00-2.00}=0.200\\,\\mathrm m,\\quad \\boxed{d=0.200\\,\\mathrm m}.\\]<p>したがって \\(L=2r,\\ H/r=1.75\\) で問3の条件を満たす。最高点はBを基準として</p>\\[\\boxed{z_{\\max}=27r/16=0.338\\,\\mathrm m}.\\]<p>問4の不等式を \\(e\\) について解くと、</p>\\[e\\ge(1+\\alpha)\\sqrt{\\frac{5r}{2H}}-1=\\frac54\\sqrt{\\frac{10}{7}}-1.\\]\\[\\boxed{e_{\\min}\\simeq0.494}.\\]<p>\\(e=0\\) は不可、 \\(e=0.500\\) と \\(e=1\\) は可。到達判定には丸める前の境界値を使う。 \\(e=0.500\\) のとき \\(u^2=2gH=7.00\\,\\mathrm{m^2/s^2}\\)、</p>\\[w_C^2=\\left(\\frac{1.500}{1.250}\\right)^2u^2=10.08\\,\\mathrm{m^2/s^2}.\\]<p>高さ \\(2r=0.400\\,\\mathrm m\\) のP直前で、エネルギー保存より</p>\\[v_P^2=w_C^2-4gr=2.08\\,\\mathrm{m^2/s^2},\\quad\\boxed{v_P=1.44\\,\\mathrm{m/s}}.\\]<p>P直前では中心向きが下向きで重力も同じ向き（問2の式で \\(\\cos\\theta=-1\\)）。球Cの質量は \\(\\alpha m=0.0500\\,\\mathrm{kg}\\) であり、</p>\\[T_P=\\alpha m\\left(\\frac{v_P^2}{r}-g\\right)=\\boxed{0.0200\\,\\mathrm N}.\\]<p>境界に近い反発係数なので、張力は小さいが正である。</p>"
+    }
+  ],
+  "numericalResult": "ピン間距離0.200 m、単独試行の最高点0.338 m、必要な反発係数0.494以上（丸め前の値で判定）。e=0.500ではP直前の速さ1.44 m/s、張力0.0200 N。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      2
+    ]
+  },
+  "animation": {
+    "kind": "mec-281",
+    "afterQuestion": 5,
+    "params": {
+      "L": 0.4,
+      "r": 0.2,
+      "H": 0.35,
+      "g": 10,
+      "m": 0.2,
+      "alpha": 0.25
+    },
+    "caption": "最下点から最初の折返し・最高点・上側ピンへの到達まで。衝突試行では球C（付着時は一体化した二球）だけを追う。円弧区間の時刻は数値求積、糸がたるんだ区間は放物運動の式で計算する。",
+    "learningGoal": "単独試行と衝突試行を切り替え、反発係数が張力消失とPへの到達をどう変えるか比べる。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、二本刺したピンのうち、上側のピンにおもりをぶつけることにした。糸がたるむので、さらにおもりを増やし、材質を替えてみた。直接ぶつける方法もあった。</p><p>北ミシガン大学の物理実験教材では、ピンに引っ掛ける振り子の小さい円を回るための最低の放出高さを予測し、光ゲートで測定して力学的エネルギー保存と円運動の法則を検証する。本問の張力の逆算は、拘束が変化しても速度が連続な場合に力が急変することを示す。実際には糸の伸びやピンの太さが張力の急変を丸める。</p>"
+  },
+  "lecture": {
+    "title": "片側拘束と自由運動の切替",
+    "html": "<p>糸で結ばれた球の位置をOからのベクトル \\(\\boldsymbol q\\)、長さを \\(r\\) とする。糸が押すことはできないので、許される位置は \\(|\\boldsymbol q|\\le r\\)、張力は \\(T\\ge0\\)。内側では張力は0であり、境界では張力が運動を円に沿わせる。これらは片側拘束の相補条件</p>\\[T\\ge0,\\quad r-|\\boldsymbol q|\\ge0,\\quad T(r-|\\boldsymbol q|)=0\\]<p>と書ける。境界で糸が張っているとき \\(\\boldsymbol q\\cdot\\dot{\\boldsymbol q}=0\\) を時間微分すると \\(\\boldsymbol q\\cdot\\ddot{\\boldsymbol q}=-|\\dot{\\boldsymbol q}|^2\\)。運動方程式 \\(m\\ddot{\\boldsymbol q}=m\\boldsymbol g-T\\boldsymbol q/r\\) に \\(\\boldsymbol q\\) との内積を取ると</p>\\[T=\\frac{m}{r}\\left(|\\dot{\\boldsymbol q}|^2+\\boldsymbol q\\cdot\\boldsymbol g\\right).\\]<p>\\(\\boldsymbol g=(0,-g)\\) とすれば問2の張力と一致する。式が負になる領域では糸を張ったまま計算するモデルが破綻する。問3は張力が0になる事象を境に自由投射へ切り替えた例である。自由運動から境界へ再到達する場合には、外向きの速度成分をどう失うかという力積・散逸のモデルが別に必要である。本問ではそこまで追わない。糸の弾性やピンの有限半径を導入すると、切替時の力の時間変化を扱える。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学2019年物理 第2問（ユーザー提示画像7–9頁）",
+      "url": "https://www.waseda.jp/inst/admission/undergraduate/past-test/",
+      "scope": "画像で二ピン・糸・二球衝突の機構を照合。公式ページは二次利用時に別途著作権許諾処理を要求（2026-12-31確認）。年度原本の公式URL・個別許諾は未確認。文・図・設問配列は使用しない。"
+    },
+    {
+      "title": "Northern Michigan University Physics, Conservation of Energy with a Peg and Pendulum",
+      "url": "https://physics.nmu.edu/~ddonovan/classes/Nph201/Labwork/ph201LabHandOut09.pdf",
+      "scope": "2026-12-31本文・第1頁図を確認。一般的なピン付き振り子と頂点までの拘束維持条件の独立実験資料。文・図は転載しない。"
+    }
+  ],
+  "rightsReview": "inspired。一般的なピン付き振り子（独立した大学実験資料で確認）と最下点の正面衝突を組み合わせ、任意の放出高さ・半径逆算・拘束の三領域・高さグラフ・一般反発係数を独立設計。提示画像の文・座標図・数値・特徴的な設問配列を転載・翻案しない。早稲田公式の二次利用条件を確認し、原文利用の許諾は取得していない。",
+  "verification": "全問高校範囲で自己試解。エネルギー・運動量・張力境界・自由運動中の距離の二乗を別式で検算。図は自作。固有単体・ブラウザ検査を実装しCIで確認する。人間による独立試解・実機計測・人間の目視は未実施。"
+}
