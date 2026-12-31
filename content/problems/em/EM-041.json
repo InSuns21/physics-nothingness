@@ -35,7 +35,7 @@
   "diagram": {
     "kind": "svg",
     "svg": "<svg viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"AからBに電流計G、BからCに抵抗a、CからAに抵抗bをつないだ閉回路。外部接続はAとBまたはAとC。\"><g fill=\"none\" stroke=\"#334155\" stroke-width=\"2\"><path d=\"M60 65H180M220 65H322V106M322 138V172H220M180 172H60V65\"/><circle cx=\"200\" cy=\"65\" r=\"20\" fill=\"#fff\"/><rect x=\"311\" y=\"106\" width=\"22\" height=\"32\" fill=\"#fff\"/><rect x=\"180\" y=\"161\" width=\"40\" height=\"22\" fill=\"#fff\"/><path d=\"M60 65H24M322 65H366M322 172H366\"/></g><g fill=\"#334155\"><circle cx=\"60\" cy=\"65\" r=\"4\"/><circle cx=\"322\" cy=\"65\" r=\"4\"/><circle cx=\"322\" cy=\"172\" r=\"4\"/><circle cx=\"24\" cy=\"65\" r=\"4\"/><circle cx=\"366\" cy=\"65\" r=\"4\"/><circle cx=\"366\" cy=\"172\" r=\"4\"/></g><g fill=\"#263746\" font-size=\"15\" text-anchor=\"middle\"><text x=\"24\" y=\"49\">A</text><text x=\"366\" y=\"49\">B</text><text x=\"366\" y=\"196\">C</text><text x=\"200\" y=\"70\">G</text><text x=\"200\" y=\"35\">内部抵抗 r</text><text x=\"345\" y=\"126\">a</text><text x=\"200\" y=\"153\">b</text><text x=\"200\" y=\"211\">A–B または A–C に外部回路を接続</text></g></svg>",
-    "caption": "図1　端子を二つ選ぶ閉ループの分流回路。外部端子を変更してもGに並列となる抵抗経路がある。"
+    "caption": "図1　端子を二つ選ぶ閉ループの分流回路。外部端子を変更してもGを含む枝を迂回する抵抗経路がある。"
   },
   "questions": [
     {
