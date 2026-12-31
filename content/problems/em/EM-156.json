@@ -1,0 +1,160 @@
+{
+  "id": "EM-156",
+  "title": "誘電体を出し入れするおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "電場",
+    "電位",
+    "コンデンサー",
+    "直流回路",
+    "荷電粒子",
+    "保存則",
+    "グラフ"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-UNIFORM-01",
+    "EM-FIELD-01",
+    "EM-CAPACITANCE-01",
+    "EM-CAP-PARALLEL-01",
+    "EM-CAP-ENERGY-01",
+    "EM-CURRENT-01",
+    "MEC-ACCEL-01",
+    "MEC-NEWTON-01"
+  ],
+  "prerequisites": [
+    "等加速度運動",
+    "一様な電場",
+    "平行板コンデンサー",
+    "電気量の保存",
+    "静電エネルギー"
+  ],
+  "assumptions": [
+    "極板の端や穴の影響、粒子の重力・粒子による電場の変化を無視する。",
+    "抵抗以外の電気抵抗・自己誘導を無視する。切替後に十分待つ操作では電流が止まった状態を扱う。",
+    "誘電体は極板間を厚さ方向に満たし、端の効果を無視する。"
+  ],
+  "problem": "<p>あるおじさんは、幅 \\(a\\)、奥行き \\(b\\) の金属極板を二枚ずつ使って真空中に二つの平行板コンデンサーC1、C2を用意した。C1の極板間隔は \\(d\\)、C2は \\(d/k\\)（\\(k\\gt1\\)）である。C1の上下の極板に小さな穴O、Pを開けた。図1の断面でOを原点、右向きを \\(x\\)、下向きを \\(y\\) とし、Pは \\((L,d)\\) にある。\\(L\\gt0\\) とする。</p><p>図1のように起電力 \\(V\\gt0\\) の電源、抵抗 \\(R_1,R_2\\)、スイッチ \\(S_1,S_2\\) を接続する。誘電体を入れていないC1の容量を \\(C=\\varepsilon_0 ab/d\\) とする。真空の誘電率は \\(\\varepsilon_0\\) である。おじさんはまず、C1を別途充電した状態で粒子を一個通過させ、電圧を推定する。その後いったん両方を放電して回路の操作を始める。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 340\" role=\"img\" aria-label=\"穴付き極板の断面と二つのコンデンサーの回路。電源側スイッチと並列接続側スイッチは開いている。\"><g stroke=\"#344454\" stroke-width=\"2\" fill=\"none\"><path d=\"M42 45H108M118 45H282M42 115H218M228 115H282\" stroke-width=\"5\"/><path d=\"M113 45H305l-7-4m7 4l-7 4M113 45V140l-4-7m4 7l4-7\" stroke=\"#82939d\" stroke-width=\"1.3\"/><path d=\"M113 45L141 62l-8-1m8 1l-5-6\" stroke=\"#a54f22\"/><circle cx=\"113\" cy=\"45\" r=\"4\" fill=\"#a54f22\"/><path d=\"M310 45V115M305 45H315M305 115H315M113 156H223M113 151V161M223 151V161\" stroke=\"#64748b\"/><path d=\"M223 115V156\" stroke-dasharray=\"3 3\" stroke=\"#82939d\"/><path d=\"M38 193H82M82 193l24-13M114 193H248M248 193l24-13M280 193H382V237M382 245V300H292M254 300H90M52 300H38V257M38 245V193M160 193V228M160 240V300M142 228H178M142 240H178M364 237H400M364 245H400M25 245H51M30 257H46\"/><rect x=\"52\" y=\"292\" width=\"38\" height=\"16\" fill=\"#fff\"/><rect x=\"254\" y=\"292\" width=\"38\" height=\"16\" fill=\"#fff\"/><circle cx=\"82\" cy=\"193\" r=\"3\" fill=\"#fff\"/><circle cx=\"114\" cy=\"193\" r=\"3\" fill=\"#fff\"/><circle cx=\"248\" cy=\"193\" r=\"3\" fill=\"#fff\"/><circle cx=\"280\" cy=\"193\" r=\"3\" fill=\"#fff\"/></g><g fill=\"#263746\" font-size=\"13\"><text x=\"42\" y=\"20\">C1の極板断面</text><text x=\"95\" y=\"37\">O</text><text x=\"309\" y=\"39\" class=\"svg-math-label\">x</text><text x=\"99\" y=\"146\" class=\"svg-math-label\">y</text><text x=\"143\" y=\"67\">入射速度</text><text x=\"228\" y=\"107\">P</text><text x=\"320\" y=\"84\" class=\"svg-math-label\">d</text><text x=\"166\" y=\"149\" class=\"svg-math-label\">L</text><text x=\"81\" y=\"174\" class=\"svg-math-label\">S<tspan baseline-shift=\"sub\" font-size=\"70%\">1</tspan></text><text x=\"249\" y=\"174\" class=\"svg-math-label\">S<tspan baseline-shift=\"sub\" font-size=\"70%\">2</tspan></text><text x=\"181\" y=\"237\" class=\"svg-math-label\">C<tspan baseline-shift=\"sub\" font-size=\"70%\">1</tspan></text><text x=\"353\" y=\"230\" class=\"svg-math-label\">C<tspan baseline-shift=\"sub\" font-size=\"70%\">2</tspan></text><text x=\"11\" y=\"255\" class=\"svg-math-label\">V</text><text x=\"63\" y=\"329\" class=\"svg-math-label\">R<tspan baseline-shift=\"sub\" font-size=\"70%\">1</tspan></text><text x=\"264\" y=\"329\" class=\"svg-math-label\">R<tspan baseline-shift=\"sub\" font-size=\"70%\">2</tspan></text></g></svg>",
+    "caption": "図1　穴付き極板の断面と回路図。C2には粒子通過用の穴を設けない。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "正の電荷 \\(q\\)、質量 \\(m\\) の粒子をOから \\(x\\) 方向の速度成分 \\(u\\gt0\\)、\\(y\\) 方向の成分 \\(w\\gt0\\) で入射させると、穴Pを通過した。上側極板の電位が高いとき、通過に要する時間と通過時の \\(y\\) 方向の速度を求め、極板間の電圧 \\(U_*\\) を \\(m,q,d,L,u,w\\) で表せ。また \\(U_*\\gt0\\) となる条件を示せ。"
+    },
+    {
+      "id": 2,
+      "html": "両コンデンサーが空で未充電の状態から、\\(S_1\\) のみを閉じて十分待ち、\\(S_1\\) を開いてから \\(S_2\\) を閉じて十分待った。共通の電圧 \\(U_1\\) と、\\(S_2\\) を閉じてから抵抗 \\(R_2\\) で発生した熱量 \\(H_1\\) を求めよ。"
+    },
+    {
+      "id": 3,
+      "html": "続いて \\(S_2\\) を開き、\\(S_1\\) を閉じて十分待った後、\\(S_1\\) を開いて \\(S_2\\) を閉じ、再び十分待つ。このときの二つの正極板の電気量の和 \\(Q\\) と、今回 \\(S_2\\) を閉じた後の発熱 \\(H_2\\) を求めよ。"
+    },
+    {
+      "id": 4,
+      "html": "次に \\(S_1\\) は開いたまま、比誘電率 \\(\\kappa\\gt1\\) の板をC2の左端からゆっくり差し込んだ。板の奥行きは \\(b\\)、厚さはC2の極板間隔に等しい。十分待って問(1)と同じ粒子を入射させたとき再びPを通過した。差し込んだ長さ \\(\\ell\\) を求め、\\(0\\lt\\ell\\lt a\\) を満たす \\(U_*\\) の範囲を \\(C,Q,k,\\kappa\\) で表せ。"
+    },
+    {
+      "id": 5,
+      "html": "<p>ここからは粒子を撃たない。おじさんは \\(R_2\\) を外し、その両端を抵抗の無視できる導線でつなぎ直した。比誘電率が同じでC1の間隔を満たす別の板を、C1の左端から一定の速さ \\(v_1\\gt0\\) で差し込む。同時におばさんがC2の板を一定の速さ \\(v_2\\gt0\\) で左へ引き出す。開始時を \\(t=0\\) とし、両方の板が極板に部分的に重なる範囲で考える。電圧は常に両コンデンサーで等しい。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 154\" role=\"img\" aria-label=\"左からC1へ誘電体を入れ、C2から左へ引き出す。極板間隔はC2の方が小さい。\"><g fill=\"#cbdce9\" stroke=\"#527c99\"><rect x=\"23\" y=\"49\" width=\"94\" height=\"58\"/><rect x=\"220\" y=\"70\" width=\"96\" height=\"29\"/></g><g stroke=\"#344454\" stroke-width=\"4\"><path d=\"M80 49H192M80 107H192M278 70H390M278 99H390\"/></g><g stroke=\"#a54f22\" fill=\"none\" stroke-width=\"2\"><path d=\"M36 32H99l-7-4m7 4l-7 4M283 53H232l7-4m-7 4l7 4\"/></g><g stroke=\"#64748b\" fill=\"none\"><path d=\"M80 122H117M80 118V126M117 118V126M278 119H316M278 115V123M316 115V123\"/></g><g fill=\"#263746\" font-size=\"13\"><text x=\"130\" y=\"23\" class=\"svg-math-label\">C<tspan baseline-shift=\"sub\" font-size=\"70%\">1</tspan></text><text x=\"342\" y=\"43\" class=\"svg-math-label\">C<tspan baseline-shift=\"sub\" font-size=\"70%\">2</tspan></text><text x=\"46\" y=\"23\" class=\"svg-math-label\">v<tspan baseline-shift=\"sub\" font-size=\"70%\">1</tspan></text><text x=\"242\" y=\"44\" class=\"svg-math-label\">v<tspan baseline-shift=\"sub\" font-size=\"70%\">2</tspan></text><text x=\"88\" y=\"142\" class=\"svg-math-label\">x<tspan baseline-shift=\"sub\" font-size=\"70%\">1</tspan></text><text x=\"285\" y=\"142\" class=\"svg-math-label\">x<tspan baseline-shift=\"sub\" font-size=\"70%\">2</tspan></text></g></svg><figcaption>図2　二枚の誘電体の移動方向と重なり長さ。</figcaption></figure><p>二つの正極板の電気量を \\(Q_1(t),Q_2(t)\\) とする。導線に0でない一定の電流が流れる条件を \\(v_1/v_2\\) について求め、その電流の大きさと向きを答えよ。また \\(Q_1,Q_2\\) の時間変化を同じグラフ上に概形で描け。縦軸の切片と傾きを式で示すこと。</p>"
+    },
+    {
+      "id": 6,
+      "html": "\\(a=0.120\\,\\mathrm m,\\ d=1.00\\,\\mathrm{mm},\\ L=4.00\\,\\mathrm{mm},\\ u=2.00\\times10^5\\,\\mathrm{m/s},\\ w=3.40\\times10^4\\,\\mathrm{m/s},\\ q/m=1.00\\times10^8\\,\\mathrm{C/kg}\\) とする。また \\(C=120\\,\\mathrm{pF},\\ k=3,\\ V=80.0\\,\\mathrm V,\\ \\kappa=5.00,\\ v_1=3.00\\,\\mathrm{mm/s}\\) とする。問(1)の電圧、問(4)の差し込み長さ、問(5)の \\(v_2\\)、電流、および開始から10.0 s間にC1の正極板に流入する電気量を有効数字3桁で求めよ。なお、10.0 sが両板の部分重なりの範囲内であることも確かめよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>正電荷は高電位の上極板から低電位の下極板へ向かう電場によって下向きの力を受ける。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 125\" role=\"img\" aria-label=\"正荷電粒子に下向きの電気力qEのみが働く。\"><circle cx=\"135\" cy=\"30\" r=\"7\" fill=\"#a54f22\"/><path d=\"M135 37V100l-5-9m5 9l5-9\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><text x=\"149\" y=\"74\" class=\"svg-math-label\">qE</text><path d=\"M239 30V100l-4-7m4 7l4-7\" stroke=\"#64748b\" fill=\"none\"/><text x=\"248\" y=\"82\">+<tspan class=\"svg-math-label\">y</tspan></text></svg><figcaption>図3　粒子に働く力。重力は無視する。</figcaption></figure><p>水平方向には力がない。鉛直方向の加速度は \\(qU_*/(md)\\) で一定なので、通過時間を \\(T\\) とすると</p>\\[T=\\frac Lu,\\qquad d=wT+\\frac{qU_*}{2md}T^2.\\]<p>第2式を電圧について解く。</p>\\[U_*=\\frac{2md}{qT^2}(d-wT)=\\frac{2mdu^2}{qL^2}\\left(d-\\frac{wL}{u}\\right).\\]<p>通過時の鉛直速度は \\(w+qU_*T/(md)=2d/T-w\\)。よって \\(U_*\\gt0\\) の条件は \\(wL/u\\lt d\\) である。この条件と \\(w\\gt0\\) により途中で鉛直方向の運動は反転しない。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>真空時のC1の容量は \\(C=\\varepsilon_0 ab/d\\)、C2は間隔が \\(d/k\\) なので \\(kC\\)。最初の充電後の正極板の電荷は \\(CV\\) と0である。電源を切ってから二つを並列接続するので、正極板の電荷の総和は変わらない。</p>\\[CV=(1+k)CU_1,\\qquad U_1=\\frac V{1+k}.\\]<p>接続前後の静電エネルギーの差が \\(R_2\\) のジュール熱になる。</p>\\[H_1=\\frac12CV^2-\\frac12(1+k)CU_1^2=\\frac{kCV^2}{2(1+k)}.\\]"
+    },
+    {
+      "id": 3,
+      "html": "<p>C2を切り離してC1を電源で電圧 \\(V\\) に戻しても、C2は電圧 \\(U_1\\) のままである。再接続直前の電荷から</p>\\[Q=CV+kCU_1=\\frac{1+2k}{1+k}CV.\\]<p>再接続後は \\(U_2=Q/((1+k)C)\\)。エネルギーの差を取ると</p>\\[H_2=\\frac C2(V^2+kU_1^2)-\\frac{Q^2}{2(1+k)C}.\\]<p>\\(Q=C(V+kU_1)\\) を代入して通分すると、分子は \\(k(V-U_1)^2\\) になる。</p>\\[H_2=\\frac{kC}{2(1+k)}(V-U_1)^2=\\frac{k^3CV^2}{2(1+k)^3}.\\]<p>\\(R_1\\) は電源をつなぎ直す間に発熱するが、今回求めるのはその後の \\(R_2\\) の発熱だけである。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>C2のうち誘電体が重なる面積は \\(b\\ell\\)、真空の面積は \\(b(a-\\ell)\\)。両領域に同じ電圧がかかるので容量を加える。</p>\\[C_2=kC\\left(1+(\\kappa-1)\\frac{\\ell}{a}\\right).\\]<p>C1内の電場以外の粒子条件は問(1)と同じである。穴Pを通ることは共通電圧が \\(U_*\\) になったことを意味する。電源は切れているから</p>\\[Q=CU_*\\left(1+k+k(\\kappa-1)\\frac{\\ell}{a}\\right).\\]<p>従って</p>\\[\\ell=\\frac{a}{k(\\kappa-1)}\\left(\\frac Q{CU_*}-(1+k)\\right).\\]<p>\\(0\\lt\\ell\\lt a\\) は合成容量が \\((1+k)C\\) より大きく \\((1+k\\kappa)C\\) より小さいという条件である。正の電荷 \\(Q\\) を容量で割るので</p>\\[\\frac Q{(1+k\\kappa)C}\\lt U_*\\lt\\frac Q{(1+k)C}.\\]"
+    },
+    {
+      "id": 5,
+      "html": "<p>二つの重なり長さは \\(x_1=v_1t,\\ x_2=\\ell-v_2t\\) である。問(4)と同じ面積分割を使い、\\(c=C(\\kappa-1)/a\\) と置くと</p>\\[C_1=C+cv_1t,\\qquad C_2=kC+kc(\\ell-v_2t).\\]<p>合成容量は \\(S(t)=S_0+c(v_1-kv_2)t\\)、ただし \\(S_0=Q/U_*\\)。共通電圧は \\(Q/S(t)\\) である。一定の非零の電流が流れるとき、C1の電荷は符号付き電流 \\(J\\ne0\\) を使って \\(Q_1=CU_*+Jt\\) と書ける。一方、容量と電圧の積から</p>\\[(CU_*+Jt)\\{S_0+c(v_1-kv_2)t\\}=Q(C+cv_1t).\\]<p>これは全ての対象時刻で成立する。左辺の \\(t^2\\) の係数が0でなければならず、\\(c\\gt0,J\\ne0\\) だから</p>\\[\\frac{v_1}{v_2}=k.\\]<p>逆にこの条件なら合成容量と共通電圧は一定であり、C1に入る正電荷は時間に比例して増える。</p>\\[Q_1=CU_*+cv_1U_*t,\\quad Q_2=Q-CU_*-cv_1U_*t.\\]\\[I=\\frac{C(\\kappa-1)v_1U_*}{a}.\\]<p>電流は上側の導線ではC2からC1へ、下側ではC1からC2へ流れる。二つのグラフの傾きはそれぞれ \\(+I,-I\\) で、縦軸切片は \\(CU_*,Q-CU_*\\) である。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 202\" role=\"img\" aria-label=\"Q1はCU星から直線的に増加し、Q2はQ全体−CU星から同じ傾きの大きさで減少する。縦軸は電気量、横軸は時間。\"><g fill=\"none\" stroke=\"#64748b\"><path d=\"M66 16V172H337l-7-4m7 4l-7 4\"/><path d=\"M66 133H326M66 41H326\" stroke-dasharray=\"3 4\"/></g><path d=\"M66 133L326 100\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M66 41L326 74\" stroke=\"#a54f22\" stroke-width=\"2.5\" fill=\"none\"/><g fill=\"#263746\" font-size=\"12\"><text x=\"58\" y=\"137\" text-anchor=\"end\" class=\"svg-math-label\">CU*</text><text x=\"58\" y=\"45\" text-anchor=\"end\" class=\"svg-math-label\">Q−CU*</text><text x=\"60\" y=\"188\">0</text><text x=\"332\" y=\"188\" class=\"svg-math-label\">t</text><text x=\"292\" y=\"93\" fill=\"#195f99\" class=\"svg-math-label\">Q<tspan baseline-shift=\"sub\" font-size=\"70%\">1</tspan></text><text x=\"292\" y=\"62\" fill=\"#a54f22\" class=\"svg-math-label\">Q<tspan baseline-shift=\"sub\" font-size=\"70%\">2</tspan></text><text x=\"74\" y=\"14\">電気量</text></g></svg><figcaption>図4　一定電流条件での電気量の変化。交点の有無は操作可能な時間範囲による。</figcaption></figure>"
+    },
+    {
+      "id": 6,
+      "html": "<p>まず \\(T=L/u=2.00\\times10^{-8}\\,\\mathrm s\\)、\\(wT=6.80\\times10^{-4}\\,\\mathrm m\\)。問(1)の式から</p>\\[U_*=\\frac{2d(d-wT)}{(q/m)T^2}=16.0\\,\\mathrm V.\\]<p>\\(Q=(7/4)CV=1.68\\times10^{-8}\\,\\mathrm C\\) なので \\(Q/(CU_*)=8.75\\)。</p>\\[\\ell=\\frac{0.120}{3(5-1)}(8.75-4)=0.0475\\,\\mathrm m.\\]\\[v_2=\\frac{v_1}{3}=1.00\\,\\mathrm{mm/s}.\\]<p>問(5)の電流は</p>\\[I=\\frac{120\\times10^{-12}\\times4.00\\times3.00\\times10^{-3}\\times16.0}{0.120}=1.92\\times10^{-10}\\,\\mathrm A.\\]<p>10.0 s間に流入する電荷は \\(I\\times10.0=1.92\\times10^{-9}\\,\\mathrm C\\)。その時刻の重なり長さはC1で \\(0.0300\\,\\mathrm m\\)、C2で \\(0.0375\\,\\mathrm m\\)。両方とも0と \\(a=0.120\\,\\mathrm m\\) の間にある。従ってこの時間にわたり求めた電流が流れる。</p>"
+    }
+  ],
+  "numericalResult": "\\(U_*=16.0\\,\\mathrm V,\\ \\ell=4.75\\,\\mathrm{cm},\\ v_2=1.00\\,\\mathrm{mm/s},\\ I=1.92\\times10^{-10}\\,\\mathrm A,\\ \\Delta Q_1=1.92\\,\\mathrm{nC}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      6
+    ],
+    "graph": [
+      5
+    ]
+  },
+  "animation": {
+    "kind": "em-156",
+    "afterQuestion": 6,
+    "params": {
+      "a": 0.12,
+      "C": 1.2e-10,
+      "k": 3,
+      "V": 80,
+      "kappa": 5,
+      "U": 16,
+      "v1": 0.003,
+      "tMax": 10
+    },
+    "caption": "図5　誘電体の出し入れと二つの電荷の変化。合成容量と電圧は一定。",
+    "learningGoal": "重なり面積の変化と電気量の増減が対応し、電流が一定になる理由を確認する。"
+  },
+  "lecture": {
+    "title": "可変容量の電気力と機械的仕事",
+    "html": "<p>通常解答では、二つの誘電体の速度を調整すると電圧が一定になった。ここでは誘電体を引き込む力と仕事を考える。合成容量を \\(S\\)、電荷の和を \\(Q\\) とすると、電源を切った系の静電エネルギーは \\(W_e=Q^2/(2S)\\) である。片方の板を他方を固定したまま微小距離 \\(\\Delta x\\) だけ内側へ動かすと、容量は \\(S+c_j\\Delta x\\) になる。ここで \\(c_1=c,\\ c_2=kc\\) である。端の電場の詳細を無視しても、静電エネルギーの減少分は準静的な電気力の仕事に等しい。</p>\\[F_j=\\lim_{\\Delta x\\to0}\\frac{Q^2}{2\\Delta x}\\left(\\frac1S-\\frac1{S+c_j\\Delta x}\\right)=\\frac{c_j}{2}\\left(\\frac QS\\right)^2.\\]<p>この力の向きはどちらの板でも内向きである。従って同時操作時に電気力がなす全仕事率は</p>\\[P=F_1v_1-F_2v_2=\\frac{U_*^2c}{2}(v_1-kv_2)=0.\\]<p>一方で電荷は移動している。理想導線ではジュール熱は生じず、合成容量一定なら静電エネルギーも一定である。C2を引き出す外力の仕事とC1を押さえる外力の負の仕事が相殺される。実機では端の場、導線抵抗、摩擦によりこの理想関係からずれる。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、電圧計の代わりに粒子を穴に通して電圧を確かめ、ついには電源から切り離した二つのコンデンサーの間に一定の電流を流したかったようです。一様な電場による粒子の偏向は静電偏向器の基本であり、誘電体や極板の重なりによる容量変化は容量式センサーにも利用されます。現実には位置・変位などを電気信号として読み出す目的がありますが、このおじさんは最後には粒子を撃つのもやめ、二人で板を出し入れしていました。流れた電荷はわずか1.92 nCでした。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学 2021年度 理工系物理 第3問（提示画像7–10頁）",
+      "url": "https://www.waseda.jp/inst/admission/undergraduate/past-test/",
+      "scope": "装置の着想元。公式案内は利用条件確認用、2021年度の原本URLではない。本文・図の転載なし。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 8.2 Capacitors in Series and in Parallel",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-2-capacitors-in-series-and-in-parallel",
+      "scope": "並列容量の一般原理。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 8.4 Capacitor with a Dielectric",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-4-capacitor-with-a-dielectric",
+      "scope": "誘電体による容量変化とエネルギーの一般原理。"
+    },
+    {
+      "title": "BCcampus Foundations of Physics, Uniform Electric Fields",
+      "url": "https://opentextbc.ca/foundationsofphysics/chapter/uniform-electric-fields/",
+      "scope": "一様電場中の粒子の等加速度運動。"
+    }
+  ],
+  "rightsReview": "原典は2026-12-31提示画像7–10頁を確認。大学公式の二次利用には別途許諾処理が必要との案内を確認。許諾未取得のため表現・原図・原数値・特徴的誘導は使わず、機能的構造と一般法則を保持して逆算・発熱・代数証明・グラフ・数値を独自設計。独立資料の本文抜粋を確認。公式原本との同一性・未接触第三者レビューは未確認。",
+  "verification": "高校標準の等加速度運動・電荷保存・エネルギー差・一次式の係数比較で試解。数値・次元・符号・重なり範囲を独立検算。図とアニメーションは固有テストを追加。実際の高校生・教員による独立評価、実物印刷は未実施。"
+}
