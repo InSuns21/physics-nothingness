@@ -1,6 +1,8 @@
 # REV-EM-026-RC — EM-026の固定誘導回路に容量接続時の交流応答を追加
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261231-153645-mechanism
+着手: 2026-12-31T16:05:36+09:00
 依存: FORM-EM, Q-EM-026
 成果物: content/problems/em/EM-026.json, docs/audits/REV-EM-026-RC.md, 固有検査・操作図
 
