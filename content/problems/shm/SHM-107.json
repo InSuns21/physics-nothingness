@@ -10,27 +10,30 @@
     "単振動",
     "拘束条件",
     "グラフ",
-    "数値計算"
+    "数値計算",
+    "摩擦"
   ],
   "difficulty": "D3",
-  "estimatedMinutes": 25,
+  "estimatedMinutes": 35,
   "mathLevel": "high-school",
   "formulaIds": [
     "MEC-HOOKE-01",
     "MEC-NEWTON-01",
     "MEC-CIRCULAR-01",
     "SHM-PERIOD-01",
-    "SHM-RESTORING-01"
+    "SHM-RESTORING-01",
+    "MEC-FRICTION-01"
   ],
   "prerequisites": [
     "フックの法則",
     "運動方程式",
     "単振動の周期",
-    "直線のグラフ"
+    "直線のグラフ",
+    "静止摩擦力と動摩擦力"
   ],
   "assumptions": [
     "水平回転台は外部駆動で一定角速度を保つ。",
-    "溝は半径方向に滑らかで十分長い。ばねは軽く、物体と溝の接触は保たれる。",
+    "問(1)〜(4)では溝は半径方向に滑らかで十分長い。全試行でばねは軽く、物体と溝の接触は保たれる。",
     "空気抵抗は無視し、物体は中心を通過しない。"
   ],
   "problem": "<p>あるおばさんは、水平な円形の台に半径方向の溝を設け、台の中心 O に自然長 \\(L\\)、ばね定数 \\(k\\) のばねの一端を固定した。他端には溝に沿って動ける質量 \\(m\\) の小物体を取り付けた。台は上から見て反時計回りに一定の角速度 \\(\\Omega\\) で回る。中心から物体までの距離を \\(r\\)、溝に沿った外向きの速度を \\(v_r\\)、その速度の時間変化率を \\(a_r\\) とする。</p><p>地面から見た物体の加速度の半径方向成分（外向き正）は \\(a_r-r\\Omega^2\\) である。この関係を用いてよい。おばさんは回転の速さを変えるたびに、物体が台に対して静止する半径と、その付近での小さな振動の周期を測定した。</p>",
@@ -55,6 +58,18 @@
     {
       "id": 4,
       "html": "測定を整理したところ、\\(\\Omega=0\\) のとき \\(4\\pi^2/T^2=40\\,\\mathrm{s^{-2}}\\)、\\(\\Omega=4.0\\,\\mathrm{rad/s}\\) のとき \\(r_0=0.50\\,\\mathrm m\\) であった。物体の質量が \\(0.50\\,\\mathrm{kg}\\) のとき、\\(k,L\\)、後者の周期 \\(T\\)、安定つり合いが失われる角速度の境界値を求めよ。有効数字2桁で答えよ。必要なら \\(\\pi=3.14,\\sqrt6=2.45,\\sqrt{10}=3.16\\) を用いてよい。"
+    },
+    {
+      "id": 5,
+      "html": "<p>次に、おばさんは別の粗い溝のある回転台を用意した。装置の構成は同じで、溝の底との静止摩擦係数を \\(\\mu_s\\)、動摩擦係数を \\(\\mu_k\\)（\\(0&lt;\\mu_k&lt;\\mu_s\\)）とし、側面との摩擦は無視する。重力加速度を \\(g\\) とする。物体を半径 \\(r_i&gt;L\\) で台に対して静止させ、一定角速度 \\(\\Omega\\) のもとで保持を外す。ただし \\(K=k-m\\Omega^2&gt;0\\) とする。</p><p>物体がそのまま静止できる \\(\\Omega^2\\) の範囲を求めよ。また範囲の下側と上側では、それぞれどちら向きに滑り出すかを述べよ。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>問(5)の範囲の上側で外向きに滑り出したとする。滑っている間の運動方程式を立て、半径方向の運動の振動中心 \\(r_e\\)、最初に半径方向の速さが0になる半径 \\(r_t\\) とそこまでの時間を求めよ。そこで再び台に対して静止できる条件も求めよ。</p>"
+    },
+    {
+      "id": 7,
+      "html": "<p>粗い溝での別試行では、\\(m=0.50\\,\\mathrm{kg}\\)、\\(k=20\\,\\mathrm{N/m}\\)、\\(L=0.20\\,\\mathrm m\\)、\\(r_i=0.30\\,\\mathrm m\\)、\\(g=10\\,\\mathrm{m/s^2}\\)、\\(\\mu_s=0.30,\\ \\mu_k=0.20\\) であった。静止できる \\(\\Omega^2\\) の範囲を求めよ。次に \\(\\Omega^2=24\\,\\mathrm{s^{-2}}\\) で保持を外したとき、最初の停止半径と停止までの時間を求め、再固着するか判断せよ。</p>"
     }
   ],
   "solution": [
@@ -73,9 +88,21 @@
     {
       "id": 4,
       "html": "<p>切片は \\(b=40\\,\\mathrm{s^{-2}}\\) なので</p>\\[k=mb=0.50\\times40=\\boxed{20\\,\\mathrm{N/m}}.\\]\\[L=0.50\\left(1-\\frac{16}{40}\\right)=\\boxed{0.30\\,\\mathrm m}.\\]<p>後者の角速度において \\(b-\\Omega^2=24\\,\\mathrm{s^{-2}}\\) です。</p>\\[T=\\frac{\\pi}{\\sqrt6}\\simeq\\boxed{1.3\\,\\mathrm s}.\\]<p>安定つり合いが失われる境界は</p>\\[\\sqrt b=2\\sqrt{10}\\simeq\\boxed{6.3\\,\\mathrm{rad/s}}.\\]<p>検算として \\(k(r_0-L)=4.0\\,\\mathrm N\\) と \\(m\\Omega^2r_0=4.0\\,\\mathrm N\\) は一致します。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>鉛直方向のつり合いから底の垂直抗力は \\(N=mg\\) です。静止中に摩擦がなければ外向きに働く半径方向の有効な力を</p>\\[D=m\\Omega^2r_i-k(r_i-L)\\]<p>とおくと、摩擦力は \\(-D\\) でなければなりません。静止摩擦の大きさの上限が \\(\\mu_s mg\\) なので</p>\\[|D|\\leq\\mu_s mg\\]\\[\\boxed{\\frac{k(r_i-L)-\\mu_s mg}{mr_i}\\leq\\Omega^2\\leq\\frac{k(r_i-L)+\\mu_s mg}{mr_i}}\\]<p>さらに \\(\\Omega^2\\geq0,\\ K&gt;0\\) との共通範囲を取ります。境界では静止可能です。下限を下回ると内向き、上限を超えると外向きに滑り出します。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 360 150\" role=\"img\" aria-label=\"外向きに滑る物体には内向きのばねの力と動摩擦力が働く。\"><rect x=\"150\" y=\"51\" width=\"60\" height=\"46\" fill=\"#dbeafe\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M30 102H330\" stroke=\"#64748b\" stroke-width=\"2\"/><g stroke=\"#195f99\" fill=\"none\" stroke-width=\"2\"><path d=\"M150 61H43l8-5m-8 5 8 5M150 88H80l8-5m-8 5 8 5M210 74H308l-8-5m8 5-8 5\"/></g><g font-size=\"13\" fill=\"#263746\"><text x=\"39\" y=\"50\" font-family=\"Times New Roman,serif\" font-style=\"italic\">k(r−L)</text><text x=\"76\" y=\"81\" font-family=\"Times New Roman,serif\" font-style=\"italic\">μ<tspan baseline-shift=\"sub\" font-size=\"72%\">k</tspan>mg</text><text x=\"230\" y=\"64\">外向き速度</text><text x=\"180\" y=\"78\" text-anchor=\"middle\">物体</text><text x=\"180\" y=\"127\" text-anchor=\"middle\">半径方向の実在する力と速度</text></g></svg><figcaption>図4　外向き滑走中の半径方向。鉛直力は図2と同様につり合う。</figcaption></figure><p>外向き滑走では動摩擦は内向きです。地面から見た半径方向の運動方程式は</p>\\[m(a_r-r\\Omega^2)=-k(r-L)-\\mu_k mg.\\]<p>したがって</p>\\[ma_r=-K(r-r_e),\\qquad \\boxed{r_e=\\frac{kL-\\mu_k mg}{K}}.\\]<p>滑り出し条件 \\(D&gt;\\mu_s mg&gt;\\mu_k mg\\) より \\(r_e&gt;r_i\\)。初速0で振動中心より内側から出発するので、外向き滑走区間は単振動の半周期に一致します。最初の折返し位置と時刻は</p>\\[\\boxed{r_t=2r_e-r_i},\\qquad \\boxed{t_t=\\pi\\sqrt{\\frac mK}}.\\]<p>そこで速さが0になった瞬間、動摩擦をそのまま延長してはなりません。問(5)と同じ静止条件を新しい半径で確認します。</p>\\[\\boxed{|kL-Kr_t|\\leq\\mu_s mg}\\]<p>この条件を満たせば再固着します。満たさなければその時点の有効な力の向きに再び滑ります。</p>"
+    },
+    {
+      "id": 7,
+      "html": "<p>静止摩擦の上限は \\(1.5\\,\\mathrm N\\)、初期のばねの力の大きさは \\(2.0\\,\\mathrm N\\) です。問(5)から</p>\\[\\boxed{\\frac{10}{3}\\leq\\Omega^2\\leq\\frac{70}{3}\\quad(\\mathrm{s^{-2}})}.\\]<p>指定の \\(\\Omega^2=24\\,\\mathrm{s^{-2}}\\) は上限より大きく、\\(D=1.6\\,\\mathrm N\\) なので外向きに滑ります。動摩擦力の大きさは \\(1.0\\,\\mathrm N\\)、有効係数は \\(K=20-0.50\\times24=8.0\\,\\mathrm{N/m}\\) です。</p>\\[r_e=\\frac{20\\times0.20-1.0}{8.0}=0.375\\,\\mathrm m,\\]\\[\\boxed{r_t=2(0.375)-0.30=0.45\\,\\mathrm m},\\qquad \\boxed{t_t=\\frac{\\pi}{4}\\,\\mathrm s\\simeq0.79\\,\\mathrm s}.\\]<p>停止位置では \\(kL-Kr_t=4.0-8.0(0.45)=0.40\\,\\mathrm N\\)。静止摩擦の上限 \\(1.5\\,\\mathrm N\\) より小さいので、内向きの静止摩擦が働き、再固着します。</p>"
     }
   ],
-  "numericalResult": "\\(k=20\\,\\mathrm{N/m},\\ L=0.30\\,\\mathrm m,\\ T\\simeq1.3\\,\\mathrm s,\\ \\Omega_{\\rm c}\\simeq6.3\\,\\mathrm{rad/s}\\)。",
+  "numericalResult": "\\(k=20\\,\\mathrm{N/m},\\ L=0.30\\,\\mathrm m,\\ T\\simeq1.3\\,\\mathrm s,\\ \\Omega_{\\rm c}\\simeq6.3\\,\\mathrm{rad/s}\\)。 粗い溝では \\(10/3\\leq\\Omega^2\\leq70/3\\,\\mathrm{s^{-2}}\\)、\\(r_t=0.45\\,\\mathrm m,\\ t_t\\simeq0.79\\,\\mathrm s\\)、再固着。",
   "questionFormats": [
     "numerical",
     "graph",
@@ -83,19 +110,23 @@
   ],
   "formatEvidence": {
     "numerical": [
-      4
+      4,
+      7
     ],
     "graph": [
       3
     ],
     "qualitative": [
       2,
-      3
+      3,
+      5,
+      6,
+      7
     ]
   },
   "animation": {
     "kind": "rotating-spring",
-    "afterQuestion": 4,
+    "afterQuestion": 7,
     "params": {
       "mass": 0.5,
       "k": 20,
@@ -105,10 +136,20 @@
         0,
         4
       ],
-      "duration": 2
+      "duration": 2,
+      "rough": {
+        "mass": 0.5,
+        "k": 20,
+        "L": 0.2,
+        "ri": 0.3,
+        "g": 10,
+        "mus": 0.3,
+        "muk": 0.2,
+        "omega2": 24
+      }
     },
-    "caption": "図4　二つの独立した試行を同じ物理時刻で比較。初期位置は各つり合い半径より0.05 m外側。",
-    "learningGoal": "回転が速い試行ではつり合い半径が大きく、振動周期が長いことを確認する。"
+    "caption": "図5　二つの独立した試行を同じ物理時刻で比較。初期位置は各つり合い半径より0.05 m外側。 粗い溝の別試行は外向き滑走後に再固着する。",
+    "learningGoal": "回転が速い試行ではつり合い半径が大きく、振動周期が長いことを確認する。 静止摩擦と動摩擦の切替、停止後の半径一定を確かめる。"
   },
   "lecture": {
     "title": "回転する座標と駆動の仕事",
@@ -133,8 +174,13 @@
       "title": "OpenStax University Physics Volume 1, 15.1 Simple Harmonic Motion",
       "url": "https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion",
       "scope": "2026-12-30 検索結果で復元力・単振動の周期を確認。"
+    },
+    {
+      "title": "OpenStax College Physics 2e, 5.1 Friction",
+      "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+      "scope": "静止摩擦の上限と滑走中の動摩擦の一般法則。"
     }
   ],
-  "rightsReview": "回転台・半径方向ガイド・中心ばねの機構を保持した独立作問。原典の摩擦・保持解除の操作や創作的表現・図・数値・設問順は使わない。利用許諾未確認。",
-  "verification": "自己試解、数値検算、固有テストによる直交座標の独立差分照合。人間による試解・実機目視は未実施。CI結果はPRで確認。"
+  "rightsReview": "回転台・半径方向ガイド・中心ばね・摩擦を保持した独立作問。滑らかな試行を残し、別数値・独立した停止と再固着の問いを追加。原典の文章・図・数値・特徴的誘導は使わない。利用許諾未確認。",
+  "verification": "自己試解、数値検算、固有テストによる直交座標の独立差分照合。人間による試解・実機目視は未実施。CI結果はPRで確認。 追加試行の摩擦限界・半周期・再固着条件・単位を独立検算。"
 }
