@@ -493,7 +493,8 @@
       "REV-SVG-MATH-TYPOGRAPHY",
       "REF-KYUSHU-2017-2021",
       "Q-EM-045",
-      "REF-KYUSHU-2017-2021-FOLLOWUP"
+      "REF-KYUSHU-2017-2021-FOLLOWUP",
+      "Q-MIX-107"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -4115,5 +4116,16 @@
       "REF-KYUSHU-2017-2021"
     ],
     "detail": "一次監査の未取得問題頁・図版の取得、2017/2021全原本・2019 II後半とIII・2020 I/II/III・2018 III後半の精査。保留案の採否と近似学習目標を再点検。原本取得不能を完了としない。"
+  },
+  {
+    "id": "Q-MIX-107",
+    "kind": "problem",
+    "title": "円筒を回して光の点を記録するおじさん",
+    "asset": "content/problems/mix/MIX-107.json, docs/audits/Q-MIX-107.md",
+    "dependencies": [
+      "FORM-WAV",
+      "FORM-MEC"
+    ],
+    "detail": "円筒の周期的な溝・触針付き光ファイバー・レンズ・位置検出器。回転数と信号周波数、倍率、外乱分離、測定範囲。慶應医学部2005 IVの実機構を独立科学資料で確認し、新しい測定課題を設計。D3候補。"
   }
 ]
