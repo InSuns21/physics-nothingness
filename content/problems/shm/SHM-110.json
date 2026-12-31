@@ -1,0 +1,136 @@
+{
+  "id": "SHM-110",
+  "title": "二つの振り子を何度もぶつけて間隔を測るおばさん",
+  "category": "SHM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "単振動",
+    "運動量",
+    "保存則",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "SHM-PENDULUM-01",
+    "SHM-INITIAL-01",
+    "SHM-ENERGY-01",
+    "MEC-MOMENTUM-01",
+    "MEC-RESTITUTION-01",
+    "MEC-COM-01",
+    "MEC-ENERGY-01"
+  ],
+  "prerequisites": [
+    "単振り子の小角近似",
+    "単振動の初期条件",
+    "運動量保存と反発係数",
+    "重心と運動エネルギー"
+  ],
+  "assumptions": [
+    "等長の二つの振り子は同じ鉛直面内を動き、糸の長さは一定。球の半径は振幅に比べ無視できる点球近似。",
+    "空気抵抗と支点の摩擦を無視し、角度は十分小さい。衝突時の水平外力積は無視し、反発係数は一定。",
+    "球は通り抜けず、最下点で瞬間的に正面衝突する。衝突以外では力学的エネルギーを保存する。"
+  ],
+  "problem": "<p>あるおばさんは、同じ支点に長さ \\(L\\) の軽い糸を2本取り付け、それぞれ質量 \\(m\\) の小球A、質量 \\(M\\) の小球Bをつるした。二球を同じ鉛直面内で振らせ、最下点ですれ違わずに正面衝突させる。</p><p>最下点を原点O、水平右向きを \\(x\\) 軸の正方向とする。両球の振れ角は十分小さく、球の半径は振幅に比べて無視できるとする。この近似のもとでは、同じ最下点を通る二球の水平方向の変位 \\(x_A,x_B\\) を用いて衝突を \\(x_A=x_B=0\\) と扱う。重力加速度を \\(g\\)、二球間の反発係数を \\(e\\ (0\\lt e\\lt1)\\) とする。</p><p>おばさんは二球を左右から振らせ、最初の衝突直前のAの速度を \\(+u\\)、Bの速度を \\(-w\\)（\\(u,w\\gt0\\)）にした。この衝突直後を時刻0とする。衝突時間、空気抵抗、支点の摩擦は無視できる。以後、二球が離れてから次にぶつかるまでの最大間隔を順に記録する。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 420 195\" role=\"img\" aria-label=\"共通支点から等長の二振り子が下がる。最下点Oで左の球Aは右向きu、右の球Bは左向きwで近づく\"><g fill=\"none\" stroke=\"#526575\" stroke-width=\"2\"><path d=\"M175 18H245M210 18L203 127M210 18L217 127\"/><path d=\"M210 25V137\" stroke-dasharray=\"4 4\"/><path d=\"M90 127H187l-8 -4m8 4 -8 4M330 127H233l8 -4m-8 4 8 4\" stroke-width=\"2.5\"/></g><circle cx=\"203\" cy=\"127\" r=\"7\" fill=\"#195f99\"/><circle cx=\"217\" cy=\"127\" r=\"7\" fill=\"#a4521c\"/><circle cx=\"210\" cy=\"18\" r=\"3\" fill=\"#526575\"/><text x=\"182\" y=\"68\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;font-style:italic\">L</text><text x=\"230\" y=\"68\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;font-style:italic\">L</text><text x=\"108\" y=\"115\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;font-style:italic\">u</text><text x=\"303\" y=\"115\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;font-style:italic\">w</text><text x=\"176\" y=\"153\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;\">A, m</text><text x=\"228\" y=\"153\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;\">B, M</text><text x=\"204\" y=\"181\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;\">O</text><text x=\"345\" y=\"177\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;font-style:italic\">x</text><path d=\"M253 181H365l-7 -4m7 4 -7 4\" fill=\"none\" stroke=\"#526575\"/><text x=\"210\" y=\"13\" text-anchor=\"middle\" style=\"font-size:12px;stroke-width:1px\">支点</text></svg>",
+    "caption": "図1　最初の衝突直前の模式図。球の半径と接触時の位置差は見やすさのため誇張しているが、計算では点球近似を用いる。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>最初の衝突直後の小球A、Bの速度をそれぞれ \\(v_A,v_B\\) とする。水平運動量保存と反発係数の式を立て、\\(v_A,v_B\\) を \\(m,M,u,w,e\\) で表せ。また重心速度 \\(V\\) と相対速度 \\(v_B-v_A\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>衝突後、次の衝突までの各球の位置 \\(x_A(t),x_B(t)\\) を求めよ。ここで \\(\\omega=\\sqrt{g/L}\\) とおく。二球が次に衝突するまでの時間と、その間の最大の間隔 \\(D_1\\) を求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>\\(n\\) 回目の衝突直後の相対速度の大きさを \\(r_n\\)、次の衝突までの最大間隔を \\(D_n\\) とする。\\(r_n,D_n\\) を \\(n,u,w,e,\\omega\\) で表せ。最初の衝突から4回目の衝突までの間隔 \\(d(t)=x_B(t)-x_A(t)\\) のグラフを描き、各回の最大間隔と衝突時刻を記せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>重心位置 \\(X=(mx_A+Mx_B)/(m+M)\\) を時刻 \\(t\\) の式で表せ。各衝突で失われる力学的エネルギーは重心運動と相対運動のどちらに由来するか、式を示して説明せよ。最初の衝突直前から \\(n\\) 回目の衝突直後までの力学的エネルギーの減少量 \\(H_n\\) を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>測定では \\(L=0.40\\,\\mathrm m,\\ g=10\\,\\mathrm{m/s^2},\\ m=0.10\\,\\mathrm{kg},\\ M=0.30\\,\\mathrm{kg},\\ u=0.20\\,\\mathrm{m/s},\\ w=0.10\\,\\mathrm{m/s}\\) であり、最大間隔は \\(D_1=3.0\\,\\mathrm{cm},\\ D_2=1.5\\,\\mathrm{cm}\\) であった。\\(e\\)、衝突間隔、重心振幅、\\(D_3\\)、\\(H_3\\) を求めよ。有効数字2桁で答えよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>衝突時には糸は鉛直で、重力と張力の水平方向の力積を無視できます。二球全体について、右向きを正とする運動量保存を用います。</p>\\[mv_A+Mv_B=mu-Mw.\\]<p>衝突直前の接近速さは \\(u+w\\) です。反発係数の定義より</p>\\[v_B-v_A=e(u+w).\\]<p>第2式を第1式へ代入して解くと、</p>\\[\\boxed{v_A=\\frac{mu-Mw-Me(u+w)}{m+M}},\\]\\[\\boxed{v_B=\\frac{mu-Mw+me(u+w)}{m+M}}.\\]<p>質量で重み付けした平均速度は</p>\\[\\boxed{V=\\frac{mu-Mw}{m+M}},\\quad \\boxed{v_B-v_A=e(u+w)}.\\]<p>反発係数が正なので、両球は衝突直後に互いから離れます。重心速度は衝突前後で同じです。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>小角近似では水平方向の変位は弧長と等しく、接線方向の重力成分から加速度は \\(a=-gx/L\\) です。両球は同じ角振動数 \\(\\omega=\\sqrt{g/L}\\) の単振動をします。時刻0の変位が0、速度がそれぞれ \\(v_A,v_B\\) なので、</p>\\[\\boxed{x_A(t)=\\frac{v_A}{\\omega}\\sin\\omega t},\\quad \\boxed{x_B(t)=\\frac{v_B}{\\omega}\\sin\\omega t}.\\]<p>間隔は</p>\\[d(t)=\\frac{e(u+w)}{\\omega}\\sin\\omega t.\\]<p>\\(0\\lt t\\lt\\pi/\\omega\\) の範囲では正です。最初に再び0になる時刻で二球が衝突し、その中間で間隔が最大になります。</p>\\[\\boxed{\\Delta t=\\frac{\\pi}{\\omega}},\\quad \\boxed{D_1=\\frac{e(u+w)}{\\omega}}.\\]"
+    },
+    {
+      "id": 3,
+      "html": "<p>単振動では、中心から出発して半周期後に再び中心へ来ると速度は符号が逆で、大きさは変わりません。従って次の衝突直前の接近速さは \\(r_1\\) です。衝突でその大きさは \\(e\\) 倍になるので、</p>\\[r_1=e(u+w),\\quad r_{n+1}=er_n.\\]\\[\\boxed{r_n=e^n(u+w)},\\quad \\boxed{D_n=\\frac{e^n(u+w)}{\\omega}}.\\]<p>第 \\(n\\) 回の衝突時刻は \\((n-1)\\pi/\\omega\\) です。その直後から次の衝突まで、時刻を区間の始点から測り直すと、</p>\\[d(t)=D_n\\sin\\!\\left[\\omega t-(n-1)\\pi\\right]\\]\\[ (n-1)\\pi/\\omega\\le t\\le n\\pi/\\omega.\\]<p>各山の幅は同じで高さだけが等比的に減ります。</p><figure><svg viewBox=\"0 0 420 220\" role=\"img\" aria-label=\"反復衝突で間隔は半正弦曲線を描き、最大値がD1、e D1、eの二乗D1と減少する。衝突間隔は一定\"><path d=\"M55 20V180H390l-7 -4m7 4 -7 4M55 20l-4 7m4 -7 4 7\" fill=\"none\" stroke=\"#526575\"/><path d=\"M165 180V30M275 180V30M385 180V30\" stroke=\"#aab4be\" stroke-dasharray=\"4 4\" fill=\"none\"/><path d=\"M55.00 180.00 L57.75 169.41 L60.50 158.88 L63.25 148.48 L66.00 138.28 L68.75 128.34 L71.50 118.71 L74.25 109.46 L77.00 100.65 L79.75 92.32 L82.50 84.54 L85.25 77.35 L88.00 70.78 L90.75 64.89 L93.50 59.71 L96.25 55.28 L99.00 51.61 L101.75 48.73 L104.50 46.66 L107.25 45.42 L110.00 45.00 L112.75 45.42 L115.50 46.66 L118.25 48.73 L121.00 51.61 L123.75 55.28 L126.50 59.71 L129.25 64.89 L132.00 70.78 L134.75 77.35 L137.50 84.54 L140.25 92.32 L143.00 100.65 L145.75 109.46 L148.50 118.71 L151.25 128.34 L154.00 138.28 L156.75 148.48 L159.50 158.88 L162.25 169.41 L165.00 180.00 L167.75 173.64 L170.50 167.33 L173.25 161.09 L176.00 154.97 L178.75 149.00 L181.50 143.23 L184.25 137.68 L187.00 132.39 L189.75 127.39 L192.50 122.72 L195.25 118.41 L198.00 114.47 L200.75 110.94 L203.50 107.83 L206.25 105.17 L209.00 102.96 L211.75 101.24 L214.50 100.00 L217.25 99.25 L220.00 99.00 L222.75 99.25 L225.50 100.00 L228.25 101.24 L231.00 102.96 L233.75 105.17 L236.50 107.83 L239.25 110.94 L242.00 114.47 L244.75 118.41 L247.50 122.72 L250.25 127.39 L253.00 132.39 L255.75 137.68 L258.50 143.23 L261.25 149.00 L264.00 154.97 L266.75 161.09 L269.50 167.33 L272.25 173.64 L275.00 180.00 L277.75 176.19 L280.50 172.40 L283.25 168.65 L286.00 164.98 L288.75 161.40 L291.50 157.94 L294.25 154.61 L297.00 151.43 L299.75 148.44 L302.50 145.63 L305.25 143.04 L308.00 140.68 L310.75 138.56 L313.50 136.70 L316.25 135.10 L319.00 133.78 L321.75 132.74 L324.50 132.00 L327.25 131.55 L330.00 131.40 L332.75 131.55 L335.50 132.00 L338.25 132.74 L341.00 133.78 L343.75 135.10 L346.50 136.70 L349.25 138.56 L352.00 140.68 L354.75 143.04 L357.50 145.63 L360.25 148.44 L363.00 151.43 L365.75 154.61 L368.50 157.94 L371.25 161.40 L374.00 164.98 L376.75 168.65 L379.50 172.40 L382.25 176.19 L385.00 180.00\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><text x=\"14\" y=\"28\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;font-style:italic\">d</text><text x=\"396\" y=\"180\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;font-style:italic\">t</text><text x=\"43\" y=\"200\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;\">0</text><text x=\"145\" y=\"200\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;\">π/ω</text><text x=\"252\" y=\"200\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;\">2π/ω</text><text x=\"350\" y=\"200\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;\">3π/ω</text><text x=\"94\" y=\"40\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;font-style:italic\">D<tspan baseline-shift=\"sub\" font-size=\"75%\">1</tspan></text><text x=\"205\" y=\"91\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;font-style:italic\">eD<tspan baseline-shift=\"sub\" font-size=\"75%\">1</tspan></text><text x=\"309\" y=\"125\" style=\"font-family:'Times New Roman', 'Liberation Serif', Times, serif;font-size:17px;stroke-width:1px;font-style:italic\">e<tspan baseline-shift=\"super\" font-size=\"75%\">2</tspan>D<tspan baseline-shift=\"sub\" font-size=\"75%\">1</tspan></text></svg><figcaption>図2　衝突直後から次の衝突までの間隔。曲線の高さは説明用に e = 0.6 とした模式図で、数値設問の測定値ではありません。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問2の二つの位置を重心の定義へ代入すると、最初の区間では \\(X=V\\sin\\omega t/\\omega\\) です。衝突時には重心の位置も速度も連続で、半周期ごとに重心速度は符号だけ変わるため、同じ式が以後も成り立ちます。</p>\\[\\boxed{X(t)=\\frac{V}{\\omega}\\sin\\omega t}.\\]<p>衝突の直前・直後は二球とも最低点にいるので、力学的エネルギーの差は運動エネルギーの差です。任意のその瞬間の速度を \\(a,b\\)、重心速度を \\(V_c=(ma+Mb)/(m+M)\\)、相対速度を \\(b-a\\) とします。平方を展開すると、</p>\\[\\frac12ma^2+\\frac12Mb^2=\\frac12(m+M)V_c^2+\\frac12\\frac{mM}{m+M}(b-a)^2.\\]<p>第1項は衝突前後で変わりません。第2項だけが各衝突で \\(e^2\\) 倍になります。衝突間には力学的エネルギーが保存されるため、最初と \\(n\\) 回目の直後を比較すればよいです。</p>\\[\\boxed{H_n=\\frac{mM}{2(m+M)}(u+w)^2(1-e^{2n})}.\\]<p>相対運動のエネルギーが熱・変形などへ移ります。\\(e=1\\) の極限では散逸なし、\\(e=0\\) の極限では最初の衝突で相対運動が消えます（反復衝突モデルの対象は \\(0\\lt e\\lt1\\)）。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問3より \\(e=D_2/D_1\\) です。</p>\\[e=1.5/3.0=\\boxed{0.50}.\\]\\[\\omega=\\sqrt{10/0.40}=5.0\\,\\mathrm{rad/s},\\quad \\Delta t=\\pi/5.0=\\boxed{0.63\\,\\mathrm s}.\\]<p>初速度から求めた \\(D_1=0.50(0.20+0.10)/5.0=0.030\\,\\mathrm m\\) は測定値とも一致します。重心速度は</p>\\[V=\\frac{0.10(0.20)-0.30(0.10)}{0.40}=-0.025\\,\\mathrm{m/s}.\\]<p>したがって重心振幅は \\(|V|/\\omega=\\boxed{5.0\\,\\mathrm{mm}}\\)。次の最大間隔は \\(D_3=eD_2=0.75\\,\\mathrm{cm}\\) です。エネルギー減少は</p>\\[H_3=\\frac{0.10(0.30)}{2(0.40)}(0.30)^2(1-0.50^6)\\]\\[\\boxed{H_3=3.3\\times10^{-3}\\,\\mathrm J}.\\]<p>反発係数を最大間隔の比から推定しても、衝突間の周期を使っても同じ小角モデルと整合します。角度の大きさは各球の振幅を \\(L\\) で割って見積もり、最初の衝突直前も約0.10 rad以下なので小角近似に適しています。</p>"
+    }
+  ],
+  "numericalResult": "e=0.50、衝突間隔0.63 s、重心振幅5.0 mm、D₃=0.75 cm、H₃=3.3 mJ。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "shm-110",
+    "afterQuestion": 5,
+    "params": {
+      "g": 10,
+      "L": 0.4,
+      "m": 0.1,
+      "M": 0.3,
+      "u": 0.2,
+      "w": 0.1,
+      "e": 0.5,
+      "collisions": 4,
+      "duration": 6
+    },
+    "caption": "図3　時刻0は最初の衝突直後。水平変位と球の大きさを誇張した模式図。間隔グラフは小角近似の計算値。反発係数を変えて比較できる。",
+    "learningGoal": "衝突時刻の間隔は変わらず、二球間の最大間隔だけが等比的に小さくなることを確かめる。"
+  },
+  "lecture": {
+    "title": "大学入門：重心座標と相対座標",
+    "html": "<p>二球の位置を個別に扱う代わりに、重心 \\(X\\) と相対座標 \\(d=x_B-x_A\\) を使います。</p>\\[x_A=X-\\frac{M}{m+M}d,\\quad x_B=X+\\frac{m}{m+M}d.\\]<p>小角近似の位置エネルギーは \\(mgx_A^2/(2L)+Mgx_B^2/(2L)\\) です。上の式を代入すると交差項が打ち消され、</p>\\[U=\\frac12(m+M)\\omega^2X^2+\\frac12\\mu\\omega^2d^2,\\quad \\mu=\\frac{mM}{m+M}.\\]<p>運動エネルギーも問4と同様に分離できます。衝突していない間は重心モードと相対モードが同じ角振動数で独立に運動し、瞬間衝突だけが相対速度を反転し縮めます。これは二つの自由度を別の座標で扱う考え方です。糸の長さが異なる場合や小角近似が破れる場合、この分離や一定の衝突間隔は一般には成立しません。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>衝突で失われるエネルギーの割合を調べるには、衝突直前・直後の速度を測る方法があります。この装置では振り子の周期と最大間隔を測るだけでも反発係数を推定できるのが利点です。おばさんは、何回ぶつけても衝突の間隔が変わらないことを確認しました。間隔はどんどん小さくなりますが、確認する時間は同じだけかかります。</p>"
+  },
+  "sources": [
+    {
+      "title": "順天堂大学 2026年度一般選抜 物理問題冊子",
+      "url": "https://www.juntendo.ac.jp/assets/202e3a47fe934cf8092338b4ee9b08fe.pdf",
+      "scope": "2026-12-31に印刷p.16–17の原典図・設問を確認。等長の二振り子と衝突、小角近似の一般機構。両球初速度・任意回の反復・逆推定・散逸を独立に設計した。"
+    }
+  ],
+  "rightsReview": "origin: inspired。大学公式の利用条件（私的利用、転載・再配布等には許諾が必要）を2026-12-31確認。等長の二振り子と衝突の一般機構を維持し、原典本文、図、固有の数値、設問配列・解答は転載せず独立作成。",
+  "verification": "高校範囲自己試解、運動量、相対速度、衝突間隔、エネルギー分解、反発係数両極限、数値単位と小角条件を検算。固有単体・ブラウザ検査。人間による独立試解・手動目視は未実施。"
+}
