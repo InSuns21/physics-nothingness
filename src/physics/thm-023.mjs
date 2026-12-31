@@ -21,8 +21,8 @@ const n=(v,d=1)=>v.toFixed(d);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export function thm023Output(s){return ['plain','spring'].map((k,i)=>{const a=s[k];return (i?'ばねあり':'ばねなし')+'：'+n(a.V*1000,2)+' L ／ '+n(a.pressure/1000)+' kPa ／ 温度比 '+n(a.ratio,2)+' ／ 熱 '+n(a.Q)+' J';}).join('　｜　');}
 export function thm023Graphic(p,s){
- const scale=75/(p.b-1),row=(a,y,spring)=>{
-  const x=125+(a.u-1)*scale,drop=83+(a.u-1)*scale*.35;
+ const scale=40/(p.b-1),row=(a,y,spring)=>{
+  const x=125+(a.u-1)*scale,drop=75+(a.u-1)*scale;
   let springPath='M66 54';if(spring){for(let j=1;j<=12;j++)springPath+='L'+(66+(x-66)*j/13)+' '+(j%2?46:62);springPath+='L'+x+' 54';}
   return '<g transform="translate(0 '+y+')"><rect x="10" y="31" width="56" height="46" rx="5" fill="#fee7cb" stroke="#344658"/><rect x="66" y="32" width="'+(x-66)+'" height="44" fill="#dbeafe"/><path d="M66 29H266M66 79H266M66 29V79" stroke="#344658" stroke-width="2" fill="none"/><rect data-piston="'+(spring?'spring':'plain')+'" x="'+x+'" y="30" width="8" height="48" fill="#aab8c2" stroke="#344658"/>'+(spring?'<path d="'+springPath+'" fill="none" stroke="#a64b21" stroke-width="2"/>':'')+'<path d="M'+(x+8)+' 54H292A10 10 0 0 1 302 64V'+drop+'" fill="none" stroke="#344658" stroke-width="1.6"/><circle cx="292" cy="64" r="10" fill="none" stroke="#344658"/><rect data-load="'+(spring?'spring':'plain')+'" x="286" y="'+drop+'" width="32" height="22" fill="#dce4ea" stroke="#344658"/><g fill="#263746" font-size="12" paint-order="stroke fill" stroke="white" stroke-width="2"><text x="12" y="18">'+(spring?'ばねあり':'ばねなし')+'</text><text x="38" y="58" text-anchor="middle">熱源</text><text x="215" y="20">ピストン</text></g></g>';
  };
@@ -32,7 +32,7 @@ export function thm023Graph(p,s){
  const maxP=p.pc+p.c*(p.b-1),X=u=>48+290*u/p.b,Y=q=>190-155*q/maxP;
  const line=(u,v,q,r,color)=>'<path d="M'+X(u)+' '+Y(q)+'L'+X(v)+' '+Y(r)+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
  const point=(a,color)=>'<circle cx="'+X(a.u)+'" cy="'+Y(a.pressure)+'" r="4" fill="'+color+'"/>';
- return '<svg viewBox="0 0 380 230" role="img" aria-label="圧力体積グラフ。水平経路と右上がりのばね経路。"><path d="M48 24V190H350" fill="none" stroke="#344658"/>'+line(p.r,p.b,p.pc,p.pc,'#195f99')+line(p.s,p.b,p.P0/p.s,maxP,'#a64b21')+point(s.plain,'#195f99')+point(s.spring,'#a64b21')+'<g font-size="12" fill="#263746" paint-order="stroke fill" stroke="white" stroke-width="2"><text x="7" y="15"><tspan class="svg-math-label">p</tspan> (kPa)</text><text x="42" y="'+(Y(p.pc)+4)+'" text-anchor="end">'+n(p.pc/1000,0)+'</text><text x="42" y="'+(Y(maxP)+4)+'" text-anchor="end">'+n(maxP/1000,0)+'</text><text x="'+X(p.b)+'" y="206" text-anchor="middle">'+n(p.b*p.V0*1000,2)+'</text><text x="344" y="223"><tspan class="svg-math-label">V</tspan> (L)</text><text x="125" y="15" fill="#195f99">ばねなし</text><text x="235" y="15" fill="#a64b21">ばねあり</text></g></svg>';
+ return '<svg viewBox="0 0 380 230" role="img" aria-label="圧力体積グラフ。水平経路と右上がりのばね経路。"><path d="M48 24V190H350" fill="none" stroke="#344658"/>'+line(p.r,p.b,p.pc,p.pc,'#195f99')+line(p.s,p.b,p.P0/p.s,maxP,'#a64b21')+point(s.plain,'#195f99')+point(s.spring,'#a64b21')+'<g font-size="12" fill="#263746" paint-order="stroke fill" stroke="white" stroke-width="2"><text x="7" y="15"><tspan class="svg-math-label">p</tspan> (kPa)</text><text x="42" y="'+(Y(p.pc)+4)+'" text-anchor="end">'+n(p.pc/1000,0)+'</text><text x="42" y="'+(Y(maxP)+4)+'" text-anchor="end">'+n(maxP/1000,0)+'</text><text x="'+X(p.b)+'" y="206" text-anchor="middle">'+n(p.b*p.V0*1000,2)+'</text><text x="322" y="223"><tspan class="svg-math-label">V</tspan> (L)</text><text x="125" y="15" fill="#195f99">ばねなし</text><text x="235" y="15" fill="#a64b21">ばねあり</text></g></svg>';
 }
 export function thm023Animation(a){
  const p=thm023Params(a.params),s=thm023State(p,0);
