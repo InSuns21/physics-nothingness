@@ -3878,8 +3878,7 @@
       "Q-MIX-105"
     ],
     "detail": "早稲田2016 IIIの原典機構・学習目標の再採用。温度の異なる二容器・細管・金属棒、熱運動と電子の熱拡散・電場による相殺、微小温度差近似、古典モデルと観測の不一致を独立資料から作問。現行MIX-105は別回路問題として維持。D3/D4候補。"
-  }
-,
+  },
   {
     "id": "REV-HEADER-HOME-LINK",
     "kind": "revision",
@@ -3899,5 +3898,15 @@
       "REV-HOME-LISTING-UNIFICATION"
     ],
     "detail": "統制タグを分野・学習順に配置し、通常問題を主分野・主単元・難度・恒久IDの順に表示。トップ・分野別一覧・前後リンクで規則を共有。番外編コース順とID・URL・AND検索を保持。"
+  },
+  {
+    "id": "REV-EM013-SVG-SCRIPTS",
+    "kind": "revision",
+    "title": "EM-013のSVG添字組版修正と図版規約の明確化",
+    "asset": "content/problems/em/EM-013.json, DESIGN.md, AGENTS.md, tests/browser-problems/EM-013.mjs, docs/audits/REV-EM013-SVG-SCRIPTS.md",
+    "dependencies": [
+      "REV-EM-013-KIBBLE"
+    ],
+    "detail": "図4のASCII添字をtspanで実際の下付き字にし、図3のx_eも統一。SVGの数式はTimes New Roman優先・変数斜体・単位立体・上下添字、和文は従来書体。対象図のブラウザ表示を検査。"
   }
 ]
