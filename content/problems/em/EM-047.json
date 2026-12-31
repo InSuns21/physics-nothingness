@@ -1,0 +1,138 @@
+{
+  "id": "EM-047",
+  "title": "抵抗の違うはしごコイルを磁石の間で往復させるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "電磁誘導",
+    "磁場",
+    "運動方程式",
+    "グラフ",
+    "数値計算"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 27,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-FLUX-01",
+    "EM-FARADAY-01",
+    "EM-MAG-FORCE-01",
+    "EM-OHM-01",
+    "EM-POWER-01",
+    "MEC-NEWTON-01",
+    "MEC-POWER-01"
+  ],
+  "prerequisites": [
+    "磁束とファラデーの電磁誘導の法則",
+    "レンツの法則と電流が磁場から受ける力",
+    "仕事とエネルギー保存"
+  ],
+  "assumptions": [
+    "コイル同士は電気的に独立し、自己誘導・相互誘導を無視できる。抵抗は各コイルに指定された抵抗だけとする。",
+    "磁場の境界は直線とし、境界の外の磁場と端部効果を無視する。空気抵抗・摩擦は無視する。",
+    "列は十分長く、着目する実験中は端が磁場に達しない。"
+  ],
+  "problem": "<p>あるおじさんは、辺の長さ \\(a\\) の正方形の閉回路を多数作り、隣り合う正方形の隙間も \\(a\\) になるよう、二本の軽い絶縁棒に固定した。コイルはすべて同じ鉛直面内にあり、各回路の抵抗は \\(R_1,R_2\\) が交互に並ぶ。</p><p>磁石の間には、幅 \\(a\\) の鉛直な帯状領域に、紙面の手前向きの一様な磁場（磁束密度の大きさ \\(B\\)）ができている。おじさんは図1の状態から、コイル列を変形・回転させずに右向きへ一定の速さ \\(v\\) で移動させ、後には二本の糸でつるして往復させた。磁場は上下方向に十分広いものとする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 520 245\" role=\"img\" aria-label=\"磁場の幅a、辺aの独立した正方形閉回路を間隔aで絶縁棒に固定した列。右向きに動かす。\"><rect x=\"255\" y=\"28\" width=\"65\" height=\"165\" fill=\"#dbeafe\" stroke=\"#2563a0\" stroke-dasharray=\"5 4\"/><g fill=\"#2563a0\" font-size=\"18\"><text x=\"270\" y=\"51\">⊙</text><text x=\"295\" y=\"51\">⊙</text><text x=\"270\" y=\"180\">⊙</text><text x=\"295\" y=\"180\">⊙</text></g><path d=\"M40 77H445M40 142H445\" stroke=\"#8795a0\" stroke-width=\"7\" stroke-linecap=\"round\"/><g fill=\"none\" stroke=\"#344658\" stroke-width=\"3\"><rect x=\"60\" y=\"77\" width=\"65\" height=\"65\"/><rect x=\"190\" y=\"77\" width=\"65\" height=\"65\"/><rect x=\"320\" y=\"77\" width=\"65\" height=\"65\"/></g><g fill=\"#fff\" stroke=\"#344658\" stroke-width=\"1.5\"><rect x=\"82\" y=\"72\" width=\"20\" height=\"10\"/><rect x=\"212\" y=\"72\" width=\"20\" height=\"10\"/><rect x=\"342\" y=\"72\" width=\"20\" height=\"10\"/></g><path d=\"M394 111H465l-9-5m9 5-9 5M190 202H255M190 196V208M255 196V208M320 202H385M320 196V208M385 196V208M255 202H320\" stroke=\"#344658\" fill=\"none\" stroke-width=\"1.6\"/><g font-size=\"14\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"287\" y=\"20\" text-anchor=\"middle\">磁場（手前向き）</text><text x=\"40\" y=\"58\">絶縁棒</text><text x=\"93\" y=\"115\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\" font-style=\"italic\">R<tspan baseline-shift=\"sub\" font-size=\"10\">2</tspan></text><text x=\"222\" y=\"115\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\" font-style=\"italic\">R<tspan baseline-shift=\"sub\" font-size=\"10\">1</tspan></text><text x=\"352\" y=\"115\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\" font-style=\"italic\">R<tspan baseline-shift=\"sub\" font-size=\"10\">2</tspan></text><text x=\"430\" y=\"102\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\" font-style=\"italic\">v</text><text x=\"222\" y=\"222\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\" font-style=\"italic\">a</text><text x=\"287\" y=\"222\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\" font-style=\"italic\">a</text><text x=\"352\" y=\"222\" text-anchor=\"middle\" font-family=\"Times New Roman,serif\" font-style=\"italic\">a</text></g></svg>",
+    "caption": "図1　はしごコイル列と固定磁場。中央の抵抗 R₁ のコイルがこれから磁場に入る。灰色の棒は絶縁体。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>図1の位置からコイル列を右へ一定の速さ \\(v\\) で動かす。着目する \\(R_1\\) のコイルの右辺が磁場に入る瞬間を \\(x=0\\) とし、列の変位を \\(x\\) とする。\\(0\\lt x\\lt a\\)、\\(a\\lt x\\lt 2a\\) におけるこのコイルを貫く磁束と、誘導電流の向き・大きさを求めよ。磁束は紙面の手前向きを正とする。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>前問の各区間でコイルが磁場から受ける水平方向の力の向き・大きさを求めよ。列を等速に保つ外力の大きさ \\(F\\) を \\(0\\lt x\\lt4a\\) について求め、\\(R_1\\lt R_2\\) の場合の \\(F\\)-\\(x\\) グラフを描け。境界を通過する瞬間の値は考えなくてよい。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>変位 \\(4a\\) の間に外力のした仕事と、二つのコイルで発生したジュール熱を求め、両者を比較せよ。また、外力の平均値と二段の力の差の絶対値をそれぞれ \\(\\overline F,\\ D\\) として測定した。大きい方の抵抗と小さい方の抵抗を \\(B,a,v,\\overline F,D\\) で表せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>次に等速運動をやめ、図2のように全質量 \\(M\\) のコイル列を長さ \\(L\\) の平行な二本の糸で水平につるす。鉛直線から角度 \\(\\theta_0\\) だけ右にずらして静かに放す。磁場は列の上下動の全範囲にわたって存在し、振動中に列の端が磁場に達しない。磁気力が最初に働く水平方向を答え、その後振動が弱まる理由を説明せよ。最終的に鉛直位置で静止したときまでに生じるジュール熱を求めよ。</p><svg viewBox=\"0 0 450 280\" role=\"img\" aria-label=\"二本の同じ長さの糸で水平なコイル列をつるし、右側にずらした配置。\"><path d=\"M65 25H360\" stroke=\"#344658\" stroke-width=\"4\"/><path d=\"M115 30V190M275 30V190\" stroke=\"#8795a0\" stroke-dasharray=\"5 4\"/><path d=\"M115 30L175 178M275 30L335 178\" stroke=\"#344658\" stroke-width=\"2.4\"/><path d=\"M142 87A65 65 0 0 1 115 95\" fill=\"none\" stroke=\"#344658\"/><rect x=\"215\" y=\"94\" width=\"53\" height=\"146\" fill=\"#dbeafe\" stroke=\"#2563a0\" stroke-dasharray=\"5 4\"/><path d=\"M140 178H410M140 233H410\" stroke=\"#8795a0\" stroke-width=\"6\"/><g fill=\"none\" stroke=\"#344658\" stroke-width=\"2.5\"><rect x=\"145\" y=\"180\" width=\"52\" height=\"52\"/><rect x=\"249\" y=\"180\" width=\"52\" height=\"52\"/><rect x=\"353\" y=\"180\" width=\"52\" height=\"52\"/></g><g font-size=\"14\" fill=\"#263746\" stroke=\"white\" stroke-width=\"2\" paint-order=\"stroke fill\"><text x=\"134\" y=\"97\" font-family=\"Times New Roman,serif\" font-style=\"italic\">θ</text><text x=\"163\" y=\"106\" font-family=\"Times New Roman,serif\" font-style=\"italic\">L</text><text x=\"241\" y=\"84\" text-anchor=\"middle\">磁場</text></g></svg>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(B=0.50\\,\\mathrm T\\)、\\(a=0.20\\,\\mathrm m\\)、\\(v=0.40\\,\\mathrm{m/s}\\)、\\(R_1=0.10\\,\\Omega\\)、\\(R_2=0.20\\,\\Omega\\) とする。問2の二段の力、平均値、問3のジュール熱を求めよ。さらに \\(M=0.20\\,\\mathrm{kg}\\)、\\(L=0.50\\,\\mathrm m\\)、\\(g=10\\,\\mathrm{m/s^2}\\)、\\(\\cos\\theta_0=0.80\\) のとき、問4の総ジュール熱を求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>辺長 \\(a\\) の正方形が幅 \\(a\\) の磁場を通過する。重なりの幅は最初は \\(x\\)、次は \\(2a-x\\) である。</p>\\[\\Phi=\\begin{cases}Bax&(0\\lt x\\lt a),\\\\Ba(2a-x)&(a\\lt x\\lt2a).\\end{cases}\\]<p>短時間 \\(\\Delta t\\) の変位は \\(v\\Delta t\\) だから、誘導起電力の大きさは \\(Bav\\)。オームの法則より \\(I_1=Bav/R_1\\)。磁束が増える進入時は手前向き磁束を打ち消す時計回り、減る退出時は手前向き磁束を補う反時計回りである。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>磁場に入っている縦辺は、進入時には右辺、退出時には左辺である。いずれも電流は下向きなので、磁場から左向きに力を受ける。磁場内の上辺・下辺の力は鉛直方向に相殺する。</p><svg viewBox=\"0 0 440 180\" role=\"img\" aria-label=\"進入時は時計回り、退出時は反時計回り。磁場内の縦辺の電流はいずれも下向きで、力は左向き。\"><g fill=\"#dbeafe\"><rect x=\"112\" y=\"32\" width=\"75\" height=\"110\"/><rect x=\"253\" y=\"32\" width=\"75\" height=\"110\"/></g><g fill=\"none\" stroke=\"#344658\" stroke-width=\"2.5\"><rect x=\"71\" y=\"57\" width=\"75\" height=\"75\"/><rect x=\"294\" y=\"57\" width=\"75\" height=\"75\"/></g><g fill=\"none\" stroke=\"#2563a0\" stroke-width=\"2\"><path d=\"M146 68V110l-5-7m5 7 5-7M294 68V110l-5-7m5 7 5-7\"/><path d=\"M85 57h40l-7-4m7 4-7 4M355 57h-40l7-4m-7 4 7 4\"/></g><g fill=\"none\" stroke=\"#a64b21\" stroke-width=\"2.5\"><path d=\"M146 94H106l8-5m-8 5 8 5M294 94H254l8-5m-8 5 8 5\"/></g><g font-size=\"14\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"110\" y=\"20\" text-anchor=\"middle\">進入</text><text x=\"330\" y=\"20\" text-anchor=\"middle\">退出</text><text x=\"137\" y=\"48\">⊙</text><text x=\"275\" y=\"48\">⊙</text><text x=\"104\" y=\"88\">力</text><text x=\"253\" y=\"88\">力</text><text x=\"220\" y=\"166\" text-anchor=\"middle\">上辺・下辺の鉛直力は相殺</text></g></svg>\\[F_1=BaI_1=\\frac{B^2a^2v}{R_1}.\\]<p>正方形同士の隙間と磁場幅がともに \\(a\\) であるため、着目コイルが抜ける \\(x=2a\\) の瞬間に後ろのコイルが入り始める。活動するコイルは境界を除いて一つだけである。水平の外力は右向きに磁気力を打ち消す。</p>\\[F=\\begin{cases}B^2a^2v/R_1&(0\\lt x\\lt2a),\\\\B^2a^2v/R_2&(2a\\lt x\\lt4a).\\end{cases}\\]<svg viewBox=\"0 0 440 220\" role=\"img\" aria-label=\"抵抗R1のコイルが活動する0から2a、抵抗R2のコイルが活動する2aから4aで外力の高さが切り替わる。\"><path d=\"M65 15V176H418\" fill=\"none\" stroke=\"#344658\" stroke-width=\"1.8\"/><path d=\"M65 55H234V112H403\" stroke=\"#2563a0\" stroke-width=\"3\" fill=\"none\"/><path d=\"M234 55V176M403 112V176\" stroke=\"#8795a0\" stroke-dasharray=\"4 4\"/><g font-size=\"14\" fill=\"#263746\" font-family=\"Times New Roman,serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"53\" y=\"18\">F</text><text x=\"418\" y=\"196\">x</text><text x=\"58\" y=\"59\" text-anchor=\"end\">F<tspan baseline-shift=\"sub\" font-size=\"10\">1</tspan></text><text x=\"58\" y=\"116\" text-anchor=\"end\">F<tspan baseline-shift=\"sub\" font-size=\"10\">2</tspan></text><text x=\"65\" y=\"194\" text-anchor=\"middle\">0</text><text x=\"234\" y=\"194\" text-anchor=\"middle\">2a</text><text x=\"403\" y=\"194\" text-anchor=\"middle\">4a</text></g><text x=\"220\" y=\"215\" font-size=\"12\" fill=\"#263746\" text-anchor=\"middle\">R₁ &lt; R₂ の場合</text></svg><p>図3　外力の区分一定グラフ。抵抗の小さい区間で外力が大きい。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>外力の仕事はグラフの面積である。</p>\\[W=2a(F_1+F_2)=2B^2a^3v\\left(\\frac1{R_1}+\\frac1{R_2}\\right).\\]<p>各コイルが活動する時間は \\(2a/v\\)。ジュール熱の合計は</p>\\[Q_J=\\frac{2a}{v}\\left(I_1^2R_1+I_2^2R_2\\right)=W.\\]<p>等速なので運動エネルギーは変化せず、外力の仕事が熱に変わる。力が高い方を \\(F_H\\)、低い方を \\(F_L\\) とすれば、等しい区間長から</p>\\[F_H=\\overline F+D/2,\\quad F_L=\\overline F-D/2.\\]<p>よって小さい抵抗は \\(B^2a^2v/(\\overline F+D/2)\\)、大きい抵抗は \\(B^2a^2v/(\\overline F-D/2)\\)。有限の正の抵抗を仮定するため \\(\\overline F>D/2\\) が必要である。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>右から放すと列は左へ動き始める。磁束の変化に抵抗する誘導電流が生じるので、磁気力の水平成分は右向きである。つり下げた列は平行移動し、磁場内の水平辺に働く鉛直方向の力は相殺する。水平速度を \\(u\\) とすれば、活動コイルの電流の大きさは \\(Ba|u|/R_i\\)、水平磁気力は \\(-B^2a^2u/R_i\\)。力と水平速度の向きは逆で、機械的エネルギーがジュール熱に変わる。</p><svg viewBox=\"0 0 450 280\" role=\"img\" aria-label=\"二本の同じ長さの糸で水平なコイル列をつるす。右側に角度thetaだけずらし、磁場中を往復させる。\"><path d=\"M65 25H360\" stroke=\"#344658\" stroke-width=\"4\"/><path d=\"M115 30V190M275 30V190\" stroke=\"#8795a0\" stroke-dasharray=\"5 4\"/><path d=\"M115 30L175 178M275 30L335 178\" stroke=\"#344658\" stroke-width=\"2.4\"/><path d=\"M142 87A65 65 0 0 1 115 95\" fill=\"none\" stroke=\"#344658\"/><rect x=\"215\" y=\"94\" width=\"53\" height=\"146\" fill=\"#dbeafe\" stroke=\"#2563a0\" stroke-dasharray=\"5 4\"/><path d=\"M140 178H410M140 233H410\" stroke=\"#8795a0\" stroke-width=\"6\"/><g fill=\"none\" stroke=\"#344658\" stroke-width=\"2.5\"><rect x=\"145\" y=\"180\" width=\"52\" height=\"52\"/><rect x=\"249\" y=\"180\" width=\"52\" height=\"52\"/><rect x=\"353\" y=\"180\" width=\"52\" height=\"52\"/></g><path d=\"M275 206H216l8-5m-8 5 8 5M278 206H330l-8-5m8 5-8 5M278 206V256l-5-8m5 8 5-8\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M175 178L153 124l-2 9m2-9 7 6M335 178L313 124l-2 9m2-9 7 6\" stroke=\"#344658\" stroke-width=\"1.8\" fill=\"none\"/><g font-size=\"14\" fill=\"#263746\" stroke=\"white\" stroke-width=\"2\" paint-order=\"stroke fill\"><text x=\"134\" y=\"97\" font-family=\"Times New Roman,serif\" font-style=\"italic\">θ</text><text x=\"163\" y=\"106\" font-family=\"Times New Roman,serif\" font-style=\"italic\">L</text><text x=\"241\" y=\"84\" text-anchor=\"middle\">磁場</text><text x=\"218\" y=\"198\" text-anchor=\"middle\">水平速度</text><text x=\"337\" y=\"199\">磁気力</text><text x=\"288\" y=\"267\" font-family=\"Times New Roman,serif\" font-style=\"italic\">Mg</text><text x=\"25\" y=\"126\">張力</text><text x=\"25\" y=\"144\">（各糸）</text></g></svg><p>二本の糸の張力は運動方向と垂直なので仕事をしない。初期の高さは鉛直位置より \\(L(1-\\cos\\theta_0)\\) 高く、初めと終わりはともに速さゼロである。エネルギー収支から</p>\\[\\boxed{Q_{\\mathrm{total}}=MgL(1-\\cos\\theta_0)}.\\]<p>抵抗は減衰の速さを変えるが、同じ初期状態・最終状態なら総熱量は変わらない。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(B^2a^2v=0.50^2\\times0.20^2\\times0.40=0.0040\\) を代入する。</p>\\[F_1=0.040\\,\\mathrm N,\\quad F_2=0.020\\,\\mathrm N.\\]\\[\\overline F=0.030\\,\\mathrm N.\\]\\[Q_J=2(0.20)(0.040+0.020)=0.024\\,\\mathrm J.\\]<p>つり下げた場合は</p>\\[\\begin{aligned}Q_{\\mathrm{total}}&=0.20\\times10\\times0.50\\times(1-0.80)\\\\&=0.20\\,\\mathrm J.\\end{aligned}\\]<p>等速実験とつり下げ実験は初期条件が異なるため、二つの熱量が同じである必要はない。</p>"
+    }
+  ],
+  "numericalResult": "等速時の力0.040 N・0.020 N、平均0.030 N、熱0.024 J。つり下げ時の総熱0.20 J。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      2
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "em-047",
+    "afterQuestion": 5,
+    "params": {
+      "a": 0.2,
+      "B": 0.5,
+      "v": 0.4,
+      "R1": 0.1,
+      "R2": 0.2
+    },
+    "caption": "図4　等速区間の磁束・電流・外力・発熱。切替境界では片側極限の値を表示し、逆向きの移動では電流・力の向きが反転する。",
+    "learningGoal": "進入・退出では電流が反転しても磁気制動は同方向になる。抵抗の交替と外力の段差を対応させる。"
+  },
+  "lecture": {
+    "title": "振り子の非一様な速度比例制動",
+    "html": "<p>角度 \\(\\theta\\) の増加方向を右向きとする。列の水平速度は \\(u=L\\cos\\theta\\,d\\theta/dt\\)。磁気力は \\(-c_i u\\)、ただし \\(c_i=B^2a^2/R_i\\) である。糸の長さが一定なので、接線方向の力を使うと</p>\\[\\begin{aligned}ML\\frac{d^2\\theta}{dt^2}={}&-Mg\\sin\\theta\\\\&-c_iL\\cos^2\\theta\\frac{d\\theta}{dt}.\\end{aligned}\\]<p>どのコイルが活動するかで \\(c_i\\) が変わるため、減衰率は一般には一定でない。機械的エネルギー \\(E=ML^2(d\\theta/dt)^2/2+MgL(1-\\cos\\theta)\\) は</p>\\[\\frac{dE}{dt}=-c_i u^2\\le0.\\]<p>この式は活動区間ごとに成り立つ。積分すれば初期エネルギーの減少量が総ジュール熱となる。本問は微分方程式を解かず、エネルギー保存だけで総熱量を得た。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは磁気ブレーキに使われる電磁誘導の制動力を、抵抗の交替だけで段階的に変えられるか調べた。抵抗が違っても、つり下げた物体が最後まで止まるなら、初めの重力位置エネルギーは全部熱になる。結局、止まるまでの熱の総量は最初から決まっていた。</p>"
+  },
+  "sources": [
+    {
+      "title": "東北大学2019年度 一般選抜前期 物理 第II問（改題相当）",
+      "url": "https://shotosha.com/medical-school/kako/tohoku-kako",
+      "scope": "2026-12-31、原典図版・本文を照合。独立した閉回路の列、有限幅磁場、二本糸による平行つり下げを維持し、抵抗交替、逆推定、数値と図を独自設計。解答は東北大学公表のものではない。"
+    },
+    {
+      "title": "東北大学 入試問題の二次利用について",
+      "url": "https://admissions.tohoku.ac.jp/ja/adcms/wp-content/uploads/2025/10/secondaryuse.pdf",
+      "scope": "2026-12-31確認。2025年7月1日以降の条件付き事前承認不要、公開後1か月以内の報告、出典・改変・非公式解答の明示。"
+    }
+  ],
+  "rightsReview": "原典の一般的装置機構を維持し、原文・図・数値・誘導の表現は掲載しない。大学公式二次利用条件を確認、改題・年度・方式・非公式解答を表示。公開後の利用報告は未送信（期限内に必要）。第三者配布版の図・文章は使用しない。",
+  "verification": "文字式優先の独立試解。磁束、電流、力、仕事、ジュール熱、重力位置エネルギーを相互照合。数値・境界・符号、アニメーションとブラウザの固有検査を追加。独立人間試解・実機検証は未実施。"
+}
