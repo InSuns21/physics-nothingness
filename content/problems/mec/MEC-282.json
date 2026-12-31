@@ -24,7 +24,9 @@
     "MEC-POTENTIAL-01",
     "MEC-ENERGY-01",
     "MEC-IMPULSE-01",
-    "MEC-WORK-01"
+    "MEC-WORK-01",
+    "SHM-RESTORING-01",
+    "SHM-PENDULUM-01"
   ],
   "prerequisites": [
     "力の分解",
@@ -40,7 +42,7 @@
   "problem": "<p>あるおばさんは、向かい合う二枚の板に同じ高さの穴を設け、二本の軽く伸びない糸の一端を質量 \\(m\\) の小球に結び、他端をそれぞれの穴から外へ出して両手で持った。穴間の距離を \\(2d\\)、その中点を O、穴から球までの各糸の長さを \\(\\ell\\)、O と球の距離を \\(r\\) とする。両手は板の外で穴の高さを保ち、左右同じ長さずつ糸を操作する。</p><p>最初は球を O の真下に静止させる。その後、糸を固定して球に軸と鉛直方向の両方に垂直な初速度を与え、鉛直面内で回転させる。片方の手が支える張力の大きさを \\(F\\)、重力加速度を \\(g\\) とする。</p>",
   "diagram": {
     "kind": "svg",
-    "svg": "<svg viewBox=\"0 0 450 215\" role=\"img\" aria-label=\"二枚の固定板の等高の穴から中央の小球に糸が伸びる。右側面では小球が円軌道を描く。\"><g fill=\"#dce4eb\" stroke=\"#475569\"><path d=\"M68 30H84V95H68ZM68 105H84V184H68ZM242 30H258V95H242ZM242 105H258V184H242Z\"/></g><g fill=\"none\" stroke=\"#475569\" stroke-width=\"2.2\"><path d=\"M26 100H76L163 165.25L250 100H300\"/><path d=\"M26 94V106M300 94V106\" stroke-width=\"4\"/></g><g stroke=\"#94a3b8\" fill=\"none\" stroke-dasharray=\"4 4\"><path d=\"M76 100H250M163 100V165.25\"/><circle cx=\"369\" cy=\"100\" r=\"65.25\"/></g><g fill=\"#e3ad68\" stroke=\"#754f23\"><circle cx=\"163\" cy=\"165.25\" r=\"6\"/><circle cx=\"369\" cy=\"165.25\" r=\"6\"/></g><circle cx=\"369\" cy=\"100\" r=\"3\" fill=\"#475569\"/><g stroke=\"#64748b\" fill=\"none\"><path d=\"M76 22V12H163V22M163 12H250V22M369 100V159\"/></g><g font-size=\"13\" fill=\"#334155\"><text x=\"163\" y=\"205\" text-anchor=\"middle\">正面</text><text x=\"369\" y=\"205\" text-anchor=\"middle\">右側面</text><text x=\"119\" y=\"10\" text-anchor=\"middle\" class=\"svg-math-label\">d</text><text x=\"207\" y=\"10\" text-anchor=\"middle\" class=\"svg-math-label\">d</text><text x=\"110\" y=\"145\" class=\"svg-math-label\">ℓ</text><text x=\"172\" y=\"130\" class=\"svg-math-label\">r</text><text x=\"171\" y=\"181\" class=\"svg-math-label\">m</text><text x=\"354\" y=\"95\">O</text><text x=\"378\" y=\"137\" class=\"svg-math-label\">r</text><text x=\"8\" y=\"86\">左手</text><text x=\"274\" y=\"86\">右手</text></g></svg>",
+    "svg": "<svg viewBox=\"0 0 450 215\" role=\"img\" aria-label=\"二枚の固定板の等高の穴から中央の小球に糸が伸びる。右側面では小球が円軌道を描く。\"><g fill=\"#dce4eb\" stroke=\"#475569\"><path d=\"M68 30H84V91H68ZM68 109H84V184H68ZM242 30H258V91H242ZM242 109H258V184H242Z\"/></g><g fill=\"none\" stroke=\"#475569\" stroke-width=\"2.2\"><path d=\"M26 100H76L163 165.25L250 100H300\"/><path d=\"M26 94V106M300 94V106\" stroke-width=\"4\"/></g><g stroke=\"#94a3b8\" fill=\"none\" stroke-dasharray=\"4 4\"><path d=\"M76 100H250M163 100V165.25\"/><circle cx=\"369\" cy=\"100\" r=\"65.25\"/></g><g fill=\"#e3ad68\" stroke=\"#754f23\"><circle cx=\"163\" cy=\"165.25\" r=\"6\"/><circle cx=\"369\" cy=\"165.25\" r=\"6\"/></g><circle cx=\"369\" cy=\"100\" r=\"3\" fill=\"#475569\"/><g stroke=\"#64748b\" fill=\"none\"><path d=\"M76 22V12H163V22M163 12H250V22M369 100V159\"/></g><g font-size=\"13\" fill=\"#334155\"><text x=\"163\" y=\"205\" text-anchor=\"middle\">正面</text><text x=\"369\" y=\"205\" text-anchor=\"middle\">右側面</text><text x=\"119\" y=\"10\" text-anchor=\"middle\" class=\"svg-math-label\">d</text><text x=\"207\" y=\"10\" text-anchor=\"middle\" class=\"svg-math-label\">d</text><text x=\"110\" y=\"145\" class=\"svg-math-label\">ℓ</text><text x=\"172\" y=\"130\" class=\"svg-math-label\">r</text><text x=\"171\" y=\"181\" class=\"svg-math-label\">m</text><text x=\"354\" y=\"95\">O</text><text x=\"378\" y=\"137\" class=\"svg-math-label\">r</text><text x=\"8\" y=\"86\">左手</text><text x=\"274\" y=\"86\">右手</text></g></svg>",
     "caption": "図1　静止時の正面と右側面。破線は糸を固定したときの円軌道。"
   },
   "questions": [
