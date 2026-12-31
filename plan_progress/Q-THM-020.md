@@ -1,6 +1,8 @@
 # Q-THM-020 — 二つのピストンの片方だけを固定して気体を温めるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-osaka-gaps-20261231-153654
+着手: 2026-12-31T15:50:08+09:00
 依存: FORM-THM, FORM-MEC, REF-OSAKA-ORIGINAL-GAPS（台帳を正とする）
 成果物: content/problems/thm/THM-020.json, docs/audits/Q-THM-020.md, 固有テスト・設定図・操作図
 
