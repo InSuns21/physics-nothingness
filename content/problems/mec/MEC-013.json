@@ -1,80 +1,92 @@
 {
   "id": "MEC-013",
-  "title": "二つの小球の間隔が変わる様子を記録するおばさん",
+  "title": "地球の各地でばねばかりを眺めるおばさん",
   "category": "MEC",
   "track": "normal",
   "status": "formal",
   "tags": [
+    "円運動",
     "万有引力",
-    "運動方程式",
+    "重心",
     "相対運動",
+    "運動方程式",
     "近似",
-    "グラフ",
-    "数値計算"
+    "グラフ"
   ],
-  "difficulty": "D3",
-  "estimatedMinutes": 30,
+  "difficulty": "D4",
+  "estimatedMinutes": 40,
   "mathLevel": "high-school",
   "formulaIds": [
     "MEC-NEWTON-01",
-    "MEC-ACCEL-01",
-    "MEC-GRAVITY-01",
-    "MEC-RELATIVE-01"
+    "MEC-CIRCULAR-01",
+    "MEC-COM-01",
+    "MEC-INERTIAL-01",
+    "MEC-GRAVITY-01"
   ],
   "prerequisites": [
     "万有引力の法則",
-    "運動方程式",
-    "等加速度直線運動",
-    "平方根と比"
+    "等速円運動",
+    "重心",
+    "慣性力",
+    "三角比・ベクトルの成分",
+    "一次近似（式は問題中に提示）"
   ],
   "assumptions": [
-    "引力源は球対称で十分小さい天体とみなし、その中心は動かない。小球同士の引力と他の天体の引力は無視する。",
-    "小球は同じ質量で、引力源の方向へ同じ大きさの外力を受ける。この外力による加速度を a₀ とする。",
-    "観測は短時間に限る。距離の変化が初期距離に比べて十分小さく、各球の加速度を初期値で一定と近似する。"
+    "地球は質量 M、半径 R の球対称な球とし、変形を無視する。月・太陽は質点とみなす。",
+    "自転と公転による効果を分けて考え、問2〜4では地球の自転と太陽の影響を無視する。",
+    "地球と月は共通重心の周りを円運動する。地球と太陽についても独立に同様の円運動モデルを用いる。"
   ],
-  "problem": "<p>あるおばさんは、宇宙空間の直線上に同じ質量の小球 \\(\\mathrm A,\\mathrm B\\) を並べ、同時に静止状態から放して、その間隔の変化を記録した。直線の左方には質量 \\(M\\) の球対称な引力源がある。その中心を \\(\\mathrm O\\) とし、初期距離 \\(\\mathrm{OA}=r\\)、\\(\\mathrm{AB}=d\\) とする。\\(r\\) と \\(M\\) は未知である。</p><p>万有引力に加えて、引力源へ向かう同じ大きさの外力が両方の小球に働く。外力だけによる加速度を \\(a_0\\) とする。引力源向き（左向き）を正とし、両球の初期加速度を \\(a_{\\mathrm A},a_{\\mathrm B}\\) とする。</p><p>万有引力定数を \\(G\\) とする。各試行は初期状態を独立に設定する。</p>",
+  "problem": "<p>あるおばさんは、同じおもりをばねばかりにつるし、地球上の場所を変えて、その示す力を記録することにした。さらに月と太陽の方角によって力がどのように変わるのかも調べ始めた。</p><p>地球を質量 \\(M\\)、半径 \\(R\\) の球対称な球とし、万有引力定数を \\(G\\) とする。おもりの質量を \\(m\\) とする。地球の変形や大気の影響は考えない。自転と公転の効果を分けて考える。</p>",
   "diagram": {
     "kind": "svg",
-    "svg": "<svg viewBox=\"0 0 420 182\" role=\"img\" aria-label=\"固定した引力源の中心O、右方に小球AとB、OからAまでr、AからBまでd。左向きが加速度の正方向。\"><circle cx=\"50\" cy=\"78\" r=\"24\" fill=\"#e4edf3\" stroke=\"#293941\" stroke-width=\"2\"/><circle cx=\"50\" cy=\"78\" r=\"3\" fill=\"#293941\"/><text x=\"50\" y=\"38\" text-anchor=\"middle\">引力源 M</text><text x=\"50\" y=\"113\" text-anchor=\"middle\">O</text><path d=\"M75 78H390\" stroke=\"#9ba5ae\" stroke-dasharray=\"4 4\"/><circle cx=\"205\" cy=\"78\" r=\"8\" fill=\"#195f99\"/><circle cx=\"360\" cy=\"78\" r=\"8\" fill=\"#9b4d19\"/><text x=\"205\" y=\"58\" text-anchor=\"middle\">A</text><text x=\"360\" y=\"58\" text-anchor=\"middle\">B</text><path d=\"M50 119V151M205 94V151M360 94V151M50 144H205M205 144H360\" class=\"line thin\"/><text x=\"127\" y=\"139\" text-anchor=\"middle\">r</text><text x=\"282\" y=\"139\" text-anchor=\"middle\">d</text><path d=\"M345 20H265l8-4m-8 4 8 4\" fill=\"none\" stroke=\"#293941\" stroke-width=\"2\"/><text x=\"305\" y=\"14\" text-anchor=\"middle\">正方向</text><text x=\"205\" y=\"173\" text-anchor=\"middle\">距離は各中心間。模式図。</text></svg>",
-    "caption": "図1　引力源の中心と二球の初期位置。引力源の大きさは模式的。"
+    "caption": "図1　地球の自転（左）と地球中心から見た月および地表の点 P（右）。天体の大きさと距離は模式的。",
+    "svg": "<svg viewBox=\"0 0 480 235\" role=\"img\" aria-label=\"左は地球の子午面、地軸、緯度ラムダの地表の点。右は地球中心Cから月へ向かうx軸、地表点Pの位置角シータ。\"><g stroke=\"#718096\" stroke-width=\"1.4\" fill=\"none\"><circle cx=\"106\" cy=\"112\" r=\"60\"/><path d=\"M106 28V197M25 112H184\" stroke-dasharray=\"4 4\"/><circle cx=\"309\" cy=\"112\" r=\"59\"/><path d=\"M239 112H455M309 184V31\" stroke-dasharray=\"4 4\"/></g><g stroke=\"#293941\" stroke-width=\"1.7\" fill=\"none\"><path d=\"M106 112L148.4 69.6M106 69.6H148.4\"/><path d=\"M131 112A25 25 0 0 0 123.7 94.3\"/><path d=\"M309 112L350.7 70.3M334 112A25 25 0 0 0 326.7 94.3\"/><path d=\"M309 173V191M438 125V191M309 185H438\"/></g><circle cx=\"148.4\" cy=\"69.6\" r=\"4\" fill=\"#195f99\"/><circle cx=\"350.7\" cy=\"70.3\" r=\"4\" fill=\"#195f99\"/><circle cx=\"438\" cy=\"112\" r=\"12\" fill=\"#d6dce2\" stroke=\"#293941\"/><circle cx=\"309\" cy=\"112\" r=\"3\" fill=\"#293941\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"106\" y=\"20\" text-anchor=\"middle\">地軸</text><text x=\"151\" y=\"60\">P</text><text x=\"123\" y=\"82\">R</text><text x=\"136\" y=\"106\">λ</text><text x=\"106\" y=\"222\" text-anchor=\"middle\">自転する地球</text><text x=\"300\" y=\"128\">C</text><text x=\"355\" y=\"64\">P</text><text x=\"338\" y=\"101\">θ</text><text x=\"438\" y=\"88\" text-anchor=\"middle\">月</text><text x=\"456\" y=\"106\">x</text><text x=\"316\" y=\"33\">y</text><text x=\"372\" y=\"180\" text-anchor=\"middle\">a</text><text x=\"358\" y=\"222\" text-anchor=\"middle\">地球中心に固定した座標原点</text></g></svg>"
   },
   "questions": [
     {
       "id": 1,
-      "html": "二球の初期加速度を \\(G,M,r,d,a_0\\) で表し、相対加速度 \\(a_{\\mathrm A}-a_{\\mathrm B}\\) を求めよ。球間距離は増えるか減るか。また外力だけを変えても初期相対加速度が変わらない理由を述べよ。短時間における球間距離の増加量を時刻 \\(t\\) の関数として表し、グラフの概形を描け。"
+      "html": "<p>月・太陽の影響を無視し、地球の自転周期を \\(T_{\\mathrm r}\\)、角速度を \\(\\omega_{\\mathrm r}\\) とする。緯度 \\(\\lambda\\)（赤道を0とする）の地表の点について、自転による遠心力の大きさと、その地球中心から外向きの成分を求めよ。</p><p>地球の中心方向を向く有効な重力加速度の成分を求め、赤道と極での値の差を表せ。ばねばかりの読みの比較は赤道と極について考える。</p>"
     },
     {
       "id": 2,
-      "html": "<p>最初の試行について、\\(a_0\\) が既知のとき、\\(r,M\\) を \\(d,a_{\\mathrm A},a_{\\mathrm B},a_0,G\\) で表せ。</p><p>実際に次の値が得られた。</p><table><thead><tr><th>初期の条件・測定量</th><th>値</th></tr></thead><tbody><tr><td>球間距離 \\(d\\)</td><td>\\(2.0\\times10^7\\,\\mathrm m\\)</td></tr><tr><td>共通加速度 \\(a_0\\)</td><td>\\(1.0\\,\\mathrm{m/s^2}\\)</td></tr><tr><td>初期加速度 \\(a_{\\mathrm A}\\)</td><td>\\(5.0\\,\\mathrm{m/s^2}\\)</td></tr><tr><td>初期加速度 \\(a_{\\mathrm B}\\)</td><td>\\(2.0\\,\\mathrm{m/s^2}\\)</td></tr></tbody></table><p>\\(G=6.67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\) とし、以降の数値は必要に応じて有効数字2桁で答えよ。\\(r,M\\) と10秒後の球間距離の増加量を求めよ。また求めた距離と10秒間の各小球の移動距離を比較し、加速度一定の近似を検討せよ。</p>"
+      "html": "<p>今度は地球の自転を無視し、月との公転だけを考える。月の質量を \\(M_{\\mathrm L}\\)、地球中心 C と月の距離を \\(a\\)、二天体の共通重心 O から地球中心までの距離を \\(r_{\\mathrm E}\\)、公転の角速度を \\(\\omega\\) とする。</p><p>重心の条件と円運動の運動方程式から \\(r_{\\mathrm E},\\omega^2\\) および地球中心の加速度の大きさ \\(A\\) を求めよ。</p><p>地球は自転しないので、地球上のある点 P の地球中心からの位置ベクトルは、遠方の静止した座標軸に対して一定である。P の描く軌道が地球中心の軌道とどのような関係にあるか説明し、地球中心とともに並進する（回転しない）座標系で、地表の質点に働く慣性力の大きさと向きを答えよ。</p>"
     },
     {
       "id": 3,
-      "html": "引力源を変えず、最初の試行から二通りの初期配置に変更する。① \\(r\\) はそのままで \\(d\\) を2倍にする。② \\(d\\) はそのままで \\(r\\) を2倍にする。それぞれについて相対加速度の大きさを \\(G,M,r,d\\) で表し、最初の試行の値を用いて数値を求め、比較せよ。"
+      "html": "<p>ある瞬間に地球中心 C を原点、月の方向を \\(x\\) 軸の正方向にとる。公転面内の地表の点 P の位置は \\((R\\cos\\theta,R\\sin\\theta)\\) である（図1右）。地球の引力そのものを除き、月の引力と問2の慣性力を合わせた加速度を \\((b_x,b_y)\\) とする。</p><p>月と P の距離 \\(s\\) を求め、\\(b_x,b_y\\) を \\(G,M_{\\mathrm L},a,R,\\theta,s\\) で表せ。続いて \\(\\theta=0,\\pi,\\pi/2\\) について、地球の中心から外向きを正とする加速度の成分を厳密な式で求め、符号を比較せよ。月に遠い側でも外向きの成分が生じる理由を説明せよ。</p>"
     },
     {
       "id": 4,
-      "html": "<p>別の引力源について、\\(d\\) は既知だが共通加速度 \\(a_0\\) は未知とする。測定した初期加速度 \\(a_{\\mathrm A},a_{\\mathrm B}\\) の差を用いて、任意の \\(r>0\\) に対して対応する \\(M,a_0\\) を文字式で表せ。</p><p>\\(d=2.0\\times10^7\\,\\mathrm m\\)、\\(a_{\\mathrm A}=6.0\\,\\mathrm{m/s^2}\\)、\\(a_{\\mathrm B}=3.0\\,\\mathrm{m/s^2}\\) の場合を考える。\\(r=d\\) と \\(r=2d\\) の二つの具体例で、\\(a_0\\geq0\\) の条件の下でも \\(r,M\\) が一意に決まらないことを示せ。その後、独立な測定により \\(a_0=2.0\\,\\mathrm{m/s^2}\\) と分かった。改めて \\(r,M\\) を求めよ。</p>"
+      "html": "<p>\\(\\varepsilon=R/a\\) が1より十分小さいとする。小さい \\(z\\) に対して \\((1+z)^{-3/2}\\simeq 1-\\frac32z\\) が成り立つことを使い、\\(\\varepsilon\\) の一次まで残して \\(b_x,b_y\\) を近似せよ。</p><p>\\(K=GM_{\\mathrm L}R/a^3\\) とおく。加速度の外向き成分 \\(b_{\\mathrm r}\\) と、\\(\\theta\\) が増える向きを正とする接線方向成分 \\(b_{\\mathrm t}\\) を \\(K,\\theta\\) で表せ。</p><p>\\(0\\leq\\theta\\leq\\pi\\) における \\(b_{\\mathrm r}/K\\) のグラフの概形を描き、正負が切り替わる角度を \\(\\cos\\theta\\) の値で答えよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>太陽についても地球との共通重心の周りの円運動を独立に考え、太陽の質量を \\(M_{\\mathrm S}\\)、地球中心からの距離を \\(b\\) とする。地球中心に働く月・太陽による加速度の大きさの比（太陽／月）と、問4の一次近似における天体に最も近い地表での外向き加速度の比（太陽／月）を、それぞれ文字式で表せ。</p><p>次の値を用いて、二つの比を求めよ。さらに、月・太陽それぞれによる外向き加速度の近似値と、問1の赤道と極の有効な重力加速度の差を求めよ。数値は有効数字2桁とし、\\(\\pi=3.14\\) とする。</p><table><thead><tr><th>量</th><th>値</th></tr></thead><tbody><tr><td>万有引力定数 \\(G\\)</td><td>\\(6.67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\)</td></tr><tr><td>地球半径 \\(R\\)</td><td>\\(6.37\\times10^6\\,\\mathrm m\\)</td></tr><tr><td>自転周期 \\(T_{\\mathrm r}\\)</td><td>\\(8.64\\times10^4\\,\\mathrm s\\)</td></tr><tr><td>月の質量 \\(M_{\\mathrm L}\\)</td><td>\\(7.35\\times10^{22}\\,\\mathrm{kg}\\)</td></tr><tr><td>月までの距離 \\(a\\)</td><td>\\(3.84\\times10^8\\,\\mathrm m\\)</td></tr><tr><td>太陽の質量 \\(M_{\\mathrm S}\\)</td><td>\\(1.99\\times10^{30}\\,\\mathrm{kg}\\)</td></tr><tr><td>太陽までの距離 \\(b\\)</td><td>\\(1.50\\times10^{11}\\,\\mathrm m\\)</td></tr></tbody></table><p>地球中心での加速度の比較と地表の外向き加速度の比較で結論が逆転する理由を述べよ。</p>"
     }
   ],
   "solution": [
     {
       "id": 1,
-      "html": "<p>二球に働く力は、引力源からの万有引力と同じ大きさの外力です。いずれも左向きです。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 420 170\" role=\"img\" aria-label=\"小球A、Bに働く万有引力と共通の外力はいずれも左向き。Aの万有引力はBより大きく、外力は等しい。\"><text x=\"15\" y=\"16\">左向きが正</text><circle cx=\"280\" cy=\"54\" r=\"8\" fill=\"#195f99\"/><circle cx=\"280\" cy=\"127\" r=\"8\" fill=\"#9b4d19\"/><text x=\"302\" y=\"59\">A</text><text x=\"302\" y=\"132\">B</text><path d=\"M280 54H140l8-4m-8 4 8 4M280 127H245l8-4m-8 4 8 4\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M280 54V28M280 127V101\" stroke=\"#9ba5ae\" stroke-dasharray=\"3 3\"/><path d=\"M280 28H245l8-4m-8 4 8 4M280 101H245l8-4m-8 4 8 4\" fill=\"none\" stroke=\"#b45309\" stroke-width=\"2\"/><text x=\"139\" y=\"47\" text-anchor=\"end\">万有引力</text><text x=\"237\" y=\"122\" text-anchor=\"end\">万有引力</text><text x=\"238\" y=\"24\" text-anchor=\"end\">外力</text><text x=\"238\" y=\"97\" text-anchor=\"end\">外力</text><text x=\"16\" y=\"163\">同じ質量の二球：外力の矢印は同じ長さ</text></svg><figcaption>図2　力の向き。重なる矢印を上下にずらして表示した。破線は作用点との対応であり、力ではない。</figcaption></figure><p>小球の質量を \\(m\\)、引力源からの距離を \\(R\\) とすると、運動方程式は \\(ma=GMm/R^2+ma_0\\) となります。各球の引力源からの距離を代入すると</p>\\[a_{\\mathrm A}=\\frac{GM}{r^2}+a_0,\\]\\[a_{\\mathrm B}=\\frac{GM}{(r+d)^2}+a_0.\\]<p>差を取ると共通の項 \\(a_0\\) が消えます。</p>\\[a_{\\mathrm A}-a_{\\mathrm B}=GM\\left(\\frac1{r^2}-\\frac1{(r+d)^2}\\right).\\]<p>\\(d>0\\) なので右辺は正です。左向きの加速度が近い球 \\(\\mathrm A\\) の方で大きいため、球間距離は増えます。共通加速度を変えると各球の加速度は同じだけ変化するので、差は変わりません。</p><p>初速度はともにゼロです。左向きの変位は \\(a_{\\mathrm A}t^2/2\\)、\\(a_{\\mathrm B}t^2/2\\) となるので、球間距離の増加量は前者から後者を引いたものです。</p>\\[\\Delta d=\\frac12(a_{\\mathrm A}-a_{\\mathrm B})t^2=\\frac{GM}{2}\\left(\\frac1{r^2}-\\frac1{(r+d)^2}\\right)t^2.\\]<p>横軸を時刻 \\(t\\)、縦軸を \\(\\Delta d\\) とすると、グラフは \\(t\\geq0\\) で原点を通る上に開いた放物線です。共通加速度 \\(a_0\\) に依存しません。</p>"
+      "html": "<p>緯度 \\(\\lambda\\) にある点の自転軸までの距離は \\(R\\cos\\lambda\\) です。遠心力は地軸に垂直で、地軸から離れる向きに働きます。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 205\" role=\"img\" aria-label=\"緯度ラムダの点Pに働く地球の引力は中心向き、遠心力は地軸から外向き。\"><circle cx=\"160\" cy=\"111\" r=\"74\" fill=\"none\" stroke=\"#718096\"/><path d=\"M160 17V194M64 111H260M160 59H212\" stroke=\"#718096\" stroke-dasharray=\"4 4\" fill=\"none\"/><path d=\"M160 111L212 59M212 59L174 97l3-10m-3 10 10-3M212 59H301l-9-5m9 5-9 5\" stroke=\"#263746\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"212\" cy=\"59\" r=\"5\" fill=\"#195f99\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"219\" y=\"47\">P</text><text x=\"305\" y=\"55\">遠心力</text><text x=\"176\" y=\"114\">引力</text><text x=\"160\" y=\"12\" text-anchor=\"middle\">地軸</text><text x=\"193\" y=\"107\">λ</text></g></svg><figcaption>図　引力と遠心力（支持力は有効重力の算出後に考える）。</figcaption></figure><p>角速度は \\(\\omega_{\\mathrm r}=2\\pi/T_{\\mathrm r}\\) なので、遠心力は</p>\\[\\boxed{F_{\\mathrm r}=m\\omega_{\\mathrm r}^2R\\cos\\lambda}.\\]<p>遠心力の方向と半径外向きとの角度も \\(\\lambda\\) です。半径方向へ射影すると、外向き成分は</p>\\[\\boxed{m\\omega_{\\mathrm r}^2R\\cos^2\\lambda}.\\]<p>地球の引力は半径内向きです。半径内向きを正とする有効重力加速度の成分は</p>\\[g_{\\mathrm{in}}=\\frac{GM}{R^2}-\\omega_{\\mathrm r}^2R\\cos^2\\lambda.\\]<p>中間の緯度では接線成分も生じますが、赤道と極では接線成分がなく、静止しているおもりのばねばかりの読みは \\(mg_{\\mathrm{in}}\\) です。極では遠心力がなく、赤道では最大になります。</p>\\[\\boxed{g_{\\mathrm{極}}-g_{\\mathrm{赤道}}=\\omega_{\\mathrm r}^2R=\\frac{4\\pi^2R}{T_{\\mathrm r}^2}}.\\]"
     },
     {
       "id": 2,
-      "html": "<p>共通加速度を引いた二つの式の比を取ると、</p>\\[\\frac{a_{\\mathrm A}-a_0}{a_{\\mathrm B}-a_0}=\\frac{(r+d)^2}{r^2}.\\]<p>\\(r,d>0\\) なので正の平方根を取り、\\(r\\) について解きます。</p>\\[r=\\frac{d}{\\sqrt{(a_{\\mathrm A}-a_0)/(a_{\\mathrm B}-a_0)}-1}.\\]<p>質量は運動方程式から求めます。</p>\\[M=\\frac{(a_{\\mathrm A}-a_0)r^2}{G}=\\frac{(a_{\\mathrm A}-a_0)d^2}{G\\left(\\sqrt{(a_{\\mathrm A}-a_0)/(a_{\\mathrm B}-a_0)}-1\\right)^2}.\\]<p>測定値を代入すると、万有引力による加速度はそれぞれ \\(4.0\\,\\mathrm{m/s^2}\\)、\\(1.0\\,\\mathrm{m/s^2}\\) なので、平方根は2です。</p>\\[r=d=2.0\\times10^7\\,\\mathrm m,\\]\\[M=\\frac{4.0(2.0\\times10^7)^2}{6.67\\times10^{-11}}\\approx2.4\\times10^{25}\\,\\mathrm{kg}.\\]<p>(1) の式に測定値を代入すると、10秒後の増加量は</p>\\[\\Delta d=\\frac12(5.0-2.0)\\times10^2=1.5\\times10^2\\,\\mathrm m.\\]<p>各球の変位は \\(a_{\\mathrm A}t^2/2\\)、\\(a_{\\mathrm B}t^2/2\\) より250 m、100 mです。初期距離との比はそれぞれ \\(1.25\\times10^{-5}\\)、\\(2.5\\times10^{-6}\\) です。万有引力の加速度は距離の二乗に反比例するので、この短時間では変化が十分小さいと判断できます。長時間にわたってこの近似が成り立つわけではありません。図3では共通加速度を変えても増加量の曲線が同じになることを確認できます。</p>"
+      "html": "<p>地球中心から重心までを \\(r_{\\mathrm E}\\) とすると、月から重心までの距離は \\(a-r_{\\mathrm E}\\) です。重心の条件より</p>\\[Mr_{\\mathrm E}=M_{\\mathrm L}(a-r_{\\mathrm E}),\\]\\[\\boxed{r_{\\mathrm E}=\\frac{M_{\\mathrm L}}{M+M_{\\mathrm L}}a}.\\]<p>地球に働く万有引力が円運動の向心力になります。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 420 155\" role=\"img\" aria-label=\"地球中心Cは重心Oの左、月は右にある。地球と月に互いに引き合う万有引力が働く。\"><circle cx=\"93\" cy=\"64\" r=\"44\" fill=\"#e4edf3\" stroke=\"#293941\"/><circle cx=\"93\" cy=\"64\" r=\"3\" fill=\"#293941\"/><circle cx=\"124\" cy=\"64\" r=\"3\" fill=\"#293941\"/><circle cx=\"340\" cy=\"64\" r=\"15\" fill=\"#d6dce2\" stroke=\"#293941\"/><path d=\"M93 64H168l-8-5m8 5-8 5M340 64H265l8-5m-8 5 8 5\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M93 113V136M124 86V136M340 83V136M93 130H340\" stroke=\"#718096\" fill=\"none\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"75\" y=\"61\">C</text><text x=\"124\" y=\"49\">O</text><text x=\"340\" y=\"36\" text-anchor=\"middle\">月</text><text x=\"174\" y=\"52\">引力</text><text x=\"262\" y=\"52\" text-anchor=\"end\">引力</text><text x=\"216\" y=\"123\" text-anchor=\"middle\">a</text><text x=\"109\" y=\"149\" text-anchor=\"middle\">r<tspan baseline-shift=\"sub\" font-size=\"10\">E</tspan></text></g></svg><figcaption>図　共通重心の周りの運動。距離は模式的。</figcaption></figure>\\[Mr_{\\mathrm E}\\omega^2=\\frac{GMM_{\\mathrm L}}{a^2}.\\]<p>両辺を \\(Mr_{\\mathrm E}\\) で割り、上の重心距離を代入すると</p>\\[\\boxed{\\omega^2=\\frac{G(M+M_{\\mathrm L})}{a^3}},\\qquad \\boxed{A=r_{\\mathrm E}\\omega^2=\\frac{GM_{\\mathrm L}}{a^2}}.\\]<p>自転しない地球上の点 P の中心からの変位を \\((X,Y)\\) とします。重心を原点とする静止座標で地球中心が \\((-r_{\\mathrm E}\\cos\\omega t,-r_{\\mathrm E}\\sin\\omega t)\\) にあるとすれば、P の座標は</p>\\[(X-r_{\\mathrm E}\\cos\\omega t,\\ Y-r_{\\mathrm E}\\sin\\omega t).\\]<p>中心 C の軌道を \\((X,Y)\\) だけ平行移動した円で、半径も周期も同じです。したがって地球上の各点の並進加速度は同じです。C とともに動く非回転座標系では、質点に働く慣性力は月の反対方向に</p>\\[\\boxed{F_{\\mathrm{in}}=mA=\\frac{GmM_{\\mathrm L}}{a^2}}.\\]<p>各点について同じ慣性力を使います。点ごとに共通重心からの距離を円運動の半径としてはなりません。</p>"
     },
     {
       "id": 3,
-      "html": "<p>(1) の相対加速度の式に、新しい初期距離を代入します。</p>\\[\\begin{aligned}\\text{①}\\quad \\Delta a_1&=GM\\left(\\frac1{r^2}-\\frac1{(r+2d)^2}\\right),\\\\\\text{②}\\quad \\Delta a_2&=GM\\left(\\frac1{(2r)^2}-\\frac1{(2r+d)^2}\\right).\\end{aligned}\\]<p>最初の試行では \\(r=d\\)、\\(GM/r^2=a_{\\mathrm A}-a_0=4.0\\,\\mathrm{m/s^2}\\) です。これを使うと、</p>\\[\\Delta a_1=\\frac{GM}{r^2}\\left(1-\\frac19\\right)\\approx3.6\\,\\mathrm{m/s^2},\\]\\[\\Delta a_2=\\frac{GM}{r^2}\\left(\\frac14-\\frac19\\right)\\approx0.56\\,\\mathrm{m/s^2}.\\]<p>最初の相対加速度は \\(3.0\\,\\mathrm{m/s^2}\\) です。球間距離を広げると加速度差が増し、球間距離を保って引力源から離れると加速度差が減ります。</p>"
+      "html": "<p>P から月までの変位は \\((a-R\\cos\\theta,-R\\sin\\theta)\\) なので、</p>\\[s=\\sqrt{a^2-2aR\\cos\\theta+R^2}.\\]<p>月の引力による加速度は大きさ \\(GM_{\\mathrm L}/s^2\\) で、P から月へ向きます。そこから地球中心の加速度 \\((A,0)\\) を引くと、地球中心に対する加速度が得られます。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 420 210\" role=\"img\" aria-label=\"地表点Pでの月の引力は月に向かい、並進慣性力はx軸負方向。地球の引力は中心向きであるが差の考察から除く。\"><circle cx=\"128\" cy=\"124\" r=\"59\" fill=\"none\" stroke=\"#718096\"/><circle cx=\"169.7\" cy=\"82.3\" r=\"5\" fill=\"#195f99\"/><circle cx=\"128\" cy=\"124\" r=\"3\" fill=\"#263746\"/><circle cx=\"372\" cy=\"124\" r=\"13\" fill=\"#d6dce2\" stroke=\"#293941\"/><path d=\"M128 124H385M128 124L169.7 82.3\" stroke=\"#718096\" stroke-dasharray=\"4 4\" fill=\"none\"/><path d=\"M169.7 82.3L282 105.5l-8-6m8 6-10 2M169.7 82.3H72l9-5m-9 5 9 5\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M169.7 82.3L128 124l10-3m-10 3 3-10\" stroke=\"#718096\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\" fill=\"none\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"173\" y=\"70\">P</text><text x=\"128\" y=\"143\" text-anchor=\"middle\">C</text><text x=\"372\" y=\"101\" text-anchor=\"middle\">月</text><text x=\"240\" y=\"90\">月の引力</text><text x=\"104\" y=\"72\" text-anchor=\"middle\">慣性力</text><text x=\"91\" y=\"157\">地球の引力</text><text x=\"210\" y=\"192\" text-anchor=\"middle\">力の矢印の長さは模式的</text></g></svg><figcaption>図　月の引力と並進慣性力の向き。地球の引力を除いた残りを考える。</figcaption></figure>\\[\\boxed{b_x=GM_{\\mathrm L}\\left(\\frac{a-R\\cos\\theta}{s^3}-\\frac1{a^2}\\right)},\\]\\[\\boxed{b_y=-\\frac{GM_{\\mathrm L}R\\sin\\theta}{s^3}}.\\]<p>外向き単位ベクトルは \\((\\cos\\theta,\\sin\\theta)\\) ですから \\(b_{\\mathrm r}=b_x\\cos\\theta+b_y\\sin\\theta\\) です。</p><p>月に近い点 \\(\\theta=0\\) では \\(s=a-R\\)、外向きは \\(x\\) の正方向なので</p>\\[b_{\\mathrm r}(0)=GM_{\\mathrm L}\\left(\\frac1{(a-R)^2}-\\frac1{a^2}\\right)\\gt0.\\]<p>月に遠い点 \\(\\theta=\\pi\\) では \\(s=a+R\\)、外向きは \\(x\\) の負方向です。</p>\\[b_{\\mathrm r}(\\pi)=GM_{\\mathrm L}\\left(\\frac1{a^2}-\\frac1{(a+R)^2}\\right)\\gt0.\\]<p>月の方向と直角の点 \\(\\theta=\\pi/2\\) では、外向きは \\(y\\) の正方向です。</p>\\[b_{\\mathrm r}(\\pi/2)=-\\frac{GM_{\\mathrm L}R}{(a^2+R^2)^{3/2}}\\lt0.\\]<p>遠い側も月に引かれていますが、その加速度は地球中心より小さいため、地球中心を基準とすると月と反対側へずれます。近い側と遠い側はともに外向きで、直角の側は内向きです。この差が潮汐力に対応します。</p>"
     },
     {
       "id": 4,
-      "html": "<p>(1) の式から、\\(a_0\\) は差を取ると消えます。そこで \\(r\\) を指定すれば、</p>\\[M=\\frac{a_{\\mathrm A}-a_{\\mathrm B}}{G\\left(\\frac1{r^2}-\\frac1{(r+d)^2}\\right)},\\]\\[a_0=a_{\\mathrm A}-\\frac{GM}{r^2}.\\]<p>これは \\(r>0\\) についての代数的な解です。物理的に許されるのは \\(M>0,\\ a_0\\geq0\\) を満たす場合です。</p><p>測定値から加速度差は \\(3.0\\,\\mathrm{m/s^2}\\) です。まず \\(r=d\\) とすると、</p>\\[GM=\\frac{(a_{\\mathrm A}-a_{\\mathrm B})d^2}{1-1/4}=1.6\\times10^{15}\\,\\mathrm{m^3/s^2},\\]\\[a_0=a_{\\mathrm A}-GM/d^2=2.0\\,\\mathrm{m/s^2}.\\]<p>次に \\(r=2d\\) とすると、</p>\\[GM=\\frac{(a_{\\mathrm A}-a_{\\mathrm B})d^2}{1/4-1/9}=8.64\\times10^{15}\\,\\mathrm{m^3/s^2},\\]\\[a_0=a_{\\mathrm A}-GM/(2d)^2=0.60\\,\\mathrm{m/s^2}.\\]<p>二つの場合の質量はそれぞれ約 \\(2.4\\times10^{25}\\,\\mathrm{kg}\\)、\\(1.3\\times10^{26}\\,\\mathrm{kg}\\) です。いずれも \\(a_0\\geq0\\) で、元の式に戻すと加速度は6.0と3.0になります。異なる距離と質量が同じ測定値を与えるため、一意には決まりません。</p><p>独立な測定で \\(a_0=2.0\\,\\mathrm{m/s^2}\\) と分かれば、(2) の一般式に代入できます。万有引力による加速度は4.0と1.0なので、</p>\\[r=2.0\\times10^7\\,\\mathrm m,\\quad M\\approx2.4\\times10^{25}\\,\\mathrm{kg}.\\]<p>共通加速度の独立測定によって、初めて未知の距離と質量を特定できました。</p>"
+      "html": "<p>まず \\(s^3\\) の逆数を、無次元量 \\(\\varepsilon=R/a\\) を使って整理します。</p>\\[\\frac1{s^3}=\\frac1{a^3}(1-2\\varepsilon\\cos\\theta+\\varepsilon^2)^{-3/2}.\\]<p>問題で与えた近似式に \\(z=-2\\varepsilon\\cos\\theta+\\varepsilon^2\\) を代入します。\\(\\varepsilon^2\\) 以上の項を無視すると</p>\\[\\frac1{s^3}\\simeq\\frac1{a^3}(1+3\\varepsilon\\cos\\theta).\\]<p>問3の \\(b_x\\) に代入し、積の二次項を捨てます。</p>\\[\\begin{aligned}b_x&\\simeq\\frac{GM_{\\mathrm L}}{a^2}\\{(1-\\varepsilon\\cos\\theta)(1+3\\varepsilon\\cos\\theta)-1\\}\\\\&\\simeq\\frac{GM_{\\mathrm L}}{a^2}(2\\varepsilon\\cos\\theta)\\\\&=\\boxed{2K\\cos\\theta}.\\end{aligned}\\]<p>\\(b_y\\) ではすでに \\(\\varepsilon\\) が掛かっているため、逆数の一次補正を掛けた項は二次となります。</p>\\[b_y\\simeq-\\frac{GM_{\\mathrm L}}{a^2}\\varepsilon\\sin\\theta=\\boxed{-K\\sin\\theta}.\\]<p>外向きと接線方向の単位ベクトルは、それぞれ \\((\\cos\\theta,\\sin\\theta)\\)、\\((-\\sin\\theta,\\cos\\theta)\\) です。内積をとると</p>\\[\\begin{aligned}b_{\\mathrm r}&=b_x\\cos\\theta+b_y\\sin\\theta\\\\&\\simeq K(2\\cos^2\\theta-\\sin^2\\theta)\\\\&=\\boxed{K(3\\cos^2\\theta-1)},\\\\b_{\\mathrm t}&=-b_x\\sin\\theta+b_y\\cos\\theta\\\\&\\simeq\\boxed{-3K\\sin\\theta\\cos\\theta}.\\end{aligned}\\]<p>\\(K\\) は加速度の単位を持ち、天体までの距離の3乗に反比例します。これは引力自体の距離の2乗に反比例する法則とは異なります。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 420 240\" role=\"img\" aria-label=\"外向き加速度をKで割った値は0とπで2、πの半分でマイナス1、cosθがプラスマイナス1/√3の位置でゼロ。\"><path d=\"M50 18V211M50 140H391\" stroke=\"#263746\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M50 40H380M50 190H380M215 23V200\" stroke=\"#9ba5ae\" stroke-dasharray=\"4 4\" fill=\"none\"/><path d=\"M50.00 40.00 L54.13 40.23 L58.25 40.92 L62.38 42.07 L66.50 43.67 L70.63 45.71 L74.75 48.17 L78.88 51.05 L83.00 54.32 L87.13 57.97 L91.25 61.97 L95.38 66.29 L99.50 70.92 L103.63 75.81 L107.75 80.95 L111.88 86.30 L116.00 91.82 L120.13 97.49 L124.25 103.27 L128.38 109.12 L132.50 115.00 L136.63 120.88 L140.75 126.73 L144.88 132.51 L149.00 138.18 L153.13 143.70 L157.25 149.05 L161.38 154.19 L165.50 159.08 L169.63 163.71 L173.75 168.03 L177.88 172.03 L182.00 175.68 L186.13 178.95 L190.25 181.83 L194.38 184.29 L198.50 186.33 L202.63 187.93 L206.75 189.08 L210.88 189.77 L215.00 190.00 L219.13 189.77 L223.25 189.08 L227.38 187.93 L231.50 186.33 L235.63 184.29 L239.75 181.83 L243.88 178.95 L248.00 175.68 L252.13 172.03 L256.25 168.03 L260.38 163.71 L264.50 159.08 L268.63 154.19 L272.75 149.05 L276.88 143.70 L281.00 138.18 L285.13 132.51 L289.25 126.73 L293.38 120.88 L297.50 115.00 L301.63 109.12 L305.75 103.27 L309.88 97.49 L314.00 91.82 L318.13 86.30 L322.25 80.95 L326.38 75.81 L330.50 70.92 L334.63 66.29 L338.75 61.97 L342.88 57.97 L347.00 54.32 L351.13 51.05 L355.25 48.17 L359.38 45.71 L363.50 43.67 L367.63 42.07 L371.75 40.92 L375.88 40.23 L380.00 40.00\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><circle cx=\"150.3\" cy=\"140\" r=\"4\" fill=\"#195f99\"/><circle cx=\"279.7\" cy=\"140\" r=\"4\" fill=\"#195f99\"/><g font-size=\"14\" fill=\"#263746\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px\"><text x=\"14\" y=\"17\">b<tspan baseline-shift=\"sub\" font-size=\"10\">r</tspan>/K</text><text x=\"41\" y=\"45\" text-anchor=\"end\">2</text><text x=\"41\" y=\"145\" text-anchor=\"end\">0</text><text x=\"41\" y=\"195\" text-anchor=\"end\">−1</text><text x=\"50\" y=\"229\" text-anchor=\"middle\">0</text><text x=\"215\" y=\"229\" text-anchor=\"middle\">π/2</text><text x=\"380\" y=\"229\" text-anchor=\"middle\">π</text><text x=\"395\" y=\"136\">θ</text></g></svg><figcaption>図　一次近似の外向き成分の概形。</figcaption></figure><p>\\(\\theta=0,\\pi\\) で \\(b_{\\mathrm r}/K=2\\)、\\(\\theta=\\pi/2\\) で \\(-1\\)。符号が切り替わるのは</p>\\[\\boxed{\\cos\\theta=\\pm\\frac1{\\sqrt3}}.\\]<p>両端付近で外向き、中央付近で内向きになります。近似は \\(R/a\\ll1\\) のときに成立し、問3の厳密式では近い側と遠い側の大きさはわずかに異なります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>地球中心に働く加速度は \\(GM_{\\mathrm L}/a^2\\) と \\(GM_{\\mathrm S}/b^2\\) なので、太陽／月の比は</p>\\[\\boxed{q_2=\\frac{M_{\\mathrm S}}{M_{\\mathrm L}}\\left(\\frac ab\\right)^2}.\\]<p>最も近い地表での外向き加速度の一次近似は月が \\(2GM_{\\mathrm L}R/a^3\\)、太陽が \\(2GM_{\\mathrm S}R/b^3\\) です。その比は</p>\\[\\boxed{q_3=\\frac{M_{\\mathrm S}}{M_{\\mathrm L}}\\left(\\frac ab\\right)^3=q_2\\frac ab}.\\]<p>数値を先に共通の比へ整理すると、</p>\\[\\frac{M_{\\mathrm S}}{M_{\\mathrm L}}\\simeq2.71\\times10^7,\\qquad\\frac ab=2.56\\times10^{-3}.\\]<p>したがって</p>\\[\\begin{aligned}q_2&\\simeq(2.71\\times10^7)(2.56\\times10^{-3})^2\\\\&=\\boxed{1.8\\times10^2},\\\\q_3&=q_2(2.56\\times10^{-3})\\\\&=\\boxed{0.45}.\\end{aligned}\\]<p>月の外向き加速度は</p>\\[\\begin{aligned}2K&=\\frac{2(6.67\\times10^{-11})(7.35\\times10^{22})(6.37\\times10^6)}{(3.84\\times10^8)^3}\\\\&=\\boxed{1.1\\times10^{-6}\\,\\mathrm{m/s^2}}.\\end{aligned}\\]<p>丸める前の値に \\(q_3\\) を掛けて、太陽については</p>\\[\\boxed{5.0\\times10^{-7}\\,\\mathrm{m/s^2}}.\\]<p>赤道と極の自転による差は問1から</p>\\[\\frac{4(3.14)^2(6.37\\times10^6)}{(8.64\\times10^4)^2}=\\boxed{3.4\\times10^{-2}\\,\\mathrm{m/s^2}}.\\]<p>地球中心の加速度では太陽が月を大きく上回ります。しかし潮汐に関係するのは、地球の大きさの範囲で引力がどれだけ変化するかです。距離の逆3乗に依存するため、遠い太陽の効果は近い月より小さくなります。</p><p>検算：月の \\(R/a\\) は約0.017、太陽は約0.000042 で、一次近似の条件を満たします。月の近い側の厳密値は一次近似より約2.5%大きく、今回の比較の結論は変わりません。</p>"
     }
   ],
-  "numericalResult": "10秒で間隔は \\(150\\,\\mathrm m\\) 増加。最初の試行は \\(r=2.0\\times10^7\\,\\mathrm m\\)、\\(M\\approx2.4\\times10^{25}\\,\\mathrm{kg}\\)。配置変更の差は \\(3.6\\,\\mathrm{m/s^2}\\) と \\(0.56\\,\\mathrm{m/s^2}\\)。共通加速度が未知なら距離・質量は一意に定まらず、独立測定後は最初と同じ距離・質量になる。",
+  "numericalResult": "\\(q_2=1.8\\times10^2,\\ q_3=0.45\\)。月 \\(1.1\\times10^{-6}\\,\\mathrm{m/s^2}\\)、太陽 \\(5.0\\times10^{-7}\\,\\mathrm{m/s^2}\\)、自転による赤道・極の差 \\(3.4\\times10^{-2}\\,\\mathrm{m/s^2}\\)。",
   "questionFormats": [
     "numerical",
     "graph",
@@ -82,48 +94,62 @@
   ],
   "formatEvidence": {
     "numerical": [
-      2,
-      3,
-      4
+      5
     ],
     "graph": [
-      1
+      4
     ],
     "qualitative": [
-      1,
       2,
-      4
+      3,
+      5
     ]
   },
   "animation": {
     "kind": "gravity-gradient",
-    "afterQuestion": 2,
+    "afterQuestion": 5,
     "params": {
-      "GM": 1600000000000000,
-      "r": 20000000,
-      "d": 20000000,
-      "a0": 1,
-      "duration": 10
+      "mode": "tide",
+      "G": 6.67e-11,
+      "R": 6370000,
+      "ML": 7.35e+22,
+      "a": 384000000,
+      "MS": 1.99e+30,
+      "b": 150000000000
     },
-    "caption": "図3　最初の10秒の等加速度近似。二球の変位を拡大表示し、距離の増加量は実際の計算値で示す。上の操作欄で時刻を変更すると二球の位置とグラフ上の点が同期する。共通加速度だけを変えても距離の増加量は変わらない。",
-    "learningGoal": "両球の変位は共通加速度で変わるが、球間距離の増加量は同じであることを確認する。"
+    "caption": "図　天体方向を基準とした地表の測定点を移動する。矢印は潮汐加速度を拡大表示し、天体間距離は模式的。グラフは厳密値と一次近似の外向き成分を示す。角度の操作は測定点の変更であり、公転の実時間ではない。",
+    "learningGoal": "近い側と遠い側では外向き、直角の側では内向きに加速度が生じること、および月と太陽の潮汐効果の大小を比較する。"
   },
   "column": {
     "person": "おばさん",
-    "html": "<p>おばさんは、二地点での引力の差から引力源の位置と質量を知りたかったようです。重力の位置による変化を重力勾配と呼びます。例えば月に近い地球表面は月から遠い側より強く引かれるため、地球の各部分の加速度が異なります。潮汐にはこの差が関わっています。</p><p>実際の重力勾配測定は複雑な重力場や姿勢、観測雑音の影響を受けます。この問題は一直線上の単一引力源と共通加速度だけを取り出したモデルです。小球を天体規模の距離に並べる必要があるわけではありません。</p>"
+    "html": "<p>おばさんは同じおもりを持ち歩いては、ばねばかりの数字と月・太陽の方角をノートに書いた。最後に、太陽の方が強く引くのに月の方が強く地球を引き伸ばすことを確かめた。ばねばかりで別の物を量る予定はなかった。</p><p>実際の潮汐は、月と太陽による重力の空間差に起因します。月に近い側だけでなく遠い側にも海水が盛り上がる傾向があるのは、地球中心の加速度を基準にすると外向きの成分が生じるためです。月と太陽が並ぶと潮汐効果は強め合い、直角に近い配置では一部が打ち消し合います。ただし実際の海面の変化には海盆の形状、水深、地球の自転、流体の運動なども関わります。ここで求めたのは海面の高さそのものではなく、加速度です。また通常のばねばかりでこの微小な潮汐成分を直接識別できるとは限りません。</p>"
   },
   "sources": [
     {
-      "title": "OpenStax, College Physics 2e, 6.5 Newton’s Universal Law of Gravitation",
-      "url": "https://openstax.org/books/college-physics-2e/pages/6-5-newtons-universal-law-of-gravitation",
-      "scope": "万有引力と位置による重力加速度の違い"
+      "title": "東京大学 2022年度 第2次学力試験 理科（物理）第1問（第三者掲載）",
+      "url": "https://atelierfactory.jp/exam/u-tokyo/2022/physics/q1.html",
+      "scope": "2026-12-31確認。自転と地球・月の公転の分離、潮汐力と月・太陽の比較の出題論点。公式原本は未取得。独自の設定・図・問い・解答で改訂。東京大学の公式解説ではない。"
     },
     {
-      "title": "NASA, Basics of Space Flight, Chapter 3: Gravity & Mechanics",
-      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-3/",
-      "scope": "重力勾配・潮汐の物理的意味"
+      "title": "東京大学 第2次学力試験入学試験問題等の2次利用について（2024年7月1日改定）",
+      "url": "https://www.u-tokyo.ac.jp/content/400243232.pdf",
+      "scope": "2026-12-31公式文書確認。利用条件、報告、改変明示、第三者権利。原文・原図を転載しない。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §13.6 Tidal Forces",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/13-6-tidal-forces",
+      "scope": "2026-12-31確認。地球・月の共通運動、重力の空間差と潮汐の物理。図・例題不使用。"
+    },
+    {
+      "title": "NASA Science — Tides",
+      "url": "https://science.nasa.gov/moon/tides/",
+      "scope": "2026-12-31確認。地球全体への月・太陽の引力、潮汐の合成と現実の限界。"
     }
   ],
-  "rightsReview": "東京大学2022年度第1問の一般論点（重力の位置差）のみ参照。第三者掲載による調査記録に基づき、公式原本は未確認。独自の装置、数値、図、設問、解説であり、元問の地球・月の自転公転構成は利用しない。",
-  "verification": "全小問を高校範囲で試解し、比・逆算・加速度差・二つの非一意解・短時間近似を検算。独立した人間の試解と公式原典再閲覧は未実施。 2026-12-29: 一般式を先に導出し数値を小問(2),(4)で初提示。代入結果、相対変位、近似の変位比、非一意解を自己検算。数値条件・アニメーションパラメータを維持。独立したブラインド試解・実機表示は未実施。"
+  "rightsReview": "2022年度東京大学物理第1問に着想を得た改題（独立した問題文・図・誘導・解答）。現行大学の公式索引は2022年度を掲載しておらず、第三者掲載本文を照合。大学の2024年改定二次利用条件を確認。実在の地球・月・太陽の物理関係と一般法則を使用し、原文、原図、表、特徴的な設問配列を転載・翻案しない。一般角度のベクトル成分、一次近似、グラフ・符号切替、独自数値と比較を中心に独立設計。公式原本と第三者権利の全ページ確認は未実施。大学の公式解答ではない。",
+  "verification": "全5問を高校範囲で自己試解。自転の遠心力の射影、共通重心と並進慣性力、厳密な加速度成分、一次近似とグラフ、月・太陽の比を独立検算。数値・次元・符号・極限・アニメーションを固有テストで確認。D4・40分は暫定自己判定。独立した人間の試解、公式原本、手動目視は未実施。",
+  "lecture": {
+    "title": "大学入門：潮汐テンソル",
+    "html": "<p>問4では、地球の周囲で外部天体の重力加速度がどの程度変わるかを一次近似しました。三次元ではこの関係を線形写像で表せます。地球中心を原点、外部天体の位置を \\(\\boldsymbol a=a\\boldsymbol n\\)（\\(\\boldsymbol n\\) は長さ1の方向ベクトル）とし、地球上の位置を \\(\\boldsymbol x\\) とします。</p>\\[\\boldsymbol g(\\boldsymbol x)=GM_{\\mathrm L}\\frac{a\\boldsymbol n-\\boldsymbol x}{|a\\boldsymbol n-\\boldsymbol x|^3}.\\]<p>分母を \\(a^{-3}(1-2\\boldsymbol n\\cdot\\boldsymbol x/a+|\\boldsymbol x|^2/a^2)^{-3/2}\\) と書き、問4と同じ一次近似を行います。分子と掛け合わせて二次以上を捨て、中心の値 \\(GM_{\\mathrm L}\\boldsymbol n/a^2\\) を引けば</p>\\[\\boxed{\\boldsymbol g(\\boldsymbol x)-\\boldsymbol g(\\boldsymbol 0)\\simeq\\frac{GM_{\\mathrm L}}{a^3}\\{3\\boldsymbol n(\\boldsymbol n\\cdot\\boldsymbol x)-\\boldsymbol x\\}}.\\]<p>この写像の行列を潮汐テンソルと呼びます。</p>\\[\\mathsf T=\\frac{GM_{\\mathrm L}}{a^3}(3\\boldsymbol n\\boldsymbol n^{\\mathsf T}-\\mathsf I).\\]<p>天体方向を \\(x\\) 軸に選べば、行列は対角成分が \\(2,-1,-1\\) の対角行列に \\(GM_{\\mathrm L}/a^3\\) を掛けた形です。天体方向には伸ばし、直交する二方向には縮める性質があります。問4の平面内の成分 \\(2K\\cos\\theta,-K\\sin\\theta\\) をそのまま再現します。</p><p>月と太陽の作用はそれぞれの方向 \\(\\boldsymbol n\\) と係数で計算したテンソルを加えれば一次近似で合成できます。ただし物体の変形量や海水の運動を求めるには、地球の弾性や流体の運動方程式も必要です。</p>"
+  }
 }
