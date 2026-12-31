@@ -1,0 +1,150 @@
+{
+  "id": "THM-022",
+  "title": "ピストンを落とした後で回転させるおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "断熱",
+    "円運動",
+    "力のつり合い",
+    "保存則",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-PRESSURE-01",
+    "MEC-CIRCULAR-01",
+    "MEC-INERTIAL-01",
+    "MEC-POTENTIAL-01",
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-WORK-01",
+    "THM-FIRST-01",
+    "THM-ADIABATIC-01"
+  ],
+  "prerequisites": [
+    "力のつり合いと円運動",
+    "理想気体の状態方程式",
+    "単原子分子理想気体の内部エネルギーと熱力学第一法則",
+    "準静的断熱変化"
+  ],
+  "assumptions": [
+    "円筒の断面積を \\(S\\)、ピストンの質量を \\(m\\) とする。ピストンの厚さ、摩擦、漏れ、気体の質量に起因する重力・遠心力および気体の巨視的運動エネルギーは無視する。",
+    "ピストンと円筒の外壁は断熱性であるが、B 側の端面だけは外部から熱を加えられる。気体の圧力・温度は各室で一様とみなす。",
+    "回転操作は十分ゆっくり行い、A の気体は準静的断熱変化 \\(pV^{5/3}=\\text{一定}\\) をする。鉛直落下についてはこの関係式を仮定せず、エネルギー収支と観測値を使う。"
+  ],
+  "problem": "<p>あるおじさんは、一枚のピストンで A、B の二室に仕切った密閉円筒を床に立てた。下室 A には単原子分子理想気体が入り、上室 B は真空である。ピストンは上端面から糸でつるされている。はじめ両室の体積はそれぞれ \\(V_0\\)、A の圧力と絶対温度は \\(p_0,T_0\\) である。おじさんが糸を切るとピストンは下降し、最初の折り返しで下降距離 \\(d\\)、A の温度 \\(T_{\\mathrm g}\\) を記録した。</p><p>次におじさんはピストンを初期位置に戻し、A を初期状態に戻した。B にも同じ物質量の同種の気体を入れ、初期の圧力・温度・体積を A と等しくした。糸を除き、円筒を水平な回転円盤に半径方向に固定した。B が中心側、A が外側であり、初期のピストンの回転半径は \\(r_0\\) である。</p><p>円盤の角速度を静止状態から徐々に大きくし、ピストンを外向きに動かす。この間、B の端面から熱を加えて B の圧力を \\(p_0\\) に保つ。外向き変位を \\(x\\)（\\(0\\le x&lt;V_0/S\\)）、角速度を \\(\\omega\\) とする。重力加速度の大きさを \\(g\\)、気体定数を \\(R\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 260\" role=\"img\" aria-label=\"左は鉛直シリンダーで上に真空室B、下に気体A、ピストンは天井から糸で吊るす。右は上から見た円盤で中心側B、外側A、内端に熱源。\"><g stroke=\"#344658\" stroke-width=\"2\" fill=\"none\"><path d=\"M37 225H160\"/><rect x=\"61\" y=\"42\" width=\"74\" height=\"183\" fill=\"#f5f7f9\"/><rect x=\"63\" y=\"136\" width=\"70\" height=\"87\" fill=\"#dbeafe\" stroke=\"none\"/><rect x=\"63\" y=\"129\" width=\"70\" height=\"7\" fill=\"#aab8c2\"/><path d=\"M98 42V129\" stroke-dasharray=\"4 2\"/><circle cx=\"286\" cy=\"132\" r=\"123\" fill=\"#eef2f6\"/><path d=\"M286 132H408\" stroke-dasharray=\"5 4\"/><rect x=\"295\" y=\"108\" width=\"107\" height=\"48\" fill=\"#fff\"/><rect x=\"297\" y=\"110\" width=\"51\" height=\"44\" fill=\"#ffedd5\" stroke=\"none\"/><rect x=\"350\" y=\"110\" width=\"50\" height=\"44\" fill=\"#dbeafe\" stroke=\"none\"/><rect x=\"346\" y=\"110\" width=\"6\" height=\"44\" fill=\"#aab8c2\"/><path d=\"M296 111V153\" stroke=\"#a64b21\" stroke-width=\"4\"/><circle cx=\"286\" cy=\"132\" r=\"3\" fill=\"#344658\"/><path d=\"M286 100V78M349 106V78M286 86H349M286 82V90M349 82V90\"/><path d=\"M220 37q35-22 72-18l-8-5m8 5-9 4\" stroke=\"#195f99\"/></g><g fill=\"#263746\" font-size=\"13\" text-anchor=\"middle\"><text x=\"98\" y=\"20\">鉛直配置</text><text x=\"98\" y=\"95\">B（真空）</text><text x=\"98\" y=\"181\">A</text><text x=\"98\" y=\"246\">床</text><text x=\"144\" y=\"69\" text-anchor=\"start\">糸</text><text x=\"151\" y=\"134\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">m</text><text x=\"286\" y=\"148\" text-anchor=\"end\">O</text><text x=\"323\" y=\"136\">B</text><text x=\"376\" y=\"136\">A</text><text x=\"319\" y=\"76\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">r<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">0</tspan></text><text x=\"333\" y=\"184\">内端に熱源</text><text x=\"286\" y=\"252\">円盤（上面図）</text></g><path d=\"M135 65H99M141 130H135M321 175L295 154\" stroke=\"#64748b\" fill=\"none\"/></svg>",
+    "caption": "図1　糸を切る前の鉛直配置と、気体を入れ直した後の回転円盤上の初期配置。円盤の中心を O とする。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>回転操作中の二室の体積 \\(V_{\\mathrm A},V_{\\mathrm B}\\)、A の圧力 \\(p_{\\mathrm A}\\) を \\(x\\) の式で表せ。さらにピストンに働く力から \\(\\omega^2\\) を \\(x,m,S,r_0,p_0,V_0\\) の式で表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>A が受け取った仕事 \\(W_{\\mathrm A}\\)、B がピストンにした仕事 \\(W_{\\mathrm B}\\)、ピストンに働く遠心力がした仕事 \\(W_{\\mathrm c}\\)、B に供給した熱量 \\(Q_{\\mathrm B}\\) を、それぞれ初期状態から変位 \\(x\\) までについて求めよ。円盤とともに回る座標系でピストンの運動エネルギー変化は無視できる。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>鉛直配置で糸を切る直前の張力を求めよ。最初の折り返しで測った \\(d,T_{\\mathrm g}\\) から \\(m\\) を求める式を導け。次に回転操作で同じ変位 \\(x=d\\) にしたところ、A の温度が \\(T_{\\mathrm g}\\) と等しかった。この場合の \\(W_{\\mathrm c}\\) を \\(mgd\\) と \\(p_0Sd\\) を使って表し、重力のした仕事と異なる理由を述べよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(d=19V_0/(27S)\\) の場合について、回転操作での二室の変化を、横軸 \\(V/V_0\\)、縦軸 \\(p/p_0\\) の同じグラフに描け。各端点を示し、遠心力の仕事に対応する面積を示せ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問4の条件で \\(V_0=2.70\\times10^{-3}\\,\\mathrm{m^3}\\)、\\(S=1.00\\times10^{-2}\\,\\mathrm{m^2}\\)、\\(p_0=3.20\\,\\mathrm{kPa}\\)、\\(T_0=270\\,\\mathrm K\\)、\\(r_0=0.310\\,\\mathrm m\\)、\\(g=10.0\\,\\mathrm{m/s^2}\\) とする。鉛直配置の折り返し温度は回転操作で同じ変位にしたときの A の温度に等しかった。\\(m,\\omega,W_{\\mathrm c},Q_{\\mathrm B}\\) を有効数字3桁で求めよ。必要なら \\(\\sqrt{49.5}\\simeq7.04\\) を用いよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>外向きにピストンが動くと A は縮み、B は同じ体積だけ広がる。</p>\\[V_{\\mathrm A}=V_0-Sx,\\qquad V_{\\mathrm B}=V_0+Sx.\\]\\[p_{\\mathrm A}=p_0\\left(\\frac{V_0}{V_0-Sx}\\right)^{5/3}.\\]<figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 420 150\" role=\"img\" aria-label=\"鉛直落下時はAの圧力が上、重力が下。回転時はBの圧力と遠心力が外向き、Aの圧力が内向き。鉛直の重力と支持力は相殺。\"><g fill=\"#cbd5e1\" stroke=\"#344658\" stroke-width=\"2\"><rect x=\"76\" y=\"69\" width=\"56\" height=\"11\"/><rect x=\"278\" y=\"48\" width=\"11\" height=\"59\"/></g><g fill=\"none\" stroke-width=\"2.5\"><path d=\"M94 119V80l-5 8m5-8 5 8M257 69H278m-8-5 8 5-8 5M289 85H347l-8-5m8 5-8 5\" stroke=\"#195f99\"/><path d=\"M113 80v43l-5-8m5 8 5-8M289 57H238l8-5m-8 5 8 5\" stroke=\"#a64b21\"/></g><g font-size=\"13\" fill=\"#263746\"><text x=\"45\" y=\"116\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">A</tspan>S</text><text x=\"119\" y=\"125\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">mg</text><text x=\"237\" y=\"89\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">0</tspan>S</text><text x=\"233\" y=\"45\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">A</tspan>S</text><text x=\"300\" y=\"105\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">mω²r</text><text x=\"104\" y=\"145\" text-anchor=\"middle\">鉛直</text><text x=\"280\" y=\"137\" text-anchor=\"middle\">回転系（外向きが右）</text></g></svg><figcaption>図2　ピストンの軸方向の力。円盤の支持によって鉛直の重力と垂直抗力はつり合う。</figcaption></figure><p>地上から見ればピストンには内向き加速度 \\(\\omega^2(r_0+x)\\) が必要である。圧力による内向きの合力は \\(S(p_{\\mathrm A}-p_0)\\) なので、</p>\\[m\\omega^2(r_0+x)=S(p_{\\mathrm A}-p_0).\\]\\[\\boxed{\\omega^2=\\frac{Sp_0}{m(r_0+x)}\\left[\\left(\\frac{V_0}{V_0-Sx}\\right)^{5/3}-1\\right]}\\]<p>回転系では外向きの遠心力を加えたつり合いと同じ式になる。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>単原子分子理想気体は \\(U=3pV/2\\) である。A は断熱なので外からされた仕事は内部エネルギーの増加そのものである。</p>\\[\\boxed{W_{\\mathrm A}=\\frac32 p_0V_0\\left[\\left(\\frac{V_0}{V_0-Sx}\\right)^{2/3}-1\\right]}\\]<p>B の定圧膨張では、仕事は圧力と増加体積の積である。</p>\\[W_{\\mathrm B}=p_0 Sx.\\]<p>回転系でピストンの仕事の収支を取ると、遠心力と B の圧力の仕事が、A を圧縮するために必要な仕事に等しい。</p>\\[\\boxed{W_{\\mathrm c}=W_{\\mathrm A}-p_0Sx}\\]<p>B の内部エネルギーは \\(3p_0Sx/2\\) 増える。熱力学第一法則から供給熱はこの増加と外部にした仕事の和である。</p>\\[\\boxed{Q_{\\mathrm B}=\\frac52p_0Sx}\\]"
+    },
+    {
+      "id": 3,
+      "html": "<p>糸を切る前は重力が下向き、張力と A の圧力の力が上向きなので、張力は \\(\\boxed{mg-p_0 S}\\) である（正であることが必要）。折り返しではピストンの速さが再びゼロとなる。A への熱の出入りはなく、B は真空なので、重力のした仕事が A の内部エネルギーを増加させる。</p>\\[mgd=\\frac32 nR(T_{\\mathrm g}-T_0),\\qquad nRT_0=p_0V_0.\\]\\[\\boxed{m=\\frac{3p_0V_0}{2gd}\\left(\\frac{T_{\\mathrm g}}{T_0}-1\\right)}\\]<p>同じ変位と温度なら A の内部エネルギー増加が同じなので \\(W_{\\mathrm A}=mgd\\) である。問2より</p>\\[\\boxed{W_{\\mathrm c}=mgd-p_0Sd}.\\]<p>鉛直配置では重力だけが圧縮エネルギーを供給する。一方、回転配置では B の定圧膨張もピストンに仕事をするため、遠心力がした仕事は重力がした仕事より \\(p_0Sd\\) 小さい。遠心力の仕事は回転装置の駆動モーターの全仕事とは異なる。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>A は断熱圧縮なので \\(p/p_0=(V_0/V)^{5/3}\\)、B は定圧なので水平線である。終点はそれぞれ</p>\\[\\mathrm A:\\ (8/27,243/32),\\qquad \\mathrm B:\\ (46/27,1).\\]<p>始点は両方とも \\((1,1)\\)。A が受け取る仕事は A の曲線下の面積に \\(p_0V_0\\) を掛けたもの、B がする仕事は高さ1、幅 \\(19/27\\) の長方形に同じ量を掛けたものである。差を取ると A の断熱曲線と高さ1の線で囲まれる面積になる。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 410 225\" role=\"img\" aria-label=\"規格化した圧力体積図。Aは体積1から8/27まで断熱圧縮、圧力は1から243/32へ。Bは体積1から46/27へ定圧膨張。A曲線と圧力1の間が遠心力の仕事。\"><path d=\"M49 20V180H390\" stroke=\"#344658\" stroke-width=\"1.5\" fill=\"none\"/><polygon points=\"239.00,162.00 236.77,161.64 234.54,161.27 232.31,160.89 230.09,160.50 227.86,160.09 225.63,159.67 223.40,159.24 221.17,158.79 218.94,158.32 216.72,157.84 214.49,157.34 212.26,156.82 210.03,156.29 207.80,155.73 205.57,155.15 203.35,154.55 201.12,153.92 198.89,153.28 196.66,152.60 194.43,151.90 192.20,151.16 189.98,150.40 187.75,149.60 185.52,148.77 183.29,147.90 181.06,147.00 178.83,146.05 176.60,145.05 174.38,144.01 172.15,142.92 169.92,141.77 167.69,140.57 165.46,139.30 163.23,137.97 161.01,136.57 158.78,135.09 156.55,133.53 154.32,131.88 152.09,130.13 149.86,128.28 147.64,126.32 145.41,124.24 143.18,122.02 140.95,119.66 138.72,117.14 136.49,114.45 134.27,111.57 132.04,108.48 129.81,105.17 127.58,101.60 125.35,97.74 123.12,93.58 120.90,89.07 118.67,84.17 116.44,78.84 114.21,73.01 111.98,66.63 109.75,59.61 107.52,51.88 105.30,43.31 105.29629629629629,162\" fill=\"#dbeafe\"/><polyline points=\"239.00,162.00 236.77,161.64 234.54,161.27 232.31,160.89 230.09,160.50 227.86,160.09 225.63,159.67 223.40,159.24 221.17,158.79 218.94,158.32 216.72,157.84 214.49,157.34 212.26,156.82 210.03,156.29 207.80,155.73 205.57,155.15 203.35,154.55 201.12,153.92 198.89,153.28 196.66,152.60 194.43,151.90 192.20,151.16 189.98,150.40 187.75,149.60 185.52,148.77 183.29,147.90 181.06,147.00 178.83,146.05 176.60,145.05 174.38,144.01 172.15,142.92 169.92,141.77 167.69,140.57 165.46,139.30 163.23,137.97 161.01,136.57 158.78,135.09 156.55,133.53 154.32,131.88 152.09,130.13 149.86,128.28 147.64,126.32 145.41,124.24 143.18,122.02 140.95,119.66 138.72,117.14 136.49,114.45 134.27,111.57 132.04,108.48 129.81,105.17 127.58,101.60 125.35,97.74 123.12,93.58 120.90,89.07 118.67,84.17 116.44,78.84 114.21,73.01 111.98,66.63 109.75,59.61 107.52,51.88 105.30,43.31\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M105.29629629629629 162H372.7037037037037\" stroke=\"#a64b21\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><path d=\"M239 162H372.7037037037037\" stroke=\"#a64b21\" stroke-width=\"3\"/><g stroke=\"#8795a0\" stroke-dasharray=\"3 3\" fill=\"none\"><path d=\"M105.29629629629629 43.3125V180M49 43.3125H105.29629629629629\"/></g><g fill=\"#263746\" font-size=\"12\"><text x=\"9\" y=\"18\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">p/p<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">0</tspan></text><text x=\"45\" y=\"166\" text-anchor=\"end\">1</text><text x=\"45\" y=\"47.3125\" text-anchor=\"end\">243/32</text><text x=\"105.29629629629629\" y=\"197\" text-anchor=\"middle\">8/27</text><text x=\"239\" y=\"197\" text-anchor=\"middle\">1</text><text x=\"372.7037037037037\" y=\"197\" text-anchor=\"middle\">46/27</text><text x=\"385\" y=\"218\" text-anchor=\"end\" font-family=\"Times New Roman, Liberation Serif, Times, serif\" font-style=\"italic\">V/V<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">0</tspan></text><text x=\"113\" y=\"37\">A</text><text x=\"342\" y=\"154\">B</text><text x=\"139\" y=\"114\">遠心力の仕事</text></g></svg><figcaption>図3　青い領域が遠心力の仕事に対応する。面積を実際の仕事に換算する係数は初期の圧力と体積の積。</figcaption></figure>"
+    },
+    {
+      "id": 5,
+      "html": "<p>変位は \\(d=(19/27)V_0/S=0.190\\,\\mathrm m\\)。断熱変化の終点では状態方程式から</p>\\[\\frac{T_{\\mathrm A}}{T_0}=\\left(\\frac{27}{8}\\right)^{2/3}=\\frac94,\\qquad p_{\\mathrm A}=\\frac{243}{32}p_0=24.3\\,\\mathrm{kPa}.\\]<p>同温度条件より \\(T_{\\mathrm g}=607.5\\,\\mathrm K\\)。初期の \\(p_0V_0=8.64\\,\\mathrm J\\) なので、問3の式から</p>\\[mgd=\\frac32\\times8.64\\times\\frac54=16.2\\,\\mathrm J,\\qquad \\boxed{m=8.53\\,\\mathrm{kg}}.\\]<p>糸の張力は \\(mg-p_0S\\simeq53.3\\,\\mathrm N\\) と正であり、切断直後には下向きに加速する。回転半径は \\(r_0+d=0.500\\,\\mathrm m\\)。丸め前の質量を使うと</p>\\[\\omega^2=\\frac{0.0100(24300-3200)}{(16.2/1.90)\\times0.500}\\simeq49.5\\,\\mathrm{s^{-2}},\\qquad \\boxed{\\omega=7.04\\,\\mathrm{rad/s}}.\\]<p>B の仕事は \\(p_0Sd=6.08\\,\\mathrm J\\) である。よって</p>\\[\\boxed{W_{\\mathrm c}=10.1\\,\\mathrm J},\\qquad \\boxed{Q_{\\mathrm B}=15.2\\,\\mathrm J}.\\]<p>検算すると A の内部エネルギー増加は \\(10.12+6.08=16.2\\,\\mathrm J\\)、B の内部エネルギー増加は \\(9.12\\,\\mathrm J\\) で、二室の内部エネルギー増加 \\(25.32\\,\\mathrm J\\) は \\(W_{\\mathrm c}+Q_{\\mathrm B}=25.32\\,\\mathrm J\\) に一致する。</p>"
+    }
+  ],
+  "numericalResult": "m=8.53 kg、角速度7.04 rad/s、遠心力の仕事10.1 J、Bへの熱量15.2 J。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      4
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "thm-022",
+    "afterQuestion": 5,
+    "params": {
+      "V0": 0.0027,
+      "S": 0.01,
+      "p0": 3200,
+      "r0": 0.31,
+      "m": 8.526315789473685,
+      "maxX": 0.19,
+      "duration": 8
+    },
+    "caption": "回転操作の準静的な状態を表示する。スライダーは変位の割合であり実時間ではない。",
+    "learningGoal": "回転半径・圧力差・定圧膨張・遠心力の仕事を同時に確認する。"
+  },
+  "lecture": {
+    "title": "角速度を固定したときのピストンの安定性",
+    "html": "<p>通常解答では角速度を変えながらつり合いを追いました。今度は角速度を固定し、つり合い位置から微小変位を与えることを考えます。B の定圧制御が保たれ、A が断熱的に変化する近似では、外向きの力は</p>\\[F(x)=m\\omega^2(r_0+x)+Sp_0-Sp_0\\left(\\frac{V_0}{V_0-Sx}\\right)^{5/3}.\\]<p>つり合い位置 \\(x_*\\) では \\(F(x_*)=0\\)。その近くで変位を \\(\\delta x\\) とすると、一次近似で \\(F(x_*+\\delta x)\\simeq F'(x_*)\\delta x\\) となります。微分すると</p>\\[F'(x_*)=m\\omega^2-\\frac{5S^2p_{\\mathrm A}(x_*)}{3(V_0-Sx_*)}.\\]<p>この値が負なら変位と反対向きの力が働き、安定です。復元力の比例係数を \\(k_{\\mathrm{eff}}=-F'(x_*)\\) と書くと、小振動は \\(m\\ddot{\\delta x}=-k_{\\mathrm{eff}}\\delta x\\)、角振動数は \\(\\sqrt{k_{\\mathrm{eff}}/m}\\) です。</p><p>問5では \\(V_{\\mathrm A}=8.00\\times10^{-4}\\,\\mathrm{m^3}\\) なので、気体による剛性は約 \\(5.06\\times10^3\\,\\mathrm{N/m}\\)、遠心力による負の剛性は \\(m\\omega^2=422\\,\\mathrm{N/m}\\) です。したがって \\(k_{\\mathrm{eff}}\\simeq4.64\\times10^3\\,\\mathrm{N/m}\\) で安定、角振動数は約 \\(23.3\\,\\mathrm{rad/s}\\) となります。このモデルは気体の圧力分布・流れ、熱交換の遅れ、円盤の速度制御の応答を無視しているため、実際の振動にそのまま適用できるとは限りません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>このおじさんは、ピストンを落としたときと、円盤に載せて回したときに、気体を同じだけ縮められるかを調べていました。回転座標系で遠心力を用いる考え方は遠心分離や回転機械の力の解析にも役立ち、断熱圧縮と熱の収支は圧縮機の基本です。ただしおじさんの円盤では二室に気体を入れ直し、わざわざ内側を加熱して圧力まで一定にしました。二通りの圧縮を比較し、記録を取ると、円盤を止めました。それ以上の用途はなかったようです。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2007年度 物理 第2問（着想元）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "提供画像の冊子印刷3–6頁を2026-12-31照合。公式ページは現行の過去問案内であり2007冊子の掲載先ではない。公式解答・原図・原文を掲載しない。一般機構と法則を参考に独立設問を設計。入試問題二次利用申請フォームの存在を確認。申請・許諾未取得。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 3.4 Thermodynamic Processes",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes",
+      "scope": "2026-12-31確認。準静的断熱・定圧過程と仕事の標準モデル。文・図を転用しない。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 6.3 Centripetal Force",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/6-3-centripetal-force",
+      "scope": "2026-12-31確認。円運動・回転座標系の慣性力。文・図を転用しない。"
+    }
+  ],
+  "rightsReview": "inspired。旧東工大2007第2問の機能的構造（重量ピストン、片室真空、吊糸の切断、半径方向の回転円盤、内室定圧）を維持。等体積・等温初期化、物質量の一般化、変位に対する回転角速度と定圧室熱量、重力実験からの質量逆算、安定性を独立設計し、文章、図、数値、設問順、誘導を転載しない。公式二次利用申請の案内を確認、許諾は得ていないため原典の創作的表現・原図を使わない。独立人間レビュー・2007年公式原本同一性は未確認。",
+  "verification": "全問を高校標準の状態方程式、力のつり合い、円運動、第一法則、保存則とグラフ面積で自己試解。回転の力・仕事・熱の独立収支、張力の正値、終点温度・体積、数値と単位を固有テストで照合。実機・独立人間試解は未実施。"
+}
