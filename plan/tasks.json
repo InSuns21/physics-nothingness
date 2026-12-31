@@ -3939,4 +3939,15 @@
     ],
     "detail": "2022東大物理Iの自然現象と学習目標を照合。地球・月の共通重心、公転による並進慣性力、自転、月・太陽の潮汐力比較、遠距離一次近似を独立誘導で復元。問題・図・アニメーション・固有検査・監査・CI。"
   }
+,
+  {
+    "id": "REV-SVG-MATH-TYPOGRAPHY",
+    "kind": "revision",
+    "title": "全既存問題のSVG数式書体・上下添字の遡及修正",
+    "asset": "content/problems/ 全通常編・番外編、問題用SVG・アニメーション描画、固有検査、docs/audits/REV-SVG-MATH-TYPOGRAPHY.md",
+    "dependencies": [
+      "REV-EM013-SVG-SCRIPTS"
+    ],
+    "detail": "全既存問題の設定図・解答図・発展図・アニメーション・印刷代替を網羅。Times New Roman優先、変数斜体、数字・単位・説明添字立体、tspanの実上下添字。ASCII添字、分数・根号・記号・文字重なりを点検し修正。分野別に並行可能な単位で実施し、全IDの判定・実描画・CI・マージを確認。"
+  }
 ]
