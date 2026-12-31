@@ -1,6 +1,8 @@
 # Q-THM-021 — ピストンの上の水を別の筒に移して戻すおばさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-153659-tohoku
+開始: 2026-12-31T15:54:05+09:00
 
 依存: FORM-THM, FORM-MEC, REF-TOHOKU-2016-2020
 成果物: content/problems/thm/THM-021.json, docs/audits/Q-THM-021.md, 固有図・アニメーション・検査
