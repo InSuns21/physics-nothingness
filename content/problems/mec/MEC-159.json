@@ -1,0 +1,149 @@
+{
+  "id": "MEC-159",
+  "title": "立方体を積んで揺らすおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "力のつり合い",
+    "運動方程式",
+    "剛体",
+    "摩擦",
+    "拘束条件",
+    "保存則",
+    "円運動",
+    "場合分け",
+    "グラフ",
+    "微積分"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 40,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-MOMENT-01",
+    "MEC-FRICTION-01",
+    "MEC-POTENTIAL-01",
+    "MEC-CIRCULAR-01",
+    "MEC-ACCEL-01"
+  ],
+  "prerequisites": [
+    "力とモーメントのつり合い",
+    "力学的エネルギー保存",
+    "円運動",
+    "三角比と倍角",
+    "一変数関数の最大値"
+  ],
+  "assumptions": [
+    "すべての立方体の一辺は \\(\\ell\\)。AとA′は質量を無視できる剛体に質量 \\(m\\) の小球を一辺の中央に固定したもの。小球の大きさは無視する。",
+    "支持ブロックB左、B右はそれぞれ質量 \\(b\\) の均質な立方体で、傾かず水平方向にのみ並進する。",
+    "すべての運動は正面断面内で考える。床とブロックの間に摩擦はなく、Aの面はすべて滑らか、A′は小球を含む右面だけが粗く他は滑らか。",
+    "糸は伸びず質量を無視する。滑車の摩擦と質量は無視する。重力加速度は \\(g\\)。"
+  ],
+  "problem": "<p>あるおじさんは、軽い立方体の一辺に小球を固定したAとA′を用意した。さらに同じ大きさの二つの支持ブロックを床に並べ、上にAを斜めに置いている。小球が下の頂点に見える正面断面で考える。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 245\" role=\"img\" aria-label=\"二つの支持ブロックと立方体の設定図\"><g fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.2\"><rect x=\"90\" y=\"110\" width=\"80\" height=\"80\" fill=\"#e7edf1\" stroke=\"#526474\"/><rect x=\"230\" y=\"110\" width=\"80\" height=\"80\" fill=\"#e7edf1\" stroke=\"#526474\"/><path d=\"M40 190H365\" stroke=\"#526474\" stroke-width=\"2\"/><path d=\"M170 173H230\" stroke=\"#195f99\" stroke-width=\"2\"/><text x=\"125\" y=\"153\" text-anchor=\"middle\">B<tspan baseline-shift=\"sub\" font-size=\"72%\">L</tspan></text><text x=\"275\" y=\"153\" text-anchor=\"middle\">B<tspan baseline-shift=\"sub\" font-size=\"72%\">R</tspan></text><polygon points=\"200.000,140.000 256.569,83.431 200.000,26.863 143.431,83.431\" fill=\"#dae8ef\" fill-opacity=\".8\" stroke=\"#526474\" stroke-width=\"1.6\"/><circle cx=\"200.000\" cy=\"140.000\" r=\"4\" stroke=\"none\" fill=\"#263746\"/><text x=\"200\" y=\"83.4314575050762\" text-anchor=\"middle\">A</text><path d=\"M170 198V207M230 198V207M170 203H230\" fill=\"none\" stroke=\"#526474\"/><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"196\" y=\"219\">d</text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"209\" y=\"152\">m</text></g></svg>",
+    "caption": "図1　正面断面。支持ブロックの間隔は d。Aの小球は下の頂点に位置する。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>おじさんは最初、図1のようにすべての面が滑らかなAを対称に載せ、二つの支持ブロックを間隔 \\(d\\) で糸によりつないだ。ただし \\(0&lt;d&lt;\\ell\\)。糸を切った後、Aが二つの支持ブロックと接している間は姿勢が変わらない。支持ブロックの一方が外向きに距離 \\(x\\) だけ進んだとき、小球の下降距離と支持ブロックに対する接触終了の \\(x\\) を求めよ。さらに糸を切る直前の張力を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>糸を切った後、接触が続く区間で小球の下向き加速度が \\(a\\) であることを測定した。支持ブロック一個の質量 \\(b\\) を \\(a,m,g\\) から求めよ。接触が終わった瞬間の小球の速さと、その後床に着く直前の速さの二乗の差も求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>おじさんは間隔を \\(d\\) に戻して糸を張り、Aを片面だけ粗いA′に交換した。粗面は右支持ブロックに接する。小球を含む対角線が鉛直から右へ傾く角を \\(\\theta\\)（左へは負、\\(|\\theta|&lt;\\pi/4\\)）とする。下向きの二面と水平との鋭角を左 \\(\\alpha\\)、右 \\(\\beta\\) とする。</p><figure><svg viewBox=\"0 0 400 245\" role=\"img\" aria-label=\"片面粗面の立方体の設定図\"><g fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.2\"><rect x=\"90\" y=\"110\" width=\"80\" height=\"80\" fill=\"#e7edf1\" stroke=\"#526474\"/><rect x=\"230\" y=\"110\" width=\"80\" height=\"80\" fill=\"#e7edf1\" stroke=\"#526474\"/><path d=\"M40 190H365\" stroke=\"#526474\" stroke-width=\"2\"/><path d=\"M170 173H230\" stroke=\"#195f99\" stroke-width=\"2\"/><text x=\"125\" y=\"153\" text-anchor=\"middle\">B<tspan baseline-shift=\"sub\" font-size=\"72%\">L</tspan></text><text x=\"275\" y=\"153\" text-anchor=\"middle\">B<tspan baseline-shift=\"sub\" font-size=\"72%\">R</tspan></text><polygon points=\"215.000,135.981 255.000,66.699 185.718,26.699 145.718,95.981\" fill=\"#dae8ef\" fill-opacity=\".8\" stroke=\"#526474\" stroke-width=\"1.6\"/><path d=\"M215.000,135.981L255.000,66.699\" stroke=\"#a34436\" stroke-width=\"4\" stroke-dasharray=\"3 2\"/><circle cx=\"215.000\" cy=\"135.981\" r=\"4\" stroke=\"none\" fill=\"#263746\"/><text x=\"200.35898384862247\" y=\"81.33974596215562\" text-anchor=\"middle\">A′</text><path d=\"M170 198V207M230 198V207M170 203H230\" fill=\"none\" stroke=\"#526474\"/><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"196\" y=\"219\">d</text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"224\" y=\"147.98076211353316\">m</text></g></svg><figcaption>図2　片面を粗面とした状態。赤い破線は粗い面。</figcaption></figure><p>小球から左右の接触点までの距離を求め、静止に必要な右接触点の摩擦力と垂直抗力の比の絶対値を \\(\\theta\\) で表せ。摩擦力の向きが切り替わる角度と、左右対称な静止範囲を摩擦係数 \\(\\mu\\) で表せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>今度はAに戻し、左支持ブロックを滑車越しのおもり（質量 \\(M\\)）で左へ引き、右支持ブロックを壁につなぐ。支持ブロック間の糸も残す。支持ブロックが動かない場合をまず考える。左右の接触点を結ぶ線分の中点をPとする。</p><figure><svg viewBox=\"0 0 400 245\" role=\"img\" aria-label=\"滑車とおもりで拘束した立方体の設定図\"><g fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.2\"><rect x=\"90\" y=\"110\" width=\"80\" height=\"80\" fill=\"#e7edf1\" stroke=\"#526474\"/><rect x=\"230\" y=\"110\" width=\"80\" height=\"80\" fill=\"#e7edf1\" stroke=\"#526474\"/><path d=\"M40 190H365\" stroke=\"#526474\" stroke-width=\"2\"/><path d=\"M170 173H230\" stroke=\"#195f99\" stroke-width=\"2\"/><text x=\"125\" y=\"153\" text-anchor=\"middle\">B<tspan baseline-shift=\"sub\" font-size=\"72%\">L</tspan></text><text x=\"275\" y=\"153\" text-anchor=\"middle\">B<tspan baseline-shift=\"sub\" font-size=\"72%\">R</tspan></text><path d=\"M90 173H60 A10 10 0 0 0 50 183V210 M310 173H365\" stroke=\"#195f99\" fill=\"none\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"183\" r=\"10\" fill=\"#fff\" stroke=\"#526474\"/><rect x=\"38\" y=\"210\" width=\"24\" height=\"22\" fill=\"#e7edf1\" stroke=\"#526474\"/><path d=\"M365 100V190\" stroke=\"#526474\" stroke-width=\"4\"/><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"44\" y=\"225\">M</text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"194\" y=\"167\">T</text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"333\" y=\"166\">S</text><polygon points=\"215.000,135.981 255.000,66.699 185.718,26.699 145.718,95.981\" fill=\"#dae8ef\" fill-opacity=\".8\" stroke=\"#526474\" stroke-width=\"1.6\"/><path d=\"M170 110 A30 30 0 0 0 230 110\" fill=\"none\" stroke=\"#195f99\" stroke-dasharray=\"4 3\"/><circle cx=\"200\" cy=\"110\" r=\"2.5\" fill=\"#263746\" stroke=\"none\"/><path d=\"M200 110V145 M200 110L215.000,135.981\" stroke=\"#526474\" fill=\"none\" stroke-dasharray=\"3 3\"/><text x=\"190\" y=\"105\">P</text><circle cx=\"215.000\" cy=\"135.981\" r=\"4\" stroke=\"none\" fill=\"#263746\"/><text x=\"200.35898384862247\" y=\"81.33974596215562\" text-anchor=\"middle\">A</text><path d=\"M170 198V207M230 198V207M170 203H230\" fill=\"none\" stroke=\"#526474\"/><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"196\" y=\"219\">d</text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"224\" y=\"147.98076211353316\">m</text></g></svg><figcaption>図3　左の滑車とおもり、中央の糸、右の壁。</figcaption></figure><p>小球がPを中心とする円を描くことを幾何学的に示し、その半径と、半径と鉛直下向きのなす符号付き角を \\(d,\\theta\\) で表せ。初期角 \\(\\theta_0>0\\) から静かに放したとき、両支持ブロックからAが受ける力の合力の大きさ \\(G\\) を求め、二つの接触が維持できることを示せ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>中央の糸の張力を \\(T\\)、壁の糸の張力を \\(S\\) とする。問4の運動が続くための \\(T,S\\) を求めよ。糸は引くことしかできないことに注意し、振幅 \\(\\theta_0\\) に対して必要な \\(M\\) の最小値を求めるための一変数の最大値問題を立てよ。横軸を \\(u=\\cos 2\\theta\\)、縦軸を \\(Mg-S\\) とし、\\(0\\leq\\theta\\leq\\theta_0\\) での概形を説明せよ。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>最後に \\(\\cos 2\\theta_0=21/40\\)、\\(m=0.40\\,\\mathrm{kg}\\)、\\(g=9.8\\,\\mathrm{m/s^2}\\) とする。壁側の糸が最初に緩み得る角度での \\(\\cos 2\\theta\\) と、必要なおもりの最小質量およびその重さを有効数字2桁で求めよ。\\(M=0.30\\,\\mathrm{kg}\\) で実験を始めた場合、支持ブロックが静止したままであるかも判定せよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<figure><svg viewBox=\"0 0 400 245\" role=\"img\" aria-label=\"立方体の自由物体図\"><g fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.2\"><polygon points=\"200.000,140.000 256.569,83.431 200.000,26.863 143.431,83.431\" fill=\"#dae8ef\" fill-opacity=\".8\" stroke=\"#526474\" stroke-width=\"1.6\"/><circle cx=\"200.000\" cy=\"140.000\" r=\"4\" stroke=\"none\" fill=\"#263746\"/><text x=\"200\" y=\"83.4314575050762\" text-anchor=\"middle\">A</text><path d=\"M170.000,110.000L199.698,80.302 M197.293,87.931L199.698,80.302L192.069,82.707\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><path d=\"M230.000,110.000L200.302,80.302 M207.931,82.707L200.302,80.302L202.707,87.931\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><path d=\"M200.000,140.000L200.000,187.000 M196.306,179.904L200.000,187.000L203.694,179.904\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"171\" y=\"68\">N<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">L</tspan></text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"229\" y=\"68\">N<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">R</tspan></text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"207\" y=\"185\">mg</text></g></svg><figcaption>図4　Aに働く重力と左右の垂直抗力。</figcaption></figure><p>両側の面は水平に対して45°である。支持ブロックが左右に \\(x\\) ずつ動けば間隔は \\(d+2x\\)、小球と支持点の高低差は \\((d+2x)/2\\) である。したがって小球は \\(x\\) 下降する。接触点がAの側方の頂点に達するのは間隔が \\(\\sqrt2\\ell\\) になったときなので、</p>\\[x_{\\rm e}=\\frac{\\sqrt2\\ell-d}{2}.\\]<p>切断前の左右の抗力の大きさを \\(N\\) とすると \\(2N/\\sqrt2=mg\\)。各支持ブロックを外向きに押す水平成分は \\(N/\\sqrt2\\) で、糸がこれを打ち消す。従って張力は \\(mg/2\\)。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>小球と各支持ブロックの加速度・速さの大きさは同じである。切断後の抗力を \\(N\\) とする。小球の下向き、支持ブロックの外向きを正に取ると、</p><figure><svg viewBox=\"0 0 400 245\" role=\"img\" aria-label=\"立方体の自由物体図\"><g fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.2\"><polygon points=\"200.000,140.000 256.569,83.431 200.000,26.863 143.431,83.431\" fill=\"#dae8ef\" fill-opacity=\".8\" stroke=\"#526474\" stroke-width=\"1.6\"/><circle cx=\"200.000\" cy=\"140.000\" r=\"4\" stroke=\"none\" fill=\"#263746\"/><text x=\"200\" y=\"83.4314575050762\" text-anchor=\"middle\">A</text><path d=\"M170.000,110.000L199.698,80.302 M197.293,87.931L199.698,80.302L192.069,82.707\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><path d=\"M230.000,110.000L200.302,80.302 M207.931,82.707L200.302,80.302L202.707,87.931\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><path d=\"M200.000,140.000L200.000,187.000 M196.306,179.904L200.000,187.000L203.694,179.904\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"171\" y=\"68\">N<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">L</tspan></text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"229\" y=\"68\">N<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">R</tspan></text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"207\" y=\"185\">mg</text></g></svg><figcaption>図5　Aの自由物体図。支持ブロックにはこれらの抗力の反作用が働く。</figcaption></figure>\\[ma=mg-\\sqrt2 N,\\qquad ba=N/\\sqrt2.\\]<p>従って \\(a=mg/(m+2b)\\)、</p>\\[\\boxed{b=\\frac m2\\left(\\frac ga-1\\right)}.\\]<p>接触終了時の速さを \\(v_e\\) とすれば、等加速度運動より \\(v_e^2=2ax_e=a(\\sqrt2\\ell-d)\\)。同じ結果は \\(mgx_e=(m+2b)v_e^2/2\\) からも得られる。終了時の小球の高さは \\(\\ell-\\ell/\\sqrt2\\)。以後自由落下するため床直前の速さを \\(v_f\\) とすると、</p>\\[\\boxed{v_f^2-v_e^2=2g\\ell(1-1/\\sqrt2)}.\\]"
+    },
+    {
+      "id": 3,
+      "html": "<figure><svg viewBox=\"0 0 400 245\" role=\"img\" aria-label=\"立方体の自由物体図\"><g fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.2\"><polygon points=\"215.000,135.981 255.000,66.699 185.718,26.699 145.718,95.981\" fill=\"#dae8ef\" fill-opacity=\".8\" stroke=\"#526474\" stroke-width=\"1.6\"/><path d=\"M215.000,135.981L255.000,66.699\" stroke=\"#a34436\" stroke-width=\"4\" stroke-dasharray=\"3 2\"/><circle cx=\"215.000\" cy=\"135.981\" r=\"4\" stroke=\"none\" fill=\"#263746\"/><text x=\"200.35898384862247\" y=\"81.33974596215562\" text-anchor=\"middle\">A′</text><path d=\"M170.000,110.000L191.000,73.627 M190.651,81.619L191.000,73.627L184.253,77.925\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><path d=\"M230.000,110.000L193.627,89.000 M201.619,89.349L193.627,89.000L197.925,95.747\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><path d=\"M215.000,135.981L215.000,182.981 M211.306,175.885L215.000,182.981L218.694,175.885\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"171\" y=\"68\">N<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">L</tspan></text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"229\" y=\"68\">N<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">R</tspan></text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"222\" y=\"180.98076211353316\">mg</text><path d=\"M230.000,110.000L246.500,81.421 M246.151,89.414L246.500,81.421L239.753,85.719\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"255\" y=\"82\">F</text></g></svg><figcaption>図6　A′の自由物体図。摩擦力は右上を正とした符号付きの量。</figcaption></figure><p>\\(\\alpha=\\pi/4-\\theta,\\ \\beta=\\pi/4+\\theta\\) である。小球と左右の接触点が作る三角形は小球を直角とし、水平な斜辺が \\(d\\) である。左・右の辺の長さは順に \\(d\\cos\\alpha,d\\cos\\beta\\)。小球まわりのモーメントのつり合いは</p>\\[N_Ld\\cos\\alpha=N_Rd\\cos\\beta.\\]<p>右面の法線方向には右抗力と重力成分だけがあり、右面に沿う方向では左抗力・符号付き摩擦力 \\(F\\)（右上が正）と重力成分がつり合う。</p>\\[N_R=mg\\cos\\beta,\\quad N_L+F=mg\\sin\\beta.\\]<p>\\(\\cos\\alpha=\\sin\\beta\\) を使えば \\(N_L=mg\\cos^2\\beta/\\sin\\beta\\)。よって</p>\\[\\frac F{N_R}=\\frac{\\sin^2\\beta-\\cos^2\\beta}{\\sin\\beta\\cos\\beta}=2\\tan 2\\theta.\\]<p>正の \\(\\theta\\) では右上、負では左下、\\(\\theta=0\\) ではゼロ。静止摩擦の条件は</p>\\[\\boxed{2|\\tan 2\\theta|\\leq\\mu}.\\]<p>したがって \\(-\\frac12\\arctan(\\mu/2)\\leq\\theta\\leq\\frac12\\arctan(\\mu/2)\\)。ここで \\(\\arctan z\\) は正接が \\(z\\) となる \\(-\\pi/2\\) から \\(\\pi/2\\) の角度を表す。両抗力は正で、糸の張力も左支持への水平抗力の反作用を打ち消す正の値になる。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<figure><svg viewBox=\"0 0 400 245\" role=\"img\" aria-label=\"立方体の自由物体図\"><g fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.2\"><polygon points=\"215.000,135.981 255.000,66.699 185.718,26.699 145.718,95.981\" fill=\"#dae8ef\" fill-opacity=\".8\" stroke=\"#526474\" stroke-width=\"1.6\"/><path d=\"M170 110 A30 30 0 0 0 230 110\" fill=\"none\" stroke=\"#195f99\" stroke-dasharray=\"4 3\"/><circle cx=\"200\" cy=\"110\" r=\"2.5\" fill=\"#263746\" stroke=\"none\"/><path d=\"M200 110V145 M200 110L215.000,135.981\" stroke=\"#526474\" fill=\"none\" stroke-dasharray=\"3 3\"/><text x=\"190\" y=\"105\">P</text><circle cx=\"215.000\" cy=\"135.981\" r=\"4\" stroke=\"none\" fill=\"#263746\"/><text x=\"200.35898384862247\" y=\"81.33974596215562\" text-anchor=\"middle\">A</text><path d=\"M170.000,110.000L191.000,73.627 M190.651,81.619L191.000,73.627L184.253,77.925\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><path d=\"M230.000,110.000L193.627,89.000 M201.619,89.349L193.627,89.000L197.925,95.747\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><path d=\"M215.000,135.981L215.000,182.981 M211.306,175.885L215.000,182.981L218.694,175.885\" stroke=\"#a34436\" stroke-width=\"2\" fill=\"none\"/><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"171\" y=\"68\">N<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">L</tspan></text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"229\" y=\"68\">N<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">R</tspan></text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"222\" y=\"180.98076211353316\">mg</text></g></svg><figcaption>図7　Aの自由物体図と小球の円弧。</figcaption></figure><p>問3の直角三角形の斜辺は固定されている。直角三角形の斜辺の中点は三頂点から等距離なので小球の軌道は半径 \\(r=d/2\\) の円弧である。左接触点と小球を結ぶ弦に対する円周角は右接触点で \\(\\beta\\) となる。中心角との関係、または直角三角形の三角比から、小球の座標はPを原点、右・上を正として</p>\\[x=r\\sin 2\\theta,\\quad y=-r\\cos 2\\theta.\\]<p>よって符号付き角は \\(2\\theta\\)。垂直抗力の作用線が小球を通らないが、質量を無視する立方体の小球まわりのモーメントは常にゼロ（慣性モーメントもゼロ）なので問3と同じ比が成り立つ。\\(N_L:N_R=\\cos\\beta:\\cos\\alpha\\)。二つの法線は直交し、その合力はPへ向く（成分を取ると水平 \\(-G\\sin2\\theta\\)、鉛直 \\(G\\cos2\\theta\\)）。また支持点は静止し、接触面の法線方向には相対速度がないから抗力の仕事はゼロ。保存則から</p>\\[v^2=gd(\\cos2\\theta-\\cos2\\theta_0).\\]<p>円運動の向心方向に運動方程式を立てる。</p>\\[G-mg\\cos2\\theta=mv^2/r\\]\\[\\boxed{G=mg(3\\cos2\\theta-2\\cos2\\theta_0)}.\\]<p>運動中 \\(\\cos2\\theta\\geq\\cos2\\theta_0>0\\) だから \\(G>0\\)。さらに \\(N_L=G\\cos\\beta\\)、\\(N_R=G\\cos\\alpha\\) はともに正で、\\(d&lt;\\ell\\) より接触点は面内にある。従って支持ブロックが固定される限り接触が保たれる。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<figure><svg viewBox=\"0 0 400 160\" role=\"img\" aria-label=\"支持ブロックの自由物体図\"><g fill=\"#e7edf1\" stroke=\"#526474\"><rect x=\"75\" y=\"42\" width=\"70\" height=\"70\"/><rect x=\"255\" y=\"42\" width=\"70\" height=\"70\"/></g><g stroke=\"#a34436\" fill=\"none\" stroke-width=\"2\"><path d=\"M110 77V132l-5 -8m5 8 5 -8M110 112V88l-5 8m5 -8 5 8M145 42l-27 27 3 -10m-3 10 10 -3M145 90h43l-8 -5m8 5 -8 5M75 90H28l8 -5m-8 5 8 5M290 77v55l-5 -8m5 8 5 -8M290 112V88l-5 8m5 -8 5 8M255 42l27 27 -10 -3m10 3 -3 -10M255 90h-43l8 -5m-8 5 8 5M325 90h47l-8 -5m8 5 -8 5\"/></g><g font-size=\"13\" fill=\"#263746\" stroke=\"white\" stroke-width=\"2\" paint-order=\"stroke fill\"><text x=\"90\" y=\"35\">左支持</text><text x=\"270\" y=\"35\">右支持</text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"32\" y=\"80\">Mg</text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"166\" y=\"81\">T</text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"216\" y=\"81\">T</text><text style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" x=\"350\" y=\"81\">S</text><text x=\"100\" y=\"150\">重力・床反力</text><text x=\"280\" y=\"150\">重力・床反力</text></g></svg><figcaption>図8　支持ブロックの自由物体図。水平の糸と接触反力、重力・床反力を示す（角度0の例）。</figcaption></figure><p>左支持にAから働く水平力は左向きに \\(N_L\\sin\\alpha=G\\cos^2\\beta\\)、右支持には右向きに \\(N_R\\sin\\beta=G\\sin^2\\beta\\)。おもりは静止しているので左端の糸は \\(Mg\\)。水平方向のつり合いから</p>\\[\\boxed{T=Mg+G\\cos^2\\beta},\\quad\\boxed{S=Mg-G\\sin2\\theta}.\\]<p>中央糸は常に正、壁の糸は \\(S\\geq0\\) が必要。負側の角では自動的に満たす。\\(c=\\cos2\\theta_0\\)、\\(u=\\cos2\\theta\\) と置くと正側では</p>\\[Mg-S=mg(3u-2c)\\sqrt{1-u^2},\\qquad c\\leq u\\leq1.\\]<p>従って必要な最小質量は \\(m\\max_{c\\leq u\\leq1}(3u-2c)\\sqrt{1-u^2}\\)。曲線は \\(u=c\\) で \\(mgc\\sqrt{1-c^2}\\)、\\(u=1\\) で0。導関数の符号は \\(3-6u^2+2cu\\) の符号に等しく、\\(u=c\\) では \\(3-4c^2\\)、\\(u=1\\) で負。つまり \\(c&lt;\\sqrt3/2\\) なら途中で極大、\\(c\\geq\\sqrt3/2\\) なら左端が最大で単調減少する。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>問5の \\(c=21/40\\) を代入すると、極値条件は</p>\\[6u^2-\\frac{21}{20}u-3=0.\\]<p>正根は \\(u=4/5\\)（負根は範囲外）。よって \\(\\sin2\\theta=3/5\\)、\\(G/(mg)=12/5-21/20=27/20\\)。壁の糸の張力が最小となる位置で</p>\\[M_{\\min}=m\\frac{27}{20}\\frac35=\\frac{81}{100}m.\\]<p>数値を代入すると</p>\\[\\boxed{M_{\\min}=0.324\\,\\mathrm{kg}\\simeq0.32\\,\\mathrm{kg}},\\qquad M_{\\min}g\\simeq\\boxed{3.2\\,\\mathrm N}.\\]<p>\\(0.30\\,\\mathrm{kg}&lt;0.324\\,\\mathrm{kg}\\) だから支持ブロックが静止したままという仮定は途中で成立しなくなる。なおこれは固定されたままの運動が可能な限界であり、糸が緩んだ後の運動を予言する式ではない。</p>"
+    }
+  ],
+  "numericalResult": "cos 2θ=4/5、必要なおもりの質量 0.324 kg（2桁0.32 kg）、重さ3.2 N。0.30 kgでは支持の静止を維持できない。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      6
+    ],
+    "graph": [
+      5
+    ],
+    "qualitative": [
+      3,
+      4,
+      6
+    ]
+  },
+  "animation": {
+    "kind": "cube-pendulum",
+    "afterQuestion": 6,
+    "params": {
+      "c": 0.525,
+      "m": 0.4,
+      "g": 9.8
+    },
+    "caption": "振幅を固定したときの角度走査。糸が緩む条件を示す。緩んだ後の運動は描かない。",
+    "learningGoal": "立方体の幾何拘束による円軌道と、壁側の糸の張力が最小になる角度を比較する。"
+  },
+  "lecture": {
+    "title": "幾何拘束がつくる振り子と片側拘束",
+    "html": "<p>この装置は質点の座標を \\(x=r\\sin\\phi,y=-r\\cos\\phi\\)（\\(r=d/2,\\phi=2\\theta\\)）と一つの座標で表すことができる。一般化座標を \\(\\phi\\) とすると、運動エネルギーは \\(K=mr^2\\dot\\phi^2/2\\)、位置エネルギーは \\(U=-mgr\\cos\\phi\\) である。</p>\\[L=K-U=\\frac12mr^2\\dot\\phi^2+mgr\\cos\\phi.\\]<p>ラグランジュの運動方程式 \\(d(\\partial L/\\partial\\dot\\phi)/dt=\\partial L/\\partial\\phi\\) より \\(mr^2\\ddot\\phi=-mgr\\sin\\phi\\)。微小角では \\(\\sin\\phi\\simeq\\phi\\) だから単振動になり、周期は \\(2\\pi\\sqrt{d/(2g)}\\) となる。質量のない剛体部分は運動エネルギーを持たないので、この単振り子と同じ式になる。</p><p>一般に接触や糸は片側だけの力を伝える。距離の拘束を式で表しても、求めた反力が負なら拘束そのものが失われる。通常解答の \\(S\\geq0\\) はまさにこの条件である。実際の立方体に質量があれば回転の運動エネルギーが加わり、同じ等価振り子の式はそのまま使えない。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>機械工学では接触で部品の運動を拘束することがある。拘束が保たれる範囲を反力や張力から評価することは、機構の設計や接触解析に不可欠である。おじさんは立方体を四つ用意し、糸を切り、粗い面を試し、滑車を追加した。最後に下の立方体が動かない重さのおもりを見つけた。普通の振り子を使わなかった理由は明らかにされなかった。</p>"
+  },
+  "origin": "inspired",
+  "sources": [
+    {
+      "title": "東京工業大学 2024年度 物理 第1問（ユーザー提示画像1–4頁）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31 提示画像の装置構成を確認。大学公式過去問案内と二次利用申請案内を確認。一般機構・力学法則のみ着想。本文・図・設問列を転載しない。"
+    }
+  ],
+  "rightsReview": "大学公式サイトの二次利用申請制度を確認。転載・翻案の許諾未取得。軽い立方体の辺に集中質量、二支持、粗面、滑車の物理機構のみを参照し、間隔を一般化（d<ℓ）、加速度逆算、固定振幅の最適化、独自数値、独自の座標生成SVGと説明を新規作成。原図・原文・原設問配列不使用。第三者素材なし。",
+  "verification": "全6問を高校範囲で試解。接触幾何、エネルギーと運動方程式の一致、摩擦の符号・ゼロ角、反力正値、中央・壁糸の力方向、極値の端点・内点、数値と単位を検算。独立した人間試解と手元の目視は未実施。"
+}
