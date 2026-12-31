@@ -17,5 +17,5 @@ AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、pro
 
 ## 実施記録
 
-PR: #692（claim、実装PR番号は作成後追記）
+PR: #697（実装）、#692（claim）
 成果物: THM-020問題・解説・図・固有操作図・単体/E2E、[制作監査](../docs/audits/Q-THM-020.md)。CI成功と表示証拠を実装PRで確認する。
