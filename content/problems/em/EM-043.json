@@ -1,0 +1,137 @@
+{
+  "id": "EM-043",
+  "title": "分極した板を裏返して抵抗を温めるおばさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "電場",
+    "電位",
+    "コンデンサー",
+    "直流回路",
+    "保存則",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-UNIFORM-01",
+    "EM-CAPACITANCE-01",
+    "EM-CAP-ENERGY-01",
+    "EM-CURRENT-01",
+    "EM-OHM-01",
+    "EM-POWER-01"
+  ],
+  "prerequisites": [
+    "一様な電場と電位差",
+    "コンデンサーの容量とエネルギー",
+    "電荷保存、オームの法則、ジュール熱"
+  ],
+  "assumptions": [
+    "極板間を満たす絶縁板の両面には一定の面電荷が固定される。端効果、漏れ電流、材料の履歴を無視し、反転前後の容量は同一とする。",
+    "反転は開路で行い、極板間の自由電荷は変化しない。反転操作の始終状態以外の形状は問わず、余分な散逸やエネルギー貯蔵はない。",
+    "抵抗接続後は十分に時間をおいて平衡に達したとみなす。"
+  ],
+  "problem": "<p>あるおばさんは、電気的に絶縁された一対の水平な平行極板の間に、両面に同じ大きさの正負の電荷が固定された絶縁板を入れた。図1のように、上極板と下極板を抵抗 \\(R\\) とスイッチでつなぐ。極板間隔と面積は一定で、電池はない。</p><p>分極板の片面に固定された電荷の絶対値を \\(P\\) とする。板の向きを、上面が負のとき \\(s=+1\\)、上面が正のとき \\(s=-1\\) と定める。上極板の自由電荷を \\(q\\)、下極板の自由電荷を \\(-q\\) とする。上極板の電位から下極板の電位を引いた値を \\(V\\) とする。</p><p>この装置では、固定電荷と自由電荷の重ね合わせにより、極板間の一様な電場は分極のない容量 \\(C\\) のコンデンサーに電荷 \\(q-sP\\) を蓄えた場合と同じになる。電気エネルギーも、そのコンデンサーの静電エネルギーと等しいものとする（向きによらない定数を除く）。端効果や漏れは無視する。</p><p>最初は \\(s=+1\\) とし、スイッチを閉じて十分に待つ。次にスイッチを開き、板を裏返して同じ位置に戻す（操作A）。このとき極板の自由電荷は変化しない。その後スイッチを閉じて十分に待つ（操作B）。さらに同様に開路で板を元の向きに戻し（操作C）、閉じて十分に待つ（操作D）。板を反転する間は、外部からする仕事以外にエネルギーの出入りはないとする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 225\" role=\"img\" aria-label=\"平行電極、分極板、抵抗、開閉スイッチの接続\"><g fill=\"none\" stroke=\"#526575\" stroke-width=\"2\"><path d=\"M80 48H240M80 152H240M160 48V20H330V50M330 68V91M330 127V152H240\"/><path d=\"M330 50L349 65\"/><rect x=\"319\" y=\"91\" width=\"22\" height=\"36\"/></g><rect x=\"86\" y=\"48\" width=\"148\" height=\"104\" fill=\"#e3edf5\" stroke=\"#195f99\"/><g fill=\"#526575\"><rect x=\"80\" y=\"44\" width=\"160\" height=\"8\"/><rect x=\"80\" y=\"148\" width=\"160\" height=\"8\"/><circle cx=\"330\" cy=\"50\" r=\"3\"/><circle cx=\"330\" cy=\"68\" r=\"3\"/></g><g fill=\"#263746\" font-size=\"13\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"160\" y=\"106\" text-anchor=\"middle\" style=\"font-size:13px;stroke-width:1.5px\">永久分極板</text><text x=\"80\" y=\"35\" style=\"font-size:13px;stroke-width:1.5px\">上極板</text><text x=\"80\" y=\"175\" style=\"font-size:13px;stroke-width:1.5px\">下極板</text><text x=\"260\" y=\"54\" style=\"font-size:13px;stroke-width:1.5px\">スイッチ</text><text x=\"350\" y=\"113\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:13px;stroke-width:1.5px\">R</text><text x=\"14\" y=\"55\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:13px;stroke-width:1.5px\">q</text><text x=\"14\" y=\"152\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-size:13px;stroke-width:1.5px\">−<tspan font-style=\"italic\">q</tspan></text><text x=\"97\" y=\"72\" fill=\"#195f99\" style=\"font-size:13px;stroke-width:1.5px\">− − − − − − −</text><text x=\"97\" y=\"139\" fill=\"#a4521c\" style=\"font-size:13px;stroke-width:1.5px\">＋ ＋ ＋ ＋ ＋</text><text x=\"80\" y=\"200\" style=\"font-size:13px;stroke-width:1.5px\">向きの符号：</text><text x=\"168\" y=\"200\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-size:13px;stroke-width:1.5px\"><tspan font-style=\"italic\">s</tspan> = +1</text><text x=\"224\" y=\"200\" style=\"font-size:13px;stroke-width:1.5px\">の配置</text></g></svg>",
+    "caption": "図1　開路の装置と板の向き。固定電荷は絶縁板とともに反転する。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>電圧 \\(V\\) と電気エネルギー \\(U\\) を \\(q,s,P,C\\) で表せ。初めにスイッチを閉じて十分に待った後の \\(q\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>操作A直後の \\(q,V,U\\) と、操作Aでおばさんが装置にした仕事 \\(W_A\\) を求めよ。続いて操作Bの開始直後に上極板から下極板へ流れる向きを正とした電流 \\(I_B\\)、操作Bで移動する正電荷の量、抵抗から発生する熱量 \\(H_B\\) を求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>操作B、Dの各接続中について、横軸を \\(q\\)、縦軸を \\(V\\) とするグラフを同じ座標上に描け。各直線の端点と電荷が変化する向きを示し、操作B、Dの発熱量をグラフの面積から求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>一往復（操作A〜D）でおばさんがした仕事の合計と抵抗の発熱量の合計を求めよ。電池がないにもかかわらず、何度でも発熱させられる理由をエネルギーの観点から述べよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(C=2.0\\,\\mathrm{\\mu F}\\)、\\(P=6.0\\,\\mathrm{\\mu C}\\)、\\(R=3.0\\,\\mathrm{k\\Omega}\\) とする。操作Bの開始直後の電圧と電流、操作Bで移動する正電荷の量、片道の発熱量および一往復の発熱量を有効数字2桁で求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>問題で与えられた等価なコンデンサーの電荷は \\(q-sP\\) です。通常のコンデンサーの関係 \\(Q=CV\\) と静電エネルギー \\(Q^2/(2C)\\) の電荷 \\(Q\\) をこれで置き換えると、</p>\\[\\boxed{V=\\frac{q-sP}{C}},\\qquad \\boxed{U=\\frac{(q-sP)^2}{2C}}.\\]<p>スイッチを閉じて十分に待てば、抵抗を通る電流はゼロになります。オームの法則から \\(V=0\\) なので、最初の向き \\(s=+1\\) では</p>\\[\\frac{q-P}{C}=0\\quad\\Rightarrow\\quad \\boxed{q=P}.\\]<p>この状態の電気エネルギーは、問題の基準で \\(U=0\\) です。固定電荷そのものが消失したわけではありません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>操作Aは開路なので \\(q=P\\) が保存されます。一方、板だけが反転して \\(s=-1\\) となります。問1の式に代入して</p>\\[V=\\frac{P-(-1)P}{C}=\\boxed{\\frac{2P}{C}},\\qquad U=\\boxed{\\frac{2P^2}{C}}.\\]<p>操作Aでは熱やほかのエネルギーの出入りがないので、外部の仕事は電気エネルギーの増加分です。</p>\\[\\boxed{W_A=\\frac{2P^2}{C}}.\\]<p>操作Bで抵抗につなぐと、上極板の電位が高いので正電流は上極板から下極板へ流れます。開始直後には電荷はまだ変化していないため</p>\\[\\boxed{I_B=\\frac{2P}{RC}}.\\]<p>十分後には \\(V=0\\) であり、\\(s=-1\\) を代入すると \\(q=-P\\) です。上極板から減った正電荷は</p>\\[\\boxed{P-(-P)=2P}.\\]<p>操作Bの間は板を動かさず、外部の仕事はありません。最終状態の電気エネルギーはゼロなので、減少分がすべて抵抗の熱になります。</p>\\[\\boxed{H_B=\\frac{2P^2}{C}}.\\]"
+    },
+    {
+      "id": 3,
+      "html": "<p>操作Bでは \\(s=-1\\) が一定なので、\\(V=(q+P)/C\\) です。電荷は \\(P\\) から \\(-P\\) へ減り、端点は \\((P,2P/C)\\) と \\((-P,0)\\) です。操作Cでは電荷 \\(-P\\) のまま向きが \\(s=+1\\) に戻ります。操作Dでは \\(V=(q-P)/C\\) となり、電荷は \\(-P\\) から \\(P\\) へ増えます。端点は \\((-P,-2P/C)\\) と \\((P,0)\\) です。いずれも傾きは \\(1/C\\) です。</p><figure><svg viewBox=\"0 0 420 242\" role=\"img\" aria-label=\"横軸は自由電荷q、縦軸は電圧V。二つの向きの直線と三角形の面積を示す。\"><g fill=\"none\" stroke=\"#526575\" stroke-width=\"1.5\"><path d=\"M210 20V220M48 120H376l-7 -4m7 4 -7 4M210 20l-4 7m4 -7 4 7\"/><path d=\"M90 40V200M330 40V200M90 40H330M90 200H330\" stroke-dasharray=\"4 4\" opacity=\".45\"/></g><path d=\"M90 120L330 40V120Z\" fill=\"#b9d8eb\" opacity=\".75\"/><path d=\"M90 120V200L330 120Z\" fill=\"#edc9ac\" opacity=\".75\"/><path d=\"M90 120L330 40\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M90 200L330 120\" stroke=\"#a4521c\" stroke-width=\"3\"/><g fill=\"none\" stroke-width=\"2.5\"><path d=\"M243 69L207 81l7 -7m-7 7 10 1\" stroke=\"#195f99\"/><path d=\"M178 171L214 159l-10 -1m10 1 -7 7\" stroke=\"#a4521c\"/></g><g fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"219\" y=\"23\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:13px;stroke-width:1.5px\">V</text><text x=\"384\" y=\"125\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:13px;stroke-width:1.5px\">q</text><text x=\"80\" y=\"139\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-size:13px;stroke-width:1.5px\">−<tspan font-style=\"italic\">P</tspan></text><text x=\"328\" y=\"139\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:13px;stroke-width:1.5px\">P</text><text x=\"216\" y=\"137\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-size:13px;stroke-width:1.5px\">0</text><text x=\"213\" y=\"36\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-size:13px;stroke-width:1.5px\">2<tspan font-style=\"italic\">P/C</tspan></text><text x=\"215\" y=\"215\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-size:13px;stroke-width:1.5px\">−2<tspan font-style=\"italic\">P/C</tspan></text><text x=\"310\" y=\"72\" fill=\"#195f99\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-size:13px;stroke-width:1.5px\"><tspan font-style=\"italic\">s</tspan> = −1</text><text x=\"90\" y=\"185\" fill=\"#a4521c\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-size:13px;stroke-width:1.5px\"><tspan font-style=\"italic\">s</tspan> = +1</text></g><g fill=\"#263746\" font-size=\"12\"><text x=\"259\" y=\"105\" style=\"font-size:13px;stroke-width:1.5px\">片道の熱</text><text x=\"105\" y=\"155\" style=\"font-size:13px;stroke-width:1.5px\">復路の熱</text></g></svg><figcaption>図2　抵抗接続中の電圧と自由電荷の関係。符号付きの電圧と、発熱量に対応する面積の大きさを区別する。</figcaption></figure><p>電位差 \\(V\\) のとき、上極板から下極板へ微小な正電荷 \\(\\delta Q\\) が移ると、電気エネルギーは \\(V\\delta Q\\) だけ減ります。上極板の自由電荷の変化は \\(\\delta q=-\\delta Q\\) です。各小区間のエネルギー減少を加えると、グラフと横軸の間の面積の大きさになります。操作Bでは電圧が正で電荷は減り、操作Dでは電圧が負で電荷は増えるため、いずれも発熱量は正です。</p>\\[H_B=H_D=\\frac12\\,(2P)\\frac{2P}{C}=\\boxed{\\frac{2P^2}{C}}.\\]"
+    },
+    {
+      "id": 4,
+      "html": "<p>操作Cも開路であり、反転前は \\(q=-P,s=-1\\) なので \\(U=0\\)、反転後は \\(q=-P,s=+1\\) なので \\(U=2P^2/C\\) です。したがって仕事は \\(W_C=2P^2/C\\) になります。</p>\\[\\boxed{W_A+W_C=\\frac{4P^2}{C}},\\qquad\\boxed{H_B+H_D=\\frac{4P^2}{C}}.\\]<p>装置は一往復の後に最初と同じ向き・自由電荷・電気エネルギーに戻ります。電気エネルギーの正味の増加はないので、発熱の供給源は反転のたびにおばさんがする機械的な仕事です。電池は不要ですが、外部の仕事なしで発熱を続けることはできません。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問2〜4の一般式に、\\(C=2.0\\times10^{-6}\\,\\mathrm F\\)、\\(P=6.0\\times10^{-6}\\,\\mathrm C\\)、\\(R=3.0\\times10^3\\,\\Omega\\) を代入します。</p>\\[\\begin{aligned}V&=\\frac{2(6.0\\times10^{-6})}{2.0\\times10^{-6}}=6.0\\,\\mathrm V,\\\\I_B&=\\frac{6.0}{3.0\\times10^3}=2.0\\times10^{-3}\\,\\mathrm A,\\\\2P&=1.2\\times10^{-5}\\,\\mathrm C.\\end{aligned}\\]\\[H_B=\\frac{2(6.0\\times10^{-6})^2}{2.0\\times10^{-6}}=3.6\\times10^{-5}\\,\\mathrm J.\\]\\[H_B+H_D=7.2\\times10^{-5}\\,\\mathrm J.\\]<p>したがって電圧 \\(6.0\\,\\mathrm V\\)、電流 \\(2.0\\,\\mathrm{mA}\\)、移動電荷 \\(12\\,\\mathrm{\\mu C}\\)、片道の発熱 \\(36\\,\\mathrm{\\mu J}\\)、一往復の発熱 \\(72\\,\\mathrm{\\mu J}\\) です。抵抗の値を変えると電流の大きさは変わりますが、十分に待った後の発熱量は変わりません。</p>"
+    }
+  ],
+  "numericalResult": "6.0 V、2.0 mA、12 μC、片道36 μJ、一往復72 μJ。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "em-043",
+    "afterQuestion": 5,
+    "params": {
+      "C": 0.000002,
+      "P": 0.000006,
+      "R": 3000,
+      "duration": 8
+    },
+    "caption": "図3　操作段階を順に切り替える。反転中の形状と放電途中の時刻は表示せず、各操作の始終状態を比較する。",
+    "learningGoal": "開路で自由電荷が保存され、再接続すると電流が流れて電気エネルギーが熱に変わることを確認する。"
+  },
+  "lecture": {
+    "title": "固定分極をもつコンデンサーの緩和",
+    "html": "<p>通常解答では始終状態だけで熱を求めました。電荷の時間変化を知るには、上極板から下極板へ向かう電流を \\(I\\) として、電荷の時間変化率を使います。閉回路では</p>\\[I=\\frac{V}{R}=\\frac{q-sP}{RC},\\qquad \\frac{dq}{dt}=-I.\\]<p>板の向きが一定なら、平衡値からの差 \\(u=q-sP\\) を導入できます。この差は電荷の過不足であり、単位はクーロンです。</p>\\[\\frac{du}{dt}=-\\frac{u}{RC}.\\]<p>右辺は現在の差に比例し符号が逆です。時刻 \\(t=0\\) の差を \\(u_0\\) とすると、関数 \\(u=u_0e^{-t/(RC)}\\) は微分によってこの式と初期条件を満たすことが確かめられます。</p>\\[q(t)=sP+(q(0)-sP)e^{-t/(RC)}.\\]<p>操作Bでは \\(q(0)=P,s=-1\\) なので、\\(q(t)=-P+2Pe^{-t/(RC)}\\) です。時定数 \\(\\tau=RC\\) は電荷差が初めの \\(1/e\\) になる時間で、数値例では \\(6.0\\,\\mathrm{ms}\\) です。</p><p>電気エネルギーの変化率は</p>\\[\\frac{dU}{dt}=\\frac{u}{C}\\frac{du}{dt}=-\\frac{u^2}{RC^2}=-RI^2.\\]<p>エネルギー減少率とジュール発熱率が一致し、長時間後の電気エネルギーはゼロに近づきます。実際の材料で固定電荷が漏れたり、反転中に別のエネルギー損失が起きたりする場合は、この一定の分極・容量のモデルだけでは説明できません。</p>"
+  },
+  "column": {
+    "person": "おばさん",
+    "html": "<p>長期間電荷や分極を保つ材料はエレクトレットと呼ばれます。エレクトレットマイクではこの性質を電気的なバイアスに利用し、音圧による容量変化を電気信号に変えます。一方、このおばさんは板を反転するために仕事をし、その仕事を抵抗の熱に変えました。板を元の向きに戻すと、装置も最初の状態に戻ります。おばさんは、もう一往復することにしました。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学 2014年度一般入試 理工系物理（松濤舎掲載）",
+      "url": "https://shotosha.com/waseda/wp-content/uploads/sites/12/2020/10/pbw143001m0.pdf",
+      "scope": "第I問の固定分極と平行極板の一般機構を参照した一次調査（REF-WASEDA-2010-2014）。原図未確認。反転・抵抗発熱・往復の問いは独立設計。"
+    },
+    {
+      "title": "Analog Devices: Activity S1: Electret microphone preamplifier",
+      "url": "https://wiki.analog.com/university/courses/alm1k/alm-lab-s1",
+      "scope": "エレクトレットマイクのバイアスの一般原理。2026-12-31確認。"
+    }
+  ],
+  "rightsReview": "origin: inspired（一般機構のみ参考にした独立作問）。大学の二次利用条件を2026-12-31再確認。原典の創作的表現・図・数値・誘導を使用せず、原図未確認のため原典の完全再現は主張しない。問題・解答・図は自作。",
+  "verification": "高校範囲自己試解、符号、電荷・エネルギー保存、グラフ面積、P→0、数値単位を検算。操作段階モデルの固有単体・ブラウザ検査を追加。独立した人間の試解・目視は未実施。"
+}
