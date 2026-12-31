@@ -4,8 +4,8 @@ export default async function check({page,info,ready}){
   for(const width of [390,768,1280]){
     await page.setViewportSize({width,height:844});await player.scrollIntoViewIfNeeded();await ready(page);
     await player.locator('[data-reset]').click();await expect(out).toContainText('3 方向');
-    const x=await player.locator('[data-order="0"]').getAttribute('d');
-    await slider.fill('400');await expect(out).toContainText('5 方向');await expect(player.locator('[data-order="0"]')).toHaveAttribute('d',x);
+    const x=await player.locator('[data-order="0"]').getAttribute('x');
+    await slider.fill('400');await expect(out).toContainText('5 方向');await expect(player.locator('[data-order="0"]')).toHaveAttribute('x',x);
     await expect(player.locator('[data-order="2"]')).toBeVisible();
     await player.screenshot({path:info.outputPath('immersed-'+width+'.png')});
     await player.locator('[data-reset]').click();await player.locator('[data-play]').click();
