@@ -1,0 +1,147 @@
+{
+  "id": "EM-158",
+  "title": "円形導線に磁石を通してから浮かせるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "磁場",
+    "電磁誘導",
+    "直流回路",
+    "近似",
+    "力のつり合い",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-FLUX-01",
+    "EM-FARADAY-01",
+    "EM-MAG-FORCE-01",
+    "EM-OHM-01",
+    "EM-POWER-01",
+    "EM-MAG-FIELD-01"
+  ],
+  "prerequisites": [
+    "磁束と電磁誘導",
+    "電流が磁場から受ける力",
+    "作用・反作用と力のつり合い",
+    "オームの法則と電力"
+  ],
+  "assumptions": [
+    "棒磁石は細く、磁極は両端の点に集中していると近似する。N極とS極の磁気量はそれぞれ +m、−m（m>0、単位 Wb）である。",
+    "導線は水平に固定し、棒磁石は中心軸上でN極を下に向ける。導線の太さ、抵抗器以外の抵抗、接続線が磁場から受ける力を無視する。",
+    "通過時は電圧計に接続し、電流は無視できる。静止時は電圧計を外し、抵抗と電池を直列につなぐ。"
+  ],
+  "problem": "<p>あるおじさんは、円形導線を水平に置き、その中央を細長い棒磁石が通過するときの電圧を記録した。その後、導線を電池につなぎ、棒磁石の位置を調べた。</p><p>導線は半径 \\(r\\) の一巻きで、中心を O とする。O を原点として鉛直下向きに \\(z\\) 軸をとり、N極の座標を \\(z\\)、磁石の長さを \\(L\\) とする。通過時の磁石の下降速度は一定で、その大きさを \\(v\\) とする。磁束 \\(\\Phi\\) は鉛直下向きの成分を正とし、誘導起電力 \\(\\mathcal E\\) は上から見て時計回りを正とする。</p><p>磁極から距離 \\(d\\) の点における磁束密度の大きさを \\(m/(4\\pi d^2)\\) と近似する。方向はN極から遠ざかる向き、S極に向かう向きとする。この式は磁石の外側で用いる。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 402\" role=\"img\" aria-label=\"水平円形導線の中心軸上をN極が下の棒磁石が下降する。上段は端子を電圧計に接続、下段は同じ導線を抵抗と電池に接続し磁石を静止させる。\"><g fill=\"none\" stroke=\"#344454\" stroke-width=\"2\"><path d=\"M143.17 135A90 19 0 1 1 143.17 145M143.17 135H92V120H54M143.17 145H92V160H54\"/><circle cx=\"54\" cy=\"140\" r=\"20\" fill=\"white\"/><path d=\"M143.17 337A90 19 0 1 1 143.17 347M143.17 337H96V310H77M51 310H36V366H75M83 366H96V347H143.17\"/><rect x=\"51\" y=\"303\" width=\"26\" height=\"14\" fill=\"white\"/><path d=\"M75 358V374M83 352V380\"/><path d=\"M230 24V180M230 221V387\" stroke=\"#8495a4\" stroke-dasharray=\"5 4\"/><path d=\"M230 140H320M230 135V145M320 135V145\" stroke=\"#64748b\"/><path d=\"M230 342H320M230 337V347M320 337V347\" stroke=\"#64748b\"/><path d=\"M339 298V342M334 298H344M334 342H344\" stroke=\"#64748b\"/><path d=\"M273 79V113l-5-8m5 8l5-8\" stroke=\"#486b86\"/></g><g stroke=\"#344454\" stroke-width=\"1.5\"><rect x=\"216\" y=\"35\" width=\"28\" height=\"45\" fill=\"#dce9f4\"/><rect x=\"216\" y=\"80\" width=\"28\" height=\"45\" fill=\"#f3d9d6\"/><rect x=\"216\" y=\"208\" width=\"28\" height=\"45\" fill=\"#dce9f4\"/><rect x=\"216\" y=\"253\" width=\"28\" height=\"45\" fill=\"#f3d9d6\"/></g><g font-size=\"14\" fill=\"#273747\" text-anchor=\"middle\"><text x=\"230\" y=\"63\">S</text><text x=\"230\" y=\"108\">N</text><text x=\"230\" y=\"236\">S</text><text x=\"230\" y=\"281\">N</text><text x=\"54\" y=\"145\">V</text><text x=\"64\" y=\"295\" class=\"svg-math-label\">R</text><text x=\"79\" y=\"396\">電池</text><text x=\"275\" y=\"130\" class=\"svg-math-label\">r</text><text x=\"275\" y=\"332\" class=\"svg-math-label\">r</text><text x=\"354\" y=\"324\" class=\"svg-math-label\">h</text><text x=\"289\" y=\"96\" class=\"svg-math-label\">v</text><text x=\"230\" y=\"165\">O</text><text x=\"230\" y=\"368\">O</text><text x=\"252\" y=\"187\">+z</text><text x=\"252\" y=\"389\">+z</text><text x=\"90\" y=\"25\">通過時</text><text x=\"90\" y=\"225\">静止時</text></g><g stroke=\"#64748b\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M230 166V183l-4-6m4 6l4-6M230 368V385l-4-6m4 6l4-6\"/></g></svg>",
+    "caption": "図1　同じ円形導線を用いる二つの実験。磁石の長さや距離は模式的に描いている。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>N極が導線の上方 \\(d\\) の位置にある。\\(d\\gg r\\) かつ \\(d/2\\gg r\\) とし、導線面内の磁場を一様とみなす。両磁極による磁束を求めよ。続いてN極が高さ \\(d\\) から \\(d/2\\) まで下降する区間の平均誘導起電力を、符号も含めて求めよ。S極の寄与は無視しない。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>磁石が導線に近づくと一様磁場近似が使えないため、別に校正した磁束を用いる。正の長さ \\(a\\) と正の磁束差 \\(A,B\\) に対して、次の値が得られた。磁束は磁石の中央が導線面にある位置 \\(z=L/2\\) に関して対称で、滑らかに変化する。</p><table><thead><tr><th>N極の座標</th><th>磁束</th></tr></thead><tbody><tr><td>\\(-a\\)</td><td>\\(\\Phi_0\\)</td></tr><tr><td>\\(0\\)</td><td>\\(\\Phi_0+A\\)</td></tr><tr><td>\\(L/2\\)</td><td>\\(\\Phi_0+A+B\\)</td></tr><tr><td>\\(L\\)</td><td>\\(\\Phi_0+A\\)</td></tr><tr><td>\\(L+a\\)</td><td>\\(\\Phi_0\\)</td></tr></tbody></table><p>各区間の平均起電力を計算し、横軸を時刻とする棒グラフで表せ。全区間の起電力の時間積分（符号つき面積）と、磁石の中央が導線面を通る瞬間の起電力を求めよ。瞬時値と区間平均値を区別すること。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>電池の起電力を \\(V\\)、抵抗を \\(R\\) とする。磁石のN極が O の上方 \\(h\\) に静止しているとき、\\(h\\lt r\\)、\\(L\\gg r\\) とし、S極の磁場を無視する。導線を流れる電流の大きさを \\(I\\) とする。</p><p>導線上の長さ \\(\\Delta s\\) の微小部分が受ける磁気力について、鉛直成分の大きさを求めよ。さらに磁石が上向きの磁気力を受けるための電流の向きと、その磁気力の大きさを求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>磁石の質量を \\(M\\)、重力加速度の大きさを \\(g\\) とする。磁石の横移動・傾きは拘束され、鉛直方向には拘束力が働かない。静止を保つための電池の起電力 \\(V(h)\\) と抵抗の消費電力 \\(P(h)\\) を求めよ。</p><p>電流をこの値に固定し、磁石をわずかに上方または下方へずらすと、磁気力と重力の合力はどちらを向くか。理由を述べよ。また、別の高さ \\(h/2\\) で静止させるよう起電力を変更した場合の消費電力の比 \\(P(h/2)/P(h)\\) を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(r=4.0\\times10^{-2}\\,\\mathrm m\\)、\\(h=3.0\\times10^{-2}\\,\\mathrm m\\)、\\(m=5.0\\times10^{-3}\\,\\mathrm{Wb}\\)、\\(M=1.6\\times10^{-2}\\,\\mathrm{kg}\\)、\\(R=0.40\\,\\Omega\\)、\\(g=10\\,\\mathrm{m/s^2}\\) とする。磁石をその位置に \\(60\\,\\mathrm s\\) 静止させるときの電流、起電力、消費電力、抵抗に発生する熱量を有効数字2桁で求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>N極は導線の上方 \\(d\\)、S極は上方 \\(d+L\\) にあります。導線を通る磁場はN極による下向きとS極による上向きの差です。両磁極が導線から十分遠いので、磁束密度を中心での値で代表させます。</p>\\[\\Phi(d)\\simeq\\frac{mr^2}{4}\\left(\\frac1{d^2}-\\frac1{(d+L)^2}\\right).\\]<p>下降距離は \\(d/2\\)、経過時間は \\(d/(2v)\\) です。ファラデーの法則より、区間平均は</p>\\[\\overline{\\mathcal E}=-\\frac{2v}{d}[\\Phi(d/2)-\\Phi(d)].\\]\\[\\overline{\\mathcal E}\\simeq-\\frac{mr^2v}{2d}\\left(\\frac{3}{d^2}-\\frac1{(d/2+L)^2}+\\frac1{(d+L)^2}\\right).\\]<p>近づくと下向き磁束が増すので負、すなわち上から見て反時計回りの起電力が生じます。ここでの負は、問題で時計回りを正と定めたことによります。この近似は磁極が導線面付近に来たときには使えません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>各区間で \\(\\overline{\\mathcal E}=-\\Delta\\Phi/\\Delta t\\) を使います。時間幅は順に \\(a/v,L/(2v),L/(2v),a/v\\) です。</p>\\[\\begin{aligned}\\overline{\\mathcal E}_1&=-vA/a,\\\\\\overline{\\mathcal E}_2&=-2vB/L,\\\\\\overline{\\mathcal E}_3&=2vB/L,\\\\\\overline{\\mathcal E}_4&=vA/a.\\end{aligned}\\]<figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 235\" role=\"img\" aria-label=\"4区間の平均起電力。最初の二つは負、後の二つは正、対称な区間の絶対値は等しい。\"><g stroke=\"#344454\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M35 32V202M35 118H378l-7-4m7 4l-7 4\"/><path d=\"M88 112V124M200 112V124M312 112V124M365 112V124\"/></g><g stroke=\"#527c99\" fill=\"#dce9f4\"><rect x=\"35\" y=\"118\" width=\"53\" height=\"65\"/><rect x=\"88\" y=\"118\" width=\"112\" height=\"35\"/><rect x=\"200\" y=\"83\" width=\"112\" height=\"35\"/><rect x=\"312\" y=\"53\" width=\"53\" height=\"65\"/></g><g fill=\"#273747\" font-size=\"14\" text-anchor=\"middle\"><text x=\"61\" y=\"200\">−vA/a</text><text x=\"144\" y=\"169\">−2vB/L</text><text x=\"256\" y=\"74\">2vB/L</text><text x=\"338\" y=\"45\">vA/a</text><text x=\"18\" y=\"111\">0</text><text x=\"35\" y=\"221\">t₀</text><text x=\"88\" y=\"221\">t₁</text><text x=\"200\" y=\"221\">t₂</text><text x=\"312\" y=\"221\">t₃</text><text x=\"365\" y=\"221\">t₄</text><text x=\"388\" y=\"119\" class=\"svg-math-label\">t</text><text x=\"34\" y=\"20\" class=\"svg-math-label\">ℰ</text></g></svg><figcaption>区間平均値の棒グラフ。区間の幅・高さの比は模式的であり、瞬時値が階段状になるという意味ではない。</figcaption></figure><p>棒グラフの面積は各区間の瞬時起電力の時間積分と一致します。時刻は \\(t_0=0,\\ t_1=a/v,\\ t_2=(a+L/2)/v,\\ t_3=(a+L)/v,\\ t_4=(2a+L)/v\\) とします。負側は \\(-A-B\\)、正側は \\(A+B\\) です。合計は 0 Wb であり、最初と最後で磁束が等しいこととも一致します。</p><p>中央の前後で磁束が対称で滑らかなので、中央における磁束の時間変化率は0です。したがって、その瞬間の起電力も 0 V です。前後の区間平均が0である必要はありません。起電力の時間積分が0でも、発生した起電力が常に0だったわけではありません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>磁極から導線上の各点までの距離を \\(D\\) とおきます。</p>\\[D=\\sqrt{r^2+h^2},\\qquad B_{\\rm mag}=\\frac{m}{4\\pi D^2}.\\]<p>磁場は半径方向成分と鉛直成分を持ち、電流は円の接線方向に流れるため、両者は直交します。微小部分に働く力の大きさは \\(I B_{\\rm mag}\\Delta s\\) です。鉛直方向の力を生むのは磁場の水平な半径方向成分 \\(B_{\\rm mag}r/D\\) なので、</p>\\[|\\Delta F_z|=I\\Delta s\\,\\frac{mr}{4\\pi D^3}.\\]<p>上から見て反時計回りに電流を流すと、導線には鉛直下向きの力が働きます。対称な点の水平力は逆向きで打ち消し合い、鉛直力はすべて同じ向きです。円周 \\(2\\pi r\\) について合計すると、作用・反作用により磁石が上向きに受ける力は</p>\\[F_{\\rm up}=\\frac{mIr^2}{2(r^2+h^2)^{3/2}}.\\]<figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 210\" role=\"img\" aria-label=\"円形導線の断面の左右の点で、N極から外向き下向きの磁場。電流は右点で紙面奥、左点で手前。導線の力は内向き下向きで水平成分が打ち消し合う。棒磁石の自由物体図は上向き磁気力と下向き重力。\"><g stroke=\"#344454\" fill=\"none\" stroke-width=\"2\"><rect x=\"91\" y=\"18\" width=\"18\" height=\"40\" fill=\"#f3d9d6\"/><path d=\"M30 124H170\" stroke-dasharray=\"4 4\"/><circle cx=\"30\" cy=\"124\" r=\"9\" fill=\"white\"/><circle cx=\"170\" cy=\"124\" r=\"9\" fill=\"white\"/><path d=\"M165 119l10 10m0-10l-10 10\"/><circle cx=\"30\" cy=\"124\" r=\"2\" fill=\"#344454\"/><path d=\"M100 58L37 116m0 0l5-10m-5 10l10-2M100 58L163 116m0 0l-10-2m10 2l-5-10\" stroke=\"#527c99\"/><path d=\"M30 124L61 160m0 0l-9-3m9 3l-1-9M170 124L139 160m0 0l9-3m-9 3l1-9\" stroke=\"#a14c30\"/><rect x=\"290\" y=\"83\" width=\"20\" height=\"40\" fill=\"#e4edf3\"/><path d=\"M300 83V34l-5 8m5-8l5 8M300 123V177l-5-8m5 8l5-8\" stroke=\"#a14c30\"/></g><g fill=\"#273747\" font-size=\"14\"><text x=\"100\" y=\"43\" text-anchor=\"middle\">N</text><text x=\"47\" y=\"81\" class=\"svg-math-label\">B</text><text x=\"144\" y=\"81\" class=\"svg-math-label\">B</text><text x=\"15\" y=\"155\" class=\"svg-math-label\">F</text><text x=\"175\" y=\"155\" class=\"svg-math-label\">F</text><text x=\"100\" y=\"194\" text-anchor=\"middle\">導線の断面</text><text x=\"317\" y=\"42\">磁気力</text><text x=\"314\" y=\"177\" class=\"svg-math-label\">Mg</text><text x=\"300\" y=\"194\" text-anchor=\"middle\">棒磁石</text></g></svg><figcaption>導線の対称な二点に働く力と、軸上で静止する磁石の自由物体図。左の磁場・力の矢印は方向を示す模式図。</figcaption></figure><p>この結果では導線近傍の磁場を一様と仮定していません。電流が受ける力の方向は各点で異なりますが、鉛直成分は一定なので積分は不要です。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>磁石の自由物体図（前問）で上向き磁気力と下向き重力がつり合います。オームの法則 \\(I=V/R\\) を使うと、</p>\\[\\begin{aligned}Mg&=\\frac{mIr^2}{2(r^2+h^2)^{3/2}},\\\\I(h)&=\\frac{2Mg(r^2+h^2)^{3/2}}{mr^2},\\\\V(h)&=\\frac{2MgR(r^2+h^2)^{3/2}}{mr^2}.\\end{aligned}\\]<p>抵抗の消費電力は</p>\\[P(h)=RI(h)^2=\\frac{4M^2g^2R(r^2+h^2)^3}{m^2r^4}.\\]<p>電流を固定したまま磁石を上へずらすと \\(h\\) が増し、磁気力が減るため合力は下向きになります。下へずらすと逆に磁気力が増し、合力は上向きになります。したがって軸上の変位に対して復元力が働きます。これは横移動や傾きまで安定するという意味ではありません。</p>\\[\\frac{P(h/2)}{P(h)}=\\left(\\frac{r^2+h^2/4}{r^2+h^2}\\right)^3.\\]<p>同じ磁石をより低い高さに保つには小さな電流で済みます。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>距離は \\(D=5.0\\times10^{-2}\\,\\mathrm m\\) です。磁石の重力は \\(Mg=0.16\\,\\mathrm N\\) なので、</p>\\[I=\\frac{2\\times0.16\\times(0.050)^3}{0.0050\\times(0.040)^2}=5.0\\,\\mathrm A.\\]\\[V=RI=2.0\\,\\mathrm V,\\qquad P=RI^2=1.0\\times10^1\\,\\mathrm W.\\]<p>静止中は磁石の力学的エネルギーが変化しません。電池の供給エネルギーは抵抗の熱になります。</p>\\[Q=P\\Delta t=6.0\\times10^2\\,\\mathrm J.\\]<p>磁石は静止したままですが、電力は消費され続けています。</p>"
+    }
+  ],
+  "numericalResult": "\\(I=5.0\\,\\mathrm A,\\ V=2.0\\,\\mathrm V,\\ P=1.0\\times10^1\\,\\mathrm W,\\ Q=6.0\\times10^2\\,\\mathrm J\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      2
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "none",
+    "omissionReason": "中心課題は有限区間の磁束差と静止時の力・電力。校正表だけから瞬時起電力の曲線を一意に補間できないため、誤った動的曲線を作らない。",
+    "staticAlternative": "二つの装置状態、区間平均起電力の棒グラフ、対称な導線部分と磁石の自由物体図。"
+  },
+  "lecture": {
+    "title": "円電流の軸上磁場と磁極モデルの限界",
+    "html": "<p>大学の電磁気学では、円電流が軸上の点につくる磁束密度をビオ・サバールの法則から求めます。半径 \\(r\\)、電流 \\(I\\)、面からの距離 \\(h\\) なら、</p>\\[B_{\\rm loop}(h)=\\frac{\\mu_0 I r^2}{2(r^2+h^2)^{3/2}}.\\]<p>本問の磁気量 \\(m\\) は Wb で表した有効磁極強度なので、磁極に働く力を \\(mB_{\\rm loop}/\\mu_0\\) とするモデルでも、前問の結果が再現できます。S極も含める場合は反対向きの力を差し引き、</p>\\[F_{\\rm up}=\\frac{mIr^2}{2}\\left[\\frac1{(r^2+h^2)^{3/2}}-\\frac1{(r^2+(h+L)^2)^{3/2}}\\right].\\]<p>長い磁石では第2項が小さくなります。実際の磁石は単独の磁極ではなく、磁化や等価電流による磁場をつくります。磁束を求める面が磁石内部を横切るときに外部点磁極の式だけを使うことはできません。磁束は連続的に変化します。また軸上での復元力だけでは、自由な三次元の安定浮上は結論できません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>磁石を導線に通して電圧を測るのは、磁場の変化を電気信号に変換する方法です。逆に導線に電流を流せば、磁石に力を及ぼすこともできます。おじさんは両方を同じ導線で試したようです。最後は磁石を通過させないことに成功しました。抵抗はその間ずっと発熱していました。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学 2012年 物理 第3問（ユーザー提示画像、11–13頁）",
+      "url": "https://www.waseda.jp/inst/admission/undergraduate/past-test/",
+      "scope": "2026-12-31 提示画像を確認。URLは大学の過去問公開・二次利用案内であり、2012年原本の公開URLではない。装置の着想のみ。許諾未取得。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 13.1 Faraday’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law",
+      "scope": "2026-12-31 確認。棒磁石とコイルの相対運動、磁束変化と誘導起電力。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 11.4 Magnetic Force on a Current-Carrying Conductor",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-4-magnetic-force-on-a-current-carrying-conductor",
+      "scope": "2026-12-31 確認。微小導線の磁気力、つり合い。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 12.4 Magnetic Field of a Current Loop",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/12-4-magnetic-field-of-a-current-loop",
+      "scope": "2026-12-31 確認。円電流の軸上磁場と対称性、発展の独立検算。"
+    },
+    {
+      "title": "On the magnetic field in Earth’s interior, Physica Scripta",
+      "url": "https://doi.org/10.1088/1402-4896/ad17fc",
+      "scope": "2026-12-31 検索結果の本文抜粋を確認。棒磁石を二つの集中磁極として近似する一般モデル。"
+    }
+  ],
+  "rightsReview": "大学の二次利用案内を確認。2012年冊子の転載・翻案許諾は未取得。円形導線・軸方向の棒磁石・電池抵抗という機能的機構と一般物理法則を参照し、有限区間平均、独立した校正値、符号つき面積、軸上安定性・消費電力比較・数値・自作図を独立設計した。原文・原図・固有の設問配列や画像は使用しない。",
+  "verification": "文字式を先に導出し、遠方磁束の差、平均起電力の符号、面積の相殺、円周の力の鉛直成分、軸上磁場との一致、つり合いと電力を自己検算。人間初見試解・独立担当レビュー・実画面の目視は未実施。"
+}
