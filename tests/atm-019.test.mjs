@@ -1,0 +1,3 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+test('ATM-019 photon count, finite survey and rate maximum',()=>{const E=1.98e42,h=6.60e-34,nu=3e19,N=E/(h*nu),f=.1**2/2,A=4*Math.PI*1e6,threshold=2e16,D=Math.sqrt(N*A/(4*Math.PI*f*threshold)),lambda=20/(1000*4000*f),g0=1000*lambda*f;const ratio=x=>x*Math.min(1.5,1/Math.sqrt(x))**3;const near=(a,b)=>assert.ok(Math.abs(a/b-1)<1e-10);near(N,1e56);near(D,1e24);near(lambda,.001);near(g0,.005);near(ratio(1/4),27/32);near(ratio(4/9),1.5);near(ratio(1),1);for(let i=1;i<=1000;i++)assert.ok(ratio(i/100)<=1.5+1e-12);near(100/(3375*lambda*f),5925.925925925926);near(Math.sqrt((1-Math.cos(.1))/(1-Math.cos(.05))),2*Math.cos(.025));});
