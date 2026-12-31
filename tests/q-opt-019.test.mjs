@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const p=JSON.parse(readFileSync(new URL('../content/problems/opt/OPT-019.json',import.meta.url),'utf8'));
+const near=(a,b,t=1e-10)=>assert.ok(Math.abs(a-b)<t,String(a)+' != '+b);
+test('OPT-019 projection, calibration, orders and slit bandwidth',()=>{
+ const theta=Math.PI/6,d=2000,L=200,y=60,a=Math.asin(y/L);
+ const along=[Math.sin(a),Math.cos(a)], kin=[Math.sin(theta),Math.cos(theta)], kout=[-Math.sin(theta),Math.cos(theta)];
+ const dot=(u,v)=>u[0]*v[0]+u[1]*v[1];
+ near(d*(dot(along,kin)-dot(along,kout)),600);
+ const k=(650-450)/(75-55), z0=55-450/k;
+ near(k,2*d*Math.sin(theta)/L);near(z0,10);
+ assert.deepEqual([1,2,3].map(m=>k*(100-z0)/m),[900,450,300]);
+ const delta=Math.atan(.4/(2*400)), beta=theta+a;
+ const exact=d*(Math.cos(beta-delta)-Math.cos(beta+delta));
+ const approx=d*.4/400*Math.sin(beta);
+ near(exact,approx,1e-6);
+ assert.equal(approx.toFixed(2),'1.47');assert.equal((approx+2*k*.1).toFixed(2),'3.47');
+ assert.ok(a<theta&&theta+a<Math.PI/2);
+ assert.equal(p.questions.length,p.solution.length);assert.equal(p.origin,'inspired');
+});

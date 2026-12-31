@@ -1,0 +1,130 @@
+{
+  "id": "OPT-019",
+  "title": "棒を上下させて光の色を変えるおじさん",
+  "category": "OPT",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "干渉",
+    "回折",
+    "拘束条件",
+    "近似",
+    "誤差"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "OPT-GRATING-01",
+    "WAV-PHASE-01"
+  ],
+  "prerequisites": [
+    "光路差と強め合いの条件",
+    "三角関数の加法定理",
+    "微小角近似"
+  ],
+  "assumptions": [
+    "回折格子の隣接反射点の間隔は一定で、各点での反射に伴う位相変化は同じ。",
+    "入射光は平行光とみなし、格子は遠方方向への主極大で扱う。",
+    "入射側のスリット幅、有限格子幅による主極大の幅、収差は通常問題では無視する。"
+  ],
+  "problem": "<p>あるおじさんは、光が通る二つの細いスリットA、Bと、格子間隔 \\(d\\) の反射型回折格子を用意した。図1のように、固定されたAから白色光を格子の回転中心Oに入れ、Bに向かう光を観測する。基準位置では格子面と二つの光路のなす鋭角はともに \\(\\theta\\) である。</p><p>格子の裏側には格子面に直角な長さ \\(L\\) の棒Pが固定されている。上下にだけ動く水平な棒Qは鉛直レールに取り付けられ、Pの端点CはQから離れずにその長手方向に滑る。Qを基準位置から高さ \\(y\\) だけ上げると、Pは水平から角 \\(\\alpha\\) だけ上を向く。 \\(0&lt;\\alpha&lt;\\theta,\\ \\theta+\\alpha&lt;90^\\circ\\) とし、光路の方向は固定する。反射格子では隣り合う反射点から来る光が同位相で重なる方向に主極大が現れる。</p>",
+  "diagram": {
+    "caption": "図1　反射格子の回転中心、固定された二つの光路、サインバーを構成する棒P・Qとレール。寸法・角度は模式的に描く。",
+    "svg": "<svg viewBox=\"0 0 500 340\" role=\"img\" aria-label=\"固定された入口出口と回転格子、格子に直角の棒P、上下に動く棒Qとレール\"><g fill=\"none\" stroke=\"#89949e\" stroke-dasharray=\"5 4\"><path d=\"M290 76V250M278 160H473\"/><path d=\"M290 160H433\" stroke-width=\"4\"/></g><g stroke=\"#52616b\" fill=\"none\" stroke-width=\"4\"><path d=\"M270 100L310 220\"/><path d=\"M290 160L426 114\" stroke-width=\"5\"/><path d=\"M408 42V270\" stroke-width=\"3\"/><path d=\"M393 114H454\" stroke-width=\"6\"/><path d=\"M408 154H454\" stroke-dasharray=\"4 3\" stroke-width=\"3\"/></g><circle cx=\"290\" cy=\"160\" r=\"4\" fill=\"#344652\"/><circle cx=\"426\" cy=\"114\" r=\"5\" fill=\"white\" stroke=\"#344652\" stroke-width=\"2\"/><g stroke=\"#195f99\" stroke-width=\"2.3\" fill=\"none\"><path d=\"M209 20L290 160L209 300\"/><path d=\"M251 93l-1-12m1 12-10-6M250 229l11-6m-11 6 1-12\"/><path d=\"M208 61L243 41M208 259L243 279\" stroke-width=\"5\"/></g><g stroke=\"#344652\" fill=\"none\" stroke-width=\"1.3\"><path d=\"M290 121A39 39 0 0 0 270.5 126.2M290 199A39 39 0 0 1 270.5 193.8\"/><path d=\"M290 93A67 67 0 0 0 269 96.4\"/><path d=\"M468 114V160m-5-46h10m-10 46h10\"/><path d=\"M318 179L327 176L324 167\" stroke=\"#52616b\"/></g><g font-size=\"14\" fill=\"#344652\"><text x=\"172\" y=\"33\">入射光</text><text x=\"126\" y=\"61\">スリットA</text><text x=\"126\" y=\"278\">スリットB</text><text x=\"167\" y=\"316\">出射光</text><text x=\"295\" y=\"157\">O</text><text x=\"316\" y=\"231\">回折格子</text><text x=\"319\" y=\"122\">棒P</text><text x=\"435\" y=\"98\">棒Q</text><text x=\"432\" y=\"131\">C</text><text x=\"414\" y=\"35\">レール</text><text x=\"351\" y=\"150\" class=\"svg-math-label\">L</text><text x=\"477\" y=\"142\" class=\"svg-math-label\">y</text><text x=\"273\" y=\"115\" class=\"svg-math-label\">θ</text><text x=\"275\" y=\"215\" class=\"svg-math-label\">θ</text><text x=\"272\" y=\"85\" class=\"svg-math-label\">α</text><text x=\"315\" y=\"281\">破線：基準位置</text></g></svg>"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "隣り合う反射点での光路差を、格子面に対する二つの光路の角度を考えて求めよ。次いで、Bに出る正の次数 \\(m\\) の波長 \\(\\lambda_m\\) を \\(y,d,L,\\theta,m\\) で表せ。基準位置ではどうして波長を一つに選べないか。"
+    },
+    {
+      "id": 2,
+      "html": "Qの位置を目盛 \\(z\\) で読み取る。基準位置の目盛 \\(z_0\\) は不明で、\\(y=z-z_0\\) とする。既知の波長の光を入れたところ、一次光の主極大が \\(450\\,\\mathrm{nm}\\) では \\(z=55\\,\\mathrm{mm}\\)、\\(650\\,\\mathrm{nm}\\) では \\(z=75\\,\\mathrm{mm}\\) に現れた。一次光の波長目盛の傾きと \\(z_0\\) を求めよ。また \\(z=100\\,\\mathrm{mm}\\) における一次から三次までの波長を求め、入射光の範囲が \\(400\\)～\\(700\\,\\mathrm{nm}\\) ならどの次数が出るか答えよ。"
+    },
+    {
+      "id": 3,
+      "html": "出口Bの幅を \\(w\\) に広げ、OからBの中心までの距離を \\(R\\) とする。Bの面は中心光路に垂直で、\\(w\\ll R\\) とする。格子の角度を固定したままBの両端に届く次数 \\(m\\) の波長の差 \\(\\Delta\\lambda_m\\) を一次近似で求めよ。端の光路は中心光路に対して対称とし、各端でも問(1)と同じ符号の光路差になるとする。必要なら \\(\\sin\\delta\\simeq\\tan\\delta\\simeq\\delta\\) を用いてよい。"
+    },
+    {
+      "id": 4,
+      "html": "実際の設定を \\(d=2.00\\,\\mathrm{\\mu m},\\ L=200\\,\\mathrm{mm},\\ \\theta=30^\\circ,\\ R=400\\,\\mathrm{mm},\\ w=0.400\\,\\mathrm{mm}\\) とする。問(2)の目盛校正と整合するかを確認せよ。 \\(z=70.0\\,\\mathrm{mm}\\) で一次光の中心波長と波長幅を求めよ。さらに目盛の読取り誤差が最大 \\(\\pm0.100\\,\\mathrm{mm}\\) のとき、波長幅の変化は無視して、通過し得る一次光の全波長範囲の幅を求めよ。数値計算には \\(\\sqrt{91}\\simeq9.54,\\ \\sqrt3\\simeq1.73\\) を用いてよい。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>格子に沿って隣接する反射点の間隔ベクトルを上側から下側へ取る。基準位置では入射・出射の向きが格子面となす角は等しい。Pが上に傾くと格子面も回り、入射光路との角は \\(\\theta-\\alpha\\)、出射光路との角は \\(\\theta+\\alpha\\) となる。</p><p>同じ入射波面から下側の点までの距離は、上側の点より \\(d\\cos(\\theta-\\alpha)\\) 長い。一方、下側の点から同じ出射波面までの距離は、上側の点より \\(d\\cos(\\theta+\\alpha)\\) 短い。したがって全光路の差は二つの射影の差である。</p>\\[X=d\\{\\cos(\\theta-\\alpha)-\\cos(\\theta+\\alpha)\\}.\\]<p>加法定理で展開すると余弦同士の項が相殺される。</p>\\[X=2d\\sin\\theta\\sin\\alpha.\\]<p>指定範囲で正である。主極大の条件 \\(X=m\\lambda_m\\) と、Pの鉛直成分がCの変位に等しいことから</p>\\[y=L\\sin\\alpha,\\qquad \\boxed{\\lambda_m=\\frac{2d\\sin\\theta}{mL}y}.\\]<p>小角近似は使っていない。基準位置 \\(y=0\\) では \\(X=0\\) となり、どの波長でも零次の強め合いが起こる。波長ゼロの光を選ぶという意味ではない。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>一次光では前問の比例係数を \\(K=2d\\sin\\theta/L\\) とおくと \\(\\lambda_1=K(z-z_0)\\) である。二つの観測式を差し引けば未知の零点が消える。</p>\\[K=\\frac{650-450}{75-55}\\,\\mathrm{nm/mm}=\\boxed{10\\,\\mathrm{nm/mm}}.\\]\\[z_0=55\\,\\mathrm{mm}-\\frac{450\\,\\mathrm{nm}}{K}=\\boxed{10\\,\\mathrm{mm}}.\\]<p>同じ格子角で光路差は共通だから \\(m\\lambda_m=\\lambda_1\\)。\\(z=100\\,\\mathrm{mm}\\) では</p>\\[\\lambda_m=\\frac{10(100-10)}{m}\\,\\mathrm{nm}.\\]<p>一次、二次、三次はそれぞれ \\(900,\\ 450,\\ 300\\,\\mathrm{nm}\\) である。四次以上はさらに短くなる。指定された入射スペクトルに含まれるのは二次の \\(450\\,\\mathrm{nm}\\) だけである。目盛を一次光の波長として読んだ値と、実際に出る光の波長は必ずしも一致しない。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>中心方向での格子面との角を \\(\\beta=\\theta+\\alpha\\) と置く。Bの両端へ向かう光路と中心方向のなす角を \\(\\delta\\) とすれば、図2の直角三角形より \\(\\tan\\delta=w/(2R)\\) である。</p><figure><svg viewBox=\"0 0 440 220\" role=\"img\" aria-label=\"出口スリットの中心と両端に向かう三本の光線\"><g fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"><path d=\"M345 110L90 70M345 110H90M345 110L90 150\"/></g><path d=\"M90 26V70M90 150V194\" stroke=\"#52616b\" stroke-width=\"6\"/><path d=\"M90 70V150\" stroke=\"#89949e\" stroke-dasharray=\"4 4\"/><g stroke=\"#344652\" fill=\"none\"><path d=\"M62 70V150m-5-80h10m-10 80h10M90 174H345m-255-5v10m255-10v10M300 103A46 46 0 0 0 299 110M299 110A46 46 0 0 0 300 117\"/></g><g fill=\"#344652\" font-size=\"14\"><text x=\"350\" y=\"112\">O</text><text x=\"102\" y=\"63\">U</text><text x=\"102\" y=\"104\">B</text><text x=\"102\" y=\"165\">V</text><text x=\"43\" y=\"114\" class=\"svg-math-label\">w</text><text x=\"214\" y=\"192\" class=\"svg-math-label\">R</text><text x=\"275\" y=\"99\" class=\"svg-math-label\">δ</text><text x=\"275\" y=\"128\" class=\"svg-math-label\">δ</text></g></svg><figcaption>図2　出口方向を横向きに描いた局所図。角度と幅は誇張している。</figcaption></figure><p>入射方向は固定なので、その射影は両端の光路差を引き算すると消える。出射角が \\(\\beta-\\delta\\) の端と \\(\\beta+\\delta\\) の端の波長差は</p>\\[\\begin{aligned}m\\Delta\\lambda_m&=d\\{\\cos(\\beta-\\delta)-\\cos(\\beta+\\delta)\\}\\\\&=2d\\sin\\beta\\sin\\delta.\\end{aligned}\\]<p>幅が距離に比べて十分小さいので \\(\\sin\\delta\\simeq w/(2R)\\)。よって</p>\\[\\boxed{\\Delta\\lambda_m\\simeq\\frac{dw}{mR}\\sin(\\theta+\\alpha)}.\\]<p>これは中心の両側を合わせた全幅である。幅を半分にするか距離を二倍にすれば、格子角と次数が同じ場合に波長幅は半分になる。有限格子の回折像そのものの広がりは含めていない。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>まず一次の比例係数を求める。\\(d=2000\\,\\mathrm{nm}\\)、\\(L=200\\,\\mathrm{mm}\\) を用いると</p>\\[K=\\frac{2\\cdot2000\\cdot(1/2)}{200}\\,\\mathrm{nm/mm}=10\\,\\mathrm{nm/mm}.\\]<p>問(2)の校正と一致する。\\(y=70.0-10=60.0\\,\\mathrm{mm}\\) なので中心波長は \\(Ky=\\boxed{600\\,\\mathrm{nm}}\\)。また</p>\\[\\sin\\alpha=\\frac{3}{10},\\quad \\cos\\alpha=\\frac{\\sqrt{91}}{10}.\\]<p>角度を逆三角関数で求める必要はない。加法定理で</p>\\[\\sin(\\theta+\\alpha)=\\frac{\\sqrt{91}+3\\sqrt3}{20}\\simeq0.737.\\]\\[ \\Delta\\lambda_1\\simeq2000\\cdot\\frac{0.400}{400}\\cdot0.737\\,\\mathrm{nm}=\\boxed{1.47\\,\\mathrm{nm}}.\\]<p>読取り誤差による中心波長のずれの絶対値は \\(K\\cdot0.100\\,\\mathrm{mm}=1.00\\,\\mathrm{nm}\\) 以下である。幅の変化を無視した全波長範囲は、最も低い中心波長の下端から最も高い中心波長の上端までである。</p>\\[\\boxed{2(1.00)+1.47=3.47\\,\\mathrm{nm}}.\\]<p>スリット幅だけを改善しても、目盛の読取り誤差が残ることが分かる。</p>"
+    }
+  ],
+  "numericalResult": "目盛傾き \\(10\\,\\mathrm{nm/mm}\\)、零点 \\(10\\,\\mathrm{mm}\\)。100 mmでは二次の450 nmが指定範囲内。70.0 mmでは一次中心600 nm、波長幅1.47 nm、誤差込みの全範囲3.47 nm。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      2,
+      4
+    ],
+    "qualitative": [
+      1,
+      2
+    ]
+  },
+  "animation": {
+    "kind": "none",
+    "omissionReason": "時間発展は問わず、固定された角度・目盛の静的比較と出口幅の幾何を評価する。基準位置と回転位置を重ねた図と、出口端の局所図で対応を直接確認する。",
+    "staticAlternative": "図1の破線基準位置と回転位置、図2の出口両端の光路、問(2)(4)の目盛と波長の比較。"
+  },
+  "lecture": {
+    "title": "有限本数の格子と分解能",
+    "html": "<p>通常問題で求めた幅は出口スリットによる幾何学的な波長選択幅である。格子そのものにも有限の分解能がある。ここでは同じ振幅 \\(a\\) の波を返す反射点が \\(N\\) 個並ぶ理想格子を考える。隣接点の位相差を \\(\\phi=2\\pi X/\\lambda\\) とすると、複素振幅は等比数列で表せる。</p>\\[A=a\\sum_{j=0}^{N-1}e^{ij\\phi}=a\\frac{1-e^{iN\\phi}}{1-e^{i\\phi}}.\\]<p>分母が零でない場合、絶対値の二乗は</p>\\[\\frac{|A|^2}{a^2}=\\frac{\\sin^2(N\\phi/2)}{\\sin^2(\\phi/2)}.\\]<p>主極大 \\(\\phi=2\\pi m\\) では全波が同位相なので強度は \\(N^2a^2\\) に比例する。最初の暗点はそこから位相差 \\(2\\pi/N\\) だけ離れたところにある。角度を固定し中心波長 \\(\\lambda_m=X/m\\) の近くで波長を \\(\\lambda_m+\\varepsilon\\) に変えると</p>\\[\\frac{X}{\\lambda_m+\\varepsilon}-m=-\\frac{m\\varepsilon}{\\lambda_m+\\varepsilon}\\simeq-\\frac{m\\varepsilon}{\\lambda_m}.\\]<p>主極大から最初の暗点までの差は絶対値が \\(1/N\\) だから、幅の目安は \\(|\\varepsilon|\\simeq\\lambda_m/(mN)\\)。二本の線の主極大と隣の暗点が一致する程度を分離の基準とすれば、分解能の指標は \\(mN\\) となる。例えば一次600 nmで1000本が有効なら格子だけの分離の目安は0.60 nmで、問(4)の出口幅による1.47 nmより小さい。実際の出力は開口による回折、入口幅、収差、検出器の応答も影響し、これらの幅を無条件に足すことはできない。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、光の色が少しずつ変わっていく様子を眺めたかったらしい。ところが目盛を校正し、波長の幅を減らし、読取り誤差まで評価してしまった。完成した装置の前で再び棒を上下させた。</p><p>実際にはこの種のサインバー機構は分光器の波長走査に用いられてきた。一定の直線変位を一定の波長変化に対応させられるため、目盛を直接波長として読める。分光器は吸収スペクトルなどを測り、物質の性質を調べるための有用な装置である。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学 2008年度 物理 第1問（着想元）",
+      "url": "https://www.waseda.jp/inst/admission/undergraduate/past-test/",
+      "scope": "提示画像1–4頁を2026-12-31確認。学部・方式は画像から未確定。URLは大学の二次利用案内で2008年原冊子の掲載先ではない。原文・原図・選択肢不使用。"
+    },
+    {
+      "title": "Scanning monochromator, US5096295A",
+      "url": "https://patents.google.com/patent/US5096295A/en",
+      "scope": "2026-12-31検索本文確認。入口出口固定、回転格子、サインバーによる波長走査の線形化。"
+    },
+    {
+      "title": "Microprocessor automation of a UV-visible monochromator",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2547300/",
+      "scope": "2026-12-31検索本文確認。実機のサインバーと送りねじによる走査。"
+    },
+    {
+      "title": "島津製作所 分光光度計の構造",
+      "url": "https://www.an.shimadzu.co.jp/service-support/technical-support/analysis-basics/uv/fundamentals/uvtalk2-basic/index.html",
+      "scope": "2026-12-31検索本文確認。回折格子、入口出口スリット、波長選択の原理。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 3 §3.3 Multiple-Slit Interference",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/3-3-multiple-slit-interference",
+      "scope": "多数の等間隔開口による干渉の一般原理。サイト既存OPT-011の確認済み参考資料。"
+    }
+  ],
+  "rightsReview": "大学案内は入試問題二次利用時の許諾処理を求める。許諾未取得のため原文・原図・選択肢・設問配列は転載・翻案しない。独立技術資料で確認した実在するサインバー式回転格子の機能的構造と一般法則を利用。固定入出射方向、回転中心に直角に固定した棒P、横方向に滑る端点、上下ガイド棒Qを維持し、目盛の逆校正、次数重複、対称出口と読取り誤差の独自設問・独自図を作成。第三者権利の許諾は未確認、素材は転用しない。",
+  "verification": "同一担当の高校範囲試解と独立ベクトル射影・端点幾何による再検算。符号、零次、次数、対称端の全幅、単位と有効数字を確認。数値は固有Node検査で照合し、PC/タブレット/スマートフォン・印刷の固有ブラウザ検査を追加。別担当・人間試解および実機検証は未実施。"
+}
