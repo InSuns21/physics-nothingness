@@ -3918,5 +3918,15 @@
       "REV-LISTING-CURRICULUM"
     ],
     "detail": "数値計算は原則全題の仕様かつquestionFormatsで管理済みのため公開タグ・絞り込みから廃止する。既存JSONの互換性を維持し、新規付与しない。"
+  },
+  {
+    "id": "REV-MEC-107-OBSERVATION",
+    "kind": "revision",
+    "title": "MEC-107の原題照合と観測逆問題の改訂",
+    "asset": "content/problems/mec/MEC-107.json, docs/audits/REV-MEC-107-OBSERVATION.md, tests/q-mec-107.test.mjs",
+    "dependencies": [
+      "Q-MEC-107"
+    ],
+    "detail": "由来を監査し、原題未特定を明示。円軌道と重心・万有引力を維持し、投影像と分光測定から速さを復元する独立誘導、近似条件、虚無の行動、数値検算を追加。"
   }
 ]
