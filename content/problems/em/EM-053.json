@@ -1,0 +1,134 @@
+{
+  "id": "EM-053",
+  "title": "絶縁体球に隙間を作って自分も回転するおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "電場",
+    "磁場",
+    "荷電粒子",
+    "円運動",
+    "保存則",
+    "相対運動",
+    "単振動"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-COULOMB-01",
+    "EM-FIELD-01",
+    "EM-LORENTZ-01",
+    "MEC-NEWTON-01",
+    "MEC-CIRCULAR-01",
+    "MEC-POTENTIAL-01",
+    "SHM-ENERGY-01"
+  ],
+  "prerequisites": [
+    "クーロンの法則・ローレンツ力",
+    "円運動・力学的エネルギー保存",
+    "積の微分と平面ベクトル"
+  ],
+  "assumptions": [
+    "電荷分布は固定され、隙間の幅は球の半径に比べ無視できる。粒子は隙間の平面内に拘束され、摩擦・重力・放射によるエネルギー損失を無視する。",
+    "磁場は一様かつ時間に依存せず、粒子の運動によって電磁場は変化しない。非相対論的な運動を扱う。"
+  ],
+  "problem": "<p>あるおじさんは、体積電荷密度が \\(-\\rho\\)（\\(\\rho\\gt0\\)）の半径 \\(R\\) の絶縁体球を用意し、中心 O を通る水平面に薄い隙間を設けた。隙間を \\(xy\\) 平面とし、上向きを \\(z\\) 軸の正方向とする。真空中でこの隙間に質量 \\(m\\)、電荷 \\(q\\gt0\\) の粒子を入れる。さらに \\(z\\) 軸の正方向へ磁束密度 \\(B\\gt0\\) の一様な磁場を加える。</p><p>球の内部の距離 \\(r\\) の点に働く電気力を計算するとき、半径 \\(r\\) の同心球に含まれる電荷だけを中心 O の点電荷として扱ってよいものとする（隙間の幅を無視した球対称分布の性質）。クーロンの法則の比例定数を \\(k_0\\) とする。おじさんは同じ半径の円軌道を逆向きに走らせて時間を測り、最後には自分も回転して観測することにした。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 350 196\" role=\"img\" aria-label=\"左は絶縁体球の側面断面、上下半球の細い隙間に正電荷粒子。右は真上から見た円形領域と原点、位置ベクトル、紙面手前向きの磁場。\"><g stroke=\"#354657\" stroke-width=\"1.6\" fill=\"#dce9f0\"><path d=\"M25 86 A65 65 0 0 1 155 86Z\"/><path d=\"M25 94 A65 65 0 0 0 155 94Z\"/><circle cx=\"255\" cy=\"90\" r=\"65\"/></g><g stroke=\"#64778c\" stroke-width=\"1.2\" fill=\"none\"><path d=\"M12 90H168M90 12V168M178 90H333M255 12V168\"/><path d=\"M90 90L90 25M255 90L286 63\" stroke-dasharray=\"3 3\"/><circle cx=\"320\" cy=\"23\" r=\"7\"/></g><g fill=\"#176b91\"><circle cx=\"120\" cy=\"90\" r=\"4\"/><circle cx=\"286\" cy=\"63\" r=\"4\"/><circle cx=\"320\" cy=\"23\" r=\"2\"/></g><g font-size=\"12\" fill=\"#243442\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"43\" y=\"57\">負電荷</text><text x=\"43\" y=\"125\">負電荷</text><text x=\"128\" y=\"82\" class=\"svg-math-label\">q</text><text x=\"96\" y=\"46\" class=\"svg-math-label\">R</text><text x=\"94\" y=\"15\" class=\"svg-math-label\">z</text><text x=\"161\" y=\"83\" class=\"svg-math-label\">x</text><text x=\"77\" y=\"103\">O</text><text x=\"243\" y=\"104\">O</text><text x=\"274\" y=\"91\" class=\"svg-math-label\">r</text><text x=\"294\" y=\"61\" class=\"svg-math-label\">q</text><text x=\"330\" y=\"27\" class=\"svg-math-label\">B</text><text x=\"331\" y=\"86\" class=\"svg-math-label\">x</text><text x=\"260\" y=\"15\" class=\"svg-math-label\">y</text><text x=\"90\" y=\"183\" text-anchor=\"middle\">側面断面（隙間は誇張）</text><text x=\"255\" y=\"183\" text-anchor=\"middle\">上面</text></g></svg>",
+    "caption": "図1　負電荷を一様に持つ絶縁体球と中心の薄い隙間。磁場は上面図の紙面手前向き。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>おじさんは半径 \\(a\\)（\\(0\\lt a\\lt R\\)）の円を同じ粒子が時計回り・反時計回りに周回する二つの実験を別々に行った。上から見たそれぞれの角速度の大きさを \\(\\alpha,\\beta\\) とする。</p><p>球が粒子に及ぼす電気力の大きさを \\(Cr\\) と表し、\\(C\\) を導け。円軌道の運動方程式をそれぞれ立てて、測定された \\(\\alpha,\\beta\\) から \\(\\rho,B\\) を求める式を導け。どちらの円運動が速いか、理由も述べよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>おじさんは O を中心に時計回りに角速度 \\(\\Omega\\) で回る座標軸を設けた。二つの円運動がこの軸に対し逆向きで、角速度の大きさが同じになるように \\(\\Omega\\) を定めよ。その共通の角速度を \\(\\omega_*\\) とする。</p><p>\\(\\omega_*\\) を \\(C,m,q,B\\) で表せ。また、この回転座標系で二つの円運動を単一の中心向きの有効な力 \\(C_*a\\) で記述する場合、\\(C_*\\) を求めよ。ここで有効な力とは観測された座標加速度に \\(m\\) を掛けたものであり、電磁場そのものの変化を意味しない。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>今度は静止座標系で O から \\(x\\) 軸正方向へ速さ \\(u\\) で粒子を発射した。位置を \\((x,y)\\)、速度を \\((v_x,v_y)\\)、加速度を \\((a_x,a_y)\\) とする。球内にとどまる間について考える。</p><p>力学的エネルギー保存から速さ \\(v\\) と \\(r\\) の関係を導け。さらに \\(J=m(xv_y-yv_x)\\) を定義し、運動方程式の各成分を用いて \\(dJ/dt\\) と \\(d(r^2)/dt\\) の関係を求めよ。初期条件を用いて \\(J\\) を \\(r\\) の式にせよ。</p><p>\\(r\\gt0\\) では速度を半径方向の成分 \\(v_r\\) と反時計回りを正とする接線方向の成分 \\(v_\\theta\\) に分ける。平面ベクトルの関係 \\(J=mr v_\\theta\\) を示し、\\(v_r^2\\) を求めよ。粒子が球の縁まで達するための初速の最小値を導け。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>測定された角速度は \\(\\alpha=8.0\\,\\mathrm{rad/s}\\)、\\(\\beta=2.0\\,\\mathrm{rad/s}\\) であった（教材用の仮想値）。\\(m=1.0\\times10^{-6}\\,\\mathrm{kg}\\)、\\(q=2.0\\times10^{-6}\\,\\mathrm C\\)、\\(R=0.20\\,\\mathrm m\\)、\\(k_0=9.0\\times10^9\\,\\mathrm{N\\,m^2/C^2}\\) とする。</p><p>電荷密度の大きさ、磁束密度、観測座標の回転角速度、球の縁まで届く最小初速を求めよ。初速 \\(0.60\\,\\mathrm{m/s}\\) の場合の最大到達半径も求めよ。さらに磁場だけを取り除いた場合の最小初速と比較せよ。有効数字は2桁とする。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<figure class=\"teaching-figure\"><svg viewBox=\"0 0 340 150\" role=\"img\" aria-label=\"右端の粒子に働く力。時計回りは電気力と磁気力がともに左向き、反時計回りは電気力が左、磁気力が右。\"><g stroke=\"#64778c\" fill=\"none\"><circle cx=\"78\" cy=\"70\" r=\"42\"/><circle cx=\"242\" cy=\"70\" r=\"42\"/><path d=\"M78 70H120M242 70H284\" stroke-dasharray=\"3 3\"/></g><g fill=\"#176b91\"><circle cx=\"120\" cy=\"70\" r=\"4\"/><circle cx=\"284\" cy=\"70\" r=\"4\"/></g><g stroke=\"#176b91\" stroke-width=\"2\" fill=\"none\"><path d=\"M120 70V108l-4-7m4 7 4-7M284 70V32l-4 7m4-7 4 7\"/></g><g stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"><path d=\"M120 64H84l7-4m-7 4 7 4M120 76H94l7-4m-7 4 7 4M284 64H248l7-4m-7 4 7 4M284 76H322l-7-4m7 4-7 4\"/></g><g font-size=\"12\" fill=\"#243442\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"78\" y=\"16\" text-anchor=\"middle\">時計回り</text><text x=\"242\" y=\"16\" text-anchor=\"middle\">反時計回り</text><text x=\"80\" y=\"57\" class=\"svg-math-label\">Cr</text><text x=\"85\" y=\"90\" class=\"svg-math-label\">qvB</text><text x=\"245\" y=\"57\" class=\"svg-math-label\">Cr</text><text x=\"294\" y=\"90\" class=\"svg-math-label\">qvB</text><text x=\"128\" y=\"106\" class=\"svg-math-label\">v</text><text x=\"292\" y=\"35\" class=\"svg-math-label\">v</text><text x=\"78\" y=\"132\" text-anchor=\"middle\">磁気力は内向き</text><text x=\"242\" y=\"132\" text-anchor=\"middle\">磁気力は外向き</text></g></svg><figcaption>図2　同じ半径の円軌道の右端での速度と力。矢印の作用線は見分けるためにずらした。</figcaption></figure><p>半径 \\(r\\) の球内の総電荷は \\(-4\\pi\\rho r^3/3\\)。従って電気力は中心向きで、</p>\\[F=k_0q\\frac{4\\pi\\rho r^3/3}{r^2}=Cr,\\qquad \\boxed{C=\\frac{4\\pi k_0q\\rho}{3}}.\\]<p>図2のように右端では時計回りの速度は下向き、反時計回りは上向きです。正電荷に対する磁気力はそれぞれ内向き、外向きです。中心向きを正にして、向心力を立式します。</p>\\[ma\\alpha^2=Ca+qBa\\alpha,\\qquad ma\\beta^2=Ca-qBa\\beta.\\]<p>\\(a\\gt0\\) で割り、両式を引くと \\(m(\\alpha-\\beta)(\\alpha+\\beta)=qB(\\alpha+\\beta)\\)。角速度の和は正なので、</p>\\[\\boxed{B=\\frac{m(\\alpha-\\beta)}q}.\\]<p>これを第一式に代入すると \\(C=m\\alpha\\beta\\)。よって</p>\\[\\boxed{\\rho=\\frac{3m\\alpha\\beta}{4\\pi k_0q}}.\\]<p>\\(B\\gt0\\) なので \\(\\alpha\\gt\\beta\\)。同じ半径では時計回りの方が磁気力も内向きであり、より大きな速さで円運動できます。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>反時計回りを正とした静止座標の角速度は \\(-\\alpha,+\\beta\\)、回転軸の角速度は \\(-\\Omega\\)。相対角速度は \\(-\\alpha+\\Omega,\\ \\beta+\\Omega\\) です。逆向きで大きさが同じなら \\(\\alpha-\\Omega=\\beta+\\Omega\\)。</p>\\[\\boxed{\\Omega=\\frac{\\alpha-\\beta}{2}=\\frac{qB}{2m}},\\qquad \\omega_*=\\frac{\\alpha+\\beta}{2}.\\]<p>\\((\\alpha+\\beta)^2=(\\alpha-\\beta)^2+4\\alpha\\beta\\) を用いて、</p>\\[\\boxed{\\omega_*=\\sqrt{\\frac Cm+\\frac{q^2B^2}{4m^2}}},\\qquad \\boxed{C_*=m\\omega_*^2=C+\\frac{q^2B^2}{4m}}.\\]<p>回転軸に対する座標加速度はどちらも中心向きで大きさ \\(a\\omega_*^2\\) です。この結果は座標上の有効力を表し、実験室の磁束密度がゼロになったことを意味しません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>磁気力は速度に垂直で仕事をしません。電気力の大きさ \\(Cr\\) はばねの復元力と同じ形で、力–距離グラフの三角形の面積から O を基準とする位置エネルギーは \\(Cr^2/2\\)。したがって</p>\\[\\frac12mv^2+\\frac12Cr^2=\\frac12mu^2,\\qquad \\boxed{v^2=u^2-\\frac Cm r^2}.\\]<p>座標成分で電気力は \\((-Cx,-Cy)\\)、磁気力は \\((qBv_y,-qBv_x)\\) です。</p>\\[ma_x=-Cx+qBv_y,\\quad ma_y=-Cy-qBv_x.\\]<p>積の微分より</p>\\[\\frac{dJ}{dt}=m(xa_y-ya_x)=-qB(xv_x+yv_y)=-\\frac{qB}{2}\\frac{d(r^2)}{dt}.\\]<p>最後の等号は \\(r^2=x^2+y^2\\) の微分によります。従って \\(J+qBr^2/2\\) は一定で、O から出発するので初期値はゼロです。</p>\\[\\boxed{J=-\\frac{qB}{2}r^2}.\\]<p>反時計回りの接線方向の単位ベクトルは \\((-y/r,x/r)\\) なので \\(v_\\theta=(-yv_x+xv_y)/r\\)。これより \\(J=mr v_\\theta\\)、すなわち</p>\\[v_\\theta=-\\frac{qB}{2m}r,\\qquad v_r^2=v^2-v_\\theta^2=\\boxed{u^2-\\omega_*^2r^2}.\\]<p>縁まで達するには \\(v_r^2\\geq0\\) が \\(r=R\\) で必要です。逆に初めは外向きに進み、\\(0\\lt r\\lt u/\\omega_*\\) では半径方向速度がゼロにならないので途中で反転しません。実際、外向きの区間で \\(v_r^2=u^2-\\omega_*^2r^2\\) を時刻で微分すると \\(d^2r/dt^2=-\\omega_*^2r\\) となり、初速 \\(u\\) の単振動の外向き部分に一致します。従って最大半径は \\(u/\\omega_*\\)（球内にある場合）であり、等号の場合も有限時間で縁に達します。</p>\\[\\boxed{u_{\\min}=R\\omega_*}.\\]<p>磁場は仕事をしませんが、速さの一部を接線方向に振り分けるため、縁に達する条件は磁場なしの場合とは異なります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問1から \\(C/m=\\alpha\\beta=16\\,\\mathrm{s^{-2}}\\)、\\(qB/m=\\alpha-\\beta=6.0\\,\\mathrm{s^{-1}}\\)。</p>\\[\\rho=\\frac{3(1.0\\times10^{-6})16}{4\\pi(9.0\\times10^9)(2.0\\times10^{-6})}=\\boxed{2.1\\times10^{-10}\\,\\mathrm{C/m^3}}\\]<p>電荷密度そのものは負であることに注意します。</p>\\[B=\\frac{1.0\\times10^{-6}}{2.0\\times10^{-6}}\\times6.0=\\boxed{3.0\\,\\mathrm T}.\\]<p>問2から \\(\\Omega=\\boxed{3.0\\,\\mathrm{rad/s}}\\)（時計回り）、\\(\\omega_*=5.0\\,\\mathrm{rad/s}\\)。問3より</p>\\[u_{\\min}=0.20\\times5.0=\\boxed{1.0\\,\\mathrm{m/s}},\\qquad r_{\\max}=\\frac{0.60}{5.0}=\\boxed{0.12\\,\\mathrm m}.\\]<p>磁場がない場合は \\(\\sqrt{C/m}=4.0\\,\\mathrm{rad/s}\\) なので最小初速は \\(\\boxed{0.80\\,\\mathrm{m/s}}\\)。磁場により縁に届くのに必要な初速は \\(1.25\\) 倍（25%増）となりました。磁場がある場合の限界軌道では縁で \\(v_r=0\\) ですが、接線速度の大きさは \\(\\Omega R=0.60\\,\\mathrm{m/s}\\) とゼロではありません。</p>"
+    }
+  ],
+  "numericalResult": "\\(\\rho=2.1\\times10^{-10}\\,\\mathrm{C/m^3}\\)、\\(B=3.0\\,\\mathrm T\\)、\\(\\Omega=3.0\\,\\mathrm{rad/s}\\)、\\(u_{\\min}=1.0\\,\\mathrm{m/s}\\)、\\(r_{\\max}=0.12\\,\\mathrm m\\)、磁場なしの最小初速 \\(0.80\\,\\mathrm{m/s}\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      1
+    ]
+  },
+  "animation": {
+    "kind": "charged-sphere-rotation",
+    "afterQuestion": 4,
+    "params": {
+      "alpha": 8,
+      "beta": 2,
+      "R": 0.2,
+      "a": 0.12,
+      "u": 0.6,
+      "duration": 4
+    },
+    "caption": "左右とも二つの別実験の粒子を重ねて表示する。左は実験室、右は時計回りに回る観測座標。緑の粒子は中心発射の別実験。",
+    "learningGoal": "回転座標で逆向き円運動の角速度が等しくなることと、中心発射の半径上限を確かめる。"
+  },
+  "lecture": {
+    "title": "回転座標系とラーモア回転",
+    "html": "<p>問2は円軌道から有効な力を求めました。実は球内の任意の運動に対して同じ回転座標系を使えます。ここからは大学入門です。平面ベクトルを90度反時計回りに回す演算を \\(K(x,y)=(-y,x)\\) とし、\\(K^2=-1\\)（恒等写像の負）とします。実験室の位置ベクトルを \\(\\boldsymbol r\\)、回転座標での位置を \\(\\boldsymbol s\\) とします。回転行列 \\(A(t)\\) は角度 \\(-\\Omega t\\) の回転を表すので \\(\\boldsymbol r=A(t)\\boldsymbol s\\) です。</p>\\[\\dot{\\boldsymbol r}=A(\\dot{\\boldsymbol s}-\\Omega K\\boldsymbol s),\\quad \\ddot{\\boldsymbol r}=A(\\ddot{\\boldsymbol s}-2\\Omega K\\dot{\\boldsymbol s}-\\Omega^2\\boldsymbol s).\\]<p>実験室で \\(m\\ddot{\\boldsymbol r}=-C\\boldsymbol r-qBK\\dot{\\boldsymbol r}\\) です。回転行列と \\(K\\) は可換なので代入して整理すると、</p>\\[m\\ddot{\\boldsymbol s}=(2m\\Omega-qB)K\\dot{\\boldsymbol s}-(C+qB\\Omega-m\\Omega^2)\\boldsymbol s.\\]<p>\\(\\Omega=qB/(2m)\\) とすると速度に依存する項が厳密に消え、</p>\\[m\\ddot{\\boldsymbol s}=-\\left(C+\\frac{q^2B^2}{4m}\\right)\\boldsymbol s.\\]<p>磁気力の速度依存部分とコリオリ力が相殺され、遠心力などを含めた有効な復元力が残ります。二方向とも角振動数 \\(\\omega_*\\) の単振動です。中心から \\(x\\) 方向へ速さ \\(u\\) で発射すれば、回転座標では</p>\\[\\boldsymbol s(t)=\\left(\\frac{u}{\\omega_*}\\sin(\\omega_*t),0\\right),\\quad \\boldsymbol r(t)=A(t)\\boldsymbol s(t).\\]<p>これが問3の到達半径を独立に再現します。アニメーションはこの式を使い、球内に収まる初速で描いています。この古典的な座標変換はラーモア回転と関係します。一般の中心力でも速度依存項の相殺は成立しますが、追加の \\(B^2\\) 項が無視できる弱磁場近似と、本問の厳密な二次ポテンシャルを区別します。有限の隙間・端部・放射・相対論効果はここでは扱っていません。実際の磁場が消滅するわけではありません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>電場と磁場を併用する荷電粒子の運動は粒子ビームの制御や閉じ込めの物理につながります。本問は理想化された二次ポテンシャルの平面モデルであり、実用の三次元イオントラップの構造そのものではありません。</p><p>おじさんは絶縁体球を作り、薄い隙間を設け、粒子を反対方向に走らせた。回転速度が異なったので、今度は自分も回転した。二つの角速度はそろった。絶縁体球を作った理由は、まだ誰にも説明していない。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2010年 物理 第2問（提示画像、冊子3–5頁）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31 提示画像で装置確認。URLは現大学の二次利用案内であり2010年原本URLではない。許諾未取得。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 6.3 Applying Gauss’s Law",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/6-3-applying-gausss-law",
+      "scope": "2026-12-31 確認。球対称電荷分布の電場。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 16.1 Maxwell’s Equations and Electromagnetic Waves",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/16-1-maxwells-equations-and-electromagnetic-waves",
+      "scope": "2026-12-31 確認。ローレンツ力の一般式。"
+    }
+  ],
+  "rightsReview": "提示画像で確認した一様負電荷の絶縁体球・中心平面の隙間・垂直磁場と荷電粒子の機構を維持。原文・原図・原典の設問配列・数値は不使用。円軌道の逆問題と中心発射の保存量・到達限界を独立設計。大学の二次利用案内確認、転載翻案許諾未取得、独立第三者レビュー未実施。",
+  "verification": "全問試解、磁気力の符号・次元・B→0極限、数値・回転座標の厳密解との独立照合。固有単体とブラウザ検査を追加。手元実ブラウザ目視・独立第三者レビュー未実施。"
+}
