@@ -20,10 +20,10 @@ export default async function check({page,info,ready,p}){
         await expect(player.locator('[data-receiver-graphic] svg')).toBeVisible();
         await expect(player.locator('[data-receiver-graph] svg')).toBeVisible();
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-        await typography();await scripts();await player.screenshot({path:info.outputPath('mix002-'+width+'.png')});
+        await typography();await scripts();await page.locator('svg[aria-label*="左に固定音源"]').screenshot({path:info.outputPath('mix002-setup-'+width+'.png')});await page.locator('svg[aria-label*="受信振動数は時刻ゼロ"]').screenshot({path:info.outputPath('mix002-graph-'+width+'.png')});await player.screenshot({path:info.outputPath('mix002-'+width+'.png')});
       }
       await player.locator('[data-reset]').click();await expect(slider).toHaveValue('0');
       await play.click();await expect.poll(async()=>Number(await slider.inputValue())).toBeGreaterThan(0);
       await play.click();await expect(play).toHaveText('再生');
-      await page.emulateMedia({media:'print'});await expect(play).toBeHidden();await typography();await scripts();await expect(player.locator('[data-receiver-graphic] svg')).toBeVisible();await expect(player.locator('[data-receiver-graph] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
+      await page.emulateMedia({media:'print'});await expect(play).toBeHidden();await typography();await scripts();await player.screenshot({path:info.outputPath('mix002-print.png')});await expect(player.locator('[data-receiver-graphic] svg')).toBeVisible();await expect(player.locator('[data-receiver-graph] svg')).toBeVisible();await page.emulateMedia({media:'screen'});
 }
