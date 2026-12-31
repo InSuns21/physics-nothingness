@@ -8,11 +8,12 @@
     "摩擦",
     "力のつり合い",
     "グラフ",
-    "数値計算",
-    "場合分け"
+    "場合分け",
+    "近似",
+    "微積分"
   ],
   "difficulty": "D3",
-  "estimatedMinutes": 25,
+  "estimatedMinutes": 35,
   "mathLevel": "high-school",
   "formulaIds": [
     "MEC-FRICTION-01",
@@ -22,61 +23,71 @@
   "prerequisites": [
     "静止摩擦力の上限",
     "指数・対数",
-    "グラフの傾き"
+    "グラフの傾き",
+    "微小角の近似",
+    "合成関数の微分と平均値の定理"
   ],
   "assumptions": [
     "糸は質量・曲げ剛性を無視でき、伸びず、張られている。",
     "円柱は回転せず、糸は円柱の接触部分以外で摩擦を受けない。",
     "糸同士は接触せず、各円柱の静止摩擦係数は一定。"
   ],
-  "problem": "<p>あるおばさんは、図1のように固定された粗い円柱A、Bの表面に一本の糸を順に接触させ、糸の両端につないだ力計を読んでいる。AとBの間では糸は一直線に張られている。A側の端の張力を \\(T_L\\)、円柱間の張力を \\(T_M\\)、B側の端の張力を \\(T_H\\) とし、すべて正とする。</p><p>各円柱で糸が接触する弧の中心角をそれぞれ \\(\\theta_A,\\theta_B\\)（rad）、静止摩擦係数を \\(\\mu_A,\\mu_B\\) とする。おばさんは糸を円柱に接する向きを変えて、各接触角を独立に調整できる。糸が重ならないようにし、円柱は回転しない。糸の質量、伸び、曲げ剛性は無視する。</p><p>一般に、固定円柱に接触する軽く柔らかい糸の両端の張力を \\(T_1,T_2\\) とすると、接触角 \\(\\theta\\)、静止摩擦係数 \\(\\mu\\) のとき、静止できる条件は</p>\\[e^{-\\mu\\theta}\\leq\\frac{T_2}{T_1}\\leq e^{\\mu\\theta}\\]<p>である。この関係を用いてよい。おばさんは一方の端を引く向きに張力差を増やし、両円柱で滑り出す直前の最大の張力比を測る。\\(T_H\\geq T_L\\) とする。</p>",
+  "problem": "<p>あるおばさんは、図1のように固定された粗い円柱A、Bの表面に一本の糸を順に接触させ、糸の両端につないだ力計を読んでいる。AとBの間では糸は一直線に張られている。A側の端の張力を \\(T_L\\)、円柱間の張力を \\(T_M\\)、B側の端の張力を \\(T_H\\) とし、すべて正とする。</p><p>各円柱で糸が接触する弧の中心角をそれぞれ \\(\\theta_A,\\theta_B\\)（rad）、静止摩擦係数を \\(\\mu_A,\\mu_B\\) とする。おばさんは糸を円柱に接する向きを変えて、各接触角を独立に調整できる。糸が重ならないようにし、円柱は回転しない。糸の質量、伸び、曲げ剛性は無視する。</p><p>おばさんはまず、どちらか一方の円柱だけに糸を接触させたとき、両端にどれほど異なる張力を加えても静止できるかを考えた。次に図1の二円柱の配置で、B側へ滑り出す直前の最大の張力比を測る。二円柱の実験では \\(T_H\\geq T_L\\) とする。</p>",
   "diagram": {
     "kind": "svg",
-    "svg": "<svg viewBox=\"0 0 400 215\" role=\"img\" aria-label=\"二本の固定円柱に糸が接し、円柱間の水平直線部と両端の力計をつなぐ\"><g fill=\"#e7edf1\" stroke=\"#526474\" stroke-width=\"2\"><circle cx=\"110\" cy=\"92\" r=\"42\"/><circle cx=\"290\" cy=\"92\" r=\"42\"/></g><g stroke=\"#526474\" stroke-width=\"1.5\"><path d=\"M101 83l18 18m0 -18l-18 18M281 83l18 18m0 -18l-18 18\"/><path d=\"M110 92V50M110 92H68M290 92V50M290 92H332\" stroke-dasharray=\"3 3\"/></g><path d=\"M68 156V92A42 42 0 0 1 110 50H290A42 42 0 0 1 332 92V156\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><g fill=\"#fff\" stroke=\"#526474\" stroke-width=\"1.5\"><rect x=\"54\" y=\"156\" width=\"28\" height=\"32\" rx=\"3\"/><rect x=\"318\" y=\"156\" width=\"28\" height=\"32\" rx=\"3\"/></g><g stroke=\"#526474\"><path d=\"M68 165v14m0 -10h6m-6 6h6M332 165v14m0 -10h6m-6 6h6\"/></g><g fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.5\"><text x=\"110\" y=\"123\" text-anchor=\"middle\">A（固定）</text><text x=\"290\" y=\"123\" text-anchor=\"middle\">B（固定）</text><text x=\"200\" y=\"42\" text-anchor=\"middle\">T_M</text><text x=\"29\" y=\"148\">T_L</text><text x=\"345\" y=\"148\">T_H</text><text x=\"80\" y=\"66\">θ_A</text><text x=\"304\" y=\"66\">θ_B</text><text x=\"200\" y=\"207\" text-anchor=\"middle\">端の力計を読み取る</text></g></svg>",
+    "svg": "<svg viewBox=\"0 0 400 215\" role=\"img\" aria-label=\"二本の固定円柱に糸が接し、円柱間の水平直線部と両端の力計をつなぐ\"><g fill=\"#e7edf1\" stroke=\"#526474\" stroke-width=\"2\"><circle cx=\"110\" cy=\"92\" r=\"42\"/><circle cx=\"290\" cy=\"92\" r=\"42\"/></g><g stroke=\"#526474\" stroke-width=\"1.5\"><path d=\"M101 83l18 18m0 -18l-18 18M281 83l18 18m0 -18l-18 18\"/><path d=\"M110 92V50M110 92H68M290 92V50M290 92H332\" stroke-dasharray=\"3 3\"/></g><path d=\"M68 156V92A42 42 0 0 1 110 50H290A42 42 0 0 1 332 92V156\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><g fill=\"#fff\" stroke=\"#526474\" stroke-width=\"1.5\"><rect x=\"54\" y=\"156\" width=\"28\" height=\"32\" rx=\"3\"/><rect x=\"318\" y=\"156\" width=\"28\" height=\"32\" rx=\"3\"/></g><g stroke=\"#526474\"><path d=\"M68 165v14m0 -10h6m-6 6h6M332 165v14m0 -10h6m-6 6h6\"/></g><g fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.5\"><text x=\"110\" y=\"123\" text-anchor=\"middle\">A（固定）</text><text x=\"290\" y=\"123\" text-anchor=\"middle\">B（固定）</text><text x=\"200\" y=\"42\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">T<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">M</tspan></text><text x=\"29\" y=\"148\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">T<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">L</tspan></text><text x=\"345\" y=\"148\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">T<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">H</tspan></text><text x=\"80\" y=\"66\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">θ<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">A</tspan></text><text x=\"304\" y=\"66\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">θ<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">B</tspan></text><text x=\"200\" y=\"207\" text-anchor=\"middle\">端の力計を読み取る</text></g></svg>",
     "caption": "図1　固定円柱A・Bと糸、力計。接触角は糸が接する弧の中心角で、図は一つの配置例である。"
   },
   "questions": [
     {
       "id": 1,
-      "html": "<p>二本の円柱それぞれの静止条件を用い、両端の張力比 \\(R=T_H/T_L\\) が取り得る最大値 \\(R_{\\max}\\) を \\(\\mu_A,\\mu_B,\\theta_A,\\theta_B\\) で表せ。実際の張力比がこの最大値より小さくても糸が静止できる理由を述べよ。</p>"
+      "html": "<p>単一の固定円柱に糸が中心角 \\(\\theta\\)（rad）だけ接している。静止摩擦係数を \\(\\mu\\)、接触の始点・終点の張力を \\(T_1,T_2>0\\) とする。始点から糸に沿って測った中心角を \\(\\varphi\\)、その位置の張力を \\(T(\\varphi)\\) とする。張力は滑らかに変化すると考えてよい。</p><p>(a) 角度 \\(\\varphi\\) から \\(\\varphi+\\Delta\\varphi\\) までの短い糸を考える。両端の張力は \\(T\\) と \\(T+\\Delta T\\) である。円柱から受ける垂直抗力の大きさの総和を \\(N\\)、摩擦力の符号付きの大きさの総和を \\(F\\)（角度が増す向きを正）とする。弧の中点における法線・接線方向の力のつり合いから、\\(\\Delta\\varphi\\) が十分小さいときの \\(N,F\\) を求めよ。ただし、微小弧では接触力の方向の変化を無視して一次まで考えてよい。 \\(\\sin u\\simeq u,\\ \\cos u\\simeq1\\) を用いよ。</p><p>(b) 静止摩擦力の条件から、\\(\\Delta\\varphi\\to0\\) の極限で \\(\\frac{d}{d\\varphi}\\ln\\frac{T(\\varphi)}{T_1}\\) が取り得る範囲を求めよ。</p><p>(c) 平均値の定理を利用して、糸が静止できる \\(T_2/T_1\\) の範囲を \\(\\mu,\\theta\\) で表せ。範囲内の張力比が実際に力のつり合いを満たせることも、\\(T(\\varphi)=T_1e^{k\\varphi}\\)（\\(k\\) は定数）という張力分布を考えて説明せよ。</p>"
     },
     {
       "id": 2,
-      "html": "<p>正の角 \\(x\\) を用い、接触角を \\((\\theta_A,\\theta_B)=(x,x),(2x,x)\\) としたときの限界張力比をそれぞれ \\(R_1,R_2\\) とする。この二つの測定値から \\(\\mu_A,\\mu_B\\) をそれぞれ表せ。</p><p>実際に \\(x=\\pi/2\\)、\\(R_1=6.0\\)、\\(R_2=12\\) だった。摩擦係数を有効数字2桁で求めよ。ただし \\(\\ln 2=0.693,\\ \\ln 3=1.10,\\ \\pi=3.14\\) としてよい。</p>"
+      "html": "<p>二本の円柱それぞれの静止条件を用い、両端の張力比 \\(R=T_H/T_L\\) が取り得る最大値 \\(R_{\\max}\\) を \\(\\mu_A,\\mu_B,\\theta_A,\\theta_B\\) で表せ。実際の張力比がこの最大値より小さくても糸が静止できる理由を述べよ。</p>"
     },
     {
       "id": 3,
-      "html": "<p>今度は \\((\\theta_A,\\theta_B)=(x,2x)\\) とする。新たな限界張力比を \\(R_1,R_2\\) で表し、問2の測定値で求めよ。また、この二つの摩擦係数を一種類の接触角配置だけでは決められない理由を説明せよ。</p>"
+      "html": "<p>正の角 \\(x\\) を用い、接触角を \\((\\theta_A,\\theta_B)=(x,x),(2x,x)\\) としたときの限界張力比をそれぞれ \\(R_1,R_2\\) とする。この二つの測定値から \\(\\mu_A,\\mu_B\\) をそれぞれ表せ。</p><p>実際に \\(x=\\pi/2\\)、\\(R_1=6.0\\)、\\(R_2=12\\) だった。摩擦係数を有効数字2桁で求めよ。ただし \\(\\ln 2=0.693,\\ \\ln 3=1.10,\\ \\pi=3.14\\) としてよい。</p>"
     },
     {
       "id": 4,
-      "html": "<p>問3の配置において、\\(T_L=0.20\\,\\mathrm{N}\\)、\\(T_H=3.0\\,\\mathrm{N}\\) とした。糸が静止できるか判断し、静止できるなら中間張力 \\(T_M\\) が取り得る範囲を有効数字2桁で示せ。静止条件だけから \\(T_M\\) は一意に決まるか。</p>"
+      "html": "<p>今度は \\((\\theta_A,\\theta_B)=(x,2x)\\) とする。新たな限界張力比を \\(R_1,R_2\\) で表し、問3の測定値で求めよ。また、この二つの摩擦係数を一種類の接触角配置だけでは決められない理由を説明せよ。</p>"
     },
     {
       "id": 5,
+      "html": "<p>問4の配置において、\\(T_L=0.20\\,\\mathrm{N}\\)、\\(T_H=3.0\\,\\mathrm{N}\\) とした。糸が静止できるか判断し、静止できるなら中間張力 \\(T_M\\) が取り得る範囲を有効数字2桁で示せ。静止条件だけから \\(T_M\\) は一意に決まるか。</p>"
+    },
+    {
+      "id": 6,
       "html": "<p>B側の接触角を \\(x\\) に固定してA側の角を \\(0\\leq\\theta_A\\leq 2x\\) の範囲で変える。横軸を \\(\\theta_A\\)（rad）、縦軸を \\(\\ln R_{\\max}\\) としたグラフの概形を描き、傾きと切片の物理的意味を答えよ。A側を接触させない極限 \\(\\theta_A=0\\) で \\(T_L=0.20\\,\\mathrm{N}\\) のとき、静止できる \\(T_H\\) の最大値を求めよ。</p>"
     }
   ],
   "solution": [
     {
       "id": 1,
-      "html": "<p>各円柱で限界張力比の条件を適用します。A、Bの順に</p>\\[e^{-\\mu_A\\theta_A}\\leq\\frac{T_M}{T_L}\\leq e^{\\mu_A\\theta_A},\\qquad e^{-\\mu_B\\theta_B}\\leq\\frac{T_H}{T_M}\\leq e^{\\mu_B\\theta_B}.\\]<p>張力は正なので上限を掛け合わせられます。中間張力が消え、</p>\\[\\frac{T_H}{T_L}\\leq e^{\\mu_A\\theta_A+\\mu_B\\theta_B}.\\]<p>両方がB側へ滑り出す直前に上限の等号が成立するので、</p>\\[\\boxed{R_{\\max}=e^{\\mu_A\\theta_A+\\mu_B\\theta_B}}.\\]<p>静止摩擦力は必要な大きさだけ働き、常に限界の大きさを取るわけではありません。限界比より小さいときにも、両面の張力比がそれぞれ許容範囲にあればつり合います。円柱が固定されているため、滑らかな滑車のように張力が必ず等しいと置いてはいけません。</p>"
+      "html": "<p><strong>(a) 微小弧の力のつり合い</strong></p><figure><svg viewBox=\"0 0 400 280\" role=\"img\" aria-label=\"微小円弧の自由物体図。糸の両端の接線方向に張力、弧の中点に外向き垂直抗力と正方向を右とした摩擦力が働く\"><g fill=\"none\" stroke=\"#526474\" stroke-width=\"1.4\"><path d=\"M159 137.2L200 250L241 137.2\" stroke-dasharray=\"4 4\"/><path d=\"M188 217A35 35 0 0 1 212 217\"/><path d=\"M200 130V38M200 130H280\" stroke-dasharray=\"3 4\" opacity=\".5\"/></g><path d=\"M159 137.2A120 120 0 0 1 241 137.2\" stroke=\"#195f99\" stroke-width=\"4\" fill=\"none\"/><g fill=\"none\" stroke=\"#a34436\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M159 137.2L84 164.5l10 -9m-10 9 13 1\"/><path d=\"M241 137.2L316 164.5l-13 1m13 -1 -10 -9\"/><path d=\"M200 130V58l-5 10m5 -10 5 10\"/><path d=\"M200 130H268l-10 -5m10 5 -10 5\"/></g><g fill=\"#263746\" font-size=\"16\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"65\" y=\"188\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">T</text><text x=\"278\" y=\"188\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">T<tspan font-style=\"normal\"> + </tspan>ΔT</text><text x=\"210\" y=\"65\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">N</text><text x=\"247\" y=\"115\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">F</text><text x=\"215\" y=\"233\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">Δφ</text><text x=\"194\" y=\"269\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">O</text><text x=\"276\" y=\"119\" font-size=\"12\">正方向</text></g></svg><figcaption>図2　短い糸の自由物体図。中心角は見やすく誇張。摩擦力の矢印は符号の正方向を示し、実際の向きは符号で決まる。</figcaption></figure><p>弧の中点の接線と両端の接線がなす角はそれぞれ \\(\\Delta\\varphi/2\\) です。張力の法線方向の成分はともに内向き、接線方向の成分は互いに逆向きです。接触力の向きの変化による高次の項を無視すると、</p>\\[N\\simeq(2T+\\Delta T)\\sin\\frac{\\Delta\\varphi}{2}\\]\\[F\\simeq-\\Delta T\\cos\\frac{\\Delta\\varphi}{2}.\\]<p>微小角の近似を用いると一次まで</p>\\[\\boxed{N\\simeq T\\Delta\\varphi,\\qquad F\\simeq-\\Delta T}.\\]<p>張力が大きいほど円柱に押し付けられる力も大きくなることが重要です。</p><p><strong>(b) 静止摩擦の上限</strong></p><p>各接触点での静止摩擦力の大きさは垂直抗力の \\(\\mu\\) 倍以下なので、符号付き摩擦力の総和も \\(|F|\\leq\\mu N\\) を満たします。一次の関係を代入し、正の \\(\\Delta\\varphi\\) で割って極限を取ります。</p>\\[\\left|\\frac{dT}{d\\varphi}\\right|\\leq\\mu T.\\]<p>\\(T>0\\) であり、合成関数の微分から</p>\\[\\frac{d}{d\\varphi}\\ln\\frac{T(\\varphi)}{T_1}=\\frac{1}{T}\\frac{dT}{d\\varphi}.\\]<p>したがって求める範囲は</p>\\[\\boxed{-\\mu\\leq\\frac{d}{d\\varphi}\\ln\\frac{T(\\varphi)}{T_1}\\leq\\mu}.\\]<p><strong>(c) 接触全体での静止条件</strong></p><p>\\(g(\\varphi)=\\ln(T(\\varphi)/T_1)\\) とおきます。\\(\\theta>0\\) の場合、平均値の定理から \\(0<c<\\theta\\) を満たすある \\(c\\) に対して</p>\\[\\frac{g(\\theta)-g(0)}{\\theta}=g'(c).\\]<p>ここで \\(g(0)=0,\\ g(\\theta)=\\ln(T_2/T_1)\\) なので、</p>\\[-\\mu\\theta\\leq\\ln\\frac{T_2}{T_1}\\leq\\mu\\theta.\\]<p>指数関数は単調に増加するため、</p>\\[\\boxed{e^{-\\mu\\theta}\\leq\\frac{T_2}{T_1}\\leq e^{\\mu\\theta}}.\\]<p>この範囲内なら \\(k=\\ln(T_2/T_1)/\\theta\\) として \\(T(\\varphi)=T_1e^{k\\varphi}\\) を選べます。両端で指定された張力 \\(T_1,T_2\\) を取り、各微小弧で必要な摩擦力と垂直抗力の大きさの比は極限で \\(|k|\\leq\\mu\\) です。したがって理想モデルのつり合いを満たす分布が存在します。等号では全接触部で摩擦が限界に達します。接触角が0なら接触による張力差は生じず、\\(T_2=T_1\\) となります。 \\(\\mu=0\\) でも同じ結論です。</p>"
     },
     {
       "id": 2,
-      "html": "<p>問1の式の自然対数を取れば、接触角についての一次式になります。</p>\\[\\ln R_1=x(\\mu_A+\\mu_B),\\qquad \\ln R_2=x(2\\mu_A+\\mu_B).\\]<p>後者から前者を引いてA側の寄与を取り出します。</p>\\[\\boxed{\\mu_A=\\frac{\\ln(R_2/R_1)}{x}},\\quad\\boxed{\\mu_B=\\frac{\\ln(R_1^2/R_2)}{x}}.\\]<p>測定値を代入すると \\(R_2/R_1=2,\\ R_1^2/R_2=3\\) です。</p>\\[\\mu_A=\\frac{2\\ln2}{\\pi}\\simeq\\boxed{0.44},\\qquad \\mu_B=\\frac{2\\ln3}{\\pi}\\simeq\\boxed{0.70}.\\]<p>摩擦係数は無次元です。両面の寄与は異なります。</p>"
+      "html": "<p>問1で導いた静止条件を各円柱に適用します。A、Bの順に</p>\\[e^{-\\mu_A\\theta_A}\\leq\\frac{T_M}{T_L}\\leq e^{\\mu_A\\theta_A},\\qquad e^{-\\mu_B\\theta_B}\\leq\\frac{T_H}{T_M}\\leq e^{\\mu_B\\theta_B}.\\]<p>張力は正なので上限を掛け合わせられます。中間張力が消え、</p>\\[\\frac{T_H}{T_L}\\leq e^{\\mu_A\\theta_A+\\mu_B\\theta_B}.\\]<p>両方がB側へ滑り出す直前に上限の等号が成立するので、</p>\\[\\boxed{R_{\\max}=e^{\\mu_A\\theta_A+\\mu_B\\theta_B}}.\\]<p>静止摩擦力は必要な大きさだけ働き、常に限界の大きさを取るわけではありません。限界比以下なら、指数の配分を例えば両円柱の限界指数に比例させれば、両面の条件を同時に満たす中間張力が存在します（両面の限界指数が0なら張力比は1だけです）。円柱が固定されているため、滑らかな滑車のように張力が必ず等しいと置いてはいけません。</p>"
     },
     {
       "id": 3,
-      "html": "<p>新しい配置での指数は \\(\\mu_A x+2\\mu_Bx\\) です。問2の二式でこの量を組み立てます。</p>\\[\\begin{aligned}\\ln R_3&=3\\ln R_1-\\ln R_2,\\\\R_3&=\\frac{R_1^3}{R_2}.\\end{aligned}\\]\\[\\boxed{R_3=\\frac{6.0^3}{12}=18}.\\]<p>接触角配置が一種類だけなら、観測から分かるのは \\(\\mu_A\\theta_A+\\mu_B\\theta_B\\) という組み合わせだけです。二つの未知数に対して独立な式が一つしかありません。角度を独立に変更することで、それぞれを決定できます。</p>"
+      "html": "<p>問2の式の自然対数を取れば、接触角についての一次式になります。</p>\\[\\ln R_1=x(\\mu_A+\\mu_B),\\qquad \\ln R_2=x(2\\mu_A+\\mu_B).\\]<p>後者から前者を引いてA側の寄与を取り出します。</p>\\[\\boxed{\\mu_A=\\frac{\\ln(R_2/R_1)}{x}},\\quad\\boxed{\\mu_B=\\frac{\\ln(R_1^2/R_2)}{x}}.\\]<p>測定値を代入すると \\(R_2/R_1=2,\\ R_1^2/R_2=3\\) です。</p>\\[\\mu_A=\\frac{2\\ln2}{\\pi}\\simeq\\boxed{0.44},\\qquad \\mu_B=\\frac{2\\ln3}{\\pi}\\simeq\\boxed{0.70}.\\]<p>摩擦係数は無次元です。両面の寄与は異なります。</p>"
     },
     {
       "id": 4,
-      "html": "<p>両端の比は \\(R=3.0/0.20=15\\) で、限界比18を下回ります。中間張力の範囲を両方の円柱の条件から確認します。\\(e^{\\mu_A x}=2,\\ e^{2\\mu_B x}=9\\) なので、</p>\\[\\frac{T_L}{2}\\leq T_M\\leq 2T_L,\\qquad \\frac{T_H}{9}\\leq T_M\\leq9T_H.\\]<p>両者を同時に満たす範囲は</p>\\[\\max\\left(\\frac{T_L}{2},\\frac{T_H}{9}\\right)\\leq T_M\\leq\\min(2T_L,9T_H).\\]<p>代入すると</p>\\[\\frac13\\,\\mathrm N\\leq T_M\\leq0.40\\,\\mathrm N.\\]<p>有効数字2桁の表示は <strong>約0.33 N以上、0.40 N以下</strong> です（下限の丸め前は \\(1/3\\,\\mathrm N\\)）。範囲が空でないので静止可能です。静止摩擦は限界値に固定されないため、条件だけでは中間張力は一意に決まりません。</p>"
+      "html": "<p>新しい配置での指数は \\(\\mu_A x+2\\mu_Bx\\) です。問3の二式でこの量を組み立てます。</p>\\[\\begin{aligned}\\ln R_3&=3\\ln R_1-\\ln R_2,\\\\R_3&=\\frac{R_1^3}{R_2}.\\end{aligned}\\]\\[\\boxed{R_3=\\frac{6.0^3}{12}=18}.\\]<p>接触角配置が一種類だけなら、観測から分かるのは \\(\\mu_A\\theta_A+\\mu_B\\theta_B\\) という組み合わせだけです。二つの未知数に対して独立な式が一つしかありません。角度を独立に変更することで、それぞれを決定できます。</p>"
     },
     {
       "id": 5,
-      "html": "<p>問1を対数にすると、B側を固定しているので</p>\\[\\ln R_{\\max}=\\mu_A\\theta_A+\\mu_B x.\\]<p>傾きは \\(\\mu_A\\)、切片はB側だけで決まる限界張力比の自然対数 \\(\\mu_Bx=\\ln3\\) です。問2の二つの測定点を通ります。</p><figure><svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"接触角を横軸、限界張力比の自然対数を縦軸に取ると切片 ln3、傾き μA の直線\"><g stroke=\"#526474\" fill=\"none\"><path d=\"M54 18V190H370\"/><path d=\"M54 124H350M54 82.5H350M54 41H350\" stroke-dasharray=\"4 4\" opacity=\".55\"/></g><path d=\"M54 124L350 41\" stroke=\"#195f99\" stroke-width=\"2.5\"/><g fill=\"#195f99\"><circle cx=\"54\" cy=\"124\" r=\"4\"/><circle cx=\"202\" cy=\"82.5\" r=\"4\"/><circle cx=\"350\" cy=\"41\" r=\"4\"/></g><g fill=\"#263746\" font-size=\"13\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.5\"><text x=\"6\" y=\"14\">ln R_max</text><text x=\"15\" y=\"128\">ln 3</text><text x=\"15\" y=\"86.5\">ln 6</text><text x=\"9\" y=\"45\">ln 12</text><text x=\"30\" y=\"194\">0</text><text x=\"47\" y=\"207\">0</text><text x=\"190\" y=\"207\">π/2</text><text x=\"345\" y=\"207\">π</text><text x=\"250\" y=\"227\">θ_A (rad)</text><text x=\"222\" y=\"63\">傾き μ_A</text></g></svg><figcaption>図2　B側の接触角を固定したときの限界張力比。縦軸は自然対数。</figcaption></figure><p>A側の接触角が0なら、その面で張力差を生むことはできません。B側だけで \\(R_{\\max}=e^{\\mu_B x}=3\\) なので、</p>\\[\\boxed{T_{H,\\max}=3T_L=0.60\\,\\mathrm N}.\\]<p>糸を引く方向や円柱間の張力を誤って仮定せず、二つの静止条件が満たされているかを確認することが大切です。</p>"
+      "html": "<p>両端の比は \\(R=3.0/0.20=15\\) で、限界比18を下回ります。中間張力の範囲を両方の円柱の条件から確認します。\\(e^{\\mu_A x}=2,\\ e^{2\\mu_B x}=9\\) なので、</p>\\[\\frac{T_L}{2}\\leq T_M\\leq 2T_L,\\qquad \\frac{T_H}{9}\\leq T_M\\leq9T_H.\\]<p>両者を同時に満たす範囲は</p>\\[\\max\\left(\\frac{T_L}{2},\\frac{T_H}{9}\\right)\\leq T_M\\leq\\min(2T_L,9T_H).\\]<p>代入すると</p>\\[\\frac13\\,\\mathrm N\\leq T_M\\leq0.40\\,\\mathrm N.\\]<p>有効数字2桁の表示は <strong>約0.33 N以上、0.40 N以下</strong> です（下限の丸め前は \\(1/3\\,\\mathrm N\\)）。範囲が空でないので静止可能です。静止摩擦は限界値に固定されないため、条件だけでは中間張力は一意に決まりません。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>問2を対数にすると、B側を固定しているので</p>\\[\\ln R_{\\max}=\\mu_A\\theta_A+\\mu_B x.\\]<p>傾きは \\(\\mu_A\\)、切片はB側だけで決まる限界張力比の自然対数 \\(\\mu_Bx=\\ln3\\) です。問3の二つの測定点を通ります。</p><figure><svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"接触角を横軸、限界張力比の自然対数を縦軸に取ると切片 ln3、傾き μA の直線\"><g stroke=\"#526474\" fill=\"none\"><path d=\"M54 18V190H370\"/><path d=\"M54 124H350M54 82.5H350M54 41H350\" stroke-dasharray=\"4 4\" opacity=\".55\"/></g><path d=\"M54 124L350 41\" stroke=\"#195f99\" stroke-width=\"2.5\"/><g fill=\"#195f99\"><circle cx=\"54\" cy=\"124\" r=\"4\"/><circle cx=\"202\" cy=\"82.5\" r=\"4\"/><circle cx=\"350\" cy=\"41\" r=\"4\"/></g><g fill=\"#263746\" font-size=\"13\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2.5\"><text x=\"6\" y=\"14\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\"><tspan font-style=\"normal\">ln </tspan>R<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">max</tspan></text><text x=\"15\" y=\"128\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\"><tspan font-style=\"normal\">ln </tspan>3</text><text x=\"15\" y=\"86.5\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\"><tspan font-style=\"normal\">ln </tspan>6</text><text x=\"9\" y=\"45\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\"><tspan font-style=\"normal\">ln </tspan>12</text><text x=\"30\" y=\"194\">0</text><text x=\"47\" y=\"207\">0</text><text x=\"190\" y=\"207\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">π/2</text><text x=\"345\" y=\"207\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">π</text><text x=\"250\" y=\"227\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">θ<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">A</tspan><tspan font-style=\"normal\"> (rad)</tspan></text><text x=\"222\" y=\"63\">傾き <tspan style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\">μ<tspan baseline-shift=\"sub\" font-size=\"72%\" font-style=\"normal\">A</tspan></tspan></text></g></svg><figcaption>図3　B側の接触角を固定したときの限界張力比。縦軸は自然対数。</figcaption></figure><p>A側の接触角が0なら、その面で張力差を生むことはできません。B側だけで \\(R_{\\max}=e^{\\mu_B x}=3\\) なので、</p>\\[\\boxed{T_{H,\\max}=3T_L=0.60\\,\\mathrm N}.\\]<p>糸を引く方向や円柱間の張力を誤って仮定せず、二つの静止条件が満たされているかを確認することが大切です。</p>"
     }
   ],
   "numericalResult": "摩擦係数A 0.44、B 0.70、第三条件の限界張力比18。中間張力の範囲は1/3 N〜0.40 N、A非接触時の端の張力上限0.60 N。",
@@ -87,35 +98,36 @@
   ],
   "formatEvidence": {
     "numerical": [
-      2,
       3,
       4,
-      5
+      5,
+      6
     ],
     "graph": [
-      5
+      6
     ],
     "qualitative": [
       1,
-      3,
+      2,
       4,
-      5
+      5,
+      6
     ]
   },
   "animation": {
     "kind": "capstan-pair",
-    "afterQuestion": 5,
+    "afterQuestion": 6,
     "params": {
       "muA": 0.4412712003053032,
       "muB": 0.6993983051321196,
       "low": 0.2
     },
-    "caption": "図3　二円柱の接触角と端の張力比を変えた静止可能性の比較。滑り出した後の運動は表示しない。",
+    "caption": "図4　二円柱の接触角と端の張力比を変えた静止可能性の比較。滑り出した後の運動は表示しない。",
     "learningGoal": "端の張力比が限界より小さい場合の静止可能範囲と、限界を超える場合を比較する。"
   },
   "lecture": {
     "title": "張力が変わる糸と静止摩擦",
-    "html": "<p>滑らかな滑車では軽い糸に沿った張力を等しいとみなせますが、粗面を通る糸では接触面の静止摩擦力によって張力が変わります。接触角が増えると、張力差を支える余地も増えます。接触角が0または摩擦係数が0なら、与えた関係は \\(T_1=T_2\\) に戻ります。</p><p>より詳しく考えると、短い接触弧に対する円柱の垂直抗力の大きさは張力と弧の中心角に比例します。限界の摩擦力もそれに比例するため、接触角に対する張力の変化は指数的になります。通常の解法ではこの関係を既知として使います。現実のロープでは曲げ剛性や摩擦係数のばらつきがあり、理想モデルからずれることがあります。</p>"
+    "html": "<p>問1で導いた関係をオイラー・アイテルワインの式、またはキャプスタンの式と呼びます。摩擦が一様に限界に達した場合は張力が接触角に対して指数関数的に変化します。静止していて限界未満なら張力分布は一般に一意ではありません。</p><p>円柱半径を \\(r\\)、糸に沿った長さを \\(s=r\\varphi\\) とすると、単位長さあたりの垂直抗力の大きさは \\(p=T/r\\)、摩擦力は \\(q=-dT/ds\\) です。摩擦条件は \\(|q|\\leq\\mu p\\) となります。半径が小さいと同じ張力でも単位長さあたりの垂直抗力は大きくなりますが、同じ接触角での弧の長さは短くなるので、端の張力比の限界には半径が現れません。</p><p>動摩擦係数が一定で、軽い糸が固定円柱の全接触部で滑る理想モデルでは、静止摩擦の不等号は動摩擦の等号に置き換わります。滑る向きに沿って張力は増加し、両端の比は \\(e^{\\mu_k\\theta}\\) となります。現実のロープでは曲げ剛性や摩擦係数のばらつき、発熱などによって理想モデルからずれます。</p>"
   },
   "column": {
     "person": "おばさん",
@@ -125,7 +137,7 @@
     {
       "title": "物理チャレンジ2006 応募理論問題 第1問",
       "url": "https://www.jpho.jp/challenge/media-download/835/f39e82ff334546e7/PDF/",
-      "scope": "2026-12-31 本文p3–4確認。固定円柱と糸の接触摩擦という一般機構のみ参考。原問の人物、負荷、数値、図、誘導は不使用。原典画像未取得。"
+      "scope": "2026-12-31 本文p3–4および図1–3再確認。固定円柱と糸の接触摩擦、局所つり合いから限界張力比へ至る物理的学習目標を参考。正多角柱の設問列、原問の人物・負荷・数値・図・表現は不使用。"
     },
     {
       "title": "Engineering Statics: Flexible Belts",
@@ -133,6 +145,6 @@
       "scope": "2026-12-31 限界張力比の一般法則を独立確認。文章・図・数値は不使用。"
     }
   ],
-  "rightsReview": "固定粗面円柱という一般機構を維持し、二円柱直列・角度変更・中間張力の不定性の逆問題を独立設計。原典の創作的表現・数値・図・誘導・人物は転用しない。第三者素材なし。原典画像・転載翻案の許諾は未確認。",
-  "verification": "文字式優先の全小問自己試解、指数・対数の逆算、静止条件の区間積、無摩擦と零接触角の極限、数値・単位を検算。人間独立試解と手元目視は未実施。"
+  "rightsReview": "固定粗面円柱という一般機構を維持。原典p3–4図版を再確認し、正多角柱の段階構成は転用せず、独立した微小弧の法線・接線成分と平均値の定理で標準法則を導出する。既存二円柱の独立実験を応用として維持。原典固有の表現・数値・図・人物・設問列は不使用。第三者素材なし。転載翻案の許諾は未確認。",
+  "verification": "微小弧の法線・接線の符号と一次近似、対数微分、平均値の定理、指数分布による十分性、両端交換・無摩擦・零接触角を自己検算。既存全小問の指数・対数・区間積・数値・単位を再検算。独立した人間試解と手元の実ブラウザ目視は未実施。"
 }
