@@ -1,0 +1,152 @@
+{
+  "id": "THM-024",
+  "title": "ばね付きピストンの高さを測り続けるおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "力のつり合い",
+    "断熱",
+    "保存則",
+    "グラフ",
+    "誤差"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-HOOKE-01",
+    "MEC-NEWTON-01",
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-ADIABATIC-01",
+    "THM-WORK-01",
+    "THM-FIRST-01",
+    "THM-HEAT-01"
+  ],
+  "prerequisites": [
+    "力のつり合いとフックの法則",
+    "理想気体の状態方程式",
+    "熱力学第一法則と比熱"
+  ],
+  "assumptions": [
+    "容器とピストンは断熱性をもち、ばね・ピストンの質量、摩擦、漏れ、固体の熱容量（球を除く）を無視する。ばねはフックの法則に従い、球の体積は下室の体積に比べ無視できる。",
+    "下室の気体は単原子分子理想気体とし、物質量は一定。ピストンは全過程で力のつり合いを保つほどゆっくり動く。気体と金属球はそれぞれ温度が一様とみなせる。"
+  ],
+  "problem": "<p>あるおじさんは、鉛直に置いた断熱容器をピストンで上下に分け、容器の天井とピストンをばねで結んだ。上室には弁を介して真空ポンプを接続し、下室の底には質量 \\(M\\)、比熱 \\(c\\) の金属球を置いた。</p><p>ピストンの断面積を \\(S\\)、ばね定数を \\(k\\)、下室の気体の未知の物質量を \\(n\\)、気体定数を \\(R\\) とする。底からピストン下面までの高さを \\(h\\)、下室の気体の絶対圧を \\(p\\)、上室の絶対圧を \\(q\\) とする。</p><p>最初は高さ \\(h_0\\) でばねが自然長にあり、球と下室の気体はともに温度 \\(T_0\\) である。おじさんは上室の気体を排出した。下室の気体と球との熱交換が無視できる間に、上室が真空になり、高さが \\(h_1\\) になった（状態1）。この時点で弁を閉じ、そのまま待つと球と気体が同温となり、高さが \\(h_2\\) になった（状態2）。実験では \\(h_2>h_1>h_0\\) であり、球と気体は容器外と熱を交換しない。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 270\" role=\"img\" aria-label=\"鉛直断熱容器の内部をピストンで二室に分け、天井とピストンをばねで結び、上室の弁を真空ポンプにつなぐ。金属球は下室の底に接している。\">\n<rect x=\"110\" y=\"157\" width=\"134\" height=\"86\" fill=\"#ffedd5\"/><rect x=\"110\" y=\"23\" width=\"134\" height=\"125\" fill=\"#e9f1f9\"/>\n<path d=\"M110 23H244V243H110Z\" fill=\"none\" stroke=\"#344658\" stroke-width=\"3\"/>\n<rect x=\"110\" y=\"148\" width=\"134\" height=\"9\" fill=\"#9aaebb\" stroke=\"#344658\" stroke-width=\"2\"/>\n<path d=\"M177 23V35L162 43L192 53L162 63L192 73L162 83L192 93L162 103L192 113L162 123L177 133V148\" fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"/>\n<circle cx=\"207\" cy=\"234\" r=\"9\" fill=\"#aab8c2\" stroke=\"#344658\" stroke-width=\"1.5\"/>\n<path d=\"M244 47H268M292 47H312\" stroke=\"#344658\" stroke-width=\"3\"/><path d=\"M268 40L292 54V40L268 54Z\" fill=\"#fff\" stroke=\"#344658\" stroke-width=\"1.5\"/><path d=\"M280 47V31H289M271 31H280\" fill=\"none\" stroke=\"#344658\" stroke-width=\"1.5\"/><rect x=\"312\" y=\"32\" width=\"105\" height=\"30\" rx=\"3\" fill=\"#e9eef3\" stroke=\"#344658\" stroke-width=\"1.5\"/>\n<path d=\"M110 157H67M110 243H67M75 157V243M70 157H80M70 243H80M244 152H273M216 234L277 218M192 73L252 92\" stroke=\"#788b9c\" stroke-width=\"1.2\" fill=\"none\"/>\n<g font-size=\"14\" fill=\"#263746\" stroke=\"white\" stroke-width=\"2\" paint-order=\"stroke fill\"><text x=\"364\" y=\"51\" text-anchor=\"middle\">真空ポンプ</text><text x=\"280\" y=\"76\" text-anchor=\"middle\">弁</text><text x=\"260\" y=\"96\">ばね</text><text x=\"280\" y=\"157\">ピストン</text><text x=\"281\" y=\"220\">金属球</text><text x=\"121\" y=\"113\">上室</text><text x=\"125\" y=\"188\">下室</text><text x=\"53\" y=\"205\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\">h<tspan baseline-shift=\"sub\" font-size=\"10\" font-style=\"normal\">0</tspan></text></g></svg>",
+    "caption": "図1　排気前の装置。寸法は模式的に示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>ピストンの力のつり合いから \\(p\\) と \\(q,h\\) の関係を求めよ。排気中の下室の気体について、準静的断熱変化では \\(TV^{2/3}\\) が一定であることを用いてよい。状態1の温度 \\(T_1\\) と、実験から定まる \\(nR\\) をそれぞれ高さなどで表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>上室を真空に保ったままの状態2の温度 \\(T_2\\) を、\\(T_1,h_0,h_1,h_2\\) で表せ。金属球から気体への熱移動によってこの状態に達するためには、\\(T_2\\) はどの範囲になければならないか。理由とともに述べよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>横軸を \\(h\\)、縦軸を \\(p\\) とするグラフに、最初の状態から状態1、状態2までの曲線または直線を描け。状態1から状態2までに下室の気体がした仕事 \\(W_{12}\\) をグラフの面積から求め、ばねの弾性エネルギーの増加と一致することを示せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>状態1から状態2の間に球が失った熱量を、気体の内部エネルギー変化と仕事を使って表し、球の比熱 \\(c\\) を求める式を導け。ばねのエネルギー変化を無視して比熱を推定した場合の相対的な過小評価の割合を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>おじさんの記録は \\(h_0=0.0800\\ \\mathrm{m}\\)、\\(h_1=0.270\\ \\mathrm{m}\\)、\\(h_2=0.300\\ \\mathrm{m}\\)、\\(T_0=4.50\\times10^2\\ \\mathrm{K}\\) であった。また \\(S=0.100\\ \\mathrm{m^2}\\)、\\(k=1.00\\times10^4\\ \\mathrm{N/m}\\)、\\(M=4.00\\times10^{-3}\\ \\mathrm{kg}\\)、\\(R=8.31\\ \\mathrm{J/(mol\\cdot K)}\\) とする。\\(T_1,T_2,n,W_{12},c\\) および問4の相対的な過小評価の割合を有効数字3桁で求めよ。途中で丸めないこと。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>ピストンは質量を無視できるので、上向きの圧力による力と、下向きの圧力およびばねの力がつり合います。</p><figure><svg viewBox=\"0 0 420 150\" role=\"img\" aria-label=\"ピストンに作用する力。下面の気体圧力による上向きの力、上室の気体圧力と圧縮されたばねによる下向きの力。\"><rect x=\"135\" y=\"72\" width=\"150\" height=\"9\" fill=\"#aab8c2\" stroke=\"#344658\" stroke-width=\"2\"/><g stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"><path d=\"M210 128V84l-5 8m5-8 5 8\"/></g><g stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"><path d=\"M170 21V69l-5-8m5 8 5-8M250 21V69l-5-8m5 8 5-8\"/></g><g font-size=\"14\" fill=\"#263746\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\"><text x=\"155\" y=\"16\">qS</text><text x=\"240\" y=\"16\">k(h − h<tspan baseline-shift=\"sub\" font-size=\"10\" font-style=\"normal\">0</tspan>)</text><text x=\"224\" y=\"120\">pS</text></g></svg><figcaption>図2　上昇中のピストンに働く力。真空では上室の圧力による力が消える。</figcaption></figure>\\[(p-q)S=k(h-h_0),\\qquad p=q+\\frac{k}{S}(h-h_0).\\]<p>下室の体積は \\(V=Sh\\) であり、排気中は下室の気体だけが断熱変化します。球の温度は \\(T_0\\) に保たれています。したがって</p>\\[T_1(Sh_1)^{2/3}=T_0(Sh_0)^{2/3},\\quad \\boxed{T_1=T_0\\left(\\frac{h_0}{h_1}\\right)^{2/3}}.\\]<p>状態1では \\(q=0\\) です。力のつり合いと状態方程式を組み合わせて</p>\\[p_1=\\frac{k(h_1-h_0)}{S},\\qquad nRT_1=p_1Sh_1=k h_1(h_1-h_0).\\]\\[\\boxed{nR=\\frac{k h_1(h_1-h_0)}{T_1}}.\\]<p>この式により物質量を直接測らなくても、排気前後の高さと初期温度から校正できます。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>真空中での力のつり合いは状態2でも成立します。</p>\\[p_2=\\frac{k(h_2-h_0)}{S},\\qquad nRT_2=k h_2(h_2-h_0).\\]<p>問1の状態1の式との比を取ると、同じ気体量とばね定数が消えます。</p>\\[\\boxed{T_2=T_1\\frac{h_2(h_2-h_0)}{h_1(h_1-h_0)}}.\\]<p>\\(h_2>h_1>h_0\\) であるため、気体の温度は \\(T_1\\) より高くなります。一方、球は初期温度 \\(T_0\\) から冷えて熱を渡したので、有限の正の熱容量の球があるとき、\\(\\boxed{T_1\\lt T_2\\lt T_0}\\) が必要です。\\(T_2=T_0\\) では球の温度低下がゼロになり、気体が必要とする正の熱量を供給できません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>排気前の圧力は \\(p_0=nRT_0/(Sh_0)\\) です。排気中は \\(pSh=nRT\\) と断熱関係より</p>\\[p=p_0\\left(\\frac{h_0}{h}\\right)^{5/3}\\quad(h_0\\le h\\le h_1).\\]<p>これは右下がりの曲線です。排気後は \\(p=k(h-h_0)/S\\) なので、状態1から右上がりの直線で状態2へ移ります。傾きが \\(k/S\\) であり、直線を延長すると \\(h=h_0\\) で \\(p=0\\) になります。図3の面積は \\(p\\)-\\(h\\) 図なので仕事を得るには断面積 \\(S\\) を掛けます。</p><figure><svg viewBox=\"0 0 430 235\" role=\"img\" aria-label=\"圧力と高さのグラフ。初期状態から状態1までは減少する断熱曲線、状態1から状態2までは増加する直線。状態1と2の間の台形を仕事として色付けした。\"><path d=\"M55 15V185H410\" stroke=\"#344658\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M300 185V144L355 133V185Z\" fill=\"#fddcae\"/><path d=\"M95 185L300 144\" stroke=\"#8795a0\" stroke-dasharray=\"4 4\"/><path d=\"M95 37C125 96 172 135 300 144\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M300 144L355 133\" stroke=\"#a64b21\" stroke-width=\"2.5\"/><path d=\"M95 37V185M355 133V185\" stroke=\"#8795a0\" stroke-dasharray=\"4 4\"/><g fill=\"#263746\"><circle cx=\"95\" cy=\"37\" r=\"4\"/><circle cx=\"300\" cy=\"144\" r=\"4\"/><circle cx=\"355\" cy=\"133\" r=\"4\"/></g><g fill=\"#263746\" font-size=\"14\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\"><text x=\"39\" y=\"21\">p</text><text x=\"400\" y=\"207\">h</text><text x=\"95\" y=\"204\" text-anchor=\"middle\">h<tspan baseline-shift=\"sub\" font-size=\"10\" font-style=\"normal\">0</tspan></text><text x=\"300\" y=\"204\" text-anchor=\"middle\">h<tspan baseline-shift=\"sub\" font-size=\"10\" font-style=\"normal\">1</tspan></text><text x=\"355\" y=\"204\" text-anchor=\"middle\">h<tspan baseline-shift=\"sub\" font-size=\"10\" font-style=\"normal\">2</tspan></text></g><g fill=\"#263746\" font-size=\"13\"><text x=\"110\" y=\"35\">初期</text><text x=\"267\" y=\"132\">状態1</text><text x=\"358\" y=\"123\">状態2</text><text x=\"158\" y=\"80\">断熱</text></g></svg><figcaption>図3　圧力と高さの関係（模式図）。着色部の面積に断面積を掛けると仕事になる。</figcaption></figure>\\[W_{12}=S\\frac{p_1+p_2}{2}(h_2-h_1)\\]\\[=\\frac{k}{2}(h_1+h_2-2h_0)(h_2-h_1)\\]\\[\\boxed{W_{12}=\\frac{k}{2}\\{(h_2-h_0)^2-(h_1-h_0)^2\\}}.\\]<p>上室が真空なので、気体の仕事を受け取るのはばねです。上式は、圧縮量が \\(h_1-h_0\\) から \\(h_2-h_0\\) に増えたときの弾性エネルギーの差そのものです。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>単原子分子理想気体の内部エネルギーは \\(U=3nRT/2\\) です。気体が受け取る熱を \\(Q_{12}\\) とし、気体のする仕事を正とすると、熱力学第一法則から</p>\\[Q_{12}=\\Delta U+W_{12}=\\frac32 nR(T_2-T_1)+W_{12}.\\]<p>球が失った熱は \\(Mc(T_0-T_2)\\) であり、これが気体の受熱に等しいので</p>\\[\\boxed{c=\\frac{\\frac32 nR(T_2-T_1)+W_{12}}{M(T_0-T_2)}}.\\]<p>仕事を無視すると \\(c'=\\Delta U/[M(T_0-T_2)]\\) になります。過小評価の割合は</p>\\[\\boxed{\\frac{c-c'}{c}=\\frac{W_{12}}{\\Delta U+W_{12}}}.\\]<p>\\(W_{12}>0\\) であるため、温度上昇だけでは受け取った熱量を過小に見積もります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>まず高さの比を使って排気直後の温度を求めます。\\(h_0/h_1=8/27=(2/3)^3\\) より</p>\\[T_1=450\\left(\\frac{8}{27}\\right)^{2/3}=200\\ \\mathrm{K}.\\]\\[nR=\\frac{10^4\\times0.270\\times0.190}{200}=2.565\\ \\mathrm{J/K}.\\]\\[n=\\frac{2.565}{8.31}\\simeq\\boxed{0.309\\ \\mathrm{mol}}.\\]<p>状態2の温度は</p>\\[T_2=\\frac{10^4\\times0.300\\times0.220}{2.565}=257.3099\\ldots\\ \\mathrm K.\\]<p>有効数字3桁では \\(T_1=\\boxed{2.00\\times10^2\\ \\mathrm K}\\)、\\(T_2=\\boxed{257\\ \\mathrm K}\\) です。\\(200\\lt T_2\\lt 450\\) も満たします。仕事および内部エネルギーの増加は</p>\\[\\begin{aligned}W_{12}&=\\frac{10^4}{2}(0.220^2-0.190^2)\\\\&=\\boxed{61.5\\ \\mathrm J},\\\\\\Delta U&=\\frac32(2.565)(T_2-200)\\\\&=220.5\\ \\mathrm J.\\end{aligned}\\]<p>したがって受熱は \\(282.0\\ \\mathrm J\\) であり、</p>\\[\\boxed{c=\\frac{282.0}{0.00400(450-T_2)}\\simeq366\\ \\mathrm{J/(kg\\cdot K)}}.\\]\\[\\boxed{\\frac{c-c'}{c}=\\frac{61.5}{282.0}\\simeq0.218\\quad(21.8\\%)}.\\]<p>気体の内部エネルギーの増加だけでなく、ばねの弾性エネルギーの増加も球の熱から賄われています。</p>"
+    }
+  ],
+  "numericalResult": "T1=200 K、T2=257 K、n=0.309 mol、W12=61.5 J、c=366 J/(kg·K)、過小評価21.8%。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      2
+    ]
+  },
+  "animation": {
+    "kind": "thm-024",
+    "afterQuestion": 5,
+    "params": {
+      "h0": 0.08,
+      "h1": 0.27,
+      "h2": 0.3,
+      "S": 0.1,
+      "k": 10000,
+      "T0": 450,
+      "M": 0.004,
+      "R": 8.31,
+      "duration": 12
+    },
+    "caption": "図4　排気と熱平衡への変化を高さで追う。スライダーは準静的な進行度であり、実際の経過時間ではない。",
+    "learningGoal": "排気中の圧力低下・冷却と、排気後の熱交換・ばね圧縮を状態点と対応させる。"
+  },
+  "lecture": {
+    "title": "ばねで拘束された気体の有効熱容量",
+    "html": "<p>気体を加熱したとき、どのように外へ仕事をするかで必要な熱量は変わります。ここでは排気後の状態を連続的に考え、気体が温度を微小量 \\(dT\\) だけ上げるのに必要な熱 \\(dQ\\) を調べます。\\(dQ/dT\\) はこの経路に沿った有効熱容量で、気体だけの定積モル比熱とは異なります。</p><p>上室が真空の間、つり合いと状態方程式から \\(nRT=kh(h-h_0)\\) です。高さに関して微分すると</p>\\[nR\\,dT=k(2h-h_0)\\,dh.\\]<p>気体の仕事は \\(p\\,dV=pS\\,dh=k(h-h_0)\\,dh\\) です。第一法則を微小変化に適用します。</p>\\[\\begin{aligned}dQ&=\\frac32nR\\,dT+k(h-h_0)\\,dh,\\\\ \\frac{dQ}{dT}&=nR\\left(\\frac32+\\frac{h-h_0}{2h-h_0}\\right).\\end{aligned}\\]<p>\\(h>h_0>0\\) では、比 \\((h-h_0)/(2h-h_0)\\) は0と1/2の間です。定積の熱容量 \\(3nR/2\\) より大きいものの、定圧の熱容量 \\(5nR/2\\) より小さくなります。高さが自然長の位置に近い極限ではばねへの仕事の寄与が小さく、十分大きい高さでは有効熱容量は \\(2nR\\) に近づきます。</p><p>数値例では状態1で \\(dQ/dT\\simeq4.91\\ \\mathrm{J/K}\\)、状態2で約 \\(4.93\\ \\mathrm{J/K}\\) です。これを温度について積分した総受熱は問4の \\(282.0\\ \\mathrm J\\) に一致します。この有効熱容量はばね、ピストン、真空という機械的拘束に依存し、物質だけの性質ではありません。摩擦や漏れ、ばねの非線形性が無視できない場合はつり合い式と仕事のモデルを改める必要があります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは金属球の比熱を、気体の温度を直接測らずにピストンの高さから求めたかったようです。熱量計では熱交換前後の温度と熱容量から未知の物質の比熱を調べます。可動境界がある場合は、熱の一部が機械的仕事に変わるため、その寄与も考慮します。一般の熱量測定にはもっと単純な方法もありますが、おじさんは真空ポンプとばね付き断熱容器を用意しました。金属球は最後まで容器の底にありました。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2003年度 物理 第3問（着想）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31、提供された印刷7–9頁の画像で装置と操作・設問を確認。URLは現大学の過去問・二次利用案内で、当該年度の原本の掲載URLではない。原画像・原文・数値は掲載せず、一般的な装置機構を参考に独立した問いを設計した。大学公式の解答ではない。"
+    },
+    {
+      "title": "OpenStax University Physics Vol. 2, 3.4 Thermodynamic Processes",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-4-thermodynamic-processes",
+      "scope": "2026-12-31確認、準静的変化、熱と仕事の一般原理。"
+    },
+    {
+      "title": "OpenStax University Physics Vol. 2, 1.4 Heat Transfer, Specific Heat, and Calorimetry",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-4-heat-transfer-specific-heat-and-calorimetry",
+      "scope": "2026-12-31確認、比熱・熱平衡・熱量測定の一般原理。"
+    },
+    {
+      "title": "Introduction to Engineering Thermodynamics, 4.3 Work",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/4-3-work/",
+      "scope": "2026-12-31確認、ばねの仕事とばね付きピストンの一般的な力のつり合い。図・例題は不使用。"
+    }
+  ],
+  "rightsReview": "提供画像の旧東工大2003年第3問に接触。機能的構造（天井ばね、軽い鉛直ピストン、上室排気、底の球、二段階の熱変化）を保持。公式ページは入試問題二次利用の申請窓口を案内しており、原問題の利用許諾は未取得。原文・原図・原数値・穴埋め順序を転用せず、一般的な力学・熱力学機構のみを使い、未知の気体量・高さのみの逆推定・仕事無視誤差を新規設計。公式原本・訂正の同一性及び独立第三者レビューは未確認。",
+  "verification": "全小問を高校標準の力のつり合い、与えた準静的断熱関係、状態方程式、台形面積、第一法則で自己試解。数値・端点・圧力連続性・エネルギー収支を固有テストで検証。実機および独立人間試解は未実施。"
+}
