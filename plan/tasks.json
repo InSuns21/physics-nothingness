@@ -3908,5 +3908,15 @@
       "REV-EM-013-KIBBLE"
     ],
     "detail": "図4のASCII添字をtspanで実際の下付き字にし、図3のx_eも統一。SVGの数式はTimes New Roman優先・変数斜体・単位立体・上下添字、和文は従来書体。対象図のブラウザ表示を検査。"
+  },
+  {
+    "id": "REV-RETIRE-NUMERICAL-TAG",
+    "kind": "revision",
+    "title": "通常の数値計算タグを公開分類から廃止",
+    "asset": "src/listing-order.mjs, src/render.mjs, docs/problem-schema.md, DESIGN.md, tests/listing-order.test.mjs",
+    "dependencies": [
+      "REV-LISTING-CURRICULUM"
+    ],
+    "detail": "数値計算は原則全題の仕様かつquestionFormatsで管理済みのため公開タグ・絞り込みから廃止する。既存JSONの互換性を維持し、新規付与しない。"
   }
 ]
