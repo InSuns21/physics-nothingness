@@ -40,8 +40,8 @@ const units={
     unit('変質量系',/^MEC-VARIABLE-MASS-/)
   ],
   SHM:[
-    unit('単振動',/^SHM-(?:PERIOD|TIME|ENERGY|RESTORING|INITIAL)-/),
-    unit('連成振動',/^SHM-(?:SPRINGS|PENDULUM|COUPLED)-/),
+    unit('単振動',/^SHM-(?:PERIOD|TIME|ENERGY|RESTORING|INITIAL|PENDULUM|SPRINGS)-/),
+    unit('連成振動',/^SHM-(?:COUPLED)-/),
     unit('減衰、共振',/^SHM-(?:DAMPED|DRIVEN)-/)
   ],
   THM:[
