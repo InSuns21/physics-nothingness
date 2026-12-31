@@ -1,6 +1,6 @@
 # Q-THM-020 — 二つのピストンの片方だけを固定して気体を温めるおばさん
 
-状態: 作業中
+状態: 完了（マージで確定）
 担当: agent-osaka-gaps-20261231-153654
 着手: 2026-12-31T15:50:08+09:00
 依存: FORM-THM, FORM-MEC, REF-OSAKA-ORIGINAL-GAPS（台帳を正とする）
@@ -14,3 +14,8 @@
 
 ## 完了条件
 AGENTS.md、DESIGN.md、docs/source-policy.md、prompts/problem-writing.md、prompts/solution-explanation.md に従い、高校範囲・文字式優先・全小問の独立検算・設定図・必要なアニメーション・大学入門・コラム・固有テスト・PC/モバイル/印刷・CI成功・マージを確認。
+
+## 実施記録
+
+PR: #697（実装）、#692（claim）
+成果物: THM-020問題・解説・図・固有操作図・単体/E2E、[制作監査](../docs/audits/Q-THM-020.md)。CI成功と表示証拠を実装PRで確認する。
