@@ -9,10 +9,11 @@
     "万有引力",
     "重心",
     "運動方程式",
-    "数値計算"
+    "ドップラー",
+    "近似"
   ],
-  "difficulty": "D2",
-  "estimatedMinutes": 18,
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
   "mathLevel": "high-school",
   "formulaIds": [
     "MEC-CIRCULAR-01",
@@ -24,18 +25,20 @@
     "等速円運動の向心加速度",
     "万有引力の法則",
     "作用・反作用",
-    "重心"
+    "重心",
+    "三角比・速度の成分",
+    "光の波長と速さ（関係式は問題中に提示）"
   ],
   "assumptions": [
-    "星AとBは質点として扱い、相互の万有引力のみが働く。",
-    "共通重心は静止し、二星は常にその両側で等速円運動する。",
-    "軌道面・観測基準が既知で、軌道上の真の速さが測定できたとする。"
+    "星 A と B は質点として扱い、相互の万有引力のみが働く。",
+    "共通重心 O の周りで二星は同じ周期の等速円運動をする。",
+    "観測者は十分遠く、視線方向は一定とみなせる。共通重心は視線方向に一定速度で運動する。"
   ],
-  "problem": "<p>あるおじさんは、互いに引き合って運動する二つの星 A、B の動く速さを調べた。二つの星は共通重心 O の周りを同じ周期 \\(T\\) で等速円運動しており、常に O をはさんで反対側にある。A、B の質量を \\(m_A,m_B\\)、O からの距離を \\(r_A,r_B\\)、O に対する速さを \\(u,v\\) とする。</p><p>O は観測者に対して静止し、軌道面は既知である。A、B の間の距離を \\(d\\)、万有引力定数を \\(G\\) とする。星の大きさと他の天体からの力は無視し、測定した速さは軌道面内の実際の速さであるとする。</p>",
+  "problem": "<p>あるおじさんは、望遠鏡に撮像装置と分光器を取り付け、互いに引き合って運動する二つの星 A、B を毎晩観測した。二つの星は共通重心 O の周りを同じ周期 \\(T\\) で等速円運動しており、常に O をはさんで反対側にある。</p><p>A、B の質量を \\(m_A,m_B\\)、O からの距離を \\(r_A,r_B\\)、O に対する速さを \\(u,v\\)、星間距離を \\(d\\)、万有引力定数を \\(G\\) とする。星の大きさと他の天体からの力を無視する。まず二星の運動を O に対して考える。</p><p>おじさんは十分遠方にいる。二星を結ぶ線と視線の関係は観測中に変化するが、観測者から系への視線の方向と距離は一定とみなせる。光の到達時間差が観測周期や波長の変化に及ぼす影響は無視する。共通重心はおじさんから遠ざかる向きを正として視線方向に一定の速度 \\(W\\) で運動しているものとする。</p>",
   "diagram": {
     "kind": "svg",
-    "svg": "<svg viewBox=\"0 0 420 265\" role=\"img\" aria-label=\"星AとBは共通点Oを中心とする同心円上で常に反対側にあり、接線方向の速度は互いに逆向き。\"><circle cx=\"205\" cy=\"130\" r=\"56\" fill=\"none\" stroke=\"#718096\" stroke-dasharray=\"4 4\"/><circle cx=\"205\" cy=\"130\" r=\"112\" fill=\"none\" stroke=\"#718096\" stroke-dasharray=\"4 4\"/><path d=\"M149 130H317\" stroke=\"#52616b\" stroke-width=\"1.6\"/><circle cx=\"205\" cy=\"130\" r=\"3\" fill=\"#263746\"/><circle cx=\"149\" cy=\"130\" r=\"8\" fill=\"#216b99\"/><circle cx=\"317\" cy=\"130\" r=\"8\" fill=\"#a4521c\"/><path d=\"M149 142V193l-5-8m5 8 5-8M317 118V67l-5 8m5-8 5 8\" fill=\"none\" stroke=\"#263746\" stroke-width=\"2\"/><g fill=\"#263746\" font-size=\"15\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"125\" y=\"145\">A</text><text x=\"326\" y=\"126\">B</text><text x=\"197\" y=\"151\">O</text><text x=\"177\" y=\"119\" text-anchor=\"middle\">rₐ</text><text x=\"261\" y=\"119\" text-anchor=\"middle\">rᵦ</text><text x=\"136\" y=\"192\">u</text><text x=\"327\" y=\"61\">v</text><text x=\"210\" y=\"258\" text-anchor=\"middle\">軌道面に垂直な方向から見た模式図</text></g></svg>",
-    "caption": "図1　二星の軌道とある時刻の速度の向き。円の半径比・星の大きさは模式的。"
+    "svg": "<svg viewBox=\"0 0 420 410\" role=\"img\" aria-label=\"上は真の円軌道と接線速度。下は望遠鏡で見たAを原点とするBの相対軌跡で、見かけの最大離角と最小離角を示す。\"><circle cx=\"205\" cy=\"130\" r=\"56\" fill=\"none\" stroke=\"#718096\" stroke-dasharray=\"4 4\"/><circle cx=\"205\" cy=\"130\" r=\"112\" fill=\"none\" stroke=\"#718096\" stroke-dasharray=\"4 4\"/><path d=\"M149 130H317\" stroke=\"#52616b\" stroke-width=\"1.6\"/><circle cx=\"205\" cy=\"130\" r=\"3\" fill=\"#263746\"/><circle cx=\"149\" cy=\"130\" r=\"8\" fill=\"#216b99\"/><circle cx=\"317\" cy=\"130\" r=\"8\" fill=\"#a4521c\"/><path d=\"M149 142V193l-5-8m5 8 5-8M317 118V67l-5 8m5-8 5 8\" fill=\"none\" stroke=\"#263746\" stroke-width=\"2\"/><g fill=\"#263746\" font-size=\"15\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"125\" y=\"145\">A</text><text x=\"326\" y=\"126\">B</text><text x=\"197\" y=\"151\">O</text><text x=\"177\" y=\"119\" text-anchor=\"middle\">rₐ</text><text x=\"261\" y=\"119\" text-anchor=\"middle\">rᵦ</text><text x=\"136\" y=\"192\">u</text><text x=\"327\" y=\"61\">v</text><text x=\"210\" y=\"258\" text-anchor=\"middle\">軌道面に垂直な方向から見た模式図</text></g><g><path d=\"M24 272H396\" stroke=\"#cbd5e1\"/><ellipse cx=\"204\" cy=\"330\" rx=\"105\" ry=\"39\" fill=\"none\" stroke=\"#718096\" stroke-dasharray=\"4 4\"/><path d=\"M204 330H309M204 330V291\" stroke=\"#52616b\" stroke-width=\"1.5\"/><circle cx=\"204\" cy=\"330\" r=\"6\" fill=\"#216b99\"/><circle cx=\"309\" cy=\"330\" r=\"7\" fill=\"#a4521c\"/><g fill=\"#263746\" font-size=\"14\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"194\" y=\"348\">A</text><text x=\"320\" y=\"333\">B</text><text x=\"251\" y=\"322\">ℓmax</text><text x=\"212\" y=\"307\">ℓmin</text><text x=\"210\" y=\"393\" text-anchor=\"middle\">望遠鏡で見た B の A に対する相対軌跡</text></g></g></svg>",
+    "caption": "図1　上：軌道面に垂直な方向から見た二星。下：望遠鏡で見た相対軌跡（問4）。各図の縮尺は模式的。"
   },
   "questions": [
     {
@@ -52,7 +55,11 @@
     },
     {
       "id": 4,
-      "html": "おじさんの測定では \\(u=2.00\\times10^4\\,\\mathrm{m/s}\\)、\\(v=4.00\\times10^4\\,\\mathrm{m/s}\\)、\\(T=6.28\\times10^5\\,\\mathrm{s}\\) であった。\\(G=6.67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\)、\\(\\pi=3.14\\) として、\\(d,M,m_A,m_B\\) および A、B の向心加速度の大きさを求めよ。有効数字3桁で答えよ。"
+      "html": "<p>おじさんは撮影した画像から、A と B の見かけの離角の最大値 \\(\\ell_{\\max}\\) と最小値 \\(\\ell_{\\min}\\) を測定し、その比を \\(\\rho=\\ell_{\\min}/\\ell_{\\max}\\) とした（\\(0\\leq\\rho\\lt1\\)）。軌道面の法線と視線とのなす鋭角または直角を \\(i\\) とする。最大・最小の離角を軌道面の幾何から考え、\\(\\sin i\\) を \\(\\rho\\) で表せ。</p><p>次に、両星の同じ吸収線をそれぞれ追跡した。静止時の波長を \\(\\lambda_0\\)、光速を \\(c\\) とする。視線方向速度 \\(w\\) が光速より十分小さいとき、観測波長 \\(\\lambda\\) について</p>\\[\\frac{\\lambda-\\lambda_0}{\\lambda_0}\\simeq\\frac{w}{c}\\]<p>が成り立つ（遠ざかる向きが正）。A の波長のずれ \\(\\lambda-\\lambda_0\\) の最大・最小値を \\(\\delta_{A+},\\delta_{A-}\\)、B のそれらを \\(\\delta_{B+},\\delta_{B-}\\) とする。半振幅をそれぞれ \\(h_A=(\\delta_{A+}-\\delta_{A-})/2,\\ h_B=(\\delta_{B+}-\\delta_{B-})/2\\) とおく。</p><p>視線方向の速度の最大値・最小値を考え、\\(W\\) を A の波長のずれの最大・最小値から求めよ。また \\(u,v\\) を \\(c,\\lambda_0,h_A,h_B,\\rho\\) で表せ。</p><p>もし撮像装置が故障して \\(\\rho\\) だけが不明になった場合、分光観測だけで質量比を決定できるか。また質量の和の下限を \\(c,\\lambda_0,h_A,h_B,T,G\\) で表し、なぜ下限にとどまるか説明せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>おじさんの記録には、\\(\\rho=0.600,\\ T=6.28\\times10^5\\,\\mathrm{s}\\)、\\(\\lambda_0=600.0\\,\\mathrm{nm}\\) と、次の波長のずれが残っていた。</p><table><thead><tr><th>星</th><th>最大値 (nm)</th><th>最小値 (nm)</th></tr></thead><tbody><tr><td>A</td><td>+0.0520</td><td>−0.0120</td></tr><tr><td>B</td><td>+0.0840</td><td>−0.0440</td></tr></tbody></table><p>\\(c=3.00\\times10^8\\,\\mathrm{m/s}\\)、\\(G=6.67\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}\\)、\\(\\pi=3.14\\) として、\\(W,u,v,d,M,m_A,m_B\\) および A、B の向心加速度の大きさを求めよ。また分光観測だけの場合の質量の和の下限も求めよ。有効数字3桁で答えよ。</p>"
     }
   ],
   "solution": [
@@ -70,21 +77,29 @@
     },
     {
       "id": 4,
-      "html": "<p>まず \\(u+v=6.00\\times10^4\\,\\mathrm{m/s}\\)、また \\(T/(2\\pi)=1.00\\times10^5\\,\\mathrm{s}\\) です。したがって</p>\\[d=(6.00\\times10^4)(1.00\\times10^5)=\\boxed{6.00\\times10^9\\,\\mathrm m}.\\]<p>質量の和は</p>\\[M=\\frac{(6.00\\times10^4)^3(1.00\\times10^5)}{6.67\\times10^{-11}}=\\boxed{3.24\\times10^{29}\\,\\mathrm{kg}}.\\]<p>質量比は \\(m_A:m_B=v:u=2:1\\) なので、丸める前の \\(M\\) を用い、</p>\\[\\boxed{m_A=2.16\\times10^{29}\\,\\mathrm{kg}},\\quad \\boxed{m_B=1.08\\times10^{29}\\,\\mathrm{kg}}.\\]<p>向心加速度は \\(a_A=u\\omega,\\ a_B=v\\omega\\) とも書けます。ここでは \\(\\omega=2\\pi/T=1.00\\times10^{-5}\\,\\mathrm{s^{-1}}\\) なので</p>\\[\\boxed{a_A=0.200\\,\\mathrm{m/s^2}},\\qquad \\boxed{a_B=0.400\\,\\mathrm{m/s^2}}.\\]<p>検算すると、\\(r_A=2.00\\times10^9\\,\\mathrm m\\)、\\(r_B=4.00\\times10^9\\,\\mathrm m\\)。重心条件 \\(m_A r_A=m_B r_B\\) を満たし、両方の引力 \\(m_Aa_A,m_Ba_B\\) はともに約 \\(4.32\\times10^{28}\\,\\mathrm N\\) です。</p>"
+      "html": "<p>遠方から見た離角は、星間距離の視線に垂直な成分の長さに比例します。軌道面と視線に垂直な面の交線を \\(x\\) 軸とします。軌道面内でそれに直交する \\(y\\) 方向は、視線に垂直な面に対し角 \\(i\\) だけ傾いています。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 420 205\" role=\"img\" aria-label=\"側面から見た傾斜軌道面。軌道面内の長さdは視線に垂直な面にd cos iだけ投影され、視線方向の成分はd sin i。\"><g fill=\"none\" stroke=\"#718096\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\"><path d=\"M70 154H344M70 154V26M262 60V154\"/></g><path d=\"M70 154L262 60\" stroke=\"#216b99\" stroke-width=\"3\" fill=\"none\"/><path d=\"M70 154H262\" stroke=\"#a4521c\" stroke-width=\"2.4\"/><path d=\"M106 154A36 36 0 0 0 102.3 138.2\" stroke=\"#263746\" stroke-width=\"1.5\" fill=\"none\"/><g fill=\"#263746\" font-size=\"15\" style=\"paint-order:stroke fill;stroke:white;stroke-width:2px;stroke-linejoin:round\"><text x=\"120\" y=\"144\">i</text><text x=\"160\" y=\"94\">d</text><text x=\"158\" y=\"174\" text-anchor=\"middle\">d cos i</text><text x=\"270\" y=\"110\">d sin i</text><text x=\"24\" y=\"19\">視線方向</text><text x=\"332\" y=\"190\" text-anchor=\"end\">視線に垂直な方向</text></g></svg><figcaption>図　軌道面を側面から見た投影。星を結ぶ線が傾斜方向にあると見かけの離角は最小になる。</figcaption></figure><p>星を結ぶ長さ \\(d\\) の線が \\(x\\) 軸に平行なら投影長は \\(d\\)、\\(y\\) 方向なら \\(d\\cos i\\) です。一般に \\(x,y\\) 成分をそれぞれ \\(d\\cos\\theta,d\\sin\\theta\\) とすれば、投影長の二乗は \\(d^2(\\cos^2\\theta+\\cos^2 i\\sin^2\\theta)\\) なので、この二つが実際に最大・最小です。</p>\\[\\rho=\\frac{d\\cos i}{d}=\\cos i,\\qquad \\boxed{\\sin i=\\sqrt{1-\\rho^2}}.\\]<p>円運動の接線方向は一周の間にすべての向きをとります。A の視線方向速度は、重心に対する \\(y\\) 方向速度の視線成分に重心の速度 \\(W\\) を加えたものです。その最大・最小は \\(W+u\\sin i,\\ W-u\\sin i\\)。B についても同様に \\(W\\pm v\\sin i\\) です。</p><p>与えられた光のドップラー効果の一次近似をそれぞれの極値に適用します。例えば A について</p>\\[\\delta_{A+}\\simeq\\frac{\\lambda_0}{c}(W+u\\sin i),\\quad \\delta_{A-}\\simeq\\frac{\\lambda_0}{c}(W-u\\sin i).\\]<p>和を取れば軌道運動が、差を取れば重心の運動が打ち消されます。以下では与えられた近似の精度で等号を用います。</p>\\[\\boxed{W=\\frac{c(\\delta_{A+}+\\delta_{A-})}{2\\lambda_0}}.\\]\\[h_A=\\frac{\\lambda_0 u\\sin i}{c},\\qquad h_B=\\frac{\\lambda_0 v\\sin i}{c}.\\]<p>したがって真の速さは</p>\\[\\boxed{u=\\frac{ch_A}{\\lambda_0\\sqrt{1-\\rho^2}}},\\qquad\\boxed{v=\\frac{ch_B}{\\lambda_0\\sqrt{1-\\rho^2}}}.\\]<p>分光データだけでも、問1の質量比では未知の傾きが約分されるので</p>\\[\\boxed{\\frac{m_A}{m_B}=\\frac vu=\\frac{h_B}{h_A}}.\\]<p>しかし質量和ではそうはいきません。問2の式に \\(u+v=c(h_A+h_B)/(\\lambda_0\\sin i)\\) を代入すると</p>\\[M=\\frac{c^3(h_A+h_B)^3T}{2\\pi G\\lambda_0^3\\sin^3 i}.\\]<p>\\(0\\lt\\sin i\\leq1\\) より</p>\\[\\boxed{M\\geq\\frac{c^3(h_A+h_B)^3T}{2\\pi G\\lambda_0^3}}.\\]<p>等号は視線が軌道面内にある場合です。傾きが不明なら同じ視線速度から異なる真の速さが得られるため、質量和は一意に決まりません。軌道面を正面から見る極限では \\(\\sin i\\to0\\) となり、有限の真の速さでも分光変動は消えます。なお一次近似の適用には復元した速度も \\(c\\) より十分小さいことが必要です。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>最大・最小の差と平均から</p>\\[h_A=0.0320\\,\\mathrm{nm},\\qquad h_B=0.0640\\,\\mathrm{nm},\\]\\[\\frac{\\delta_{A+}+\\delta_{A-}}2=0.0200\\,\\mathrm{nm}.\\]<p>B の平均も \\(0.0200\\,\\mathrm{nm}\\) であり、同じ共通重心の速度を与えます。波長の比では nm が約分されます。問4の式より</p>\\[\\begin{aligned}W&=(3.00\\times10^8)\\frac{0.0200}{600.0}\\\\&=\\boxed{1.00\\times10^4\\,\\mathrm{m/s}}.\\end{aligned}\\]<p>正の値なので重心はおじさんから遠ざかっています。投影の補正は \\(\\sin i=\\sqrt{1-0.600^2}=0.800\\) です。</p>\\[\\begin{aligned}u&=\\frac{(3.00\\times10^8)(0.0320)}{600.0\\times0.800}\\\\&=\\boxed{2.00\\times10^4\\,\\mathrm{m/s}},\\\\v&=\\frac{(3.00\\times10^8)(0.0640)}{600.0\\times0.800}\\\\&=\\boxed{4.00\\times10^4\\,\\mathrm{m/s}}.\\end{aligned}\\]<p>最大の視線速度も光速の約 \\(1.4\\times10^{-4}\\) 倍なので、一次近似の条件を満たします。</p><p>問1・問2の式に戻り、 \\(u+v=6.00\\times10^4\\,\\mathrm{m/s}\\)、また \\(T/(2\\pi)=1.00\\times10^5\\,\\mathrm{s}\\) です。したがって</p>\\[d=(6.00\\times10^4)(1.00\\times10^5)=\\boxed{6.00\\times10^9\\,\\mathrm m}.\\]<p>質量の和は</p>\\[M=\\frac{(6.00\\times10^4)^3(1.00\\times10^5)}{6.67\\times10^{-11}}=\\boxed{3.24\\times10^{29}\\,\\mathrm{kg}}.\\]<p>質量比は \\(m_A:m_B=v:u=2:1\\) なので、丸める前の \\(M\\) を用い、</p>\\[\\boxed{m_A=2.16\\times10^{29}\\,\\mathrm{kg}},\\quad \\boxed{m_B=1.08\\times10^{29}\\,\\mathrm{kg}}.\\]<p>向心加速度は \\(a_A=u\\omega,\\ a_B=v\\omega\\) とも書けます。ここでは \\(\\omega=2\\pi/T=1.00\\times10^{-5}\\,\\mathrm{s^{-1}}\\) なので</p>\\[\\boxed{a_A=0.200\\,\\mathrm{m/s^2}},\\qquad \\boxed{a_B=0.400\\,\\mathrm{m/s^2}}.\\]<p>検算すると、\\(r_A=2.00\\times10^9\\,\\mathrm m\\)、\\(r_B=4.00\\times10^9\\,\\mathrm m\\)。重心条件 \\(m_A r_A=m_B r_B\\) を満たし、両方の引力 \\(m_Aa_A,m_Ba_B\\) はともに約 \\(4.32\\times10^{28}\\,\\mathrm N\\) です。</p><p>分光のみの場合の下限は、問4から \\(M\\sin^3 i\\) です。</p>\\[\\begin{aligned}M_{\\min}&=M\\times0.800^3\\\\&=\\boxed{1.66\\times10^{29}\\,\\mathrm{kg}}.\\end{aligned}\\]<p>傾きを無視すると、実際の質量和の約半分に見積もられてしまいます。</p>"
     }
   ],
-  "numericalResult": "\\(d=6.00\\times10^9\\,\\mathrm m,\\ M=3.24\\times10^{29}\\,\\mathrm{kg},\\ m_A=2.16\\times10^{29}\\,\\mathrm{kg},\\ m_B=1.08\\times10^{29}\\,\\mathrm{kg},\\ a_A=0.200\\,\\mathrm{m/s^2},\\ a_B=0.400\\,\\mathrm{m/s^2}\\).",
+  "numericalResult": "\\(W=1.00\\times10^4\\,\\mathrm{m/s},\\ u=2.00\\times10^4\\,\\mathrm{m/s},\\ v=4.00\\times10^4\\,\\mathrm{m/s},\\ d=6.00\\times10^9\\,\\mathrm m,\\ M=3.24\\times10^{29}\\,\\mathrm{kg},\\ m_A=2.16\\times10^{29}\\,\\mathrm{kg},\\ m_B=1.08\\times10^{29}\\,\\mathrm{kg},\\ a_A=0.200\\,\\mathrm{m/s^2},\\ a_B=0.400\\,\\mathrm{m/s^2},\\ M_{\\min}=1.66\\times10^{29}\\,\\mathrm{kg}\\).",
   "questionFormats": [
-    "numerical"
+    "numerical",
+    "qualitative"
   ],
   "formatEvidence": {
     "numerical": [
+      5
+    ],
+    "qualitative": [
       4
     ]
   },
   "animation": {
     "kind": "binary-star-orbit",
-    "afterQuestion": 4,
+    "afterQuestion": 5,
     "params": {
       "u": 20000,
       "v": 40000,
@@ -92,12 +107,12 @@
       "G": 6.67e-11,
       "duration": 8
     },
-    "caption": "図2　問4の円軌道。半径の比は実際の比、星の大きさ・矢印の長さ・再生時間は模式的。実際の計算は円周率を丸めない。",
-    "learningGoal": "二星の距離が一定で、共通重心の両側を同じ周期で回ることと、質量が大きい星の速度が小さいことを確かめる。"
+    "caption": "図　問5で復元した真の円軌道（重心に対する運動）。半径の比は実際の比、星の大きさ・矢印の長さ・再生時間は模式的。観測面への投影ではない。",
+    "learningGoal": "観測値から復元した真の軌道で、二星の距離・共通重心・速度比が一定であることを確かめる。"
   },
   "column": {
     "person": "おじさん",
-    "html": "<p>おじさんは二つの星の速さを比べ続けました。実際の天文学では、連星の軌道を観測し、万有引力と運動の法則を使って質量を推定します。星を天秤に載せなくても、軌道運動そのものを秤の代わりにできます。</p><p>分光観測で得る速度は一般に視線方向成分だけです。真の速さを得るには軌道の傾きなどが必要で、楕円軌道や観測誤差も考慮します。ここでは真の速さを測れたという仮定で、質量を逆算する原理だけを取り出しました。</p><p>二つの星は、おじさんの測定が終わっても同じ軌道を回り続けます。</p>"
+    "html": "<p>おじさんは望遠鏡で二つの星の位置を記録し、さらに分光器で吸収線の往復を追い続けました。実際の天文学では、分光観測と軌道の傾きから連星の質量を推定します。星を天秤に載せることなく、軌道運動そのものを秤の代わりにできるのです。</p><p>実際には軌道が楕円である場合もあり、視線速度、軌道の傾斜、観測誤差などを合わせて解析します。本問では円軌道の投影と光のドップラー効果の一次近似により、見かけの速度から真の速度を復元する原理を取り出しました。</p><p>おじさんは全観測を終え、最後にノートに「B は A の2倍の速さで動く」と記した。それ以上の使い道は決めていなかった。二つの星は、その後も同じ軌道を回り続ける。</p>"
   },
   "lecture": {
     "title": "大学入門：換算質量と相対運動",
@@ -118,8 +133,13 @@
       "title": "Nick Strobel, Astronomy Notes — The Masses of Stars（University of Massachusetts掲載）",
       "url": "https://people.umass.edu/wqd/strobel_wqd/starprop/strpropc.htm",
       "scope": "2026-12-30本文確認。質量比・視線速度・軌道傾斜の関係を独立照合。文章、図、例題の転載なし。"
+    },
+    {
+      "title": "OpenStax Astronomy 2e §5.6 The Doppler Effect",
+      "url": "https://openstax.org/books/astronomy-2e/pages/5-6-the-doppler-effect",
+      "scope": "2026-12-31確認。光の視線速度と波長変化の一次近似。図・例題は使用せず。"
     }
   ],
-  "rightsReview": "独自作問。一般的な重心・円運動・万有引力の法則と連星の観測原理のみ参考。設問構成、数値、図、誘導は独自設計。特定過去問に由来するとは主張しない。独立第三者の類似性監査は未実施。",
-  "verification": "全4問を高校範囲で自己試解。重心と作用・反作用、二星の加速度の和、独立な各星の万有引力代入で式・数値を照合。D2・18分は暫定自己判定。人間による独立試解は未実施。詳細は docs/audits/Q-MEC-107.md。"
+  "rightsReview": "独自作問の履歴（Q-MEC-107, PR #417）を確認。特定の入試原題は未特定。金沢医科大学2025年度前期1日目の類似論点は別候補であり、由来の証拠はない。一般法則、独立した天文学資料に基づき、円軌道・重心の既存モデルを維持して投影、重心の視線運動、傾斜未知時の下限を独立設計。大学の原文・図・特徴的な誘導は不使用。",
+  "verification": "全5問を高校範囲で自己試解。光のドップラー一次近似は問題中に条件と式を提示し、三角比・円運動・重心・万有引力の標準解法で完結。視線速度の極値・投影の極値・二星の引力・質量比・下限を独立検算。D3・30分は暫定自己判定。独立第三者試解なし。詳細は docs/audits/REV-MEC-107-OBSERVATION.md。"
 }
