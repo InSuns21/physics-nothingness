@@ -1,6 +1,8 @@
 # REV-SVG-MATH-TYPOGRAPHY-MIX — 横断のSVG数式組版監査・改訂
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261231-145736-svg
+着手: 2026-12-31T15:10:25+09:00
 
 親計画: REV-SVG-MATH-TYPOGRAPHY（完了条件・規約を継承）。基準commit: 3915a70fe2e2d0ef89e5bcf25b9776478b46021b。対象 8 件（正本配置で分類し、再分類済みATM-015は力学側）。成果物: docs/audits/REV-SVG-MATH-TYPOGRAPHY-MIX.md。
 
