@@ -1,6 +1,8 @@
 # REV-SHM-107-FRICTION — SHM-107に回転台の摩擦・滑り出し・停止条件を復元
 
-状態: 未着手
+状態: 作業中
+担当: agent-osaka-gaps-20261231-153654
+着手: 2026-12-31T16:00:36+09:00
 依存: FORM-MEC, Q-SHM-107
 成果物: content/problems/shm/SHM-107.json, docs/audits/REV-SHM-107-FRICTION.md, 固有図・操作・検証
 
