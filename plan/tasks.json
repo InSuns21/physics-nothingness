@@ -3837,8 +3837,22 @@
     "asset": "docs/audits/REV-SCIENTIFIC-MECHANISM-REUSE.md, 独立作問（IDは重複監査後に確定）, 固有図・検証",
     "dependencies": [
       "REF-JIKEI-RECENT",
+      "Q-EM-039",
+      "Q-EM-044"
+    ],
+    "detail": "慈恵2022 IIのATP合成酵素の新題はQ-EM-044で先行実装。EM-039は別問題として維持。原典機構を権利・範囲の理由で保留・置換した既存例を再監査し、科学的事実と創作的表現を分離、必要な個別改訂を登録する。"
+  },
+  {
+    "id": "Q-EM-044",
+    "kind": "problem",
+    "title": "分子モーターの回転方向を切り替えるおじさん",
+    "asset": "content/problems/em/EM-044.json, docs/audits/Q-EM-044.md, 固有図・操作図・テスト",
+    "dependencies": [
+      "FORM-EM",
+      "FORM-MEC",
+      "REF-JIKEI-RECENT",
       "Q-EM-039"
     ],
-    "detail": "慈恵2022 IIのATP合成酵素を独立学術資料から再評価し、高校範囲の新題として採用。EM-039は別問題として維持。原典機構を権利・範囲の理由で保留・置換した既存例を再監査し、科学的事実と創作的表現を分離、必要な個別改訂を登録する。"
+    "detail": "慈恵2022 II着想、実在ATP合成酵素の膜内F₀・共通回転軸・F₁を維持。1回転のイオン輸送とATP反応、電位差による仕事、散逸と可逆運転境界、符号付き回転数の定量比較。独立学術資料から設計・図を作成。D3。"
   }
 ]
