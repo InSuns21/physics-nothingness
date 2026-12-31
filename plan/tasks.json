@@ -479,7 +479,9 @@
       "REV-SYMBOLIC-FIRST",
       "Q-EM-039",
       "REF-JIKEI-2023-FOLLOWUP",
-      "Q-MEC-126"
+      "Q-MEC-126",
+      "Q-EM-040",
+      "REF-OSAKA-ORIGINAL-GAPS"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -3735,5 +3737,26 @@
       "FORM-MATH"
     ],
     "detail": "固定粗面円柱を直列に配置し、限界張力比 exp(μθ) を問題内で与える。二つの接触角条件の限界測定から摩擦係数を分離し第三条件を予測、静止中は等号が必須でないことを確認。2006物理チャレンジ第1理論の一般的な固定円柱機構と独立教科書を参照。D3候補。"
+  },
+  {
+    "id": "Q-EM-040",
+    "kind": "problem",
+    "title": "送電線につないだコイルを替えて発熱を減らすおじさん",
+    "asset": "content/problems/em/EM-040.json, docs/audits/Q-EM-040.md, 固有テスト・設定図・操作図",
+    "dependencies": [
+      "FORM-EM",
+      "REF-OSAKA-2007-2026-FOLLOWUP"
+    ],
+    "detail": "阪大2021 IIの二線式送電・線間集中容量・抵抗負荷を維持し、受電端に並列理想コイルを追加。受電端実効値Uと負荷平均電力P一定、I²=(P/U)²+U²(ωC−1/(ωL))²、往復抵抗の損失最小はL=1/(ω²C)。P=12 W,U=6 V,Rl=1 Ω,ω=1000 rad/s,C=500 μFで無補償13 W、L=2 mHで4 W、L=4 mHで6.25 W。周波数変更と1/Lグラフ、EM-020/035との差分。D3候補、独立設問・数値・図。"
+  },
+  {
+    "id": "REF-OSAKA-ORIGINAL-GAPS",
+    "kind": "research",
+    "title": "大阪大学物理の残存未取得原典・図版の再照合",
+    "asset": "docs/audits/REF-OSAKA-ORIGINAL-GAPS.md",
+    "dependencies": [
+      "REF-OSAKA-2007-2026-FOLLOWUP"
+    ],
+    "detail": "追加照合で残った2010 II後半・III、2011〜2019、2020・2021残り、2022三室と全冊子、2023〜25未読頁、2026公式問題冊子。2016不一致・2017訂正・2022図を優先し、実際に閲覧できた範囲と未取得を区別。"
   }
 ]
