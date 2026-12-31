@@ -1,6 +1,14 @@
 # SVG数学ラベルの組版・監査
 
-通常のSVG文字は既存のゴシック体を保持。変数を表す text/tspan には `class="svg-math-label"`、数字・単位等の立体部分には `class="svg-math-upright"` または数式ラベル内部の `font-style="normal"` を使う。混合和文ラベルは数式部分のみ tspan で指定する。
+通常のSVG文字は既存のゴシック体を保持。変数を表す text/tspan には `class="svg-math-label"`、数字・単位等の立体部分には `class="svg-math-upright"` または数式ラベル内部の `font-style="normal"` を使う。混合和文ラベルは数式部分のみ tspan で指定する。英字の混在も同様に、識別名と物理量、変数と単位を別の tspan に分ける。大文字という理由だけで物理量を立体にしない。SHM-110 の設定図と軸ラベルは以下のように区別する。
+
+```html
+<text x="20" y="20" class="svg-math-upright">A, <tspan class="svg-math-label">m</tspan></text>
+<text x="20" y="40" class="svg-math-upright">B, <tspan class="svg-math-label">M</tspan></text>
+<text x="20" y="60" class="svg-math-label">d<tspan class="svg-math-upright"> (cm)</tspan></text>
+```
+
+フォントファミリーだけを検査して合格とせず、混在ラベルの各部分の `getComputedStyle(...).fontStyle` を検査する。アニメーションの再描画後・印刷時にも同じ区別を維持する。
 
 ```html
 <text x="20" y="40" class="svg-math-label">v<tspan baseline-shift="sub" class="svg-math-script" font-style="normal">0</tspan><tspan font-style="normal"> (m/s)</tspan></text>
