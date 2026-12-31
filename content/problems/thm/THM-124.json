@@ -1,0 +1,133 @@
+{
+  "id": "THM-124",
+  "title": "液中のシリンダーからばねを外すおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "浮力",
+    "流体",
+    "力のつり合い",
+    "拘束条件",
+    "近似"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 32,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-PRESSURE-01",
+    "MEC-BUOYANCY-01",
+    "THM-GAS-01",
+    "THM-ISOTHERMAL-01",
+    "SHM-RESTORING-01"
+  ],
+  "prerequisites": [
+    "静水圧と力のつり合い",
+    "理想気体の状態方程式と等温変化",
+    "フックの法則",
+    "微小量の一次近似"
+  ],
+  "assumptions": [
+    "液体は密度一定で、気体は物質量一定の理想気体。内外ピストン、ばね、シリンダーの壁の体積は無視する。",
+    "内外のピストンは質量・摩擦を無視し、漏れなく鉛直に動ける。シリンダーは鉛直を保ち、全体が液中にあり、どの部品も可動範囲の端に達しない。",
+    "気体は熱をよく通す壁を介して液体と同じ温度になる。変位を与えたときのピストンは準静的につり合う。"
+  ],
+  "problem": "<p>あるおじさんは、液体を入れた縦長の容器をピストンでふさぎ、その中に下向きに開いたシリンダーを浮かべた。内シリンダーにも滑らかなピストンを入れて上部に \\(n\\) mol の気体を封じ、内ピストンの下面を容器の底とばねでつないだ。</p><p>容器の断面積は \\(S_0\\)、シリンダーの断面積は \\(S\\)（\\(S<S_0\\)）、液体の密度は \\(\\rho\\)、外気圧は \\(P_0\\)、重力加速度は \\(g\\) とする。初期状態で外ピストンの下面からシリンダーの天井までの深さを \\(d\\)、気体部分の高さを \\(h\\) とする。おじさんは外ピストンに荷重を加えたり、ばねを取り外したりして、それぞれの部品の位置を調べた。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 305\" role=\"img\" aria-label=\"液体を封じた外容器のピストン、逆さに浮く内シリンダー、内ピストン、底へ接続されたばね。外ピストン下面から内シリンダー天井まで深さd、内気体高さh。\"><g font-size=\"13\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><rect x=\"70\" y=\"60\" width=\"250\" height=\"226\" fill=\"#dbeafe\" stroke=\"none\"/><path d=\"M70 25V286H320V25\" stroke=\"#344658\" stroke-width=\"3\" fill=\"none\"/><rect x=\"70\" y=\"49\" width=\"250\" height=\"11\" fill=\"#aab8c2\" stroke=\"#344658\" stroke-width=\"2\"/><rect x=\"143\" y=\"111\" width=\"104\" height=\"68\" fill=\"#ffedd5\" stroke=\"none\"/><path d=\"M143 230V111H247V230\" fill=\"none\" stroke=\"#344658\" stroke-width=\"3\"/><rect x=\"143\" y=\"174\" width=\"104\" height=\"10\" fill=\"#aab8c2\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M195 184L187 191.84615384615384L203 199.69230769230768L187 207.53846153846155L203 215.3846153846154L187 223.23076923076923L203 231.0769230769231L187 238.9230769230769L203 246.76923076923077L187 254.6153846153846L203 262.46153846153845L187 270.3076923076923L203 278.1538461538462L195 286\" stroke=\"#a64b21\" stroke-width=\"2\" fill=\"none\"/><path d=\"M320 60H366M248 111H366M248 174H366M350 60V111M345 60H355M345 111H355M350 111V174M345 174H355\" stroke=\"#65798a\" stroke-width=\"1.2\" fill=\"none\"/><path d=\"M39 115V80l-4 8m4-8 4 8\" stroke=\"#344658\" fill=\"none\" stroke-width=\"1.6\"/><text x=\"18\" y=\"73\">上向き</text><text x=\"362\" y=\"90\" class=\"svg-math-label\">d</text><text x=\"362\" y=\"148\" class=\"svg-math-label\">h</text><text x=\"76\" y=\"40\">外ピストン</text><text x=\"220\" y=\"40\"><tspan class=\"svg-math-label\">S</tspan><tspan font-family=\"Times New Roman,serif\" font-size=\"9\" baseline-shift=\"sub\">0</tspan></text><text x=\"150\" y=\"102\">内シリンダー</text><text x=\"177\" y=\"145\">気体</text><text x=\"217\" y=\"145\" class=\"svg-math-label\">S</text><text x=\"254\" y=\"170\">内ピストン</text><text x=\"88\" y=\"239\">液体</text><text x=\"116\" y=\"239\" class=\"svg-math-label\">ρ</text><text x=\"210\" y=\"260\">ばね</text><text x=\"242\" y=\"260\" class=\"svg-math-label\">k</text><text x=\"165\" y=\"22\">外気圧 <tspan class=\"svg-math-label\">P</tspan><tspan font-family=\"Times New Roman,serif\" font-size=\"9\" baseline-shift=\"sub\">0</tspan></text></g></svg>",
+    "caption": "図1　初期の液中二重ピストン装置。内シリンダーの下側は液体に開いている。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>外ピストンの上に荷重がなく、内ピストンにつながるばねが自然長のとき、シリンダーは静止している。気体の圧力 \\(P\\) とシリンダーの質量 \\(M\\) を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>シリンダーの天井、内ピストン、外ピストンの初期位置からの上向き変位をそれぞれ \\(x,y,z\\) とする。ばねを付けたまま気体をゆっくり加熱し、外ピストンへの荷重を調整して、再びばねが自然長になるようにした。液体の体積が一定であることから \\(x,y,z\\) の関係を導け。再び静止したときの \\(x,y,z\\) と、追加された荷重の質量を初期温度 \\(T\\)、最終温度 \\(T'\\) などで表せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>初期状態に戻してばねを取り外す。温度と外側の荷重を初期値に保ち、シリンダーを微小な距離 \\(x\\) だけ上方にずらして保持する。内外のピストンはそれぞれ力がつり合った位置まで移動する。気体の高さの変化を \\(u=x-y\\)、面積比を \\(\\alpha=S/S_0\\) とする。\\(x,y,z,u\\) の二次以上の項を無視して、\\(u\\) を \\(x\\) の式で表せ。保持する力を取り去る直前にシリンダーに働く、保持力以外の力の合計 \\(F\\) を上向きを正として求め、平衡が安定か理由を述べよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>今度は初期状態でばねを外さず、ばね定数を \\(k\\) として問3と同じ変位を与える。\\(F/x\\) の一次近似を求めよ。微小変位に対して平衡が安定となるための \\(k\\) の条件を導け。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(P_0=9.0\\times10^4\\,\\mathrm{Pa},\\ \\rho=1.0\\times10^3\\,\\mathrm{kg/m^3},\\ g=10\\,\\mathrm{m/s^2},\\ d=h=0.50\\,\\mathrm m,\\ S=2.0\\times10^{-2}\\,\\mathrm{m^2},\\ S_0=1.0\\times10^{-1}\\,\\mathrm{m^2}\\) とする。問2で \\(T'=1.10T\\) としたときの荷重の質量、ばねなしで \\(x=1.0\\,\\mathrm{cm}\\) としたときの \\(F\\)、安定化に必要なばね定数の境界値を有効数字2桁で求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>外ピストン下面の液圧は \\(P_0\\) である。内ピストンは質量を無視でき、自然長のばねから力を受けないので、内側の気圧は深さ \\(d+h\\) の液圧と等しい。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 180\" role=\"img\" aria-label=\"外ピストン、内ピストン、シリンダーの自由物体図。内ピストンには液圧が上向き、気圧と伸びたばねが下向き。シリンダーには気体圧上向き、液圧と重力下向き。\"><g font-size=\"13\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><g stroke=\"#344658\" fill=\"#dce4ea\" stroke-width=\"2\"><rect x=\"28\" y=\"89\" width=\"100\" height=\"10\"/><rect x=\"169\" y=\"89\" width=\"90\" height=\"10\"/><path d=\"M310 139V89H401V139\" fill=\"none\" stroke-width=\"3\"/></g><path d=\"M57 130V99l-4 7m4 -7 4 7\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M100 53V89l-4 -7m4 7 4 -7\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M188 130V99l-4 7m4 -7 4 7\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M215 53V89l-4 -7m4 7 4 -7\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M243 99V132l-4 -7m4 7 4 -7\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M329 122V89l-4 7m4 -7 4 7\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M372 53V89l-4 -7m4 7 4 -7\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M384 115V150l-4 -7m4 7 4 -7\" stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"/><text x=\"33\" y=\"16\">外ピストン</text><text x=\"174\" y=\"16\">内ピストン</text><text x=\"313\" y=\"16\">シリンダー</text><text x=\"77\" y=\"46\" text-anchor=\"middle\"><tspan class=\"svg-math-label\">P</tspan><tspan font-size=\"9\" baseline-shift=\"sub\">0</tspan><tspan class=\"svg-math-label\">S</tspan><tspan font-size=\"9\" baseline-shift=\"sub\">0</tspan>＋荷重</text><text x=\"16\" y=\"146\"><tspan class=\"svg-math-label\">p</tspan><tspan font-size=\"9\" baseline-shift=\"sub\">s</tspan><tspan class=\"svg-math-label\">S</tspan><tspan font-size=\"9\" baseline-shift=\"sub\">0</tspan></text><text x=\"162\" y=\"146\"><tspan class=\"svg-math-label\">p</tspan><tspan font-size=\"9\" baseline-shift=\"sub\">b</tspan><tspan class=\"svg-math-label\">S</tspan></text><text x=\"205\" y=\"46\" class=\"svg-math-label\">pS</text><text x=\"247\" y=\"145\" class=\"svg-math-label\">ky</text><text x=\"337\" y=\"46\"><tspan class=\"svg-math-label\">p</tspan><tspan font-size=\"9\" baseline-shift=\"sub\">t</tspan><tspan class=\"svg-math-label\">S</tspan></text><text x=\"307\" y=\"144\" class=\"svg-math-label\">pS</text><text x=\"384\" y=\"165\" class=\"svg-math-label\">Mg</text></g></svg><figcaption>図2　三つの部品の自由物体図。荷重がなく、ばねが自然長なら、荷重とばね力はゼロ。</figcaption></figure>\\[\\boxed{P=P_0+\\rho g(d+h)}\\]<p>シリンダー自体の天井には下から気体の力 \\(PS\\)、上から深さ \\(d\\) の液圧による力 \\((P_0+\\rho gd)S\\)、下向きに重力 \\(Mg\\) が働く。鉛直な側壁には鉛直成分の力が働かない。よって</p>\\[PS-(P_0+\\rho gd)S-Mg=0,\\qquad \\boxed{M=\\rho Sh}.\\]<p>気体の体積に相当する液体の重さがシリンダーの重さに等しい。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>容器内で液体が占める体積は、外ピストンが上がった分だけ増え、気体が膨張した分だけ減る。シリンダーの壁・ピストンの体積は無視できる。</p>\\[S_0z-S(x-y)=0,\\qquad \\boxed{z=\\alpha(x-y)}.\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 440 280\" role=\"img\" aria-label=\"初期と上方へ変位した状態の断面。外ピストン上昇z、内シリンダー天井上昇x、内ピストン上昇y。気体の高さの増分はx−y。\"><g font-size=\"13\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"1.8\" stroke-linejoin=\"round\"><rect x=\"45\" y=\"42\" width=\"150\" height=\"210\" fill=\"#dbeafe\" stroke=\"none\"/><rect x=\"247\" y=\"31\" width=\"150\" height=\"221\" fill=\"#dbeafe\" stroke=\"none\"/><g stroke=\"#344658\" stroke-width=\"2\" fill=\"none\"><path d=\"M45 20V252H195V20M247 20V252H397V20\"/><path d=\"M92 211V97H148V211M294 178V64H350V178\" stroke-width=\"3\"/></g><g fill=\"#ffedd5\" stroke=\"none\"><rect x=\"93\" y=\"98\" width=\"54\" height=\"62\"/><rect x=\"295\" y=\"65\" width=\"54\" height=\"79\"/></g><g fill=\"#aab8c2\" stroke=\"#344658\" stroke-width=\"1.5\"><rect x=\"45\" y=\"35\" width=\"150\" height=\"7\"/><rect x=\"247\" y=\"24\" width=\"150\" height=\"7\"/><rect x=\"92\" y=\"160\" width=\"56\" height=\"7\"/><rect x=\"294\" y=\"144\" width=\"56\" height=\"7\"/></g><path d=\"M195 42H411M148 97H411M148 160H411\" stroke=\"#8795a0\" stroke-dasharray=\"4 4\" fill=\"none\"/><path d=\"M405 31V42M405 64V97M405 144V160\" stroke=\"#344658\" stroke-width=\"1.5\"/><text x=\"413\" y=\"38\" class=\"svg-math-label\">z</text><text x=\"413\" y=\"84\" class=\"svg-math-label\">x</text><text x=\"413\" y=\"155\" class=\"svg-math-label\">y</text><text x=\"105\" y=\"270\">初期</text><text x=\"300\" y=\"270\">変位後</text><text x=\"101\" y=\"130\">気体</text><text x=\"303\" y=\"111\">気体</text></g></svg><figcaption>図3　各部の変位と液体の体積保存。変位は模式的に拡大。</figcaption></figure><p>追加荷重の質量を \\(W\\) とすると、液体上面の圧力は \\(P_0+Wg/S_0\\) になる。再び自然長だから \\(y=0\\)。内ピストンとシリンダー天井の液圧差は \\(\\rho g(h+x-y)\\) であり、問1と同様にシリンダーのつり合いより</p>\\[Mg=\\rho gS(h+x-y)=\\rho gSh.\\]<p>従って \\(x-y=0\\) となり、\\(\\boxed{x=y=z=0}\\)。気体の体積は初期の \\(Sh\\) と同じなので、状態方程式から最終圧力は \\(PT'/T\\) である。液圧増分は \\(Wg/S_0\\) だけだから</p>\\[\\boxed{W=\\frac{S_0P}{g}\\left(\\frac{T'}T-1\\right)}.\\]<p>加熱したにもかかわらず、三つの部品はすべて元の位置に戻った。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>以下 \\(a=\\rho g\\) と略記する。外ピストンには荷重がないので液面の圧力は変わらない。内ピストンの深さは \\(d+h+z-y\\) となり、ばねがないときの気圧変化は</p>\\[\\Delta p=a(z-y)=a\\{(1+\\alpha)u-x\\}.\\]<p>温度一定なので、ボイルの法則を適用する。</p>\\[(P+\\Delta p)(h+u)=Ph.\\]<p>積の \\(\\Delta p\\,u\\) は二次の微小量である。一次だけ残すと \\(Pu+h\\Delta p=0\\) となるため</p>\\[\\boxed{u=\\frac{ah}{P+ah(1+\\alpha)}x}.\\]<p>シリンダーにかかる気圧と天井外側の液圧との差は \\(a(h+u)\\)。重力は一定だから</p>\\[\\boxed{F=Sa u=\\frac{Sa^2h}{P+ah(1+\\alpha)}x}.\\]<p>係数は正なので、上にずらすと上向き、下にずらすと下向きの力が働く。変位が増幅されるため不安定である。近似には \\(|u|\\ll h,\\ |\\Delta p|\\ll P\\) が必要で、両ピストンが可動範囲内にあることも仮定している。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>ばねが自然長から \\(y\\) だけ伸びると内ピストンには下向きの力 \\(ky\\) が加わる（縮む場合は符号が反転する）。内ピストンの力のつり合いをとると</p>\\[\\Delta p=a(z-y)-\\frac{k}{S}y\\]<p>\\(y=x-u,\\ z=\\alpha u\\) を代入し、前問同様に \\(Pu+h\\Delta p=0\\) を使う。</p>\\[D=P+h\\{a(1+\\alpha)+k/S\\},\\qquad u=\\frac{h(a+k/S)}D x.\\]<p>このとき気体と外側液圧の差からばねの寄与を引く必要がある。重力を含む合力は \\(F=Sa u-ky=(Sa+k)u-kx\\) だから</p>\\[\\boxed{\\frac Fx=\\frac{Sa^2h-k\\{P-ah(1-\\alpha)\\}}{P+h\\{a(1+\\alpha)+k/S\\}}}.\\]<p>\\(P=P_0+a(d+h)\\) なので \\(P-ah(1-\\alpha)=P_0+ad+a\\alpha h>0\\)。分母も正である。復元力が働く条件 \\(F/x<0\\) は</p>\\[\\boxed{k>k_c=\\frac{Sa^2h}{P-ah(1-\\alpha)}}.\\]<p>等号では一次の復元力が消えるため、この一次近似だけから安定とは判定できない。\\(S_0\\) を十分大きくすると \\(\\alpha\\to0\\) となり、外ピストンの変位を無視した結果に一致する。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(a=1.0\\times10^4\\,\\mathrm{Pa/m},\\ P=1.0\\times10^5\\,\\mathrm{Pa},\\ \\alpha=0.20\\) である。シリンダーの質量は問1より \\(10\\,\\mathrm{kg}\\)。問2の荷重は</p>\\[W=\\frac{0.10(1.0\\times10^5)}{10}(0.10)=\\boxed{1.0\\times10^2\\,\\mathrm{kg}}.\\]<p>ばねなしの合力と境界ばね定数は</p>\\[\\begin{aligned}F&=\\frac{0.020(10^4)^2(0.50)}{10^5+10^4(0.50)(1.20)}(0.010)\\\\&=0.0943396\\ldots\\,\\mathrm N\\simeq\\boxed{9.4\\times10^{-2}\\,\\mathrm N},\\\\ k_c&=\\frac{0.020(10^4)^2(0.50)}{10^5-10^4(0.50)(0.80)}\\\\&=10.4166\\ldots\\,\\mathrm{N/m}\\simeq\\boxed{1.0\\times10^1\\,\\mathrm{N/m}}.\\end{aligned}\\]<p>丸める前の境界値を超えるばねが必要である。上向きにずらしたときのばねなしの合力も上向きになっている。</p>"
+    }
+  ],
+  "numericalResult": "M=10 kg、荷重1.0×10² kg、ばねなしの上向き合力9.4×10⁻² N、境界ばね定数10.4166… N/m（有効数字2桁で1.0×10¹ N/m）。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "thm-124",
+    "afterQuestion": 5,
+    "params": {
+      "P0": 90000,
+      "a": 10000,
+      "d": 0.5,
+      "h": 0.5,
+      "S": 0.02,
+      "S0": 0.1,
+      "k": 20,
+      "maxX": 0.01,
+      "duration": 8
+    },
+    "caption": "図4　保持したシリンダーの変位を変える。変位は拡大表示し、再生は物理時間ではない。",
+    "learningGoal": "ばねを外した状態と付けた状態で、変位に対する力の向きが反転することを確かめる。"
+  },
+  "lecture": {
+    "title": "発展・大学入門：気体の体積弾性率と平衡の安定性",
+    "html": "<p>気体の体積弾性率 \\(B=-V(\\partial p/\\partial V)\\) は、体積をわずかに変えたときに圧力がどれだけ変化するかを表す。温度を一定に保つなら \\(pV=nRT\\) を微分して \\(B=P\\) を得る。熱交換が追いつかない可逆断熱変化なら \\(pV^\\gamma=\\text{一定}\\) を微分して \\(B=\\gamma P\\) となる。</p>\\[\\Delta p=-B\\frac{u}{h}\\]<p>を問4のピストンのつり合いに入れると、\\(P\\) を \\(B\\) に置き換えるだけで</p>\\[k_c(B)=\\frac{Sa^2h}{B-ah(1-\\alpha)}\\]<p>となる。分母が正である限り、圧縮に対して硬い気体ほど必要なばねは弱くてよい。等温・断熱の中間では熱交換の時間尺度が必要で、単一の体積弾性率だけでは記述しきれない。さらにシリンダーとピストンの慣性・液体の流動を無視できない場合、ここでの準静的安定条件は動的な振動モードを完全には決めない。</p><p>準静的に内外ピストンが追随する一自由度モデルでは、\\(F\\simeq-Kx\\) のとき有効ポテンシャルは \\(\\Delta U_{\\mathrm{eff}}\\simeq Kx^2/2\\)。\\(K>0\\) なら極小、\\(K<0\\) なら極大となる。この判定は本問の復元力の符号と一致する。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、浮いているシリンダーにばねを付けておけば上下の位置を保てるのか調べていた。加熱し、100 kgのおもりを用意して、全部品を元の位置へ戻した後、ばねを外した。装置が安定しないことを確認できた。水中で圧縮可能な気体の体積が浮力を変える現象は潜水装置や浮力調整の理解にも役立つが、このおじさんは移動も潜水もせず、ばねを付けて外しただけであった。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2002年度 物理 第2問（着想元）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31 ユーザー提供画像の印刷p.5–6を確認。逆さ浮遊シリンダー、内外ピストン、底へのばね、加熱・荷重・取り外しの機能的機構を参照。リンク先は現行の入試案内で2002年度原典の公開先ではない。原文・図・誘導は転載しない。"
+    }
+  ],
+  "rightsReview": "公式入試案内の二次利用申請経路を確認。個別許諾は未取得。一般法則と機能的な装置構造を利用し、外容器の有限断面積、変位拘束、復元力の境界、独自の数値問題・図・説明を設計した。原典本文・図・数値・設問配列の転載なし。原典公式冊子・独立人間レビュー未確認。",
+  "verification": "静水圧・フックの法則・等温状態方程式の積を一次展開する高校範囲試解。有限断面積の体積拘束、力の符号、無限断面積の極限、数値を検算。固有テストは厳密式との比較。実機・独立人間試解未実施。"
+}
