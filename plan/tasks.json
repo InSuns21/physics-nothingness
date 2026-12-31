@@ -487,7 +487,8 @@
       "Q-THM-019",
       "Q-EM-043",
       "REF-WASEDA-2010-2014-FOLLOWUP",
-      "REV-APPROXIMATION-PRESERVATION"
+      "REV-APPROXIMATION-PRESERVATION",
+      "REV-SCIENTIFIC-MECHANISM-REUSE"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -3828,5 +3829,16 @@
       "BASE"
     ],
     "detail": "通常編・番外編高校段階の原典・旧版・現行版を照合。MEC-003を初期例として微小変位、微小角、一次・二次近似等の消失を点検し、高校範囲の独立誘導として必要改訂。権利・近似条件・誤差・検算・CI・マージまで。新規作問より優先。"
+  },
+  {
+    "id": "REV-SCIENTIFIC-MECHANISM-REUSE",
+    "kind": "revision",
+    "title": "実在装置の過剰な権利防御の再監査と分子モーターの採用",
+    "asset": "docs/audits/REV-SCIENTIFIC-MECHANISM-REUSE.md, 独立作問（IDは重複監査後に確定）, 固有図・検証",
+    "dependencies": [
+      "REF-JIKEI-RECENT",
+      "Q-EM-039"
+    ],
+    "detail": "慈恵2022 IIのATP合成酵素を独立学術資料から再評価し、高校範囲の新題として採用。EM-039は別問題として維持。原典機構を権利・範囲の理由で保留・置換した既存例を再監査し、科学的事実と創作的表現を分離、必要な個別改訂を登録する。"
   }
 ]
