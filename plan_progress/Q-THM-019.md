@@ -1,6 +1,8 @@
 # Q-THM-019 — 風船にカップをくっつけて引くおばさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261231-114656-jikei
+着手: 2026-12-31T12:13:09+09:00
 
 依存: FORM-THM, FORM-MEC, REF-JPHO-2010-2015-FOLLOWUP（台帳を正とする）
 成果物: content/problems/thm/THM-019.json, docs/audits/Q-THM-019.md, 固有テスト・設定図・操作図
