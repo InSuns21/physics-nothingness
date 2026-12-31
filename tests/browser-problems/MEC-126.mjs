@@ -1,0 +1,17 @@
+import {expect} from '@playwright/test';
+export default async function check({page,ready}){
+ const root=page.locator('[data-animation-kind="capstan-pair"]'),slider=root.locator('[data-time]'),out=root.locator('[data-state]'),a=root.locator('[data-capstan-a]'),b=root.locator('[data-capstan-b]');
+ for(const width of [1280,768,390]){
+  await page.setViewportSize({width,height:900});await root.scrollIntoViewIfNeeded();await ready(page);
+  await root.locator('[data-reset]').click();await expect(out).toContainText('限界 6.00');await expect(out).toContainText('静止限界');
+  await slider.fill('7');await expect(out).toContainText('静止不能');
+  const path=await root.locator('[data-capstan-rope]').getAttribute('d');
+  await b.selectOption('180');await expect(root.locator('[data-capstan-rope]')).not.toHaveAttribute('d',path);
+  await slider.fill('15');await expect(out).toContainText('限界 18.00');await expect(out).toContainText('静止可能');await expect(out).toContainText('0.333–0.400 N');
+  await slider.fill('18');await expect(out).toContainText('静止限界');
+  await slider.fill('19');await expect(out).toContainText('静止不能');
+  await a.selectOption('0');await b.selectOption('0');await slider.fill('1');await expect(out).toContainText('限界 1.00');
+  await root.locator('[data-reset]').click();await expect(a).toHaveValue('90');await expect(b).toHaveValue('90');await expect(slider).toHaveValue('6');await expect(root.locator('[data-play]')).toHaveAttribute('aria-pressed','false');
+ }
+ await page.emulateMedia({media:'print'});await expect(root.locator('[data-capstan-graphic] svg')).toBeVisible();await expect(root.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
+}
