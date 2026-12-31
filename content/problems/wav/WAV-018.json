@@ -1,0 +1,134 @@
+{
+  "id": "WAV-018",
+  "title": "ドローンを飛ばすおじさん",
+  "category": "WAV",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "ドップラー",
+    "定常波",
+    "共振",
+    "干渉",
+    "近似"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "WAV-BASIC-01",
+    "WAV-STANDING-01",
+    "WAV-PIPE-OPEN-01",
+    "WAV-PIPE-CLOSED-01",
+    "WAV-DOPPLER-01",
+    "WAV-BEAT-01"
+  ],
+  "prerequisites": [
+    "気柱の固有振動",
+    "音源・観測者が動く場合のドップラー効果",
+    "三平方の定理",
+    "うなり"
+  ],
+  "assumptions": [
+    "空気は静止し、音速を一定の V とする。飛行速度は音速未満で、音源・マイク・スピーカーの大きさは無視する。",
+    "機体自体の騒音、反射音、管の開口端補正、増幅による周波数変化および電気的遅延を無視する。",
+    "振動数は瞬間値とし、うなりの振動数は二つの瞬間振動数の差の絶対値とする。"
+  ],
+  "problem": "<p>おじさんは一定の振動数 \\(f_0\\) で鳴る音源をドローン D1 に載せた。地上の点 O にマイクを置き、拾った音を増幅して長さ \\(L\\) の透明な気柱管の開口端へスピーカーから送る。管の他端には着脱できるふたを付けた。D1 を O の左側で、O と同じ高さの水平直線上に速さ \\(u\\) で飛ばした。</p><p>初めはふたを付け、D1 を O から遠ざけた。管内の軽い粒は気体粒子の変位の腹に集まるものとし、開口端の山も含めて四つの山が見えた。次にふたを外し、D1 を同じ速さで O へ近づけたところ、開管の4倍振動に共鳴した。</p>",
+  "diagram": {
+    "caption": "図1　地上の受音・増幅装置と長さが等しい開管・閉管。茶色の山は粒の集積を示す。模式図。",
+    "svg": "<svg viewBox=\"0 0 440 252\" role=\"img\" aria-label=\"地上の音源機、マイク、増幅器とスピーカー、片端を閉じた管および両端を開いた管\"><g font-size=\"14\" fill=\"#263746\"><text x=\"12\" y=\"17\">離れる飛行・閉管</text><text x=\"12\" y=\"143\">近づく飛行・開管</text></g><g transform=\"translate(66 65)\" stroke=\"#435462\" stroke-width=\"2\"><path d=\"M-23 -9H23M-19 -9V-3M19 -9V-3\" fill=\"none\"/><rect x=\"-12\" y=\"-5\" width=\"24\" height=\"10\" rx=\"3\" fill=\"#dcebf7\"/><path d=\"M-8 5l-5 8m21-8 5 8\" fill=\"none\"/><circle cy=\"5\" r=\"3\" fill=\"#a45d27\"/></g><g transform=\"translate(184 65)\" stroke=\"#435462\" stroke-width=\"2\"><rect x=\"-3\" y=\"-8\" width=\"6\" height=\"16\" rx=\"3\" fill=\"#dcebf7\"/><path d=\"M0 8v16h-12m12 0h12\" fill=\"none\"/></g><g transform=\"translate(0 126)\"><g transform=\"translate(66 65)\" stroke=\"#435462\" stroke-width=\"2\"><path d=\"M-23 -9H23M-19 -9V-3M19 -9V-3\" fill=\"none\"/><rect x=\"-12\" y=\"-5\" width=\"24\" height=\"10\" rx=\"3\" fill=\"#dcebf7\"/><path d=\"M-8 5l-5 8m21-8 5 8\" fill=\"none\"/><circle cy=\"5\" r=\"3\" fill=\"#a45d27\"/></g><g transform=\"translate(184 65)\" stroke=\"#435462\" stroke-width=\"2\"><rect x=\"-3\" y=\"-8\" width=\"6\" height=\"16\" rx=\"3\" fill=\"#dcebf7\"/><path d=\"M0 8v16h-12m12 0h12\" fill=\"none\"/></g></g><g stroke=\"#435462\" fill=\"none\" stroke-width=\"1.5\"><path d=\"M66 89H25l7-5m-7 5 7 5M66 215h41l-7-5m7 5-7 5\"/><path d=\"M184 89v15h38v-24M184 215v15h38v-24\"/><path d=\"M222 58h11l17-9v32l-17-9h-11zM222 184h11l17-9v32l-17-9h-11z\" fill=\"#dcebf7\"/><path d=\"M15 116H425M15 242H425\" stroke=\"#a6b3bc\"/></g><g stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"><path d=\"M269 49H419M269 81H419V49\"/><path d=\"M269 90v8h150v-8\" stroke-width=\"1\"/></g><g transform=\"translate(0 126)\"><g stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"><path d=\"M269 49H419M269 81H419\"/><path d=\"M269 90v8h150v-8\" stroke-width=\"1\"/></g></g><g fill=\"#a45d27\"><path d=\"M264 79l5-6 5 6z\"/><path d=\"M307 79l5-6 5 6z\"/><path d=\"M350 79l5-6 5 6z\"/><path d=\"M393 79l5-6 5 6z\"/></g><g font-size=\"12\" fill=\"#263746\" text-anchor=\"middle\"><text x=\"66\" y=\"41\">D1</text><text x=\"184\" y=\"42\">マイク</text><text x=\"237\" y=\"42\">スピーカー</text><text x=\"344\" y=\"112\" class=\"svg-math-label\">L</text><text x=\"344\" y=\"238\" class=\"svg-math-label\">L</text><text x=\"66\" y=\"167\">D1</text><text x=\"184\" y=\"168\">マイク</text><text x=\"237\" y=\"168\">スピーカー</text></g></svg>"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>遠ざかる場合と近づく場合に受音器が拾う振動数をそれぞれ \\(F_-,F_+\\) とする。閉管の山の個数と開管の振動次数から、両者を \\(L,V\\) で表せ。機上の音源の振動数 \\(f_0\\) と速さ \\(u\\) を求めよ。音源を止めずに D1 を静止させた場合、どちらの管が共鳴するかも答えよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>おじさんは D1 の飛行経路を地上の O より高さ \\(h\\) だけ上に移し、右向きに速さ \\(u\\) で飛ばした。機体が O の左上にあり、機体から O までの距離が \\(r\\)、水平となす角が \\(\\alpha\\) である時刻に発した音を考える。短い時間 \\(\\delta\\) 後に次の波面を発したとき、二つの波面の到着時刻の差を求め、\\(\\delta\\) の一次まで残して地上での振動数 \\(F_{\\mathrm D}\\) を導け。必要なら \\(\\sqrt{1+x}\\simeq1+x/2\\) を用いよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>さらに、マイクで拾った音を遅れなく増幅して再放射するドローン D2 を用意した。D2 は D1 と同じ高さで D1 より右を、速さ \\(w\\) で右へ飛ぶ。ある時刻に D1 と D2 は O から等距離の左右対称な位置にあった。水平となす角はともに \\(\\alpha\\) である。以下では両機がその時刻に発した音が地上へ到着するときに注目する。D2 が直前まで受け取る音は D1 から右向きに伝わるものとする。</p><figure><svg viewBox=\"0 0 440 218\" role=\"img\" aria-label=\"同じ高さの水平飛行。左の音源機D1と右の中継機D2がともに右に移動し、地上のOから等距離にある\"><path d=\"M18 65H422M20 185H420\" stroke=\"#a6b3bc\" stroke-dasharray=\"4 4\"/><path d=\"M100 70L220 185 340 70\" stroke=\"#216b99\" stroke-width=\"2\" fill=\"none\"/><path d=\"M100 70H340\" stroke=\"#a45d27\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><path d=\"M220 185V70\" stroke=\"#a6b3bc\" stroke-dasharray=\"4 4\"/><path d=\"M100 40h45l-7-4m7 4-7 4M340 40h45l-7-4m7 4-7 4\" stroke=\"#435462\" fill=\"none\"/><g transform=\"translate(100 65)\" stroke=\"#435462\" stroke-width=\"2\"><path d=\"M-23 -9H23M-19 -9V-3M19 -9V-3\" fill=\"none\"/><rect x=\"-12\" y=\"-5\" width=\"24\" height=\"10\" rx=\"3\" fill=\"#dcebf7\"/><path d=\"M-8 5l-5 8m21-8 5 8\" fill=\"none\"/><circle cy=\"5\" r=\"3\" fill=\"#a45d27\"/></g><g transform=\"translate(340 65)\" stroke=\"#435462\" stroke-width=\"2\"><path d=\"M-23 -9H23M-19 -9V-3M19 -9V-3\" fill=\"none\"/><rect x=\"-12\" y=\"-5\" width=\"24\" height=\"10\" rx=\"3\" fill=\"#dcebf7\"/><path d=\"M-8 5l-5 8m21-8 5 8\" fill=\"none\"/><circle cy=\"5\" r=\"3\" fill=\"#a45d27\"/></g><g transform=\"translate(220 185)\" stroke=\"#435462\" stroke-width=\"2\"><rect x=\"-3\" y=\"-8\" width=\"6\" height=\"16\" rx=\"3\" fill=\"#dcebf7\"/><path d=\"M0 8v16h-12m12 0h12\" fill=\"none\"/></g><g fill=\"#263746\" font-size=\"14\" text-anchor=\"middle\"><text x=\"100\" y=\"22\">D1</text><text x=\"340\" y=\"22\">D2</text><text x=\"125\" y=\"33\" class=\"svg-math-label\">u</text><text x=\"365\" y=\"33\" class=\"svg-math-label\">w</text><text x=\"220\" y=\"211\">O</text><text x=\"231\" y=\"115\" class=\"svg-math-label\">h</text></g><path d=\"M175 185a45 45 0 0 1 12-31M265 185a45 45 0 0 0-12-31\" stroke=\"#435462\" fill=\"none\"/><g fill=\"#263746\" font-size=\"12\"><text x=\"177\" y=\"174\" class=\"svg-math-label\">α</text><text x=\"255\" y=\"174\" class=\"svg-math-label\">α</text></g></svg><figcaption>図2　左右の機体が同時刻に発した音は同じ距離を伝わる。水平間の破線は中継機に向かう音の経路を示す（縮尺は模式的）。</figcaption></figure><p>D2 が拾う振動数と、D2 が発した音を O で受ける振動数 \\(F_{\\mathrm R}\\) を求めよ。D1 と D2 が同じ速さで飛ぶ場合にも、O でうなりが生じるか説明せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>おじさんは地上でうなりが消えるように D2 の速度を調節することにした。\\(F_{\\mathrm D}=F_{\\mathrm R}\\) となる \\(w\\) を \\(V,u,\\cos\\alpha\\) で表せ。次に \\(V=330\\,\\mathrm{m/s}\\)、\\(L=1.10\\,\\mathrm m\\)、\\(\\cos\\alpha=3/5\\) とするとき、問1の \\(u,f_0\\)、両機が同じ速さのときのうなりの振動数、およびうなりが消える瞬間の \\(w\\) を有効数字3桁で求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>閉管では開口端が変位の腹、閉端が節です。四つの腹の間には半波長が三つ、最後の腹から閉端までには1/4波長が入ります。したがって \\(L=7\\lambda_-/4\\) です。開管の4倍振動では半波長が四つ入ります。</p>\\[F_-=\\frac{7V}{4L},\\qquad F_+=\\frac{2V}{L}.\\]<p>音源が遠ざかると波長が長くなり、近づくと短くなります。マイクとスピーカーは静止しているので、気柱を励振する振動数はマイクの受信振動数と同じです。</p>\\[f_0=F_-\\frac{V+u}{V}=F_+\\frac{V-u}{V}.\\]\\[7(V+u)=8(V-u).\\]\\[\\boxed{u=\\frac V{15}},\\qquad \\boxed{f_0=\\frac{28V}{15L}}.\\]<p>静止させると \\(4Lf_0/V=112/15\\)、\\(2Lf_0/V=56/15\\) です。前者は正の奇数、後者は正の整数でなければ共鳴しないので、どちらも固有振動数とは一致しません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>最初の波面の伝播時間は \\(r/V\\) です。次の発音位置は右へ \\(u\\delta\\) 移っており、三平方の定理から次の距離 \\(r'\\) は</p>\\[r'^2=r^2-2ru\\delta\\cos\\alpha+(u\\delta)^2.\\]<p>\\(u\\delta/r\\) が十分小さいとき、二次以上を無視すると</p>\\[r'\\simeq r-u\\delta\\cos\\alpha.\\]<p>到着時刻の差は発音時刻の差と伝播時間の差の和です。</p>\\[\\Delta T=\\delta+\\frac{r'-r}{V}\\simeq\\delta\\left(1-\\frac{u\\cos\\alpha}{V}\\right).\\]<p>発音時刻の間に生じた波の周期数は \\(f_0\\delta\\) です。短い間隔の極限で、その周期数を地上での時間差で割ります。</p>\\[\\boxed{F_{\\mathrm D}=\\frac{V f_0}{V-u\\cos\\alpha}}.\\]<p>水平接近の \\(\\alpha=0\\) では問1の接近式、真上の \\(\\alpha=\\pi/2\\) では \\(f_0\\) に戻ります。角度は受信時の機体位置でなく、発音時の位置で定める点が重要です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>D1 が右へ進むので、右向きの波面間隔は \\((V-u)/f_0\\) です。D2 は波面と同方向へ動くため、D2 を通過する相対速度は \\(V-w\\) となります。</p>\\[f_2=f_0\\frac{V-w}{V-u}.\\]<p>D2 の受音と再放射の振動数は等しいですが、地上から見れば D2 は遠ざかる音源です。問2と同様に伝播距離の増分は \\(+w\\delta\\cos\\alpha\\) となります。</p>\\[F_{\\mathrm R}=\\frac{V f_2}{V+w\\cos\\alpha}.\\]\\[\\boxed{F_{\\mathrm R}=f_0\\frac{V-w}{V-u}\\frac{V}{V+w\\cos\\alpha}}.\\]<p>同速 \\(w=u\\) なら D2 の受音振動数は \\(f_0\\) に戻ります。しかし地上では直接音が高く、中継音が低くなります。 \\(q=\\cos\\alpha\\) とおくと、その瞬間のうなりの振動数は</p>\\[N=f_0\\left(\\frac{V}{V-uq}-\\frac{V}{V+uq}\\right)\\]\\[\\boxed{N=\\frac{2Vf_0uq}{V^2-u^2q^2}}.\\]<p>左右に離れた位置で \\(q&gt;0\\) なら \\(N&gt;0\\) です。両機が同速でもうなりが生じます。二つの音の強さが十分であるとします。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(q=\\cos\\alpha\\) と置き、問2と問3の式を等しくします。</p>\\[\\frac{1}{V-uq}=\\frac{V-w}{(V-u)(V+wq)}.\\]\\[(V-u)(V+wq)=(V-w)(V-uq).\\]<p>展開して \\(w\\) の項をまとめると</p>\\[w\\{V(1+q)-2uq\\}=Vu(1-q).\\]\\[\\boxed{w=\\frac{Vu(1-q)}{V(1+q)-2uq}}.\\]<p>\\(0&lt;q&lt;1\\) で分母は正です。問1の結果に数値を代入すると</p>\\[u=330/15=\\boxed{22.0\\,\\mathrm{m/s}},\\]\\[f_0=\\frac{28\\cdot330}{15\\cdot1.10}=\\boxed{560\\,\\mathrm{Hz}}.\\]<p>同速の場合 \\(uq/V=1/25\\) なので、</p>\\[F_{\\mathrm D}=\\frac{560}{1-1/25}=\\frac{1750}{3}\\,\\mathrm{Hz},\\]\\[F_{\\mathrm R}=\\frac{560}{1+1/25}=\\frac{7000}{13}\\,\\mathrm{Hz}.\\]\\[N=\\frac{1750}{39}\\,\\mathrm{Hz}\\simeq\\boxed{44.9\\,\\mathrm{Hz}}.\\]<p>うなりが消える速度は</p>\\[w=\\frac{330\\cdot22(1-3/5)}{330(1+3/5)-2\\cdot22(3/5)}\\]\\[\\boxed{w=\\frac{110}{19}\\,\\mathrm{m/s}\\simeq5.79\\,\\mathrm{m/s}}.\\]<p>このとき二つの周波数は \\(1750/3\\,\\mathrm{Hz}\\) で一致します。ただし左右対称の発音位置での瞬間的な一致で、機体が進むと角度が変わるため恒久的にうなりが消えるわけではありません。</p>"
+    }
+  ],
+  "numericalResult": "\\(u=22.0\\,\\mathrm{m/s}, f_0=560\\,\\mathrm{Hz}, N\\simeq44.9\\,\\mathrm{Hz}, w\\simeq5.79\\,\\mathrm{m/s}\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      4
+    ],
+    "qualitative": [
+      1,
+      3
+    ]
+  },
+  "animation": {
+    "kind": "none",
+    "omissionReason": "二機の同時発音位置での周波数一致という瞬間の逆問題に焦点を絞り、発音・受信位置の混同を防ぐ静止図と到着時刻の導出で代替する。連続飛行の動画を省略。",
+    "staticAlternative": "図1の二状態、図2の同時発音位置、問2の波面到着時刻差の式、問3・4の直接音と中継音の比較。"
+  },
+  "lecture": {
+    "title": "伝播遅延と周波数の合成",
+    "html": "<p>発音時刻を \\(s\\)、到着時刻を \\(t\\)、発音位置と O の距離を \\(r(s)\\) とすると、\\(t=s+r(s)/V\\) です。連続音の位相は \\(\\phi(t)=2\\pi f_0 s(t)\\) なので、微分すると</p>\\[\\frac{1}{2\\pi}\\frac{d\\phi}{dt}=\\frac{f_0}{1+r'(s)/V}.\\]<p>発音位置での距離変化率が \\(-u\\cos\\alpha\\) なら問2と一致します。中継時刻を \\(s_2\\)、最初の機体での発音時刻を \\(s_1\\) とすれば、二段の周波数変化は時刻写像の合成です。</p>\\[\\frac{1}{2\\pi}\\frac{d\\phi}{dt}=f_0\\frac{ds_1}{ds_2}\\frac{ds_2}{dt}.\\]<p>各段のドップラー因子は足し算でなく掛け算になります。ここでは中継器の遅延がなく、二機の順序が変わらない範囲を考えています。現実の飛行では機体の騒音や風、振動数推定に使う有限の時間窓も考慮する必要があります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>ドップラー効果は音や波の振動数の変化から運動を調べる原理で、超音波による速度計測にも使われます。地上の気柱は周波数の選別器として働き、中継器は受け取った音を別の移動音源として送り返します。ただし本問の二機の構成は教育用の設定であり、実用装置の事例ではありません。</p><p>おじさんはドローンを二機飛ばして、粒を並べ、地上でうなりを聞いた。最後にうなりが消える速度まで調整した。どうやら静かにしたかったらしい。</p>"
+  },
+  "sources": [
+    {
+      "title": "東北大学 2024年度入試 物理 第3問（改題・独自解答）",
+      "url": "https://admissions.tohoku.ac.jp/ja/",
+      "scope": "ユーザー提供の問題画像9–12頁を2027-01-01確認。原典のドローン、マイク・スピーカー、開閉管、粒と中継の機構を着想元とし、設問、数値、図、解説を独立制作。解答は東北大学公表のものではない。公式原本との同一性は未照合。"
+    },
+    {
+      "title": "東北大学入学試験問題の2次利用について（2025年7月1日）",
+      "url": "https://admissions.tohoku.ac.jp/ja/adcms/wp-content/uploads/2025/10/secondaryuse.pdf",
+      "scope": "2027-01-01本文・紙面確認。二次利用の出典・改変・非公式解答明示および公開から1か月以内の報告条件。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1 §17.7 The Doppler Effect",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect",
+      "scope": "2027-01-01確認。移動音源と移動観測者の周波数変化。図は不使用。"
+    },
+    {
+      "title": "OpenStax Physics Chapter 14 Section Summary",
+      "url": "https://openstax.org/books/physics/pages/14-section-summary",
+      "scope": "2027-01-01確認。気柱の共鳴とうなりの一般原理。"
+    },
+    {
+      "title": "Timothy Idema, Mechanics and Relativity §9.7 The Doppler Effect (Physics LibreTexts)",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/Mechanics_and_Relativity_%28Idema%29/09%3A_Waves/9.07%3A_The_Doppler_Effect",
+      "scope": "2027-01-01確認。波面の発射間隔と移動音源。原文・図を転載しない。"
+    }
+  ],
+  "rightsReview": "東北大学2024物理第3問を着想元とする改題。大学の2025年7月1日二次利用条件を確認。原典の表現・図は転載せず、閉管の腹4個・開管4倍振動、同時発音の左右対称配置、速度一致時のうなりと消失条件の逆問題を独立設計。出典、改題、非公式解答を明示。二次利用に該当する場合は公開後1か月以内の利用報告が必要（未提出）。独立した人間による権利監査・公式原本照合は未実施。",
+  "verification": "高校範囲の波長・到着時刻差・近似・連立方程式による自己試解。数値の再代入、u=wで受音振動数f0、真上と水平の極限、速度と音速の次元を検算。人間による独立試解・実測・手元の表示目視は未実施。"
+}
