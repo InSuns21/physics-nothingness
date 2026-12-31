@@ -1,6 +1,8 @@
 # Q-MEC-126 — 二本の円柱に糸を回して張力を比べるおばさん
 
-状態: 未着手
+状態: 作業中
+担当: agent-20261231-114656-jikei
+着手: 2026-12-31T12:01:14+09:00
 依存: FORM-MEC、FORM-MATH（台帳を正とする）
 成果物: content/problems/mec/MEC-126.json、docs/audits/Q-MEC-126.md、固有テスト・設定図・解説アニメーション
 
