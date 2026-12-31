@@ -1,0 +1,131 @@
+{
+  "id": "SHM-114",
+  "title": "ばねを楽しむおじさん",
+  "category": "SHM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "単振動",
+    "衝突",
+    "運動量",
+    "保存則",
+    "拘束条件",
+    "場合分け"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-HOOKE-01",
+    "MEC-MOMENTUM-01",
+    "MEC-RESTITUTION-01",
+    "MEC-ENERGY-01",
+    "SHM-PERIOD-01",
+    "SHM-ENERGY-01",
+    "SHM-TIME-01"
+  ],
+  "prerequisites": [
+    "フックの法則と単振動",
+    "自由落下と鉛直投射",
+    "運動量保存と反発係数",
+    "力学的エネルギー保存"
+  ],
+  "assumptions": [
+    "ばねの質量・球の大きさ・円筒との摩擦・空気抵抗を無視する。ばねは十分長く、考察する範囲でフックの法則に従う。",
+    "衝突は瞬間的であり、その間のばねと重力の力積を無視する。球同士に引力や接着はない。"
+  ],
+  "problem": "<p>あるおじさんは、なめらかな鉛直円筒の底にばね定数 \\(k\\) の軽いばねを固定した。ばねの自然長における上端の高さを \\(z=0\\) とし、鉛直上向きを正とする。重力加速度の大きさを \\(g\\) とする。</p><p>最初はばねの上端に何も取り付けず、質量 \\(m\\) の小球Aを \\(z=H\\) から静かに落とす。次の実験ではばねの上端に質量 \\(M\\) の小球B（\\(M\\gt m\\)）を固定し、静止したBより高さ \\(h\\) だけ上からAを落とす。ばねは伸縮するが、AはばねにもBにも接着しない。小球は円筒内を鉛直に動く。落下高さは \\\\(H,h\\\\gt0\\\\) とする。おじさんは落下位置を変えて何度も観察した。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 420 235\" role=\"img\" aria-label=\"左は自然長のばねの上から小球Aを落とす。右はばねの上端に小球Bを固定し、その上から小球Aを落とす。下端は地面に固定。鉛直上向きz軸。\"><g stroke=\"#526575\" fill=\"none\" stroke-width=\"1.5\"><path d=\"M72 26V211H138V26M252 26V211H318V26M48 211H162M228 211H342\"/><path d=\"M43 211V24l-4 7m4-7 4 7M223 211V24l-4 7m4-7 4 7\"/><path d=\"M43 113H138M223 113H318\" stroke-dasharray=\"4 4\"/><path d=\"M153 52V113m-4-61h8m-8 61h8M333 46V137m-4-91h8m-8 91h8\" /></g><path d=\"M105 211 L105 207 L93 201.7 L117 196.4 L93 191.1 L117 185.8 L93 180.5 L117 175.2 L93 169.9 L117 164.6 L93 159.4 L117 154.1 L93 148.8 L117 143.5 L93 138.2 L117 132.9 L93 127.6 L117 122.3 L105 117 L105 113\" fill=\"none\" stroke=\"#526575\" stroke-width=\"2\"/><path d=\"M285 211 L285 207 L273 203.7 L297 200.4 L273 197.1 L297 193.8 L273 190.5 L297 187.2 L273 183.9 L297 180.6 L273 177.4 L297 174.1 L273 170.8 L297 167.5 L273 164.2 L297 160.9 L273 157.6 L297 154.3 L285 151 L285 147\" fill=\"none\" stroke=\"#526575\" stroke-width=\"2\"/><circle cx=\"105\" cy=\"52\" r=\"10\" fill=\"#195f99\"/><circle cx=\"285\" cy=\"46\" r=\"10\" fill=\"#195f99\"/><circle cx=\"285\" cy=\"137\" r=\"10\" fill=\"#a4521c\"/><text x=\"31\" y=\"20\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">z</text><text x=\"211\" y=\"20\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">z</text><text x=\"31\" y=\"117\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:normal;font-size:16px;stroke-width:1px\">0</text><text x=\"211\" y=\"117\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:normal;font-size:16px;stroke-width:1px\">0</text><text x=\"162\" y=\"83\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">H</text><text x=\"344\" y=\"94\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">h</text><text x=\"119\" y=\"174\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">k</text><text x=\"300\" y=\"179\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">k</text><text x=\"85\" y=\"40\" font-size=\"13\">A</text><text x=\"265\" y=\"32\" font-size=\"13\">A</text><text x=\"264\" y=\"151\" font-size=\"13\">B</text><text x=\"105\" y=\"230\" text-anchor=\"middle\" font-size=\"13\">小球1個</text><text x=\"285\" y=\"230\" text-anchor=\"middle\" font-size=\"13\">小球2個</text></svg>",
+    "caption": "図1　左：ばねだけの場合。右：Bを固定した場合の落下前。球の大きさは模式表示で、計算は点球近似。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>最初の実験で、ばねの最大圧縮量 \\(D\\)、Aがばねに触れている時間 \\(\\tau\\)、ばねを離れた後の最高点の座標を求めよ。時間の答えには必要なら逆正接を用いてよい。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>二球の実験で、衝突が弾性衝突であった。衝突直後のA、Bの速度と、Bが最初に最下点に達するまでの時間、そのときのばねの圧縮量を求めよ。この最下点まで再衝突しない場合を考え、Aが最初の衝突位置に戻る時間と比較して、その仮定を保証する十分条件も示せ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>同じ落下高さで、今度は反発係数を0とする。衝突直後の共通速度、衝突による力学的エネルギーの減少量、二球が接触したまま運動する間の単振動の中心と角振動数、および最初の最大圧縮量を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問3で上昇に転じたAがBから離れるために必要な落下高さ \\(h\\) の条件を求めよ。限界ちょうどの場合にAは離れるか、理由も述べよ。離れる場合、Aがその後最初に達する最高点の座標を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(m=0.10\\,\\mathrm{kg}\\)、\\(M=0.20\\,\\mathrm{kg}\\)、\\(k=10\\,\\mathrm{N/m}\\)、\\(g=10\\,\\mathrm{m/s^2}\\)、\\(H=0.15\\,\\mathrm m\\)、\\(h=1.5\\,\\mathrm m\\) とする。問1の最大圧縮量と接触時間、問2の最大圧縮量（再衝突条件も確認せよ）、問3のエネルギー減少量、問4の限界高さと最高点を有効数字2桁で求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<figure><svg viewBox=\"0 0 360 165\" role=\"img\" aria-label=\"圧縮したばね上の球に上向きばね力と下向き重力\"><g stroke=\"#526575\" fill=\"none\" stroke-width=\"2\"><path d=\"M180 65V20l-4 7m4-7 4 7M180 85v57l-4-7m4 7 4-7\"/></g><circle cx=\"180\" cy=\"75\" r=\"10\" fill=\"#195f99\"/><text x=\"192\" y=\"28\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">−kz</text><text x=\"192\" y=\"140\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">mg</text> </svg><figcaption>ばねが圧縮している間にAに働く力。</figcaption></figure><p>自然長を初めて通過したときの速度は \\(-u_0\\)、\\(u_0=\\sqrt{2gH}\\) です。接触中は</p>\\[ma=-mg-kz=-k(z+d),\\quad d=\\frac{mg}{k}.\\]<p>中心は \\(-d\\)、角振動数は \\(\\omega=\\sqrt{k/m}\\) です。中心からの変位を \\(x=z+d\\) とすると、接触開始時の変位は \\(d\\)、速度は \\(-u_0\\)。単振動のエネルギー式から振幅は</p>\\[A_0=\\sqrt{d^2+\\frac{u_0^2}{\\omega^2}},\\quad \\boxed{D=d+A_0}.\\]<p>\\(\\alpha=\\arctan(u_0/(\\omega d))\\) とおくと、接触開始時を時刻0として \\(x=A_0\\cos(\\omega t+\\alpha)\\) です。次に \\(z=0\\) に達する上昇時の位相は \\(2\\pi-\\alpha\\) なので、</p>\\[\\boxed{\\tau=\\frac{2\\pi-2\\alpha}{\\omega}}.\\]<p>ばねはAを引けないので、自然長で離れます。力学的エネルギーが保存されるため、そのときの上向き速度は \\(u_0\\)。その後の鉛直投射の最高点は \\(\\boxed{z=H}\\) です。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>Bの平衡位置は \\(z_B=-Mg/k\\) です。衝突前のAの速度を \\(-u\\) とし、\\(u=\\sqrt{2gh}\\) とおきます。運動量保存と反発係数1より</p>\\[-mu=mv_A+Mv_B,\\quad v_A-v_B=u.\\]\\[\\boxed{v_A=\\frac{M-m}{M+m}u},\\qquad\\boxed{v_B=-\\frac{2m}{M+m}u}.\\]<p>Aは上に跳ね、Bは平衡点から下に動き始めます。Bは角振動数 \\(\\omega_B=\\sqrt{k/M}\\) の単振動をするので、最初の最下点までの時間は \\(\\boxed{t_B=\\pi/(2\\omega_B)}\\)、振幅は \\(A_B=|v_B|/\\omega_B\\)。自然長からの圧縮量は</p>\\[\\boxed{D_E=\\frac{Mg}{k}+\\frac{2mu}{(M+m)\\omega_B}}.\\]<p>Aが衝突時の高さに戻る時間は \\(t_A=2v_A/g\\) です。Bは最下点まで初期位置より下にいるため、\\(\\boxed{2v_A/g\\ge t_B}\\) ならその区間で再衝突しません。これは十分条件であり、必要条件とは限りません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<figure><svg viewBox=\"0 0 360 165\" role=\"img\" aria-label=\"接触中の上球には重力と上向きの垂直抗力、下球には重力と下向きの抗力とばね力\"><g stroke=\"#526575\" fill=\"none\" stroke-width=\"2\"><path d=\"M105 65V20l-4 7m4-7 4 7M105 85v57l-4-7m4 7 4-7M250 65V20l-4 7m4-7 4 7M250 85v57l-4-7m4 7 4-7M240 75H223v40l-4-7m4 7 4-7\"/></g><circle cx=\"105\" cy=\"75\" r=\"10\" fill=\"#195f99\"/><circle cx=\"250\" cy=\"75\" r=\"10\" fill=\"#a4521c\"/><text x=\"115\" y=\"28\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">N</text><text x=\"115\" y=\"140\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">mg</text><text x=\"261\" y=\"28\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">−kz</text><text x=\"262\" y=\"140\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">Mg</text><text x=\"205\" y=\"132\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px;stroke-width:1px\">N</text><text x=\"81\" y=\"79\">A</text><text x=\"269\" y=\"79\">B</text> </svg><figcaption>圧縮時（z が負）の接触中の各球の力。ばねが伸びれば下球へのばね力は下向きになる。</figcaption></figure><p>反発係数0なので衝突直後の速度は同じです。運動量保存から</p>\\[\\boxed{v_C=-\\frac{m}{m+M}u}.\\]<p>衝突の直前・直後で位置エネルギーは変わりません。失われた運動エネルギーは</p>\\[\\Delta E=\\frac12mu^2-\\frac12(m+M)v_C^2=\\boxed{\\frac{mM}{m+M}gh}.\\]<p>接触中は二球全体に重力とばね力が働きます。合計質量を \\(S=m+M\\) とおけば</p>\\[Sa=-Sg-kz=-k\\left(z+\\frac{Sg}{k}\\right).\\]<p>中心は \\(\\boxed{-Sg/k}\\)、角振動数は \\(\\boxed{\\Omega=\\sqrt{k/S}}\\)。衝突時の中心からの変位は \\(mg/k=d\\) です。エネルギー式から振幅を求めます。</p>\\[A_C=\\sqrt{d^2+\\frac{v_C^2}{\\Omega^2}},\\qquad\\boxed{D_C=\\frac{Sg}{k}+A_C}.\\]<p>最初の下降ではばねは圧縮され続けるため、AとBの接触は維持されます。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問3の自由物体図のAに注目します。Bからの上向き抗力を \\(N\\) とすると \\(ma=N-mg\\)。全体の加速度を代入して</p>\\[N=m(a+g)=\\boxed{-\\frac{mk}{S}z}.\\]<p>接触には \\(N\\ge0\\) が必要です。上昇時に自然長 \\(z=0\\) に正の速度で到達できれば、その先では負の抗力を必要とするため離れます。したがって \\(A_C\\gt Sg/k\\) が条件です。これを二乗し、\\(v_C^2=2m^2gh/S^2\\) を代入すると</p>\\[\\boxed{h\\gt h_c=\\frac{M(M+2m)Sg}{2km^2}}.\\]<p>等号では自然長で速度も0となります。二球はそこで下向きに折り返し、直後にばねは再び圧縮されて抗力が正になるため、離れません。</p><p>離れる瞬間の速さ \\(v_s\\) は単振動のエネルギー式より</p>\\[v_s^2=\\Omega^2\\left(A_C^2-\\frac{S^2g^2}{k^2}\\right)=\\frac{2m^2g}{S^2}(h-h_c).\\]<p>Aは上向きの鉛直投射となるため、最初の最高点の座標は</p>\\[\\boxed{z_{\\max}=\\frac{v_s^2}{2g}=\\frac{m^2}{S^2}(h-h_c)}.\\]<p>離脱後に同じ正の高さ \\(z\\) に達した場合、Bの速さの二乗はAの速さの二乗より \\(kz^2/M\\) だけ小さくなります（Bには弾性エネルギーがあるため）。Aがまだ上昇している正の高さでBが追いつくには、その瞬間にBの上向き速度がA以上でなければなりません。しかし上のエネルギー比較によれば不可能です。Aの最高点でもBの到達可能な高さの上限を超えています。よって上式がその最初の最高点です。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問1では \\(d=0.10\\,\\mathrm m\\)、\\(\\omega=10\\,\\mathrm{rad/s}\\)、\\(u_0=\\sqrt3\\,\\mathrm{m/s}\\)。従って \\(A_0=0.20\\,\\mathrm m\\)、\\(\\alpha=\\pi/3\\) なので</p>\\[\\boxed{D=0.30\\,\\mathrm m},\\qquad \\tau=\\frac{4\\pi}{30}=\\boxed{0.42\\,\\mathrm s}.\\]<p>二球の実験では \\(u=\\sqrt{30}\\,\\mathrm{m/s}\\)、\\(S=0.30\\,\\mathrm{kg}\\)。弾性衝突後のBの角振動数は \\(\\sqrt{50}\\,\\mathrm{rad/s}\\) なので</p>\\[D_E=0.20+\\frac{2\\sqrt{30}}{3\\sqrt{50}}=\\boxed{0.72\\,\\mathrm m}.\\]<p>\\(t_B=\\pi/(2\\sqrt{50})\\simeq0.22\\,\\mathrm s\\)、\\(t_A=2\\sqrt{30}/30\\simeq0.37\\,\\mathrm s\\) より再衝突は最下点まで起こりません。</p>\\[\\Delta E=\\frac{0.10\\times0.20}{0.30}\\times10\\times1.5=\\boxed{1.0\\,\\mathrm J}.\\]\\[h_c=\\frac{0.20(0.20+0.20)0.30\\times10}{2\\times10\\times0.10^2}=\\boxed{1.2\\,\\mathrm m}.\\]<p>\\(h\\gt h_c\\) よりAは離れます。</p>\\[\\boxed{z_{\\max}=\\frac{1.5-1.2}{9}=0.033\\,\\mathrm m}.\\]"
+    }
+  ],
+  "numericalResult": "単球の最大圧縮0.30 m、接触時間0.42 s、弾性衝突後の圧縮0.72 m、散逸1.0 J、離脱限界1.2 m、最高点0.033 m。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "shm-114",
+    "afterQuestion": 5,
+    "params": {
+      "m": 0.1,
+      "M": 0.2,
+      "k": 10,
+      "g": 10,
+      "h": 1.5,
+      "duration": 6
+    },
+    "caption": "図2　衝突後から最下点または最初の離脱までの解析解。高さ・球の大きさは模式表示。時間は実時間、落下高さは衝突前の高さ。",
+    "learningGoal": "落下高さと反発係数を変え、最下点・離脱限界・接触力を比較する。"
+  },
+  "lecture": {
+    "title": "大学入門：片側拘束と衝突による状態の切替",
+    "html": "<p>通常解答では接触中の抗力が負にならないことを利用しました。二球の間隔を \\(q=z_A-z_B\\) とすると、点球近似で非貫通条件は \\(q\\ge0\\) です。接触力は押す方向だけに働くため \\(N\\ge0\\)。離れているとき \\(q\\gt0\\) なら \\(N=0\\)、押し合っているとき \\(N\\gt0\\) なら \\(q=0\\) です。これをまとめると</p>\\[q\\ge0,\\quad N\\ge0,\\quad qN=0.\\]<p>これは片側拘束の相補条件です。接触中は二球の加速度が等しいので、個々の運動方程式を足してから上球の式に戻すと \\(N=-mkz/(m+M)\\) になります。自然長を正の速度で越えると、この式の延長は \\(N\\lt0\\) となり条件に反します。そこで自由運動へ切り替えます。</p><p>衝突でも状態が切り替わります。任意の反発係数 \\(e\\) について、衝突直前の相対速度を \\(v_A^--v_B^-\\) とすれば</p>\\[v_A^+-v_B^+=-e(v_A^--v_B^-).\\]<p>運動量保存と連立することで速度が一意に決まり、換算質量 \\(\\mu=mM/(m+M)\\) を使えば散逸は</p>\\[\\Delta E=\\frac12\\mu(1-e^2)(v_A^--v_B^-)^2.\\]<p>これは二球の運動エネルギーを重心運動と相対運動に分解すると導けます。今回 \\(e=0\\) で相対運動が一時的に消えても、接触力が引く方向を要求された瞬間には再び自由運動に移るわけです。有限の接触時間や弾性変形を考慮すると、瞬間衝突と点球という近似を見直す必要があります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>ばねと質量を組み合わせた機構では、振動の振幅や衝撃により接触が失われることがあります。振動試験や搬送装置では、部品の浮き上がりを予測することが重要です。反発係数は衝突で失われる運動エネルギーの指標にもなります。</p><p>おじさんは、ばねに小球を落とす趣味を発展させ、小球を二つ使用するに至った。ばねの用途は、最後まで決まらなかった。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学 2021年 物理第2問（提示資料、印刷5–6頁）／入学センター過去の入試問題",
+      "url": "https://www.waseda.jp/inst/admission/undergraduate/past-test/",
+      "scope": "2026-12-31に提示画像で原典の機構を確認。大学公式ページの二次利用条件を確認したが、2021年個別公式PDFは未確認。一般的な円筒・鉛直ばね・落下球と固定球の機構のみ着想に使用。"
+    }
+  ],
+  "rightsReview": "origin: inspired。大学公式は二次利用時の改めての著作権処理を要求。許諾は取得していない。一般的物理機構を維持し、原文・原図・原典の固有数値や特徴的誘導を転載・翻案せず、異質量・エネルギー損失・時間・十分条件・限界比較を独立設計。",
+  "verification": "高校標準のエネルギー・運動量・単振動・抗力条件で自己試解、独立数値・境界検算。固有単体・ブラウザ検査を追加。人間による独立試解、実物印刷、目視は未実施。"
+}
