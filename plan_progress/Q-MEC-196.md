@@ -1,6 +1,8 @@
 # Q-MEC-196 — 百発百中を楽しむおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-mec196-20261231-2202
+着手: 2026-12-31T22:02:44+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-196.json, docs/audits/Q-MEC-196.md, 専用アニメーション・固有テスト
