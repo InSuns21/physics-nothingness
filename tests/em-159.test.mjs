@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const p=JSON.parse(readFileSync(new URL('../content/problems/em/EM-159.json',import.meta.url),'utf8'));
+const near=(a,b,t=1e-10)=>assert.ok(Math.abs(a-b)<=t, a+' != '+b);
+const a=.2,L=.2,q=8*1.60e-19,m0=16*1.66e-27,E0=3.6e-15,E1=3.2e-15,d0=a+L/2,B=2*Math.sqrt(2*m0*E0)/(q*d0);
+const distance=(m,E)=>2*Math.sqrt(2*m*E)/(q*B);
+const energy=(m,d)=>(d*q*B)**2/(8*m);
+const signal=d=>(d-a)/L;
+test('EM-159 calibration and isotope mass',()=>{near(B,.072,0.0001);const m1=m0*E0/E1;near(m1/1.66e-27,18);near(distance(m1,E1),d0);near(signal(distance(m1,E0)),.5909902577,1e-9);assert.ok(signal(distance(m1,E0))-.5>.04);});
+test('EM-159 detector edges and charge division',()=>{near(signal(distance(m0,energy(m0,a))),0);near(signal(distance(m0,energy(m0,a+L))),1);for(const x of [.01,.2,.5,.9,.99]){const R=40,Rp=R*x,Rq=R*(1-x),Ip=1/Rp,Iq=1/Rq;near(Iq/(Ip+Iq),x);const re=R/2;near((Rp+re)/(R+2*re)-.5,(x-.5)/2);}});
+test('EM-159 schema metadata and independent figure',()=>{assert.equal(p.questions.length,5);assert.equal(p.solution.length,5);assert.match(p.column.html,/極稀に起こる意味のある行動/);assert.match(p.diagram.svg,/A122 122 0 0 1 286 172/);assert.deepEqual(p.formatEvidence.graph,[2]);});
