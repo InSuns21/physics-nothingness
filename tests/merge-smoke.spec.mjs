@@ -38,7 +38,9 @@ test('@merge-smoke shared navigation and responsive shell',async({page},info)=>{
   await expect(page.locator('main h1 .kyomu-brand-prefix')).toBeVisible();
   await page.emulateMedia({media:'screen'});
   await expect(page.locator('header').getByRole('link',{name:'公式集'})).toHaveAttribute('href','formulas.html');
-  await expect(page.locator('header').getByRole('link',{name:'問題一覧'})).toHaveAttribute('href','index.html');
+  await expect(page.locator('header').getByRole('link',{name:'問題一覧',exact:true})).toHaveCount(0);
+  await expect(page.locator('header .brand')).toHaveAttribute('href','index.html');
+  await expect(page.locator('header a[href="index.html"]')).toHaveCount(1);
   await expect(page.locator('[data-problem-filter]')).toHaveCount(1);
   const normal=problems.filter(p=>p.track==='normal');
   await expect(page.locator('.problem-row')).toHaveCount(normal.length);
@@ -72,6 +74,12 @@ test('@merge-smoke shared navigation and responsive shell',async({page},info)=>{
     await expect(fallback.locator('[data-id="SHM-003"]')).toBeVisible();
   }finally{await context.close();}
   await page.setViewportSize({width:390,height:844});
+  await page.goto('/problems/THM-001.html');
+  await expect(page.locator('header').getByRole('link',{name:'問題一覧',exact:true})).toHaveCount(0);
+  await expect(page.locator('header a[href="../index.html"]')).toHaveCount(1);
+  await page.locator('header .brand').click();
+  await expect(page).toHaveURL(/\/index\.html$/);
+  await expect(page.locator('[data-problem-filter]')).toHaveCount(1);
   await page.goto('/problems/THM-001.html');
   await page.locator('.crumb').getByRole('link',{name:'熱力学'}).click();
   await expect(page).toHaveURL(/\/categories\/thm\.html$/);
