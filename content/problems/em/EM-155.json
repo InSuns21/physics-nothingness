@@ -1,0 +1,147 @@
+{
+  "id": "EM-155",
+  "title": "コイルを落とし続けるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "電磁誘導",
+    "磁場",
+    "運動方程式",
+    "保存則",
+    "減衰",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-FLUX-01",
+    "EM-FARADAY-01",
+    "EM-MAG-FORCE-01",
+    "EM-OHM-01",
+    "EM-POWER-01",
+    "EM-INDUCTOR-ENERGY-01",
+    "MEC-NEWTON-01",
+    "MEC-POWER-01"
+  ],
+  "prerequisites": [
+    "ファラデーの電磁誘導の法則・レンツの法則",
+    "電流が磁場から受ける力・自己誘導",
+    "運動方程式・エネルギー収支"
+  ],
+  "assumptions": [
+    "コイルは鉛直な姿勢と形状を保ち、全抵抗 \\(R\\) と自己インダクタンス \\(L\\) は一定。空気抵抗・糸の質量は無視する。",
+    "静磁場は考察する落下領域で所定の分布を保ち、巻線を同一面内の同じ長方形とみなす。"
+  ],
+  "problem": "<p>あるおじさんは、長方形に巻いた閉じたコイルを、上辺の中央から糸で天井につるした。糸を切って落下させ、コイルの速さと電流を記録する。</p><p>コイルは横の長さ \\(\\ell\\)、縦の長さ \\(h\\)、巻数 \\(N\\)、全質量 \\(m\\)、全抵抗 \\(R\\)、自己インダクタンス \\(L\\) の一定の値をもつ。切断前の上辺の高さを原点とし、鉛直下向きを \\(x\\) 軸の正とする。磁場はコイルの面に垂直で紙面の手前向き、位置 \\(y\\)（原点から鉛直下方への距離）での磁束密度は \\(B(y)=by\\) である。\\(b\\gt0\\) は一定とする。</p><p>糸の切断を \\(t=0\\) とし、上辺の位置を \\(x\\)、下向きの速度を \\(v\\)、加速度を \\(a\\)、紙面から見て時計回りを正とする電流を \\(I\\) とする。初め \\(x=v=I=0\\) である。重力加速度の大きさを \\(g\\) とする。以下、磁場領域の中で運動を考える。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 235\" role=\"img\" aria-label=\"天井に糸でつるされた鉛直長方形コイル。上辺の初期高さが原点、鉛直下向きがx軸。切断後も同じ姿勢で落下し、紙面手前向き磁場は下ほど強い。\"><rect x=\"38\" y=\"20\" width=\"344\" height=\"12\" fill=\"#aebac2\"/><path d=\"M135 32V65\" stroke=\"#52616b\" stroke-width=\"2\"/><rect x=\"75\" y=\"65\" width=\"120\" height=\"62\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M285 32V46m0 20v30\" stroke=\"#52616b\" stroke-width=\"2\"/><rect x=\"225\" y=\"96\" width=\"120\" height=\"62\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><g stroke=\"#748694\" stroke-width=\"1\" fill=\"none\"><path d=\"M65 65H52M65 127H52M57 65V127M75 135v12M195 135v12M75 142H195\"/><path d=\"M195 65H370M345 96H370\" stroke-dasharray=\"4 4\"/><path d=\"M370 65V190l-4-7m4 7 4-7\"/></g><g fill=\"#263746\" font-size=\"14\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\"><text x=\"45\" y=\"99\">h</text><text x=\"135\" y=\"157\" text-anchor=\"middle\">ℓ</text><text x=\"377\" y=\"190\">x</text><text x=\"378\" y=\"98\">x</text></g><g font-size=\"12\" fill=\"#263746\"><text x=\"378\" y=\"65\">O</text><text x=\"135\" y=\"15\" text-anchor=\"middle\">切断前</text><text x=\"285\" y=\"15\" text-anchor=\"middle\">切断後</text><text x=\"210\" y=\"220\" text-anchor=\"middle\">紙面の手前向きの磁場は下ほど強い</text></g><g stroke=\"#32785d\" fill=\"#32785d\"><circle cx=\"24\" cy=\"82\" r=\"5\" fill=\"none\"/><circle cx=\"24\" cy=\"82\" r=\"1.5\"/><circle cx=\"24\" cy=\"130\" r=\"7\" fill=\"none\"/><circle cx=\"24\" cy=\"130\" r=\"2\"/><circle cx=\"24\" cy=\"184\" r=\"9\" fill=\"none\"/><circle cx=\"24\" cy=\"184\" r=\"2.5\"/><circle cx=\"210\" cy=\"184\" r=\"9\" fill=\"none\"/><circle cx=\"210\" cy=\"184\" r=\"2.5\"/></g></svg>",
+    "caption": "図1　切断前と切断後のコイル。巻線を重ねた長方形として示す。 寸法と変位は模式的に示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>上辺と下辺の位置における磁束密度を求めよ。コイルが短い時間に \\(\\Delta x\\) だけ下がるとき、コイルを貫く外部磁束の変化（全巻分）を求め、磁場による誘導起電力を時計回りを正として表せ。また、正の電流が流れるときの上下辺への磁力の向きとコイル全体の鉛直方向の磁力を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>十分に長い落下領域で電流と速度が一定値 \\(I_\\infty,v_\\infty\\) に近づいた。両者を \\(m,g,b,N,\\ell,h,R\\) で表せ。逆に \\(I_\\infty,v_\\infty\\) が測定できた場合、\\(b,R\\) をこれらの測定値とコイルの寸法・巻数・質量から求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>自己誘導を考慮して回路の電圧の関係を立て、短い時間 \\(\\Delta t\\) の電流変化率 \\(\\Delta I/\\Delta t\\) と加速度 \\(a\\) を求めよ。横軸を \\(I\\)、縦軸を \\(a\\) としたグラフを描け。加速度がゼロとなった瞬間に \\(v\\gt v_\\infty\\) であった場合、その直後に加速度の符号がどうなるかを説明せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>位置 \\(x\\) までに生じたジュール熱の総量を \\(Q\\) とする。自己誘導も含めたエネルギー収支を立て、\\(Q\\) を求めよ。さらに同じコイルの \\(L\\) を無視した計算と比較する。十分長い落下後、どちらも速度が \\(v_\\infty\\)、電流が \\(I_\\infty\\) に十分近いとみなせる同一位置での総発熱量の差を求め、差に相当するエネルギーの所在を説明せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>おじさんのコイルは \\(N=200,\\ \\ell=0.20\\,\\mathrm m,\\ h=0.10\\,\\mathrm m,\\ m=1.0\\,\\mathrm{kg}\\) である。\\(g=10\\,\\mathrm{m/s^2}\\) とする。十分落下したとき \\(I_\\infty=1.0\\,\\mathrm A,\\ v_\\infty=0.10\\,\\mathrm{m/s}\\) が得られた。また、落下開始後に初めて \\(v=v_\\infty\\) となった瞬間の電流は約 \\(0.45\\,\\mathrm A\\)、電流の増加率は約 \\(55\\,\\mathrm{A/s}\\) であった。\\(b,R,L\\) を推定し、その瞬間の加速度、問(4)の総発熱量の差の大きさを求めよ。有効数字2桁程度で答えよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>上辺は \\(y=x\\)、下辺は \\(y=x+h\\) にあるので、磁束密度は \\(bx\\) と \\(b(x+h)\\) です。磁場は高さに対して直線的に変化するため、各巻の磁束は上下端の磁束密度の平均と面積の積で求められます。紙面手前向きの全巻分の磁束は</p>\\[\\Phi=N\\ell h\\,b(x+h/2).\\]<p>下方へ \\(\\Delta x\\) だけ移ると \\(\\Delta\\Phi=Nb\\ell h\\Delta x\\) だけ増えます。レンツの法則によりこれを妨げる紙面奥向きの磁場を作る時計回りに起電力が生じます。以下では \\(k=Nb\\ell h\\) と置きます。</p>\\[\\boxed{\\mathcal E=k v}\\]<p>正の電流は上辺で右向き、下辺で左向きです。フレミング左手の法則から上辺は下向きに \\(NI\\ell bx\\)、下辺は上向きに \\(NI\\ell b(x+h)\\) の力を受けます。左右辺は同じ高さごとに逆向きの電流が流れるので、水平方向の力が相殺されます。鉛直下向きを正とした磁気力の合力は</p>\\[F_x=NI\\ell bx-NI\\ell b(x+h)=\\boxed{-kI}.\\]<p>したがって磁気力の鉛直成分は位置そのものではなく、磁場の勾配と電流で決まります。負の電流なら力も逆向きになります。</p><figure><svg viewBox=\"0 0 420 200\" role=\"img\" aria-label=\"時計回り電流の上辺に下向き、下辺に上向き、左右辺に内向きの磁力。重心の自由物体図では重力下向き、合磁力上向き。\"><rect x=\"62\" y=\"54\" width=\"132\" height=\"88\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><g stroke=\"#195f99\" stroke-width=\"2\" fill=\"none\"><path d=\"M90 54h28l-6-4m6 4-6 4M194 70v20l-4-6m4 6 4-6M165 142h-28l6-4m-6 4 6 4M62 125v-20l-4 6m4-6 4 6\"/></g><g stroke=\"#a54f22\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M128 54v28l-5-7m5 7 5-7M128 142V96l-5 7m5-7 5 7M62 98h23l-6-4m6 4-6 4M194 98h-23l6-4m-6 4 6 4M320 98V48l-5 7m5-7 5 7\"/></g><circle cx=\"320\" cy=\"98\" r=\"4\" fill=\"#536879\"/><path d=\"M320 98v60l-5-7m5 7 5-7\" stroke=\"#536879\" fill=\"none\" stroke-width=\"2.5\"/><g font-size=\"14\" fill=\"#263746\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\"><text x=\"331\" y=\"54\">kI</text><text x=\"331\" y=\"153\">mg</text><text x=\"139\" y=\"77\">F<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">上</tspan></text><text x=\"139\" y=\"112\">F<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">下</tspan></text></g><g font-size=\"13\" fill=\"#263746\"><text x=\"128\" y=\"25\" text-anchor=\"middle\">各辺の磁力</text><text x=\"320\" y=\"25\" text-anchor=\"middle\">全体の自由物体図</text><text x=\"128\" y=\"180\" text-anchor=\"middle\">左右の磁力は相殺</text></g></svg><figcaption>図2　正の電流に対する磁力。下辺の力が上辺より大きい。重力と合磁力を重心に集約して示す。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<p>終端時には加速度も電流の変化率もゼロです。重力と磁力がつり合い、自己誘導による起電力が消えるため、力のつり合いと回路の電圧関係から</p>\\[mg=kI_\\infty,\\qquad RI_\\infty=kv_\\infty.\\]<p>最初の式から電流を求め、二番目の式へ代入します。</p>\\[\\boxed{I_\\infty=\\frac{mg}{Nb\\ell h}},\\qquad \\boxed{v_\\infty=\\frac{mgR}{N^2b^2\\ell^2h^2}}.\\]<p>逆に測定した電流から \\(k=mg/I_\\infty\\) と分かり、速度と電流から抵抗も求められます。</p>\\[\\boxed{b=\\frac{mg}{N\\ell h I_\\infty}},\\qquad\\boxed{R=\\frac{mgv_\\infty}{I_\\infty^2}}.\\]<p>自己誘導は定常値には現れないので、これらの観測だけでは \\(L\\) を決められません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>時計回りを正として、磁場による起電力 \\(kv\\) と自己誘導による起電力 \\(-L\\Delta I/\\Delta t\\) の和が抵抗の電圧降下 \\(RI\\) です。短い時間の変化率と運動方程式を整理すると</p>\\[\\boxed{\\frac{\\Delta I}{\\Delta t}=\\frac{kv-RI}{L}},\\qquad \\boxed{a=g-\\frac{k}{m}I}.\\]<p>ここでは \\(L\\gt0\\) とし、時間間隔は十分短いものとします。加速度のグラフは切片 \\(g\\)、傾き \\(-k/m\\)、横軸との交点 \\(I_\\infty=mg/k\\) の直線です。図2の全体の自由物体図を使っています。</p><figure><svg viewBox=\"0 0 420 180\" role=\"img\" aria-label=\"横軸I、縦軸a。直線は(0,g)から(I無限大,0)を通り、傾きは負のk/m。\"><g fill=\"none\" stroke=\"#536879\"><path d=\"M60 15V155M44 105H380l-7-4m7 4-7 4\"/><path d=\"M60 35L345 145\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M241.36 105V155\" stroke-dasharray=\"4 4\"/></g><g font-size=\"15\" fill=\"#263746\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\"><text x=\"45\" y=\"35\">g</text><text x=\"46\" y=\"15\">a</text><text x=\"384\" y=\"110\">I</text><text x=\"241\" y=\"171\" text-anchor=\"middle\">I<tspan baseline-shift=\"sub\" font-size=\"75%\">∞</tspan></text><text x=\"48\" y=\"121\" font-style=\"normal\">0</text></g></svg><figcaption>図3　加速度は電流の一次関数。電流が終端値を超えると加速度は負になる。</figcaption></figure><p>加速度がゼロとなる瞬間は \\(I=I_\\infty\\) です。\\(RI_\\infty=kv_\\infty\\) を電流の式に使うと</p>\\[\\frac{\\Delta I}{\\Delta t}=\\frac{k(v-v_\\infty)}{L}\\gt0.\\]<p>よってその直後には \\(I\\gt I_\\infty\\) となり、加速度は負になります。速度が終端値より大きくなる場合でも、自己誘導のために磁力は速度に瞬時には追随しません。\\(L=0\\) のモデルでは \\(RI=kv\\) が常に成り立つので、加速度ゼロは直ちに \\(v=v_\\infty\\) を意味します。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>初めコイルは静止し電流もゼロです。重力がした仕事 \\(mgx\\) は、運動エネルギー、コイルの磁気エネルギー、抵抗で発生した熱に移ります。磁気エネルギーは高校物理の公式 \\(LI^2/2\\) です。</p>\\[mgx=\\frac12mv^2+\\frac12LI^2+Q.\\]<p>従って</p>\\[\\boxed{Q=mgx-\\frac12mv^2-\\frac12LI^2}.\\]<p>同一位置の十分後では、両モデルの運動エネルギーはほぼ等しくなります。自己誘導なしの総発熱を \\(Q_0\\)、ありの総発熱を \\(Q_L\\) とすると</p>\\[Q_0-Q_L\\simeq\\boxed{\\frac12LI_\\infty^2}.\\]<p>自己誘導ありのモデルではその分が磁場のエネルギーとして残っています。有限時間での差は速度の差にも依存するため、この比較は両方の終端値への十分な接近を条件とします。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>終端電流から \\(k=mg/I_\\infty=10\\,\\mathrm{N/A}\\) と求められます。問(2)を使い、寸法と巻数を代入します。</p>\\[\\begin{aligned}b&=\\frac{10}{200\\cdot0.20\\cdot0.10}=\\boxed{2.5\\,\\mathrm{T/m}},\\\\R&=\\frac{1.0\\cdot10\\cdot0.10}{(1.0)^2}=\\boxed{1.0\\,\\Omega}.\\end{aligned}\\]<p>問(3)より、電流変化率と速度が測定された瞬間には</p>\\[\\begin{aligned}L&=\\frac{kv-RI}{\\Delta I/\\Delta t}\\\\&\\simeq\\frac{10\\cdot0.10-1.0\\cdot0.45}{55}\\\\&=\\boxed{0.010\\,\\mathrm H}.\\end{aligned}\\]<p>加速度と十分後の総発熱の差はそれぞれ</p>\\[\\begin{aligned}a&\\simeq10-\\frac{10}{1.0}\\cdot0.45=\\boxed{5.5\\,\\mathrm{m/s^2}},\\\\Q_0-Q_L&\\simeq\\frac12\\cdot0.010\\cdot(1.0)^2=\\boxed{5.0\\times10^{-3}\\,\\mathrm J}.\\end{aligned}\\]<p>速度が終端値と同じでも、電流がまだ小さいため加速度は下向きです。電流が十分に追いついた後も、発熱差に相当するエネルギーはコイルの磁場に残ります。</p>"
+    }
+  ],
+  "numericalResult": "問(5)：\\(b=2.5\\,\\mathrm{T/m},R=1.0\\,\\Omega,L\\simeq0.010\\,\\mathrm H,a\\simeq5.5\\,\\mathrm{m/s^2},Q_0-Q_L\\simeq5.0\\times10^{-3}\\,\\mathrm J\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      3,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "em-155",
+    "afterQuestion": 5,
+    "params": {
+      "m": 1,
+      "g": 10,
+      "k": 10,
+      "R": 1,
+      "L": 0.01,
+      "tMax": 0.12
+    },
+    "caption": "実線は自己誘導あり、破線は自己誘導なし。速度と電流をそれぞれの終端値で割って示す。 位置図の変位は見やすく拡大しており、コイルの寸法との縮尺は異なる。時間表示は物理時間。",
+    "learningGoal": "電流の遅れが落下速度の行き過ぎを生み、速度・電流が異なる時刻に極値を取ることを確かめる。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんはコイルをつるして糸を切り、終端速度と電流を測り、今度は自己誘導まで調べました。電気を外部へ取り出すこともなく、位置エネルギーはほとんど熱に変わりました。何のために落とし続けたのかは不明です。</p><p>実際の磁気ブレーキや渦電流ダンパーでは、導体の運動を誘導電流によって抑え、非接触で制動を行います。自己誘導を含めると磁気力の応答に遅れが生じます。本問は閉じた巻線に電流を集約したモデルであり、実機では磁場の範囲、抵抗の温度変化、巻線内部の磁場分布なども考慮します。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：電磁気的な減衰振動と応答の遅れ",
+    "html": "<p>高校の通常解答では、加速度と電流変化率を個別に求めました。ここでは両者を時間の微分方程式として組み合わせ、終端速度への近づき方を考えます。</p>\\[m\\frac{dv}{dt}=mg-kI,\\qquad L\\frac{dI}{dt}=kv-RI.\\]<p>第一式を微分し、第二式から電流変化率を消去します。第一式から \\(kI=mg-m\\,dv/dt\\) でもあるので</p>\\[mL\\frac{d^2v}{dt^2}+mR\\frac{dv}{dt}+k^2v=Rmg.\\]<p>終端速度からの差を \\(u=v-v_\\infty\\) とすれば定数項が消えます。</p>\\[\\frac{d^2u}{dt^2}+\\frac{R}{L}\\frac{du}{dt}+\\frac{k^2}{mL}u=0.\\]<p>これは速度の差が従う減衰振動の方程式です。試みに \\(u=e^{\\lambda t}\\) を代入すると、指数関数はゼロではないため特性方程式 \\(\\lambda^2+(R/L)\\lambda+k^2/(mL)=0\\) を得ます。解の判別式が負のとき、すなわち</p>\\[\\boxed{L>\\frac{mR^2}{4k^2}}\\]<p>のとき、減衰しながら振動する応答になります。等号は臨界減衰、それ未満は実数の特性根を持つ非振動的応答です。判別式が負の場合、\\(\\gamma=R/(2L)\\)、\\(\\omega=\\sqrt{k^2/(mL)-\\gamma^2}\\) と置くと、\\(v(0)=0,\\ v'(0)=g\\) を満たす時間変化は</p>\\[v=v_\\infty+e^{-\\gamma t}\\left[-v_\\infty\\cos\\omega t+\\frac{g-\\gamma v_\\infty}{\\omega}\\sin\\omega t\\right].\\]<p>これは指数関数と正弦・余弦の積を微分して方程式を満たすことを確かめられます。\\(I=(mg-mv')/k\\) から電流も得られます。問(5)の条件では臨界値は \\(0.0025\\,\\mathrm H\\) で、\\(L=0.010\\,\\mathrm H\\) はこれを超えます。最初の \\(v=v_\\infty\\) は \\(\\omega t=\\pi/3\\) で生じ、その瞬間の電流は約 \\(0.45\\,\\mathrm A\\)、増加率は約 \\(55\\,\\mathrm{A/s}\\) となり観測値と整合します。自己誘導なしでは \\(v=v_\\infty[1-e^{-k^2t/(mR)}]\\) で単調に近づきます。</p><p>物理的には、\\(u\\) と \\(j=I-I_\\infty\\) について \\(m u'=-kj,\\ Lj'=ku-Rj\\) が成り立つので、ずれのエネルギー \\(mu^2/2+Lj^2/2\\) の時間変化率は \\(-Rj^2\\) です。減衰するのはこのずれであって、落下するコイル全体が空間内で単振動するわけではありません。磁場は有限の領域のモデルであり、無限に落下させる実験を意味しません。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学2018年度 物理第2問（提示画像3–5頁）",
+      "url": "https://ameblo.jp/yama-ryu-0413/entry-12794453102.html",
+      "scope": "2026-12-31 提示された問題画像3–5頁を確認。鉛直長方形コイル、糸切断、線形磁場勾配、自己誘導の機構を保持。リンクは問題掲載ページ。原文・原図・数値・特徴的配列不使用。公式冊子との照合・再利用許諾は未確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 13.1 Faraday's Law / 14.2 Self-Inductance and Inductors",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/14-2-self-inductance-and-inductors",
+      "scope": "2026-12-31、自己誘導の定義と符号・ファラデーの法則の一般法則。13.1 https://openstax.org/books/university-physics-volume-2/pages/13-1-faradays-law も参照。図・文章不使用。"
+    },
+    {
+      "title": "Georgia State University, HyperPhysics — Energy Stored in an Inductor",
+      "url": "https://hyperphysics.phy-astr.gsu.edu/hbase/electric/indeng.html",
+      "scope": "2026-12-31、コイルの磁気エネルギーの一般法則。図・文章不使用。"
+    }
+  ],
+  "rightsReview": "原典起点の独立作問。鉛直閉コイル・線形磁場・糸切断・自己誘導の一般物理機構を保持し、多巻きモデル、終端観測による逆推定、加速度グラフ、数値実験と大学入門を独自設計。原文・原図・原数値・特徴的誘導は使用しない。原典の転載・翻案許諾は未確認であり、転載・翻案としての公開は行わない。",
+  "verification": "全5小問の自己試解と符号・次元・定常極限・数値の検算、解析解のエネルギー収支と独立差分検査、問題別ブラウザ検査を追加。人間の独立試解・実物印刷は未実施。"
+}
