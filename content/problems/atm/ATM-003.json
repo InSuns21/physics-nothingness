@@ -30,7 +30,7 @@
     "単色電子波が薄い理想透過格子に垂直入射する。格子の前後で電子の運動エネルギーは変化しない。",
     "前方（法線からの角度の絶対値が90°未満）の回折方向のみを数える。回折強度や検出器の有限の大きさは考えない。"
   ],
-  "problem": "<p>あるおばさんは、格子間隔の分からない薄い透過格子を通る電子波について、回折角を調べることにした。</p><p>電子の電荷を \\(-e\\)（\\(e=1.60\\times10^{-19}\\,\\mathrm C\\)）、質量を \\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\)、プランク定数を \\(h=6.63\\times10^{-34}\\,\\mathrm{J\\,s}\\) とする。表示電圧を \\(V\\)、未知の一定のずれを \\(V_0\\) とし、入射電子の運動エネルギーは \\(e(V+V_0)\\) である。ただし \\(V+V_0>0\\) とする。</p><p>格子の周期を \\(d\\)、電子波の波長を \\(\\lambda\\) とする。法線から測った正の \\(j\\) 次回折角 \\(\\theta_j\\) は \\(d\\sin\\theta_j=j\\lambda\\)（\\(j=1,2,\\ldots\\)）を満たすとする。おばさんは一次の角度を測り、\\(Y=1/\\sin^2\\theta_1\\) を計算した。値の丸めは無視する。</p><table><thead><tr><th>表示電圧 V (V)</th><th>Y（無次元）</th></tr></thead><tbody><tr><td>100</td><td>80</td></tr><tr><td>280</td><td>200</td></tr></tbody></table>",
+  "problem": "<p>あるおばさんは、格子間隔の分からない薄い透過格子を通る電子波について、回折角を調べることにした。</p><p>電子の電荷を \\(-e\\)（\\(e>0\\)）、質量を \\(m\\)、プランク定数を \\(h\\) とする。表示電圧を \\(V\\)、未知の一定のずれを \\(V_0\\) とし、入射電子の運動エネルギーは \\(e(V+V_0)\\) である。ただし \\(V+V_0>0\\) とする。</p><p>格子の周期を \\(d\\)、電子波の波長を \\(\\lambda\\) とする。法線から測った正の \\(j\\) 次回折角 \\(\\theta_j\\) は \\(d\\sin\\theta_j=j\\lambda\\)（\\(j=1,2,\\ldots\\)）を満たすとする。おばさんは一次の角度を測り、\\(Y=1/\\sin^2\\theta_1\\) を計算した。値の丸めは無視する。</p>",
   "diagram": {
     "kind": "svg",
     "svg": "<svg viewBox=\"0 0 400 230\" role=\"img\" aria-label=\"電子波が薄い格子に垂直に入射し、正方向の回折角を法線から測る。\"><path d=\"M42 115H360\" stroke=\"#64748b\" stroke-dasharray=\"5 4\" fill=\"none\"/><rect x=\"170\" y=\"27\" width=\"10\" height=\"176\" fill=\"#d5dee4\" stroke=\"#435462\"/><g stroke=\"#fff\" stroke-width=\"3\"><path d=\"M170 48H180\"/><path d=\"M170 70H180\"/><path d=\"M170 92H180\"/><path d=\"M170 114H180\"/><path d=\"M170 136H180\"/><path d=\"M170 158H180\"/><path d=\"M170 180H180\"/></g><path d=\"M35 115H159L151 110M159 115L151 120\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M180 115L323 58L313 57M323 58L317 66\" fill=\"none\" stroke=\"#9b4d19\" stroke-width=\"2.5\"/><path d=\"M223 115A43 43 0 0 0 220 99\" fill=\"none\" stroke=\"#435462\"/><text x=\"238\" y=\"102\">θ</text><text x=\"36\" y=\"97\">電子波</text><text x=\"175\" y=\"18\" text-anchor=\"middle\">薄い格子</text><text x=\"332\" y=\"47\" text-anchor=\"middle\">回折方向</text><text x=\"360\" y=\"137\" text-anchor=\"end\">法線</text><path d=\"M193 92V114M190 92H196M190 114H196\" stroke=\"#435462\"/><text x=\"203\" y=\"86\">d</text><text x=\"200\" y=\"224\" text-anchor=\"middle\">格子間隔・角度は模式的</text></svg>",
@@ -47,7 +47,7 @@
     },
     {
       "id": 3,
-      "html": "二つの観測値をグラフに描き、傾きと切片を求めよ。そこから \\(V_0\\) と \\(d\\) を求めよ。"
+      "html": "<p>観測値を次に示す。電子の電気素量は \\(e=1.60\\times10^{-19}\\,\\mathrm C\\)、質量は \\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\)、プランク定数は \\(h=6.63\\times10^{-34}\\,\\mathrm{J\\,s}\\) とする。</p><table><thead><tr><th>表示電圧 V (V)</th><th>Y（無次元）</th></tr></thead><tbody><tr><td>100</td><td>80</td></tr><tr><td>280</td><td>200</td></tr></tbody></table><p>二つの観測値をグラフに描き、傾きと切片を求めよ。そこから \\(V_0\\) と \\(d\\) を求めよ。</p>"
     },
     {
       "id": 4,
@@ -69,7 +69,7 @@
     },
     {
       "id": 3,
-      "html": "<p>二点の差を取ると、</p>\\[A=\\frac{200-80}{280-100}=\\frac23\\,\\mathrm{V^{-1}}\\]\\[AV_0=80-\\frac23\\times100=\\frac{40}{3}\\]\\[V_0=\\frac{40/3}{2/3}=20.0\\,\\mathrm V\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 275\" role=\"img\" aria-label=\"Vと1/sin二乗θ1のグラフ。100 Vで80、280 Vで200。切片は40/3。\"><path d=\"M58 25V225H355\" stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"/><g stroke=\"#bbc7cf\" stroke-dasharray=\"3 3\"><path d=\"M58 158.33H350M58 91.67H350M58 25H350\"/></g><path d=\"M58 213.89L350 47.22\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><g fill=\"#195f99\" stroke=\"white\" stroke-width=\"1.5\"><circle cx=\"155.33\" cy=\"158.33\" r=\"5\"/><circle cx=\"330.53\" cy=\"58.33\" r=\"5\"/></g><g text-anchor=\"end\"><text x=\"48\" y=\"230\">0</text><text x=\"48\" y=\"163\">80</text><text x=\"48\" y=\"96\">160</text><text x=\"48\" y=\"30\">240</text></g><g text-anchor=\"middle\"><text x=\"58\" y=\"244\">0</text><text x=\"155.33\" y=\"244\">100</text><text x=\"330.53\" y=\"244\">280</text></g><text x=\"58\" y=\"16\">1/sin² θ₁</text><text x=\"350\" y=\"266\" text-anchor=\"end\">V (V)</text><text x=\"166\" y=\"151\">(100, 80)</text><text x=\"319\" y=\"48\" text-anchor=\"end\">(280, 200)</text><text x=\"68\" y=\"205\">切片 40/3</text></svg><figcaption>図2　観測値と直線。縦軸は無次元量。</figcaption></figure><p>傾きの式を \\(d>0\\) について解きます。</p>\\[d=h\\sqrt{\\frac{A}{2me}}\\]\\[d=6.63\\times10^{-34}\\sqrt{\\frac{2/3}{2(9.11\\times10^{-31})(1.60\\times10^{-19})}}\\simeq1.00\\times10^{-9}\\,\\mathrm m\\]<p>つまり約1.00 nmです。求めた電圧のずれを使うと \\(Y(100)=80,\\ Y(280)=200\\) と観測値に戻ります。</p>"
+      "html": "<p>二点の差を取ると、</p>\\[A=\\frac{Y_2-Y_1}{V_2-V_1}=\\frac{200-80}{280-100}=\\frac23\\,\\mathrm{V^{-1}}\\]\\[AV_0=80-\\frac23\\times100=\\frac{40}{3}\\]\\[V_0=\\frac{Y_1-AV_1}{A}=\\frac{40/3}{2/3}=20.0\\,\\mathrm V\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 275\" role=\"img\" aria-label=\"Vと1/sin二乗θ1のグラフ。100 Vで80、280 Vで200。切片は40/3。\"><path d=\"M58 25V225H355\" stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"/><g stroke=\"#bbc7cf\" stroke-dasharray=\"3 3\"><path d=\"M58 158.33H350M58 91.67H350M58 25H350\"/></g><path d=\"M58 213.89L350 47.22\" stroke=\"#195f99\" stroke-width=\"2.5\" fill=\"none\"/><g fill=\"#195f99\" stroke=\"white\" stroke-width=\"1.5\"><circle cx=\"155.33\" cy=\"158.33\" r=\"5\"/><circle cx=\"330.53\" cy=\"58.33\" r=\"5\"/></g><g text-anchor=\"end\"><text x=\"48\" y=\"230\">0</text><text x=\"48\" y=\"163\">80</text><text x=\"48\" y=\"96\">160</text><text x=\"48\" y=\"30\">240</text></g><g text-anchor=\"middle\"><text x=\"58\" y=\"244\">0</text><text x=\"155.33\" y=\"244\">100</text><text x=\"330.53\" y=\"244\">280</text></g><text x=\"58\" y=\"16\">1/sin² θ₁</text><text x=\"350\" y=\"266\" text-anchor=\"end\">V (V)</text><text x=\"166\" y=\"151\">(100, 80)</text><text x=\"319\" y=\"48\" text-anchor=\"end\">(280, 200)</text><text x=\"68\" y=\"205\">切片 40/3</text></svg><figcaption>図2　観測値と直線。縦軸は無次元量。</figcaption></figure><p>傾きの式を \\(d>0\\) について解きます。</p>\\[d=h\\sqrt{\\frac{A}{2me}}\\]\\[d=6.63\\times10^{-34}\\sqrt{\\frac{2/3}{2(9.11\\times10^{-31})(1.60\\times10^{-19})}}\\simeq1.00\\times10^{-9}\\,\\mathrm m\\]<p>つまり約1.00 nmです。求めた電圧のずれを使うと \\(Y(100)=80,\\ Y(280)=200\\) と観測値に戻ります。</p>"
     },
     {
       "id": 4,
@@ -77,7 +77,7 @@
     },
     {
       "id": 5,
-      "html": "<p>130 Vでは \\(Y=(2/3)(130+20)=100\\) です。したがって6次の角度は、</p>\\[\\sin\\theta_6=\\frac6{10}=0.600,\\quad\\theta_6\\simeq36.9^\\circ\\]<p>10次が前方に存在するには \\(10^2<Y\\) が必要です。</p>\\[100<\\frac23(V+20)\\quad\\Longrightarrow\\quad V>130\\,\\mathrm V\\]<p>130 Vちょうどでは \\(\\theta_{10}=90^\\circ\\) となり格子面に平行な方向なので、指定した前方回折には数えません。前方の正の最大次数は9です。</p>"
+      "html": "<p>130 Vでは \\(Y=(2/3)(130+20)=100\\) です。したがって6次の角度は、</p>\\[\\sin\\theta_6=\\frac6{10}=0.600,\\quad\\theta_6\\simeq36.9^\\circ\\]<p>10次が前方に存在するには \\(10^2<Y\\) が必要です。</p>\\[V>\\frac{10^2}{A}-V_0.\\]\\[100<\\frac23(V+20)\\quad\\Longrightarrow\\quad V>130\\,\\mathrm V\\]<p>130 Vちょうどでは \\(\\theta_{10}=90^\\circ\\) となり格子面に平行な方向なので、指定した前方回折には数えません。前方の正の最大次数は9です。</p>"
     }
   ],
   "numericalResult": "\\(V_0=20.0\\,\\mathrm V\\)、\\(d\\simeq1.00\\,\\mathrm{nm}\\)、最大次数8と14、\\(\\theta_6\\simeq36.9^\\circ\\)、10次の前方条件 \\(V>130\\,\\mathrm V\\)。",
@@ -146,5 +146,5 @@
     }
   ],
   "rightsReview": "着想と一般法則のみ参照。仮想測定値、薄い透過格子、逆問題、設問と自作図を独立構成。公式問題冊子の全図照合は未実施。",
-  "verification": "傾き・切片・単位・再代入・整数次数・90度境界・非相対論近似の検算を実施。人間による試解は未実施。"
+  "verification": "傾き・切片・単位・再代入・整数次数・90度境界・非相対論近似の検算を実施。人間による試解は未実施。 REV-SYMBOLIC-FIRST 第3回：数値の初出・使用小問、一般式・単位・設定図を自己照合。独立担当・人間試解と全幅目視は未実施。"
 }
