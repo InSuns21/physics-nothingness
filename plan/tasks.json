@@ -476,7 +476,9 @@
       "Q-THM-017",
       "Q-THM-018",
       "REF-OSAKA-2007-2026-FOLLOWUP",
-      "REV-SYMBOLIC-FIRST"
+      "REV-SYMBOLIC-FIRST",
+      "Q-EM-039",
+      "REF-JIKEI-2023-FOLLOWUP"
     ],
     "detail": "全分野の網羅性、独自性、出題範囲、物理・表示・公開品質を監査。"
   },
@@ -3699,5 +3701,27 @@
       "BASE"
     ],
     "detail": "全既存通常編・番外編高校段階の由来を棚卸しし、完全オリジナルを優先して虚無マシンの実質・高校物理・教育上の必然性を再監査。分野別に必要改訂を登録・実装・検算・CI・マージ。原典起点の装置継承と権利を維持し、例外・由来不明・残課題を記録。"
+  },
+  {
+    "id": "Q-EM-039",
+    "kind": "problem",
+    "title": "二つの電気機械を軸でつないで抵抗を替えるおじさん",
+    "asset": "content/problems/em/EM-039.json, docs/audits/Q-EM-039.md, 固有テスト・設定図・操作図",
+    "dependencies": [
+      "FORM-EM",
+      "FORM-MEC",
+      "REF-JIKEI-RECENT"
+    ],
+    "detail": "独立作問。異なる起電力定数k,2kをもつ理想直流電動機・発電機を共通軸で連結し負荷抵抗Rを変更。定常の機械仕事率の一致から電流比2、負荷電力の最大条件R=4r_m+r_g、開放・短絡極限とエネルギー収支。D3。原典の分子装置は採用しない。"
+  },
+  {
+    "id": "REF-JIKEI-2023-FOLLOWUP",
+    "kind": "research",
+    "title": "慈恵医大2023年度原本の追加照合",
+    "asset": "docs/audits/REF-JIKEI-2023-FOLLOWUP.md",
+    "dependencies": [
+      "REF-JIKEI-RECENT"
+    ],
+    "detail": "2023年度二つの掲載PDFで画像取得失敗。原本の大問・設問・図・条件を照合し二次資料の不確実性を解消。取得不能なら未確認のまま記録し、権利確認と採否を再判定。"
   }
 ]
