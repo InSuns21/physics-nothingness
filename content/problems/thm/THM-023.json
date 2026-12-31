@@ -1,0 +1,149 @@
+{
+  "id": "THM-023",
+  "title": "おもりを増やしてからばねを取り付けるおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "力のつり合い",
+    "拘束条件",
+    "場合分け",
+    "グラフ",
+    "保存則"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-HOOKE-01",
+    "MEC-NEWTON-01",
+    "MEC-PRESSURE-01",
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-WORK-01",
+    "THM-FIRST-01"
+  ],
+  "prerequisites": [
+    "力のつり合いとフックの法則",
+    "理想気体の状態方程式",
+    "単原子分子理想気体の内部エネルギー",
+    "熱力学第一法則"
+  ],
+  "assumptions": [
+    "シリンダーは固定され、ピストンは軽くなめらかに動く。糸と滑車の質量・摩擦、糸の伸び、ばねの体積は無視する。",
+    "気体の漏れはなく、各平衡状態で温度は熱源の温度に等しい。荷重の付け外しと加熱は準静的に行う。",
+    "有限平衡が存在するかどうかは移動範囲に端がない理想モデルで考える。絶対圧は正とする。"
+  ],
+  "problem": "<p>あるおじさんは、水平なシリンダーに単原子分子理想気体を閉じ込め、温度調節できる熱源に接触させた。断面積 \\(A\\) のピストンの外側には大気があり、ピストンの中心から伸びる糸は滑車を経由して鉛直方向に下がる。糸の先におもりをつるすと、ピストンは気体の体積が増す向きに引かれる。</p><p>おもりがない初期状態の温度は \\(T\\)、体積は \\(V_0\\)、気体の圧力は外気圧 \\(p_0\\) と等しい。重力加速度の大きさを \\(g\\) とする。おじさんは荷重を変えた後、初期状態に戻してピストンの内側にばねを増設することにした。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 300\" role=\"img\" aria-label=\"水平シリンダーの左端の熱源、気体、右側のピストン、糸と滑車、吊り荷重。下図は内部ばねを増設した構造。\"><g transform=\"translate(0 0)\"><rect x=\"18\" y=\"32\" width=\"65\" height=\"54\" rx=\"6\" fill=\"#fee7cb\" stroke=\"#344658\" stroke-width=\"2\"/><rect x=\"83\" y=\"33\" width=\"110\" height=\"52\" fill=\"#dbeafe\"/><path d=\"M83 29H313M83 89H313M83 29V89\" fill=\"none\" stroke=\"#344658\" stroke-width=\"2.5\"/><rect x=\"193\" y=\"30\" width=\"9\" height=\"58\" fill=\"#aab8c2\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M202 59H340A12 12 0 0 1 352 71V104\" fill=\"none\" stroke=\"#344658\" stroke-width=\"1.7\"/><circle cx=\"340\" cy=\"71\" r=\"12\" fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"/><circle cx=\"340\" cy=\"71\" r=\"2.5\" fill=\"#344658\"/><rect x=\"333\" y=\"104\" width=\"38\" height=\"28\" fill=\"#dce4ea\" stroke=\"#344658\" stroke-width=\"2\"/><g font-size=\"13\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"50\" y=\"55\" text-anchor=\"middle\">熱源</text><text x=\"14\" y=\"18\">ばね増設前</text><text x=\"205\" y=\"21\">ピストン</text><text x=\"320\" y=\"48\">滑車</text></g><text x=\"42\" y=\"73\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">T</text><text x=\"260\" y=\"49\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">p<tspan baseline-shift=\"sub\" font-size=\"10\" font-style=\"normal\">0</tspan></text><text x=\"210\" y=\"79\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">A</text><text x=\"348\" y=\"123\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">m</text><text x=\"109\" y=\"57\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">V</text></g><g transform=\"translate(0 151)\"><rect x=\"18\" y=\"32\" width=\"65\" height=\"54\" rx=\"6\" fill=\"#fee7cb\" stroke=\"#344658\" stroke-width=\"2\"/><rect x=\"83\" y=\"33\" width=\"110\" height=\"52\" fill=\"#dbeafe\"/><path d=\"M83 29H313M83 89H313M83 29V89\" fill=\"none\" stroke=\"#344658\" stroke-width=\"2.5\"/><rect x=\"193\" y=\"30\" width=\"9\" height=\"58\" fill=\"#aab8c2\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M202 59H340A12 12 0 0 1 352 71V104\" fill=\"none\" stroke=\"#344658\" stroke-width=\"1.7\"/><circle cx=\"340\" cy=\"71\" r=\"12\" fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"/><circle cx=\"340\" cy=\"71\" r=\"2.5\" fill=\"#344658\"/><rect x=\"333\" y=\"104\" width=\"38\" height=\"28\" fill=\"#dce4ea\" stroke=\"#344658\" stroke-width=\"2\"/><path d=\"M83 59H90L96 49 108 69 120 49 132 69 144 49 156 69 168 49 180 69 187 59H193\" stroke=\"#a64b21\" fill=\"none\" stroke-width=\"2\"/><text x=\"135\" y=\"79\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">k</text><g font-size=\"13\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"50\" y=\"55\" text-anchor=\"middle\">熱源</text><text x=\"14\" y=\"18\">ばね増設後</text><text x=\"205\" y=\"21\">ピストン</text><text x=\"320\" y=\"48\">滑車</text></g><text x=\"42\" y=\"73\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">T</text><text x=\"260\" y=\"49\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">p<tspan baseline-shift=\"sub\" font-size=\"10\" font-style=\"normal\">0</tspan></text><text x=\"210\" y=\"79\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">A</text><text x=\"348\" y=\"123\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">m</text></g></svg>",
+    "caption": "図1　水平シリンダーの構造。上はばね増設前、下は増設後。ピストンの変位とおもりの降下距離は等しい。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>ある質量 \\(m\\) のおもりをゆっくりつるしたところ、熱源の温度 \\(T\\) のまま気体の体積が \\(rV_0\\)（\\(r>1\\)）となった。ピストンに作用する力を考え、外気圧 \\(p_0\\) を \\(m,g,A,r\\) で表せ。さらにばねのない装置で静止できるおもりの質量の上限を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>おじさんは一度おもりを外し、温度 \\(T\\) のもとで荷重を一定の質量刻み \\(\\delta m\\) ずつ増やした。質量 \\(M\\) では静止したが、次の段階では有限の位置に静止しなくなった。外気圧の範囲を表せ。また、限界に近づくと気体の体積はどうなるか。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>おじさんは装置を初期状態に戻し、シリンダー左端とピストンの間にばねを取り付けた。初期体積 \\(V_0\\) でばねは自然長である。再び同じ質量 \\(m\\) をつるし、温度 \\(T\\) で静止させたところ体積は \\(sV_0\\)（\\(1<s<r\\)）であった。ばね定数 \\(k\\) を \\(p_0,A,V_0,r,s\\) で表せ。また、問1の上限を超えた質量でも、十分長い理想的なシリンダーなら有限の平衡体積が存在する理由を説明せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>ばねなし・ばねありの各装置について、質量 \\(m\\) のおもりをつるした温度 \\(T\\) の平衡状態から、熱源の温度を別々にゆっくり上げ、同じ体積 \\(bV_0\\)（\\(b>r\\)）まで膨張させる。ばねなしの圧力を \\(p_c\\)、ばねありの圧力を \\(p_s(V)\\) と表して、それぞれの加熱経路を求めよ。気体がした仕事 \\(W_c,W_s\\) と受け取った熱量 \\(Q_c,Q_s\\) を文字式で表し、どちらが多くの熱を必要とするか説明せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問1の観測が \\(A=2.5\\times10^{-3}\\,\\mathrm{m^2}\\)、\\(m=12\\,\\mathrm{kg}\\)、\\(r=2\\)、\\(g=10\\,\\mathrm{m/s^2}\\) であった。問2では \\(M=20\\,\\mathrm{kg}\\)、\\(\\delta m=5.0\\,\\mathrm{kg}\\)、問3では \\(s=1.5\\)、\\(V_0=5.0\\times10^{-4}\\,\\mathrm{m^3}\\) とする。問4で \\(b=3\\) としたとき、気圧・限界荷重・ばね定数・各加熱の仕事と熱量を求めよ。各加熱経路を同一の \\(p\\)–\\(V\\) グラフに描け。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>静止したおもりには重力と張力が働くので、糸の張力 \\(F=mg\\) です。ピストンは右向きに気体の力 \\(pA\\) と張力、左向きに大気圧による力 \\(p_0A\\) を受けます。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 390 200\" role=\"img\" aria-label=\"ピストンの軸方向の力：気体の力と張力は右向き、大気の力と伸びたばねの力は左向き。荷重の張力は上向き、重力は下向き。\"><rect x=\"169\" y=\"25\" width=\"14\" height=\"98\" fill=\"#aab8c2\" stroke=\"#344658\"/><g fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"><path d=\"M74 45H169l-7-5m7 5-7 5M183 70H292l-7-5m7 5-7 5M183 100H86l7-5m-7 5 7 5M169 121H102l7-5m-7 5 7 5M255 22H296l-7-5m7 5-7 5\"/><rect x=\"325\" y=\"75\" width=\"36\" height=\"28\"/><path d=\"M343 75V40l-5 7m5-7 5 7M343 103V140l-5-7m5 7 5-7\"/></g><text x=\"91\" y=\"36\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">pA</text><text x=\"209\" y=\"62\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">F</text><text x=\"95\" y=\"92\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">p<tspan baseline-shift=\"sub\" font-size=\"10\" font-style=\"normal\">0</tspan>A</text><text x=\"104\" y=\"140\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">kx</text><text x=\"298\" y=\"22\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">+</text><text x=\"351\" y=\"49\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">F</text><text x=\"350\" y=\"143\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">mg</text><text x=\"14\" y=\"178\" font-size=\"12\">ばねなしでは kx の矢印はない。軸方向のみを表示。</text></svg><figcaption>図2　ピストンの軸方向の力と吊り荷重の自由物体図。ばねが伸びている場合。</figcaption></figure>\\[pA+mg=p_0A,\\qquad p=p_0-\\frac{mg}{A}.\\]<p>温度と物質量が一定なので、状態方程式から \\(p_0V_0=p\\,rV_0\\)、すなわち \\(p=p_0/r\\) です。両式を等しくして</p>\\[p_0(1-1/r)=\\frac{mg}{A},\\qquad \\boxed{p_0=\\frac{rmg}{A(r-1)}}.\\]<p>有限の体積に正の圧力の気体が存在するので \\(p_0-mg/A>0\\) が必要です。この条件で状態方程式は正の有限体積を一つ与えます。したがって上限は \\(\\boxed{m_*=p_0A/g}\\) ですが、上限そのものでは静止できません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>質量 \\(M\\) で静止できるためには \\(M<m_*\\)、次の荷重で静止できなくなるためには \\(M+\\delta m\\ge m_*\\) が必要です。問1の上限を代入して</p>\\[\\boxed{\\frac{Mg}{A}<p_0\\le\\frac{(M+\\delta m)g}{A}}.\\]<p>任意の荷重質量 \\(u<m_*\\) について、等温の状態方程式に力のつり合いを代入すると</p>\\[V=\\frac{p_0 V_0}{p_0-ug/A}.\\]<p>質量を下から \\(m_*\\) に近づけると分母が正のままゼロに近づくため、体積は上限なく増えます。等号で気体圧力がゼロになるような有限体積はありません。これは理想モデルの静止条件であり、実際の装置の移動距離を予測する式ではありません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>ピストンの右向き変位を \\(x=(V-V_0)/A\\) とします。図2の左向きばね力 \\(kx\\) が加わるので、つり合いは</p>\\[pA+mg=p_0A+kx,\\quad p=p_0-\\frac{mg}{A}+\\frac{k}{A^2}(V-V_0).\\]<p>観測時は \\(p=p_0/s,\\ V=sV_0\\)。問1より \\(p_0-mg/A=p_0/r\\) です。これらを代入して</p>\\[\\frac{p_0}{s}-\\frac{p_0}{r}=\\frac{kV_0}{A^2}(s-1),\\]\\[\\boxed{k=\\frac{p_0A^2}{V_0}\\frac{1/s-1/r}{s-1}}.\\]<p>\\(1<s<r\\) なので正のばね定数です。一般の荷重では、ピストンを右へ動かすと気体の等温圧力 \\(p_0V_0/V\\) は減り、つり合いに必要な圧力 \\(p_0-ug/A+k(V-V_0)/A^2\\) は増えます。\\(V=V_0\\) では前者の方が大きく、十分大きい \\(V\\) では後者の方が大きくなります。連続性と単調性から交点はただ一つあり、そこでは圧力も正です。少し右にずれると左向き、少し左にずれると右向きの合力になるため、復元する向きの力が働きます。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>おもりの質量は加熱中一定なので、ばねなしでは \\(p_c=p_0/r\\) が一定です。ばねありでは問3のつり合いから</p>\\[p_s(V)=p_c+\\frac{k}{A^2}(V-V_0).\\]<p>ばねなしは \\(rV_0\\) から \\(bV_0\\) までの水平線、ばねありは \\(sV_0\\) から \\(bV_0\\) までの右上がり直線です。開始圧力はそれぞれ \\(p_0/r,p_0/s\\)、終点のばねあり圧力を \\(p_f=p_s(bV_0)\\) とします。仕事は圧力–体積グラフの面積（長方形と台形）です。</p>\\[\\boxed{W_c=p_c(b-r)V_0},\\qquad \\boxed{W_s=\\frac{p_0/s+p_f}{2}(b-s)V_0}.\\]<p>単原子分子理想気体では \\(U=3pV/2\\)。開始時はどちらも同じ温度なので \\(U_i=3p_0V_0/2\\) です。気体がした仕事を正とすると \\(Q=\\Delta U+W\\) です。</p>\\[\\boxed{Q_c=\\frac32(p_c b-p_0)V_0+W_c},\\]\\[\\boxed{Q_s=\\frac32(p_f b-p_0)V_0+W_s}.\\]<p>ばねありの加熱はより小さい体積から始まり、全区間でばねなしの定圧値より圧力が高くなります。したがって \\(W_s>W_c\\)。同じ最終体積でも \\(p_f>p_c\\) なので内部エネルギーの増加も大きく、\\(\\boxed{Q_s>Q_c}\\) です。加熱後の温度が同じだと仮定してはいけません。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>まず問1・2の結果を使います。</p>\\[p_0=\\frac{2\\cdot12\\cdot10}{0.0025}=\\boxed{96\\,\\mathrm{kPa}},\\quad m_*=\\frac{96000\\cdot0.0025}{10}=\\boxed{24\\,\\mathrm{kg}}.\\]\\[80\\,\\mathrm{kPa}<p_0\\le100\\,\\mathrm{kPa}.\\]<p>逆算値は段階試験の範囲内です。問3の式から</p>\\[k=\\frac{96000(0.0025)^2}{0.00050}\\frac{2/3-1/2}{0.5}=\\boxed{400\\,\\mathrm{N/m}}.\\]<p>開始体積はばねなし \\(1.00\\,\\mathrm L\\)、ばねあり \\(0.75\\,\\mathrm L\\)、共通の到達体積は \\(1.50\\,\\mathrm L\\) です。ばねなしの圧力は \\(48\\,\\mathrm{kPa}\\)。ばねありの開始圧力は \\(64\\,\\mathrm{kPa}\\)、終点では</p>\\[p_f=48000+\\frac{400}{(0.0025)^2}(0.0015-0.0005)=112000\\,\\mathrm{Pa}.\\]<figure class=\"teaching-figure\"><svg viewBox=\"0 0 400 255\" role=\"img\" aria-label=\"数値例の圧力体積グラフ。ばねなしは48 kPaで1.0から1.5 L。ばねありは0.75 Lで64 kPaから1.5 Lで112 kPa。初期等温線上に両開始点。\"><g stroke=\"#344658\" fill=\"none\"><path d=\"M48 20V210H374M48 138H43M48 114H43M48 42H43M165 210V215M224 210V215M341 210V215\"/></g><path d=\"M165 114L341 42\" stroke=\"#a64b21\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M224 138H341\" stroke=\"#195f99\" stroke-width=\"2.5\"/><path d=\"M106 66L118 81L130 92L141 102L153 108L165 114L177 120L189 126L200 130L212 134L224 138L247 144L271 150L294 155L318 159L341 162\" stroke=\"#8795a0\" stroke-dasharray=\"4 4\" fill=\"none\"/><g fill=\"#a64b21\"><circle cx=\"165\" cy=\"114\" r=\"4\"/><circle cx=\"341\" cy=\"42\" r=\"4\"/></g><g fill=\"#195f99\"><circle cx=\"224\" cy=\"138\" r=\"4\"/><circle cx=\"341\" cy=\"138\" r=\"4\"/></g><g font-size=\"13\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"41\" y=\"142\" text-anchor=\"end\">48</text><text x=\"41\" y=\"118\" text-anchor=\"end\">64</text><text x=\"41\" y=\"46\" text-anchor=\"end\">112</text><text x=\"165\" y=\"230\" text-anchor=\"middle\">0.75</text><text x=\"224\" y=\"230\" text-anchor=\"middle\">1.00</text><text x=\"341\" y=\"230\" text-anchor=\"middle\">1.50</text><text x=\"245\" y=\"31\">ばねあり</text><text x=\"244\" y=\"127\">ばねなし</text><text x=\"104\" y=\"53\">初期等温線</text></g><text x=\"7\" y=\"15\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">p</text><text x=\"19\" y=\"15\" font-size=\"11\">(kPa)</text><text x=\"351\" y=\"248\" font-size=\"14\" class=\"svg-math-label\" font-family=\"Times New Roman, Liberation Serif, serif\" font-style=\"italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">V</text><text x=\"363\" y=\"248\" font-size=\"11\">(L)</text></svg><figcaption>図3　問5の加熱経路。破線は初期温度の等温線。体積が同じでも圧力は異なる。</figcaption></figure><p>体積を立方メートルに換算して面積を計算します。</p>\\[W_c=48000(0.0015-0.0010)=24\\,\\mathrm J,\\]\\[W_s=\\frac{64000+112000}{2}(0.0015-0.00075)=66\\,\\mathrm J.\\]<p>初期の \\(pV\\) は \\(96000\\times0.00050=48\\,\\mathrm J\\) です。</p>\\[\\Delta U_c=\\frac32(48000\\cdot0.0015-48)=36\\,\\mathrm J,\\]\\[\\Delta U_s=\\frac32(112000\\cdot0.0015-48)=180\\,\\mathrm J.\\]\\[\\boxed{Q_c=60\\,\\mathrm J},\\qquad \\boxed{Q_s=246\\,\\mathrm J}.\\]<p>有効数字2桁なら \\(W_c=24\\,\\mathrm J,\\ W_s=66\\,\\mathrm J,\\ Q_c=60\\,\\mathrm J,\\ Q_s\\simeq2.5\\times10^2\\,\\mathrm J\\) です。ばねを取り付けると、同じ体積に到達するだけでも必要な熱量が増えました。</p>"
+    }
+  ],
+  "numericalResult": "p₀=96 kPa、限界24 kg、80 kPa＜p₀≦100 kPa、k=400 N/m、W=24 J・66 J、Q=60 J・246 J。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      5
+    ],
+    "qualitative": [
+      2,
+      3,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "thm-023",
+    "afterQuestion": 5,
+    "params": {
+      "P0": 96000,
+      "A": 0.0025,
+      "g": 10,
+      "m": 12,
+      "V0": 0.0005,
+      "k": 400,
+      "b": 3,
+      "duration": 8
+    },
+    "caption": "図4　同じ体積までの二つの準静的加熱。スライダーは進行割合であり、物理時間ではない。",
+    "learningGoal": "ばねなしとばねありのピストン位置、荷重の降下、圧力、温度比の違いを対応させる。"
+  },
+  "lecture": {
+    "title": "気体とばねを合わせた復元力",
+    "html": "<p>等温でピストンを微小変位させるとき、軸方向の合力は \\(F(x)=A p_0V_0/(V_0+Ax)+mg-Ap_0-kx\\) です。平衡変位 \\(x_e\\) の近くで微分すると</p>\\[-F'(x_e)=k+\\frac{A^2p_0V_0}{(V_0+Ax_e)^2}.\\]<p>これは微小変位に対する有効ばね定数です。気体自体も復元力を持ち、外付けの荷重は合力の定数項を変えます。この式は温度が一定に保たれる近似に対応します。実際の速い振動では熱交換の程度により復元力が変わります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんはピストンの停止位置から外気圧を推定し、停止できる限界まで荷重を増やした後、ばねで平衡を取り戻しました。差圧と断面積から力を測る仕組みは圧力計や空気圧機器に関係します。ばね付きピストンでは圧力と変位の関係も変えられます。おじさんは、ばねがなくても到達できた体積に、以前より多くの熱を加えて到達しました。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2006年度 物理 第2問（着想元）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "2026-12-31 提供画像の印刷p.5–8を照合。水平ピストン・滑車・吊り荷重・平衡限界・内側ばねの機構を参照。リンク先は現行の公式入試案内であり2006年問題の公開先ではない。原文・図・数値・解答は掲載しない。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 3.2 Work, Heat, and Internal Energy",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-2-work-heat-and-internal-energy",
+      "scope": "2026-12-31確認。気体の仕事、内部エネルギー、熱の一般法則。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 1, 5.6 Common Forces",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces",
+      "scope": "2026-12-31確認。フックの法則と力のつり合い。"
+    }
+  ],
+  "rightsReview": "原典画像p.5–8を参照。公式入試案内の二次利用申請経路を確認したが、個別許諾は未取得。原典表現・図・数値・設問順の再現ではなく、一般機構を維持した独立の逆測定・同一体積での熱量比較・過荷重時のばねによる平衡回復を設計した。独立人間レビュー・2006年公式冊子照合は未実施。",
+  "verification": "全問を力のつり合い・状態方程式・台形面積・第一法則で自己試解。数値例は力・エネルギー分解と照合する固有テストを追加。実機検証・独立人間試解は未実施。"
+}
