@@ -1,0 +1,164 @@
+{
+  "id": "EM-153",
+  "title": "円板をつるしてから上下に動かすおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "original",
+  "tags": [
+    "コンデンサー",
+    "単振動",
+    "保存則",
+    "近似",
+    "グラフ",
+    "電場"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-CAPACITANCE-01",
+    "EM-CAP-SERIES-01",
+    "EM-CAP-ENERGY-01",
+    "EM-CAP-FORCE-01",
+    "EM-CURRENT-01",
+    "MEC-HOOKE-01",
+    "MEC-NEWTON-01",
+    "SHM-PERIOD-01"
+  ],
+  "prerequisites": [
+    "コンデンサーの容量とエネルギー",
+    "フックの法則",
+    "単振動",
+    "電流と電気量",
+    "一次近似"
+  ],
+  "assumptions": [
+    "真空中の二円板は常に水平で、重なり面積は一定。すき間は円板の半径に比べ十分小さく、端効果、漏電、摩擦、電磁波放射を無視する。",
+    "下板の上面を鉛直座標の原点とし、上向きを正とする。ばね・導線の質量と電気抵抗、電流計の抵抗は無視する。"
+  ],
+  "problem": "<p>あるおじさんは面積 \\(S\\) の二枚の金属円板を真空中に置いた。下板は固定され、質量 \\(m\\) の上板だけが鉛直に移動できる。上板の高さを \\(x\\)、重力加速度を \\(g\\)、真空の誘電率を \\(\\varepsilon_0\\) とする。</p><p>Ⅰ　上板に正の電荷 \\(Q\\)、下板に \\(-Q\\) を与え、電源から絶縁した。上板を外力でゆっくり動かし、間隔 \\(D\\) から \\(D+s\\) まで広げてから元に戻した。</p><p>Ⅱ　上板を再び \\(x=D\\) に保持し、天井からばね定数 \\(k\\) の絶縁性の軽いばねを取り付けた。この位置ではばねは自然長である。保持を解除すると、上板は下板に触れずに単振動した。振幅を \\(A\\) と記録した。</p><p>Ⅲ　おじさんは板を保持して放電し、ばねを外した。厚さ \\(h\\)（\\(0\\lt h\\lt D\\)）、未知の比誘電率 \\(\\kappa\\gt1\\) の円形誘電体を下板に密着させた。電圧 \\(V\\gt0\\) の理想電池と電流計をつなぎ、上板を \\(D\\) と \\(D+a\\) の間で往復させた。片道の時間は \\(T/2\\)、各片道の速さは一定であり、向きを変える時刻は瞬間とみなす。上板に流入する電流を正とする。折り返し点の電流は片側極限で考える。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 246\" role=\"img\" aria-label=\"左は孤立極板、中央はばねをつないだ極板、右は下板に誘電体を置き電池と電流計に接続した極板\"><g stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"><g fill=\"#d9e8f0\"><rect x=\"16\" y=\"104\" width=\"94\" height=\"7\"/><rect x=\"16\" y=\"186\" width=\"94\" height=\"7\"/><rect x=\"151\" y=\"104\" width=\"94\" height=\"7\"/><rect x=\"151\" y=\"186\" width=\"94\" height=\"7\"/><rect x=\"276\" y=\"104\" width=\"86\" height=\"7\"/><rect x=\"276\" y=\"186\" width=\"86\" height=\"7\"/></g><path d=\"M16 194h94m41 0h94m31 0h86\" stroke-width=\"4\"/><path d=\"M63 87V44m-5 8 5-8 5 8\" stroke=\"#256a99\"/><path d=\"M166 25h64m-60 0 9-9m4 9 9-9m4 9 9-9m4 9 9-9M198 25V39l-12 7 24 12-24 12 24 12-12 7V104\"/><rect x=\"276\" y=\"158\" width=\"86\" height=\"28\" fill=\"#e7cfa8\"/><path d=\"M319 104V66H394V94m0 28v27m0 11v47h-75v-14M382 149h24m-19 11h14\"/><circle cx=\"394\" cy=\"108\" r=\"14\" fill=\"white\"/><path d=\"M8 186V104m-4 8 4-8 4 8M4 186h8M143 186V104m-4 8 4-8 4 8M139 186h8M268 186V104m-4 8 4-8 4 8M264 186h8\" stroke-width=\"1\"/><g fill=\"#263746\" stroke=\"white\" stroke-width=\"2\" paint-order=\"stroke fill\" font-size=\"13\"><text x=\"23\" y=\"33\">孤立</text><text x=\"151\" y=\"14\">ばね支持</text><text x=\"277\" y=\"33\">定電圧</text><text class=\"svg-math-label\" x=\"18\" y=\"96\">+Q</text><text class=\"svg-math-label\" x=\"18\" y=\"179\">−Q</text><text class=\"svg-math-label\" x=\"18\" y=\"151\">x</text><text class=\"svg-math-label\" x=\"154\" y=\"151\">D</text><text class=\"svg-math-label\" x=\"278\" y=\"138\">x</text><text x=\"294\" y=\"176\">誘電体</text><text x=\"394\" y=\"112\" text-anchor=\"middle\">A</text><text class=\"svg-math-label\" x=\"380\" y=\"179\">V</text><text x=\"18\" y=\"229\">Ⅰ　移動</text><text x=\"150\" y=\"229\">Ⅱ　解放</text><text x=\"276\" y=\"229\">Ⅲ　往復</text></g></g></svg>",
+    "caption": "図1　三段階の装置。Ⅱでは電荷を保持し、Ⅲでは電圧を保持する。図は模式図で、円板の側面を示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "Ⅰで上板を引き上げる外力の仕事 \\(W\\) を求めよ。さらに \\(W/s\\) から電荷 \\(Q\\) を推定する式を導け。"
+    },
+    {
+      "id": 2,
+      "html": "Ⅱで上板が振動する中心、周期、振幅と電荷の関係を求めよ。記録した振幅 \\(A\\) から \\(Q\\) を逆算する式と、下板に接触しない条件を示せ。"
+    },
+    {
+      "id": 3,
+      "html": "Ⅲで \\(x=D+y\\) とする。\\(L=D-h+h/\\kappa\\) とおいて、電気容量と上板の電荷 \\(q(y)\\) を求めよ。上昇中の平均電流、瞬間電流を導き、下降中と合わせて1周期の電流の概形を描け。さらに \\(a/L\\) が十分小さいときの矩形波近似を示せ。瞬間電流は短時間の電荷変化を時間で割った極限とする。"
+    },
+    {
+      "id": 4,
+      "html": "上昇の開始直後と終了直前の電流の絶対値の比を \\(r\\gt1\\) とする。\\(r,a,D,h\\) から \\(\\kappa\\) を推定する式を導け。測定値がどの範囲の \\(r\\) なら有限の \\(\\kappa\\gt1\\) と整合するか。"
+    },
+    {
+      "id": 5,
+      "html": "Ⅲの上昇区間で電池が供給する電気エネルギーと、電気的な引力に逆らって外力がする仕事を求めよ。重力に逆らう仕事も加えた上昇区間の外力の仕事を求め、1周期ではそれぞれの仕事がどうなるか述べよ。"
+    },
+    {
+      "id": 6,
+      "html": "ここで \\(\\varepsilon_0S=3.60\\times10^{-13}\\,\\mathrm{F\\,m}\\)、\\(m=1.00\\,\\mathrm{g}\\)、\\(g=10.0\\,\\mathrm{m/s^2}\\)、\\(k=20.0\\,\\mathrm{N/m}\\)、\\(D=3.00\\,\\mathrm{mm}\\) とする。Ⅱの振幅は \\(0.750\\,\\mathrm{mm}\\) だった。Ⅲでは \\(h=1.00\\,\\mathrm{mm}\\)、\\(a=0.500\\,\\mathrm{mm}\\)、\\(V=12.0\\,\\mathrm V\\)、\\(T=0.400\\,\\mathrm s\\)、測定比 \\(r=1.44\\) であった。\\(Q,\\kappa\\)、上昇中の平均電流と電流の絶対値の最大・最小を求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>電源から切り離しているので電荷は保存される。容量と電気エネルギーは</p>\\[C=\\frac{\\varepsilon_0S}{x},\\qquad U=\\frac{Q^2x}{2\\varepsilon_0S}.\\]<p>ゆっくり引き上げると運動エネルギーの変化は無視できる。外力の仕事は重力による位置エネルギーと静電エネルギーの増加分の和である。</p>\\[\\boxed{W=\\left(mg+\\frac{Q^2}{2\\varepsilon_0S}\\right)s}.\\]<p>したがって極板間引力は \\(F_{\\rm e}=Q^2/(2\\varepsilon_0S)\\) で距離によらない。\\(W/s\\gt mg\\) の場合、正電荷は</p>\\[\\boxed{Q=\\sqrt{2\\varepsilon_0S(W/s-mg)}}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>上板に作用する力を図2に示す。ばねが自然長より伸びた量は \\(D-x\\) である。</p><figure><svg viewBox=\"0 0 320 165\" role=\"img\" aria-label=\"解放直後以外の上板に上向きのばね力、下向きの重力と静電引力が働く\"><g stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"><rect x=\"90\" y=\"67\" width=\"140\" height=\"12\" fill=\"#d9e8f0\"/><path d=\"M160 67V20l-5 8m5-8 5 8M132 79V133l-5-8m5 8 5-8M188 79V133l-5-8m5 8 5-8M43 132V30l-5 8m5-8 5 8\" stroke=\"#256a99\"/><g fill=\"#263746\" stroke=\"white\" stroke-width=\"2\" paint-order=\"stroke fill\" font-size=\"13\"><text class=\"svg-math-label\" x=\"49\" y=\"33\">x</text><text class=\"svg-math-label\" x=\"173\" y=\"28\">k(D−x)</text><text class=\"svg-math-label\" x=\"105\" y=\"151\">mg</text><text class=\"svg-math-label\" x=\"195\" y=\"151\">F<tspan baseline-shift=\"sub\" font-size=\"9\">e</tspan></text></g></g></svg><figcaption>図2　上板の自由物体図（ばねが伸びている場合）。</figcaption></figure>\\[m a_x=k(D-x)-mg-F_{\\rm e}.\\]<p>つり合い位置を \\(x_0\\) とすると \\(k(D-x_0)=mg+F_{\\rm e}\\) なので、</p>\\[x_0=D-\\frac{mg+F_{\\rm e}}{k},\\qquad ma_x=-k(x-x_0).\\]<p>したがって単振動の周期は \\(2\\pi\\sqrt{m/k}\\)。自然長の位置から静止状態で放したので、上端 \\(D\\) と中心の差が振幅になる。</p>\\[\\boxed{A=D-x_0=\\frac{mg+Q^2/(2\\varepsilon_0S)}{k}}.\\]\\[\\boxed{Q=\\sqrt{2\\varepsilon_0S(kA-mg)}}.\\]<p>正電荷には \\(kA\\gt mg\\) が必要である。下端は \\(D-2A\\) だから非接触条件は \\(\\boxed{D\\gt2A}\\)。重力だけの場合にも振幅 \\(mg/k\\) は生じるので、この成分を差し引かなければ電荷を過大評価する。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>誘電体部分と真空部分を直列とみなす。各部の厚さは \\(h,D+y-h\\) であり、</p>\\[\\frac1C=\\frac{h}{\\kappa\\varepsilon_0S}+\\frac{D+y-h}{\\varepsilon_0S}=\\frac{L+y}{\\varepsilon_0S}.\\]\\[\\boxed{C(y)=\\frac{\\varepsilon_0S}{L+y},\\quad q(y)=\\frac{\\varepsilon_0SV}{L+y}}.\\]<p>以下 \\(K=\\varepsilon_0SV\\)、速さ \\(u=2a/T\\) とする。上昇半周期の平均電流は</p>\\[\\boxed{\\bar I_{\\uparrow}=\\frac{2}{T}\\left(\\frac{K}{L+a}-\\frac{K}{L}\\right)=-\\frac{Ku}{L(L+a)}}.\\]<p>上昇中の短時間 \\(\\Delta t\\) では \\(\\Delta y=u\\Delta t\\) だから</p>\\[\\frac{\\Delta q}{\\Delta t}=-\\frac{Ku}{(L+y)(L+y+u\\Delta t)}.\\]<p>短時間の極限をとる。下降中は \\(\\Delta y=-u\\Delta t\\) なので符号が逆になる。</p>\\[\\boxed{I_{\\uparrow}=-\\frac{Ku}{(L+y)^2},\\qquad I_{\\downarrow}=\\frac{Ku}{(L+y)^2}}.\\]<p>上昇中は負で絶対値が減少し、下降中は正で絶対値が増加する。上昇の終わりと下降の始めは同じ位置で符号だけ反転する。\\(a/L\\) が十分小さいときは分母を \\(L^2\\) と近似できるので、\\(\\pm Ku/L^2\\) の矩形波になる。1周期の電荷移動の符号付き合計は0である。</p><figure><svg viewBox=\"0 0 330 170\" role=\"img\" aria-label=\"上昇中は負で絶対値が減り、下降中は正で絶対値が増える。破線は矩形波近似。\"><g fill=\"none\" stroke=\"#435462\"><path d=\"M40 18V149M40 84H315\"/><path d=\"M174 18V149\" stroke-dasharray=\"3 4\"/><path d=\"M40 141H174V27H308\" stroke=\"#9b4d19\" stroke-dasharray=\"6 4\" stroke-width=\"2\"/><path d=\"M40 141Q100 128 174 119M174 49Q248 40 308 27\" stroke=\"#195f99\" stroke-width=\"3\"/></g><g fill=\"#263746\" stroke=\"white\" stroke-width=\"2\" paint-order=\"stroke fill\" font-size=\"13\"><text x=\"20\" y=\"17\" class=\"svg-math-label\">I</text><text x=\"29\" y=\"88\">0</text><text x=\"40\" y=\"163\" text-anchor=\"middle\">0</text><text x=\"174\" y=\"163\" text-anchor=\"middle\" class=\"svg-math-label\">T/2</text><text x=\"308\" y=\"163\" text-anchor=\"middle\" class=\"svg-math-label\">T</text><text x=\"315\" y=\"78\" class=\"svg-math-label\">t</text></g></svg><figcaption>図3　厳密波形（実線）の概形と微小振幅近似（破線）。折り返しで符号が反転する。</figcaption></figure>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問(3)の厳密な電流式から</p>\\[r=\\frac{Ku/L^2}{Ku/(L+a)^2}=\\left(1+\\frac aL\\right)^2.\\]\\[L=\\frac{a}{\\sqrt r-1},\\qquad \\boxed{\\kappa=\\frac{h}{a/(\\sqrt r-1)-D+h}}.\\]<p>\\(\\kappa\\gt1\\) が有限なら \\(D-h\\lt L\\lt D\\)。\\(r\\) は \\(L\\) が大きいほど小さいから、測定比の許容範囲は</p>\\[\\boxed{\\left(1+\\frac aD\\right)^2\\lt r\\lt\\left(1+\\frac a{D-h}\\right)^2}.\\]<p>下限は真空と同じ誘電率、上限は比誘電率を無限大に近づける極限に対応する。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>上昇の開始と終了の容量を \\(C_1= \\varepsilon_0S/L\\)、\\(C_2=\\varepsilon_0S/(L+a)\\) とする。電池から上板に流入する符号付き電荷変化は \\(V(C_2-C_1)\\) なので、</p>\\[\\boxed{W_{\\rm b}=V^2(C_2-C_1)\\lt0}.\\]<p>負は電池がエネルギーを受け取ることを意味する。静電エネルギーの変化は \\(\\Delta U=\\tfrac12 V^2(C_2-C_1)\\)。損失がないため \\(\\Delta U=W_{\\rm b}+W_{\\rm e}\\) であり、電気的引力に逆らう外力の仕事は</p>\\[\\boxed{W_{\\rm e}=\\frac12 V^2(C_1-C_2)}.\\]<p>上昇区間では速さ一定なので運動エネルギー変化は0。重力の分も含めた外力の仕事は \\(\\boxed{W_{\\rm ext}=mga+W_{\\rm e}}\\)。折り返しの理想的な方向反転では速さの大きさは同じであり、運動エネルギーは変化しない。下降区間ではすべて符号が逆になり、一周期の電池・外力それぞれの正味仕事は0。エネルギーの出入りはあっても正味の発電は行われない。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>振幅から求める静電引力は \\(kA-mg=0.0150-0.0100=0.00500\\,\\mathrm N\\)。</p>\\[\\boxed{Q=\\sqrt{2(3.60\\times10^{-13})(0.00500)}=6.00\\times10^{-8}\\,\\mathrm C}.\\]<p>最小間隔は \\(D-2A=1.50\\,\\mathrm{mm}\\) であり接触しない。電流比から</p>\\[L=\\frac{0.500}{1.20-1}=2.50\\,\\mathrm{mm},\\qquad \\boxed{\\kappa=\\frac{1.00}{2.50-3.00+1.00}=2.00}.\\]<p>\\(u=2a/T=2.50\\times10^{-3}\\,\\mathrm{m/s}\\)、\\(K=4.32\\times10^{-12}\\,\\mathrm{C\\,m}\\)。問(3)に代入すると</p>\\[\\boxed{\\bar I_{\\uparrow}=-1.44\\,\\mathrm{nA}}.\\]\\[\\boxed{|I|_{\\max}=1.728\\,\\mathrm{nA}\\simeq1.73\\,\\mathrm{nA},\\quad |I|_{\\min}=1.20\\,\\mathrm{nA}}.\\]<p>最大値は下端、最小値は上端の片側極限。近似矩形波の絶対値は1.73 nAであり、今回は \\(a/L=0.200\\) なので厳密波形との差が見える。</p>"
+    }
+  ],
+  "numericalResult": "\\(Q=60.0\\,\\mathrm{nC}\\)、\\(\\kappa=2.00\\)、\\(\\bar I_{\\uparrow}=-1.44\\,\\mathrm{nA}\\)、\\(|I|_{\\max}=1.73\\,\\mathrm{nA}\\)、\\(|I|_{\\min}=1.20\\,\\mathrm{nA}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      6
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      4,
+      5
+    ]
+  },
+  "animation": {
+    "kind": "capacitor-reciprocation",
+    "afterQuestion": 6,
+    "params": {
+      "D": 3,
+      "h": 1,
+      "kappa": 2,
+      "a": 0.5,
+      "V": 12,
+      "T": 0.4,
+      "G": 0.36,
+      "duration": 8
+    },
+    "caption": "図4　往復する上板と電流の厳密値・矩形波近似。折り返し時刻の表示は折り返し後の片側極限。",
+    "learningGoal": "同じ速さで動く上板でも電流の大きさが位置に依存すること、微小振幅近似と符号反転を確認する。"
+  },
+  "lecture": {
+    "title": "電気機械結合と定電圧のエネルギー",
+    "html": "<p>大学の電磁気学では、固定電圧の系の力を求める際に電源まで含むエネルギーを考える。電源が供給する仕事が \\(V\\,dq\\) なので、静電エネルギーだけを位置エネルギーとみなすことはできない。電圧一定では \\(U-Vq=-CV^2/2\\) を用いると、一般化力は \\(F_x=-d(U-Vq)/dx=(V^2/2)dC/dx\\) となる。この問題では \\(dC/dx=-\\varepsilon_0S/(L+y)^2\\) だから引力であり、問(5)の有限変位の仕事と一致する。可動電極の変位検出や静電アクチュエータはこのような電気・機械の結合を利用する。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>極板間隔の変化を容量や電気信号に変換する方法は、静電容量式の変位センサーなどに用いられる。ばねで支持した極板の変位から電気力を調べる方法も考えられる。</p><p>おじさんは円板を一度振動させ、今度は放電して誘電体を敷き、円板を一定速度で往復させた。電流計の針は交互に振れたが、電池に正味のエネルギーは戻らなかった。その後、何かを測るために装置を使ったという記録はない。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2009年前期物理 第2問（着想元）",
+      "url": "https://kgkrkgk.com/phys/tip09f.htm",
+      "scope": "2026-12-31、提示画像3–6頁の全設問と装置を目視。URLは年度・問題の補助索引。原文・図・誘導は使用していない。公式冊子との同一性・二次利用許諾は未確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 8.3 Energy Stored in a Capacitor",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-3-energy-stored-in-a-capacitor",
+      "scope": "2026-12-31 確認。電気エネルギーの一般式。"
+    },
+    {
+      "title": "D. Tatum, Electricity and Magnetism 5.12 Force Between the Plates of a Plane Parallel Plate Capacitor",
+      "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electricity_and_Magnetism_%28Tatum%29/05%3A_Capacitors/5.12%3A__Force_Between_the_Plates_of_a_Plane_Parallel_Plate_Capacitor",
+      "scope": "2026-12-31 確認。ばね支持の水平平行板と静電気力の一般機構。"
+    },
+    {
+      "title": "David H. Staelin, Electromagnetics and Applications 3.1",
+      "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_and_Applications_%28Staelin%29/03%3A_Electromagnetic_fields_in_simple_devices_and_circuits/3.01%3A_Resistors_and_capacitors",
+      "scope": "2026-12-31 確認。誘電率、直列容量、電荷・電位差の一般関係。"
+    }
+  ],
+  "rightsReview": "提示原典の一般的な平行板・ばね・誘電体・定電圧の機能と連続操作を保持。原文・原図・指定比誘電率や厚さ・設問誘導は転用せず、振幅による逆推定、平均・厳密電流の比、エネルギー収支を独自設計。東京科学大学公式二次利用申請案内を確認（許諾未取得）。独立資料で一般機構を照合し、転載・翻案素材は含めない。独立担当によるレビューは未実施。",
+  "verification": "仕事・電荷・振幅・比誘電率・電流・エネルギー収支を代数と極限で検算。独立数値試験および固有ブラウザ検査を追加。"
+}
