@@ -1,6 +1,7 @@
 import {loadProblems,loadFormulas} from '../src/content.mjs';
 import {loadProblemChecks,chooseProblemTargets} from './browser-problem-registry.mjs';
 import {test,expect} from '@playwright/test';
+import {svgLabelOverlaps} from './svg-label-overlap.mjs';
 import {readFileSync,existsSync} from 'node:fs';
 // Only these three tests run on ordinary PR/main changes. Exhaustive tests remain daily.
 const enabled=process.env.CI_SCOPE==='smoke';
@@ -152,6 +153,14 @@ test('@merge-smoke representative changed problem and answer controls',async({pa
     await expect(page.locator('#solutions'),p.id+' answer open').toHaveAttribute('open','');
     await expect(page.locator('#answer-'+p.questions[0].id)).toBeVisible();
     await ready(page);
+    // Gate directly changed problem setup diagrams, without making unrelated legacy
+    // overlap debt block a PR. Keep the existing at-most-two-problem smoke budget.
+    if(scope?.changedProblems?.includes(p.id)){
+      for(const width of [1280,768,390]){
+        await page.setViewportSize({width,height:844});await ready(page);
+        expect(await svgLabelOverlaps(page),p.id+' setup SVG label overlap at '+width+'px').toEqual([]);
+      }
+    }
     await problemChecks.get(p.id)?.({page,info,ready,p});
     await page.locator('[data-close-answers]').click();
     await expect(page.locator('#solutions')).not.toHaveAttribute('open','');
