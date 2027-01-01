@@ -5080,5 +5080,15 @@
     "asset": "content/problems/em/EM-266.json, docs/audits/Q-EM-266.md, 固有図・アニメーション・検査",
     "dependencies": [],
     "detail": "京大2001物理第1問（提示画像）着想。車輪に接するローラー、8極回転磁石、対向2コイル、電球を維持。IOPの独立資料で同機構を確認。速度別の開放電圧・負荷測定、電力飽和と必要速度を独立設計。EM-039の直流電気機械、EM-012の外部交流源と異なる。D3。"
+  },
+  {
+    "id": "REV-EM266-SVG-LABEL-COLLISIONS",
+    "kind": "revision",
+    "title": "EM-266の図中ラベル重なり修正とSVG文字衝突のCI検出",
+    "asset": "content/problems/em/EM-266.json, tests/browser-problems/EM-266.mjs, tests/svg-label-overlap.mjs, tests/merge-smoke.spec.mjs, docs/audits/REV-EM266-SVG-LABEL-COLLISIONS.md",
+    "dependencies": [
+      "Q-EM-266"
+    ],
+    "detail": "設定図の和文ラベル重なりと寸法・引出線を修正。実描画のSVG text境界による再利用可能な検査と合成回帰ケースを追加し、EM-266および新規図の段階的な検査をCIに組み込む。既存図の未監査を成功扱いしない。"
   }
 ]
