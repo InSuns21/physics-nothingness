@@ -5050,5 +5050,16 @@
     "asset": "src/web/styles.css, tests/browser-problems/EM-265.mjs, docs/audits/REV-QUESTION-LIST-NESTING.md",
     "dependencies": [],
     "detail": "小問番号用のグリッドを直下liに限定し、入れ子リストは通常のリストとして表示。EM-265を代表としてPC・モバイル・印刷で読点と数式の配置を回帰検査。他の問題にも共通適用。"
+  },
+  {
+    "id": "Q-ATM-021",
+    "kind": "problem",
+    "title": "暗黒物質を語るおじさん",
+    "asset": "content/problems/atm/ATM-021.json, docs/audits/Q-ATM-021.md, tests/atm-021.test.mjs, 固有ブラウザ検査",
+    "dependencies": [
+      "FORM-ATM",
+      "FORM-MEC"
+    ],
+    "detail": "東大2020物理第1問（提示画像1–3頁）着想。中心重力と物質波の円軌道量子化を維持し、独立の銀河モデル比較・軌道の許容数・質量下限を設計。ATM-007の原子スペクトル、ATM-019の観測頻度と異なる。原文・原図・特有の数値・設問配列不使用。D3。"
   }
 ]
