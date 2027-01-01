@@ -1,0 +1,139 @@
+{
+  "id": "EM-265",
+  "title": "粒子にばねを取り付けるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "磁場",
+    "荷電粒子",
+    "運動量",
+    "保存則",
+    "円運動",
+    "場合分け",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-LORENTZ-01",
+    "MEC-MOMENTUM-01",
+    "MEC-ENERGY-01",
+    "MEC-CIRCULAR-01"
+  ],
+  "prerequisites": [
+    "運動量保存則",
+    "運動エネルギー",
+    "ローレンツ力",
+    "円の幾何"
+  ],
+  "assumptions": [
+    "全領域は真空で重力・粒子間の電気力・放射によるエネルギー損失を無視する。",
+    "粒子とばねの大きさ、ばねの質量を無視する。分離は瞬間的で、ばねの弾性エネルギーは全て二粒子の運動エネルギーの増分になる。",
+    "磁場の境界は理想的に鋭く、壁は上下に十分長い。壁に到達した粒子は吸収される。"
+  ],
+  "problem": "<p>あるおじさんは二つの粒子 α、β の間に圧縮したばねを取り付け、図1の装置に送り込んだ。粒子の質量を \\(m_\\alpha,m_\\beta\\)、電荷を \\(q_\\alpha,q_\\beta\\) とする。どちらの質量も正で、電荷の符号は未知である。</p><p>装置は \\(x=0,4L\\) の吸収壁に挟まれた領域で、原点に入射口がある。領域I（\\(0&lt;x&lt;L\\)）とIII（\\(3L&lt;x&lt;4L\\)）には磁場がなく、領域II（\\(L&lt;x&lt;3L\\)）にだけ紙面の奥向きの一様な磁場 \\(B&gt;0\\) をかける。右壁には位置を移動できる運動エネルギー測定器がある。</p><p>ばねの軸を \\(y\\) 軸と平行にして、α を上に置いた複合粒子を速さ \\(V\\) で右向きに入射させる。原点でばねが外れて二粒子は分離し、その後は独立に運動する。分離後、磁場に入る前に観測した α、β の直線の傾きはそれぞれ \\(a,-b\\)（\\(a,b&gt;0\\)）だった。β は磁場内でも直進して右壁に達し、その運動エネルギーは \\(E\\) だった。α は領域II内で上昇した後に下降し、右側境界を横切った。α の軌道の最高点は磁場への入射点より \\(h\\) だけ高い。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 242\" role=\"img\" aria-label=\"原点から粒子を入射し、x=Lから3Lの帯に紙面奥向きの磁場、x=0と4Lに吸収壁、右壁に移動式エネルギー測定器を置く。\"><rect x=\"145\" y=\"23\" width=\"150\" height=\"177\" fill=\"#e3edf5\"/><g stroke=\"#64748b\" stroke-width=\"1.4\" fill=\"none\"><path d=\"M70 200V23M370 23V200\" stroke-width=\"4\"/><path d=\"M70 109H392l-7-4m7 4l-7 4M70 200V12l-4 7m4-7l4 7\"/><path d=\"M145 23V200M295 23V200\" stroke-dasharray=\"4 4\"/><path d=\"M70 207v6m75-6v6m150-6v6m75-6v6M70 210H370\"/></g><g fill=\"#527c99\" font-size=\"15\"><text x=\"172\" y=\"51\">⊗</text><text x=\"213\" y=\"51\">⊗</text><text x=\"254\" y=\"51\">⊗</text><text x=\"172\" y=\"179\">⊗</text><text x=\"213\" y=\"179\">⊗</text><text x=\"254\" y=\"179\">⊗</text></g><g stroke=\"#344454\" stroke-width=\"1.8\" fill=\"none\"><circle cx=\"29\" cy=\"91\" r=\"8\" fill=\"#d7e9f6\"/><circle cx=\"29\" cy=\"127\" r=\"8\" fill=\"#f5e1ca\"/><path d=\"M29 99l-4 3 8 4-8 4 8 4-4 5M43 109H64l-6-4m6 4l-6 4\"/><rect x=\"374\" y=\"145\" width=\"21\" height=\"27\" rx=\"2\" fill=\"#e5e7eb\"/><path d=\"M374 158H370\"/></g><g font-size=\"13\" fill=\"#263746\"><text x=\"19\" y=\"79\">α</text><text x=\"19\" y=\"147\">β</text><text x=\"79\" y=\"104\">O</text><text x=\"396\" y=\"104\" class=\"svg-math-label\">x</text><text x=\"77\" y=\"14\" class=\"svg-math-label\">y</text><text x=\"70\" y=\"229\" text-anchor=\"middle\">0</text><text x=\"145\" y=\"229\" text-anchor=\"middle\" class=\"svg-math-label\">L</text><text x=\"295\" y=\"229\" text-anchor=\"middle\">3<tspan class=\"svg-math-label\">L</tspan></text><text x=\"370\" y=\"229\" text-anchor=\"middle\">4<tspan class=\"svg-math-label\">L</tspan></text><text x=\"107\" y=\"38\" text-anchor=\"middle\">I</text><text x=\"220\" y=\"38\" text-anchor=\"middle\">II</text><text x=\"333\" y=\"38\" text-anchor=\"middle\">III</text><text x=\"220\" y=\"70\" text-anchor=\"middle\" class=\"svg-math-label\">B</text><text x=\"363\" y=\"137\" text-anchor=\"end\">測定器</text></g></svg>",
+    "caption": "図1　装置の上面模式図。測定器は右壁に沿って位置を変えられる。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "β の電荷を判定し、\\(m_\\alpha,m_\\beta\\) と分離前のばねに蓄えられていたエネルギー \\(U\\) を \\(a,b,V,E\\) のうち必要な量で表せ。"
+    },
+    {
+      "id": 2,
+      "html": "α の磁場への入射方向が \\(x\\) 軸の正方向となす角を \\(\\theta\\) とする。α の速さ、磁場内での円軌道の半径 \\(r\\) および \\(q_\\alpha\\) を求めよ。必要に応じて \\(\\theta,h,m_\\alpha,V,B\\) を用いてよい。"
+    },
+    {
+      "id": 3,
+      "html": "磁場の向きはそのまま、大きさを \\(kB\\)（\\(k&gt;0\\)）に変えて同じ分離実験をする。α が領域IIの右境界を横切らずに左境界へ戻る条件を \\(k,r,L,\\theta\\) で表せ。境界に接するだけの場合も左へ戻るものとする。左壁へ達する高さ \\(y_{\\rm L}\\) も求めよ。ただし、入射口からは外れた高さで壁に達する場合を考える。"
+    },
+    {
+      "id": 4,
+      "html": "磁場を最初と同じ大きさ \\(B\\) で逆向きにした。α の円軌道の中心の座標と、円軌道を延長したときの最大の \\(x\\) 座標を求めよ。右境界を横切らない場合の左壁での \\(y\\) 座標も求めよ。"
+    },
+    {
+      "id": 5,
+      "html": "<p>測定値が次の通りであった。</p><ul><li>\\(a=3/4\\)、\\(b=1/3\\)、\\(h=L/2\\)</li><li>\\(L=0.20\\,\\mathrm m\\)、\\(V=4.0\\,\\mathrm{m/s}\\)</li><li>\\(B=0.50\\,\\mathrm T\\)、\\(E=8.0\\times10^{-12}\\,\\mathrm J\\)</li></ul><p>両粒子の質量、α の電荷、\\(U\\) を有効数字2桁で求めよ。磁場が \\(3B\\) の場合と磁場が逆向きの場合について、α の軌道を同じ座標平面に描き、それぞれの到達壁と高さを示せ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>ばねの力は \\(y\\) 方向だけに働くため、分離直後の速度は α が \\((V,aV)\\)、β が \\((V,-bV)\\) です。β の速度は磁場と直交するのに直進しているので、ローレンツ力はゼロ、すなわち \\(q_\\beta=0\\) です。</p><p>β の運動エネルギーと分離時の \\(y\\) 方向の運動量保存から、</p>\\[E=\\frac12m_\\beta V^2(1+b^2),\\qquad m_\\alpha aV=m_\\beta bV.\\]\\[m_\\beta=\\frac{2E}{V^2(1+b^2)},\\qquad m_\\alpha=\\frac ba m_\\beta.\\]<p>分離によって \\(x\\) 成分の運動エネルギーは変わりません。増えた \\(y\\) 成分の運動エネルギーがばねのエネルギーです。</p>\\[U=\\frac12V^2(m_\\alpha a^2+m_\\beta b^2)=\\frac{b(a+b)}{1+b^2}E.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>\\(\\tan\\theta=a\\) であり、α の速さは \\(v=V\\sqrt{1+a^2}=V/\\cos\\theta\\) です。入射点Pは \\((L,aL)\\)。軌道が右上から右下へ曲がることから力は右下向きで、紙面奥向きの磁場に対し α の電荷は負です。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 190\" role=\"img\" aria-label=\"負電荷の入射点Pで速度は右上、唯一の力であるローレンツ力は右下、円の中心へ向く。\"><g fill=\"none\" stroke=\"#64748b\" stroke-width=\"1.5\"><path d=\"M100 77H210\" stroke-dasharray=\"4 3\"/><path d=\"M100 77A100 100 0 0 1 160 57\" stroke=\"#195f99\" stroke-width=\"2\"/><path d=\"M100 77L160 157\" stroke-dasharray=\"4 3\"/></g><g stroke-width=\"2.5\" fill=\"none\"><path d=\"M100 77l80-60-10 2m10-2l-5 9\" stroke=\"#195f99\"/><path d=\"M100 77l42 56-2-10m2 10l-9-5\" stroke=\"#9b4d19\"/></g><circle cx=\"100\" cy=\"77\" r=\"4\" fill=\"#263746\"/><circle cx=\"160\" cy=\"157\" r=\"3\" fill=\"#263746\"/><g fill=\"#263746\" font-size=\"13\"><text x=\"87\" y=\"70\">P</text><text x=\"164\" y=\"171\">C</text><text x=\"183\" y=\"18\">速度</text><text x=\"145\" y=\"133\">磁気力</text><text x=\"26\" y=\"31\">⊗ B</text><text x=\"160\" y=\"70\">θ</text></g></svg><figcaption>入射点での速度と力。中心Cへの半径と速度は垂直です。重力は無視しています。</figcaption></figure><p>円の中心は入射点から右下にあり、座標は \\((L+r\\sin\\theta,aL-r\\cos\\theta)\\)。最高点の高さと入射点との差は \\(r-r\\cos\\theta=h\\) です。</p>\\[r=\\frac{h}{1-\\cos\\theta}.\\]<p>ローレンツ力が向心力になるので、</p>\\[\\frac{m_\\alpha v^2}{r}=|q_\\alpha|vB.\\]\\[q_\\alpha=-\\frac{m_\\alpha V(1-\\cos\\theta)}{Bh\\cos\\theta}.\\]<p>磁場の力は速度に垂直なので速さを変えません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>磁場を \\(kB\\) にすると速さは同じで半径は \\(r'=r/k\\) です。円の中心の \\(x\\) 座標は \\(L+r'\\sin\\theta\\)、右端は \\(L+r'(1+\\sin\\theta)\\) です。右端が \\(3L\\) 以下なら右境界を横切りません。</p>\\[k\\ge\\frac{r(1+\\sin\\theta)}{2L}.\\]<p>左境界との二つの交点は中心の高さを挟んで対称です。戻る交点は \\((L,aL-2r'\\cos\\theta)\\)。このとき速度成分は \\((-V,aV)\\) なので、左へ距離 \\(L\\) 進む間に高さが \\(aL\\) 増します。</p>\\[y_{\\rm L}=2aL-\\frac{2r\\cos\\theta}{k}.\\]<p>等号の場合は右端で接線が鉛直となるだけで、右境界を横切らずに戻ります。境界を接するだけの場合は問題の規定に従います。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>磁場を反転すると曲がる向きも反転します。中心は入射点の左上、半径は変わりません。</p>\\[C=(L-r\\sin\\theta,\\ aL+r\\cos\\theta).\\]\\[x_{\\max}=L+r(1-\\sin\\theta).\\]<p>これが \\(3L\\) 以下なら左へ戻ります。左境界での高さは \\(aL+2r\\cos\\theta\\)、速度は \\((-V,aV)\\) なので、</p>\\[y_{\\rm L}=2aL+2r\\cos\\theta.\\]<p>この場合も速さは分離直後のままです。β は中性なので磁場反転の影響を受けません。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(\\sin\\theta=3/5,\\ \\cos\\theta=4/5\\) です。(1)の結果から、</p>\\[m_\\beta=9.0\\times10^{-13}\\,\\mathrm{kg},\\qquad m_\\alpha=4.0\\times10^{-13}\\,\\mathrm{kg}.\\]<p>半径は \\(r=(L/2)/(1/5)=5L/2=0.50\\,\\mathrm m\\)、速さは \\(5.0\\,\\mathrm{m/s}\\) です。</p>\\[q_\\alpha=-8.0\\times10^{-12}\\,\\mathrm C,\\qquad U=2.6\\times10^{-12}\\,\\mathrm J.\\]<p>元の磁場では円の右端が \\(5L\\) になるので、実際には \\(3L\\) で右境界を通過します。左へ戻るための限界は \\(k=2\\)。\\(k=3\\) では半径が \\(5L/6\\)、円の右端は \\(7L/3\\) なので左へ戻ります。</p>\\[y_{\\rm L}=\\frac L6=0.033\\,\\mathrm m.\\]<p>逆向きでは円の右端が \\(2L\\) なのでこちらも左へ戻り、</p>\\[y_{\\rm L}=\\frac{11L}{2}=1.1\\,\\mathrm m.\\]<p>図2では無磁場区間は直線、磁場区間は円弧です。両方とも左壁に到達します。中性のβは常に右壁へ直進します。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 420\" role=\"img\" aria-label=\"3Bでは小さな時計回り円弧を描いて左壁のL/6、反転Bでは大きな反時計回り円弧を描いて左壁の11L/2に戻る。βは右壁へ直進。\"><rect x=\"103\" y=\"20\" width=\"104\" height=\"370\" fill=\"#e3edf5\"/><g stroke=\"#64748b\" fill=\"none\"><path d=\"M51 390V20M259 20V390\" stroke-width=\"3\"/><path d=\"M51 315H280M51 390V12\" stroke-width=\"1.4\"/><path d=\"M103 20V390M207 20V390\" stroke-dasharray=\"4 4\"/></g><g fill=\"none\" stroke-width=\"2.4\"><path d=\"M51 315L103 276A43.333 43.333 0 1 1 103 345.333L51 306.333\" stroke=\"#195f99\"/><path d=\"M51 315L103 276A130 130 0 0 0 103 68L51 29\" stroke=\"#9b4d19\"/><path d=\"M51 315L259 384.333\" stroke=\"#64748b\" stroke-dasharray=\"5 4\"/></g><g fill=\"#263746\" font-size=\"13\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"10\" y=\"32\">11L/2</text><text x=\"9\" y=\"303\">L/6</text><text x=\"33\" y=\"326\">O</text><text x=\"103\" y=\"407\" text-anchor=\"middle\">L</text><text x=\"207\" y=\"407\" text-anchor=\"middle\">3L</text><text x=\"259\" y=\"407\" text-anchor=\"middle\">4L</text><text x=\"168\" y=\"100\" fill=\"#9b4d19\">反転B</text><text x=\"184\" y=\"298\" fill=\"#195f99\">3B</text><text x=\"268\" y=\"381\">β</text></g></svg><figcaption>図2　磁場を変えたときの軌道（同一縮尺）。</figcaption></figure>"
+    }
+  ],
+  "numericalResult": "\\(m_\\alpha=4.0\\times10^{-13}\\,\\mathrm{kg}\\)、\\(m_\\beta=9.0\\times10^{-13}\\,\\mathrm{kg}\\)、\\(q_\\alpha=-8.0\\times10^{-12}\\,\\mathrm C\\)、\\(U=2.6\\times10^{-12}\\,\\mathrm J\\)。左壁での高さは \\(3B\\) で \\(0.033\\,\\mathrm m\\)、反転で \\(1.1\\,\\mathrm m\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      5
+    ],
+    "qualitative": [
+      1
+    ]
+  },
+  "animation": {
+    "kind": "spring-particle-analysis",
+    "afterQuestion": 5,
+    "params": {
+      "L": 0.2,
+      "V": 4,
+      "a": 0.75,
+      "b": 0.3333333333333333,
+      "r": 2.5
+    },
+    "caption": "図3　磁場を切り替え、二粒子がどの壁に到達するかを比較する。",
+    "learningGoal": "分離時の速度、円軌道の半径、磁場の向きと出口の関係を確かめる。"
+  },
+  "lecture": {
+    "title": "重心運動と相対運動から測定を理解する",
+    "html": "<p>分離瞬間の二体の質量和を \\(M=m_\\alpha+m_\\beta\\)、相対速度を \\(\\boldsymbol u=\\boldsymbol v_\\alpha-\\boldsymbol v_\\beta\\)、重心速度を \\(\\boldsymbol V_{\\rm G}=(m_\\alpha\\boldsymbol v_\\alpha+m_\\beta\\boldsymbol v_\\beta)/M\\) とする。二つの式を連立して各速度を表すと、</p>\\[\\boldsymbol v_\\alpha=\\boldsymbol V_{\\rm G}+\\frac{m_\\beta}{M}\\boldsymbol u,\\quad \\boldsymbol v_\\beta=\\boldsymbol V_{\\rm G}-\\frac{m_\\alpha}{M}\\boldsymbol u.\\]<p>運動エネルギーに代入すると交差項は打ち消される。</p>\\[K=\\frac12M|\\boldsymbol V_{\\rm G}|^2+\\frac12\\mu|\\boldsymbol u|^2,\\qquad \\mu=\\frac{m_\\alpha m_\\beta}{M}.\\]<p>\\(\\mu\\) は換算質量と呼ばれる。分離前後で重心速度は同じで、初めの相対速度はゼロだから、本問では \\(U=\\mu(a+b)^2V^2/2\\)。通常解答と一致する。一方、磁場に入ると α のみが磁気力を受けるため、二粒子系の重心速度は一定とは限らない。磁気力は仕事をしないので運動エネルギーの総和は変わらない。</p><p>実際の磁気分析では曲率と運動量から電荷を推定するが、未知の電荷と質量を一つの曲率測定だけで分離することはできない。本問は別途中性粒子のエネルギーと相対速度を測ることで絶対質量を同定する模型である。ばねで微粒子を結合する理想化や粒子間電気力の無視は実際の質量分析計の構造を表していない。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、ばねを取り付けた粒子を飛ばして両方の質量と電荷を測りたかったようです。磁場による粒子の曲率測定は、質量分析や粒子検出で運動量と電荷を調べる原理につながります。この装置では中性粒子の運動エネルギーと分離時の運動量保存を組み合わせることで、曲率だけでは区別できない質量と電荷を別々に求めています。さらに磁場を変更して軌道を照合しました。</p><p>虚無装置のような外見でしたが、全ての操作に意味がありました。おじさんは最初から何をしているのか分かっていました。</p>"
+  },
+  "sources": [
+    {
+      "title": "慶應義塾大学 2008年 物理 第1問（ユーザー提示画像1–2頁、学部は画像から未確定）",
+      "url": "https://www.keio.ac.jp/ja/admissions/faculty/examinations/general-admissions/",
+      "scope": "2027-01-01画像確認。URLは大学一般選抜案内で、2008年原本URLではない。圧縮ばねによる分離と有限幅磁場・吸収壁・エネルギー測定の機構を参考。原典の二次利用許諾は未確認。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 11.3 Motion of a Charged Particle in a Magnetic Field",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/11-3-motion-of-a-charged-particle-in-a-magnetic-field",
+      "scope": "2027-01-01確認。磁場による円運動と曲率半径の一般法則。"
+    }
+  ],
+  "rightsReview": "原典の文章、図版、数値、穴埋め配列を利用しない。圧縮ばねによる分離、有限幅磁場、吸収壁とエネルギー測定という物理機構を維持し、最高点による曲率同定、境界条件、磁場反転、数値を独立設計。原典の許諾は未取得であり原典の表現の転載・翻案はしない。",
+  "verification": "運動量保存、エネルギー差、円の中心・境界交点を高校標準の代数・三角比で試解。別途数値軌道モデルによる検査を追加。人間の独立試解・目視確認は未実施。"
+}
