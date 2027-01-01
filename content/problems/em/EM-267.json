@@ -1,0 +1,154 @@
+{
+  "id": "EM-267",
+  "title": "電磁ブランコで戯れるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "電磁誘導",
+    "磁場",
+    "直流回路",
+    "交流回路",
+    "単振動",
+    "減衰",
+    "共振",
+    "力のつり合い",
+    "近似"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-MAG-FORCE-01",
+    "EM-MOTIONAL-01",
+    "EM-OHM-01",
+    "EM-POWER-01",
+    "EM-AC-RMS-01",
+    "SHM-PENDULUM-01",
+    "SHM-RESTORING-01",
+    "SHM-DRIVEN-01"
+  ],
+  "prerequisites": [
+    "導体棒の誘導起電力と電流が磁場から受ける力",
+    "力のつり合い・単振り子",
+    "交流の実効値・三角関数の合成"
+  ],
+  "assumptions": [
+    "導線は質量・電気抵抗を無視でき、長さと形状を保つ。",
+    "支点の摩擦、空気抵抗、導体棒の抵抗、自己誘導、電源の内部抵抗は無視する。",
+    "磁場は導体棒の運動範囲で一様な鉛直上向きとし、それ以外の導線・回路に働く電磁力は無視する。"
+  ],
+  "problem": "<p>あるおじさんは、長さ \\(L\\)、質量 \\(M\\) の水平な導体棒を、回転軸の二点から長さ \\(l\\) の平行な導線2本で吊り下げた。回転軸は水平で導体棒と平行であり、導体棒は水平を保ったまま揺れる。導体棒の運動範囲には磁束密度 \\(B\\) の鉛直上向きの一様な磁場がある。</p><p>導線の支点側は図1の外部回路に接続されており、抵抗 \\(R\\) と直列に、導線だけの枝（電源なし）、直流電源、交流電源のいずれかを選べる。電源なしでも回路は閉じている。おじさんは切替器を操作して、棒の動きを記録することにした。</p><p>側面図の右向きを水平方向の正とし、鉛直下向きから右への振れ角を \\(\\theta\\) とする。導体棒が右向きの電磁力を受ける向きの電流 \\(I\\) を正とし、電源の電圧 \\(E\\) も静止中に正電流を流す向きを正とする。重力加速度を \\(g\\) とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 440 342\" role=\"img\" aria-label=\"正面では長さLの水平導体棒が二本の導線で支持される。側面では長さlの導線が鉛直となす角θ。外部回路は抵抗と電源切替器を含む閉回路。\">\n<g stroke=\"#34495e\" fill=\"none\" stroke-width=\"2\"><path d=\"M46 37H186M62 37V128M170 37V128\"/><path d=\"M62 128H170\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"62\" cy=\"37\" r=\"4\" fill=\"#fff\"/><circle cx=\"170\" cy=\"37\" r=\"4\" fill=\"#fff\"/><path d=\"M62 140V152M170 140V152M62 149H170\"/><path d=\"M267 37H305M286 37L338 127\"/><circle cx=\"286\" cy=\"37\" r=\"4\" fill=\"#fff\"/><circle cx=\"338\" cy=\"127\" r=\"6\" fill=\"#7d8e9b\"/><path d=\"M286 42V141\" stroke-dasharray=\"4 4\"/><path d=\"M286 69A32 32 0 0 0 302 65\"/><path d=\"M360 143H411L404 139M411 143L404 147\"/><path d=\"M32 130V84L28 91M32 84L36 91M204 130V84L200 91M204 84L208 91\" stroke=\"#226d9b\"/></g>\n<g font-size=\"13\" fill=\"#263746\"><text x=\"116\" y=\"22\" text-anchor=\"middle\">正面</text><text x=\"322\" y=\"22\" text-anchor=\"middle\">側面</text><text x=\"116\" y=\"166\" text-anchor=\"middle\" class=\"svg-math-label\">L</text><text x=\"349\" y=\"76\" class=\"svg-math-label\">l</text><text x=\"302\" y=\"82\" class=\"svg-math-label\">θ</text><text x=\"25\" y=\"74\" class=\"svg-math-label\">B</text><text x=\"207\" y=\"74\" class=\"svg-math-label\">B</text><text x=\"410\" y=\"161\" text-anchor=\"end\" class=\"svg-math-label\">x</text><text x=\"116\" y=\"117\" text-anchor=\"middle\" class=\"svg-math-label\">M</text></g>\n<g stroke=\"#34495e\" stroke-width=\"1.8\" fill=\"none\"><path d=\"M38 246H73M73 246L124 210M124 210H279V246H321M124 246H180M186 246H279M124 282H170M198 282H279V246M38 246V315H183M257 315H402V246H367\"/><path d=\"M180 235V257M186 240V252\"/><circle cx=\"184\" cy=\"282\" r=\"14\"/><path d=\"M174 282q5 -10 10 0t10 0\"/><rect x=\"321\" y=\"238\" width=\"46\" height=\"16\"/><path d=\"M183 315H257\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"73\" cy=\"246\" r=\"3\" fill=\"#34495e\"/><circle cx=\"124\" cy=\"210\" r=\"3\" fill=\"#fff\"/><circle cx=\"124\" cy=\"246\" r=\"3\" fill=\"#fff\"/><circle cx=\"124\" cy=\"282\" r=\"3\" fill=\"#fff\"/></g>\n<g font-size=\"13\" fill=\"#263746\"><text x=\"210\" y=\"198\" text-anchor=\"middle\">電源なし</text><text x=\"218\" y=\"233\">直流</text><text x=\"219\" y=\"273\">交流</text><text x=\"344\" y=\"230\" text-anchor=\"middle\" class=\"svg-math-label\">R</text><text x=\"220\" y=\"335\" text-anchor=\"middle\">導体棒</text><text x=\"38\" y=\"231\">切替器</text></g></svg>",
+    "caption": "図1　正面・側面の投影図と外部回路。導体棒の両端は回路に接続され、切替器で電源の種類を選ぶ。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>直流電源の起電力を \\(E_0\\) とすると、ブランコは鉛直から右へ角 \\(\\phi\\) 傾いて静止した。測定された \\(E_0,R,M,g,\\phi\\) から積 \\(K=BL\\) を表せ。また、同じ電源で抵抗だけを \\(2R\\) に交換した後の静止角を \\(\\phi_2\\) として、\\(\\tan\\phi_2/\\tan\\phi\\) および抵抗の消費電力の比を求めよ。</p><p>最初の抵抗に戻し、静止角の近くで小さく揺らす。電磁誘導による減衰の影響を周期については無視できるとして、その周期 \\(T_{\\mathrm d}\\) と、電源なしで最下点付近を揺らしたときの周期 \\(T_0\\) の比を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>電源なしの位置に切り替える。角 \\(\\theta\\) において、振れ角が増す向きの接線速度を符号付きで \\(v\\) とする。誘導電流 \\(I\\)、抵抗の瞬間の消費電力、導体棒に働く電磁力が単位時間にする仕事を、それぞれ \\(B,L,R,\\theta,v\\) のうち必要な量で表せ。</p><p>同じ角と速度で抵抗を \\(2R\\) に替えたとき、制動の強さはどう変わるか、理由を述べよ。また、角 \\(\\alpha\\) から静かに放して最下点で静止するまでに抵抗で生じる熱量を求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>次に交流電源に接続する。振れ角が十分小さい範囲で、導体棒の水平方向の変位を \\(x\\) とする。おじさんは角振動数 \\(\\Omega\\) の正弦波電源を調整し、定常状態で \\(x=a\\sin\\Omega t\\)（\\(a\\gt0,\\ a/l\\ll1\\)）という運動を得た。微小角近似では、接線方向の運動を水平方向の運動とみなしてよい。</p><p>この運動に必要な電流の時間変化 \\(I(t)\\) と電源電圧 \\(E(t)\\) を、\\(K,M,g,l,R,a,\\Omega,t\\) を用いて求めよ。電源電圧の振幅 \\(U\\) と、抵抗の1周期平均の消費電力 \\(\\overline P\\) を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>交流電源の角振動数を \\(\\omega_0=\\sqrt{g/l}\\) に設定し、その電圧振幅を \\(U\\) とする。問3の結果を使って、十分時間が経過した後の変位の振幅と電流を求めよ。</p><p>同じ電圧振幅と角振動数のままで抵抗を \\(2R\\) に替えた場合、定常振幅は変化するか。一方、最下点で静止している状態から、電圧が最大となる瞬間に交流電源を接続した直後の電流はどう変化するか。これらの結果が矛盾しない理由を説明せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(M=0.20\\,\\mathrm{kg}\\)、\\(l=0.40\\,\\mathrm m\\)、\\(R=2.0\\,\\Omega\\)、\\(g=10\\,\\mathrm{m/s^2}\\) とする。直流電圧 \\(E_0=3.0\\,\\mathrm V\\) のとき \\(\\tan\\phi=3/4\\) を得た。</p><p>積 \\(K\\) を求めよ。続いて \\(\\Omega=4.0\\,\\mathrm{rad/s}\\)、\\(a=4.0\\,\\mathrm{cm}\\) の定常運動に必要な電圧振幅と平均消費電力を求めよ。最後に角振動数を \\(\\omega_0\\) にして電圧振幅を \\(0.20\\,\\mathrm V\\) にした場合の変位の振幅を求めよ。有効数字2桁で答えよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>静止中は誘導起電力がないので電流は \\(I_0=E_0/R\\) です。導体棒には鉛直下向きの重力と水平方向の電磁力、および2本の導線の張力の合力が働きます。</p><figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 228\" role=\"img\" aria-label=\"右向きの電磁力、鉛直下向きの重力、支点向きの張力\"><g fill=\"none\" stroke=\"#667887\"><path d=\"M108 25H152M130 25V151\" stroke-dasharray=\"4 4\"/><path d=\"M130 25L180 112\" stroke-width=\"2\"/><path d=\"M130 57A32 32 0 0 0 146 53\"/></g><circle cx=\"130\" cy=\"25\" r=\"4\" fill=\"#34495e\"/><circle cx=\"180\" cy=\"112\" r=\"6\" fill=\"#8194a3\"/><g fill=\"none\" stroke-width=\"2.4\" stroke-linejoin=\"round\"><path d=\"M180 112V190L175 182M180 190L185 182\" stroke=\"#b24c3e\"/><path d=\"M180 112L147 55L147 65M147 55L156 60\" stroke=\"#227c60\"/><path d=\"M180 112H266L258 107M266 112L258 117\" stroke=\"#226d9b\"/></g><g font-size=\"14\" fill=\"#263746\"><text x=\"146\" y=\"72\" class=\"svg-math-label\">θ</text><text x=\"115\" y=\"45\">張力</text><text x=\"191\" y=\"194\" class=\"svg-math-label\">Mg</text><text x=\"230\" y=\"101\" class=\"svg-math-label\">BLI</text><text x=\"260\" y=\"216\">右を正</text></g></svg><figcaption>図2　直流による静止状態。重力と電磁力の合力は導線に沿って支点から遠ざかる向きです。</figcaption></figure><p>張力を消去するため重力と電磁力の比をとると、</p>\\[\\tan\\phi=\\frac{KI_0}{Mg}=\\frac{KE_0}{MgR},\\qquad \\boxed{K=\\frac{MgR\\tan\\phi}{E_0}}.\\]<p>抵抗を2倍にすれば電流は半分になり、電磁力も半分になります。静止中の発熱は \\(E_0^2/R\\) なので、</p>\\[\\boxed{\\frac{\\tan\\phi_2}{\\tan\\phi}=\\frac12,\\qquad \\frac{P_2}{P_0}=\\frac12}.\\]<p>小振動については重力と直流電流による一定の電磁力の合力を考えます。合力の大きさは \\(Mg/\\cos\\phi\\)。平衡角から微小角 \\(\\delta\\) だけずれたとき、接線方向の復元力は \\(-Mg\\sin\\delta/\\cos\\phi\\simeq-Mg\\delta/\\cos\\phi\\) です。接線変位は \\(l\\delta\\) なので単振動の角振動数は \\(\\sqrt{g/(l\\cos\\phi)}\\) です。電源なしでは通常の単振り子となり、</p>\\[T_{\\mathrm d}=2\\pi\\sqrt{\\frac{l\\cos\\phi}{g}},\\quad T_0=2\\pi\\sqrt{\\frac lg},\\qquad \\boxed{\\frac{T_{\\mathrm d}}{T_0}=\\sqrt{\\cos\\phi}}.\\]<p>一定の水平電磁力を加えると、有効な重力の大きさが増すので周期が短くなります。誘導電流による速度比例力の影響を周期に含める場合は、発展の式のようにわずかな補正が生じます。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>導体棒の水平方向の速度は \\(u=v\\cos\\theta\\) です。鉛直磁場と水平速度、導体棒は互いに垂直なので、運動による誘導起電力の大きさは \\(BL|u|\\)。レンツの法則より、その電流による力は水平速度を妨げます。正電流の力を右向きと定義したため、符号付きの式は</p>\\[\\boxed{I=-\\frac{BLv\\cos\\theta}{R}}.\\]<figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 228\" role=\"img\" aria-label=\"左向きの電磁力、鉛直下向きの重力、支点向きの張力\"><g fill=\"none\" stroke=\"#667887\"><path d=\"M108 25H152M130 25V151\" stroke-dasharray=\"4 4\"/><path d=\"M130 25L180 112\" stroke-width=\"2\"/><path d=\"M130 57A32 32 0 0 0 146 53\"/></g><circle cx=\"130\" cy=\"25\" r=\"4\" fill=\"#34495e\"/><circle cx=\"180\" cy=\"112\" r=\"6\" fill=\"#8194a3\"/><g fill=\"none\" stroke-width=\"2.4\" stroke-linejoin=\"round\"><path d=\"M180 112V190L175 182M180 190L185 182\" stroke=\"#b24c3e\"/><path d=\"M180 112L147 55L147 65M147 55L156 60\" stroke=\"#227c60\"/><path d=\"M180 112H92L100 107M92 112L100 117\" stroke=\"#226d9b\"/></g><g font-size=\"14\" fill=\"#263746\"><text x=\"146\" y=\"72\" class=\"svg-math-label\">θ</text><text x=\"115\" y=\"45\">張力</text><text x=\"191\" y=\"194\" class=\"svg-math-label\">Mg</text><text x=\"72\" y=\"101\" class=\"svg-math-label\">BL|I|</text><text x=\"260\" y=\"216\">右を正</text></g></svg><figcaption>図3　\\(v\\gt0,\\ 0\\lt\\theta\\lt\\pi/2\\) の例。電磁力は左向きです。速度が逆なら電磁力も逆転します。</figcaption></figure><p>抵抗の電力は \\(RI^2\\)、力が単位時間にする仕事は力と速度の同方向成分の積です。</p>\\[\\begin{aligned}P_R&=RI^2=\\boxed{\\frac{B^2L^2v^2\\cos^2\\theta}{R}},\\\\ W'&=(BLI)v\\cos\\theta\\\\&=\\boxed{-\\frac{B^2L^2v^2\\cos^2\\theta}{R}}.\\end{aligned}\\]<p>力の水平成分の大きさは \\(B^2L^2|u|/R\\) なので、同じ状態で抵抗を2倍にすると制動力も発熱率も半分になります。振動が続く時間は長くなる一方、最終的に同じ最下点に静止すれば、初めの重力位置エネルギーがすべて抵抗の熱となります。初期の高さは \\(l(1-\\cos\\alpha)\\) ですから、</p>\\[\\boxed{Q=Mgl(1-\\cos\\alpha)}.\\]<p>発熱の速さと、最後までに発生する熱の総量は別の量です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>微小角では \\(x=l\\sin\\theta\\simeq l\\theta\\)。重力の接線成分 \\(-Mg\\sin\\theta\\) は \\(-Mgx/l\\) となり、電磁力の接線成分は \\(KI\\cos\\theta\\simeq KI\\) です。図2の重力・張力・電磁力を使いますが、ここでは \\(KI\\) は時間によって符号が変わります。</p><p>指定された単振動の速度と加速度は、標準公式から \\(u=a\\Omega\\cos\\Omega t\\)、\\(a_x=-\\Omega^2x\\) です。接線方向の運動方程式に代入して、電流を逆算します。</p>\\[\\begin{aligned}-M\\Omega^2x&=-\\frac{Mg}{l}x+KI,\\\\ I&=\\frac{M(g/l-\\Omega^2)}{K}x.\\end{aligned}\\]\\[C=\\frac{Ma(g/l-\\Omega^2)}{K},\\qquad \\boxed{I(t)=C\\sin\\Omega t}.\\]<p>電源電圧の向きも電磁力が右向きになる電流を正とする向きに定義しています。運動による起電力は \\(-Ku\\) なので、回路の電圧関係は \\(RI=E-Ku\\) です。したがって、</p>\\[\\boxed{E(t)=RC\\sin\\Omega t+Ka\\Omega\\cos\\Omega t}.\\]<p>正弦と余弦の係数の二乗和から電圧振幅が求まります。電流の実効値は \\(|C|/\\sqrt2\\) です。</p>\\[\\boxed{U=\\sqrt{R^2C^2+K^2a^2\\Omega^2}},\\qquad \\boxed{\\overline P=\\frac{RC^2}{2}}.\\]<p>\\(\\Omega\\lt\\sqrt{g/l}\\) なら \\(C\\gt0\\) で、電磁力は変位と同じ向きに働き重力の復元力を弱めます。逆なら電磁力が復元力を強めます。いずれも定常振動の1周期では力学的エネルギーが元に戻るため、電源の平均供給電力は抵抗の平均発熱と一致します。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>\\(\\Omega=\\omega_0\\) では問3の \\(C\\) が0になります。電源の電圧が速度に比例する逆起電力とちょうど相殺され、抵抗の両端電圧も0です。</p>\\[I(t)=0,\\qquad U=Ka\\omega_0.\\]\\[\\boxed{a=\\frac{U}{K\\omega_0}}.\\]<p>定常振幅は \\(R\\) を含まないため、抵抗を2倍にしても変わりません。一方、接続直後には導体棒が静止しているので誘導起電力は0です。その時点では \\(I(0)=U/R\\) となり、抵抗を2倍にすると \\(U/(2R)\\) に半減します。</p><p>接続直後は電源が電流を流し、導体棒を加速して力学的エネルギーを与えます。振動が成長すると逆起電力も増え、定常状態で電源電圧を打ち消すようになります。抵抗の変更は過渡的な電流や成長の速さに影響しますが、理想的な共振時の到達振幅を変えません。これは空気抵抗や自己誘導を無視した結果であり、現実の共振器が一般に無損失という意味ではありません。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問1の校正式に測定値を代入します。</p>\\[K=\\frac{0.20\\times10\\times2.0\\times(3/4)}{3.0}=\\boxed{1.0\\,\\mathrm{N/A}}.\\]<p>まず \\(\\omega_0=\\sqrt{10/0.40}=5.0\\,\\mathrm{rad/s}\\) です。問3の係数に振幅 \\(0.040\\,\\mathrm m\\) を代入すると、</p>\\[C=\\frac{0.20\\times0.040\\times(25-16)}{1.0}=0.072\\,\\mathrm A.\\]<p>電圧の正弦成分の係数は \\(RC=0.144\\,\\mathrm V\\)、余弦成分の係数は \\(Ka\\Omega=0.160\\,\\mathrm V\\) です。</p>\\[\\begin{aligned}U&=\\sqrt{0.144^2+0.160^2}\\\\&=0.21526\\ldots\\,\\mathrm V\\\\&\\simeq\\boxed{0.22\\,\\mathrm V},\\\\\\overline P&=\\frac{2.0\\times0.072^2}{2}\\\\&=0.005184\\,\\mathrm W\\\\&\\simeq\\boxed{5.2\\times10^{-3}\\,\\mathrm W}.\\end{aligned}\\]<p>共振時には問4の結果を使います。</p>\\[a=\\frac{0.20}{1.0\\times5.0}=0.040\\,\\mathrm m=\\boxed{4.0\\,\\mathrm{cm}}.\\]<p>\\(a/l=0.10\\) であり、微小角近似の範囲内の振幅です。\\(K\\) の単位は \\(\\mathrm{N/A}=\\mathrm{V\\,s/m}=\\mathrm{T\\,m}\\) となり、力と誘導起電力の両式に使えることも確認できます。</p>"
+    }
+  ],
+  "numericalResult": "\\(K=1.0\\,\\mathrm{N/A}\\)、\\(U=0.22\\,\\mathrm V\\)、\\(\\overline P=5.2\\times10^{-3}\\,\\mathrm W\\)、共振振幅 \\(4.0\\,\\mathrm{cm}\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      2,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "em-267-swing",
+    "afterQuestion": 5,
+    "params": {
+      "M": 0.2,
+      "l": 0.4,
+      "g": 10,
+      "K": 1,
+      "R": 2,
+      "E0": 3,
+      "U": 0.2,
+      "duration": 8
+    },
+    "caption": "図4　各電源における平衡点付近の一次近似の解析解。電源なし・直流では平衡点から0.10 radずらして放し、交流では最下点で静止して接続。時間は物理時間、角度と電流の波形は同じ時刻に対応する。",
+    "learningGoal": "電源と抵抗を切り替え、振れ角、電流、平衡点と定常振幅の違いを比較する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、手を使わずにブランコを揺らし続けたかった。直流電源では斜めの位置に止め、電源なしでは振動を熱に変え、最後に交流電源の周波数を合わせた。すると揺れ続けているのに電流計の針がゼロに戻った。満足したおじさんは、誰も乗せることなくブランコを眺め続けた。</p><p>電流を磁場中の力に変える電磁アクチュエータ、運動を起電力に変える発電機、電磁誘導による非接触制動は、いずれもここで使った法則に基づく。南カリフォルニア大学の講義実演にも電磁ブランコがあり、電流と力の関係を調べられる。実際の装置では機械摩擦、磁場の不均一性、回路の自己誘導などがあるので、交流電源で揺れを保つにも平均電力が必要になる。</p>"
+  },
+  "lecture": {
+    "title": "電気と力学を結ぶ相反結合と強制振動",
+    "html": "<p>高校段階では所定の正弦振動を仮定して必要電圧を逆算しました。ここでは電源を与えたときの運動の方程式を導きます。\\(K=BL\\) は電流を力へ変換する係数であると同時に、速度を逆起電力へ変換する係数です。</p><p>厳密な幾何を用いると水平速度は \\(l\\cos\\theta\\,\\dot\\theta\\) です。点は時間微分を表します。電圧関係と接線方向の運動方程式は</p>\\[RI=E-Kl\\cos\\theta\\,\\dot\\theta,\\]\\[Ml\\ddot\\theta=-Mg\\sin\\theta+KI\\cos\\theta.\\]<p>前者を後者へ代入して電流を消去します。</p>\\[\\ddot\\theta+\\frac{K^2}{MR}\\cos^2\\theta\\,\\dot\\theta+\\frac gl\\sin\\theta=\\frac{KE}{MlR}\\cos\\theta.\\]<p>直流 \\(E=E_0\\) のとき平衡角 \\(\\phi\\) を中心に \\(\\theta=\\phi+\\delta\\) とおき、\\(\\delta,\\dot\\delta\\) の一次の項だけ残すと</p>\\[\\ddot\\delta+\\frac{K^2\\cos^2\\phi}{MR}\\dot\\delta+\\frac{g}{l\\cos\\phi}\\delta=0.\\]<p>減衰率を \\(\\gamma=K^2\\cos^2\\phi/(2MR)\\)、無減衰の角振動数を \\(\\omega_{\\mathrm d0}=\\sqrt{g/(l\\cos\\phi)}\\) とおくと、弱い減衰 \\(\\gamma\\lt\\omega_{\\mathrm d0}\\) の場合、振幅の包絡線は \\(e^{-\\gamma t}\\)、実際の角振動数は \\(\\sqrt{\\omega_{\\mathrm d0}^2-\\gamma^2}\\) となります。電源なしなら \\(\\phi=0\\) であり、抵抗2倍で包絡線が半分になる時間は2倍になります。通常解答では周期についてこの二次の補正を省略しました。</p><p>最下点付近で \\(x\\simeq l\\theta\\) とすれば、交流の場合は</p>\\[M\\ddot x+\\frac{K^2}{R}\\dot x+\\frac{Mg}{l}x=\\frac KR E(t).\\]<p>正弦波を複素数の実部で表し、\\(E(t)=\\operatorname{Re}(\\widetilde E e^{j\\Omega t})\\)、\\(x(t)=\\operatorname{Re}(\\widetilde X e^{j\\Omega t})\\) とします。\\(j^2=-1\\) で、時間微分は \\(j\\Omega\\) を掛けることに対応します。</p>\\[\\left[M(\\omega_0^2-\\Omega^2)+j\\frac{K^2\\Omega}{R}\\right]\\widetilde X=\\frac KR\\widetilde E.\\]<p>両辺の絶対値を取り、\\(|\\widetilde E|=U\\) とすれば</p>\\[|\\widetilde X|=\\frac{KU}{\\sqrt{R^2M^2(\\omega_0^2-\\Omega^2)^2+K^4\\Omega^2}}.\\]<p>これは問3の振幅関係と一致します。自然角振動数に一致させると \\(U/(K\\omega_0)\\) になり、抵抗が消えます。これは自然角振動数での値であり、減衰が有限なら変位振幅の最大となる周波数と厳密に一致するとは限りません。</p><p>さらに回路式を \\(I\\) 倍すると \\(EI=RI^2+KI\\dot x\\)。運動方程式を \\(\\dot x\\) 倍すると \\(KI\\dot x\\) は力学的エネルギーの増加率です。</p>\\[\\frac{d}{dt}\\left(\\frac12 M\\dot x^2+\\frac{Mg}{2l}x^2\\right)=EI-RI^2.\\]<p>電源の仕事が運動と発熱に分かれることが、式の上でも確認できます。機械的な粘性抵抗や自己誘導を加えると、電流や位相・定常振幅の関係は変わります。アニメーションは上記の一次近似を使用しています。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京大学2017年度 第2次学力試験 物理第2問（着想元・提示画像）",
+      "url": "https://www.u-tokyo.ac.jp/ja/admissions/undergraduate/e01_04.html",
+      "scope": "提示画像の5–8頁を確認。公式ページは直近3年の案内で当年度の公式本文は未確認。一般的な機構を維持し、静止角による逆推定・任意周波数の正弦振動・電力・数値例を独立設計。解答は本サイト独自で大学公表のものではない。"
+    },
+    {
+      "title": "東京大学 第2次学力試験入学試験問題等の2次利用について",
+      "url": "https://www.u-tokyo.ac.jp/content/400243232.pdf",
+      "scope": "2027-01-01確認。令和6年7月1日改定、条件付き事前承認不要、二次利用の場合は公表後1か月以内の報告・出典・改変・非公式解答の明示・第三者権利処理。本問は一般機構と法則を用い、原文・原図・固有の誘導を掲載しない。"
+    },
+    {
+      "title": "University of Southern California, Current in a Magnetic Field (Electromagnetic Swing)",
+      "url": "https://dornsife.usc.edu/lecture-support-lab/current-in-a-magnetic-field/",
+      "scope": "2027-01-01確認。導線と磁場による電磁力、電磁ブランコの実演という独立資料。本文・図の転載なし。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 13.5 Eddy Currents",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-5-eddy-currents",
+      "scope": "2027-01-01確認。磁気制動・電磁誘導による運動エネルギーの散逸の独立資料。渦電流と本問の外部抵抗回路は区別する。"
+    }
+  ],
+  "rightsReview": "東大2017年度物理第2問に接触済み。水平導体棒・二本の回転支持導線・鉛直磁場・抵抗・3種の電源切替という機能構造を維持。USCの電磁ブランコ、OpenStaxの磁気制動に独立した機構・一般法則を確認。原典の本文・図・選択肢・数値・誘導配列は不使用。直流校正、任意周波数の逆問題、平均電力、独自数値を設計。公式2017原本・第三者掲載版の権利は未確認。二次利用規定の報告条件確認済み、報告未送信。独立作問とし、複製・翻案の許諾取得済みとは主張しない。",
+  "verification": "全5問を高校物理の標準法則で自己試解し、符号、力と起電力の相反係数、電源なしのエネルギー収支、周期比、任意周波数と共振極限、数値代入を照合。固有の物理モデル・単体・ブラウザ検査を追加。独立担当・人間試解、手元ブラウザおよび印刷目視は未実施。CI結果はPR参照。"
+}
