@@ -1,0 +1,146 @@
+{
+  "id": "EM-262",
+  "title": "太陽電池を買ってきて光を当てるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "コンデンサー",
+    "直流回路",
+    "場合分け",
+    "グラフ",
+    "近似"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-CAPACITANCE-01",
+    "EM-CAP-ENERGY-01",
+    "EM-CURRENT-01",
+    "EM-OHM-01",
+    "EM-KIRCHHOFF-01",
+    "EM-POWER-01"
+  ],
+  "prerequisites": [
+    "電荷と電流",
+    "コンデンサーの静電エネルギー",
+    "オームの法則",
+    "電力",
+    "二次関数"
+  ],
+  "assumptions": [
+    "配線の抵抗は無視し、照射条件と温度は各試行中一定。",
+    "電池の端子電圧は上端の電位から下端の電位を引いた値、出力電流は上端から外部へ流れ出す向きを正とする。逆電圧も含め、以下の理想化した特性を用いる。"
+  ],
+  "problem": "<p>おじさんは同じ種類の太陽電池を2個（A、B）買ってきた。それぞれに強さの異なる光を当て、コンデンサーまたは可変抵抗をつないで調べることにした（図1）。照射した状態での短絡電流をそれぞれ \\(J_A,J_B\\) とし、\\(0<J_A<J_B\\) とする。</p><p>電池の端子電圧 \\(V\\) と出力電流 \\(I\\) の関係を、短絡電流 \\(J\\) を用いて次のように近似する。</p>\\[I=\\begin{cases}J-V/\\rho &(V<0)\\\\J &(0\\le V\\le B_0)\\\\J-(V-B_0)/r &(V>B_0)\\end{cases}\\]<p>ここで \\(B_0,r,\\rho\\) は2個に共通の正の定数とする。負電圧側の傾きと正電圧側の傾きは一般に異なる。以下では \\(B_0<\\rho(J_B-J_A)\\) とする。電気容量 \\(C\\) のコンデンサーは試行ごとに放電しておく。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 348\" role=\"img\" aria-label=\"単体の太陽電池にコンデンサーまたは抵抗をつなぐ回路と、二つの太陽電池と抵抗の直列回路。電流は時計回り。\"><g stroke=\"#334155\" stroke-width=\"1.7\" fill=\"none\"><path d=\"M63 62V39H164V79M164 87V132H63V100M150 79H178M150 87H178\"/><path d=\"M251 62V39H352V69M352 103V132H251V100\"/><rect x=\"343\" y=\"69\" width=\"18\" height=\"34\" fill=\"#fff\"/><path d=\"M120 39h16m-5-4 5 4-5 4M308 39h16m-5-4 5 4-5 4\"/><path d=\"M120 221V193H315V239M315 275V318H120V303M120 259V265\"/><rect x=\"306\" y=\"239\" width=\"18\" height=\"36\" fill=\"#fff\"/><path d=\"M244 193h22m-5-4 5 4-5 4\"/></g><g stroke=\"#334155\" stroke-width=\"1.5\" fill=\"#e4f1fa\"><rect x=\"53\" y=\"62\" width=\"20\" height=\"38\" rx=\"2\" fill=\"#e4f1fa\"/><path d=\"M63 92v-22m-4 5 4-5 4 5\" fill=\"none\"/><path d=\"M26 61l20 12m-6-9 6 9-10-1\" stroke=\"#ad7114\" fill=\"none\"/><rect x=\"241\" y=\"62\" width=\"20\" height=\"38\" rx=\"2\" fill=\"#e4f1fa\"/><path d=\"M251 92v-22m-4 5 4-5 4 5\" fill=\"none\"/><path d=\"M214 61l20 12m-6-9 6 9-10-1\" stroke=\"#ad7114\" fill=\"none\"/><rect x=\"110\" y=\"221\" width=\"20\" height=\"38\" rx=\"2\" fill=\"#e4f1fa\"/><path d=\"M120 251v-22m-4 5 4-5 4 5\" fill=\"none\"/><path d=\"M83 220l20 12m-6-9 6 9-10-1\" stroke=\"#ad7114\" fill=\"none\"/><rect x=\"110\" y=\"265\" width=\"20\" height=\"38\" rx=\"2\" fill=\"#e4f1fa\"/><path d=\"M120 295v-22m-4 5 4-5 4 5\" fill=\"none\"/><path d=\"M83 264l20 12m-6-9 6 9-10-1\" stroke=\"#ad7114\" fill=\"none\"/></g><g fill=\"#263746\" font-size=\"15\"><text x=\"114\" y=\"22\" text-anchor=\"middle\">単体・充電</text><text x=\"302\" y=\"22\" text-anchor=\"middle\">単体・負荷</text><text x=\"212\" y=\"174\" text-anchor=\"middle\">直列・不均一照射</text><text x=\"35\" y=\"120\" text-anchor=\"middle\">A/B</text><text x=\"223\" y=\"120\" text-anchor=\"middle\">A/B</text><text x=\"87\" y=\"240\" text-anchor=\"middle\">B</text><text x=\"87\" y=\"284\" text-anchor=\"middle\">A</text><text x=\"191\" y=\"88\" text-anchor=\"middle\" class=\"svg-math-label\" font-family=\"Times New Roman, serif\" font-style=\"italic\">C</text><text x=\"375\" y=\"91\" text-anchor=\"middle\" class=\"svg-math-label\" font-family=\"Times New Roman, serif\" font-style=\"italic\">R</text><text x=\"339\" y=\"260\" text-anchor=\"middle\" class=\"svg-math-label\" font-family=\"Times New Roman, serif\" font-style=\"italic\">R</text><text x=\"252\" y=\"184\" text-anchor=\"middle\" class=\"svg-math-label\" font-family=\"Times New Roman, serif\" font-style=\"italic\">I</text><text x=\"127\" y=\"32\" text-anchor=\"middle\" class=\"svg-math-label\" font-family=\"Times New Roman, serif\" font-style=\"italic\">I</text><text x=\"315\" y=\"32\" text-anchor=\"middle\" class=\"svg-math-label\" font-family=\"Times New Roman, serif\" font-style=\"italic\">I</text><text x=\"154\" y=\"240\" text-anchor=\"middle\" class=\"svg-math-label\" font-family=\"Times New Roman, serif\" font-style=\"italic\">V<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">B</tspan></text><text x=\"154\" y=\"283\" text-anchor=\"middle\" class=\"svg-math-label\" font-family=\"Times New Roman, serif\" font-style=\"italic\">V<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">A</tspan></text><text x=\"137\" y=\"213\" text-anchor=\"middle\">+</text><text x=\"137\" y=\"264\" text-anchor=\"middle\">−/+</text><text x=\"137\" y=\"309\" text-anchor=\"middle\">−</text></g></svg>",
+    "caption": "図1　単体の充電・負荷測定と直列負荷の3回路。A、Bはそれぞれ照射条件を固定した太陽電池。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>各電池を単独でコンデンサーに接続すると、充電開始直後の電流はそれぞれ \\(J_A,J_B\\)、十分に時間が経過した後の電荷は \\(Q_A,Q_B\\) になった。電荷の初期増加率と最終電荷から \\(r,B_0\\) を表す式を導け。また、最終的な静電エネルギーの比（B対A）を求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>短絡電流 \\(J\\) の電池を単独で抵抗につなぐ。負荷電力が最大となる端子電圧 \\(V_m\\) と電力 \\(W_m\\) を、\\(rJ\\le B_0\\) と \\(rJ>B_0\\) の場合に分けて求めよ。さらに \\(rJ/B_0\\) が十分小さい場合、開放電圧 \\(U\\) に対する \\(V_m/U\\) を一次の近似で表せ。ただし \\(|x|\\) が十分小さいとき \\(1/(1+x)\\simeq1-x\\) としてよい。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>次にAとBを同じ向きに直列接続し、抵抗 \\(R\\ge0\\) につなぐ。抵抗の値を0から増やしていく。Aの電圧が0となる抵抗 \\(R_c\\) と \\(B_0\\) となる抵抗 \\(R_d\\) を求め、3つの抵抗範囲における \\(I,V_A,V_B\\) を求めよ。各範囲で特性式の適用条件を確認せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>Aの出力電圧が負の範囲で、Aが外部から吸収する電力と負荷抵抗の消費電力が等しくなるように \\(R\\) を調整した。そのときの電流、抵抗値、Bの出力電力のうち負荷へ渡る割合を求めよ。なぜAは発電していないと判断できるのか、電流と電圧の符号から説明せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(C=0.10\\,\\mathrm F\\)、\\(J_A=1.0\\,\\mathrm A\\)、\\(J_B=3.0\\,\\mathrm A\\)、\\(Q_A=0.40\\,\\mathrm C\\)、\\(Q_B=0.80\\,\\mathrm C\\)、\\(\\rho=4.0\\,\\Omega\\) とする。\\(r,B_0,R_c,R_d\\) を求め、横軸 \\(R\\)、縦軸 \\(V_A\\) のグラフを描け（零点、折れ曲がる点、両端の値を示す）。問4の抵抗値とAの吸収電力、Bの出力電力を有効数字2桁で求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>電荷の増加率は流入電流に等しい。開始時はコンデンサーの電圧が0なので増加率は短絡電流である。最終状態では電流が0になり、\\(V>B_0\\) の枝から開放電圧 \\(U=B_0+rJ\\) が得られる。コンデンサーの電圧は \\(Q/C\\) だから、</p>\\[\\frac{Q_A}{C}=B_0+rJ_A,\\qquad\\frac{Q_B}{C}=B_0+rJ_B.\\]<p>差を取ってから代入すると、</p>\\[\\boxed{r=\\frac{Q_B-Q_A}{C(J_B-J_A)},\\quad B_0=\\frac{J_BQ_A-J_AQ_B}{C(J_B-J_A)}}.\\]<p>静電エネルギーは \\(Q^2/(2C)\\) なので、比は \\(\\boxed{Q_B^2/Q_A^2}\\)。これは変換効率の比ではなく、蓄積エネルギーの比である。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>負荷に渡る電力は \\(W=VI\\)。抵抗が正なら \\(V,I\\ge0\\) なので、\\(0\\le V\\le U\\) を調べればよい。この範囲の各内部点は \\(R=V/I\\) によって実現できる。\\(0\\le V\\le B_0\\) では \\(W=JV\\) で単調増加する。一方 \\(B_0\\le V\\le U\\) では</p>\\[W=\\frac{V(U-V)}r=\\frac{U^2}{4r}-\\frac{(V-U/2)^2}r.\\]<p>放物線の頂点 \\(U/2\\) が後半の区間にある条件は \\(rJ\\ge B_0\\)。頂点が区間の左にある場合には区間の左端で最大となる。したがって</p>\\[\\boxed{\\begin{array}{ll}V_m=B_0,\\ W_m=B_0J &(rJ\\le B_0)\\\\ V_m=U/2,\\ W_m=U^2/(4r)&(rJ>B_0).\\end{array}}\\]<p>境界では両式が一致する。小さい \\(x=rJ/B_0\\) に対しては前者であり、</p>\\[\\boxed{\\frac{V_m}{U}=\\frac1{1+x}\\simeq1-\\frac{rJ}{B_0}}.\\]<p>開放電圧は最大電力点の電圧より大きい。開放したままでは電流が0なので電力も0になる。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>直列では電流が共通で、回路の電位差は \\(V_A+V_B=RI\\)。\\(I\\) が \\(J_A\\) と \\(J_B\\) の間ならAは負電圧側、Bは高電圧側になる。\\(I=J_A\\) のとき、Bの電圧を \\(K=B_0+r(J_B-J_A)\\) と書く。この電流でAの電圧を0または \\(B_0\\) にすると</p>\\[\\boxed{R_c=K/J_A,\\quad R_d=(K+B_0)/J_A}.\\]<p><strong>範囲1：\\(0\\le R<R_c\\)。</strong> Aは負電圧、Bは高電圧の枝を仮定して、</p>\\[V_A=\\rho(J_A-I),\\quad V_B=B_0+r(J_B-I).\\]\\[RI=\\rho J_A+B_0+rJ_B-(\\rho+r)I.\\]\\[\\boxed{I=\\frac{\\rho J_A+B_0+rJ_B}{R+\\rho+r}}.\\]<p>\\(R=R_c\\) で \\(I=J_A\\)。\\(R=0\\) の電流は \\(B_0<\\rho(J_B-J_A)\\) より \\(J_B\\) 未満。したがって全範囲で \\(J_A<I<J_B\\) となり、仮定に適合する。電圧は上の2式で与えられる。</p><p><strong>範囲2：\\(R_c\\le R\\le R_d\\)。</strong> Aの定電流枝を使えば</p>\\[\\boxed{I=J_A,\\quad V_B=K,\\quad V_A=RJ_A-K}.\\]<p>Aの電圧は0から \\(B_0\\) まで増え、Bは \\(K>B_0\\) なので条件を満たす。</p><p><strong>範囲3：\\(R>R_d\\)。</strong> 両電池の高電圧枝を仮定して</p>\\[V_A=B_0+r(J_A-I),\\quad V_B=B_0+r(J_B-I),\\]\\[\\boxed{I=\\frac{2B_0+r(J_A+J_B)}{R+2r}}.\\]<p>\\(R_d\\) で \\(I=J_A\\) となり、それ以上で電流は減少する。よって \\(I<J_A<J_B\\)、両電圧は \\(B_0\\) より大きい。電圧は直前の2式で決まる。二つの境界で電流・各電圧が連続し、\\(R\\to\\infty\\) では各開放電圧に近づく。各枝の電圧和は電流増加に対して減少し、負荷電圧は増加するため、これらは唯一の動作状態である（定電流枝では電流が固定され、回路式が電圧を決める）。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>Aは負電圧側にあるので、その吸収電力は \\(-IV_A=\\rho I(I-J_A)\\)。抵抗の消費電力は \\(RI^2\\)。両者が等しい条件を、正の電流で割ると \\(RI=\\rho(I-J_A)\\)。また \\(V_B=RI-V_A=2\\rho(I-J_A)\\) だから、Bの特性式から</p>\\[B_0+r(J_B-I)=2\\rho(I-J_A).\\]\\[\\boxed{I_*=\\frac{B_0+rJ_B+2\\rho J_A}{r+2\\rho},\\quad R_*=\\rho\\frac{I_*-J_A}{I_*}}.\\]<p>分子を比較すると \\(I_*>J_A\\)。また \\(B_0<\\rho(J_B-J_A)<2\\rho(J_B-J_A)\\) より \\(I_*<J_B\\)。\\(R_*>0\\) かつ \\(V_A<0\\) なので範囲1の解である。電池の出力電力は符号込みで \\(IV\\)。Aは \\(I>0,V_A<0\\) で負となり、回路からエネルギーを受け取る。Bの供給電力は \\(IV_B=RI^2+(-IV_A)=2RI^2\\)。負荷へ渡る割合は \\(\\boxed{1/2}\\) である。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問1より</p>\\[r=\\frac{0.80-0.40}{0.10(3.0-1.0)}=2.0\\,\\Omega,\\quad B_0=\\frac{0.40}{0.10}-2.0\\times1.0=2.0\\,\\mathrm V.\\]<p>\\(K=2+2(3-1)=6\\,\\mathrm V\\) なので、\\(\\boxed{R_c=6.0\\,\\Omega,\\ R_d=8.0\\,\\Omega}\\)。問3の式に代入すると（\\(R\\) はΩ単位の数値）、</p>\\[\\frac{V_A}{\\mathrm V}=\\begin{cases}4-48/(R+6)&0\\le R<6\\\\R-6&6\\le R\\le8\\\\4-24/(R+4)&R>8.\\end{cases}\\]<p>最初と最後の枝は増加する曲線で、中央は直線。\\(R=0\\) で \\(-4\\,\\mathrm V\\)、\\(R=6\\,\\Omega\\) で0、\\(R=8\\,\\Omega\\) で \\(2\\,\\mathrm V\\)、開放極限で \\(4\\,\\mathrm V\\) になる。</p><figure><svg viewBox=\"0 0 400 250\" role=\"img\" aria-label=\"弱い電池の端子電圧。抵抗0でマイナス4 V、6オームでゼロ、8オームで2 V、以降は4 Vに漸近。\"><g fill=\"none\" stroke=\"#475569\" stroke-width=\"1.4\"><path d=\"M50 12V227M50 115H385\"/><path d=\"M50 15H375M212 115V227M266 65V115\" stroke-dasharray=\"4 4\" stroke=\"#94a3b8\"/><polyline points=\"50.00,215.00 56.75,207.00 63.50,199.62 70.25,192.78 77.00,186.43 83.75,180.52 90.50,175.00 97.25,169.84 104.00,165.00 110.75,160.45 117.50,156.18 124.25,152.14 131.00,148.33 137.75,144.73 144.50,141.32 151.25,138.08 158.00,135.00 164.75,132.07 171.50,129.29 178.25,126.63 185.00,124.09 191.75,121.67 198.50,119.35 205.25,117.13 212.00,115.00 218.75,108.75 225.50,102.50 232.25,96.25 239.00,90.00 245.75,83.75 252.50,77.50 259.25,71.25 266.00,65.00 272.75,63.98 279.50,63.00 286.25,62.06 293.00,61.15 299.75,60.28 306.50,59.44 313.25,58.64 320.00,57.86 326.75,57.11 333.50,56.38 340.25,55.68 347.00,55.00 353.75,54.34 360.50,53.71 367.25,53.10 374.00,52.50\" stroke=\"#17659c\" stroke-width=\"2.5\"/></g><g fill=\"#263746\" font-size=\"14\"><text x=\"26\" y=\"16\" text-anchor=\"middle\" class=\"svg-math-label\" font-family=\"Times New Roman, serif\" font-style=\"italic\">V<tspan baseline-shift=\"sub\" font-size=\"75%\" font-style=\"normal\">A</tspan></text><text x=\"26\" y=\"34\" text-anchor=\"middle\">(V)</text><text x=\"380\" y=\"139\" text-anchor=\"middle\" class=\"svg-math-label\" font-family=\"Times New Roman, serif\" font-style=\"italic\">R</text><text x=\"380\" y=\"155\" text-anchor=\"middle\">(Ω)</text><text x=\"35\" y=\"120\" text-anchor=\"middle\">0</text><text x=\"34\" y=\"69\" text-anchor=\"middle\">2</text><text x=\"34\" y=\"19\" text-anchor=\"middle\">4</text><text x=\"29\" y=\"219\" text-anchor=\"middle\">−4</text><text x=\"212\" y=\"139\" text-anchor=\"middle\">6</text><text x=\"266\" y=\"139\" text-anchor=\"middle\">8</text></g></svg><figcaption>図2　弱い側の端子電圧と負荷抵抗（問5の条件）。縦軸の負側では太陽電池Aが電力を受け取る。</figcaption></figure><p>問4の式から電流を求める。</p>\\[I_*=\\frac{2+2\\times3+2\\times4\\times1}{2+8}=1.6\\,\\mathrm A.\\]<p>従って抵抗値は次のようになる。</p>\\[R_*=4(1.6-1)/1.6=1.5\\,\\Omega.\\]\\[V_A=-2.4\\,\\mathrm V,\\quad V_B=4.8\\,\\mathrm V.\\]<p>最後に電力を求めて丸める。</p>\\[\\boxed{R_*=1.5\\,\\Omega,\\quad -I_*V_A=3.8\\,\\mathrm W,\\quad I_*V_B=7.7\\,\\mathrm W}.\\]<p>丸め前の値は3.84 Wと7.68 Wで、負荷も3.84 Wを消費する。Bが供給する電力の半分はAへ渡る。</p>"
+    }
+  ],
+  "numericalResult": "R_c=6.0 Ω、R_d=8.0 Ω。R*=1.5 Ω、Aの吸収3.8 W、Bの出力7.7 W。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      5
+    ],
+    "qualitative": [
+      4
+    ]
+  },
+  "animation": {
+    "kind": "none",
+    "omissionReason": "核心は準静的な負荷掃引と符号判定であり、時間応答の計算を要求しない。区分グラフの形・境界を静止図で直接比較できる。",
+    "staticAlternative": "問5の端子電圧の区分グラフと、図1の回路、問4の電力収支。"
+  },
+  "lecture": {
+    "title": "太陽電池の折れ線特性と部分影",
+    "html": "<p>実際の太陽電池は光で生じる電流に、接合部を流れる電流と漏れ電流が重なって端子特性が決まる。単純な一ダイオードモデルでは、直列抵抗を省略すると</p>\\[I=J-I_s(\\exp(V/a)-1)-V/R_{\\rm sh}.\\]<p>\\(I_s\\) は暗時の接合の電流尺度、\\(a\\) は電圧尺度、\\(R_{\\rm sh}\\) は漏れを表す抵抗である。接合電流の指数則を仮定した回路モデルであり、通常解答の前提ではない。負電圧で指数項が小さくなる範囲では \\(I\\simeq J+I_s-V/R_{\\rm sh}\\)。\\(I_s\\) が小さければ本問の負電圧枝に対応する。逆方向の降伏が起こる領域ではこの近似も成り立たない。</p><p>直列接続の部分影では、弱い電池に負電圧が現れうる。理想バイパスダイオードをAの両端に逆並列に置いた場合、導通すると \\(V_A=0\\) に制限される。ダイオードは不足する電流 \\(I-J_A\\) を受け持つので、Bの高電圧枝が成立する範囲では</p>\\[RI=B_0+r(J_B-I),\\qquad I=\\frac{B_0+rJ_B}{R+r}.\\]<p>例えば問5の \\(R=1.5\\,\\Omega\\) では \\(I=8/3.5\\simeq2.29\\,\\mathrm A\\) となり、\\(J_A<I<J_B\\) を満たす。理想ダイオードとAの電力は0、負荷電力は約7.8 Wである。現実にはダイオードの順方向電圧・逆方向降伏・温度変化があるため、この値を実機の性能や安全限界と解釈してはいけない。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは太陽電池を2個買ってきた。発電した電力の半分を、もう1個の太陽電池に渡すことに成功した。外部の抵抗も温まった。</p><p>実際の太陽光発電では、部分影を受けたセルが直列電流によって逆バイアスされ、局所的な発熱や劣化を起こす場合がある。逆並列のバイパスダイオードは、影のあるセル群を迂回する経路を作る。おじさんが熱心に実現したのは、実用設備ではなるべく避けたい状態だった。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京大学 2014年度物理 第2問（提示画像3–6頁）",
+      "url": "https://www.u-tokyo.ac.jp/ja/admissions/undergraduate/e01_04.html",
+      "scope": "2027-01-01提示画像で機構確認。リンクは大学の公表案内で2014年原本ではない。一般的回路と学習論点に着想を得て独自に構成。大学公表解答ではない。"
+    },
+    {
+      "title": "東京大学 第2次学力試験入学試験問題等の2次利用について（2024-07-01改定）",
+      "url": "https://www.u-tokyo.ac.jp/content/400243232.pdf",
+      "scope": "2027-01-01確認。二次利用条件の確認。原文・原図を掲載しない。"
+    },
+    {
+      "title": "Sandia PVPMC, Mismatch Losses",
+      "url": "https://pvpmc.sandia.gov/modeling-guide/3-dc-array-iv/mismatch-losses/",
+      "scope": "2027-01-01確認。直列太陽電池の共通電流と最大電力点の不一致。"
+    },
+    {
+      "title": "Binghamton University, Solar cell shading and the use of bypass Diode to resolve the shading",
+      "url": "https://ziang.binghamton.edu/solar-cell-shading/",
+      "scope": "2027-01-01確認。部分影、逆バイアス、バイパスダイオードの一般機構。図・文の転載なし。"
+    },
+    {
+      "title": "PVsyst, PV Module reverse behaviour",
+      "url": "https://www.pvsyst.com/help/physical-models-used/pv-module-standard-one-diode-model/pv-module-reverse-behaviour.html",
+      "scope": "2027-01-01確認。負電圧領域の電力散逸とモデルの限界。"
+    }
+  ],
+  "rightsReview": "原典の公式原本は未照合。東大二次利用条件（改変表示・公表後1か月以内の利用報告・第三者権利）確認。一般的回路機構・物理法則のみ独立資料で裏づけ、原典の表現・図・数値・特徴的誘導は転用しない。逆電圧側の別傾き、逆推定、全抵抗範囲、等電力条件を独立設計。原典素材の再掲・二次利用報告は未実施。",
+  "verification": "高校範囲の代数・平方完成・電荷と電力収支で試解。境界の連続、電流範囲、開放極限、数値を検算。固有単体・ブラウザ検査追加。人間による独立試解・印刷目視は未実施。CI結果はPR参照。"
+}
