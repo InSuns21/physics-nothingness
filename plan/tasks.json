@@ -4943,5 +4943,15 @@
       "FORM-MATH"
     ],
     "detail": "東大2014物理第1問（提示画像1–2頁）の斜面・片側接触ばね・自然長端と水平着地面を保持。独立設問は二角度の飛距離からばね定数を同定、到達時刻と飛行時間の分離、一定圧縮で最適角を厳密比較、観測の整合性を判定。原文・原図・数値・設問配列は不使用。D3。"
+  },
+  {
+    "id": "REV-THM-011-DRY-LAPSE",
+    "kind": "revision",
+    "title": "THM-011の大学入門に乾燥断熱減率を追加",
+    "asset": "content/problems/thm/THM-011.json, tests/browser-problems/THM-011.mjs, docs/audits/REV-THM-011-DRY-LAPSE.md",
+    "dependencies": [
+      "Q-THM-011"
+    ],
+    "detail": "既存の等温気圧モデルを維持し、乾燥空気塊の断熱変化・温度減率と実際の環境減率の違いを大学入門で独立に導出する。新規大問は増やさない。"
   }
 ]
