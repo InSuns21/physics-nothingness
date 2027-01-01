@@ -1,0 +1,151 @@
+{
+  "id": "ATM-020",
+  "title": "ガンマ線の前で台車を往復させるおじさん",
+  "category": "ATM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "保存則",
+    "運動量",
+    "単振動",
+    "ドップラー",
+    "近似",
+    "場合分け",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 40,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "ATM-PHOTON-01",
+    "ATM-REACTION-01",
+    "SHM-TIME-01"
+  ],
+  "prerequisites": [
+    "光子のエネルギーと運動量",
+    "エネルギー・運動量保存則",
+    "単振動の速度",
+    "三角関数と一次近似"
+  ],
+  "assumptions": [
+    "放出前の個々の線源結晶は静止し、光子放出の反跳は結晶全体が受ける理想化を採用する。",
+    "吸収体の巨視的な質量は十分大きく、その内部の反跳エネルギーは無視する。台車への放射の力、摩擦、減衰、速度による入射光子数の微小変化は無視する。",
+    "光子は右向きに進む。速度による振動数の変化は、光速に比べ十分遅い運動で波面を数える近似を用いる。"
+  ],
+  "problem": "<p>おじさんは、固定したガンマ線源と強度測定器の間に結晶を載せた台車を置いた。台車は水平な床に沿って動き、床に固定された支点とばねでつながれている。ばねの自然長の位置を原点 \\(O\\)、右向きを \\(x\\) 軸の正方向とする。測定は線源を替えた二つの独立した場合について行う。</p><p>線源の原子核の質量を \\(M\\)、励起状態と基底状態のエネルギー差を \\(\\Delta E\\) とする。放出されるガンマ線は振動数 \\(f\\) の光子であり、そのエネルギーは \\(hf\\)、運動量の大きさは \\(hf/c\\) である。ここで \\(h\\) はプランク定数、\\(c\\) は光速とする。吸収体に吸収されたガンマ線は測定器に届かない。放射線を扱う実験は専門施設での管理が必要である。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 480 200\" role=\"img\" aria-label=\"固定ガンマ線源、壁にばねでつながれた吸収体付き台車、固定検出器を左から順に配置した装置\"><g stroke=\"#334155\" stroke-width=\"1.7\" fill=\"none\"><path d=\"M18 143H464M166 143V102M166 106h10l7-9 10 18 10-18 10 18 10-18 10 18 10-18 10 18 7-9h15\"/><rect x=\"34\" y=\"42\" width=\"28\" height=\"46\" rx=\"2\" fill=\"#e8d3ab\"/><path d=\"M48 88V143M37 143H59\"/><rect x=\"291\" y=\"44\" width=\"36\" height=\"70\" fill=\"#b9d9d2\"/><rect x=\"275\" y=\"114\" width=\"68\" height=\"12\" rx=\"2\" fill=\"#cbd5e1\"/><circle cx=\"288\" cy=\"134.5\" r=\"8.5\" fill=\"#f8fafc\"/><circle cx=\"330\" cy=\"134.5\" r=\"8.5\" fill=\"#f8fafc\"/><rect x=\"421\" y=\"45\" width=\"26\" height=\"40\" fill=\"#cbd5e1\"/><path d=\"M434 85V143M423 143H445\"/><path d=\"M309 148V180M280 157V180M280 169H309M285 165l-5 4 5 4M304 165l5 4-5 4\" stroke=\"#64748b\"/><path d=\"M70 65q6-9 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0M264 60l10 5-10 5M333 65H416M410 60l6 5-6 5\" stroke=\"#b45309\"/><path d=\"M168 189H396m-8-5 8 5-8 5\"/></g><g fill=\"#1e293b\" font-size=\"14\" text-anchor=\"middle\"><text x=\"48\" y=\"24\">γ線源</text><text x=\"309\" y=\"24\">吸収体</text><text x=\"434\" y=\"24\">検出器</text><text x=\"210\" y=\"95\">ばね</text><text x=\"280\" y=\"196\" class=\"svg-math-label\">O</text><text x=\"294\" y=\"163\" class=\"svg-math-label\">A</text><text x=\"413\" y=\"193\" class=\"svg-math-label\">x</text></g></svg>",
+    "caption": "図1　γ線は右向きに進み、吸収体だけがばね付き台車とともに往復する。図は放す直前の位置を示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>静止した単独の原子核が光子1個を放出する場合と、結晶全体が反跳する場合について、反跳の質量をそれぞれ \\(M\\)、\\(NM\\) とする。質量 \\(m\\) の反跳物体に共通するエネルギー・運動量保存則を立て、光子のエネルギー \\(E_m\\) を \\(\\Delta E,m,c\\) で表せ。さらに \\(\\Delta E/(mc^2)\\) が十分小さいときの反跳エネルギーを、最も低い次数まで求めよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>線源1の結晶は \\(N\\) 個、線源2の結晶は \\(2N\\) 個の同種の原子からなるとする。吸収体は十分大きく、その反跳エネルギーは無視できるが、核の周囲の環境が異なるため、その遷移エネルギーは \\(\\Delta E+\\varepsilon\\) である。台車が線源に向かう向きを正とした速度を \\(u\\) とする。光子の波長を \\(\\lambda\\) として、移動する吸収体を単位時間に通過する波面数の変化を考え、吸収体から見た光子のエネルギーを一次近似で求めよ。吸収が最も強くなる速度 \\(u_1,u_2\\) をそれぞれ導け。ただし \\(|\\varepsilon|\\ll\\Delta E\\)、\\(|u|\\ll c\\) とし、微小な補正量同士の積は無視する。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>台車を右端 \\(x=A\\) から静かに放した時刻を \\(t=0\\) とし、角振動数を \\(\\omega\\)、位相を \\(\\theta=\\omega t\\) とする。別々に測定した結果、線源1、2で初めて最大吸収が起こった位相がそれぞれ \\(\\alpha,\\beta\\) であり、\\(0&lt;\\beta&lt;\\alpha&lt;\\pi/2\\) であった。\\(N,\\varepsilon\\) を \\(\\alpha,\\beta,A,\\omega,\\Delta E,M,c\\) の必要な量で表せ。各線源で最大吸収が1周期に何回起こるか、またその位相を答えよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>吸収体から見た光子のエネルギーが遷移エネルギーから \\(b\\) 以内にあるとき透過強度は \\(I_0/2\\)、それ以外では \\(I_0\\) とする。\\(b\\) は正とし、線源の強度は同じとする。線源 \\(i\\) の最大吸収速度 \\(u_i\\) を用いて強度が低下する速度の範囲を求めよ。\\(u_i&gt;cb/\\Delta E\\) の場合について、台車の最大速さによって強度低下の区間が0個、1個、2個となる条件を説明せよ（端点1点だけの一致も区別せよ）。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(\\Delta E=2.4\\times10^{-15}\\,\\mathrm J,\\ Mc^2=1.2\\times10^{-8}\\,\\mathrm J,\\ c=3.0\\times10^8\\,\\mathrm{m/s},\\ A=4.0\\times10^{-2}\\,\\mathrm m,\\ \\omega=3.0\\,\\mathrm{rad/s}\\) とする。観測では \\(\\sin\\alpha=3/4,\\ \\beta=\\pi/6\\) であった。さらに線源2で強度低下が始まる最初の位相 \\(\\theta_0\\) は \\(\\sin\\theta_0=3/8\\) を満たした。\\(N,\\varepsilon,b\\) を求めよ。線源1、2の透過強度と位相のグラフを1周期分描け。次に角振動数を変えず振幅を半分にしたとき、両線源の強度グラフを描き、最大吸収速度に到達できるかを定量的に判定せよ。計算値は有効数字2桁で答えよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>光子の運動量の大きさは \\(E_m/c\\) なので、反跳の速さを \\(V\\) とすると、</p>\\[\\Delta E=E_m+\\frac12 mV^2,\\qquad mV=\\frac{E_m}{c}.\\]<p>よって \\(\\Delta E=E_m+E_m^2/(2mc^2)\\)。正の解は</p>\\[\\boxed{E_m=mc^2\\left(\\sqrt{1+\\frac{2\\Delta E}{mc^2}}-1\\right)}.\\]<p>反跳項は小さいため、まず \\(E_m\\simeq\\Delta E\\) として反跳項にだけ代入する。すると、</p>\\[\\boxed{E_m\\simeq\\Delta E-\\frac{(\\Delta E)^2}{2mc^2}},\\qquad K_m\\simeq\\frac{(\\Delta E)^2}{2mc^2}.\\]<p>単独核は \\(m=M\\)、結晶は \\(m=NM\\)。結晶の反跳エネルギーは単独核の \\(1/N\\) になる。放出の前後で光子が受け取るエネルギーと結晶の運動エネルギーの和が保存する。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>線源へ向かう吸収体には、静止時に比べて毎秒 \\(u/\\lambda\\) 個多くの波面が届く（遠ざかる場合は負）。光子の振動数を \\(f=E_m/h\\)、\\(\\lambda=c/f\\) とすると \\(f'=f+u/\\lambda=f(1+u/c)\\)。したがって \\(E'=E_m(1+u/c)\\) である。</p><p>問1の結果を用い、線源の結晶の質量を \\(n_iM\\)（\\(n_1=N,n_2=2N\\)）とおく。微小量同士の積を捨てると、</p>\\[E'_i\\simeq\\Delta E+\\Delta E\\frac{u}{c}-\\frac{(\\Delta E)^2}{2n_iMc^2}.\\]<p>これが吸収の中心 \\(\\Delta E+\\varepsilon\\) と一致する速度を求める。</p>\\[\\boxed{u_1=c\\frac{\\varepsilon}{\\Delta E}+\\frac{\\Delta E}{2NMc}},\\qquad \\boxed{u_2=c\\frac{\\varepsilon}{\\Delta E}+\\frac{\\Delta E}{4NMc}}.\\]<p>線源1は小さい質量で反跳するので光子のエネルギーが低く、より大きい接近速度で補償する必要がある。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>単振動の標準式より \\(x=A\\cos\\theta\\)、右向きの速度は \\(-A\\omega\\sin\\theta\\)。線源向きの速度はその逆符号なので \\(u=A\\omega\\sin\\theta\\) となる。</p>\\[u_1=A\\omega\\sin\\alpha,\\qquad u_2=A\\omega\\sin\\beta.\\]<p>問2の二式の差を取ると環境による変化が消え、逆に \\(2u_2-u_1\\) を作ると反跳項が消える。</p>\\[\\boxed{N=\\frac{\\Delta E}{4McA\\omega(\\sin\\alpha-\\sin\\beta)}},\\qquad \\boxed{\\varepsilon=\\frac{\\Delta E A\\omega}{c}(2\\sin\\beta-\\sin\\alpha)}.\\]<p>\\(0&lt;\\beta&lt;\\alpha&lt;\\pi/2\\) より、1周期でそれぞれ2回。線源1では \\(\\alpha,\\pi-\\alpha\\)、線源2では \\(\\beta,\\pi-\\beta\\) である。変位は異なるが速度は同じであり、反対向きの半周期には中心に達しない。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>問2の光子エネルギーの式から、中心との差は \\(\\Delta E(u-u_i)/c\\) となる。よって、</p>\\[\\boxed{u_i-\\frac{cb}{\\Delta E}\\le u\\le u_i+\\frac{cb}{\\Delta E}}.\\]<p>\\(w=cb/\\Delta E,\\ U=A\\omega\\) とおく。正の速度範囲にあるため、低下は \\(0\\le\\theta\\le\\pi\\) に限られる。速度は0から \\(U\\) に増加し、再び0へ戻る。</p><ul><li>\\(U&lt;u_i-w\\)：低下しない。</li><li>\\(U=u_i-w\\)：\\(\\theta=\\pi/2\\) の1点のみ。</li><li>\\(u_i-w&lt;U\\le u_i+w\\)：最大速さの時刻を含む一続きの区間。</li><li>\\(U&gt;u_i+w\\)：上限を超える間は透過が回復するため、二つの区間。</li></ul><p>中心速度に到達する条件は \\(U\\ge u_i\\) であり、強度が低下する条件とは異なる。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>台車の最大速さと中心速度は</p>\\[U=A\\omega=0.12\\,\\mathrm{m/s},\\quad u_1=0.090\\,\\mathrm{m/s},\\quad u_2=0.060\\,\\mathrm{m/s}.\\]<p>問3から</p>\\[N=\\frac{\\Delta E c}{4Mc^2(u_1-u_2)}=\\boxed{5.0\\times10^2},\\]\\[\\varepsilon=\\frac{\\Delta E}{c}(2u_2-u_1)=\\boxed{2.4\\times10^{-25}\\,\\mathrm J}.\\]<p>線源2の最初の低下は速度 \\(U(3/8)=0.045\\,\\mathrm{m/s}\\) で始まった。したがって \\(w=0.060-0.045=0.015\\,\\mathrm{m/s}\\)、</p>\\[b=\\frac{\\Delta E w}{c}=\\boxed{1.2\\times10^{-25}\\,\\mathrm J}.\\]<p>線源1の低下範囲は \\(0.075\\le u\\le0.105\\,\\mathrm{m/s}\\)、線源2は \\(0.045\\le u\\le0.075\\,\\mathrm{m/s}\\)。変更前は両線源とも二つの区間で低下する。境界の正弦はそれぞれ \\(5/8,7/8\\) と \\(3/8,5/8\\)。増加側の位相と、それを \\(\\pi/2\\) に対して対称にした位相を使う。</p><figure><svg viewBox=\"0 0 440 190\" role=\"img\" aria-label=\"振幅変更前の二つの線源の透過強度グラフ\"><g fill=\"#1e293b\" font-size=\"12\"><path d=\"M65 35V160\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 4\"/><text x=\"65\" y=\"175\" text-anchor=\"middle\">0</text><path d=\"M147.5 35V160\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 4\"/><text x=\"147.5\" y=\"175\" text-anchor=\"middle\">π/2</text><path d=\"M230 35V160\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 4\"/><text x=\"230\" y=\"175\" text-anchor=\"middle\">π</text><path d=\"M312.5 35V160\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 4\"/><text x=\"312.5\" y=\"175\" text-anchor=\"middle\">3π/2</text><path d=\"M395 35V160\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 4\"/><text x=\"395\" y=\"175\" text-anchor=\"middle\">2π</text><path d=\"M65 47V96H395\" stroke=\"#64748b\" fill=\"none\"/><path d=\"M65 62H100.45867183236533V87H120.95789432579514V62H174.04210567420486V87H194.54132816763467V62H395\" stroke=\"#1965a3\" fill=\"none\" stroke-width=\"2.3\"/><text x=\"55\" y=\"66\" text-anchor=\"end\">1</text><text x=\"55\" y=\"91\" text-anchor=\"end\">1/2</text><text x=\"12\" y=\"52\">線源 1</text><path d=\"M65 111V160H395\" stroke=\"#64748b\" fill=\"none\"/><path d=\"M65 126H85.18895343395532V151H100.45867183236533V126H194.54132816763467V151H209.8110465660447V126H395\" stroke=\"#1965a3\" fill=\"none\" stroke-width=\"2.3\"/><text x=\"55\" y=\"130\" text-anchor=\"end\">1</text><text x=\"55\" y=\"155\" text-anchor=\"end\">1/2</text><text x=\"12\" y=\"116\">線源 2</text><text x=\"12\" y=\"16\">透過強度 / 基準強度</text><text x=\"423\" y=\"175\" class=\"svg-math-label\">θ</text></g></svg><figcaption>変更前。両線源で各2区間の低下が起こる。</figcaption></figure><p>振幅を半分にすると \\(U'=0.060\\,\\mathrm{m/s}\\)。線源1では下限 \\(0.075\\,\\mathrm{m/s}\\) にも届かず、低下しない。線源2では中心に \\(\\theta=\\pi/2\\) の1回だけ到達する。低下は \\(\\sin\\theta\\ge 3/4\\) の一続きの区間になる。</p><figure><svg viewBox=\"0 0 440 190\" role=\"img\" aria-label=\"振幅半減後の二つの線源の透過強度グラフ\"><g fill=\"#1e293b\" font-size=\"12\"><path d=\"M65 35V160\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 4\"/><text x=\"65\" y=\"175\" text-anchor=\"middle\">0</text><path d=\"M147.5 35V160\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 4\"/><text x=\"147.5\" y=\"175\" text-anchor=\"middle\">π/2</text><path d=\"M230 35V160\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 4\"/><text x=\"230\" y=\"175\" text-anchor=\"middle\">π</text><path d=\"M312.5 35V160\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 4\"/><text x=\"312.5\" y=\"175\" text-anchor=\"middle\">3π/2</text><path d=\"M395 35V160\" stroke=\"#cbd5e1\" stroke-dasharray=\"3 4\"/><text x=\"395\" y=\"175\" text-anchor=\"middle\">2π</text><path d=\"M65 47V96H395\" stroke=\"#64748b\" fill=\"none\"/><path d=\"M65 62H395\" stroke=\"#1965a3\" fill=\"none\" stroke-width=\"2.3\"/><text x=\"55\" y=\"66\" text-anchor=\"end\">1</text><text x=\"55\" y=\"91\" text-anchor=\"end\">1/2</text><text x=\"12\" y=\"52\">線源 1</text><path d=\"M65 111V160H395\" stroke=\"#64748b\" fill=\"none\"/><path d=\"M65 126H109.54117973316838V151H185.45882026683162V126H395\" stroke=\"#1965a3\" fill=\"none\" stroke-width=\"2.3\"/><text x=\"55\" y=\"130\" text-anchor=\"end\">1</text><text x=\"55\" y=\"155\" text-anchor=\"end\">1/2</text><text x=\"12\" y=\"116\">線源 2</text><text x=\"12\" y=\"16\">透過強度 / 基準強度</text><text x=\"423\" y=\"175\" class=\"svg-math-label\">θ</text></g></svg><figcaption>振幅半減後。線源1は一定、線源2は中央の1区間で低下。</figcaption></figure><p>最大の一次近似パラメータは \\(U/c=4.0\\times10^{-10}\\)。また \\(\\Delta E/(NMc^2)=4.0\\times10^{-10}\\) であるため、無視した二次の補正はここでの幅に比べ十分小さい。</p>"
+    }
+  ],
+  "numericalResult": "N=5.0×10²、環境による遷移エネルギー差2.4×10⁻²⁵ J、吸収半幅1.2×10⁻²⁵ J。振幅半減後は線源1の強度低下なし、線源2は1区間。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      5
+    ],
+    "qualitative": [
+      4,
+      5
+    ]
+  },
+  "animation": {
+    "kind": "gamma-resonance-cart",
+    "afterQuestion": 5,
+    "learningGoal": "台車の速度と二つの線源に対する吸収の時刻がどのように対応するかを確かめる。",
+    "caption": "変位は模式的に拡大。二つの強度は別々に測定した場合の比較であり、同時照射ではない。",
+    "params": {
+      "A": 0.04,
+      "omega": 3,
+      "centers": [
+        0.09,
+        0.06
+      ],
+      "halfWidth": 0.015
+    }
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、ばねで台車を往復させることで、原子核のエネルギーのわずかな差を調べることができた。放射線の測定装置としては意味しかない。しかし、何の物質を調べたかったのかは最後まで明かされなかった。</p><p>実際のメスバウアー分光法では、結晶中の原子核の無反跳放出・共鳴吸収を利用し、線源と吸収体の相対速度を調節して微小なエネルギー差を測定する。例えば、鉄を含む物質の電子状態や磁気的な環境を調べられる。実験装置は管理された放射線施設で用いられる。本問の有限結晶質量と矩形の吸収幅は理想化であって、実際の結晶の原子数や物性をこの方法でそのまま測れるわけではない。</p>"
+  },
+  "lecture": {
+    "title": "無反跳吸収と相対論的なドップラー補正",
+    "html": "<p>通常解答では結晶の反跳質量を \\(m\\) とし、運動エネルギーを \\(E^2/(2mc^2)\\) とした。静止した自由核の放出と吸収では、放出時は光子のエネルギーが遷移エネルギーより小さく、吸収時は運動エネルギーも必要なので大きい。両者の差は反跳の最も低い次数で約 \\((\\Delta E)^2/(Mc^2)\\) になる。結晶では格子振動を励起せずに全体が運動量を受け持つ成分があり、そのような成分の反跳エネルギーは巨視的質量のため極めて小さい。格子振動が励起される事象では光子のエネルギーが変化するので、すべての事象が無反跳になるわけではない。</p><p>光のドップラー効果を相対論的に考える。線源に近づく吸収体の速度 \\(u\\) に対し \\(\\gamma=1/\\sqrt{1-u^2/c^2}\\) と定義する。光子のエネルギー・運動量のローレンツ変換 \\(E'=\\gamma(E+up)\\) に、光子の運動量 \\(p=E/c\\) を代入すると、</p>\\[E'=E\\gamma(1+u/c)=E\\sqrt{\\frac{1+u/c}{1-u/c}}.\\]<p>\\(z=u/c\\) とおけば、\\(\\sqrt{(1+z)/(1-z)}=(1+z)/\\sqrt{1-z^2}\\)。\\((1-z^2)^{-1/2}\\simeq 1+z^2/2\\) から</p>\\[E'\\simeq E(1+z+z^2/2).\\]<p>一次の項まで取れば通常解答の波面計数の結果と一致する。問5の最大速度では \\(z=4.0\\times10^{-10}\\) なので、二次補正は約 \\(1.9\\times10^{-34}\\,\\mathrm J\\)。本問の吸収半幅に対して約 \\(1.6\\times10^{-9}\\) 倍であり無視できる。実在の分光では矩形ではなく有限寿命などに由来する連続的な線形状と無反跳成分の強度を扱う。環境による準位の差を測る点が本問との接続である。</p>"
+  },
+  "sources": [
+    {
+      "title": "京都大学 2008年度物理 第3問（ユーザー提示画像9–11頁）",
+      "url": "https://www.kyoto-u.ac.jp/ja/admissions/undergrad/past-eq",
+      "scope": "装置の機構と反跳・共鳴吸収の論点を確認。選択肢ページは未提示。原文・原図・原典数値・選択肢は不使用。大学公式の当該年度原本は未確認。2027-01-01。"
+    },
+    {
+      "title": "京都大学 試験問題等の利用について",
+      "url": "https://www.kyoto-u.ac.jp/ja/admissions/undergrad/past-eq/copyright-policy",
+      "scope": "複製・公衆送信時の条件、報告、出所明示、第三者権利を確認。2027-01-01。"
+    },
+    {
+      "title": "TU Delft Reactor Institute: Mössbauer laboratories",
+      "url": "https://www.tudelft.nl/en/faculty-of-applied-sciences/business/facilities/tu-delft-reactor-institute/research-tools-tu-delft-reactor-institute/moessbauer-laboratories",
+      "scope": "検索結果の公開説明から無反跳共鳴吸収、ドップラー変調と電子・磁気状態の測定を確認。本文の再取得不可、図・文の転用なし。2027-01-01。"
+    },
+    {
+      "title": "Aalto University: Mössbauer spectroscopy",
+      "url": "https://wiki.aalto.fi/spaces/SSC/pages/165132240/M%C3%B6ssbauer%2Bspectroscopy",
+      "scope": "検索結果の公開説明から吸収体または線源の相対運動と反跳エネルギーを確認。本文の再取得不可。2027-01-01。"
+    }
+  ],
+  "rightsReview": "inspired。京大2008提示画像9–11頁で固定γ線源・左側支点のばね・吸収体付き台車・右側検出器を確認し、実在する分光の一般的機構と保存則に限定して利用。大学の2019年4月利用規定は複製・公衆送信に出所・報告等を求め、第三者権利は別途許諾が必要。本問は原典の文・図・数値・特徴的な空欄誘導・選択肢を再現せず、二線源の反跳差と環境シフトの分離、有限吸収幅、振幅半減の区間比較を独立設計した。原典の複製・翻案許諾を主張しない。権利者の直接確認・未接触者による比較は未実施。",
+  "verification": "全5問を高校物理の保存則・光子公式・単振動と三角比で試解。単位、速度の符号、最大吸収速度と有限幅の違い、境界、近似の次数を検算。固有Node・ブラウザ検査を追加。実機、独立人間試解、印刷目視は未実施。"
+}
