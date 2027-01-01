@@ -1,0 +1,1 @@
+import {cupAnimation,cupParams} from '../physics/balloon-cup.mjs';export default {kind:'balloon-cup',render:cupAnimation,playerModule:'balloon-cup-player.mjs',playerExport:'attachCupPlayer',validate(p){cupParams(p.animation.params);}};

@@ -2036,10 +2036,10 @@
     "detail": "水平回転台の異なる半径で、半径方向・接線方向の加速度を合成し静止摩擦限界と逆問題を扱う。点状物体で転倒なし。独立作問。"
   },
   {
-    "id": "Q-MEC-282",
+    "id": "Q-MEC-583",
     "kind": "problem",
     "title": "斜面に多数の粒子を当てるおじさん",
-    "asset": "content/problems/mec/MEC-282.json, docs/audits/Q-MEC-282.md, 固有図・検査",
+    "asset": "content/problems/mec/MEC-583.json, docs/audits/Q-MEC-583.md, 固有図・アニメーション・検査",
     "dependencies": [
       "FORM-MEC"
     ],
@@ -4870,5 +4870,110 @@
       "FORM-WAV"
     ],
     "detail": "東北大2024物理第3問の装置を着想元に、気柱共鳴・二段ドップラー・うなりを独立した逆問題として設計。二次利用条件を記録する。"
+  },
+  {
+    "id": "Q-ATM-019",
+    "kind": "problem",
+    "title": "III型文明でガンマ線バーストを数えるおじさん",
+    "asset": "content/problems/atm/ATM-019.json, docs/audits/Q-ATM-019.md, 固有検査",
+    "dependencies": [
+      "FORM-ATM"
+    ],
+    "detail": "ガンマ線バーストの双極円錐ジェット・光子数・検出限界・銀河密度と頻度・開き角半減を扱う。ユーザー提示のROSAO 2008第9問の論点を着想元とし、NASAの科学資料に基づいて有限銀河カタログ・感度切替・最適角を独立設計。III型文明の架空観測。原文・図・数値・誘導は不使用。D3。"
+  },
+  {
+    "id": "Q-MIX-131",
+    "kind": "problem",
+    "title": "恒星のスペクトルを記録し続けるおじさん",
+    "asset": "content/problems/mix/MIX-131.json, docs/audits/Q-MIX-131.md, 固有検査",
+    "dependencies": [
+      "FORM-MEC",
+      "FORM-WAV"
+    ],
+    "detail": "東大2006物理第1問（提供画像2頁）に着想。共通重心の円軌道と恒星光の視線速度観測を維持し、周期・平均波長・振幅から伴星を推定する逆問題、感度と軌道傾斜の選択効果を独立設計。原文・原図・原典数値・誘導不使用。"
+  },
+  {
+    "id": "Q-EM-161",
+    "kind": "problem",
+    "title": "ネオンランプと戯れるおじさん",
+    "asset": "content/problems/em/EM-161.json, docs/audits/Q-EM-161.md, 固有検査",
+    "dependencies": [
+      "FORM-EM"
+    ],
+    "detail": "東大2006物理第2問（提供画像）に着想。電池・スイッチ・コイルと並列ネオンランプの実在する自己誘導実験を維持。独立した折れ線放電特性、発光時間の上下界、電流半減区間の比較とエネルギー収支を設計。原文・原図・原典数値・特徴的誘導不使用。"
+  },
+  {
+    "id": "Q-MIX-132",
+    "kind": "problem",
+    "title": "電子銃で壁を押すおじさん",
+    "asset": "content/problems/mix/MIX-132.json, docs/audits/Q-MIX-132.md, 固有検査",
+    "dependencies": [
+      "FORM-EM",
+      "FORM-THM"
+    ],
+    "detail": "東大2006物理第3問（提供画像2頁）に着想。電子銃・導電性ワイヤで吊った金属板・希薄気体の容器を維持。熱放射計力の独立資料を参照し、圧力掃引による直接力と熱起因力の分離・逆推定・誤差を独自設計。原文・原図・原典数値・設問配列は不使用。"
+  },
+  {
+    "id": "Q-SHM-116",
+    "kind": "problem",
+    "title": "張った糸の箱にベルトを押し付けるおじさん",
+    "asset": "content/problems/shm/SHM-116.json, docs/audits/Q-SHM-116.md, 固有検査",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "東大2007第1問の糸中央の箱・上方の移動ベルト・法線力制御を維持。有限動摩擦を導入し、速度最大値と滑走両端から静・動摩擦を逆推定、押付力による周期変化と数値を独立設計。SHM-111の二箱連成と区別。原文・原図・設問配列不使用。D3、数値・グラフ・定性。"
+  },
+  {
+    "id": "Q-EM-262",
+    "kind": "problem",
+    "title": "太陽電池を買ってきて光を当てるおじさん",
+    "asset": "content/problems/em/EM-262.json, docs/audits/Q-EM-262.md, tests/em-262.test.mjs, tests/browser-problems/EM-262.mjs",
+    "dependencies": [
+      "FORM-EM"
+    ],
+    "detail": "東大2014物理第2問（提示画像3–6頁）着想。太陽電池・容量・抵抗・不均一照射直列回路の一般機構を維持。独立した逆バイアス領域を持つ区分線形近似、充電エネルギーから特性推定、二電池の負荷電力と吸収電力の境界・数値比較。原文・原図・原典数値・特徴的誘導不使用。D3。"
+  },
+  {
+    "id": "Q-MEC-414",
+    "kind": "problem",
+    "title": "ばね付き発射装置を考察するおじさん",
+    "asset": "content/problems/mec/MEC-414.json, docs/audits/Q-MEC-414.md, 独立アニメーション・固有検査",
+    "dependencies": [
+      "FORM-MEC",
+      "FORM-MATH"
+    ],
+    "detail": "東大2014物理第1問（提示画像1–2頁）の斜面・片側接触ばね・自然長端と水平着地面を保持。独立設問は二角度の飛距離からばね定数を同定、到達時刻と飛行時間の分離、一定圧縮で最適角を厳密比較、観測の整合性を判定。原文・原図・数値・設問配列は不使用。D3。"
+  },
+  {
+    "id": "REV-THM-011-DRY-LAPSE",
+    "kind": "revision",
+    "title": "THM-011の大学入門に乾燥断熱減率を追加",
+    "asset": "content/problems/thm/THM-011.json, tests/browser-problems/THM-011.mjs, docs/audits/REV-THM-011-DRY-LAPSE.md",
+    "dependencies": [
+      "Q-THM-011"
+    ],
+    "detail": "既存の等温気圧モデルを維持し、乾燥空気塊の断熱変化・温度減率と実際の環境減率の違いを大学入門で独立に導出する。新規大問は増やさない。"
+  },
+  {
+    "id": "Q-ATM-020",
+    "kind": "problem",
+    "title": "ガンマ線の前で台車を往復させるおじさん",
+    "asset": "content/problems/atm/ATM-020.json, docs/audits/Q-ATM-020.md, 固有検査",
+    "dependencies": [
+      "FORM-ATM",
+      "FORM-WAV",
+      "FORM-MATH"
+    ],
+    "detail": "京大2008物理第3問の提示画像を着想元とする。γ線源・結晶吸収体付きばね台車・検出器の配置を保持し、二種類の結晶と吸収位相から反跳エネルギー差と分解能を独立設計。原文・原図・数値・固有誘導は不使用。D3。"
+  },
+  {
+    "id": "Q-MEC-584",
+    "kind": "problem",
+    "title": "台に穴を開けて物体を回すおじさん",
+    "asset": "content/problems/mec/MEC-584.json, docs/audits/Q-MEC-584.md, 固有アニメーション・検査",
+    "dependencies": [
+      "FORM-MEC"
+    ],
+    "detail": "京大2008物理第1問（提示画像1–4頁）着想。水平な穴付き台、ひも、台下の固定ばねと小抵抗を維持。近円軌道の周期・半径の観測から抵抗を逆算し、同じ散逸エネルギー率のばね軌道と重力軌道の応答を独立比較、数値と近似限界を検討。原文・原図・特徴的設問配列不使用。発展はビリアル定理。D3。"
   }
 ]
