@@ -5042,5 +5042,13 @@
       "FORM-MEC"
     ],
     "detail": "京大2001物理第3問の提示画像に着想。希薄気体・円板・法線方向の弾性衝突・静止と低速並進を維持。独立設計：衝突回数の差による力積、複数区間の二乗平均、二方向速度での抵抗校正、観測量から分子速度・密度を逆算。発展で熱平衡速度分布と揺動散逸関係。THM-006/012との差は力積の統計と抵抗の関係。原文・原図・設問配列不使用。"
+  },
+  {
+    "id": "REV-QUESTION-LIST-NESTING",
+    "kind": "revision",
+    "title": "小問内の箇条書きと数式・読点の共通表示修正",
+    "asset": "src/web/styles.css, tests/browser-problems/EM-265.mjs, docs/audits/REV-QUESTION-LIST-NESTING.md",
+    "dependencies": [],
+    "detail": "小問番号用のグリッドを直下liに限定し、入れ子リストは通常のリストとして表示。EM-265を代表としてPC・モバイル・印刷で読点と数式の配置を回帰検査。他の問題にも共通適用。"
   }
 ]
