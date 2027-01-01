@@ -11,7 +11,7 @@ export default async function check({page,ready,info}){
   await slider.fill('3');await expect(out).toContainText('通電 9.25 s');const b3=Number(await root.locator('[data-piston-b]').getAttribute('x'));expect(Number(await root.locator('[data-piston-c]').getAttribute('x'))).toBeCloseTo(c2,5);
   await slider.fill('4');await expect(out).toContainText('左室 102.56 kPa');await expect(out).toContainText('中間室 102.56 kPa');await expect(out).toContainText('平均温度 1000.0 K');expect(Number(await root.locator('[data-piston-b]').getAttribute('x'))).toBeLessThan(b3);expect(Number(await root.locator('[data-piston-c]').getAttribute('x'))).toBeCloseTo(c2,5);
   await expect(root.locator('[data-graph] svg')).toBeVisible();
-  const styles=await root.locator('[data-graph] svg text').first().evaluate(el=>[getComputedStyle(el.querySelector('tspan')).fontStyle,getComputedStyle(el).fontStyle]);expect(styles).toEqual(['italic','normal']);
+  const styles=await root.locator('[data-graph] svg text:has(tspan.svg-math-label)').first().evaluate(el=>[getComputedStyle(el.querySelector('tspan')).fontStyle,getComputedStyle(el).fontStyle]);expect(styles).toEqual(['italic','normal']);
   await page.locator('#setup svg').screenshot({path:info.outputPath('thm127-setup-'+width+'.png')});await root.screenshot({path:info.outputPath('thm127-animation-'+width+'.png')});
   await page.emulateMedia({media:'print'});await expect(root.locator('[data-device] svg')).toBeVisible();await expect(root.locator('[data-play]')).toBeHidden();await page.emulateMedia({media:'screen'});
  }
