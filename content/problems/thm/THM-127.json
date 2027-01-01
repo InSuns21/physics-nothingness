@@ -1,0 +1,166 @@
+{
+  "id": "THM-127",
+  "title": "ばねでつないだ二つのピストンを動かすおじさん",
+  "category": "THM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "力のつり合い",
+    "拘束条件",
+    "保存則",
+    "断熱",
+    "直流回路",
+    "場合分け",
+    "グラフ"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "THM-GAS-01",
+    "THM-INTERNAL-01",
+    "THM-WORK-01",
+    "THM-FIRST-01",
+    "MEC-HOOKE-01",
+    "MEC-NEWTON-01",
+    "MEC-PRESSURE-01",
+    "MEC-POTENTIAL-01",
+    "EM-POWER-01"
+  ],
+  "prerequisites": [
+    "理想気体の状態方程式と単原子分子の内部エネルギー",
+    "熱力学第一法則、p–Vグラフの面積",
+    "力のつり合い、ばねの弾性エネルギー",
+    "ジュール熱"
+  ],
+  "assumptions": [
+    "シリンダー・ピストンは断熱性をもち、ピストンの厚さ・質量、摩擦、ばねとヒーターの体積、固体の熱容量は無視する。ばねはフックの法則に従う。",
+    "通電中は気体の状態とピストンの力がつり合うようにゆっくり加熱する。弁を開くときも流量を十分小さくし、各室内の圧力・温度はそれぞれ一様とみなす。過渡的な運動エネルギーは無視する。",
+    "外気は常に圧力 \\(P\\) を保つ。弁を閉じたとき気体はピストンBを通過できず、開いたときは両方向に通過できる。電池・導線の抵抗は無視し、ヒーターのジュール熱はすべて気体に渡る。"
+  ],
+  "problem": "<p>あるおじさんは、水平な断熱シリンダーに二枚のピストンB、Cを入れ、ピストン間を自然長 \\(L\\) のばねでつないだ。Bには左右を連通させる弁があり、Bより左には抵抗値 \\(r\\) のヒーターがある。ヒーターに起電力 \\(\\mathcal E\\) の電池をスイッチでつなぐ。ピストンの断面積を \\(S\\) とする。</p><p>左端を位置の原点とし、右向きに測ったB、Cの位置を考える。Bは左止め（位置 \\(b\\)）より左に、Cは右止め（位置 \\(b+L-d+c\\)）より右に進めない。初めBは左止めに接触し、ばねの長さは \\(L-d\\)、Cは右止めから距離 \\(c\\) だけ手前にある。中間室は真空で、Cの右側は外気に開いている。ここで \\(b,d,c,L\\) は正で、\\(c\\gt d,\\ L\\gt 2d\\) とする。</p><p>左室には \\(n\\) mol の単原子分子理想気体があり、初期圧力は \\(p_i=\\alpha P\\)（\\(0\\lt\\alpha\\lt1\\)）、初期絶対温度は \\(T_i\\) である。気体定数を \\(R\\)、ばね定数を \\(k\\) とする。弁を閉じたままスイッチを入れ、Bが左止めから離れ、やがてCが右止めに達した後も加熱を続ける。ばねの縮みが \\(s\\)（\\(d\\lt s\\leq 3L/4\\)）に達したら通電を止める。この状態をHと呼ぶ。</p><p>次にBの弁を開ける。右止めとの接触が保たれれば、ばねは自然長に戻り、左右の気体が熱平衡に達する。以後、右止めの位置を \\(X=b+L-d+c\\)、そこから自然長を引いた長さを \\(D=X-L\\) と書く。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 420 218\" role=\"img\" aria-label=\"水平断熱シリンダーの左室は抵抗加熱、中央室は真空。弁付きピストンBとピストンCはばねで連結され、Bは左ストッパーに接触しCは右ストッパー手前にある。\"><rect x=\"68\" y=\"52\" width=\"65\" height=\"88\" fill=\"#fde6b8\"/><rect x=\"141\" y=\"52\" width=\"169\" height=\"88\" fill=\"#f1f5f9\"/><path d=\"M405 51H68V141H405\" stroke=\"#344658\" stroke-width=\"3\" fill=\"none\"/><path d=\"M123 52H133V63ZM123 140H133V129ZM369 52H359V63ZM369 140H359V129Z\" fill=\"#344658\"/><rect x=\"133\" y=\"52\" width=\"8\" height=\"88\" fill=\"#526779\"/><rect x=\"310\" y=\"52\" width=\"8\" height=\"88\" fill=\"#526779\"/><rect x=\"130\" y=\"120\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#a64b21\"/><path d=\"M141 96H153L158 86 168 106 178 86 188 106 198 86 208 106 218 86 228 106 238 86 248 106 258 86 268 106 278 86 288 106 298 96H310\" stroke=\"#344658\" stroke-width=\"2\" fill=\"none\"/><path d=\"M87 76v4l-5 5 10 5-10 5 10 5-10 5 5 5v6M87 76H60V63H52M41 63H25V93M41 63l10-7M25 105V116H87M15 93H35M20 105H30\" stroke=\"#344658\" fill=\"none\" stroke-width=\"1.8\"/><path d=\"M68 150V174M137 150V174M314 150V174M355 150V174M68 163H137M137 163H314M314 163H355M68 163l6-3m-6 3 6 3M137 163l-6-3m6 3-6 3M137 163l6-3m-6 3 6 3M314 163l-6-3m6 3-6 3M314 163l6-3m-6 3 6 3M355 163l-6-3m6 3-6 3\" stroke=\"#344658\" fill=\"none\"/><g fill=\"#263746\" font-size=\"13\" text-anchor=\"middle\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"137\" y=\"37\">B</text><text x=\"314\" y=\"37\">C</text><text x=\"101\" y=\"66\">左室</text><text x=\"225\" y=\"68\">中間室（真空）</text><text x=\"379\" y=\"37\">外気 <tspan class=\"svg-math-label\">P</tspan></text><text x=\"105\" y=\"127\"><tspan class=\"svg-math-label\">p</tspan><tspan baseline-shift=\"sub\" font-size=\"9\">i</tspan></text><text x=\"13\" y=\"47\" text-anchor=\"start\">スイッチ</text><text x=\"15\" y=\"139\" text-anchor=\"start\">電池</text><text x=\"172\" y=\"134\">連通弁</text><text x=\"137\" y=\"191\">左止め</text><text x=\"355\" y=\"191\">右止め</text><text x=\"102\" y=\"159\" class=\"svg-math-label\">b</text><text x=\"226\" y=\"159\"><tspan class=\"svg-math-label\">L</tspan> − <tspan class=\"svg-math-label\">d</tspan></text><text x=\"335\" y=\"159\" class=\"svg-math-label\">c</text><text x=\"225\" y=\"210\">寸法は模式的に示す。</text></g><path d=\"M148 128h-4\" stroke=\"#344658\"/></svg>",
+    "caption": "図1　初期状態。中央は真空で、Bは左止めに接し、Cは右止めの手前にある。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "初期状態の力のつり合いから \\(k\\) と左止めがBを押す力を求めよ。弁を閉じた加熱中の左室の体積を \\(v\\)、圧力を \\(p\\) として、二枚のピストンが自由に動く区間、Cが右止めに達した後の区間における \\(p\\) と \\(v\\) の関係を求めよ。初期状態からHまでの \\(p\\)–\\(v\\) グラフを描き、拘束が切り替わる点の座標を記せ。"
+    },
+    {
+      "id": 2,
+      "html": "初期状態からHまでに気体がした仕事をグラフの面積で求めよ。さらに気体が受け取った熱量 \\(Q_h\\) を求め、通電時間 \\(t_h\\) を \\(\\mathcal E\\)、\\(r\\)、\\(P\\)、\\(S\\)、\\(b\\)、\\(c\\)、\\(d\\)、\\(L\\)、\\(\\alpha\\)、\\(s\\) のうち必要なものを用いて表せ。ばねと気体を合わせた系で考えた場合のエネルギー収支とも一致することを示せ。"
+    },
+    {
+      "id": 3,
+      "html": "Hで通電を止めて弁を開いた。Cが右止めに接触したままBが動き、ばねが自然長に戻ったと仮定する。全気体の最終圧力 \\(p_f\\) と絶対温度 \\(T_f\\) を求めよ。Hでの温度を \\(T_h\\) とするとき、\\(T_f/T_h\\) を求め、外から熱を受け取らないのに温度がどう変化するか、エネルギーの移り変わりに即して説明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "弁を開けた後もCが右止めに接触し続ける条件を考える。弁開放中のばねの縮みを \\(w\\)（\\(0\\leq w\\leq s\\)）、左室と中間室の圧力を \\(p_1,p_2\\) とする。Bが自由に動き、Cが右止めに接するものとして、全体のエネルギー保存とBの力のつり合いから \\(p_1\\) を \\(p_f,w,k,S,X,L\\) で表せ。Cに働く右止めの反力が全過程で負にならないための必要十分条件を導き、それを満たす最短の通電時間 \\(t_{\\min}\\) を求めよ。"
+    },
+    {
+      "id": 5,
+      "html": "\\(P=1.00\\times10^5\\,\\mathrm{Pa}\\)、\\(S=2.00\\times10^{-3}\\,\\mathrm{m^2}\\)、\\(d=5.00\\times10^{-2}\\,\\mathrm m\\)、\\(b=3d\\)、\\(c=2d\\)、\\(L=9d\\)、\\(\\alpha=2/3\\)、\\(T_i=150\\,\\mathrm K\\)、\\(\\mathcal E=10.0\\,\\mathrm V\\)、\\(r=5.00\\,\\Omega\\) とする。\\(s=2d\\) まで通電したときの \\(Q_h,t_h,T_h,p_f,T_f\\) と \\(t_{\\min}\\) を数値で求めよ。8.75秒で通電を止めた試行では、弁開放後もCが右止めに接し続けるか判定せよ。有効数字3桁とする。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>右向きを正とし、ばねの縮みを一般に \\(w\\)、左右の止めの反力の大きさを \\(N_B,N_C\\) とします。中間室の圧力を \\(p_2\\)、左室の圧力を \\(p_1\\) として力を図示します。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 420 234\" role=\"img\" aria-label=\"ピストンBとCの水平方向の自由物体図。Bの左面圧力と左ストッパー反力は右向き、中央圧力とばねは左向き。Cの中央圧力とばねは右向き、外気圧と右ストッパー反力は左向き。\"><g fill=\"#f1f5f9\" stroke=\"#344658\"><rect x=\"196\" y=\"23\" width=\"27\" height=\"76\" rx=\"2\"/><rect x=\"196\" y=\"136\" width=\"27\" height=\"76\" rx=\"2\"/></g><g fill=\"none\" stroke=\"#195f99\" stroke-width=\"2\"><path d=\"M209 39H337m-8-4 8 4-8 4M209 78H337m-8-4 8 4-8 4M209 151H337m-8-4 8 4-8 4M209 190H337m-8-4 8 4-8 4\"/><path d=\"M209 51H81m8-4-8 4 8 4M209 91H81m8-4-8 4 8 4M209 164H81m8-4-8 4 8 4M209 203H81m8-4-8 4 8 4\"/></g><g fill=\"#263746\" font-size=\"13\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"209\" y=\"16\" text-anchor=\"middle\">B</text><text x=\"209\" y=\"129\" text-anchor=\"middle\">C</text><text x=\"340\" y=\"35\"><tspan class=\"svg-math-label\">p</tspan><tspan baseline-shift=\"sub\" font-size=\"9\">1</tspan><tspan class=\"svg-math-label\">S</tspan></text><text x=\"340\" y=\"75\"><tspan class=\"svg-math-label\">N</tspan><tspan baseline-shift=\"sub\" font-size=\"9\">B</tspan></text><text x=\"77\" y=\"47\" text-anchor=\"end\"><tspan class=\"svg-math-label\">p</tspan><tspan baseline-shift=\"sub\" font-size=\"9\">2</tspan><tspan class=\"svg-math-label\">S</tspan></text><text x=\"77\" y=\"87\" text-anchor=\"end\" class=\"svg-math-label\">kw</text><text x=\"340\" y=\"147\"><tspan class=\"svg-math-label\">p</tspan><tspan baseline-shift=\"sub\" font-size=\"9\">2</tspan><tspan class=\"svg-math-label\">S</tspan></text><text x=\"340\" y=\"187\" class=\"svg-math-label\">kw</text><text x=\"77\" y=\"160\" text-anchor=\"end\" class=\"svg-math-label\">PS</text><text x=\"77\" y=\"199\" text-anchor=\"end\"><tspan class=\"svg-math-label\">N</tspan><tspan baseline-shift=\"sub\" font-size=\"9\">C</tspan></text><text x=\"210\" y=\"230\" text-anchor=\"middle\">接触していない側の反力は0。</text></g></svg><figcaption>図2　二つのピストンに働く水平力。中間室が真空なら中間室の圧力は0。ストッパーの反力は接触時だけ働きます。</figcaption></figure><p>初め中間室は真空で、Cは右止めに触れていません。したがってCでは右向きのばねの力と左向きの外気圧による力がつり合います。</p>\\[kd=PS,\\qquad \\boxed{k=\\frac{PS}{d}}.\\]<p>Bについては右向きの \\(p_iS+N_B\\) と左向きの \\(kd\\) がつり合うので</p>\\[N_B=kd-p_iS=(1-\\alpha)PS.\\]<p>通電を始めても、反力が0になるまでは位置が変わりません。Bが左止めを離れる状態Aは \\((v,p)=(Sb,P)\\) です。続く区間ではどちらのピストンも止めに触れず、Cのつり合いからばねの縮みは \\(d\\) のまま、Bのつり合いから \\(p=P\\) です。Cが右へ \\(c\\) 移動して右止めに達する状態Bでは、Bも同じ距離を移動しています。</p>\\[(v,p)=\\bigl(S(b+c),P\\bigr).\\]<p>次の区間ではCだけが固定され、Bは右に移動します。左室の長さ \\(v/S\\) とばねの長さの和は \\(X\\) なので、縮みは \\(w=L-(X-v/S)=v/S-D\\) です。左ピストンの力のつり合いから</p>\\[pS=kw,\\qquad \\boxed{p=\\frac{k}{S^2}(v-SD)}.\\]<p>Hでは \\(w=s\\) なので \\(v_h=S(D+s)\\)、\\(p_h=ks/S\\) です。最初は \\((Sb,\\alpha P)\\)、A、B、Hの順に進みます。Cの右止め反力は \\(N_C=kw-PS\\) で、\\(w\\geq d\\) の区間で非負です。</p><figure class=\"teaching-figure\"><svg viewBox=\"0 0 410 235\" role=\"img\" aria-label=\"弁を閉じた加熱のp-vグラフは定積の縦線、定圧の水平線、ばね圧縮による右上がり直線。\"><path d=\"M50 18V184H386m-7-4 7 4-7 4M50 18l-4 7m4-7 4 7\" stroke=\"#344658\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M127 184V151H127V123H257L340 39V184Z\" fill=\"#dbeafe\"/><path d=\"M127 151V123H257L340 39\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.8\"/><path d=\"M50 151H127M50 123H257M50 39H340M127 123V184M257 123V184M340 39V184\" fill=\"none\" stroke=\"#8295a5\" stroke-dasharray=\"4 4\"/><g fill=\"#195f99\"><circle cx=\"127\" cy=\"151\" r=\"3.5\"/><circle cx=\"127\" cy=\"123\" r=\"3.5\"/><circle cx=\"257\" cy=\"123\" r=\"3.5\"/><circle cx=\"340\" cy=\"39\" r=\"3.5\"/></g><g fill=\"#263746\" font-size=\"12\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"32\" y=\"16\" class=\"svg-math-label\">p</text><text x=\"389\" y=\"202\" class=\"svg-math-label\">v</text><text x=\"45\" y=\"155\" text-anchor=\"end\"><tspan class=\"svg-math-label\">p</tspan><tspan baseline-shift=\"sub\" font-size=\"9\">i</tspan></text><text x=\"45\" y=\"127\" text-anchor=\"end\" class=\"svg-math-label\">P</text><text x=\"45\" y=\"43\" text-anchor=\"end\"><tspan class=\"svg-math-label\">p</tspan><tspan baseline-shift=\"sub\" font-size=\"9\">h</tspan></text><text x=\"127\" y=\"200\" text-anchor=\"middle\" class=\"svg-math-label\">Sb</text><text x=\"250\" y=\"200\" text-anchor=\"middle\"><tspan class=\"svg-math-label\">S</tspan>(<tspan class=\"svg-math-label\">b+c</tspan>)</text><text x=\"340\" y=\"218\" text-anchor=\"middle\"><tspan class=\"svg-math-label\">S</tspan>(<tspan class=\"svg-math-label\">D+s</tspan>)</text><text x=\"114\" y=\"168\" text-anchor=\"end\">初期</text><text x=\"135\" y=\"115\">A</text><text x=\"252\" y=\"115\" text-anchor=\"end\">B</text><text x=\"348\" y=\"35\">H</text><text x=\"178\" y=\"176\" text-anchor=\"middle\">仕事</text><text x=\"105\" y=\"140\" text-anchor=\"end\">①</text><text x=\"190\" y=\"116\">②</text><text x=\"305\" y=\"92\">③</text></g></svg><figcaption>図3　加熱中の左室の状態図。青い部分の面積は気体のする仕事です。一般の寸法・圧力を表す模式図で、縦横の長さは一例です。</figcaption></figure>"
+    },
+    {
+      "id": 2,
+      "html": "<p>気体がした仕事を正とします。定積区間の仕事は0、定圧区間の仕事は \\(PSc\\)。最後は直線の下の台形の面積です。\\(v_h-S(b+c)=S(s-d)\\) なので</p>\\[\\begin{aligned}W_h&=PSc+\\frac{P+p_h}{2}S(s-d)\\\\&=PSc+\\frac{k}{2}(s^2-d^2).\\end{aligned}\\]<p>最後の項はばねの弾性エネルギーの増分です。単原子分子理想気体の内部エネルギー \\(U=3pv/2\\) より、</p>\\[\\begin{aligned}\\Delta U&=\\frac32\\{ks(D+s)-\\alpha PSb\\},\\\\Q_h&=\\Delta U+W_h\\\\&=ks\\left(\\frac32D+2s\\right)\\\\&\\quad-\\left(\\frac32\\alpha PSb+\\frac12kd^2\\right)+PSc.\\end{aligned}\\]<p>気体とばねを合わせた系で、初期とHの全エネルギーを \\(E_i,E_h\\) と書けば</p>\\[\\begin{aligned}E_i&=\\frac32\\alpha PSb+\\frac12kd^2,\\\\E_h&=ks\\left(\\frac32D+2s\\right).\\end{aligned}\\]<p>外気に対してした仕事はCが動いた距離 \\(c\\) による \\(PSc\\) だけなので、第一法則は \\(Q_h=E_h-E_i+PSc\\)。気体だけの収支からの式と一致します。ヒーターの電力は \\(\\mathcal E^2/r\\) で一定であるため</p>\\[\\boxed{t_h=\\frac{r}{\\mathcal E^2}\\left[ks\\left(\\frac32D+2s\\right)-E_i+PSc\\right]}.\\]<p>ここで \\(k=PS/d,\\ D=b+c-d\\) を代入すれば、与えられた量だけで表せます。止めの反力は接触点が移動しないため仕事をしません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>気体全体とばねを一つの系とします。Cは動かず外気への仕事がなく、ヒーターも停止しています。ばねの弾性エネルギーが全て失われた最終平衡では、気体の体積は \\(SX\\) であり</p>\\[\\frac32p_fSX=E_h,\\qquad \\frac32nRT_f=E_h.\\]<p>したがって</p>\\[\\begin{aligned}p_f&=\\boxed{\\frac{2ks(\\frac32D+2s)}{3SX}},\\\\T_f&=\\boxed{\\frac{2ks(\\frac32D+2s)}{3nR}}.\\end{aligned}\\]<p>物質量を消したい場合には、初期の状態方程式 \\(nRT_i=\\alpha PSb\\) を用いればよいです。Hでの気体のエネルギーは \\(\\frac32nRT_h=\\frac32ks(D+s)\\)。温度の比をとると</p>\\[\\boxed{\\frac{T_f}{T_h}=1+\\frac{s}{3(D+s)}}.\\]<p>右辺は1より大きいので、最終温度は通電停止時よりも高くなります。気体だけを見ると、ばねの弾性エネルギー \\(\\frac12ks^2\\) を受け取っています。全気体とばねを合わせた系の熱の出入りは0ですが、気体の内部エネルギーは増えます。真空への単純な自由膨張や可逆断熱膨張と同じ温度関係を用いることはできません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>弁開放中には図2の力のうち、Bの止め反力は0です。Cの位置が \\(X\\) のままであればBの位置は \\(D+w\\) で、\\(D=b+c-d\\gt b\\) よりBは左止めに触れません。Bのつり合いから</p>\\[(p_1-p_2)S=kw.\\]<p>二室の体積はそれぞれ \\(S(D+w)\\)、\\(S(L-w)\\)。全気体とばねのエネルギーの保存を、二室の温度が等しいとは仮定せずに書きます。</p>\\[\\begin{aligned}E_h&=\\frac32S\\{p_1(D+w)+p_2(L-w)\\}+\\frac12kw^2\\\\&=\\frac32SXp_1-\\frac32kw(L-w)+\\frac12kw^2\\\\&=\\frac32SXp_1-\\frac32kLw+2kw^2.\\end{aligned}\\]<p>問(3)の \\(E_h=3p_fSX/2\\) を用いて整理すると</p>\\[\\boxed{p_1=p_f+\\frac{kw(3L-4w)}{3SX}}.\\]<p>Cに働く力は右向きの \\(p_2S+kw\\)、左向きの \\(PS+N_C\\) です。Bの式で \\(p_2S+kw=p_1S\\) だから</p>\\[N_C=(p_1-P)S.\\]<p>止めはCを左に押すことはできても右には引けません。最終点 \\(w=0\\) で \\(p_1=p_f\\) なので、\\(p_f\\geq P\\) は必要条件です。さらに本問では \\(0\\leq w\\leq s\\leq3L/4\\) で \\(w(3L-4w)\\geq0\\) です。したがって途中も \\(p_1\\geq p_f\\) であり、\\(p_f\\geq P\\) ならCの反力は全区間で非負です。中間室の圧力についても</p>\\[p_2=p_f-\\frac{kw(3D+4w)}{3SX}\\]<p>と整理でき、開弁前の \\(w=s\\) で0となり、\\(w\\) が減ると増加します。この経路は圧力の非負条件も満たします。よってゆっくりした本問のモデルでの必要十分条件は</p>\\[\\boxed{p_f\\geq P\\quad\\Longleftrightarrow\\quad E_h\\geq\\frac32PSX}.\\]<p>さらに \\(E_h=ks(3D/2+2s)\\) は正の \\(s\\) について増加します。\\(s=d\\) なら \\(E_h=PS(3D/2+2d)\\lt3PSX/2\\)（\\(L\\gt2d\\)）です。一方 \\(s=3L/4\\) なら \\(E_h=(9/8)kLX\\gt3PSX/2\\) です。したがって許された縮みの範囲内に閾値が一つ存在し、最短の通電時間は等号を満たすときです。問(2)の収支から</p>\\[\\boxed{t_{\\min}=\\frac{r}{\\mathcal E^2}\\left(\\frac32PSX-E_i+PSc\\right)}.\\]<p>この結論は停止後もCが接触する準静的経路の成立条件です。\\(p_f\\lt P\\) ならその経路は成立せず、Cが離れた後の運動には別の条件が必要です。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>まず長さとエネルギーの尺度をまとめます。</p>\\[\\begin{aligned}D&=4d=0.200\\,\\mathrm m,\\\\X&=13d=0.650\\,\\mathrm m,\\\\PSd&=10.0\\,\\mathrm J,\\\\k&=4.00\\times10^3\\,\\mathrm{N/m},\\\\nRT_i&=\\alpha PSb=20.0\\,\\mathrm J.\\end{aligned}\\]<p>Hの体積は \\(6Sd=6.00\\times10^{-4}\\,\\mathrm{m^3}\\)、圧力は \\(2P=2.00\\times10^5\\,\\mathrm{Pa}\\) です。したがって \\(E_i=35.0\\,\\mathrm J\\)、\\(U_h=180\\,\\mathrm J\\)、ばねのエネルギーは \\(20.0\\,\\mathrm J\\) で \\(E_h=200\\,\\mathrm J\\) となります。</p>\\[\\begin{aligned}Q_h&=200-35.0+20.0=185\\,\\mathrm J,\\\\t_h&=\\frac{185}{(10.0)^2/5.00}=\\boxed{9.25\\,\\mathrm s},\\\\T_h&=\\frac{p_hv_h}{nR}=900\\,\\mathrm K,\\\\p_f&=\\frac{2(200)}{3(2.00\\times10^{-3})(0.650)}\\\\&\\simeq\\boxed{1.03\\times10^5\\,\\mathrm{Pa}},\\\\T_f&=\\frac{2(200)}{3(20.0/150)}\\\\&=\\boxed{1.00\\times10^3\\,\\mathrm K}.\\end{aligned}\\]<p>温度は \\(100\\,\\mathrm K\\) 上昇し、右止めの最終反力も \\(S(p_f-P)\\simeq5.13\\,\\mathrm N\\) と正です。各区間の熱量を別に求めると \\(15.0,\\ 50.0,\\ 120\\,\\mathrm J\\) で、その和は \\(185\\,\\mathrm J\\) です。</p><p>閾値の全エネルギーは \\(3PSX/2=195\\,\\mathrm J\\)。最短の通電時間は</p>\\[t_{\\min}=\\frac{195-35.0+20.0}{20.0}=\\boxed{9.00\\,\\mathrm s}.\\]<p>この条件は \\(s/d=(-3+4\\sqrt3)/2\\simeq1.96\\) で実現できます。Cが右止めに達するまでの通電時間は \\((15+50)/20=3.25\\,\\mathrm s\\) なので、8.75秒の試行でもCは一度止めに達します。しかし通電時間が9.00秒より短いため、弁を開けた後にCが右止めに接し続ける経路は成立しません。</p>"
+    }
+  ],
+  "numericalResult": "受熱185 J、通電9.25 s、開弁前900 K、最終1.03×10⁵ Pa・1.00×10³ K、保持の最短通電9.00 s。8.75 sでは保持不可。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      1
+    ],
+    "qualitative": [
+      3
+    ]
+  },
+  "animation": {
+    "kind": "thm-127",
+    "afterQuestion": 5,
+    "params": {
+      "P": 100000,
+      "S": 0.002,
+      "d": 0.05,
+      "b": 0.15,
+      "c": 0.1,
+      "L": 0.45,
+      "alpha": 0.6666666666666666,
+      "T0": 150,
+      "voltage": 10,
+      "resistance": 5,
+      "sRatio": 2,
+      "duration": 12
+    },
+    "caption": "図4　問(5)の数値例。操作段階は実時間ではない。平均温度は気体の物質量で重み付けした温度で、弁開放中に各室が同温とは限らない。圧力・体積図は弁閉鎖中の経路を示す。",
+    "learningGoal": "左止めからの離脱、右止めへの接触、ばね圧縮、弁開放後の反力とエネルギー収支を、ピストン位置・圧力・投入量と対応づける。"
+  },
+  "lecture": {
+    "title": "不可逆な断熱膨張とエントロピー",
+    "html": "<p>問(3)では外部と熱交換しないのに温度が上がりました。断熱であることと、可逆であることは別です。弁を開ける操作では、圧力の異なる二つの空間の間を気体が流れます。流量が小さくても両側の圧力差は有限であり、一般に可逆過程ではありません。</p><p>大学の熱力学ではエントロピーを \\(\\mathscr S\\) とし、可逆過程での微小な熱の受け取り \\(\\delta Q_{\\rm rev}\\) を用いて \\(d\\mathscr S=\\delta Q_{\\rm rev}/T\\) と定義します。エントロピーは平衡状態の状態量なので、実際の過程が不可逆でも始点と終点を結ぶ仮想的な可逆経路で変化量を求められます。</p><p>まず一定体積 \\(v_h=S(D+s)\\) のまま温度を \\(T_h\\) から \\(T_f\\) に上げる仮想経路を考えます。単原子分子理想気体では定積モル比熱が \\(C_V=3R/2\\) なので、\\(d\\mathscr S=nC_V\\,dT/T\\) となります。続いて温度 \\(T_f\\) を保ち、体積を \\(v_h\\) から \\(SX\\) に可逆的に増やせば、内部エネルギーが変わらないため \\(\\delta Q_{\\rm rev}=p\\,dv=nRT_f\\,dv/v\\) です。二つの経路で積分すると</p>\\[\\begin{aligned}\\Delta\\mathscr S&=nC_V\\ln\\frac{T_f}{T_h}+nR\\ln\\frac{SX}{v_h}\\\\&=nR\\left[\\frac32\\ln\\left(1+\\frac{s}{3(D+s)}\\right)+\\ln\\frac{X}{D+s}\\right].\\end{aligned}\\]<p>本問では \\(s\\gt0,\\ L\\gt s\\) なので二つの対数はともに正です。外部との熱交換がないにもかかわらず \\(\\Delta\\mathscr S\\gt0\\) となります。熱の出入りでなく、不可逆な内部過程でエントロピーが生成されるためです。理想的なばねには熱容量・摩擦を仮定していないので、このモデルでは気体のエントロピー増加が系全体の増加です。</p><p>問(5)の数値で \\(nR=20/150\\,\\mathrm{J/K}\\)、\\(T_f/T_h=10/9\\)、体積比 \\(13/6\\) を代入すると</p>\\[\\begin{aligned}\\Delta\\mathscr S&=\\frac{20}{150}\\left(\\frac32\\ln\\frac{10}{9}+\\ln\\frac{13}{6}\\right)\\\\&\\simeq0.124\\,\\mathrm{J/K}.\\end{aligned}\\]<p>この計算は二つの平衡状態を比較するもので、弁の流速や各室の瞬間的な温度分布を予測する式ではありません。有限の圧力差を通じた流動を可逆断熱過程と取り違えて \\(pv^{5/3}=\\text{一定}\\) を適用してはいけません。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>圧力による力と機械的な弾性エネルギーの関係は、ガススプリングなどの機械要素に現れます。実際のガススプリングは圧縮気体の圧力をピストンロッドの有効断面積に作用させ、ふたや機構の開閉補助に利用します。本問はそれとは違い、二枚のピストンを金属ばねで連結し、外気への仕事、ばねへの蓄積、気体へのエネルギー回収を分けて観察する装置です。おじさんは電池でばねを縮め、右のピストンが動かないことを確認してから弁を開け、ばねを元の長さに戻しました。結局、気体がさらに温まりました。</p>"
+  },
+  "sources": [
+    {
+      "title": "京都大学2004年度 物理 第2問（着想）",
+      "url": "https://www.kyoto-u.ac.jp/ja/admissions/undergrad/past-eq/copyright-policy",
+      "scope": "2027-01-01、提示された印刷3–5頁で装置・操作を確認。URLは大学の利用条件であり原本の掲載URLではない。二連ピストン・ばね・弁・真空・ストッパー・抵抗加熱の機能的構成のみ着想。原文・原図・数値・空欄形式・設問配列を転用しない。大学の公式解答ではない。"
+    },
+    {
+      "title": "Introduction to Engineering Thermodynamics, 4.3 Work",
+      "url": "https://pressbooks.bccampus.ca/thermo1/chapter/4-3-work/",
+      "scope": "2027-01-01確認。ピストンの境界仕事、ばねの仕事の一般法則を照合。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 3.3 First Law of Thermodynamics",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/3-3-first-law-of-thermodynamics",
+      "scope": "2027-01-01確認。気体の熱・仕事・内部エネルギーの符号と収支。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 4.7 Entropy on a Microscopic Scale",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/4-7-entropy-on-a-microscopic-scale",
+      "scope": "2027-01-01確認。不可逆な真空膨張のエントロピーを仮想可逆経路で計算する考え方。"
+    },
+    {
+      "title": "SUSPA Gas Springs FAQ",
+      "url": "https://www.suspa.com/global/products/gas-struts/faq/",
+      "scope": "2027-01-01確認。ガススプリングのピストン・有効面積と圧力による力。"
+    }
+  ],
+  "rightsReview": "inspired。提示画像は機能的構造の確認に限る。大学の公式利用条件を確認（2019年4月、複製・公衆送信の報告・出所・第三者権利に留意）。原典固有の文章・図・数値・空欄形式・設問の特徴的な構成を掲載せず、機構と一般法則から独立に設計。未知量と目的を変更し、幾何条件の一般化、全系のエネルギー収支、開弁中の全区間の接触条件、最短通電時間と試行の比較を主題とした。原典の第三者権利と改題許諾の個別取得は未確認。独立した図・解答。著作物の転載をしない。",
+  "verification": "高校範囲の全5問の自己試解、別経路の仕事・熱量・全エネルギー検算、開弁中の圧力の非負条件・接触反力・温度・縮みの範囲を確認。Pythonによる独立計算で 15/50/120 J、185 J、9.25/9.00 s、102564 Pa、900/1000 Kを照合。専用の単体・ブラウザ回帰検査を追加。人間・別担当の独立試解と実機検証は未実施。"
+}
