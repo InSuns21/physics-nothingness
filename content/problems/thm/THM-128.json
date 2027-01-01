@@ -61,7 +61,7 @@
     },
     {
       "id": 2,
-      "html": "<p>固定すると両側の衝突数の期待値はともに \\(q=nSv\\Delta t/2\\) です。\\(nSv\\Delta t\\ll1\\) の区間では複数衝突を無視でき、期待衝突数を1回の衝突確率として扱えます。</p><table><thead><tr><th>衝突</th><th>力積 \\(J\\)</th><th>確率</th></tr></thead><tbody><tr><td>左から</td><td>\\(2mv\\)</td><td>\\(q\\)</td></tr><tr><td>なし</td><td>0</td><td>\\(1-2q\\)</td></tr><tr><td>右から</td><td>\\(-2mv\\)</td><td>\\(q\\)</td></tr></tbody></table>\\[\\begin{aligned}\\langle J\\rangle&=q(2mv)+q(-2mv)=0,\\\\\\langle J^2\\rangle&=2q(2mv)^2=4nm^2Sv^3\\Delta t.\\end{aligned}\\]<p>合計 \\(I=J_1+\\cdots+J_N\\) の二乗には、各 \\(J_i^2\\) と異なる区間の積 \\(2J_iJ_j\\) が現れます。独立性より \\(i\\ne j\\) では \\(\\langle J_iJ_j\\rangle=\\langle J_i\\rangle\\langle J_j\\rangle=0\\) です。</p>\\[\\langle I^2\\rangle=N\\langle J^2\\rangle=4nm^2Sv^3t.\\]<p>よって \\(\\boxed{A=4nm^2Sv^3}\\) です。平均が0でも力積は毎回0ではありません。ばらつきの尺度である二乗平均の平方根は \\(\\sqrt{At}\\) であり、時間の平方根に比例します。</p>"
+      "html": "<p>固定すると両側の衝突数の期待値はともに \\(q=nSv\\Delta t/2\\) です。\\(nSv\\Delta t\\ll1\\) の区間では複数衝突を無視でき、期待衝突数を1回の衝突確率として扱えます。</p><table><thead><tr><th>衝突</th><th>力積 \\(J\\)</th><th>確率</th></tr></thead><tbody><tr><td>左から</td><td>\\(2mv\\)</td><td>\\(q\\)</td></tr><tr><td>なし</td><td>0</td><td>\\(1-2q\\)</td></tr><tr><td>右から</td><td>\\(-2mv\\)</td><td>\\(q\\)</td></tr></tbody></table>\\[\\begin{aligned}\\langle J\\rangle&=q(2mv)+q(-2mv)=0,\\\\\\langle J^2\\rangle&=2q(2mv)^2=4nm^2Sv^3\\Delta t.\\end{aligned}\\]<p>合計 \\(I=J_1+\\cdots+J_N\\) の二乗には、各 \\(J_i^2\\) と異なる区間の積 \\(2J_iJ_j\\) が現れます。独立性より \\(i\\ne j\\) では \\(\\langle J_iJ_j\\rangle=\\langle J_i\\rangle\\langle J_j\\rangle=0\\) です。</p>\\[\\langle I^2\\rangle=N\\langle J^2\\rangle=4nm^2Sv^3t.\\]<p>よって \\(\\boxed{A=4nm^2Sv^3}\\) です。平均が0でも力積は毎回0ではありません。ばらつきの尺度である二乗平均の平方根は \\(\\sqrt{At}\\) であり、時間の平方根に比例します。</p><p>注意すべきなのは、1回の記録において一般には \\(I^2\\ne J_1^2+\\cdots+J_N^2\\) であることです。例えば \\(J_1=2mv,\\ J_2=-2mv\\) のとき、合計の二乗は0ですが二乗和は \\(2(2mv)^2\\) です。期待値をとると独立性によって交差項が消えます。</p><table><thead><tr><th>記録の例（単位 \\(2mv\\)）</th><th>合計</th><th>各区間の二乗和</th><th>合計の二乗</th></tr></thead><tbody><tr><td>0, +1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>0, +1, 0, 0, −1</td><td>0</td><td>2</td><td>0</td></tr><tr><td>0, +1, 0, 0, −1, 0, +1, 0, 0, −1, 0, 0</td><td>0</td><td>4</td><td>0</td></tr></tbody></table><p>図2はこの表の記録を1区間ずつ表示します。二乗和と合計の二乗が各試行では一致しないことも確認できます。</p>"
     },
     {
       "id": 3,
@@ -105,7 +105,7 @@
       ]
     },
     "caption": "図2　衝突のある区間を見やすく選んだ12区間の模式例。単位力積は2mv。頻度や二乗平均は実際の測定値ではなく、この例の記録から計算した値。",
-    "learningGoal": "正負の力積が相殺されても二乗和は増えることを、同じ衝突記録から確かめる。"
+    "learningGoal": "正負の力積が相殺されても各区間の二乗和は増えること、合計の二乗と各区間の二乗和は一つの記録では異なることを確認する。"
   },
   "lecture": {
     "title": "熱平衡の速度分布と揺動散逸関係",
