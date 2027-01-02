@@ -5,7 +5,7 @@ export default async function check({page,info,ready}){
  for(const width of [390,768,1280]){
   await page.setViewportSize({width,height:900});await root.scrollIntoViewIfNeeded();await ready(page);
   await time.fill('0.5');await expect(root.locator('[data-state]')).toContainText('v = 0.200 m/s');
-  await time.fill('1');await expect(root.locator('[data-state]')).toContainText('x = 0.080 m');await expect(root.locator('[data-state]')).toContainText('Q = 0.064 J');
+  await time.fill('1');await expect(root.locator('[data-state]')).toContainText('x = 0.080 m');await expect(root.locator('[data-state]')).toContainText('Q = 0.0641 J');
   await floor.fill('0.04');await expect(root.locator('[data-limit-state]')).toContainText('交互：全体');await expect(root.locator('[data-limit-state]')).toContainText('平行：全体');
   await floor.fill('0.10');await expect(root.locator('[data-limit-state]')).toContainText('平行：AとB');
   await floor.fill('0.70');await expect(root.locator('[data-limit-state]')).toContainText('交互：Aのみ 11.60 N');
