@@ -1,0 +1,138 @@
+{
+  "id": "SHM-682",
+  "title": "回転する小球の下で蜂を観測するおじさん",
+  "category": "SHM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "円運動",
+    "拘束条件",
+    "保存則",
+    "運動方程式",
+    "単振動",
+    "近似",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-CIRCULAR-01",
+    "MEC-KEPLER-01",
+    "MEC-INERTIAL-01",
+    "MEC-POTENTIAL-01",
+    "SHM-RESTORING-01",
+    "SHM-TIME-01",
+    "SHM-PERIOD-01"
+  ],
+  "prerequisites": [
+    "面積速度の保存",
+    "円運動と遠心力",
+    "力学的エネルギー保存",
+    "単振動と一次近似"
+  ],
+  "assumptions": [
+    "台と穴での摩擦、糸の質量、空気抵抗を無視する。糸は伸びず常に張り、吊り荷は鉛直に動く。",
+    "蜂が吊り荷にとまった瞬間の相対速度は0であり、その後は羽ばたかず一体として動く。追加負荷の質量は吊り荷の質量に比べ十分小さい。"
+  ],
+  "problem": "<p>あるおじさんは、水平台の小さな穴Oに軽い糸を通し、台上の端に質量 \\(M\\) の小球、下の端に質量 \\(m\\) のおもりを結んだ。おもりが静止したまま小球が半径 \\(r\\) の円を描くように速さを調整し、その速さを \\(v_0\\) とする。</p><p>小球を回し続けていたところ、質量 \\(\\delta\\) の蜂がおもりに静かにとまった。この瞬間を \\(t=0\\) とする。おもりの初期位置から鉛直下向きの変位を \\(x\\) とすると、小球とOの距離は \\(r-x\\) である。おじさんはおもりの最初の折り返し位置 \\(x_{\\max}\\) と振動周期 \\(P\\) を記録することにした。重力加速度を \\(g\\) とする。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 420 220\" role=\"img\" aria-label=\"穴Oを通る糸で水平面上の小球Mと吊りおもりmを結ぶ。上面図と側面図。\"><g stroke=\"#526575\" fill=\"none\" stroke-width=\"2\"><circle cx=\"105\" cy=\"100\" r=\"65\" stroke-dasharray=\"4 4\"/><path d=\"M105 100H170M170 100V54l-4 7m4-7 4 7\"/><rect x=\"218\" y=\"90\" width=\"184\" height=\"12\" fill=\"#dbe4eb\"/><path d=\"M310 83H374M310 83V171\"/><path d=\"M269 144V195l-4-7m4 7 4-7\" stroke-dasharray=\"3 4\"/><path d=\"M310 76H374M310 72V80M374 72V80\"/></g><circle cx=\"105\" cy=\"100\" r=\"4\" fill=\"#526575\"/><circle cx=\"170\" cy=\"100\" r=\"7\" fill=\"#195f99\"/><circle cx=\"374\" cy=\"83\" r=\"7\" fill=\"#195f99\"/><rect x=\"298\" y=\"171\" width=\"24\" height=\"20\" rx=\"3\" fill=\"#a4521c\"/><path d=\"M310 83H374M310 83V171\" stroke=\"#526575\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"310\" cy=\"83\" r=\"3\" fill=\"#526575\"/><text x=\"65\" y=\"20\" font-size=\"14\">上から見た図</text><text x=\"280\" y=\"20\" font-size=\"14\">横から見た図</text><text x=\"91\" y=\"119\">O</text><text x=\"282\" y=\"84\">O</text><text x=\"135\" y=\"94\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">r</text><text x=\"178\" y=\"116\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">M</text><text x=\"180\" y=\"64\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">v<tspan font-size=\"72%\" baseline-shift=\"sub\" font-style=\"normal\">0</tspan></text><text x=\"380\" y=\"76\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">M</text><text x=\"334\" y=\"181\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">m</text><text x=\"253\" y=\"207\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">x</text><text x=\"12\" y=\"204\" font-size=\"13\">点線：最初の円軌道</text></svg>",
+    "caption": "図1　穴付き水平台と吊り荷。蜂がとまる前の状態。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>初めの円運動の速さ \\(v_0\\) を求めよ。蜂がとまった後、小球の速度のうち糸に垂直な成分の大きさ \\(v_\\theta\\) を \\(x\\) の式で表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>蜂がとまった直後から最初の折り返しまでの力学的エネルギー保存を考え、\\(x_{\\max}\\) から \\(\\delta\\) を厳密に求める式を導け。折り返しでは糸に沿う速さが0であることに注意せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>小球を追って穴Oで回転する観測者から見る。糸方向の運動方程式と吊り荷の運動方程式を立て、張力を消去して下向き加速度 \\(a\\) を求めよ。</p><p>\\(|x|/r\\ll1\\) の範囲で \\((1-z)^{-3}\\simeq1+3z\\) を利用する。さらに \\(\\delta/m\\ll1\\) として、振動の中心 \\(x_c\\)、角振動数 \\(\\omega\\)、周期 \\(P\\) の最低次の近似を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>時刻0で \\(x=0\\)、糸に沿う速さは0である。近似的な \\(x(t)\\) を求め、横軸 \\(t/P\\)、縦軸 \\(x/x_{\\max}\\) として2周期分のグラフを描け。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(M=30.0\\,\\mathrm{g}\\)、\\(m=10.0\\,\\mathrm{g}\\)、\\(r=0.300\\,\\mathrm m\\)、\\(g=10.0\\,\\mathrm{m/s^2}\\) とした。最初の折り返しが \\(x_{\\max}=4.00\\,\\mathrm{mm}\\) であった。蜂の質量を問2の式と問3・4の近似の両方で求め、近似で予測される周期も求めよ。有効数字3桁で答えよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>最初、吊り荷の重力と張力がつり合うので \\(T=mg\\)。小球にこの張力が向心力として働きます。</p><figure><svg viewBox=\"0 0 420 155\" role=\"img\" aria-label=\"初めの円運動の小球に張力、重力、垂直抗力。吊り荷に張力と重力。\"><g fill=\"none\" stroke=\"#526575\" stroke-width=\"2\"><path d=\"M104 75H43l7-4m-7 4 7 4M104 75V21l-4 7m4-7 4 7M104 75V129l-4-7m4 7 4-7M285 75V21l-4 7m4-7 4 7M285 75V129l-4-7m4 7 4-7\"/></g><circle cx=\"104\" cy=\"75\" r=\"6\" fill=\"#195f99\"/><circle cx=\"285\" cy=\"75\" r=\"6\" fill=\"#a4521c\"/><g style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\"><text x=\"58\" y=\"66\">T</text><text x=\"114\" y=\"28\">N</text><text x=\"114\" y=\"131\">Mg</text><text x=\"295\" y=\"28\">T</text><text x=\"295\" y=\"131\">mg</text></g><text x=\"16\" y=\"147\" font-size=\"13\">小球（穴は左側）</text><text x=\"240\" y=\"147\" font-size=\"13\">吊り荷</text></svg><figcaption>初めの円運動時の自由物体図。</figcaption></figure>\\[M\\frac{v_0^2}{r}=mg,\\qquad \\boxed{v_0=\\sqrt{\\frac{mgr}{M}}}.\\]<p>小球に働く水平方向の力は穴Oに向かう張力だけです。中心力を受ける運動では面積速度が一定なので、短時間に糸が掃く面積から</p>\\[\\frac12(r-x)v_\\theta=\\frac12rv_0.\\]<p>従って</p>\\[\\boxed{v_\\theta=\\frac{rv_0}{r-x}}.\\]<p>糸が短くなると接線方向の速度成分は大きくなります。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>蜂がとまった直後は吊り荷・蜂とも静止しており、小球の速さは \\(v_0\\) のままです。以後、張力の仕事は糸の両端で打ち消し合います。吊り荷と蜂の重力による位置エネルギーの減少が、小球の運動エネルギー増加になります。</p>\\[(m+\\delta)g x_{\\max}=\\frac12 Mv_0^2\\left[\\frac{r^2}{(r-x_{\\max})^2}-1\\right].\\]<p>問1の \\(Mv_0^2=mgr\\) と平方の差を用いて整理します。</p>\\[\\boxed{\\delta=m\\left[\\frac{r(2r-x_{\\max})}{2(r-x_{\\max})^2}-1\\right]}.\\]<p>これは非零の折り返し点についての式で、微小変位近似は使っていません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>穴Oに向かう向きを小球の糸方向の正、下向きを吊り荷の正とします。糸が伸びないので両方の加速度は \\(a\\) です。回転する観測者の見かけの遠心力の大きさは \\(F=Mv_\\theta^2/(r-x)\\) です。糸方向以外の見かけの力はこの式に寄与しません。</p><figure><svg viewBox=\"0 0 420 184\" role=\"img\" aria-label=\"小球の張力は中心向き、遠心力Fは外向き、重力と垂直抗力は鉛直。吊り荷は張力上向き、重力下向き。\"><g fill=\"none\" stroke=\"#526575\" stroke-width=\"2\"><path d=\"M104 84H45l7 -4m-7 4 7 4M104 84V32l-4 7m4-7 4 7M104 84V136l-4-7m4 7 4-7M285 84V32l-4 7m4-7 4 7M285 84V136l-4-7m4 7 4-7\"/><path d=\"M104 84H173l-7-4m7 4-7 4\" stroke=\"#a4521c\" stroke-dasharray=\"4 3\"/><path d=\"M91 155H36l7-4m-7 4 7 4M340 105V145l-4-7m4 7 4-7\" stroke=\"#748694\"/></g><circle cx=\"104\" cy=\"84\" r=\"6\" fill=\"#195f99\"/><circle cx=\"285\" cy=\"84\" r=\"6\" fill=\"#a4521c\"/><text x=\"55\" y=\"75\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">T</text><text x=\"113\" y=\"35\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">N</text><text x=\"114\" y=\"139\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">Mg</text><text x=\"137\" y=\"72\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">F</text><text x=\"295\" y=\"35\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">T</text><text x=\"295\" y=\"153\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">(m+δ)g</text><text x=\"24\" y=\"174\" font-size=\"13\">正方向：穴へ</text><text x=\"323\" y=\"163\" font-size=\"13\">下向き</text><text x=\"13\" y=\"17\" font-size=\"13\">小球（回転する観測者）</text><text x=\"238\" y=\"17\" font-size=\"13\">吊り荷と蜂</text></svg><figcaption>小球と吊り荷の自由物体図。破線矢印は遠心力。</figcaption></figure>\\[Ma=T-\\frac{Mv_\\theta^2}{r-x},\\qquad (m+\\delta)a=(m+\\delta)g-T.\\]<p>加えて張力を消去し、問1を代入します。</p>\\[\\boxed{(M+m+\\delta)a=(m+\\delta)g-mg(1-x/r)^{-3}}.\\]<p>一次近似で右辺は \\(\\delta g-3mgx/r\\) です。ここで \\(x/r\\) も \\(\\delta/m\\) と同程度の微小量とみなします。分母の \\(\\delta\\) による補正は加速度では二次になるので最低次で落とします。</p>\\[a\\simeq-\\frac{3mg}{(M+m)r}\\left(x-\\frac{r\\delta}{3m}\\right).\\]<p>単振動の形 \\(a=-\\omega^2(x-x_c)\\) と比較して</p>\\[\\boxed{x_c\\simeq\\frac{r\\delta}{3m}},\\quad \\boxed{\\omega\\simeq\\sqrt{\\frac{3mg}{(M+m)r}}},\\quad \\boxed{P\\simeq2\\pi\\sqrt{\\frac{(M+m)r}{3mg}}}.\\]<p>ばねがなくても、半径が減少するほど遠心力が強くなるため復元力が生じます。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>初期位置は振動の中心より \\(x_c\\) だけ上で、速さは0です。振幅は \\(x_c\\) であり、</p>\\[\\boxed{x(t)\\simeq x_c(1-\\cos\\omega t)},\\qquad x_{\\max}\\simeq2x_c=\\frac{2r\\delta}{3m}.\\]<p>従って無次元表示は</p>\\[\\frac{x}{x_{\\max}}\\simeq\\frac{1-\\cos(2\\pi t/P)}2.\\]<figure><svg viewBox=\"0 0 420 210\" role=\"img\" aria-label=\"無次元変位は0から出発し半周期で1、1周期で0に戻る。2周期分のグラフ。\"><g fill=\"none\" stroke=\"#526575\"><path d=\"M48 18V160H400l-7-4m7 4-7 4M48 18l-4 7m4-7 4 7\"/><path d=\"M48 100H388M48 40H388\" stroke-dasharray=\"4 4\" stroke=\"#aab4be\"/></g><path d=\"M48.00 160.00 L50.13 159.82 L52.25 159.26 L54.38 158.34 L56.50 157.06 L58.63 155.43 L60.75 153.46 L62.88 151.16 L65.00 148.54 L67.13 145.62 L69.25 142.43 L71.38 138.97 L73.50 135.27 L75.63 131.35 L77.75 127.24 L79.88 122.96 L82.00 118.54 L84.13 114.01 L86.25 109.39 L88.38 104.71 L90.50 100.00 L92.63 95.29 L94.75 90.61 L96.88 85.99 L99.00 81.46 L101.13 77.04 L103.25 72.76 L105.38 68.65 L107.50 64.73 L109.63 61.03 L111.75 57.57 L113.88 54.38 L116.00 51.46 L118.13 48.84 L120.25 46.54 L122.38 44.57 L124.50 42.94 L126.63 41.66 L128.75 40.74 L130.88 40.18 L133.00 40.00 L135.13 40.18 L137.25 40.74 L139.38 41.66 L141.50 42.94 L143.63 44.57 L145.75 46.54 L147.88 48.84 L150.00 51.46 L152.13 54.38 L154.25 57.57 L156.38 61.03 L158.50 64.73 L160.63 68.65 L162.75 72.76 L164.88 77.04 L167.00 81.46 L169.13 85.99 L171.25 90.61 L173.38 95.29 L175.50 100.00 L177.63 104.71 L179.75 109.39 L181.88 114.01 L184.00 118.54 L186.13 122.96 L188.25 127.24 L190.38 131.35 L192.50 135.27 L194.63 138.97 L196.75 142.43 L198.88 145.62 L201.00 148.54 L203.13 151.16 L205.25 153.46 L207.38 155.43 L209.50 157.06 L211.63 158.34 L213.75 159.26 L215.88 159.82 L218.00 160.00 L220.13 159.82 L222.25 159.26 L224.38 158.34 L226.50 157.06 L228.63 155.43 L230.75 153.46 L232.88 151.16 L235.00 148.54 L237.13 145.62 L239.25 142.43 L241.38 138.97 L243.50 135.27 L245.63 131.35 L247.75 127.24 L249.88 122.96 L252.00 118.54 L254.13 114.01 L256.25 109.39 L258.38 104.71 L260.50 100.00 L262.63 95.29 L264.75 90.61 L266.88 85.99 L269.00 81.46 L271.13 77.04 L273.25 72.76 L275.38 68.65 L277.50 64.73 L279.63 61.03 L281.75 57.57 L283.88 54.38 L286.00 51.46 L288.13 48.84 L290.25 46.54 L292.38 44.57 L294.50 42.94 L296.63 41.66 L298.75 40.74 L300.88 40.18 L303.00 40.00 L305.13 40.18 L307.25 40.74 L309.38 41.66 L311.50 42.94 L313.63 44.57 L315.75 46.54 L317.88 48.84 L320.00 51.46 L322.13 54.38 L324.25 57.57 L326.38 61.03 L328.50 64.73 L330.63 68.65 L332.75 72.76 L334.88 77.04 L337.00 81.46 L339.13 85.99 L341.25 90.61 L343.38 95.29 L345.50 100.00 L347.63 104.71 L349.75 109.39 L351.88 114.01 L354.00 118.54 L356.13 122.96 L358.25 127.24 L360.38 131.35 L362.50 135.27 L364.63 138.97 L366.75 142.43 L368.88 145.62 L371.00 148.54 L373.13 151.16 L375.25 153.46 L377.38 155.43 L379.50 157.06 L381.63 158.34 L383.75 159.26 L385.88 159.82 L388.00 160.00\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.5\"/><g font-size=\"13\"><text x=\"32\" y=\"164\">0</text><text x=\"16\" y=\"104\">1/2</text><text x=\"30\" y=\"44\">1</text><path d=\"M133 160v5\" stroke=\"#526575\"/><text x=\"133\" y=\"181\" text-anchor=\"middle\">0.5</text><path d=\"M218 160v5\" stroke=\"#526575\"/><text x=\"218\" y=\"181\" text-anchor=\"middle\">1</text><path d=\"M303 160v5\" stroke=\"#526575\"/><text x=\"303\" y=\"181\" text-anchor=\"middle\">1.5</text><path d=\"M388 160v5\" stroke=\"#526575\"/><text x=\"388\" y=\"181\" text-anchor=\"middle\">2</text></g><text x=\"8\" y=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">x/x<tspan font-size=\"72%\" baseline-shift=\"sub\" font-style=\"normal\">max</tspan></text><text x=\"390\" y=\"202\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:16px\">t/P</text></svg><figcaption>図2　変位の無次元グラフ。半周期で最大、1周期で初期位置に戻る。</figcaption></figure>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問2の厳密式に \\(x_{\\max}/r=0.00400/0.300\\) を代入します。</p>\\[\\delta=m\\left[\\frac{2-x_{\\max}/r}{2(1-x_{\\max}/r)^2}-1\\right]\\simeq\\boxed{0.204\\,\\mathrm g}.\\]<p>一次近似では問4の関係を逆に使います。</p>\\[\\delta\\simeq\\frac{3mx_{\\max}}{2r}=\\boxed{0.200\\,\\mathrm g}.\\]<p>近似による差は約2%です。周期は</p>\\[P\\simeq2\\pi\\sqrt{\\frac{(0.0300+0.0100)0.300}{3(0.0100)10.0}}=\\frac{2\\pi}{5}\\,\\mathrm s\\simeq\\boxed{1.26\\,\\mathrm s}.\\]<p>\\(\\delta/m\\simeq0.020\\)、\\(x_{\\max}/r\\simeq0.0133\\) なので、小さい量として扱う近似と整合します。</p>"
+    }
+  ],
+  "numericalResult": "蜂の質量：厳密式0.204 g、一次近似0.200 g。周期の最低次近似1.26 s。",
+  "animation": {
+    "kind": "shm-682",
+    "afterQuestion": 5,
+    "params": {
+      "M": 0.03,
+      "m": 0.01,
+      "r": 0.3,
+      "g": 10,
+      "ratio": 0.02,
+      "duration": 7
+    },
+    "caption": "図3　上面は実際の半径変化、側面は吊り荷の変位を拡大して表示。変位グラフは一次近似。",
+    "learningGoal": "蜂の質量を変えると振幅は比例して変わるが、周期は最低次で変わらないことを確かめる。"
+  },
+  "lecture": {
+    "title": "大学入門：有効ポテンシャルと惑星の動径振動",
+    "html": "<p>糸の長さが一定なので、動径 \\(\\rho=r-x\\) を使うと吊り荷は反対向きに同じ速さで動きます。角運動量 \\(J=M\\rho v_\\theta\\) は保存します。力学的エネルギーは定数を除いて</p>\\[E=\\tfrac12(M+m+\\delta)\\dot\\rho^2+U(\\rho),\\qquad U(\\rho)=\\frac{J^2}{2M\\rho^2}+(m+\\delta)g\\rho.\\]<p>この \\(U\\) を有効ポテンシャルと呼びます。微分して \\(U'(\\rho_e)=0\\) とおくと、円運動を保つ半径は</p>\\[\\rho_e=r\\left(\\frac{m}{m+\\delta}\\right)^{1/3}.\\]<p>さらに \\(U''(\\rho_e)=3(m+\\delta)g/\\rho_e>0\\) なので安定な極小です。その近くの微小振動では角振動数の二乗はこの曲率を動径運動の有効質量 \\(M+m+\\delta\\) で割った値になります。これを \\(\\delta\\to0\\) とすると問3の結果です。</p><p>質量 \\(M\\) の惑星を質量 \\(M_s\\) の中心天体の周りで考える場合も、保存角運動量 \\(J\\) を用いて \\(U_{\\mathrm{grav}}=J^2/(2M\\rho^2)-GM_sM/\\rho\\) と書けます。円軌道半径 \\(R\\) では \\(J^2/M=GM_sMR\\)、曲率は \\(GM_sM/R^3\\) です。従って微小な動径振動の角振動数は \\(\\sqrt{GM_s/R^3}\\)、円軌道の角速度と一致します。吊り荷の装置では重力項が距離に比例し、惑星では距離の逆数になるため曲率は異なります。どちらも中心力と角運動量保存によって円運動の安定性を調べられます。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>ばねを使わずに荷重の変化を変位へ変換できる装置です。中心力のもとで円軌道が安定かどうかを調べる有効ポテンシャルの考え方は天体力学にも用いられます。おじさんは惑星の運動と同じ法則を使って、蜂の質量を求めることにしました。宇宙から蜂まで、面積速度は一定です。</p>"
+  },
+  "sources": [
+    {
+      "title": "早稲田大学 2020年度理工物理 第2問（ユーザー提示画像）",
+      "url": "https://www.waseda.jp/inst/admission/undergraduate/past-test/",
+      "scope": "提示画像7–9頁の一般的な装置・中心力と微小負荷の論点を確認。大学の二次利用案内を参照。原文・原図・原数値・設問配列は使用しない。"
+    },
+    {
+      "title": "Douglas Cline, Variational Principles in Classical Mechanics, 11.10",
+      "url": "https://quadriviumpress.com/variationalPrinciples/ch-11-conservative-two-body-central-forces/",
+      "scope": "穴付き水平台と吊り質量の一般機構・円運動の安定性・有効ポテンシャルを独立資料で確認。図と説明は自作。"
+    }
+  ],
+  "rightsReview": "origin: inspired。早稲田大学の過去問利用案内は二次利用に許諾処理が必要と明示。原文・原図・固有設問配列を使用せず、独立資料の一般機構と法則に基づき、質量比・エネルギーによる厳密逆算・無次元グラフ・発展を独立設計。",
+  "verification": "高校範囲で自己試解。エネルギーの厳密式、加速度の一次展開、振幅・周期・単位・極限を独立検算。固有単体とブラウザ検査を追加。人間による独立試解は未実施。",
+  "questionFormats": [
+    "numerical",
+    "graph"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      4
+    ]
+  }
+}
