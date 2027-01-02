@@ -17,7 +17,7 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceA
 export function graphic(p,s){
  const maxX=state(p,2,p.duration).x;
  const shift=220*Math.min(1,s.x/Math.max(maxX,1));
- return '<svg viewBox="0 0 400 130" role="img" aria-label="導体棒がレール上を移動する。通電中はダイオードを強調。"><g fill="none" stroke="#536575" stroke-width="2"><path d="M42 34H370M42 98H370M42 34V56M42 76V98"/><path d="M32 56L42 76L52 56Z M32 76H52" stroke="'+(s.I>0?'#a65a2c':'#536575')+'"/></g><path d="M'+(92+shift)+' 34V98" stroke="#17678d" stroke-width="7"/><g fill="#263746" font-size="13"><text x="18" y="19">D</text><text x="155" y="19">斜面下向き →</text><text x="195" y="119" text-anchor="middle">'+(s.I>0?'通電・電磁制動':'電流なし')+'</text></g></svg>';
+ return '<svg viewBox="0 0 400 130" role="img" aria-label="導体棒がレール上を移動する。通電中はダイオードを強調。"><g fill="none" stroke="#536575" stroke-width="2"><path d="M42 34H370M42 98H370M42 34V56M42 76V98"/><path d="M32 76L42 56L52 76Z M32 56H52" stroke="'+(s.I>0?'#a65a2c':'#536575')+'"/></g><path d="M'+(92+shift)+' 34V98" stroke="#17678d" stroke-width="7"/><g fill="#263746" font-size="13"><text x="18" y="19">D</text><text x="155" y="19">斜面下向き →</text><text x="195" y="119" text-anchor="middle">'+(s.I>0?'通電・電磁制動':'電流なし')+'</text></g></svg>';
 }
 export function graph(p,f,s){
  const X=t=>45+300*t/p.duration,Y=v=>135-110*v/state(p,2,0).vinf;
