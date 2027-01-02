@@ -1,0 +1,154 @@
+{
+  "id": "EM-370",
+  "title": "ダイオードを次々とつなぎ替えるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "直流回路",
+    "コンデンサー",
+    "電磁誘導",
+    "運動方程式",
+    "保存則",
+    "場合分け",
+    "グラフ"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 40,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-OHM-01",
+    "EM-KIRCHHOFF-01",
+    "EM-CAP-SERIES-01",
+    "EM-CAP-ENERGY-01",
+    "EM-POWER-01",
+    "EM-MOTIONAL-01",
+    "EM-MAG-FORCE-01"
+  ],
+  "prerequisites": [
+    "キルヒホッフの法則",
+    "コンデンサーの電荷保存",
+    "電力・仕事",
+    "電磁誘導と運動方程式"
+  ],
+  "assumptions": [
+    "ダイオードは同一の折線特性を持ち、逆方向の電流や絶縁破壊は考えない。",
+    "電源・導線・レール・棒の抵抗、回路の自己誘導、摩擦、空気抵抗は無視する（明示した抵抗とダイオード内部抵抗を除く）。"
+  ],
+  "problem": "<p>おじさんは、同じ種類のダイオードを使い、回路を次々と組み替えた。ダイオードはA端子からC端子へ向かう電流だけを通す素子とする。AのCに対する電位差を \\(u\\)、電流を \\(I\\) とすると、次の折線モデルに従う。</p>\\[I=\\begin{cases}0 &(u\\le V_T)\\\\(u-V_T)/r &(u&gt;V_T)\\end{cases}\\]<p>\\(V_T&gt;0\\) はしきい電圧、\\(r&gt;0\\) は内部抵抗であり、すべてのダイオードで等しい。通電中の電圧は一定の電圧降下 \\(V_T\\) と抵抗による電圧降下 \\(rI\\) の和とみなせる。</p><p><strong>装置A</strong>　起電力 \\(E\\) の電源、D₁、抵抗 \\(R\\) を直列につなぎ、抵抗と並列にD₂とスイッチSの直列枝を設ける。D₁の向きは電源正極から接続点Pへ、D₂はPから電源負極へ向かう。電源負極の電位を0とする。</p><p><strong>装置B</strong>　容量 \\(C_1,C_2\\) の二つのコンデンサーを直列につなぐ。上端Xは切替スイッチS₁で電源の正極（B側）または抵抗 \\(R\\)（A側）に接続できる。下端は電源負極と抵抗下端に接続し、電位0とする。中点をYとする。XからYに向かうダイオードDとスイッチS₂を \\(C_1\\) に並列接続する。初めは両容量とも無電荷である。電源の起電力は装置Aと同じである。</p><p><strong>装置C</strong>　水平面となす角 \\(\\theta\\;(0&lt;\\theta&lt;\\pi/2)\\) の斜面に、間隔 \\(\\ell\\) の平行な導体レールを置き、上端をダイオードでつなぐ。質量 \\(m\\) の導体棒はレールと直交したまま滑らかに移動できる。磁束密度 \\(B\\) の鉛直上向き一様磁場をかける。棒が斜面を下るときの誘導起電力がダイオードの順方向となるように接続する。レールは十分長い。斜面下向きを正とし、重力加速度を \\(g\\) とする。いずれも理想化した紙上の実験である。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 535\" role=\"img\" aria-label=\"三つの装置。Aは直列ダイオードと抵抗および開閉可能な並列ダイオード。Bは直列容量と上側容量を短絡せずダイオードでバイパスする回路。Cは鉛直磁場内の傾斜レールと導体棒。\">\n<g fill=\"none\" stroke=\"#536575\" stroke-width=\"1.8\" stroke-linejoin=\"round\">\n<path d=\"M45 65V38H110M130 38H195H250M275 38H302M322 38H355V126H45V83M195 38V67M195 93V126M45 67V65M45 83V78\"/>\n<path d=\"M34 67H56M39 78H51M110 29L130 38L110 47Z M130 29V47M302 29L322 38L302 47Z M322 29V47M250 38L274 26\"/>\n<rect x=\"187\" y=\"67\" width=\"16\" height=\"26\"/>\n<path d=\"M20 148H380\" stroke=\"#aab5be\"/>\n<path d=\"M65 209V182H310V204M310 214V257M310 267V304H30M65 209L96 229M30 229V269M30 282V304M18 269H42M24 282H36M96 229V257M96 281V304M180 182V242H215M235 242H258M283 242H310M298 204H322M298 214H322M298 257H322M298 267H322M215 233L235 242L215 251Z M235 233V251M258 242L282 230\"/>\n<rect x=\"88\" y=\"257\" width=\"16\" height=\"24\"/>\n<path d=\"M20 320H380\" stroke=\"#aab5be\"/>\n<path d=\"M57 487L214 359L351 397L194 525M57 487L194 525M214 359L265 373M291 380L351 397\" />\n<path d=\"M265 366L291 380L261 384Z M294 371L289 389\" />\n<path d=\"M118 437L255 475\" stroke=\"#17678d\" stroke-width=\"6\"/>\n<path d=\"M337 482V422m-5 9 5-9 5 9\" stroke=\"#a65a2c\" stroke-width=\"2\"/>\n<path d=\"M97 470L65 496m3-9-3 9 9-1\" stroke=\"#17678d\"/>\n<path d=\"M22 515H93L53 482\" stroke=\"#8795a0\" stroke-dasharray=\"4 3\"/>\n<path d=\"M65 515A28 28 0 0 0 59 497\" stroke=\"#8795a0\"/>\n</g><g fill=\"#263746\"><circle cx=\"195\" cy=\"38\" r=\"3\"/><circle cx=\"195\" cy=\"126\" r=\"3\"/><circle cx=\"250\" cy=\"38\" r=\"3\"/><circle cx=\"275\" cy=\"38\" r=\"3\"/><circle cx=\"65\" cy=\"209\" r=\"3\"/><circle cx=\"30\" cy=\"229\" r=\"3\"/><circle cx=\"96\" cy=\"229\" r=\"3\"/><circle cx=\"180\" cy=\"182\" r=\"3\"/><circle cx=\"310\" cy=\"242\" r=\"3\"/><circle cx=\"96\" cy=\"304\" r=\"3\"/><circle cx=\"258\" cy=\"242\" r=\"3\"/><circle cx=\"283\" cy=\"242\" r=\"3\"/></g>\n<g fill=\"#263746\" font-size=\"13\">\n<text x=\"15\" y=\"19\">装置 A</text><text x=\"95\" y=\"25\">D₁</text><text x=\"299\" y=\"25\">D₂</text><text x=\"250\" y=\"18\">S</text><text x=\"20\" y=\"59\"><tspan class=\"svg-math-label\">E</tspan></text><text x=\"211\" y=\"83\"><tspan class=\"svg-math-label\">R</tspan></text><text x=\"172\" y=\"28\">P</text><text x=\"205\" y=\"122\">0 V</text>\n<text x=\"15\" y=\"168\">装置 B</text><text x=\"192\" y=\"174\">X</text><text x=\"324\" y=\"213\"><tspan class=\"svg-math-label\">C</tspan>₁</text><text x=\"324\" y=\"266\"><tspan class=\"svg-math-label\">C</tspan>₂</text><text x=\"321\" y=\"246\">Y</text><text x=\"48\" y=\"201\">S₁</text><text x=\"13\" y=\"220\">B</text><text x=\"102\" y=\"222\">A</text><text x=\"7\" y=\"260\"><tspan class=\"svg-math-label\">E</tspan></text><text x=\"110\" y=\"274\"><tspan class=\"svg-math-label\">R</tspan></text><text x=\"216\" y=\"229\">D</text><text x=\"261\" y=\"222\">S₂</text><text x=\"320\" y=\"300\">0 V</text>\n<text x=\"15\" y=\"341\">装置 C</text><text x=\"259\" y=\"354\">D</text><text x=\"149\" y=\"431\">導体棒</text><text x=\"348\" y=\"447\"><tspan class=\"svg-math-label\">B</tspan></text><text x=\"70\" y=\"456\"><tspan class=\"svg-math-label\">x</tspan></text><text x=\"39\" y=\"511\"><tspan class=\"svg-math-label\">θ</tspan></text><text x=\"263\" y=\"504\">レール</text><text x=\"223\" y=\"467\"><tspan class=\"svg-math-label\">ℓ</tspan></text>\n</g></svg>",
+    "caption": "図1　三つの装置。A、Bのスイッチは操作前の接続を模式的に示す。Cは斜面上の配置。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>装置Aのスイッチを開いたときのPの電位を \\(U_o\\)、閉じたときの電位を \\(U_c\\) と測定した。開いたときにD₁は通電し、閉じたときにはD₁、D₂ともに通電している。この二つの測定値と \\(E,R\\) を用いて \\(r,V_T\\) を求めよ。測定値から通電の仮定を確認する条件も述べよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>装置BでS₁をB側にし、S₂を開いたまま十分待つ。その後S₂を閉じる。閉じる直前のX、Y間の電圧を \\(u_i\\) とし、\\(u_i&gt;V_T\\) であるとする。ダイオードを通ってYへ移動する電気量 \\(q\\) と、その間にダイオードで消費される電気エネルギー \\(W_B\\) を求めよ。電圧と移動電気量の関係をグラフにして、面積を利用せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問2の操作が終わった後、S₂を閉じたままS₁をA側へ切り替える。十分時間が経過したときのYの電位 \\(U_f\\) を求めよ。切替後にダイオードを通じた電荷移動が起こらない理由を説明せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>装置Cの棒を静かに放す。速度 \\(v\\ge0\\) に対する加速度 \\(a\\) のグラフを描き、折れ曲がる速さ \\(v_*\\) と十分時間が経過したときの速さ \\(v_\\infty\\) を求めよ。さらに終端速度に達したとみなせる区間で、棒が単位距離だけ動く間に消費されるエネルギーのうち、一定電圧降下 \\(V_T\\) の部分が占める割合 \\(\\eta\\) を求めよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>おじさんが記録した装置Aの測定値は \\(E=3.0\\,\\mathrm V, R=2.0\\,\\Omega, U_o=1.2\\,\\mathrm V,U_c=1.0\\,\\mathrm V\\) であった。装置Bは \\(C_1=C_2=2.0\\,\\mu\\mathrm F\\)、装置Cは \\(m=0.10\\,\\mathrm{kg},\\ell=0.50\\,\\mathrm m,B=1.25\\,\\mathrm T\\)、\\(\\sin\\theta=0.60,\\cos\\theta=0.80,g=10\\,\\mathrm{m/s^2}\\) とする。各装置の抵抗以外の抵抗値は最初の測定で得たものを使う。\\(V_T,r,q,W_B,U_f,v_*,v_\\infty,\\eta\\) を求め、終端速度でのダイオードの消費電力も計算せよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>Sを開くと、D₁と抵抗を通る電流は \\(U_o/R\\) です。電圧の関係は</p>\\[E=V_T+r\\frac{U_o}{R}+U_o.\\]<p>Sを閉じるとD₂の電流は \\((U_c-V_T)/r\\) で、D₁を流れる電流はこの電流と抵抗の電流の和です。</p>\\[\\frac{E-U_c-V_T}{r}=\\frac{U_c}{R}+\\frac{U_c-V_T}{r}.\\]<p>両辺に \\(r\\) を掛けると、しきい電圧が消去されます。</p>\\[E=\\left(2+\\frac rR\\right)U_c,\\qquad\\boxed{r=R\\left(\\frac E{U_c}-2\\right)}.\\]\\[\\boxed{V_T=E-\\left(1+\\frac rR\\right)U_o}.\\]<p>得られた値が \\(r&gt;0,V_T&gt;0\\) を満たし、\\(U_o&gt;0\\)、\\(U_c&gt;V_T\\) であることを確認します。閉状態ではD₁の電流は二つの正の枝電流の和なので、D₁の通電条件も満たします。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>S₂が開いている間、Yにつながる極板の電荷の和は0です。直列容量に蓄えられる電気量の大きさは \\(C_1C_2E/(C_1+C_2)\\) なので、</p>\\[u_i=\\frac{C_2E}{C_1+C_2}.\\]<p>S₂を閉じた後、ダイオードを通過した電気量を途中で \\(q'\\)、そのときのYの電位を \\(U\\) とします。Xの電位は電源により \\(E\\) です。Y側の極板の電荷の和は</p>\\[q'=C_1(U-E)+C_2U.\\]<p>XとYの間の電圧 \\(u=E-U\\) を使って整理すると、</p>\\[u=u_i-\\frac{q'}{C_1+C_2}.\\]<p>通電が進むにつれて電圧は低下し、\\(u=V_T\\) に近づくと電流が0に近づきます。したがって最終的な移動量は</p>\\[\\boxed{q=(C_1+C_2)(u_i-V_T)}.\\]<figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 170\" role=\"img\" aria-label=\"移動電気量に対してダイオード電圧が初期値からしきい値まで直線的に減少し、下の台形の面積がエネルギーとなる\"><path d=\"M48 17V137H318\" stroke=\"#536575\" fill=\"none\" stroke-width=\"1.5\"/><path d=\"M48 31L257 82V137H48Z\" fill=\"#e1edf4\"/><path d=\"M48 31L257 82\" stroke=\"#17678d\" stroke-width=\"2.5\"/><path d=\"M48 82H257V137\" stroke=\"#8795a0\" stroke-dasharray=\"4 3\" fill=\"none\"/><g font-size=\"13\" fill=\"#263746\"><text x=\"20\" y=\"17\"><tspan class=\"svg-math-label\">u</tspan></text><text x=\"31\" y=\"33\"><tspan class=\"svg-math-label\">u</tspan>ᵢ</text><text x=\"20\" y=\"85\"><tspan class=\"svg-math-label\">V</tspan>ₜ</text><text x=\"40\" y=\"151\">0</text><text x=\"252\" y=\"151\"><tspan class=\"svg-math-label\">q</tspan></text><text x=\"308\" y=\"153\"><tspan class=\"svg-math-label\">q</tspan>′</text><text x=\"155\" y=\"110\">消費エネルギー</text></g></svg><figcaption>図2　電圧と移動電気量の関係。</figcaption></figure><p>電気量がわずかに移動する間の消費エネルギーは電圧と移動電気量の積です。グラフの台形の面積から</p>\\[\\boxed{W_B=\\frac{u_i+V_T}{2}q=\\frac{C_1+C_2}{2}(u_i^2-V_T^2)}.\\]<p>ここでは抵抗成分だけでなく、一定電圧降下の部分の消費も含めています。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>切替直前はXの電位が \\(E\\)、Yの電位が \\(E-V_T\\) です。Xが抵抗を通じて放電する際、まずダイオードに電流が流れないと仮定してY側の電荷保存を適用します。Xの電位を \\(X\\)、Yを \\(U\\) とすると、</p>\\[q=(C_1+C_2)U-C_1X,\\qquad U=\\frac{q+C_1X}{C_1+C_2}.\\]<p>このときのダイオードの電圧は</p>\\[X-U=\\frac{C_2X-q}{C_1+C_2}.\\]<p>抵抗への放電でXは \\(E\\) から0へ単調に減少します（Yが孤立した場合のXから見た合成容量は正）。したがって電圧も切替直前の \\(V_T\\) から減少し、再通電しません。仮定と一致します。Xが0になった状態では</p>\\[\\boxed{U_f=\\frac{q}{C_1+C_2}=u_i-V_T}.\\]<p>上側のコンデンサーと下側のコンデンサーには、Yを正側とする同じ電位差が残ります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>磁場のレール面に垂直な成分は \\(B\\cos\\theta\\) です。\\(k=B\\ell\\cos\\theta\\) とおきます。棒が下ると磁束が増えるので、誘導電流はその増加を打ち消す向きに流れ、棒は斜面上向きの磁気力を受けます。誘導起電力と磁気力の斜面成分の大きさは</p>\\[u=kv,\\qquad F=kI.\\]<p>しきい電圧に達するまでは電流が0です。その後は \\(I=(kv-V_T)/r\\) です。斜面下向きを正とすると、</p>\\[\\boxed{a=\\begin{cases}g\\sin\\theta &(0\\le v\\le v_*)\\\\g\\sin\\theta-\\dfrac{k}{mr}(kv-V_T)&(v&gt;v_*)\\end{cases}},\\quad\\boxed{v_*=\\frac{V_T}{k}}.\\]<figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 170\" role=\"img\" aria-label=\"加速度は速度のしきい値までは一定で、その後直線的に低下して終端速度でゼロになる\"><path d=\"M49 17V145M49 111H330\" fill=\"none\" stroke=\"#536575\" stroke-width=\"1.5\"/><path d=\"M49 35H110L302 137\" stroke=\"#17678d\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M110 35V111\" stroke=\"#8795a0\" stroke-dasharray=\"4 3\"/><g font-size=\"13\" fill=\"#263746\"><text x=\"20\" y=\"15\"><tspan class=\"svg-math-label\">a</tspan></text><text x=\"8\" y=\"29\"><tspan class=\"svg-math-label\">g</tspan> sin θ</text><text x=\"35\" y=\"125\">0</text><text x=\"102\" y=\"128\"><tspan class=\"svg-math-label\">v</tspan>∗</text><text x=\"244\" y=\"103\"><tspan class=\"svg-math-label\">v</tspan>∞</text><text x=\"325\" y=\"104\"><tspan class=\"svg-math-label\">v</tspan></text></g></svg><figcaption>図3　速度によって制動が働き始める。</figcaption></figure><p>加速度が0となる速度に向かって棒は加速します。</p>\\[\\boxed{v_\\infty=\\frac{V_T}{k}+\\frac{mgr\\sin\\theta}{k^2}},\\qquad I_\\infty=\\frac{mg\\sin\\theta}{k}.\\]<p>ダイオード全体の電力は \\(uI=(V_T+rI)I\\) です。一定電圧降下の部分は \\(V_TI\\)、抵抗部分は \\(rI^2\\) です。単位距離の移動時間は両者で同じなので、割合は電力の比で求められます。</p>\\[\\boxed{\\eta=\\frac{V_T}{kv_\\infty}=\\frac{V_T}{V_T+rI_\\infty}}.\\]<p>終端速度では運動エネルギーが変化せず、単位距離で失われる位置エネルギー \\(mg\\sin\\theta\\) がすべてダイオードで消費されます。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>装置Aの式へ測定値を代入すると、</p>\\[r=2.0(3.0/1.0-2)=2.0\\,\\Omega,\\quad V_T=3.0-2(1.2)=0.60\\,\\mathrm V.\\]<p>\\(U_c=1.0\\,\\mathrm V&gt;V_T\\) で、仮定した通電状態は正しいです。装置Bでは \\(u_i=1.5\\,\\mathrm V\\) なので、</p>\\[q=4.0\\times10^{-6}(1.5-0.60)=3.6\\,\\mu\\mathrm C,\\]\\[W_B=\\frac{1.5+0.60}{2}(3.6\\times10^{-6})\\simeq3.8\\,\\mu\\mathrm J,\\]\\[U_f=1.5-0.60=0.90\\,\\mathrm V.\\]<p>装置Cでは \\(k=1.25\\cdot0.50\\cdot0.80=0.50\\,\\mathrm{T\\,m}\\) で、\\(mg\\sin\\theta=0.60\\,\\mathrm N\\) です。</p>\\[v_*=1.2\\,\\mathrm{m/s},\\qquad v_\\infty=1.2+\\frac{0.60\\cdot2.0}{0.50^2}=6.0\\,\\mathrm{m/s}.\\]<p>終端電流は \\(I_\\infty=0.60/0.50=1.2\\,\\mathrm A\\) です。</p>\\[\\boxed{\\eta=0.20},\\qquad\\boxed{P=kv_\\infty I_\\infty=3.6\\,\\mathrm W}.\\]<p>一定電圧降下の部分は \\(0.72\\,\\mathrm W\\)、抵抗部分は \\(2.88\\,\\mathrm W\\) で、合計は重力の仕事率 \\(mgv_\\infty\\sin\\theta=3.6\\,\\mathrm W\\) と一致します。</p>"
+    }
+  ],
+  "numericalResult": "問5：\\(V_T=0.60\\,\\mathrm V, r=2.0\\,\\Omega,q=3.6\\,\\mu\\mathrm C,W_B\\simeq3.8\\,\\mu\\mathrm J,U_f=0.90\\,\\mathrm V,v_*=1.2\\,\\mathrm{m/s},v_\\infty=6.0\\,\\mathrm{m/s},\\eta=20\\%,P=3.6\\,\\mathrm W\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      2,
+      4
+    ],
+    "qualitative": [
+      1,
+      3
+    ]
+  },
+  "animation": {
+    "kind": "em-370-diode-slope",
+    "afterQuestion": 5,
+    "params": {
+      "m": 0.1,
+      "k": 0.5,
+      "gSin": 6,
+      "r": 2,
+      "vt": 0.6,
+      "duration": 5
+    },
+    "caption": "図4　棒の滑走と電流開始。速度がしきい値を超えると制動が働く。",
+    "learningGoal": "しきい電圧を変えて、等加速度区間、通電の開始と終端速度の変化を確かめる。"
+  },
+  "lecture": {
+    "title": "しきい値を境に切り替わる運動方程式",
+    "html": "<p>問4の加速度と速度の関係を時間関数として解きます。\\(a_0=g\\sin\\theta\\)、\\(k=B\\ell\\cos\\theta\\) とおくと、通電開始時刻は \\(t_*=V_T/(ka_0)\\) です。これ以前は \\(v=a_0t\\) です。</p><p>通電後は速度の時間微分を用いて、</p>\\[\\frac{dv}{dt}=-\\frac{k^2}{mr}(v-v_\\infty),\\qquad \\tau=\\frac{mr}{k^2}.\\]<p>\\(v-v_\\infty\\) が0に近づく割合は、そのずれ自身に比例します。両辺に積分因子 \\(\\exp((t-t_*)/\\tau)\\) を掛けると積の微分が0となるため、\\(v(t_*)=v_*\\) より</p>\\[v(t)=v_\\infty-(v_\\infty-v_*)e^{-(t-t_*)/\\tau}.\\]<p>初期条件を満たし、微分すれば運動方程式に戻ります。加速度は開始時の \\(a_0\\) から連続的に減少します。位置は速度の積分で、\\(s=t-t_*\\)、\\(x_*=a_0t_*^2/2\\) とすると</p>\\[x=x_*+v_\\infty s-(v_\\infty-v_*)\\tau(1-e^{-s/\\tau}).\\]<p>本問の数値では \\(t_*=0.20\\,\\mathrm s,\\tau=0.80\\,\\mathrm s\\) です。しきい値を0とすれば初めから抵抗負荷による磁気制動になります。実際のダイオードでは電流電圧特性は滑らかで温度にも依存するため、折線モデルの鋭い境界は近似です。また回路の自己誘導を無視できない場合には電流の時間変化も考える必要があります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>ダイオードによる整流や電圧制限は、電源回路や保護回路で利用されます。一定の順方向電圧降下と内部抵抗に分けたモデルは、回路の動作を見通すための近似です。運動する導体の起電力を電流に変えると、電磁制動によって運動のエネルギーを電気エネルギーへ移せます。</p><p>おじさんはダイオードの特性を測り、電荷を残し、最後には導体棒を坂から滑らせて電力を消費させた。最初から最後まで同じダイオードを使うことだけは一貫していた。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京工業大学 2023年度前期 物理第2問（着想元・提示画像）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "提示画像5–8頁の三装置の機能的接続・配置を確認。現公式ページでは当該年度の原本を確認できず。二次利用申請フォームを確認（2027-01-02）、フォーム詳細と許諾は未確認。原文・原図・原題の個別設問配列は使用せず、校正から始まる別の測定・エネルギー問題として独立設計。"
+    },
+    {
+      "title": "University of Massachusetts Amherst, Fundamentals of Electrical Engineering, 4.4 Diode Circuit Models",
+      "url": "https://openbooks.library.umass.edu/funee/chapter/4-3/",
+      "scope": "2027-01-02確認。順方向電圧源＋抵抗、逆方向開路の区分線形モデル。図版不使用。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 8.2 Capacitors in Series and in Parallel",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/8-2-capacitors-in-series-and-in-parallel",
+      "scope": "2027-01-02確認。直列容量・電荷保存の一般法則。"
+    },
+    {
+      "title": "OpenStax University Physics Volume 2, 13.3 Motional Emf",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf",
+      "scope": "2027-01-02確認。導体棒の起電力、電磁制動、機械仕事と消費電力。原図不使用。"
+    }
+  ],
+  "rightsReview": "原典の一般的な機能的回路・配置を維持するが、原文・原図・数値・特徴的な設問誘導を使用せず、同一素子の校正、電気量とエネルギー、消費割合を問う独立した測定系列とする。二次利用申請フォームの存在を確認したが許諾は取得していない。原典自体の転載・翻案許諾を得たと表示しない。第三者図版不使用。",
+  "verification": "高校範囲の自己試解、節点電荷保存・電圧の符号・終端条件・エネルギー収支と数値の独立検算。発展の時間解と固有検査を追加。別担当・人間試解、手元ブラウザ目視は未実施。CIはPR参照。"
+}
