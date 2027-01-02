@@ -11,10 +11,16 @@ export default async function check({page,info,ready,p}){
         await player.locator('[data-tunnel-end]').click();
         await expect(out).toContainText('t = 2513 s');
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+        await player.locator('[data-experiment-second]').click();
+        await expect(player.locator('[data-experiment-state]')).toContainText('E/E₀ = 0.5313');
+        await player.locator('[data-experiment-stop]').click();
+        await expect(player.locator('[data-experiment-state]')).toContainText('0.333（静止）');
+        await player.locator('[data-experiment-reset]').click();
+        await expect(player.locator('[data-experiment-state]')).toContainText('衝突 0 回');
         await player.locator('[data-reset]').click();
         await expect(out).toContainText('t = 0 s');
       }
       await page.emulateMedia({media:'print'});
-      await expect(player.locator('svg')).toBeVisible();
+      await expect(player.locator('[data-tunnel-graphic] svg')).toBeVisible();
       await page.emulateMedia({media:'screen'});
 }
