@@ -1,0 +1,146 @@
+{
+  "id": "MEC-712",
+  "title": "倒立振子と戯れるおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "円運動",
+    "拘束条件",
+    "運動方程式",
+    "摩擦",
+    "運動量",
+    "保存則",
+    "衝突",
+    "相対運動"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-CIRCULAR-01",
+    "MEC-POTENTIAL-01",
+    "MEC-MOMENTUM-01",
+    "MEC-RESTITUTION-01",
+    "MEC-FRICTION-01",
+    "MEC-RELATIVE-01"
+  ],
+  "prerequisites": [
+    "力学的エネルギー保存",
+    "円運動の向心加速度",
+    "水平運動量保存",
+    "反発係数",
+    "静止摩擦"
+  ],
+  "assumptions": [
+    "台Aと小球Bの寸法は無視し、棒は質量がなく伸縮しない。棒の両端は滑らかに回転でき、棒が及ぼす力は棒に沿う。台Aは傾かず、床上を水平に運動する。",
+    "壁は滑らかで、床と小球Bの衝突は瞬間的かつ摩擦なし。空気抵抗を無視する。重力加速度の大きさを g とする。"
+  ],
+  "problem": "<p>あるおじさんは、壁際に質量 \\(M\\) の小さな台Aを置き、長さ \\(\\ell\\) の軽い棒を介して質量 \\(m\\) の小球Bを取り付けた。ただし \\(M\\gt m\\) とする。床面上に支点があるものとし、鉛直上向きの線から右へ測った棒の角度を \\(\\theta\\) とする。</p><p>おじさんは棒を角度 \\(\\theta_0\\)（\\(0\\lt\\theta_0\\lt\\pi/2\\)）に傾けて静かに手を離す。\\(c_0=\\cos\\theta_0\\) とおく。まず床とAの間の摩擦を無視する。Aが壁を離れる角度を \\(\\alpha\\)、Bが初めて床と衝突した後に達する最高点の角度を \\(\\beta\\) とする。Bと床の反発係数を \\(e\\)（\\(0\\lt e\\leq1\\)）とする。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 380 250\" role=\"img\" aria-label=\"壁に接する台Aと軽い棒、棒の先にある小球B。鉛直線から右へ角度θ。床は水平。\"><path d=\"M55 25V213H357\" fill=\"none\" stroke=\"#435462\" stroke-width=\"3\"/><rect x=\"55\" y=\"201\" width=\"36\" height=\"12\" rx=\"2\" fill=\"#dde9f3\" stroke=\"#435462\" stroke-width=\"2\"/><path d=\"M73 213L173 93\" stroke=\"#435462\" stroke-width=\"3\"/><circle cx=\"73\" cy=\"213\" r=\"4\" fill=\"#435462\"/><circle cx=\"173\" cy=\"93\" r=\"9\" fill=\"#ecd5b5\" stroke=\"#435462\" stroke-width=\"2\"/><path d=\"M73 213V41M73 164A49 49 0 0 1 104.37 175.36\" stroke=\"#84939f\" stroke-dasharray=\"4 3\" fill=\"none\"/><g font-size=\"15\" fill=\"#263746\"><text x=\"19\" y=\"110\">壁</text><text x=\"109\" y=\"235\">A, <tspan class=\"svg-math-label\">M</tspan></text><text x=\"190\" y=\"88\">B, <tspan class=\"svg-math-label\">m</tspan></text><text x=\"134\" y=\"156\" class=\"svg-math-label\">ℓ</text><text x=\"86\" y=\"158\" class=\"svg-math-label\">θ</text><text x=\"287\" y=\"235\">床</text></g></svg>",
+    "caption": "図1　壁に接する台Aと棒で結ばれた小球B。物体の寸法は模式的に示す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "Aが動かない間、Bの速さを \\(v\\)、棒がBを押す向きを正とした力を \\(F\\) とする。\\(v^2\\) と \\(F\\) を \\(c_0,\\theta\\) などで表せ。壁の反力がなくなるときの \\(\\cos\\alpha/c_0\\) を求めよ。"
+    },
+    {
+      "id": 2,
+      "html": "Aが離脱した後の二物体の水平運動量の和を \\(P\\) とする。\\(P^2\\) を \\(m,g,\\ell,c_0\\) で表せ。Bが床に到達する直前、AとBの水平速度はともに \\(V\\)、Bの下向き速度の大きさは \\(w\\) である。水平速度が等しい理由を述べ、\\(V,w^2\\) を求めよ（答えに \\(P\\) を用いてよい）。"
+    },
+    {
+      "id": 3,
+      "html": "Bが床で反発してから最初に最高点に達するまでを考える。衝突による力学的エネルギーの減少量と \\(\\cos\\beta\\) を求めよ。さらに最高点の高さ \\(h\\) を測定したとき、反発係数 \\(e\\) を推定する式を導け。"
+    },
+    {
+      "id": 4,
+      "html": "別の実験でAと床の間に静止摩擦を設ける。Bを同じ初期角から放すと、\\(\\cos\\theta=c_0/2\\) になるまでAは静止し、その直後に右へ動き始めた。この床の静止摩擦係数 \\(\\mu\\) を求めよ。"
+    },
+    {
+      "id": 5,
+      "html": "\\(M=2.0\\,\\mathrm{kg}\\)、\\(m=1.0\\,\\mathrm{kg}\\)、\\(\\ell=0.80\\,\\mathrm m\\)、\\(c_0=3/4\\)、\\(g=10\\,\\mathrm{m/s^2}\\) とする。摩擦のない実験で \\(h=0.37\\,\\mathrm m\\) であった。離脱時の水平運動量、床衝突直前のAの速さ、推定した \\(e\\)、別の実験の \\(\\mu\\) を有効数字2桁で求めよ。必要なら \\(\\sqrt{55}\\simeq7.42\\) を用いてよい。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>Aが静止する間、BはAを中心とする半径 \\(\\ell\\) の円に沿って運動します。棒の力は速度に垂直で仕事をしないので、重力の位置エネルギーの減少がBの運動エネルギーになります。</p>\\[\\frac12 mv^2=mg\\ell(c_0-\\cos\\theta)\\]\\[v^2=2g\\ell(c_0-\\cos\\theta)\\]<figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 380 225\" role=\"img\" aria-label=\"壁接触中の二物体の自由物体図。Aには重力、床反力、壁反力、棒からの力。Bには重力と棒からの力。棒の力は圧縮を正とする。\"><defs><marker id=\"m712force\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6\" fill=\"#235b82\"/></marker></defs><g fill=\"none\" stroke=\"#235b82\" stroke-width=\"2\" marker-end=\"url(#m712force)\"><path d=\"M95 104V35\"/><path d=\"M95 104V175\"/><path d=\"M95 104H170\"/><path d=\"M95 104L46 163\"/><path d=\"M275 104V175\"/><path d=\"M275 104L324 45\"/></g><circle cx=\"95\" cy=\"104\" r=\"7\" fill=\"#dde9f3\" stroke=\"#435462\"/><circle cx=\"275\" cy=\"104\" r=\"7\" fill=\"#ecd5b5\" stroke=\"#435462\"/><g font-size=\"14\" fill=\"#263746\"><text x=\"107\" y=\"36\" class=\"svg-math-label\">N</text><text x=\"108\" y=\"184\" class=\"svg-math-label\">Mg</text><text x=\"173\" y=\"104\" class=\"svg-math-label\">R</text><text x=\"16\" y=\"168\" class=\"svg-math-label\">F</text><text x=\"288\" y=\"184\" class=\"svg-math-label\">mg</text><text x=\"331\" y=\"42\" class=\"svg-math-label\">F</text><text x=\"95\" y=\"208\" text-anchor=\"middle\">A</text><text x=\"275\" y=\"208\" text-anchor=\"middle\">B</text></g></svg><figcaption>図2　壁接触中の力。棒が押す場合の向きを正として示す。F が負なら棒の力は矢印と逆向き。</figcaption></figure><p>棒に沿って外向きを正とすると、Bの重力の成分は \\(-mg\\cos\\theta\\)、加速度は内向きなので \\(-v^2/\\ell\\) です。よって</p>\\[F-mg\\cos\\theta=-\\frac{mv^2}{\\ell}\\]\\[F=mg(3\\cos\\theta-2c_0)\\]<p>壁の反力を \\(R\\) とするとAの水平方向のつり合いは \\(R=F\\sin\\theta\\) です。壁はAを押せても引けないので、\\(F=0\\) となったときに離脱します。</p>\\[\\boxed{\\frac{\\cos\\alpha}{c_0}=\\frac23}\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>離脱時はAが静止しており、Bの速度は棒に垂直です。その右向き成分は \\(v_\\alpha\\cos\\alpha\\) であるから</p>\\[P=mv_\\alpha\\cos\\alpha\\]\\[P^2=2m^2g\\ell(c_0-\\cos\\alpha)\\cos^2\\alpha\\]\\[\\boxed{P^2=\\frac{8}{27}m^2g\\ell c_0^3}\\]<p>離脱後は水平方向に外力が働かないので、この \\(P\\) が保存します。棒が水平になる瞬間、棒の長さは一定であり、BのAに対する速度は棒に垂直です。従って両物体の水平速度は同じです。</p>\\[(M+m)V=P,\\qquad V=\\frac{P}{M+m}\\]<p>床の高さを位置エネルギーの基準にすると、離脱前も後も壁・床は仕事をしません。Bが床に達する直前までのエネルギー保存は</p>\\[mg\\ell c_0=\\frac12(M+m)V^2+\\frac12mw^2\\]<p>先ほどの \\(V\\) を代入して</p>\\[\\boxed{w^2=2g\\ell c_0-\\frac{P^2}{m(M+m)}}\\]"
+    },
+    {
+      "id": 3,
+      "html": "<p>衝突時は棒が水平で、床からBへの力積は鉛直方向です。棒の水平方向の力積を考えても、棒の長さ一定と水平運動量保存により、A、Bの水平速度は衝突前後で \\(V\\) のままです。一方、Bの鉛直速度は下向き \\(w\\) から上向き \\(ew\\) になります。</p>\\[\\Delta E=\\frac12 m(1-e^2)w^2\\]<p>最高点ではBの鉛直速度が0です。棒が水平ではないので、棒の長さ一定の条件によりBのAに対する水平速度も0です。従って二物体の速度はともに水平右向き \\(V\\) です。衝突直後と最高点で力学的エネルギーを比較すると</p>\\[\\frac12(M+m)V^2+\\frac12me^2w^2=\\frac12(M+m)V^2+mg\\ell\\cos\\beta\\]\\[\\boxed{\\cos\\beta=e^2\\left(c_0-\\frac{P^2}{2m(M+m)g\\ell}\\right)}\\]<p>ここで \\(h=\\ell\\cos\\beta\\) とし、問(2)の \\(P^2\\) を代入します。</p>\\[h=e^2\\ell\\left(c_0-\\frac{4m c_0^3}{27(M+m)}\\right)\\]\\[\\boxed{e=\\sqrt{\\frac{h}{\\ell\\left(c_0-\\frac{4m c_0^3}{27(M+m)}\\right)}}}\\]<p>反発係数は正なので正の平方根を選びます。\\(e\\) を小さくすると、上昇する高さはその二乗に比例して小さくなります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>Aがまだ静止しているので、問(1)の円運動の式がそのまま使えます。滑り出す角度では \\(F=mg(3c_0/2-2c_0)=-mgc_0/2\\) であり、棒はAを右上へ引きます。壁は引く力を出せないので、Aを静止させるのは床の静止摩擦です。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 300 190\" role=\"img\" aria-label=\"壁反力がゼロとなった後で静止する台A。棒の引く力は右上向き、摩擦力は左向き、床反力は上向き、重力は下向き。\"><defs><marker id=\"m712fr\" markerWidth=\"6\" markerHeight=\"6\" refX=\"5\" refY=\"3\" orient=\"auto\"><path d=\"M0 0L6 3L0 6\" fill=\"#235b82\"/></marker></defs><g fill=\"none\" stroke=\"#235b82\" stroke-width=\"2\" marker-end=\"url(#m712fr)\"><path d=\"M130 95V22\"/><path d=\"M130 95V164\"/><path d=\"M130 95H40\"/><path d=\"M130 95L208 42\"/></g><circle cx=\"130\" cy=\"95\" r=\"7\" fill=\"#dde9f3\" stroke=\"#435462\"/><g font-size=\"14\" fill=\"#263746\"><text x=\"142\" y=\"24\" class=\"svg-math-label\">N</text><text x=\"142\" y=\"170\" class=\"svg-math-label\">Mg</text><text x=\"22\" y=\"84\" class=\"svg-math-label\">f</text><text x=\"215\" y=\"42\" class=\"svg-math-label\">−F</text><text x=\"146\" y=\"110\">A</text></g></svg><figcaption>図3　壁反力がなく、静止摩擦で台を支えている段階。</figcaption></figure><p>床からの垂直抗力を \\(N\\)、摩擦力の大きさを \\(f\\) とすると、図3のつり合いより</p>\\[N=Mg+F\\cos\\theta,\\qquad f=-F\\sin\\theta\\]<p>滑り出す直前には \\(f=\\mu N\\) です。ここで \\(\\cos\\theta=c_0/2\\)、\\(\\sin\\theta=\\sqrt{1-c_0^2/4}\\) を用いて</p>\\[N=Mg-\\frac14mgc_0^2\\]\\[f=\\frac12mgc_0\\sqrt{1-c_0^2/4}\\]\\[\\boxed{\\mu=\\frac{mc_0\\sqrt{1-c_0^2/4}}{2(M-mc_0^2/4)}}\\]<p>壁が押す必要のなくなった角度からこの角度までは、角度が増すほど棒の引く水平成分が増え、垂直抗力が減るので、必要な摩擦係数は増加します。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>問(2)より</p>\\[P^2=\\frac{8}{27}(1.0)^2(10)(0.80)\\left(\\frac34\\right)^3=1.0\\]\\[P=1.0\\,\\mathrm{kg\\,m/s},\\qquad V=\\frac{1.0}{3.0}\\simeq0.33\\,\\mathrm{m/s}\\]<p>反発係数の式に代入します。</p>\\[\\ell\\left(c_0-\\frac{4m c_0^3}{27(M+m)}\\right)=0.80\\cdot\\frac{35}{48}\\]\\[e=\\sqrt{\\frac{0.37}{0.80\\cdot35/48}}\\simeq0.80\\]<p>静止摩擦係数は</p>\\[\\mu=\\frac{(3/8)(\\sqrt{55}/8)}{2-9/64}=\\frac{3\\sqrt{55}}{119}\\simeq0.19\\]<p>従って、床を替えると、最初の離脱角 \\(\\alpha=60^\\circ\\) が約 \\(68^\\circ\\) まで遅れます。</p>"
+    }
+  ],
+  "numericalResult": "\\(P=1.0\\,\\mathrm{kg\\,m/s}\\)、\\(V=0.33\\,\\mathrm{m/s}\\)、\\(e=0.80\\)、\\(\\mu=0.19\\)。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      2
+    ]
+  },
+  "animation": {
+    "kind": "inverted-pendulum-wall",
+    "afterQuestion": 5,
+    "params": {
+      "M": 2,
+      "m": 1,
+      "L": 0.8,
+      "g": 10,
+      "c0": 0.75,
+      "e": 0.8,
+      "duration": 7
+    },
+    "caption": "図4　摩擦のない床で、壁から離れ、床で反発して最高点に達するまで。時間は力学的な経過時間。点質量の表示位置と棒の長さを保つ。",
+    "learningGoal": "壁との接触・離脱・床衝突で水平運動量とエネルギーの扱いが切り替わる様子を確認する。"
+  },
+  "lecture": {
+    "title": "移動支点と倒立平衡の不安定性",
+    "html": "<p>台の位置を \\(x\\) とすると、Bの座標は \\((x+\\ell\\sin\\theta,\\ell\\cos\\theta)\\) です。壁から離れた後、\\(\\dot x\\) を台の速度、\\(\\dot\\theta\\) を角速度と書くと</p>\\[P=(M+m)\\dot x+m\\ell\\cos\\theta\\dot\\theta\\]<p>速度成分の二乗和から運動エネルギーを作り、\\(\\dot x=(P-m\\ell\\cos\\theta\\dot\\theta)/(M+m)\\) を代入すると</p>\\[K=\\frac{P^2}{2(M+m)}+\\frac12m\\ell^2\\left(1-\\frac{m}{M+m}\\cos^2\\theta\\right)\\dot\\theta^2\\]<p>角度に依存する係数が、台も動く場合の回転に対する慣性を表します。離脱後の下降では \\(c=\\cos\\theta\\) として</p>\\[\\ell^2\\dot\\theta^2=\\frac{2g\\ell(c_0-c)-P^2/[m(M+m)]}{1-mc^2/(M+m)}\\]<p>この式から、\\(0\\le c\\le2c_0/3\\) で \\(\\dot x\\ge0\\) を確かめられます。実際、\\(\\dot x\\ge0\\) は \\(2m^2g\\ell c^2(c_0-c)\\le P^2\\) と同値で、左辺は \\(c=2c_0/3\\) で最大です。上昇中は \\(\\dot\\theta\\lt0\\) なので再び壁へ戻ることはありません。</p><p>床への接触も確認できます。Aの水平加速度を \\(a\\) とすると \\(Ma=-F\\sin\\theta\\)。Bの棒方向の加速度は \\(a\\sin\\theta-\\ell\\dot\\theta^2\\) です。よって</p>\\[F=\\frac{m(g\\cos\\theta-\\ell\\dot\\theta^2)}{1+(m/M)\\sin^2\\theta}\\]<p>全エネルギーは初期値以下で、\\(m/(M+m)\\lt1/2\\) なので \\(\\ell\\dot\\theta^2\\le4g(c_0-c)\\)。従って \\(Fc\\ge-4mgc(c_0-c)\\ge-mgc_0^2\\)。Aの垂直抗力 \\(N=Mg+Fc\\) は \\(M\\gt m\\) により正です。壁接触中も同じ下限が成立します。</p><p>倒立振子の本来の制御では、台に水平外力を加えて上向きの平衡を維持します。壁のない状態で台に外力 \\(H\\) を加え、鉛直近傍で \\(\\sin\\theta\\simeq\\theta,\\cos\\theta\\simeq1\\) とすると、Bの水平運動と接線方向の運動から</p>\\[(M+m)\\ddot x+m\\ell\\ddot\\theta=H,\\qquad \\ddot x+\\ell\\ddot\\theta=g\\theta\\]\\[\\ddot\\theta\\simeq\\frac{(M+m)g\\theta-H}{M\\ell}\\]<p>\\(H=0\\) なら傾きの符号と角加速度の符号が一致し、倒立状態から遠ざかります。例えば \\(H=k\\theta\\) で \\(k\\gt(M+m)g\\) とすれば角度に対する復元作用を作れます。ただし台の位置・速度の制御や減衰を別に考えなければ、安定な位置決めまでは保証されません。本題の床衝突はこの小角モデルの範囲外です。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは倒立振子を安定させることには興味がなかったようです。壁から離れる角度を確かめ、次は小球を床に跳ね返し、最後に床の摩擦まで調べました。</p><p>実際の倒立振子は、台の位置や棒の角度を観測して水平力を調整する制御工学の代表的な実験装置です。二足歩行や姿勢制御につながる不安定平衡の扱いを学べます。こちらのおじさんの装置には制御器がなく、振子は毎回律儀に倒れます。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京大学2011年度物理 第1問（ユーザー提示画像1–2頁）",
+      "url": "https://www.u-tokyo.ac.jp/ja/admissions/undergraduate/e01_04.html",
+      "scope": "2027-01-02確認。壁際の可動支点、軽い棒、先端質点、床衝突、摩擦の機構を参考とした独立作問。2011年公式原本の直接URLは未確認。大学の公表解答ではない。"
+    },
+    {
+      "title": "東京大学 第2次学力試験入学試験問題等の2次利用について（2024年7月1日改定）",
+      "url": "https://www.u-tokyo.ac.jp/content/400243232.pdf",
+      "scope": "2027-01-02確認。二次利用時の条件を確認。原文・原図は掲載しない。"
+    },
+    {
+      "title": "University of Michigan, Control Tutorials for MATLAB and Simulink: Inverted Pendulum: System Modeling",
+      "url": "https://ctms.engin.umich.edu/CTMS/index.php?example=InvertedPendulum&section=SystemModeling",
+      "scope": "2027-01-02確認。移動支点倒立振子と制御の工学的意義。原図・数値・本文は使用しない。"
+    }
+  ],
+  "rightsReview": "inspired：提供画像の一般機構・物理法則のみを参考に、有限初期角、反発係数可変と高さからの逆推定、摩擦条件を独立設計。原典の文・図・画像・特徴的な設問配列は転載せず、自作SVG・自作解説を使用。大学公式解答ではない。2011年公式原本の直接URLと第三者権利は未確認。二次利用に該当する場合の報告義務は別途確認が必要。",
+  "verification": "高校範囲の自己試解、水平運動量・エネルギー・接触条件・極限の別計算を実施。別担当および人間の独立試解は未実施。固有単体・ブラウザ検査を追加。実行結果はPRのCIを参照。"
+}
