@@ -40,9 +40,9 @@ const f=x=>Math.abs(x)<1e-8?'0.00':x.toFixed(2);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export function pendulumOutput(s){return ['壁に接触','離脱・下降','反発・上昇'][s.stage]+' ／ 時刻 '+f(s.t)+' s ／ 角度 '+f(s.theta*180/Math.PI)+'° ／ 水平運動量 '+f(s.P)+' kg·m/s ／ 力学的エネルギー '+f(s.energy)+' J';}
 export function pendulumGraphic(tr,s){
- const {p}=tr,end=pendulumState(tr,tr.end),scale=Math.min(155/p.L,235/(end.xA+p.L+0.05)),X=x=>54+x*scale,Y=y=>202-y*scale;
+ const {p}=tr,end=pendulumState(tr,tr.end),scale=Math.min(155/p.L,235/(end.xA+p.L+0.05)),X=x=>64+x*scale,Y=y=>202-y*scale;
  const ax=X(s.xA),bx=X(s.xB),by=Y(s.yB);
- return '<svg viewBox="0 0 380 250" role="img" aria-label="壁と床、可動支点A、軽い棒と小球Bの現在位置"><path d="M54 24V202H355" stroke="#435462" stroke-width="3" fill="none"/><rect x="'+ax+'" y="190" width="20" height="12" fill="#dde9f3" stroke="#435462"/><path d="M'+ax+' 202L'+bx+' '+by+'" stroke="#435462" stroke-width="3"/><circle cx="'+ax+'" cy="202" r="4" fill="#195f99"/><circle cx="'+bx+'" cy="'+by+'" r="7" fill="#ecd5b5" stroke="#435462"/><path d="M'+ax+' 202V'+(202-p.L*scale)+'" stroke="#84939f" stroke-dasharray="4 4"/><g font-size="14" fill="#263746"><text x="20" y="95">壁</text><text x="'+(ax+9)+'" y="225">A</text><text x="'+(bx+10)+'" y="'+(by-12)+'">B</text><text x="332" y="225">床</text></g></svg>';
+ return '<svg viewBox="0 0 380 250" role="img" aria-label="壁と床、可動支点A、軽い棒と小球Bの現在位置"><path d="M54 24V202H355" stroke="#435462" stroke-width="3" fill="none"/><rect x="'+(ax-10)+'" y="190" width="20" height="12" fill="#dde9f3" stroke="#435462"/><path d="M'+ax+' 202L'+bx+' '+by+'" stroke="#435462" stroke-width="3"/><circle cx="'+ax+'" cy="202" r="4" fill="#195f99"/><circle cx="'+bx+'" cy="'+by+'" r="7" fill="#ecd5b5" stroke="#435462"/><path d="M'+ax+' 202V'+(202-p.L*scale)+'" stroke="#84939f" stroke-dasharray="4 4"/><g font-size="14" fill="#263746"><text x="20" y="95">壁</text><text x="'+(ax-4)+'" y="225">A</text><text x="'+(bx+10)+'" y="'+(by-12)+'">B</text><text x="332" y="225">床</text></g></svg>';
 }
 export function pendulumAnimation(a){
  const tr=pendulumTrajectory(a.params),s=pendulumState(tr,0);
