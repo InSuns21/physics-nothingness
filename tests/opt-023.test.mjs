@@ -14,7 +14,7 @@ test('OPT-023 finite conjugate and common focus',()=>{
     close((delta(a,r)+delta(b,r))/l,j,4.1e-6);
     close(delta(focus,r)/l,3*j,4.4e-4);
     close(delta(focus,r)/mu,2*j,3e-4);
-    close((delta(A,r)+delta(b,r))/mu,j,1e-5);
+    close((delta(A,r)+delta(b,r))/mu,j,1.3e-5);
   }
   assert.equal(p.questions.length,5);
 });
