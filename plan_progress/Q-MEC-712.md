@@ -1,6 +1,8 @@
 # Q-MEC-712 — 倒立振子と戯れるおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-20270102-mec712
+着手: 2027-01-02T16:19:00+09:00
 
 依存: FORM-MEC（台帳を正とする）
 成果物: content/problems/mec/MEC-712.json, docs/audits/Q-MEC-712.md, 固有図・アニメーション・検査
