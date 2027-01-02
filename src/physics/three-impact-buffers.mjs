@@ -14,13 +14,13 @@ export function bufferState(p,q){
 const fmt=(x,n=2)=>(Math.abs(x)<1e-10?0:x).toFixed(n);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export function bufferOutput(p,s){
- return 't = '+fmt(s.t,3)+' s / '+s.rows.map((z,i)=>['S','R','V'][i]+': x = '+fmt(z.x,3)+' m, P = '+fmt(z.f/1000,2)+' kN').join(' / ');
+ return 't = '+fmt(s.t,3)+' s / '+s.rows.map((z,i)=>['S','R','V'][i]+': x = '+fmt(Math.max(0,z.x),3)+' m, P = '+fmt(z.f/1000,2)+' kN').join(' / ');
 }
 export function bufferDevice(p,s){
  const rows=s.rows.map((z,i)=>{
   const y=42+i*64,d=z.x/p.D*55,a=120+d*p.M/(p.M+p.m),b=310-d*p.m/(p.M+p.m);
-  const left=a+46,right=b,mid=(left+right)/2;
-  const spring= i===0&&s.q>=Math.PI?'':i===0?'<path d="M'+left+' '+y+' l8 0 '+Array.from({length:6},(_,j)=>'l'+((right-left-16)/6)+' '+(j===0?-8:j===5?8:j%2===1?16:-16)).join(' ')+' L'+right+' '+y+'"/>':'<path d="M'+left+' '+y+' H'+mid+' M'+mid+' '+(y-12)+' V'+(y+12)+' M'+mid+' '+(y-12)+' H'+right+' V'+(y+12)+' H'+mid+'"/>'+(i===2?'<rect x="'+(mid+2)+'" y="'+(y-10)+'" width="'+(right-mid-4)+'" height="20" fill="#90d0df" stroke="none"/>':'');
+  const right=b,left=i===0&&s.q>=Math.PI?right-144:a+46,mid=(left+right)/2;
+  const spring= i===0?'<path d="M'+left+' '+y+' l8 0 '+Array.from({length:6},(_,j)=>'l'+((right-left-16)/6)+' '+(j===0?-8:j===5?8:j%2===1?16:-16)).join(' ')+' L'+right+' '+y+'"/>':'<path d="M'+left+' '+y+' H'+mid+' M'+mid+' '+(y-12)+' V'+(y+12)+' M'+mid+' '+(y-12)+' H'+right+' V'+(y+12)+' H'+mid+'"/>'+(i===2?'<rect x="'+(mid+2)+'" y="'+(y-10)+'" width="'+(right-mid-4)+'" height="20" fill="#90d0df" stroke="none"/>':'');
   return '<g stroke="#344658" stroke-width="2" fill="none"><path d="M75 '+(y+20)+'H395"/><rect x="'+a+'" y="'+(y-15)+'" width="46" height="35" fill="#dbe9f3"/><rect x="'+b+'" y="'+(y-15)+'" width="46" height="35" fill="#dbe9f3"/>'+spring+'</g><text x="23" y="'+(y+5)+'" font-size="16" fill="#263746">'+['S','R','V'][i]+'</text><text x="'+(a+23)+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" fill="#263746">B</text><text x="'+(b+23)+'" y="'+(y+4)+'" text-anchor="middle" font-size="12" fill="#263746">A</text>';
  }).join('');
  return '<svg viewBox="0 0 420 210" role="img" aria-label="三種類の部品での台車の相対運動">'+rows+'</svg>';
