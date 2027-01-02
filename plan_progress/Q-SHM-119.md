@@ -1,6 +1,8 @@
 # Q-SHM-119 — 回転する正三角形を叩くおじさん
 
-状態: 未着手
+状態: 作業中
+担当: chatgpt-shm119-20270102T203032JST
+着手: 2027-01-02T20:30:32+09:00
 
 成果物: content/problems/shm/SHM-119.json, docs/audits/Q-SHM-119.md, 固有アニメーション・検査
 
