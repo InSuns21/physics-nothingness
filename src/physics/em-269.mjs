@@ -16,10 +16,10 @@ export function plateState(p,mode,t){
  return {x,v,q,w,t,K,V:voltage(p,q,x),F:force(p,q)};
 }
 export function plateGraphic(p,s){
- const y=100+24*s.x/p.A;
+ const y=100+16*s.x/p.A;
  // Draw a spring with evenly spaced turns so that its endpoints always follow the plates.
- const end=y-3, start=67,n=8, pts=Array.from({length:n},(_,i)=>(142+(i%2===0?-7:7))+' '+(start+(end-start)*(i+1)/(n+1))).join('L');
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 204" role="img" aria-label="固定された外側の板4枚と上下する中央板。中央板の基準位置を破線で示す。"><g stroke="#435462" fill="none" stroke-width="5"><path d="M77 24H207M77 64H207M77 136H207M77 176H207"/><path d="M77 '+y+'H207" stroke="#226d9b"/></g><path d="M70 100H221" stroke="#8a969f" stroke-dasharray="4 4"/><path d="M142 '+start+'L'+pts+'L142 '+end+'" stroke="#435462" fill="none" stroke-width="1.5"/><g font-size="13" fill="#263746"><text x="18" y="28">板5</text><text x="18" y="68">板4</text><text x="18" y="'+(y+4)+'">板3</text><text x="18" y="140">板2</text><text x="18" y="180">板1</text><text x="240" y="28" class="svg-math-label">+q</text><text x="240" y="68" class="svg-math-label">−Q</text><text x="240" y="'+(y+4)+'" class="svg-math-label">+2Q</text><text x="240" y="140" class="svg-math-label">−Q</text><text x="240" y="180" class="svg-math-label">−q</text><text x="180" y="199" text-anchor="middle">変位拡大・破線は基準位置</text></g></svg>';
+ const end=y-3, start=65,n=8, pts=Array.from({length:n},(_,i)=>(142+(i%2===0?-7:7))+' '+(start+(end-start)*(i+1)/(n+1))).join('L');
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 204" role="img" aria-label="固定された外側の板4枚と上下する中央板。中央板の基準位置を破線で示す。"><g stroke="#435462" fill="none" stroke-width="5"><path d="M77 24H207M77 62H207M77 138H207M77 176H207"/><path d="M77 '+y+'H207" stroke="#226d9b"/></g><path d="M70 100H221" stroke="#8a969f" stroke-dasharray="4 4"/><path d="M142 '+start+'L'+pts+'L142 '+end+'" stroke="#435462" fill="none" stroke-width="1.5"/><g font-size="13" fill="#263746"><text x="18" y="28">板5</text><text x="18" y="66">板4</text><text x="18" y="'+(y+4)+'">板3</text><text x="18" y="142">板2</text><text x="18" y="180">板1</text><text x="240" y="28" class="svg-math-label">+q</text><text x="240" y="66" class="svg-math-label">−Q</text><text x="240" y="'+(y+4)+'" class="svg-math-label">+2Q</text><text x="240" y="142" class="svg-math-label">−Q</text><text x="240" y="180" class="svg-math-label">−q</text><text x="180" y="199" text-anchor="middle">変位拡大・破線は基準位置</text></g></svg>';
 }
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export function plateGraph(p,mode,t){
