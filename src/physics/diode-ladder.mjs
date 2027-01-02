@@ -26,7 +26,7 @@ function ladderDiagram(n,state=null){
  for(let i=1;i<=n;i++)parts+=capacitor(xA(i-1),xA(i),yt)+capacitor(xB(i-1),xB(i),yb)+diode(xB(i-1),yb,xA(i),yt,2*i-1)+diode(xA(i),yt,xB(i),yb,2*i);
  for(let i=0;i<=n;i++)parts+=node(xA(i),yt)+node(xB(i),yb);
  parts+='</g><g fill="#263746" font-size="14">';
- parts+=`<text x="29" y="122" text-anchor="middle" font-size="12">切替</text><text x="29" y="139" text-anchor="middle" font-size="12">電源</text>`;
+ parts+=`<text x="29" y="131" text-anchor="middle" font-size="12">電源</text>`;
  parts+=label(60,45,'G'+(state?' 0 V':''))+label(60,212,sub('B',0)+(state?' '+v(state.input):''));
  for(let i=1;i<=n;i++){
   parts+=label(xA(i),45,sub('A',i)+(state?' '+v(state.A):''))+label(xB(i),212,sub('B',i)+(state?' '+v(state.B):''));
