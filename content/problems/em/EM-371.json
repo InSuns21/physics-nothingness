@@ -1,0 +1,139 @@
+{
+  "id": "EM-371",
+  "title": "電子を一個ずつ隣の電極に送り続けるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "電場",
+    "電位",
+    "荷電粒子",
+    "直流回路",
+    "保存則",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 25,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-FIELD-01",
+    "EM-POTENTIAL-01",
+    "EM-UNIFORM-01",
+    "EM-CURRENT-01",
+    "EM-OHM-01",
+    "EM-POWER-01"
+  ],
+  "prerequisites": [
+    "等加速度直線運動",
+    "電気力と電位差",
+    "電流・電力・オームの法則"
+  ],
+  "assumptions": [
+    "各電極間の電場は一様で端効果を無視する。電子の重力と電子同士の相互作用を無視する。",
+    "捕獲と静止状態からの再放出に要する時間はゼロとし、入射時の運動エネルギーはすべて到達した電極の熱になる。電子の供給や捕獲に伴うその他のエネルギーの出入りは考えない。"
+  ],
+  "problem": "<p>あるおじさんは真空中に4枚の平行電極A、B、C、Dを並べた。隣接する電極間隔は左から \\(d,4d,9d\\) である。右向きを \\(x\\) 軸の正方向とし、AからDまでの電位の上昇量を \\(V\\) とする。電子の質量を \\(m\\)、電荷を \\(-e\\)（\\(e\\gt0\\)）とする。</p><p>Aから静止状態の電子を1個放つ。電子がBに着くとその電子を捕獲し、直ちにBから別の静止電子を1個放つ。Cでも同じ操作を行う。Dで捕獲した直後にAから再び電子を放ち、これを繰り返す。各電極間には右へ行くほど電位が高くなる一様な電場がある。捕獲で失われる運動エネルギーはその電極の熱になる。</p><p>おじさんは、総電位差 \\(V\\) を変えずに、次の二通りの設定を試した。</p><ul><li>設定A：3区間の電場の強さをすべて同じにする。</li><li>設定B：3区間の電位差をすべて同じにする。</li></ul><p>各設定でAからDまで電子の受け渡しを1回完了する時間を \\(T_A,T_B\\) とする。添字A、Bは電極の名前と区別して設定を示す。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 480 205\" role=\"img\" aria-label=\"真空中の4枚の平行電極A、B、C、D。間隔d、4d、9d。各隣接電極に独立した電位差を与える。\"><g fill=\"#e3edf5\" stroke=\"#526575\" stroke-width=\"2\"><rect x=\"39\" y=\"39\" width=\"6\" height=\"70\"/><rect x=\"67\" y=\"39\" width=\"6\" height=\"70\"/><rect x=\"179\" y=\"39\" width=\"6\" height=\"70\"/><rect x=\"431\" y=\"39\" width=\"6\" height=\"70\"/></g><g stroke=\"#526575\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M18 74H458l-7 -4m7 4 -7 4\" stroke-dasharray=\"4 4\"/><path d=\"M42 109V151H70V109M70 151H182V109M182 151H434V109\"/><path d=\"M42 124H70M182 124H70M182 124H434M42 119V129M70 119V129M182 119V129M434 119V129\"/></g><g fill=\"white\" stroke=\"#526575\" stroke-width=\"1.5\"><rect x=\"48\" y=\"143\" width=\"16\" height=\"16\"/><rect x=\"118\" y=\"143\" width=\"16\" height=\"16\"/><rect x=\"300\" y=\"143\" width=\"16\" height=\"16\"/></g><g fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"42\" y=\"28\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">A</text><text x=\"70\" y=\"28\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">B</text><text x=\"182\" y=\"28\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">C</text><text x=\"434\" y=\"28\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">D</text><text x=\"56\" y=\"120\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1.5px\">d</text><text x=\"126\" y=\"120\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1.5px\">4d</text><text x=\"308\" y=\"120\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1.5px\">9d</text><text x=\"56\" y=\"178\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1.5px\">ΔV<tspan baseline-shift=\"sub\" font-size=\"70%\">1</tspan></text><text x=\"126\" y=\"178\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1.5px\">ΔV<tspan baseline-shift=\"sub\" font-size=\"70%\">2</tspan></text><text x=\"308\" y=\"178\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1.5px\">ΔV<tspan baseline-shift=\"sub\" font-size=\"70%\">3</tspan></text><text x=\"454\" y=\"65\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1.5px\">x</text><text x=\"244\" y=\"197\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">電位差を設定する電源</text></g><circle cx=\"42\" cy=\"74\" r=\"4\" fill=\"#195f99\"/></svg>",
+    "caption": "図1　4枚の電極と独立した電位差の設定。電極の厚さは無視する。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>設定Aでの電場の強さ \\(E\\)、電子の加速度の大きさ \\(a\\) を求めよ。AからBへの飛行時間を \\(t_0\\) として \\(t_0\\) を求め、B、C、Dでの捕獲直前の速さとAから数えた到達時刻を \\(a,t_0\\) で表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>設定Aで最初の受け渡し1回について速さ \\(u\\) と時刻 \\(t\\) のグラフを描け。時間軸は \\(t_0\\)、速さの軸は \\(at_0\\) を単位とし、グラフの面積と電極間隔の関係を示せ。B、C、Dで1回の捕獲により発生する熱量の比も求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>設定Bでの各区間の捕獲直前の速さと飛行時間を求めよ。\\(T_B/T_A\\) を求め、総電位差が同じであるのに一方の設定では他方より速く受け渡しが完了する理由を説明せよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>ある電極間を通る電荷の絶対値を十分長い時間について平均した電流の大きさを \\(I\\)、B、C、Dの発熱率の合計を \\(P\\) とする。設定ごとに \\(I,P\\) を総電位差と受け渡し時間で表せ。さらに設定Aで電極の位置を固定し、総電位差だけを \\(\\lambda V\\)（\\(\\lambda\\gt0\\)）に変えたときの \\(I,P\\) の倍率を求めよ。この装置はオームの法則に従うか。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>\\(d=1.0\\,\\mathrm{mm}\\)、\\(V=14\\,\\mathrm V\\)、\\(m=9.11\\times10^{-31}\\,\\mathrm{kg}\\)、\\(e=1.60\\times10^{-19}\\,\\mathrm C\\) とする。各設定の受け渡し時間、平均電流、全電極の合計発熱率を有効数字2桁で求めよ。必要なら \\(\\sqrt{42}\\simeq6.48\\) を使ってよい。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>設定Aでは長さ \\(14d\\) の全区間で電場の大きさが等しいので、電位差は距離に比例します。電場は左向きですが、電子の電荷は負なので力は右向きです。</p><figure><svg viewBox=\"0 0 340 95\" role=\"img\" aria-label=\"電子に働く電気力は右向き、電場は左向き\"><g fill=\"none\" stroke-width=\"2\"><path d=\"M143 40H255l-9 -5m9 5 -9 5\" stroke=\"#195f99\"/><path d=\"M230 77H88l9 -5m-9 5 9 5\" stroke=\"#526575\"/></g><circle cx=\"143\" cy=\"40\" r=\"8\" fill=\"#e3edf5\" stroke=\"#195f99\"/><g fill=\"#263746\"><text x=\"143\" y=\"45\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">−</text><text x=\"207\" y=\"26\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1.5px\">F = eE</text><text x=\"160\" y=\"68\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">電場</text><text x=\"284\" y=\"45\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1.5px\">+x</text></g></svg><figcaption>電子の電荷は負なので、電場と逆向きに電気力を受ける。</figcaption></figure><p>一様電場の関係と運動方程式から、</p>\\[\\boxed{E=\\frac{V}{14d}},\\qquad\\boxed{a=\\frac{eV}{14md}}.\\]<p>各区間の最初の速さは0です。等加速度運動の式 \\(s=at^2/2\\) を最初の区間に使うと</p>\\[\\boxed{t_0=\\sqrt{\\frac{2d}{a}}=d\\sqrt{\\frac{28m}{eV}}}.\\]<p>距離の比が \\(1:4:9\\) なので、飛行時間は平方根の比 \\(1:2:3\\) です。捕獲直前の速さは各飛行時間と \\(a\\) の積になります。</p><table><thead><tr><th>到達電極</th><th>飛行時間</th><th>到達時刻</th><th>速さ</th></tr></thead><tbody><tr><td>B</td><td>\\(t_0\\)</td><td>\\(t_0\\)</td><td>\\(at_0\\)</td></tr><tr><td>C</td><td>\\(2t_0\\)</td><td>\\(3t_0\\)</td><td>\\(2at_0\\)</td></tr><tr><td>D</td><td>\\(3t_0\\)</td><td>\\(6t_0\\)</td><td>\\(3at_0\\)</td></tr></tbody></table>\\[\\boxed{T_A=6t_0}.\\]"
+    },
+    {
+      "id": 2,
+      "html": "<p>各区間で速さは傾き \\(a\\) の直線に沿って増え、電極で捕獲されると0になります。問1の時刻と速さを結びます。</p><figure><svg viewBox=\"0 0 460 226\" role=\"img\" aria-label=\"速さ時間グラフ。時刻t0、3t0、6t0で速さがゼロに戻り、直前の速さはat0、2at0、3at0。\"><g stroke=\"#526575\" fill=\"none\" stroke-width=\"1.5\"><path d=\"M44 185H430l-7 -4m7 4 -7 4M44 185V16l-4 7m4 -7 4 7\"/><path d=\"M104 185V135M224 185V85M404 185V35M44 135H104M44 85H224M44 35H404\" stroke-dasharray=\"4 4\"/></g><path d=\"M44 185L104 135L104 185L224 85L224 185L404 35L404 185\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.8\"/><g fill=\"#263746\"><text x=\"31\" y=\"189\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">0</text><text x=\"104\" y=\"207\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">1</text><text x=\"224\" y=\"207\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">3</text><text x=\"404\" y=\"207\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">6</text><text x=\"30\" y=\"140\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">1</text><text x=\"30\" y=\"90\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">2</text><text x=\"30\" y=\"40\" text-anchor=\"middle\" style=\"font-size:14px;stroke-width:1.5px\">3</text><text x=\"421\" y=\"220\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1.5px\">t/t₀</text><text x=\"84\" y=\"18\" text-anchor=\"middle\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic;font-size:15px;stroke-width:1.5px\">u/(at₀)</text></g></svg><figcaption>図2　設定Aの速さ。斜線部分は等加速度運動、鉛直の下降は捕獲・再放出を表す。</figcaption></figure><p>速さと時間のグラフの面積は移動距離です。三つの三角形の面積はそれぞれ \\(\\frac12at_0^2,\\frac12a(2t_0)^2,\\frac12a(3t_0)^2\\) です。\\(\\frac12at_0^2=d\\) だから、距離は \\(d,4d,9d\\) になります。</p><p>捕獲で失われる運動エネルギーは \\(\\frac12mu^2\\) です。熱量を \\(H_B,H_C,H_D\\) とすれば</p>\\[\\boxed{H_B:H_C:H_D=1:4:9}.\\]<p>また各区間で電気力がする仕事は \\(eE\\) と距離の積です。したがって各熱量は \\(eV/14,4eV/14,9eV/14\\) で、合計は \\(eV\\) です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>設定Bでは各電位差は \\(V/3\\) です。電気力の仕事が捕獲直前の運動エネルギーに等しいため、全区間で同じ速さ \\(u_*\\) になります。</p>\\[\\frac12mu_*^2=\\frac{eV}{3},\\qquad\\boxed{u_*=\\sqrt{\\frac{2eV}{3m}}}.\\]<p>各区間は静止からの等加速度運動なので、平均の速さは \\(u_*/2\\) です。したがって飛行時間は左から \\(2d/u_*,8d/u_*,18d/u_*\\) となり、</p>\\[\\begin{aligned}T_B&=\\frac{28d}{u_*}\\\\&=14d\\sqrt{\\frac{6m}{eV}}.\\end{aligned}\\]<p>問1で求めた時間を代入して比較します。</p>\\[\\frac{T_B}{T_A}=\\frac{14\\sqrt6}{6\\sqrt{28}}=\\boxed{\\frac{\\sqrt{42}}6}\\gt1.\\]<p>設定Bは短い区間にも長い区間にも同じ電位差を割り当てます。設定Aは長い区間により大きな電位差を割り当てるため、長い区間の終速が大きくなり、その飛行時間の短縮が短い区間での時間増加を上回ります。設定Aの方が早く完了します。</p><p>なお、同じ総距離・総電位差のまま3区間を等間隔にした場合、設定AとBは一致します。設定Bの総時間は個々の間隔ではなくその和で決まるので、この等間隔の場合も \\(T_B\\) と同じです。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>どの電極間でも受け渡し1回につき電子が1個通ります。1回の時間を \\(T\\) とすれば平均電流の大きさは電荷の絶対値を時間で割って</p>\\[\\boxed{I=\\frac eT}.\\]<p>各捕獲直前の運動エネルギーの和は電気力の仕事の和 \\(eV\\) です。設定Bでも各熱量 \\(eV/3\\) の和は \\(eV\\) になります。</p>\\[\\boxed{P=\\frac{eV}{T}=IV}.\\]<p>設定Aでは \\(T_A=6d\\sqrt{28m/(eV)}\\) です。電圧を \\(\\lambda\\) 倍すると時間は \\(1/\\sqrt{\\lambda}\\) 倍になります。したがって</p>\\[\\boxed{I_{\\mathrm{new}}=\\sqrt{\\lambda}\\,I},\\qquad\\boxed{P_{\\mathrm{new}}=\\lambda^{3/2}P}.\\]<p>オームの法則に従う抵抗では、電圧の倍率と電流の倍率が一致します。この装置では電極の位置を固定しているため、電場が強くなると電子が次に停止するまでの時間そのものが短くなります。電流は電圧の平方根に比例し、オームの法則には従いません。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>まず設定Aについて距離をメートルに直して時間を求めます。</p>\\[\\begin{aligned}t_0&=1.0\\times10^{-3}\\sqrt{\\frac{28(9.11\\times10^{-31})}{(1.60\\times10^{-19})14}}\\\\&\\simeq3.3745\\times10^{-9}\\,\\mathrm s.\\end{aligned}\\]\\[T_A=6t_0\\simeq2.0247\\times10^{-8}\\,\\mathrm s,\\qquad T_B=\\sqrt{42}\\,t_0\\simeq2.187\\times10^{-8}\\,\\mathrm s.\\]<p>各設定で \\(I=e/T,\\ P=VI\\) を用い、途中の時間を丸めずに計算します。</p><table><thead><tr><th>量</th><th>設定A</th><th>設定B</th></tr></thead><tbody><tr><td>受け渡し時間</td><td>\\(2.0\\times10^{-8}\\,\\mathrm s\\)</td><td>\\(2.2\\times10^{-8}\\,\\mathrm s\\)</td></tr><tr><td>平均電流</td><td>\\(7.9\\times10^{-12}\\,\\mathrm A\\)</td><td>\\(7.3\\times10^{-12}\\,\\mathrm A\\)</td></tr><tr><td>合計発熱率</td><td>\\(1.1\\times10^{-10}\\,\\mathrm W\\)</td><td>\\(1.0\\times10^{-10}\\,\\mathrm W\\)</td></tr></tbody></table><p>同じ1回分の電気エネルギーが熱になりますが、設定Aの方が単位時間あたりの回数が多いため、平均電流と発熱率が大きくなります。</p>"
+    }
+  ],
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      2
+    ],
+    "qualitative": [
+      3,
+      4
+    ]
+  },
+  "numericalResult": "設定A：20 ns、7.9 pA、0.11 nW。設定B：22 ns、7.3 pA、0.10 nW。",
+  "animation": {
+    "kind": "em-371",
+    "afterQuestion": 4,
+    "params": {
+      "duration": 6
+    },
+    "caption": "図3　設定Aの受け渡し1回。時刻は t₀ を単位とする。捕獲のたびに運動エネルギーが熱に変わる。",
+    "learningGoal": "電極での電子の停止・再放出、速さのリセットと発熱の累積を同じ時刻で確認する。"
+  },
+  "lecture": {
+    "title": "固定距離の模型からドルーデの電気伝導模型へ",
+    "html": "<p>本問の装置では電子を止める場所が決まっています。金属内の電子は特定の等間隔の面で停止するのではなく、格子の振動や不純物などによって散乱されます。散乱の時刻は一定ではありません。ドルーデ模型では、散乱後の速度はさまざまな方向を向き、電場方向の平均速度が0になると仮定します。</p><p>電子の密度を \\(n\\)、平均の散乱間隔を \\(\\tau\\) とします。短い時間 \\(\\Delta t\\) に電子のうち \\(\\Delta t/\\tau\\) の割合が散乱される模型を考えます。電子の進む方向を正とし、平均速度を \\(v\\)、加速度を \\(a=eE/m\\) とすると、散乱しない電子の平均速度は \\(v+a\\Delta t\\)、散乱した電子の平均速度は0です。</p>\\[v(t+\\Delta t)\\simeq\\left(1-\\frac{\\Delta t}{\\tau}\\right)(v(t)+a\\Delta t).\\]<p>両辺から \\(v(t)\\) を引いて \\(\\Delta t\\) で割り、\\(\\Delta t\\) を0に近づけると、</p>\\[\\frac{dv}{dt}=a-\\frac v\\tau.\\]<p>右辺の第一項は電場による加速、第二項は散乱による平均速度の緩和を表します。初めの平均速度を0とすると、</p>\\[v(t)=a\\tau(1-\\exp(-t/\\tau)).\\]<p>ここで指数関数の微分を用いて右辺に代入すると、この関数が方程式と初期条件を満たすことが確認できます。定常状態の平均速度は \\(v_{\\mathrm d}=eE\\tau/m\\) です。</p><p>断面積 \\(S\\) の導体で電流の大きさは \\(I=neSv_{\\mathrm d}\\)、電場は \\(E=V/L\\) です。長さを \\(L\\) とすると</p>\\[I=\\frac{ne^2\\tau S}{mL}V,\\qquad\\boxed{\\rho=\\frac{m}{ne^2\\tau}}.\\]<p>平均散乱時間が電場にほとんど依存しなければ、電流は電圧に比例します。本問では飛行距離を固定したため時間が電場に依存し、この比例が失われました。散乱時間がランダムでなく厳密に \\(\\tau\\) ごとに速度を0へ戻す模型なら、速さの時間平均は \\(a\\tau/2\\) になります。ランダムな散乱を扱うドルーデ模型の \\(a\\tau\\) とは異なります。</p><p>導体中の全電子数は \\(N=nSL\\) です。電子1個あたり平均の電場からの仕事率は \\(eEv_{\\mathrm d}\\) なので、全体では \\(NeEv_{\\mathrm d}=IV\\) になります。実際の金属では量子力学的な電子状態や散乱の機構が重要ですが、平均速度とジュール熱の関係を理解する入口になります。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>金属内での電気伝導を説明する古典的な模型の一つがドルーデ模型です。電場による加速と散乱による運動量の緩和を組み合わせ、抵抗率や電流の関係を説明します。</p><p>このおじさんは散乱を、電子を捕獲して別の電子を放つ電極で置き換えました。電極をずらして電子の到着時刻まで調べた結果、元の導体とは異なり、電圧と電流が比例しない装置ができました。おじさんは次に電極を増やすことにしました。</p>"
+  },
+  "sources": [
+    {
+      "title": "旧東京工業大学 2001年 物理 第2問（提供画像・冊子3頁）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "着想元の画像で装置機構を確認。リンクは大学の現行二次利用案内であり、2001年の原本掲載先ではない。原文・原図・固有の設問配列は不使用。2027-01-02確認。"
+    },
+    {
+      "title": "TU Delft: Open Solid State Notes, Drude model",
+      "url": "https://solidstate.quantumtinkerer.tudelft.nl/3_drude_model/",
+      "scope": "ランダム散乱と平均速度、抵抗率の科学的関係を参照。図や文章の転載なし。2027-01-02確認。"
+    },
+    {
+      "title": "University of Pisa: Solid State Physics, 7 Transport equations",
+      "url": "https://cmp.df.unipi.it/roddaro/SSPnotes/ch07-transport.html",
+      "scope": "緩和時間と電気伝導の関係、適用限界の独立照合。図や文章の転載なし。2027-01-02確認。"
+    }
+  ],
+  "rightsReview": "origin: inspired。原典の平行電極・捕獲再放出・反復という機能的機構を保持し、不均一間隔と二通りの電圧配分、速さグラフ、非オーム性の独立した問い・独自図・数値に再構成。原典の創作的文章・図・固有誘導は使用しない。大学の現行二次利用申請案内を確認したが、旧原典そのものの転載・翻案許諾は未取得。独立制作とする判断の詳細は監査記録参照。",
+  "verification": "全5問の高校標準解法を自己試解し、仕事と運動エネルギー、グラフ面積、電流・電力・時間比を別経路で照合。数値・境界条件は固有単体試験、表示・操作は固有ブラウザ試験で確認する。第三者の独立レビュー・人間の初見試解・目視確認は未実施。"
+}
