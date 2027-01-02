@@ -1,0 +1,151 @@
+{
+  "id": "MEC-799",
+  "title": "円弧状のレールを次第に高速回転させるおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "運動方程式",
+    "拘束条件",
+    "相対運動",
+    "保存則",
+    "運動量",
+    "衝突",
+    "円運動",
+    "単振動",
+    "近似",
+    "グラフ"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 40,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-POTENTIAL-01",
+    "MEC-MOMENTUM-01",
+    "MEC-RESTITUTION-01",
+    "MEC-CIRCULAR-01",
+    "MEC-INERTIAL-01",
+    "MEC-PROJECTILE-01",
+    "SHM-PERIOD-01"
+  ],
+  "prerequisites": [
+    "力学的エネルギー保存",
+    "運動量保存と反発係数",
+    "円運動と遠心力",
+    "単振動",
+    "三角関数の一次近似",
+    "水平投射"
+  ],
+  "assumptions": [
+    "レールは鉛直面内の半径 \\(R\\) の円弧で、最低点Bを通る鉛直軸のまわりに回転する。AとCの中心角は鉛直下向きから等しく \\(\\alpha\\) で、\\(0\\lt\\alpha\\leq\\pi/3\\) とする。",
+    "物体は質点とみなし、レールに拘束されて摩擦なく動く。端A、Cからのみ離脱できる。レールの角速度は外部から指定でき、衝突は瞬間的とする。",
+    "床は水平でBは床面上。重力加速度を \\(g\\) とし、空気抵抗を無視する。"
+  ],
+  "problem": "<p>あるおじさんは、床の一点Bを最低点とする円弧状のレールABCを用意した。円弧の中心をOとし、鉛直線OBを軸にレールを回せるようにしている。小物体Pの位置はOBからA側に測った符号付き角 \\(\\theta\\) で表す。おじさんはまず回転を止めて二物体を衝突させ、その後は一物体を載せて回転させる。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 400 240\" role=\"img\" aria-label=\"鉛直円弧レール。Oを中心、Bを最低点とし、AとCは同じ高さ。BとOを通る軸のまわりに回転する。Pは右半分にある小物体。\"><path d=\"M88 124 A140 140 0 0 0 312 124\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"4\"/><path d=\"M35 180H365M48 180l12 12m20-12 12 12m20-12 12 12m20-12 12 12m20-12 12 12m20-12 12 12m20-12 12 12m20-12 12 12m20-12 12 12m20-12 12 12\" fill=\"none\" stroke=\"#526474\"/><path d=\"M200 18V180M200 40L279 156M200 40L312 124\" stroke=\"#526474\" stroke-dasharray=\"5 4\" fill=\"none\"/><path d=\"M200 72A32 32 0 0 0 226 59M200 92A52 52 0 0 0 229 83\" stroke=\"#526474\" fill=\"none\"/><ellipse cx=\"200\" cy=\"23\" rx=\"25\" ry=\"7\" fill=\"none\" stroke=\"#a34436\" stroke-width=\"1.8\"/><path d=\"M225 23l-8-4m8 4-8 4\" fill=\"none\" stroke=\"#a34436\" stroke-width=\"1.8\"/><g fill=\"#263746\"><circle cx=\"200\" cy=\"40\" r=\"3\"/><circle cx=\"200\" cy=\"180\" r=\"3\"/><circle cx=\"312\" cy=\"124\" r=\"3\"/><circle cx=\"88\" cy=\"124\" r=\"3\"/></g><circle cx=\"279\" cy=\"156\" r=\"6\" fill=\"#a34436\"/><text x=\"183\" y=\"37\" text-anchor=\"start\" fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">O</text><text x=\"192\" y=\"210\" text-anchor=\"start\" fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">B</text><text x=\"322\" y=\"121\" text-anchor=\"start\" fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">A</text><text x=\"67\" y=\"120\" text-anchor=\"start\" fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">C</text><text x=\"287\" y=\"148\" text-anchor=\"start\" fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">P</text><text x=\"235\" y=\"105\" text-anchor=\"start\" fill=\"#263746\" font-size=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">R</text><text x=\"232\" y=\"76\" text-anchor=\"start\" fill=\"#263746\" font-size=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">θ</text><text x=\"226\" y=\"50\" text-anchor=\"start\" fill=\"#263746\" font-size=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">α</text><text x=\"237\" y=\"24\" text-anchor=\"start\" fill=\"#263746\" font-size=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">ω</text><text x=\"30\" y=\"224\" text-anchor=\"start\" fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">床</text></svg>",
+    "caption": "図1　円弧レールと鉛直回転軸。角度θはA側を正とする。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>おじさんは回転を止め、端Aから物体P（質量 \\(M\\)）を静かに放した。最低点Bには物体Q（質量 \\(m\\)）が静止している。Aの床からの高さを \\(H\\) とする。衝突直前のPの速さと、同じ速さでBに達した単独のPがレールから受ける力の大きさを求めよ。</p><p>衝突後、PはA側へ戻り、QはC側へ進んだ。再衝突の前に記録された最初の折返しの高さをそれぞれ \\(h_P,h_Q\\) とする。質量比 \\(m/M\\) と反発係数 \\(e\\) を \\(H,h_P,h_Q\\) で表せ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>Qを取り除き、レールを上から見て反時計回りに一定の角速度 \\(\\omega\\) で回す。レールとともに回る観測者から見て、BからAに向かう接線の向きを正とする。Pの角 \\(\\theta\\) における接線方向の力を求めよ（C側では \\(\\theta\\lt0\\) とする）。</p><p>\\(\\lambda=R\\omega^2/g\\) とおく。レール内部に存在する相対的なつり合い位置を \\(\\lambda\\) によって分類し、微小なずれに対して復元力が働くか調べよ。横軸を \\(\\lambda\\)、縦軸を \\(\\cos\\theta\\) として、安定なつり合い位置と不安定な最低点を区別したグラフを描け。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>最低点以外の安定なつり合い位置の角を \\(\\theta_0\\gt0\\) とする。角速度を固定し、Pをわずかにずらして放す。小さな角変位 \\(\\delta=\\theta-\\theta_0\\) に対し、\\(\\cos(\\theta_0+\\delta)\\simeq\\cos\\theta_0-\\delta\\sin\\theta_0\\)、\\(\\sin(\\theta_0+\\delta)\\simeq\\sin\\theta_0+\\delta\\cos\\theta_0\\) を用いて、この振動の周期 \\(T\\) を求めよ。</p><p>回転を止めたレールの最低点付近で測定した微小振動の周期を \\(T_0\\) とする。周期比 \\(T/T_0\\) と \\(\\cos\\theta_0\\) の関係を求め、周期比だけから \\(\\cos\\theta_0\\) を決定する式を導け。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>おじさんはPをA側のつり合い位置に保ちながら角速度をゆっくり上げ、端Aに達する極限で拘束が外れるようにした。離脱直前のレールに沿う相対速度は無視できる。離脱時のレールを含む面と床の交線を \\(x\\) 軸、Bを原点とし、A側を \\(x\\) の正方向、回転方向に90度進んだ向きを \\(y\\) の正方向とする。</p><p>離脱時の角速度 \\(\\omega_e\\)、床までの飛行時間 \\(\\tau\\)、着地点Lの座標 \\((x_L,y_L)\\) を求めよ。着地時にもレールは \\(\\omega_e\\) で回っている。離脱から着地までのレールの回転角を \\(\\beta\\)、BLが \\(x\\) 軸となす角を \\(\\varphi\\) として、差 \\(\\beta-\\varphi\\) を求めよ（\\(1/2\\leq\\cos\\alpha\\lt1\\) の範囲とする）。</p><p>着地点の座標だけから \\(\\cos\\alpha\\) を逆算できることを示せ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>実験に用いたレールは \\(R=0.75\\,\\mathrm m\\)、\\(\\cos\\alpha=3/5\\)、重力加速度は \\(g=9.8\\,\\mathrm{m/s^2}\\) であった。問1の測定で \\(h_P/H=1/25,\\ h_Q/H=9/25\\) を得た。質量比と反発係数を求めよ。問3で \\(T/T_0=\\sqrt{20}/3\\) となったときの \\(\\cos\\theta_0\\) を求めよ。</p><p>さらに問4の離脱角速度、飛行時間、BからLまでの距離、角度差 \\(\\beta-\\varphi\\) を有効数字2桁で求めよ。角度差は度数で答えてよい。必要なら \\(\\tan49.1^\\circ\\simeq1.155,\\ \\pi=3.1416\\) を用いよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>AからBまでレールの力は移動方向に垂直で仕事をしない。力学的エネルギー保存より</p>\\[\\frac12Mu^2=MgH,\\qquad \\boxed{u=\\sqrt{2gH}}.\\]<figure><svg viewBox=\"0 0 200 190\" role=\"img\" aria-label=\"最低点Bの小物体に働く重力と上向きの垂直抗力。\"><path d=\"M55 84Q100 132 145 84\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"3\"/><circle cx=\"100\" cy=\"108\" r=\"5\" fill=\"#263746\"/><g stroke=\"#a34436\" stroke-width=\"2.2\" fill=\"none\"><path d=\"M100 108V28l-5 9m5-9 5 9M100 108V173l-5-9m5 9 5-9\"/></g><text x=\"111\" y=\"34\" text-anchor=\"start\" fill=\"#263746\" font-size=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">N</text><text x=\"111\" y=\"172\" text-anchor=\"start\" fill=\"#263746\" font-size=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">Mg</text><text x=\"72\" y=\"103\" text-anchor=\"start\" fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">B</text></svg><figcaption>図2　最低点の自由物体図。</figcaption></figure><p>Bでは上向きが円の中心方向である。したがって \\(N-Mg=Mu^2/R\\) より</p>\\[\\boxed{N=Mg(1+2H/R)}.\\]<p>衝突直後の速さをPについて \\(a u\\)、Qについて \\(b u\\) とする。ここで \\(a,b\\gt0\\) で、折返しで速さが0になるため</p>\\[a=\\sqrt{h_P/H},\\qquad b=\\sqrt{h_Q/H}.\\]<p>BでAからCへ向かう向きを正に取る。レールの力と重力は衝突方向と直交するので、その方向の運動量が保存される。反発係数は離れる相対速さと近づく相対速さの比である。</p>\\[Mu=-Mau+mbu,\\qquad e=\\frac{bu-(-au)}{u}.\\]\\[\\boxed{\\frac mM=\\frac{1+a}{b}},\\qquad\\boxed{e=a+b}.\\]<p>指定の反跳には \\(a+b\\leq1\\) が必要である。等号では弾性衝突であり、それ未満なら運動エネルギーの一部が失われる。正の折返し高さがH未満であることも測定から確認する。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<figure><svg viewBox=\"0 0 330 195\" role=\"img\" aria-label=\"回転レールの面内の力。点Pから中心へ向く拘束力の面内成分、右向き遠心力、下向き重力。右上の破線は接線の正方向。\"><path d=\"M160 100L104 17M160 100L220 59\" stroke=\"#526474\" stroke-dasharray=\"4 4\" fill=\"none\"/><circle cx=\"160\" cy=\"100\" r=\"5\" fill=\"#263746\"/><g fill=\"none\" stroke=\"#a34436\" stroke-width=\"2.3\"><path d=\"M160 100L118 38l2 10m-2-10 9 5M160 100H282l-10-5m10 5-10 5M160 100V180l-5-10m5 10 5-10\"/></g><text x=\"65\" y=\"33\" text-anchor=\"start\" fill=\"#263746\" font-size=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">N</text><text x=\"230\" y=\"91\" text-anchor=\"start\" fill=\"#263746\" font-size=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">Mω²r</text><text x=\"172\" y=\"177\" text-anchor=\"start\" fill=\"#263746\" font-size=\"15\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">Mg</text><text x=\"139\" y=\"118\" text-anchor=\"start\" fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">P</text><text x=\"228\" y=\"54\" text-anchor=\"start\" fill=\"#263746\" font-size=\"14\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\">接線の正方向</text></svg><figcaption>図3　回転座標でのレール面内の力。Nは面内法線成分。</figcaption></figure><p>回転座標では半径方向外向きの遠心力が働く。その大きさは \\(M\\omega^2|R\\sin\\theta|\\) で、符号付き水平成分は \\(M\\omega^2R\\sin\\theta\\) である。レールに沿う運動によって生じる面外の力は接線成分を持たない。面内の接線方向へ射影すれば</p>\\[\\boxed{F_\\theta=M\\sin\\theta(R\\omega^2\\cos\\theta-g)}.\\]<p>\\(F_\\theta=0\\) から \\(\\theta=0\\) は常に解であり、ほかに \\(\\cos\\theta=1/\\lambda\\) が成り立つ位置がある。内部に限れば非零解の条件は \\(1\\lt\\lambda\\lt1/\\cos\\alpha\\) で、左右に一つずつ存在する。</p><p>最低点から正に少しずれたとき、\\(\\lambda\\lt1\\) では \\(F_\\theta\\lt0\\)、\\(\\lambda\\gt1\\) では \\(F_\\theta\\gt0\\) になる。負側も対称なので前者は安定、後者は不安定。ちょうど \\(\\lambda=1\\) でも \\(\\cos\\theta-1\\lt0\\) のため復元方向だが一次の復元力は消える。</p><p>非零解の正側では、\\(\\theta\\) がつり合い角より小さいと \\(\\lambda\\cos\\theta-1\\gt0\\)、大きいと負になる。負側も対称で両方安定である。上限ではつり合い位置が開いた端に達し、内部の安定位置はなくなる。</p><figure><svg viewBox=\"0 0 400 220\" role=\"img\" aria-label=\"横軸λ、縦軸cosθ。λ=1までは底の安定枝が1、以後は破線で不安定な底、安定枝は1/λで端のcosαまで減少。\"><g fill=\"none\" stroke=\"#526474\"><path d=\"M55 18V190H365\"/><path d=\"M55 55H185M55 109H272M185 55V190M272 109V190\" stroke-dasharray=\"4 4\"/></g><path d=\"M55 55H185 C205 75 240 97 272 109\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"2.8\"/><path d=\"M185 55H355\" fill=\"none\" stroke=\"#a34436\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><circle cx=\"185\" cy=\"55\" r=\"4\" fill=\"#195f99\"/><circle cx=\"272\" cy=\"109\" r=\"4\" fill=\"white\" stroke=\"#195f99\" stroke-width=\"2\"/><g font-size=\"14\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"39\" y=\"60\">1</text><text x=\"45\" y=\"207\">0</text><text x=\"181\" y=\"207\">1</text><text x=\"243\" y=\"43\">底：不安定</text><text x=\"235\" y=\"150\" text-anchor=\"middle\">安定枝（左右共通）</text></g><g font-size=\"15\" fill=\"#263746\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"11\" y=\"18\"><tspan font-style=\"normal\">cos</tspan> θ</text><text x=\"4\" y=\"114\"><tspan font-style=\"normal\">cos</tspan> α</text><text x=\"272\" y=\"207\" text-anchor=\"middle\"><tspan font-style=\"normal\">1/cos</tspan> α</text><text x=\"365\" y=\"185\">λ</text></g></svg><figcaption>図4　安定な枝を実線、不安定な最低点を破線で示す。左右の枝はcosθでは重なる。端の位置は白丸（曲線は模式図）。</figcaption></figure>"
+    },
+    {
+      "id": 3,
+      "html": "<p>平衡条件 \\(g=R\\omega^2\\cos\\theta_0\\) を問2の力に代入する。</p>\\[F_\\theta=MR\\omega^2\\sin\\theta(\\cos\\theta-\\cos\\theta_0).\\]<p>指定の近似式を用い、\\(\\delta^2\\) 以上を無視すると</p>\\[F_\\theta\\simeq-MR\\omega^2\\sin^2\\theta_0\\,\\delta.\\]<p>接線方向の変位は \\(s=R\\delta\\)。よって \\(F_\\theta\\simeq-M\\omega^2\\sin^2\\theta_0\\,s\\) で、ばね定数に相当する係数から</p>\\[\\boxed{T=\\frac{2\\pi}{\\omega\\sin\\theta_0}}.\\]<p>回転を止めたときは \\(F_\\theta=-Mg\\sin\\theta\\simeq-Mgs/R\\) なので \\(T_0=2\\pi\\sqrt{R/g}\\)。平衡条件から</p>\\[\\frac{T}{T_0}=\\frac{\\sqrt{\\cos\\theta_0}}{\\sin\\theta_0}.\\]<p>\\(k=(T/T_0)^2,\\ c_0=\\cos\\theta_0\\) とおくと \\(k(1-c_0^2)=c_0\\)。正の根だけが該当し、</p>\\[\\boxed{c_0=\\frac{2k}{1+\\sqrt{1+4k^2}}}.\\]<p>この値が \\(\\cos\\alpha\\lt c_0\\lt1\\) にあるとき、内部の安定位置の測定に対応する。振幅は端に達しないほど小さく取る。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>端での平衡条件と高さ・水平距離は</p>\\[\\boxed{\\omega_e=\\sqrt{\\frac{g}{R\\cos\\alpha}}},\\qquad H=R(1-\\cos\\alpha),\\quad \\rho=R\\sin\\alpha.\\]<p>離脱直後は床から見て水平方向の速度が \\(+y\\) 向きに \\(\\omega_e\\rho\\)、鉛直速度は0である。飛行中の力は重力だけなので</p>\\[\\boxed{\\tau=\\sqrt{\\frac{2R(1-\\cos\\alpha)}{g}}},\\qquad x_L=\\rho,\\quad y_L=\\omega_e\\rho\\tau.\\]<p>\\(q=\\omega_e\\tau=\\sqrt{2(1-\\cos\\alpha)/\\cos\\alpha}\\) とすると</p>\\[\\boxed{(x_L,y_L)=(R\\sin\\alpha,\\ R\\sin\\alpha\\,q)}.\\]<figure><svg viewBox=\"0 0 400 235\" role=\"img\" aria-label=\"離脱時と着地時の上面図。Bが原点、Aから接線方向へ直進してLに落下し、レールは着地点の方向より先まで反時計回りに回転する。\"><path d=\"M30 130H360M160 215V20\" stroke=\"#526474\" fill=\"none\" stroke-dasharray=\"4 4\"/><path d=\"M80 130H240M127.7 203.2L192.3 56.8\" stroke=\"#195f99\" stroke-width=\"3\"/><path d=\"M240 130V37.6m0 0-5 10m5-10 5 10\" stroke=\"#a34436\" stroke-width=\"2.5\" fill=\"none\"/><path d=\"M160 130L240 37.6\" stroke=\"#526474\" stroke-dasharray=\"4 4\"/><path d=\"M190 130A30 30 0 0 0 179.6 107.3M210 130A50 50 0 0 0 180.2 84.3\" fill=\"none\" stroke=\"#526474\"/><g fill=\"#263746\"><circle cx=\"160\" cy=\"130\" r=\"4\"/><circle cx=\"240\" cy=\"130\" r=\"4\"/><circle cx=\"240\" cy=\"37.6\" r=\"5\" fill=\"#a34436\"/></g><g font-size=\"14\" fill=\"#263746\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"145\" y=\"148\">B</text><text x=\"247\" y=\"146\">A</text><text x=\"248\" y=\"34\">L</text><text x=\"40\" y=\"115\">離脱時</text><text x=\"47\" y=\"52\">着地時のレール</text></g><g font-size=\"15\" fill=\"#263746\" style=\"font-family:'Times New Roman','Liberation Serif',Times,serif;font-style:italic\" paint-order=\"stroke fill\" stroke=\"white\" stroke-width=\"2\"><text x=\"361\" y=\"124\">x</text><text x=\"169\" y=\"22\">y</text><text x=\"190\" y=\"120\">φ</text><text x=\"208\" y=\"96\">β</text></g></svg><figcaption>図5　上から見た離脱と着地の例。レールと物体は異なる方向へ進む。</figcaption></figure><p>レールは \\(\\beta=q\\) 回転する一方、\\(\\tan\\varphi=y_L/x_L=q\\) なので、正の角で逆関数を \\(\\arctan q\\)（正接が \\(q\\) となる角）と書けば</p>\\[\\boxed{\\beta-\\varphi=q-\\arctan q}.\\]<p>\\(\\arctan q\\lt q\\) は、正の角で \\(\\tan\\varphi\\gt\\varphi\\) となることから分かる。物体は着地時のレールより回転方向に遅れる。さらに \\(q=y_L/x_L\\) を平方して整理すると</p>\\[\\boxed{\\cos\\alpha=\\frac{2}{2+(y_L/x_L)^2}}.\\]<p>角度の式からRとgが消える。同じ端角なら装置の大きさや重力加速度を変えても無次元の着地方向は同じである。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>衝突の結果について \\(a=1/5,\\ b=3/5\\) なので</p>\\[\\boxed{m/M=2},\\qquad\\boxed{e=0.80}.\\]<p>周期比について \\(k=20/9\\) であり、\\(k(1-c_0^2)=c_0\\) に \\(c_0=4/5\\) を代入すると成立する。正の根は一つなので \\(\\boxed{\\cos\\theta_0=4/5}\\)。これは端角の余弦3/5より大きく、測定位置は内部にある。</p><p>離脱に関しては \\(\\sin\\alpha=4/5,\\ H=0.30\\,\\mathrm m,\\ \\rho=0.60\\,\\mathrm m\\)。</p>\\[\\omega_e=\\sqrt{9.8/(0.75\\times0.60)}\\simeq\\boxed{4.7\\,\\mathrm{rad/s}},\\]\\[\\tau=\\sqrt{0.60/9.8}\\simeq\\boxed{0.25\\,\\mathrm s}.\\]<p>無次元量 \\(q=2/\\sqrt3\\) を丸めずに使う。</p>\\[BL=\\rho\\sqrt{1+q^2}=0.60\\sqrt{7/3}\\simeq\\boxed{0.92\\,\\mathrm m}.\\]\\[\\beta-\\varphi=\\frac2{\\sqrt3}-\\arctan\\frac2{\\sqrt3}\\simeq0.298\\,\\mathrm{rad}\\simeq\\boxed{17^\\circ}.\\]<p>着地点は \\(x_L=0.60\\,\\mathrm m,\\ y_L\\simeq0.69\\,\\mathrm m\\)。着地時のレールの方向とは一致しない。</p>"
+    }
+  ],
+  "numericalResult": "\\(m/M=2,\\ e=0.80,\\ \\cos\\theta_0=4/5,\\ \\omega_e=4.7\\,\\mathrm{rad/s},\\ \\tau=0.25\\,\\mathrm{s},\\ BL=0.92\\,\\mathrm m,\\ \\beta-\\varphi=17^\\circ\\)",
+  "animation": {
+    "kind": "rotating-arc-flight",
+    "afterQuestion": 5,
+    "params": {
+      "R": 0.75,
+      "g": 9.8,
+      "c": 0.6
+    },
+    "caption": "離脱後の物体とレールを同じ時刻で上面・鉛直断面から比較する。",
+    "learningGoal": "床から見た直進と回転レールから見た遅れの違いを確認する。"
+  },
+  "lecture": {
+    "title": "回転座標の有効ポテンシャルとコリオリ力",
+    "html": "<p>角速度 \\(\\omega\\) が一定なら、回転座標でレールに沿う力は有効ポテンシャルの弧長微分の負で表せる。最低点を基準にすると</p>\\[U_{\\rm eff}(\\theta)=MgR(1-\\cos\\theta)-\\frac12M\\omega^2R^2\\sin^2\\theta.\\]<p>第1項は重力の位置エネルギー、第2項は遠心力に対応する。\\(s=R\\theta\\) だから \\(-dU_{\\rm eff}/ds=F_\\theta\\) となる。固定角速度で拘束が仕事をしない回転系では \\(\\tfrac12 MR^2\\dot\\theta^2+U_{\\rm eff}\\) が一定になる。実験室系の力学的エネルギーは一般にはモーターの仕事を受けるので一定とは限らない。</p><p>最低点のまわりで展開すると</p>\\[U_{\\rm eff}=\\frac{MR}{2}(g-R\\omega^2)\\theta^2+\\frac{MR}{24}(4R\\omega^2-g)\\theta^4+O(\\theta^6).\\]<p>\\(\\omega^2=g/R\\) では二次項が消え、四次項は \\(MgR\\theta^4/8\\gt0\\)。このため復元力は角変位の三乗に比例し、線形単振動の周期式は適用できない。臨界角速度を超えると底は局所最大、左右に極小が生まれる。対称性を持つ系のピッチフォーク分岐の例である。</p><p>一定角速度 \\(\\boldsymbol\\omega\\) の回転系で、相対速度 \\(\\boldsymbol v_{\\rm rel}\\) の物体には遠心力のほかにコリオリ力</p>\\[\\boldsymbol F_{\\rm C}=-2M\\boldsymbol\\omega\\times\\boldsymbol v_{\\rm rel}\\]<p>が現れる。これは回転座標で速度ベクトルを時間微分すると、基底自身の回転の寄与が加速度の計算で二回現れるためである。レールに沿って動く間は相対速度がレール面内にあり、この力は面外を向くため接線方程式には入らない。離脱後は面外の拘束が消え、外向き相対速度が生じると回転方向と逆向きの加速度が現れる。</p><p>実験室での位置 \\((\\rho,\\rho\\omega_e t)\\) を角 \\(-\\omega_e t\\) だけ回転すれば、回転系では \\(x'=\\rho(\\cos q_t+q_t\\sin q_t),\\ y'=\\rho(-\\sin q_t+q_t\\cos q_t)\\)（\\(q_t=\\omega_e t\\)）になる。\\(t\\gt0\\) の小さい範囲では \\(y'\\simeq-\\rho q_t^3/3\\) で、回転方向への遅れが初めから三次で生じる。問4の角度差と同じ現象を座標変換から確認できる。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>回転する円環上の小物体は非線形力学で対称性の破れや安定性の変化を学ぶ代表的なモデルである。回転座標系の慣性力は回転機械内の部品の運動や地球上の大気・海洋の運動を考える際にも重要になる。</p><p>おじさんは衝突の実験を終えると、今度はレールを回し、振動を測り、最後に小物体を床に落とした。落ちた位置と回転したレールとの角度差を記録して、その日の実験を終えた。</p>"
+  },
+  "origin": "inspired",
+  "sources": [
+    {
+      "title": "東京工業大学 2012年度物理 第1問（ユーザー提供画像）",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "提示画像1–3頁で装置・操作を確認。旧東工大2012公式冊子・個別許諾は未確認。一般的な円弧拘束、衝突、回転、離脱の機構のみ参照。リンクは現大学の入試問題・二次利用案内。"
+    },
+    {
+      "title": "Bead on a rotating hoop, revisited: an unexpected resonance",
+      "url": "https://doi.org/10.1088/0143-0807/38/1/015005",
+      "scope": "2027-01-02 論文概要で回転円環上の小物体と非線形分岐の一般的な題材を確認。原文・図・例題不使用。"
+    },
+    {
+      "title": "Rotating frames, Idaho State University",
+      "url": "https://wiki.iac.isu.edu/index.php?title=Forest_UCM_LEq",
+      "scope": "2027-01-02 回転する円環上の質点の平衡関係を独立資料で確認。原文・図・誘導不使用。"
+    }
+  ],
+  "rightsReview": "inspired。提示画像の鉛直円弧レール、最低点での衝突、鉛直軸回転、端からの離脱を維持。端角の一般化、衝突後の高さからの逆推定、安定枝のグラフ、周期比による逆推定、落下位置による角の逆算を独立設計。原文・図・固有数値・設問列を使用しない。公式二次利用案内確認、個別許諾なし。一般機構・物理法則のみ利用。",
+  "verification": "高校物理の保存則・運動量・円運動・遠心力・単振動・水平投射と三角関数の近似で自己試解。数値を別計算で照合。固有単体とブラウザ検査で飛行境界・表示・操作を確認する。独立した人間の試解、手動実ブラウザ目視は未実施。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      2
+    ],
+    "qualitative": [
+      2
+    ]
+  }
+}
