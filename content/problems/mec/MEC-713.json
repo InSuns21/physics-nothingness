@@ -1,0 +1,150 @@
+{
+  "id": "MEC-713",
+  "title": "三種類の部品を挟んで台車をぶつけるおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "運動方程式",
+    "相対運動",
+    "重心",
+    "保存則",
+    "運動量",
+    "衝突",
+    "摩擦",
+    "グラフ"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-NEWTON-01",
+    "MEC-COM-01",
+    "MEC-MOMENTUM-01",
+    "MEC-IMPULSE-01",
+    "MEC-HOOKE-01",
+    "MEC-ENERGY-01",
+    "MEC-FRICTION-01"
+  ],
+  "prerequisites": [
+    "運動量保存則",
+    "力積と運動量の変化",
+    "仕事とエネルギー"
+  ],
+  "assumptions": [
+    "水平面は滑らかで、台車と交換部品は一直線上を運動する。部品の質量は台車に比べ無視できる。",
+    "各部品は圧縮中に底付きせず、ばねは自然長に戻ると接触が切れる。摩擦式は相対速度が0になると停止し、粘性式は圧縮中の相対速度に比例する抵抗のみを受ける。"
+  ],
+  "problem": "<p>あるおじさんは滑らかな水平面に質量 \\(M\\) の台車Aと質量 \\(m\\) の台車Bを置き、二台車の間に交換できる三種類の部品を用意した。Aは右側、Bは左側にあり、接触直前の右向き速度はそれぞれ \\(v_A,v_B\\)（\\(v_B>v_A\\)）である。右向きを正とし、部品が縮んだ長さを \\(x\\) とする。</p><p>部品Sは自然長から縮む理想ばね（ばね定数 \\(k\\)）、部品Rは空気が自由に通る穴をもつピストンとシリンダー（一定の動摩擦力 \\(f\\)）、部品Vは油を満たしたシリンダー内を穴付きピストンが動くもの（ピストンの相対的な速さに比例する抵抗、比例係数 \\(c\\)）である。おじさんは部品を一つずつ交換し、同じ初速度から実験を繰り返した。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 440 330\" role=\"img\" aria-label=\"二台車と交換する三部品。上段に接触直前の台車、下三段にばね、空気穴付き摩擦ピストン、油入り穴付きピストン。\"><g fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"><path d=\"M20 92H420\"/><rect x=\"45\" y=\"48\" width=\"90\" height=\"36\" fill=\"#dbe9f3\"/><rect x=\"305\" y=\"48\" width=\"90\" height=\"36\" fill=\"#dbe9f3\"/><circle cx=\"65\" cy=\"88\" r=\"4\" fill=\"#344658\"/><circle cx=\"115\" cy=\"88\" r=\"4\" fill=\"#344658\"/><circle cx=\"325\" cy=\"88\" r=\"4\" fill=\"#344658\"/><circle cx=\"375\" cy=\"88\" r=\"4\" fill=\"#344658\"/><path d=\"M135 66H305\" stroke-dasharray=\"5 4\"/><path d=\"M62 35H116l-8 -5m8 5l-8 5\"/><path d=\"M340 35H380l-8 -5m8 5l-8 5\"/><path d=\"M155 133H177l8 -12l16 24l16 -24l16 24l16 -24l16 24l8 -12H305\"/><path d=\"M155 117V149M305 117V149\"/><path d=\"M155 203H222M222 187V219M222 187H295V219H222M295 203H305\"/><path d=\"M212 183H278V223H212\" stroke=\"#71899b\"/><path d=\"M222 199V207\" stroke=\"white\" stroke-width=\"4\"/><path d=\"M155 273H222M222 257V289M222 257H295V289H222M295 273H305\"/><path d=\"M212 253H278V293H212\" stroke=\"#71899b\"/><path d=\"M222 269V277\" stroke=\"white\" stroke-width=\"4\"/></g><rect x=\"224\" y=\"259\" width=\"52\" height=\"28\" fill=\"#90d0df\" opacity=\".65\"/><g fill=\"#263746\" font-size=\"14\" text-anchor=\"middle\"><text x=\"90\" y=\"72\">B, <tspan class=\"svg-math-label\" font-style=\"italic\">m</tspan></text><text x=\"350\" y=\"72\">A, <tspan class=\"svg-math-label\" font-style=\"italic\">M</tspan></text><text x=\"90\" y=\"25\" class=\"svg-math-label\">v<tspan baseline-shift=\"sub\" font-size=\"10\">B</tspan></text><text x=\"360\" y=\"25\" class=\"svg-math-label\">v<tspan baseline-shift=\"sub\" font-size=\"10\">A</tspan></text><text x=\"220\" y=\"105\">交換部品（接触直前）</text><text x=\"82\" y=\"137\">S：ばね</text><text x=\"82\" y=\"207\">R：摩擦</text><text x=\"82\" y=\"277\">V：粘性</text><text x=\"348\" y=\"194\">空気穴</text><text x=\"348\" y=\"265\">油</text></g></svg>",
+    "caption": "図1　二台車と交換する三部品。接触直前は圧縮量0。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "台車BがAに近づく速さを \\(u=v_B-v_A\\) とする。二台車の重心の速度 \\(U\\) と、初めの全運動エネルギーから重心とともに並進する運動エネルギーを引いた量 \\(E\\) を求めよ。さらに圧縮中にAが受ける水平力の大きさを \\(P\\) とすると、相対速度の変化を質量 \\(\\mu=Mm/(M+m)\\) の一体の運動に置き換えられることを示せ。"
+    },
+    {
+      "id": 2,
+      "html": "三部品とも、圧縮量が \\(D\\) に達するまでに相対速度を0にしたい（極限で0に近づく場合を含む）。ばね定数 \\(k\\)、摩擦力の大きさ \\(f\\)、粘性係数 \\(c\\) をそれぞれ、最大圧縮量がちょうど \\(D\\) となるように定めよ。粘性の場合は、短い時間 \\(\\Delta t\\) に縮む距離と力積の関係に着目せよ。"
+    },
+    {
+      "id": 3,
+      "html": "圧縮中の \\(P\\) を \\(x\\) の関数として表し、横軸 \\(x\\)、縦軸 \\(P\\) の同じグラフに三部品の曲線を描け。三部品の最大荷重を比較せよ。また一般に、圧縮量 \\(D\\) までに相対運動を止めるには、最大荷重が少なくとも \\(E/D\\) 必要であることを説明せよ。"
+    },
+    {
+      "id": 4,
+      "html": "ばねが自然長に戻るときに台車との接触が切れる。三部品について最終的な台車Aの速度と、部品の摩擦や粘性によって失われる力学的エネルギーを求めよ。ばねの方が摩擦式より最大荷重が大きくなる理由も述べよ。"
+    },
+    {
+      "id": 5,
+      "html": "最後に、おじさんは質量 \\(M=1.2\\times10^3\\,\\mathrm{kg}\\)、\\(m=8.0\\times10^2\\,\\mathrm{kg}\\) の二物体について、\\(v_A=0\\)、\\(v_B=6.0\\,\\mathrm{m/s}\\)、許容圧縮量 \\(D=0.36\\,\\mathrm m\\) の場合を計算した。摩擦式を選んだときの最大荷重とAの最大加速度、および同じ条件の粘性式のAの最大加速度を有効数字2桁で求めよ。"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>水平方向に外力はないので、全運動量は保存します。</p>\\[U=\\frac{Mv_A+mv_B}{M+m}.\\]<p>初めの速度は \\(v_A=U-mu/(M+m)\\)、\\(v_B=U+Mu/(M+m)\\) です。二つの運動エネルギーの和に代入すると交差項が打ち消されます。</p>\\[\\begin{aligned}E&=\\frac12Mv_A^2+\\frac12mv_B^2-\\frac12(M+m)U^2\\\\&=\\frac12\\frac{Mm}{M+m}u^2=\\frac12\\mu u^2.\\end{aligned}\\]<p>圧縮中、軽い部品の両端が及ぼす水平力は等大逆向きです。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 155\" role=\"img\" aria-label=\"左台車Bに左向きの力、右台車Aに右向きの力。両者に重力と垂直抗力。右向きを正。\"><g fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"><rect x=\"70\" y=\"57\" width=\"75\" height=\"42\" fill=\"#e3edf5\"/><rect x=\"255\" y=\"57\" width=\"75\" height=\"42\" fill=\"#e3edf5\"/><path d=\"M70 78H24l7 -5m-7 5l7 5M330 78H376l-7 -5m7 5l-7 5M108 57V24l-5 7m5 -7l5 7M108 99V132l-5 -7m5 7l5 -7M292 57V24l-5 7m5 -7l5 7M292 99V132l-5 -7m5 7l5 -7M174 19H226l-7 -5m7 5l-7 5\"/></g><g fill=\"#263746\" font-size=\"14\" text-anchor=\"middle\"><text x=\"108\" y=\"83\">B</text><text x=\"292\" y=\"83\">A</text><text x=\"43\" y=\"69\" class=\"svg-math-label\">P</text><text x=\"357\" y=\"69\" class=\"svg-math-label\">P</text><text x=\"87\" y=\"16\" class=\"svg-math-label\">N<tspan baseline-shift=\"sub\" font-size=\"10\">B</tspan></text><text x=\"313\" y=\"16\" class=\"svg-math-label\">N<tspan baseline-shift=\"sub\" font-size=\"10\">A</tspan></text><text x=\"80\" y=\"146\" class=\"svg-math-label\">mg</text><text x=\"322\" y=\"146\" class=\"svg-math-label\">Mg</text><text x=\"200\" y=\"13\">正</text></g></svg><figcaption>図2　圧縮中の二台車の自由物体図。</figcaption></figure><p>A、Bの加速度をそれぞれ \\(a_A,a_B\\) とすると</p>\\[Ma_A=P,\\quad ma_B=-P,\\quad a_B-a_A=-\\frac P\\mu.\\]<p>相対速度を \\(w\\) とすれば、質量 \\(\\mu\\) の物体が速さ \\(w\\) で進み、逆向きの力 \\(P\\) を受ける運動と同じです。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>Sでは相対運動のエネルギーが最大圧縮時にばねに蓄えられます。</p>\\[\\frac12 kD^2=E,\\qquad k=\\frac{2E}{D^2}=\\frac{\\mu u^2}{D^2}.\\]<p>Rでは摩擦が圧縮方向に逆らって仕事をします。</p>\\[fD=E,\\qquad f=\\frac E D=\\frac{\\mu u^2}{2D}.\\]<p>Vでは微小時間 \\(\\Delta t\\) に圧縮される距離は \\(\\Delta x\\simeq w\\Delta t\\) です。相対運動に対する力積から \\(\\mu\\Delta w\\simeq-cw\\Delta t=-c\\Delta x\\)。短い区間を足し合わせる極限では、係数が一定なので</p>\\[\\mu(w-u)=-cx,\\qquad w=u-\\frac c\\mu x.\\]<p>したがって \\(w\\) が0に近づくとき \\(x\\) は \\(\\mu u/c\\) に近づきます。これを \\(D\\) に一致させると</p>\\[c=\\frac{\\mu u}{D}.\\]<p>Vでは圧縮が進むほど相対速度が低下し、有限時間では \\(x=D\\) に到達しません。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問2の係数を各力の式に代入します。</p>\\[\\begin{aligned}P_S&=\\frac{2E}{D^2}x,\\\\P_R&=\\frac E D,\\\\P_V&=c\\left(u-\\frac c\\mu x\\right)=\\frac{2E}{D}\\left(1-\\frac xD\\right).\\end{aligned}\\]<figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 245\" role=\"img\" aria-label=\"横軸圧縮量、縦軸力。ばねは原点から2E/Dへ上昇、摩擦はE/Dで一定、粘性は2E/Dから0へ低下。\"><g fill=\"none\" stroke=\"#344658\" stroke-width=\"2\"><path d=\"M65 22V205H375\"/><path d=\"M65 40H345V205M65 122.5H345\" stroke-dasharray=\"4 3\" stroke=\"#9aa7b1\"/><path d=\"M65 205L345 40\" stroke=\"#216b99\" stroke-width=\"3\"/><path d=\"M65 122.5H345\" stroke=\"#a64b21\" stroke-width=\"3\"/><path d=\"M65 40L345 205\" stroke=\"#20806d\" stroke-width=\"3\"/></g><g fill=\"#263746\" font-size=\"14\"><text x=\"35\" y=\"17\" class=\"svg-math-label\">P</text><text x=\"58\" y=\"44\" text-anchor=\"end\" class=\"svg-math-label\">2E/D</text><text x=\"58\" y=\"126\" text-anchor=\"end\" class=\"svg-math-label\">E/D</text><text x=\"52\" y=\"220\">0</text><text x=\"345\" y=\"222\" text-anchor=\"middle\" class=\"svg-math-label\">D</text><text x=\"374\" y=\"222\" class=\"svg-math-label\">x</text><text x=\"283\" y=\"63\" fill=\"#216b99\">S</text><text x=\"310\" y=\"114\" fill=\"#a64b21\">R</text><text x=\"106\" y=\"55\" fill=\"#20806d\">V</text></g></svg><figcaption>図3　圧縮過程の力と圧縮量。各曲線下の面積は E。</figcaption></figure><p>Sの最大は圧縮末、Vの最大は圧縮初めで、いずれも \\(2E/D\\) です。Rは一定で \\(E/D\\) です。任意の圧縮力について、力と圧縮量のグラフの面積は相対運動から取り除かれたエネルギー \\(E\\) に等しく、横幅 \\(D\\)、高さ \\(P_{\\max}\\) の長方形の面積を超えません。</p>\\[E\\le P_{\\max}D,\\qquad P_{\\max}\\ge\\frac E D.\\]<p>摩擦式はこの下限を達成します。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>Sはばねが自然長に戻ったとき、相対速度が \\(-u\\) となります。重心速度は変化しないので、Aの最終速度は</p>\\[v_{A,S}=U+\\frac{m}{M+m}u.\\]<p>ばねに一時的に蓄えられたエネルギーはすべて戻り、散逸は0です。RとVでは相対速度が0（Vでは極限）となるため</p>\\[v_{A,R}=v_{A,V}=U,\\qquad Q_R=Q_V=E.\\]<p>同じ距離で同じエネルギーを一時的に取り除くとき、Sは初めに力が小さく、圧縮末にその分大きな力が必要です。Rは全区間で均一な力なので最大値が小さくなります。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>まず換算質量と相対運動のエネルギーを求めます。</p>\\[\\mu=\\frac{(1200)(800)}{2000}=480\\,\\mathrm{kg},\\qquad E=\\frac12(480)(6.0)^2=8640\\,\\mathrm J.\\]<p>摩擦式では</p>\\[P_R=\\frac{8640}{0.36}=2.4\\times10^4\\,\\mathrm N,\\qquad a_{A,R}=\\frac{P_R}{1200}=2.0\\times10^1\\,\\mathrm{m/s^2}.\\]<p>粘性式は初めに最大荷重が摩擦式の2倍となるので</p>\\[a_{A,V}=4.0\\times10^1\\,\\mathrm{m/s^2}.\\]"
+    }
+  ],
+  "numericalResult": "摩擦式の最大荷重 \\(2.4\\times10^4\\,\\mathrm N\\)、Aの最大加速度 \\(2.0\\times10^1\\,\\mathrm{m/s^2}\\)、粘性式のAの最大加速度 \\(4.0\\times10^1\\,\\mathrm{m/s^2}\\)。",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      3
+    ],
+    "qualitative": [
+      3,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "three-impact-buffers",
+    "afterQuestion": 5,
+    "params": {
+      "M": 1200,
+      "m": 800,
+      "u": 6,
+      "D": 0.36
+    },
+    "caption": "図4　重心とともに動く座標で三部品の変形と力を比較。時間は接触からの経過時間で、粘性式は有限時間では停止しない。",
+    "learningGoal": "同じ最大圧縮量でも、力の最大値・時刻・反跳・散逸が異なることを比較する。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは、自動車が衝突したときに乗員に伝わる衝撃を小さくする仕組みを調べていたようです。車の前後に設けるクラッシャブルゾーンは、変形によって衝突のエネルギーを吸収し、乗員室を保護する役割を持ちます。問5の質量は二台の車を想定したものでした。</p><p>同じ変形距離で同じエネルギーを取り除く場合、平均の力より小さい最大荷重は実現できません。実際には車体の力–変形特性や衝突方向、座席・シートベルト・エアバッグによる乗員の運動も考える必要があり、車体の加速度だけで傷害の有無は判定できません。</p>"
+  },
+  "lecture": {
+    "title": "発展：ばねと粘性を組み合わせるとどうなるか",
+    "html": "<p>問2で用いた相対運動の式を、時刻の関数として書き直します。\\(w=dx/dt\\) とすると、粘性式では \\(\\mu\\,dw/dt=-cw\\) です。\\(w(0)=u\\) を満たす解は</p>\\[w=u e^{-ct/\\mu},\\qquad x=\\frac{\\mu u}{c}(1-e^{-ct/\\mu}).\\]<p>微分して運動方程式と初期条件を満たすことを確認できます。\\(c=\\mu u/D\\) なら、時定数 \\(\\tau=\\mu/c=D/u\\) です。時刻 \\(\\tau\\) では力と相対速度は初めの \\(1/e\\)、圧縮量は \\(D(1-1/e)\\) です。</p><p>ばねと粘性要素を並列に置き、両端を台車に固定すると、相対変位 \\(x\\) の運動方程式は</p>\\[\\mu \\ddot x+c\\dot x+kx=0.\\]<p>試しに \\(x=e^{rt}\\) を代入すると \\(\\mu r^2+cr+k=0\\) となります。判別式が0、すなわち \\(c=2\\sqrt{\\mu k}\\) のとき、臨界減衰です。初期条件 \\(x(0)=0,\\dot x(0)=u\\) に対する解は \\(x=ut e^{-\\sqrt{k/\\mu}t}\\) で、実際に2回微分して代入すれば確認できます。変形は増加した後、反対側へ振動することなく0へ近づきます。このモデルは引張力も伝える固定接続であり、片側接触のばねを用いた通常問題とは境界条件が異なります。</p>"
+  },
+  "sources": [
+    {
+      "title": "京都大学2007年度 物理 第1問",
+      "url": "https://www.kyoto-u.ac.jp/ja/admissions/undergrad/past-eq/copyright-policy",
+      "scope": "提示画像1–3頁確認。三つの一般機構と衝突安全の論点を着想元とした。リンク先は大学の利用条件（2027-01-02確認）。"
+    },
+    {
+      "title": "University of Illinois, Lecture 15: Mass-spring-damper systems",
+      "url": "https://courses.grainger.illinois.edu/bioe205/sp2023/lectures/lec15/",
+      "scope": "ばね・粘性ダンパーと運動方程式。2027-01-02確認。"
+    },
+    {
+      "title": "UC Santa Barbara, Dynamical Models: Masses, Springs and Dampers",
+      "url": "https://sites.engineering.ucsb.edu/~bamieh/pubs_new/vibrations.pdf",
+      "scope": "第1章の乾性摩擦・粘性抵抗、穴付きピストンの一般機構（公開テキスト抜粋確認）。2027-01-02。"
+    },
+    {
+      "title": "IIHS, Vehicle size and weight",
+      "url": "https://www.iihs.org/research-areas/vehicle-size-and-weight",
+      "scope": "車体変形による衝突エネルギー吸収と質量差。2027-01-02確認。"
+    }
+  ],
+  "rightsReview": "inspired：京大2007第1問の三機構を一般的物理モデルとして保持。大学の条件付き公衆送信許諾には報告等が必要であり、原文・原図・数値・選択肢・固有の誘導は使用せず、圧縮距離固定の最適化と力–変位グラフを中心に独立設計。原典の転載・翻案の許諾は未取得。",
+  "verification": "全5問を保存則、力積、仕事の面積で試解。独立に力–変位面積、運動量、最大圧縮量、極限と単位を照合。固有数値・表示検査を追加。人間の独立試解と実画面の目視は未実施。"
+}
