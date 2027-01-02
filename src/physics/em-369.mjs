@@ -28,7 +28,7 @@ export function quadGraphic(p,s){
 }
 const mm=x=>Math.abs(x)<1e-12?'0.00':(1000*x).toFixed(2);
 export function quadOutput(s){
- return '位置 = '+s.x.toFixed(2)+' m / P = '+mm(s.P.y)+' mm / Q = '+mm(s.Q.y)+' mm / Bでの最大幅（軸から） = '+mm(s.maxB)+' mm';
+ return '位置 = '+s.x.toFixed(2)+' m / P = '+mm(s.P.y)+' mm / Q = '+mm(s.Q.y)+' mm / Bでの最大絶対高さ = '+mm(s.maxB)+' mm';
 }
 export function quadAnimation(a){
  const p=quadParams(a.params),s=quadState(p);
