@@ -1,0 +1,163 @@
+{
+  "id": "MEC-618",
+  "title": "積み木遊びをやめられないおじさん",
+  "category": "MEC",
+  "track": "normal",
+  "status": "formal",
+  "tags": [
+    "運動方程式",
+    "力のつり合い",
+    "摩擦",
+    "拘束条件",
+    "単振動",
+    "グラフ",
+    "場合分け"
+  ],
+  "difficulty": "D4",
+  "estimatedMinutes": 40,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "MEC-HOOKE-01",
+    "MEC-NEWTON-01",
+    "MEC-FRICTION-01",
+    "MEC-ENERGY-01",
+    "MEC-WORK-01",
+    "SHM-PERIOD-01",
+    "SHM-RESTORING-01",
+    "SHM-TIME-01"
+  ],
+  "prerequisites": [
+    "力のつり合いと運動方程式",
+    "動摩擦・最大静止摩擦",
+    "単振動の周期と最大の速さ",
+    "仕事と運動エネルギー"
+  ],
+  "assumptions": [
+    "積み木は一様な直方体で、三辺は \\(L,L,3L\\)、各質量は \\(M\\)。重力加速度は \\(g\\)。",
+    "ばねの質量、空気抵抗、糸の質量と伸び、滑車の質量と摩擦を無視する。各試行では積み木が傾いたり回転したりしない。",
+    "水平な接触面の垂直荷重は接触面積に比例して分配される。静止摩擦は各面の限界を超えずに静止のつり合いを保てる範囲で働く。"
+  ],
+  "problem": "<p>あるおじさんは同じ形の積み木を何個も用意した。一個をばねにつるして時間を測ったあと、二個を糸でつないで床の材質が変わる場所へ滑らせた。さらに積み木を三段に重ねて、真ん中の積み木を引く実験を始めた。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 480 465\" role=\"img\" aria-label=\"鉛直ばね、部分粗面と斜面の二物体、交互および平行配置の積み木三段の各段上面図。矢印は下段Aを引く向き。\"><g font-size=\"13\" fill=\"#263746\" stroke-linejoin=\"round\"><text x=\"12\" y=\"18\" >試行I：ばね</text><path d=\"M23 39H111M67 39V45\" fill=\"none\" stroke=\"#526474\" stroke-width=\"1.7\" /><path d=\"M67 45 L55 49 L79 53 L55 57 L79 61 L55 65 L79 69 L55 73 L79 77 L55 81 L79 85 L55 89 L79 93 L55 97 L67 101\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><path d=\"M67 101V108\" fill=\"none\" stroke=\"#526474\" stroke-width=\"1.7\" /><rect x=\"53\" y=\"108\" width=\"28\" height=\"84\" fill=\"#e7edf1\" stroke=\"#526474\" stroke-width=\"1.4\" /><text x=\"88\" y=\"147\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">M</text><path d=\"M109 108L109 169M106.12344676837478 163.73450462865776L109 169L111.87655323162522 163.73450462865776\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><text x=\"116\" y=\"166\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">y</text><text x=\"152\" y=\"18\" >試行II：部分粗面</text><path d=\"M151 88H370L465 143\" fill=\"none\" stroke=\"#526474\" stroke-width=\"1.7\" /><path d=\"M232 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M240 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M248 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M256 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M264 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M272 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M280 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M288 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M296 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M304 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M312 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M320 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M328 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M336 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M344 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><path d=\"M352 89l-5 6\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" /><rect x=\"160\" y=\"64\" width=\"72\" height=\"24\" fill=\"#e7edf1\" stroke=\"#526474\" stroke-width=\"1.4\" /><text x=\"196\" y=\"58\" text-anchor=\"middle\">積み木1</text><path d=\"M232 76H368\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><circle cx=\"369\" cy=\"82\" r=\"6\" fill=\"#fff\" stroke=\"#526474\" stroke-width=\"1.4\"/><g transform=\"translate(370 88) rotate(30)\"><path d=\"M0 -12H24\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><rect x=\"24\" y=\"-24\" width=\"72\" height=\"24\" fill=\"#e7edf1\" stroke=\"#526474\" stroke-width=\"1.4\" /></g><text x=\"414\" y=\"66\" text-anchor=\"middle\">積み木2</text><path d=\"M232 88V119\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" stroke-dasharray=\"3 3\"/><path d=\"M232 119L338 119M332.73450462865776 121.87655323162522L338 119L332.73450462865776 116.12344676837478\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><text x=\"225\" y=\"134\" >0</text><text x=\"342\" y=\"122\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">x</text><text x=\"281\" y=\"106\" >粗面</text><text x=\"397\" y=\"160\" >斜面（角 θ）</text><text x=\"12\" y=\"216\" >試行III：積層（各段を真上から見る）</text><text x=\"15\" y=\"260\" >交互</text><text x=\"137\" y=\"235\" text-anchor=\"middle\">下段</text><rect x=\"98\" y=\"244\" width=\"26\" height=\"78\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><rect x=\"124\" y=\"244\" width=\"26\" height=\"78\" fill=\"#d7e8f4\" stroke=\"#526474\" stroke-width=\"1.4\" /><text x=\"137\" y=\"287\" text-anchor=\"middle\">A</text><rect x=\"150\" y=\"244\" width=\"26\" height=\"78\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><text x=\"260\" y=\"235\" text-anchor=\"middle\">中段</text><rect x=\"221\" y=\"244\" width=\"78\" height=\"26\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><rect x=\"221\" y=\"270\" width=\"78\" height=\"26\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><rect x=\"221\" y=\"296\" width=\"78\" height=\"26\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><text x=\"383\" y=\"235\" text-anchor=\"middle\">上段</text><rect x=\"344\" y=\"244\" width=\"26\" height=\"78\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><rect x=\"370\" y=\"244\" width=\"26\" height=\"78\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><rect x=\"396\" y=\"244\" width=\"26\" height=\"78\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><path d=\"M137 324L137 342M134.12344676837478 336.73450462865776L137 342L139.87655323162522 336.73450462865776\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><text x=\"15\" y=\"381\" >平行</text><text x=\"137\" y=\"356\" text-anchor=\"middle\">下段</text><rect x=\"98\" y=\"365\" width=\"26\" height=\"78\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><rect x=\"124\" y=\"365\" width=\"26\" height=\"78\" fill=\"#d7e8f4\" stroke=\"#526474\" stroke-width=\"1.4\" /><text x=\"137\" y=\"408\" text-anchor=\"middle\">A</text><rect x=\"150\" y=\"365\" width=\"26\" height=\"78\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><text x=\"260\" y=\"356\" text-anchor=\"middle\">中段</text><rect x=\"221\" y=\"365\" width=\"26\" height=\"78\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><rect x=\"247\" y=\"365\" width=\"26\" height=\"78\" fill=\"#d7e8f4\" stroke=\"#526474\" stroke-width=\"1.4\" /><text x=\"260\" y=\"408\" text-anchor=\"middle\">B</text><rect x=\"273\" y=\"365\" width=\"26\" height=\"78\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><text x=\"383\" y=\"356\" text-anchor=\"middle\">上段</text><rect x=\"344\" y=\"365\" width=\"78\" height=\"26\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><rect x=\"344\" y=\"391\" width=\"78\" height=\"26\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><rect x=\"344\" y=\"417\" width=\"78\" height=\"26\" fill=\"#f0eee7\" stroke=\"#526474\" stroke-width=\"1.4\" /><path d=\"M137 445L137 463M134.12344676837478 457.73450462865776L137 463L139.87655323162522 457.73450462865776\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /></g></svg>",
+    "caption": "図1　3種類の実験。試行IIIの図は各段の上面を別々に描いたもので、Aから下向きの矢印が引く方向を示す。試行IIの斜面の角度は模式的。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p><strong>試行I</strong>　ばね定数 \\(k\\) の軽いばねを鉛直につるし、積み木を一個取り付ける。自然長の位置から静かに放した。初めて速さが0になるまでの時間を \\(\\tau\\)、そのときの伸びを \\(h\\) とする。測定した \\(\\tau\\) から \\(k\\) と \\(h\\) を求める式を導け。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p><strong>試行II</strong>　積み木1を水平な台に横たえ、積み木2を角 \\(\\theta\\) の滑らかな斜面に置く。両者の長辺をそれぞれの進行方向に合わせ、軽い糸と滑車でつなぐ。積み木1の右端が滑らかな面と粗い面の境にあるときに静かに放す。右端が境から右へ進んだ距離を \\(x\\) とし、粗面との動摩擦係数を \\(\\mu_k\\) とする。積み木1の底面に働く垂直抗力は面積に比例して分配される。粗面に一部だけ乗っている間の動摩擦力の大きさと二個の共通の加速度を導け。初めに右向きに動き、完全に粗面に乗る前に一度停止するものとする。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>試行IIで初めて止まるまでの距離を \\(d\\)、時間を \\(t_s\\) とする。\\(d,t_s,L,g\\) から \\(\\mu_k\\) と \\(\\sin\\theta\\) を逆算する式を導け。また、速さが最大になる位置とその速さを \\(d,t_s\\) で表せ。</p><p>試行Iに比べて \\(t_s=2\\tau\\) ならば、試行IIの摩擦力の位置に対する増加率 \\(\\lambda=f/x\\) と \\(k\\) の比はいくらか。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>試行IIの動摩擦力と積み木2の重力の斜面方向成分の大きさを、それぞれ \\(x\\) の関数として同じグラフに描け。面積から停止距離の式を再導出し、停止までに発生した熱 \\(Q\\) を \\(M,d,t_s\\) で表せ。また、初回停止以降を同じ単振動の式で予測できない理由を説明せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p><strong>試行III</strong>　おじさんは同じ積み木を9個集め、各段3個ずつの3段に積む。図1の交互配置Cでは下・上段の長辺が平行、中段の長辺がこれらに垂直。平行配置Pでは下・中段の長辺が平行、上段はこれらに垂直である。いずれも下段中央の積み木Aを長辺方向に引く。PではAの真上の積み木をBとする。積み木同士の静止摩擦係数を \\(\\mu_w\\)、積み木と床の静止摩擦係数を \\(\\mu_f\\) とする。水平な接触面の垂直荷重は面積に比例して分配される。同じ段の隣接面の力、転倒、モーメントは考えない。各接触で摩擦限界を超えずに静止を保てる最大の引張力を調べる。</p><p>CでAだけを抜き始めるとき、PでAとBを一緒に抜き始めるとき、全体が床上を滑り始めるときの各候補の限界力を求めよ。他の積み木が静止を維持できる条件も、力が残りの積み木へどのように伝わるかを考えて示せ。境界で同時に限界に達する場合は区別せよ。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>CではAだけ、PではAとBが一緒に滑り始めたときの限界力をそれぞれ \\(F_C,F_P\\) と測定した。\\(\\mu_w,\\mu_f\\) を二つの測定値と \\(Mg\\) で表し、この測定が可能であるための \\(F_C,F_P\\) の不等式を求めよ。</p>"
+    },
+    {
+      "id": 7,
+      "html": "<p>測定結果は以下の通りであった。単位を付けるべき量には単位を付け、有効数字3桁で答えよ。</p><table><thead><tr><th>量</th><th>測定値・条件</th></tr></thead><tbody><tr><td>\\(M,L,g\\)</td><td>\\(0.400\\,\\mathrm{kg},\\ 0.0400\\,\\mathrm m,\\ 10.0\\,\\mathrm{m/s^2}\\)</td></tr><tr><td>\\(\\tau,t_s,d\\)</td><td>\\(0.314\\,\\mathrm s,\\ 0.628\\,\\mathrm s,\\ 0.0800\\,\\mathrm m\\)</td></tr><tr><td>\\(F_C,F_P\\)</td><td>\\(11.6\\,\\mathrm N,\\ 10.0\\,\\mathrm N\\)</td></tr></tbody></table><p>\\(k,h,\\mu_k,\\sin\\theta,v_{\\max},Q,\\mu_w,\\mu_f\\) を求め、粗面の途中で止まることと、C・Pで観測した滑り方がそれぞれ成立することを確かめよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 166\" role=\"img\" aria-label=\"ばねにつるされた積み木の自由物体図。重力は下、伸びたばねの弾性力は上。\"><g font-size=\"13\" fill=\"#263746\" stroke-linejoin=\"round\"><rect x=\"133\" y=\"57\" width=\"34\" height=\"42\" fill=\"#e7edf1\" stroke=\"#526474\" stroke-width=\"1.4\" /><path d=\"M150 78L150 18M152.87655323162522 23.265495371342237L150 18L147.12344676837478 23.265495371342237\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><path d=\"M150 78L150 148M147.12344676837478 142.73450462865776L150 148L152.87655323162522 142.73450462865776\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.7\" /><text x=\"161\" y=\"26\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">ky</text><text x=\"161\" y=\"150\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">Mg</text><path d=\"M240 57L240 112M237.12344676837478 106.73450462865776L240 112L242.87655323162522 106.73450462865776\" fill=\"none\" stroke=\"#526474\" stroke-width=\"1.7\" /><text x=\"247\" y=\"111\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">y</text></g></svg><figcaption>ばねが伸びている途中。鉛直下向きを正とする。</figcaption></figure><p>自然長から下向きに \\(y\\) とすると、重力とばねの弾性力から</p>\\[Ma=Mg-ky=-k\\left(y-\\frac{Mg}{k}\\right).\\]<p>振動中心は \\(Mg/k\\)。初期位置 \\(y=0\\) は振動中心より \\(Mg/k\\) 上方の端である。したがって初回停止までの時間は半周期、最下点の伸びは振幅の2倍である。</p>\\[\\tau=\\pi\\sqrt{\\frac{M}{k}},\\qquad h=\\frac{2Mg}{k}.\\]\\[\\boxed{k=\\frac{\\pi^2M}{\\tau^2},\\quad h=\\frac{2g\\tau^2}{\\pi^2}}\\]"
+    },
+    {
+      "id": 2,
+      "html": "<figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 184\" role=\"img\" aria-label=\"二物体の自由物体図。積み木1に張力と摩擦、重力と垂直抗力。積み木2は斜面方向を横軸とした重力の分解、張力と垂直抗力。\"><g font-size=\"13\" fill=\"#263746\" stroke-linejoin=\"round\"><text x=\"95\" y=\"16\" text-anchor=\"middle\">積み木1</text><text x=\"305\" y=\"16\" text-anchor=\"middle\">積み木2（斜面方向の座標）</text><rect x=\"74\" y=\"73\" width=\"42\" height=\"30\" fill=\"#e7edf1\" stroke=\"#526474\" stroke-width=\"1.4\" /><path d=\"M95 88L95 33M97.87655323162522 38.26549537134224L95 33L92.12344676837478 38.26549537134223\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><path d=\"M95 88L95 151M92.12344676837478 145.73450462865776L95 151L97.87655323162522 145.73450462865776\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.7\" /><path d=\"M95 88L155 88M149.73450462865776 90.87655323162522L155 88L149.73450462865776 85.12344676837478\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><path d=\"M95 88L35 88M40.26549537134223 85.12344676837478L35 88L40.26549537134224 90.87655323162522\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.7\" /><text x=\"103\" y=\"36\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">N</text><text x=\"102\" y=\"151\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">Mg</text><text x=\"155\" y=\"76\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">T</text><text x=\"34\" y=\"76\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">f</text><rect x=\"282\" y=\"73\" width=\"42\" height=\"30\" fill=\"#e7edf1\" stroke=\"#526474\" stroke-width=\"1.4\" /><path d=\"M303 88L303 33M305.8765532316252 38.26549537134224L303 33L300.1234467683748 38.26549537134223\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><path d=\"M303 88L303 151M300.1234467683748 145.73450462865776L303 151L305.8765532316252 145.73450462865776\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.7\" /><path d=\"M303 88L365 88M359.73450462865776 90.87655323162522L365 88L359.73450462865776 85.12344676837478\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.7\" /><path d=\"M303 88L242 88M247.26549537134224 85.12344676837478L242 88L247.26549537134224 90.87655323162522\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><text x=\"310\" y=\"36\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">N</text><text x=\"310\" y=\"151\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">Mg cos θ</text><text x=\"347\" y=\"76\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">Mg sin θ</text><text x=\"239\" y=\"76\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">T</text><path d=\"M62 169L136 169M130.73450462865776 171.87655323162522L136 169L130.73450462865776 166.12344676837478\" fill=\"none\" stroke=\"#526474\" stroke-width=\"1.7\" /><path d=\"M265 169L339 169M333.73450462865776 171.87655323162522L339 169L333.73450462865776 166.12344676837478\" fill=\"none\" stroke=\"#526474\" stroke-width=\"1.7\" /><text x=\"144\" y=\"173\" >正</text><text x=\"347\" y=\"173\" >正</text></g></svg><figcaption>積み木2の図では重力を斜面方向と斜面に垂直な方向に分解した。</figcaption></figure><p>底面全体の面積は \\(3L^2\\)、粗面上の面積は \\(Lx\\) である。全垂直抗力は \\(Mg\\) だから粗面部分に働く垂直抗力は \\(Mg\\,x/(3L)\\)。動摩擦力は左向きで、大きさは</p>\\[\\boxed{f=\\frac{\\mu_k Mg}{3L}x=\\lambda x},\\quad \\lambda=\\frac{\\mu_k Mg}{3L}.\\]<p>糸の張力を \\(T\\) とし、積み木1の右向きと積み木2の斜面下向きをそれぞれ正とする。糸が伸びないので加速度は共通。</p>\\[Ma=T-f,\\qquad Ma=Mg\\sin\\theta-T.\\]<p>加えると</p>\\[\\boxed{a=-\\frac{\\mu_k g}{6L}\\left(x-\\frac{3L\\sin\\theta}{\\mu_k}\\right)}.\\]<p>張力は \\(T=Mg\\sin\\theta-Ma=(Mg\\sin\\theta+f)/2>0\\)。糸はこの区間で張ったままである。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問(2)の式を単振動の形 \\(a=-\\omega^2(x-x_c)\\) と比べる。</p>\\[\\omega=\\sqrt{\\frac{\\mu_k g}{6L}},\\quad x_c=\\frac{3L\\sin\\theta}{\\mu_k}.\\]<p>初期位置0は左端なので、初めて止まる右端は \\(d=2x_c\\)。往路は半周期だから \\(t_s=\\pi/\\omega\\)。よって</p>\\[\\boxed{\\mu_k=\\frac{6\\pi^2 L}{g t_s^2},\\qquad \\sin\\theta=\\frac{\\pi^2d}{g t_s^2}}.\\]<p>振動中心 \\(x=d/2\\) で加速度が0になり、速さは最大になる。単振動の最大の速さは角振動数と振幅の積である。</p>\\[\\boxed{v_{\\max}=\\frac{\\pi d}{2t_s}}.\\]<p>試行IIの角振動数は \\(\\sqrt{\\lambda/(2M)}\\)、試行Iは \\(\\sqrt{k/M}\\)。半周期の比は \\(\\sqrt{2k/\\lambda}\\) だから、</p>\\[2=\\sqrt{\\frac{2k}{\\lambda}}\\quad\\Longrightarrow\\quad\\boxed{\\frac{\\lambda}{k}=\\frac12}.\\]<p>往路だけの比較であり、摩擦がばねに変わったわけではない。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 220\" role=\"img\" aria-label=\"横軸x、縦軸は力。斜面方向重力は水平直線、摩擦は原点から右上がりの直線。停止位置dで二つの仕事の面積が等しい。\"><g font-size=\"13\" fill=\"#263746\" stroke-linejoin=\"round\"><path d=\"M50 18V174H335\" fill=\"none\" stroke=\"#526474\" stroke-width=\"1.7\" /><path d=\"M50 115H315\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.7\" /><path d=\"M50 174L315 56\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><path d=\"M50 174L315 56V174Z\" fill=\"#195f99\" opacity=\".11\"/><path d=\"M50 174V115H315V174Z\" fill=\"#a4521c\" opacity=\".09\"/><path d=\"M182.5 115V174M315 56V174\" fill=\"none\" stroke=\"#81909a\" stroke-width=\"1.7\" stroke-dasharray=\"4 3\"/><text x=\"11\" y=\"18\" >力</text><text x=\"35\" y=\"178\" >0</text><text x=\"182\" y=\"192\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\" text-anchor=\"middle\">d/2</text><text x=\"315\" y=\"192\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\" text-anchor=\"middle\">d</text><text x=\"335\" y=\"193\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">x</text><text x=\"54\" y=\"108\" >重力の斜面成分</text><text x=\"210\" y=\"59\" >摩擦力</text></g></svg><figcaption>斜面方向の重力の仕事は長方形、摩擦によるエネルギー散逸は三角形の面積。停止位置では二つの面積が等しい。</figcaption></figure><p>重力の斜面成分 \\(Mg\\sin\\theta\\) は一定、動摩擦力は \\(f=\\lambda x\\) である。どちらの積み木も始点と終点で運動エネルギーが0なので、二物体を合わせると重力の仕事が散逸に等しい。</p>\\[Mg\\sin\\theta\\,d=\\frac12\\lambda d^2,\\quad \\boxed{d=\\frac{2Mg\\sin\\theta}{\\lambda}=\\frac{6L\\sin\\theta}{\\mu_k}}.\\]<p>熱は三角形の面積そのもの。問(3)より \\(\\lambda=2M\\omega^2\\) なので</p>\\[\\boxed{Q=\\frac12\\lambda d^2=\\frac{M\\pi^2d^2}{t_s^2}}.\\]<p>停止後は静止摩擦が働きうる。逆向きに動けば動摩擦も逆向きになるため、往路の運動方程式をそのまま延長できない。単振動の半周期というのは、動摩擦の向きが一定の区間に限った数学的な対応である。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<figure class=\"teaching-figure\" data-teaching-figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"下段Aまたは下段Aと中段Bをまとめた自由物体図。上からの荷重、床からの抗力、自重、二つの摩擦、外力。\"><g font-size=\"13\" fill=\"#263746\" stroke-linejoin=\"round\"><rect x=\"137\" y=\"63\" width=\"86\" height=\"76\" fill=\"#e7edf1\" stroke=\"#526474\" stroke-width=\"1.4\" /><path d=\"M82 139H279\" fill=\"none\" stroke=\"#526474\" stroke-width=\"1.7\" /><path d=\"M194 28L194 63M191.12344676837478 57.73450462865777L194 63L196.87655323162522 57.73450462865776\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.7\" /><path d=\"M153 139L153 82M155.87655323162522 87.26549537134224L153 82L150.12344676837478 87.26549537134224\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><path d=\"M180 101L180 132M177.12344676837478 126.73450462865776L180 132L182.87655323162522 126.73450462865776\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.7\" /><path d=\"M223 100L299 100M293.73450462865776 102.87655323162522L299 100L293.73450462865776 97.12344676837478\" fill=\"none\" stroke=\"#195f99\" stroke-width=\"1.7\" /><path d=\"M137 69L72 69M77.26549537134224 66.12344676837478L72 69L77.26549537134224 71.87655323162522\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.7\" /><path d=\"M137 134L72 134M77.26549537134224 131.12344676837478L72 134L77.26549537134224 136.87655323162522\" fill=\"none\" stroke=\"#a4521c\" stroke-width=\"1.7\" /><text x=\"202\" y=\"32\" >上からの荷重</text><text x=\"144\" y=\"91\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\" text-anchor=\"end\">N</text><text x=\"188\" y=\"117\" >自重</text><text x=\"310\" y=\"104\" style=\"font-family:Times New Roman,Times,serif;font-style:italic\">F</text><text x=\"22\" y=\"60\" >上の摩擦</text><text x=\"22\" y=\"126\" >床の摩擦</text><text x=\"180\" y=\"162\" text-anchor=\"middle\">引き出す部分</text></g></svg><figcaption>引き出す部分の自由物体図。内部の接触力は相殺される。</figcaption></figure><p>一個の積み木について上段との接触により伝わる荷重は、交差している場合には接触面積ごとに3等分される。上段の各積み木の重さは \\(Mg\\)、中段の各積み木は上から \\(Mg\\) を受けるので下段への荷重は \\(2Mg\\)。下段の各積み木は \\(2Mg\\) を上から受けるため、床の垂直抗力は \\(3Mg\\) となる。Pでも下段と中段が一対一に接するだけで同じ鉛直荷重になる。</p><p><strong>交互配置C：</strong> Aに対して、床の摩擦限界は \\(3\\mu_f Mg\\)。中段3個との接触では、それぞれ \\(2Mg/3\\) の垂直荷重を受けるので、上面の摩擦限界の合計は \\(2\\mu_w Mg\\)。したがってAだけの候補は</p>\\[F_C^{*}=(3\\mu_f+2\\mu_w)Mg.\\]<p>上面から残りの積み木に伝える水平力を \\(s\\) と置く。中段3個へ \\(s/3\\) ずつ配分し、各中段から残りの下段2個に \\(s/6\\) ずつ伝える。\\(s\\le 2\\mu_w Mg\\) なら中段との各接触で摩擦限界を超えず、残りの各下段には \\(s/2\\) が伝わる。床がこれを支えられる条件は \\(s\\le 6\\mu_f Mg\\)。上段に水平力を伝えなくても静止のつり合いは作れる。</p><p><strong>平行配置P：</strong> AとBの接触の摩擦限界は \\(2\\mu_w Mg\\)。AとBを一体として見れば、上面は上段から \\(Mg\\) の荷重を受けるので摩擦限界は \\(\\mu_w Mg\\)。床との限界は \\(3\\mu_f Mg\\)。したがって二個一緒の候補は</p>\\[F_P^{*}=(3\\mu_f+\\mu_w)Mg.\\]<p>Bから上段3個に \\(s/3\\)、そこから他の中段2個にそれぞれ \\(s/6\\)、中段から対応する下段へ \\(s/2\\) を伝える。\\(s\\le \\mu_w Mg\\) なら上面の接触限界、A・B間の \\(2\\mu_w Mg\\)、その他の中段・下段間の限界を満たす。残りの床でも \\(s\\le 6\\mu_f Mg\\) ならつり合う。AだけがBに対して滑る候補は \\((3\\mu_f+2\\mu_w)Mg\\) であり、二個一緒の候補より大きい。</p><p><strong>全体：</strong> 水平外力に対し床全体が支えられる限界は \\(9\\mu_f Mg\\)。以上の力の分配は、次の小さいほうの限界まで実現できる（外力が小さい間は必要に応じてA直下の摩擦と \\(s\\) を減らせばよい）。一方、それ以上は引き出す部分または全体のつり合いが不可能である。</p>\\[\\boxed{F_C=Mg\\min(3\\mu_f+2\\mu_w,9\\mu_f)}\\]\\[\\boxed{F_P=Mg\\min(3\\mu_f+\\mu_w,9\\mu_f)}\\]<p>係数が正の場合、CでAだけの滑りが先行するのは \\(\\mu_f>\\mu_w/3\\)、PでAとBの組が先行するのは \\(\\mu_f>\\mu_w/6\\)。逆の不等式では全体の床滑りの限界が先行する。等号では二つの限界に同時に達し、その後どのように動くかはこの静止モデルだけでは定まらない。</p>"
+    },
+    {
+      "id": 6,
+      "html": "<p>二つの観測が局所的な滑りであったので</p>\\[\\frac{F_C}{Mg}=3\\mu_f+2\\mu_w,\\qquad \\frac{F_P}{Mg}=3\\mu_f+\\mu_w.\\]<p>差を取ってから \\(\\mu_f\\) を求める。</p>\\[\\boxed{\\mu_w=\\frac{F_C-F_P}{Mg},\\quad \\mu_f=\\frac{2F_P-F_C}{3Mg}}.\\]<p>Cの局所的な滑り条件はPより厳しい。\\(\\mu_f>\\mu_w/3\\) を代入すると \\(2F_P-F_C>F_C-F_P\\)、すなわち \\(3F_P>2F_C\\)。摩擦係数が正であることも必要なので</p>\\[\\boxed{0<F_P<F_C<\\frac32 F_P}.\\]<p>この範囲なら \\(\\mu_f>0\\) であり、Pの条件も自動的に満たす。</p>"
+    },
+    {
+      "id": 7,
+      "html": "<p>先に求めた一般式へ測定値を代入する。</p>\\[\\begin{aligned}k&=\\frac{\\pi^2(0.400)}{0.314^2}=40.0\\,\\mathrm{N/m},\\\\h&=\\frac{2(10.0)(0.314)^2}{\\pi^2}=0.200\\,\\mathrm m,\\\\\\mu_k&=\\frac{6\\pi^2(0.0400)}{10.0(0.628)^2}=0.601,\\\\\\sin\\theta&=\\frac{\\pi^2(0.0800)}{10.0(0.628)^2}=0.200,\\\\v_{\\max}&=\\frac{\\pi(0.0800)}{2(0.628)}=0.200\\,\\mathrm{m/s},\\\\Q&=\\frac{(0.400)\\pi^2(0.0800)^2}{0.628^2}=0.0641\\,\\mathrm J,\\\\\\mu_w&=\\frac{11.6-10.0}{(0.400)(10.0)}=0.400,\\\\\\mu_f&=\\frac{2(10.0)-11.6}{3(0.400)(10.0)}=0.700.\\end{aligned}\\]<p>\\(d=0.0800\\,\\mathrm m&lt;3L=0.120\\,\\mathrm m\\) なので粗面の途中で停止する。床全体の限界力は \\(9\\mu_f Mg=25.2\\,\\mathrm N\\)。Cの \\(11.6\\,\\mathrm N\\)、Pの \\(10.0\\,\\mathrm N\\) より大きく、局所的な滑りが先行する。A・B間の摩擦限界は \\(2\\mu_w Mg=3.20\\,\\mathrm N\\) であり、Bを通じて上段へ伝える力 \\(\\mu_w Mg=1.60\\,\\mathrm N\\) より大きい。</p><p>検算：最大速さの位置で \\(2M\\) の運動エネルギーは \\(Mv_{\\max}^2\\simeq0.0160\\,\\mathrm J\\)。重力の仕事から摩擦の仕事を引いた \\(Mg\\sin\\theta(d/2)-\\lambda(d/2)^2/2\\) も同じ値になる。</p>"
+    }
+  ],
+  "numericalResult": "\\(k=40.0\\,\\mathrm{N/m},\\ h=0.200\\,\\mathrm m,\\ \\mu_k=0.601,\\ \\sin\\theta=0.200,\\ v_{\\max}=0.200\\,\\mathrm{m/s},\\ Q=0.0641\\,\\mathrm J,\\ \\mu_w=0.400,\\ \\mu_f=0.700\\)",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      7
+    ],
+    "graph": [
+      4
+    ],
+    "qualitative": [
+      4,
+      5,
+      7
+    ]
+  },
+  "animation": {
+    "kind": "block-friction",
+    "afterQuestion": 7,
+    "params": {
+      "mass": 0.4,
+      "L": 0.04,
+      "g": 10,
+      "muK": 0.6,
+      "sinTheta": 0.2,
+      "muW": 0.4,
+      "muF": 0.7
+    },
+    "caption": "図2　初回停止までの二物体の運動と変位のグラフ。積層実験では床の摩擦係数を変えて二種類の限界力を比べる。",
+    "learningGoal": "往路だけの単振動との対応と、積み方による滑りの境界を理解する。"
+  },
+  "lecture": {
+    "title": "発展：摩擦力の伝達と接触ネットワーク",
+    "html": "<p>問(5)では、どの接触が先に限界に達するかを、接触間の力の伝達として考えた。工学の接触解析では、物体を点、接触を点同士のつながりとみなし、それぞれが支えられる力の上限を割り当てる考え方がある。</p><h4>1. 部分系の境界</h4><p>動かない床を一つの点とし、積み木間や床との水平摩擦を符号付きの量 \\(f_{ij}\\) とする。作用反作用から \\(f_{ij}=-f_{ji}\\)。各接触には \\(|f_{ij}|\\le c_{ij}=\\mu_{ij}N_{ij}\\) という制限がある。引かれるAを含み床を含まない任意の積み木の集合 \\(S\\) を取り出すと、内部の力が相殺され、外部との境界の摩擦だけが外力を支える。したがって</p>\\[F\\le\\sum_{i\\in S,\\ j\\notin S} c_{ij}.\\]<p>これは境界の接触容量による上限である。上限を求めただけでは、内部の各積み木にもつり合いが成立する保証はない。問(5)で力を具体的に配分したのは、その上限を実現できることも示すためである。</p><h4>2. 本問の三つの境界</h4><p>CでAだけの境界は \\(3\\mu_f Mg+2\\mu_w Mg\\)。PでAとBをまとめるとA・B間は内部接触となり、その容量を数えなくてよい。境界は \\(3\\mu_f Mg+\\mu_w Mg\\) に減る。9個全部なら床との接触だけが境界になって \\(9\\mu_f Mg\\) となる。問(5)の対称配分はそれぞれ小さいほうの容量に達するまでつり合いを実現する。単に摩擦係数を比べるのでなく、力が床へどの経路で逃げられるかが重要である。</p><h4>3. モデルの限界</h4><p>実物では接触面の変形、荷重の偏り、回転、隣接面の接触、静止摩擦から動摩擦への移行が影響する。最大静止力の比較は滑り出し直前の理想モデルであり、引き出したあとの崩れ方を予測するには追加条件が必要となる。</p>"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>積層した部材にどの経路で力が伝わるかを評価することは、積荷の固定や機械部品の接触設計に役立つ。摩擦面を変えることで運動を調整するという考え方も、制動装置のモデル化につながる。</p><p>おじさんは積み木をつるし、滑らせ、積んで、真ん中を抜いた。積み方を変え、もう一度抜いた。積み木で何かを作る予定は特になかった。</p>"
+  },
+  "origin": "inspired",
+  "sources": [
+    {
+      "title": "東京大学 2017年度 第2次学力試験 物理 第1問（ユーザー提示画像1–3頁を着想元として改題）",
+      "url": "https://www.u-tokyo.ac.jp/ja/admissions/undergraduate/e01_04.html",
+      "scope": "提示画像でばね・部分粗面・滑車・積層の機構を確認（2027-01-02）。原文・原図・原設問配列を転載せず、独立した逆問題・グラフ・限界比較を構成。本解答は東京大学が公表したものではない。"
+    },
+    {
+      "title": "東京大学 第2次学力試験入学試験問題等の2次利用について（2024年7月1日改定）",
+      "url": "https://www.u-tokyo.ac.jp/content/400243232.pdf",
+      "scope": "2027-01-02確認。出典・改変・独自解答明示、公表後1か月以内の報告、第三者権利処理に関する条件。"
+    }
+  ],
+  "rightsReview": "原典の提示画像を参照し、ばね・部分粗面・滑車・9個積み木の配置という物理機構を保持。原文、原図、誘導の配列は使用せず、時間・距離・引張力の測定逆算と限界競合を独立設計した。東大公式二次利用条件を確認済み。改題・独自解答を明示し、第三者素材を転載しない。二次利用に該当する場合の公表後1か月以内の報告は管理者が実施する必要がある（未提出）。",
+  "verification": "全7問の高校範囲試解。仕事の面積と半周期による停止距離、二物体の張力正値、各接触の摩擦容量と力の配分、数値の単位・有効数字を独立検算。固有単体検査とブラウザ検査を追加。独立した人間の高校生・教員の試解と手元の実画面目視は未実施。"
+}
