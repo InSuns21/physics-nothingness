@@ -19,7 +19,7 @@ export function slopeGraphic(s){
   coils+='<rect x="'+x+'" y="42" width="'+width+'" height="54" fill="'+(active?'#e5edf4':'#fff')+'" stroke="#536575" stroke-width="1.5"/>';
  }
  // Fixed magnet viewport; track translates. Its left edge is offset phase from rear loop.
- const arrows=s.v>0?'<path d="M191 50h20l-5-4m5 4-5 4M235 88h-20l5-4m-5 4 5 4" stroke="#a64b21" stroke-width="2" fill="none"/>':'';
+ const arrows=s.v>0?[0,1].map(j=>{const cx=base+(j+.5)*width,sign=j===0?1:-1,end=cx+sign*13,start=cx-sign*13;return '<path d="M'+start+' 42H'+end+'l'+(-sign*5)+' -4m'+(sign*5)+' 4l'+(-sign*5)+' 4" stroke="#a64b21" stroke-width="2.5" fill="none"/>';}).join(''):'';
  return '<svg viewBox="0 0 436 136" role="img" aria-label="磁石の下に独立コイルが連続し、磁石と重なる2回路が移り変わる。"><defs><clipPath id="em268-track-clip"><rect x="16" y="35" width="404" height="68"/></clipPath></defs><g clip-path="url(#em268-track-clip)"><path d="M16 35H420M16 103H420" stroke="#8795a0" stroke-width="4"/>'+coils+'<rect x="'+left+'" y="42" width="'+width+'" height="54" fill="#aac9df" fill-opacity=".8" stroke="#17678d" stroke-width="2"/>'+arrows+'</g><g font-size="14" fill="#263746" text-anchor="middle"><text x="218" y="24">磁石に追従する視点</text><text x="218" y="76">磁石</text><text x="218" y="126">斜面下向き →</text></g></svg>';
 }
 export function slopeGraph(p,s){
