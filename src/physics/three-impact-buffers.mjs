@@ -14,7 +14,7 @@ export function bufferState(p,q){
 const fmt=(x,n=2)=>(Math.abs(x)<1e-10?0:x).toFixed(n);
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 export function bufferOutput(p,s){
- return 't = '+fmt(s.t,3)+' s / '+s.rows.map((z,i)=>['S','R','V'][i]+': x = '+fmt(Math.max(0,z.x),3)+' m, P = '+fmt(z.f/1000,2)+' kN').join(' / ');
+ return 't = '+fmt(s.t,3)+' s / '+s.rows.map((z,i)=>['S','R','V'][i]+': x = '+fmt(Math.max(0,z.x),3)+' m, F = '+fmt(z.f/1000,2)+' kN').join(' / ');
 }
 export function bufferDevice(p,s){
  const rows=s.rows.map((z,i)=>{
@@ -30,7 +30,7 @@ export function bufferGraph(p,s){
  const colors=['#216b99','#a64b21','#20806d'];
  const curve=i=>Array.from({length:151},(_,j)=>{const q=5*j/150,f=bufferState(p,q).rows[i].f*p.D/p.E;return (j?'L':'M')+X(q)+' '+Y(f);}).join(' ');
  const paths=colors.map((color,i)=>'<path d="'+(i===1?'M44 103H168V158H354':curve(i))+'" stroke="'+color+'" stroke-width="2.5" fill="none"/><circle cx="'+X(s.q)+'" cy="'+Y(s.rows[i].f*p.D/p.E)+'" r="4" fill="'+color+'" stroke="white"/>').join('');
- return '<svg viewBox="0 0 400 195" role="img" aria-label="接触後の時刻と各部品の力の時間変化"><path d="M44 35V158H370M44 48H354M44 103H354" fill="none" stroke="#9aa7b1" stroke-dasharray="3 3"/>'+paths+'<g font-size="13" fill="#263746"><text x="12" y="22">P / (E/D)</text><text x="29" y="52">2</text><text x="29" y="107">1</text><text x="30" y="174">0</text><text x="347" y="180">t / τ</text><text x="155" y="65" fill="#216b99">S</text><text x="115" y="95" fill="#a64b21">R</text><text x="85" y="130" fill="#20806d">V</text></g></svg>';
+ return '<svg viewBox="0 0 400 195" role="img" aria-label="接触後の時刻と各部品の力の時間変化"><path d="M44 35V158H370M44 48H354M44 103H354" fill="none" stroke="#9aa7b1" stroke-dasharray="3 3"/>'+paths+'<g font-size="13" fill="#263746"><text x="12" y="22">F / (E/D)</text><text x="29" y="52">2</text><text x="29" y="107">1</text><text x="30" y="174">0</text><text x="347" y="180">t / τ</text><text x="155" y="65" fill="#216b99">S</text><text x="115" y="95" fill="#a64b21">R</text><text x="85" y="130" fill="#20806d">V</text></g></svg>';
 }
 export function bufferAnimation(a){
  const p=bufferParams(a.params),s=bufferState(p,0);
