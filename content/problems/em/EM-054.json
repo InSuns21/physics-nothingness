@@ -1,0 +1,140 @@
+{
+  "id": "EM-054",
+  "title": "ダイオードをたくさん買ってくるおじさん",
+  "category": "EM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "tags": [
+    "コンデンサー",
+    "電位",
+    "直流回路",
+    "保存則"
+  ],
+  "difficulty": "D3",
+  "estimatedMinutes": 35,
+  "mathLevel": "high-school",
+  "formulaIds": [
+    "EM-CAPACITANCE-01",
+    "EM-CAP-ENERGY-01",
+    "EM-OHM-01",
+    "EM-POWER-01",
+    "EM-KIRCHHOFF-01"
+  ],
+  "prerequisites": [
+    "コンデンサーの電荷と静電エネルギー",
+    "電荷保存",
+    "電池の仕事とジュール熱",
+    "等比数列"
+  ],
+  "assumptions": [
+    "ダイオードは順方向にだけ有限の抵抗を介して電流を通し、逆方向には電流を通さない。順方向の電流がなくなったときの電圧降下は0とする。",
+    "切替電源は理想的で、各切替のあと電荷移動が止まるまで十分待つ。寄生容量・漏れ・自己誘導を無視する。外部の負荷は接続しない。"
+  ],
+  "problem": "<p>おじさんはダイオードとコンデンサーをたくさん買ってきた。図のように、コンデンサーを二列に並べ、一方の列の点からもう一方の列の点へ向けてダイオードを順番に接続した。</p><p>点 \\(G\\) を電位0の基準とし、切替電源は点 \\(B_0\\) の電位を \\(b\\) または \\(-a\\) に保つことができる（\\(a,b>0\\)）。ダイオードは \\(B_{j-1}\\) から \\(A_j\\) へ、また \\(A_j\\) から \\(B_j\\) へ向かう電流だけを通す。順方向に電流が流れるときには有限の抵抗があるが、電流が止まると順方向の電圧降下は0になる。</p><p>上の列の \\(j\\) 番目のコンデンサーは \\(A_{j-1}\\) と \\(A_j\\) の間（\\(A_0=G\\)）、下の列のものは \\(B_{j-1}\\) と \\(B_j\\) の間にある。最初はすべてのコンデンサーに電荷がない。電源を高い方の電位 \\(b\\) に接続して十分待ち、次に低い方の電位 \\(-a\\) に切り替えて十分待つ。この一連の操作を1回と数える。</p><p>配線の抵抗、寄生容量、漏れ、自己誘導を無視し、外部の負荷はつながない。以下は紙上の理想回路について考える。</p>",
+  "diagram": {
+    "kind": "svg",
+    "svg": "<svg viewBox=\"0 0 475 252\" role=\"img\" aria-label=\"二段のコンデンサー列と交互に向いたダイオード、切替電源。\"><g stroke=\"#435462\" stroke-width=\"2\" fill=\"none\"><path d=\"M60 64H29V105M29 149V190H60\"/><rect x=\"8\" y=\"105\" width=\"42\" height=\"44\" rx=\"3\" fill=\"#f2f5f7\"/><path d=\"M60 64H100M110 64H150M100 52V76M110 52V76\"/><path d=\"M60 190H145M155 190H240M145 178V202M155 178V202\"/><g data-diode=\"1\" stroke=\"#435462\" stroke-width=\"2\" transform=\"translate(105 127) rotate(-54.46232220802562)\"><path d=\"M-77.42092740338364 0H-9M8 0H77.42092740338364M8 -10V10\"/><path d=\"M-9 -9L8 0L-9 9Z\" fill=\"#fff\"/></g><g data-diode=\"2\" stroke=\"#435462\" stroke-width=\"2\" transform=\"translate(195 127) rotate(54.46232220802562)\"><path d=\"M-77.42092740338364 0H-9M8 0H77.42092740338364M8 -10V10\"/><path d=\"M-9 -9L8 0L-9 9Z\" fill=\"#fff\"/></g><path d=\"M150 64H235M245 64H330M235 52V76M245 52V76\"/><path d=\"M240 190H325M335 190H420M325 178V202M335 178V202\"/><g data-diode=\"3\" stroke=\"#435462\" stroke-width=\"2\" transform=\"translate(285 127) rotate(-54.46232220802562)\"><path d=\"M-77.42092740338364 0H-9M8 0H77.42092740338364M8 -10V10\"/><path d=\"M-9 -9L8 0L-9 9Z\" fill=\"#fff\"/></g><g data-diode=\"4\" stroke=\"#435462\" stroke-width=\"2\" transform=\"translate(375 127) rotate(54.46232220802562)\"><path d=\"M-77.42092740338364 0H-9M8 0H77.42092740338364M8 -10V10\"/><path d=\"M-9 -9L8 0L-9 9Z\" fill=\"#fff\"/></g><circle cx=\"60\" cy=\"64\" r=\"3.2\" fill=\"#435462\" stroke=\"none\"/><circle cx=\"60\" cy=\"190\" r=\"3.2\" fill=\"#435462\" stroke=\"none\"/><circle cx=\"150\" cy=\"64\" r=\"3.2\" fill=\"#435462\" stroke=\"none\"/><circle cx=\"240\" cy=\"190\" r=\"3.2\" fill=\"#435462\" stroke=\"none\"/><circle cx=\"330\" cy=\"64\" r=\"3.2\" fill=\"#435462\" stroke=\"none\"/><circle cx=\"420\" cy=\"190\" r=\"3.2\" fill=\"#435462\" stroke=\"none\"/></g><g fill=\"#263746\" font-size=\"14\"><text x=\"29\" y=\"122\" text-anchor=\"middle\" font-size=\"12\">切替</text><text x=\"29\" y=\"139\" text-anchor=\"middle\" font-size=\"12\">電源</text><text x=\"60\" y=\"45\" class=\"svg-math-upright\" text-anchor=\"middle\">G</text><text x=\"60\" y=\"212\" class=\"svg-math-upright\" text-anchor=\"middle\"><tspan>B</tspan><tspan baseline-shift=\"sub\" class=\"svg-math-script\" font-style=\"normal\">0</tspan></text><text x=\"150\" y=\"45\" class=\"svg-math-upright\" text-anchor=\"middle\"><tspan>A</tspan><tspan baseline-shift=\"sub\" class=\"svg-math-script\" font-style=\"normal\">1</tspan></text><text x=\"240\" y=\"212\" class=\"svg-math-upright\" text-anchor=\"middle\"><tspan>B</tspan><tspan baseline-shift=\"sub\" class=\"svg-math-script\" font-style=\"normal\">1</tspan></text><text x=\"105\" y=\"18\" class=\"svg-math-label\" text-anchor=\"middle\"><tspan>C</tspan><tspan baseline-shift=\"sub\" class=\"svg-math-script\" font-style=\"normal\">A1</tspan></text><text x=\"150\" y=\"239\" class=\"svg-math-label\" text-anchor=\"middle\"><tspan>C</tspan><tspan baseline-shift=\"sub\" class=\"svg-math-script\" font-style=\"normal\">B1</tspan></text><text x=\"330\" y=\"45\" class=\"svg-math-upright\" text-anchor=\"middle\"><tspan>A</tspan><tspan baseline-shift=\"sub\" class=\"svg-math-script\" font-style=\"normal\">2</tspan></text><text x=\"420\" y=\"212\" class=\"svg-math-upright\" text-anchor=\"middle\"><tspan>B</tspan><tspan baseline-shift=\"sub\" class=\"svg-math-script\" font-style=\"normal\">2</tspan></text><text x=\"240\" y=\"18\" class=\"svg-math-label\" text-anchor=\"middle\"><tspan>C</tspan><tspan baseline-shift=\"sub\" class=\"svg-math-script\" font-style=\"normal\">A2</tspan></text><text x=\"330\" y=\"239\" class=\"svg-math-label\" text-anchor=\"middle\"><tspan>C</tspan><tspan baseline-shift=\"sub\" class=\"svg-math-script\" font-style=\"normal\">B2</tspan></text></g></svg>",
+    "caption": "図1　二段の場合の接続。左端のGと切替電源は共通の基準電位を持つ。各斜線上のダイオードは下の列→上の列→下の列の順に向く。三段以上も右へ同じ接続を繰り返す。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>まず \\(A_1,B_1\\) までの一段だけを考える。上側の容量を \\(C_A\\)、下側の容量を \\(C_B\\) とする。最初の高い方の電位への接続を終えた時点で、\\(A_1,B_1\\) の電位および二つのコンデンサーの電荷を求めよ。次に低い方へ切り替えた直後（ダイオードを通じる電荷移動が始まる前）の両点の電位を求め、どちらのダイオードを通じて電荷が移動するか説明せよ。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>一段の回路で、\\(n\\) 回目の操作終了時の下側のコンデンサーの電圧（\\(B_1\\) の電位から \\(B_0\\) の電位を引いた値）を \\(z_n\\) とする。\\(z_0=0\\) とおく。</p><p>\\(n\\) 回目の高い方への接続終了時に \\(A_1\\) の電位が \\(b\\) であるとして、低い方に切り替えたあとの電荷保存から \\(z_n\\) と \\(z_{n-1}\\) の関係を導け。この関係から \\(z_n\\) の一般式を求め、次の高い方への切替で再び \\(A_1\\) の電位が \\(b\\) になる理由を示せ。最後に \\(n\\) が限りなく大きいときの \\(z_n\\) を求めよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>問2の \\(n\\) 回目の低い方への切替後、\\(A_1\\) から \\(B_1\\) へ移動した正電荷の量を \\(q_n\\) とする。\\(q_n\\) を求めよ。切替直後から電荷移動終了までに切替電源が回路にする仕事と、二つのコンデンサーの静電エネルギーの変化を考え、その半周期にダイオードの抵抗で発生する熱 \\(H_n\\) を求めよ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>次に \\(N\\) 段の回路を考える。すべての容量を \\(C\\) とする。十分な回数の操作の極限で、高い方に接続したときは \\(B_{j-1}\\) と \\(A_j\\) の電位が等しく、低い方に接続したときは \\(A_j\\) と \\(B_j\\) の電位が等しくなった（\\(j=1,2,\\ldots,N\\)）。この状態では切替に伴う電荷移動がない。</p><p>高い方への接続時の \\(A_j,B_j\\) の電位を求めよ。また各コンデンサーの電圧が切替の前後で変わらないことを用いて、回路全体に蓄えられる静電エネルギー \\(U_N\\) を求めよ。段数を2倍にすると最終段の電位と静電エネルギーはそれぞれどう変わるか、式に基づき説明せよ。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>一段の場合、\\(a=1.0\\,\\mathrm V,\\ b=2.0\\,\\mathrm V,\\ C_A=2.0\\,\\mathrm{\\mu F},\\ C_B=1.0\\,\\mathrm{\\mu F}\\) とする。\\(z_1,z_2,H_1\\) を求めよ。</p><p>別の多段回路では、すべての容量が \\(1.0\\,\\mathrm{\\mu F}\\)、高い方の電位が \\(2.0\\,\\mathrm V\\) である。定常状態で高い方に接続したところ、最終段の上側の点は \\(11\\,\\mathrm V\\)、下側の点は \\(14\\,\\mathrm V\\) であった。低い方の電位、段数、全静電エネルギーを求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>高い方に接続すると、\\(B_0\\) から \\(A_1\\) へ正電荷が流れて上側のコンデンサーが充電されます。電流が止まったとき \\(A_1\\) は \\(B_0\\) と等電位です。下側は初め無電荷で、\\(B_1\\) の電位は \\(B_0\\) と同じです。</p>\\[\\boxed{V_{A_1}=V_{B_1}=b},\\qquad Q_A=C_A b,\\quad Q_B=0.\\]<p>ここで \\(Q_A,Q_B\\) はそれぞれ \\(A_1,B_1\\) 側の極板の符号付き電荷です。</p><p>低い方に切り替えた直後、各コンデンサーの電荷（したがって両端の電圧）は変化していません。上側の基準 \\(G\\) は変わらず、下側の \\(B_0\\) だけが \\(b\\) から \\(-a\\) に変わるので</p>\\[\\boxed{V_{A_1}=b,\\quad V_{B_1}=-a}.\\]<p>\\(V_{A_1}>V_{B_1}\\) なので、\\(A_1\\) から \\(B_1\\) へ正電荷が流れます。\\(B_0\\) から \\(A_1\\) の向きは逆バイアスとなり電流は流れません。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>\\(\\Delta=a+b\\) とおきます。\\(n\\) 回目の低い方への切替直後、上側の極板の電荷は \\(C_A b\\)、下側の極板の電荷は \\(C_Bz_{n-1}\\) です。電位はそれぞれ \\(b,-a+z_{n-1}\\) です。</p><p>\\(z_{n-1}<\\Delta\\) ならば上側から下側へ電荷が流れ、十分待つと両点は等電位 \\(-a+z_n\\) になります。これら二つの極板全体から外へ電荷が出入りしないので</p>\\[C_A b+C_Bz_{n-1}=C_A(-a+z_n)+C_Bz_n.\\]\\[\\boxed{z_n=\\frac{C_A\\Delta+C_B z_{n-1}}{C_A+C_B}}.\\]<p>\\(r=C_B/(C_A+C_B)\\) とおけば \\(0<r<1\\) であり、</p>\\[\\Delta-z_n=r(\\Delta-z_{n-1}).\\]<p>初期値 \\(z_0=0\\) から、</p>\\[\\boxed{z_n=\\Delta(1-r^n)},\\qquad 0<z_n<\\Delta\\quad(n\\ge1).\\]<p>次に高い方へ切り替えると \\(B_1\\) の電位は \\(b+z_n\\) に上がり、\\(A_1\\) は \\(-a+z_n<b\\) のままです。従って \\(B_0\\) から \\(A_1\\) へ電荷が流れて \\(A_1\\) は再び \\(b\\) になります。この間 \\(B_1\\) は \\(A_1\\) より高電位であり、下側の電荷は変わりません。問1の最初の接続を起点に、各回で仮定が成立します。</p><p>\\(r^n\\) は0へ近づくので、\\(\\boxed{\\lim_{n\\to\\infty}z_n=a+b}\\) です。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>下側の \\(B_1\\) 極板の電荷増加が移動量です。</p>\\[q_n=C_B(z_n-z_{n-1})=C_A(b+a-z_n).\\]\\[C_*=\\frac{C_AC_B}{C_A+C_B},\\quad d=\\Delta-z_{n-1}\\quad\\text{とおくと}\\quad\\boxed{q_n=C_*d}.\\]<p>低い方に接続したまま下側の \\(B_1\\) 極板に正電荷 \\(q_n\\) が増えると、反対側の \\(B_0\\) 極板には \\(-q_n\\) の電荷変化が生じます。電源は電位 \\(-a\\) の端子に符号付き電荷 \\(-q_n\\) を供給するため、その仕事は</p>\\[\\boxed{W_n=(-a)(-q_n)=a q_n}.\\]<p>上側の電圧は \\(b\\) から \\(b-q_n/C_A\\)、下側は \\(z_{n-1}\\) から \\(z_{n-1}+q_n/C_B\\) に変わります。静電エネルギーの増加量は</p>\\[\\begin{aligned}\\Delta U_n={}&\\frac{C_A}{2}\\left[\\left(b-\\frac{q_n}{C_A}\\right)^2-b^2\\right]\\\\&+\\frac{C_B}{2}\\left[\\left(z_{n-1}+\\frac{q_n}{C_B}\\right)^2-z_{n-1}^2\\right]\\\\={}&(z_{n-1}-b)q_n+\\frac{q_n^2}{2}\\left(\\frac1{C_A}+\\frac1{C_B}\\right).\\end{aligned}\\]<p>電源の仕事のうち静電エネルギーの増加にならなかった分が熱です。</p>\\[\\begin{aligned}H_n&=W_n-\\Delta U_n\\\\&=dq_n-\\frac{q_n^2}{2C_*}\\\\&=\\boxed{\\frac12 C_*d^2=\\frac12 C_*(a+b)^2 r^{2(n-1)}}.\\end{aligned}\\]<p>常に非負であり、移動前の電位差が小さくなるにつれて減少します。高い方への接続時の発熱はこの値には含めません。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>高い方への接続時の \\(A_j,B_j\\) の電位をそれぞれ \\(u_j,v_j\\) とします。電荷移動がないので、上側の列は基準 \\(G\\) が固定されており、すべての \\(A_j\\) は切替後も電位 \\(u_j\\) のままです。一方、下側の列では各コンデンサーの電圧が変化せず、\\(B_0\\) が \\(\\Delta=a+b\\) だけ下がるため、すべての \\(B_j\\) が同じだけ下がります。</p><p>与えられた等電位条件は</p>\\[u_j=v_{j-1},\\qquad u_j=v_j-\\Delta,\\qquad v_0=b.\\]<p>従って \\(v_j-v_{j-1}=\\Delta\\) です。この差が各段で同じなので</p>\\[\\boxed{u_j=b+(j-1)\\Delta,\\qquad v_j=b+j\\Delta}.\\]<p>上側の最初のコンデンサーの電圧は \\(b\\)、それ以外の上側の \\(N-1\\) 個と下側の \\(N\\) 個はすべて \\(\\Delta\\) です。各コンデンサーの静電エネルギー \\(CV^2/2\\) を加えると</p>\\[\\boxed{U_N=\\frac C2\\left[b^2+(2N-1)\\Delta^2\\right]}.\\]<p>段数を \\(2N\\) にすると最終段の下側電位は \\(b+2N\\Delta\\) になり、増加分は \\(N\\Delta\\) です。静電エネルギーは \\(U_{2N}=U_N+NC\\Delta^2\\) になります。基準からの電位の二乗を全容量に掛けるのではなく、個々のコンデンサーの両端の電圧を使うことが大切です。電圧の増加は段数に比例しますが、蓄積エネルギーも段数に対して一次式です。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>一段の場合は \\(\\Delta=3.0\\,\\mathrm V,\\ r=1/3,\\ C_*=2/3\\,\\mathrm{\\mu F}\\) です。</p>\\[\\begin{aligned}z_1&=3(1-1/3)=\\boxed{2.0\\,\\mathrm V},\\\\z_2&=3(1-1/9)=\\frac83\\,\\mathrm V\\simeq\\boxed{2.7\\,\\mathrm V},\\\\H_1&=\\tfrac12\\cdot\\tfrac23\\cdot3^2\\,\\mathrm{\\mu J}=\\boxed{3.0\\,\\mathrm{\\mu J}}.\\end{aligned}\\]<p>多段回路の最終段の二点の電位差は \\(\\Delta\\) に等しいので</p>\\[\\Delta=14-11=3\\,\\mathrm V,\\qquad a=\\Delta-b=1\\,\\mathrm V.\\]<p>低い方の電位は \\(\\boxed{-1.0\\,\\mathrm V}\\) です。段数について \\(14=2+3N\\) より \\(\\boxed{N=4}\\)。容量はすべて \\(1.0\\,\\mathrm{\\mu F}\\) なので、</p>\\[U_4=\\frac12(2^2+7\\cdot3^2)\\,\\mathrm{\\mu J}=33.5\\,\\mathrm{\\mu J}\\simeq\\boxed{34\\,\\mathrm{\\mu J}}.\\]<p>上側の最初の1個を除き、7個が3 Vずつの電圧を持つことからも確認できます。</p>"
+    }
+  ],
+  "numericalResult": "一段：2.0 V、8/3 V（約2.7 V）、3.0 μJ。多段：低電位 −1.0 V、4段、33.5 μJ（約34 μJ）。",
+  "questionFormats": [
+    "numerical",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "qualitative": [
+      1,
+      2,
+      4
+    ]
+  },
+  "animation": {
+    "kind": "diode-ladder",
+    "afterQuestion": 2,
+    "params": {
+      "a": 1,
+      "b": 2,
+      "CA": 2,
+      "CB": 1,
+      "cycles": 6,
+      "playSeconds": 8
+    },
+    "caption": "操作の半周期終了状態を表示。青いダイオードはその半周期に電荷が流れた経路であり、終了時点の電流は0。時間尺度は表さない。",
+    "learningGoal": "電源の切替によるB列の電位移動、ダイオードの導通方向、下側コンデンサーの電圧が上限へ近づく過程を追う。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>おじさんは電圧が上がったことを確認した。もう少し部品を買ってくれば、さらに高くできそうである。何に使うかはまだ決めていない。</p><p>この回路はコッククロフト・ウォルトン回路と呼ばれます。ダイオードによる一方向の電荷移送とコンデンサーの電圧の加算を組み合わせ、低い交流電圧から高い直流電圧を得る方式です。コッククロフトとウォルトンは粒子加速器の電源に利用しました。実際には負荷への電荷供給、漏れ、素子の電圧降下、絶縁などが電圧を制限し、理想式のまま無限に昇圧できるわけではありません。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：電荷再分配の緩和と散逸",
+    "html": "<p>問3では電荷移動の前後だけを考えました。今度はダイオードが順方向に導通している間の抵抗を \\(R\\) とし、低い方への切替直後を \\(t=0\\) とします。移動済みの電荷を \\(q(t)\\) とすると、ダイオードの両端の電位差は \\(d-q(t)/C_*\\) です。電流 \\(I=dq/dt\\) とオームの法則から</p>\\[R\\frac{dq}{dt}=d-\\frac{q}{C_*}.\\]<p>右辺は未移動電荷 \\(q_\\infty-q\\) に比例します。\\(q_\\infty=C_*d\\) とおいて変数分離し、初期条件 \\(q(0)=0\\) を入れると</p>\\[\\log\\frac{q_\\infty-q}{q_\\infty}=-\\frac{t}{RC_*},\\quad q(t)=C_*d\\left(1-e^{-t/(RC_*)}\\right).\\]<p>従って \\(I(t)=(d/R)e^{-t/(RC_*)}\\) であり、時定数は \\(RC_*\\) です。電流を二乗して積分すれば、十分長い時間に生じる熱は</p>\\[\\int_0^\\infty RI(t)^2\\,dt=\\frac{d^2}{R}\\frac{RC_*}{2}=\\frac12 C_*d^2.\\]<p>通常解答と一致し、抵抗は熱の総量でなく緩和時間を決めることが分かります。スイッチの切替間隔が時定数と同程度なら電荷移動は途中で終わり、問2の漸化式はそのまま使えません。多段回路に負荷をつないだ場合には各段の電荷が持ち去られるため、定常電位にも別の収支が必要です。</p>"
+  },
+  "sources": [
+    {
+      "title": "東京大学 2011年度物理 第2問（利用者提示画像・冊子3–4頁）",
+      "url": "https://www.u-tokyo.ac.jp/ja/admissions/undergraduate/e01_04.html",
+      "scope": "2027-01-02提示画像を確認。リンクは大学公式の過去問案内（2011原本は未確認）。一般的なコッククロフト・ウォルトン回路の機構を着想元とし、文章・図・設問を独立制作。大学公表解答ではない。"
+    },
+    {
+      "title": "東京大学第2次学力試験入学試験問題等の2次利用について（2024-07-01改定）",
+      "url": "https://www.u-tokyo.ac.jp/content/400243232.pdf",
+      "scope": "2027-01-02確認。二次利用時の出典・改変・非公式解答・報告・第三者権利の条件。"
+    },
+    {
+      "title": "IEEE Technology Navigator: Voltage multipliers",
+      "url": "https://technav.ieee.org/topic/voltage-multipliers/",
+      "scope": "2027-01-02確認。ダイオードとコンデンサーのはしご形回路、昇圧原理、粒子加速器の用途。文章・図を転載しない。"
+    }
+  ],
+  "rightsReview": "提示画像の原文・原図・設問配列・特徴的誘導を転載せず、IEEEの独立技術資料でも確認した実在の一般回路と物理法則から、非対称二水準、異容量の反復充電・熱、逆推定を独立設計。大学公式二次利用条件確認済み。2011年度公式原本・第三者権利の確認は未完、原典の創作的表現は利用しない。大学公表解答ではない。二次利用報告は未送信。",
+  "verification": "同一担当による高校生役の試解・教員役の電荷保存とエネルギー検算、極限・単位・数値の確認。半周期の状態を固有Node試験で検査する。固有ブラウザ検査で操作・SVGラベル・印刷を確認する。独立した人間の試解、手元の実ブラウザ目視・実機は未実施。"
+}
