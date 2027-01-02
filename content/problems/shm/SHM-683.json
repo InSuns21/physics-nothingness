@@ -1,0 +1,139 @@
+{
+  "id": "SHM-683",
+  "title": "風呂で円柱を沈めたり浮かべたりするおじさん",
+  "category": "SHM",
+  "track": "normal",
+  "status": "formal",
+  "origin": "inspired",
+  "difficulty": "D3",
+  "estimatedMinutes": 30,
+  "mathLevel": "high-school",
+  "tags": [
+    "浮力",
+    "単振動",
+    "保存則",
+    "運動方程式",
+    "場合分け",
+    "グラフ",
+    "重心"
+  ],
+  "formulaIds": [
+    "MEC-BUOYANCY-01",
+    "MEC-NEWTON-01",
+    "MEC-ENERGY-01",
+    "SHM-RESTORING-01",
+    "SHM-PERIOD-01"
+  ],
+  "prerequisites": [
+    "アルキメデスの原理",
+    "仕事と運動エネルギー",
+    "単振動"
+  ],
+  "assumptions": [
+    "液体は非圧縮性で、こぼれない。液面は常に水平であり、液体の運動に伴う慣性、抵抗、表面張力および空気の浮力・抵抗を無視する。",
+    "円柱は姿勢を保ち鉛直方向だけに運動し、容器の壁や底に触れない。容器には十分な深さと高さがある。"
+  ],
+  "problem": "<p>あるおじさんは入浴中、底面積 \\(S\\)、高さ \\(L\\)、質量 \\(m\\) の一様な円柱を持ち出した。水の密度を \\(\\rho\\)、重力加速度の大きさを \\(g\\) とする。円柱は水に浮き、\\(0\\lt m\\lt \\rho SL\\) である。おじさんは広い浴槽と底面積 \\(A\\)（\\(A\\gt S\\)）の円筒容器で、同じ円柱を使って遊んだ。広い浴槽では液面の変化を無視できる。円柱の上面に軽い糸を結び、取り外すこともできる。</p>",
+  "diagram": {
+    "svg": "<svg viewBox=\"0 0 420 225\" role=\"img\" aria-label=\"広い浴槽と狭い円筒容器に同じ円柱を浮かべる。各水面を破線で示す。\"><g fill=\"#dceef8\"><path d=\"M18 112H211V190H18Z\"/><path d=\"M267 112H400V190H267Z\"/></g><g fill=\"none\" stroke=\"#344454\" stroke-width=\"2\"><path d=\"M18 64V190H211V64M267 64V190H400V64\"/><path d=\"M18 112H211M267 112H400\" stroke=\"#397eaa\"/><path d=\"M87 112H147M304 112H364\" stroke=\"#397eaa\" stroke-dasharray=\"4 3\"/></g><g fill=\"#f5e4ce\" stroke=\"#344454\" stroke-width=\"2\"><rect x=\"87\" y=\"72\" width=\"60\" height=\"100\"/><rect x=\"304\" y=\"72\" width=\"60\" height=\"100\"/></g><path d=\"M87 112H147M304 112H364\" stroke=\"#397eaa\" stroke-dasharray=\"4 3\"/><g fill=\"none\" stroke=\"#344454\"><path d=\"M117 72V30M334 72V30\" stroke-dasharray=\"4 3\"/><path d=\"M155 72H175M155 172H175M170 72V172M165 72H175M165 172H175\"/></g><g font-size=\"14\" fill=\"#263746\" text-anchor=\"middle\"><text x=\"117\" y=\"21\">糸</text><text x=\"334\" y=\"21\">糸</text><text x=\"117\" y=\"101\" class=\"svg-math-label\">S</text><text x=\"334\" y=\"101\" class=\"svg-math-label\">S</text><text x=\"185\" y=\"125\" class=\"svg-math-label\">L</text><text x=\"112\" y=\"211\">広い浴槽</text><text x=\"334\" y=\"211\">容器（<tspan class=\"svg-math-label\">A</tspan>）</text></g></svg>",
+    "caption": "図1　同じ円柱を浮かべた二つの容器（模式図）。"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "html": "<p>狭い容器で円柱を静かに浮かべたときの水没部分の長さを \\(d\\) とする。円柱を糸で鉛直上向きに \\(x\\) だけゆっくり引き上げると、液面は \\(y\\) だけ下がった。円柱の下端が水面に達するまで、\\(d\\)、\\(y\\) と \\(x\\) の関係、および糸の張力 \\(P\\) を求めよ。水から完全に出るまでの引き上げ距離を \\(c\\) とする。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>問(1)の操作で糸がした仕事 \\(W\\) と円柱の重力による位置エネルギーの増加量を求めよ。液体の重力による位置エネルギーの変化を求め、その符号の理由を説明せよ。</p>"
+    },
+    {
+      "id": 3,
+      "html": "<p>糸を外して静止状態の近くで円柱を振動させる。広い浴槽と狭い容器における単振動の周期を \\(T_0,T_A\\) とする。両者を求め、周期の測定値の比 \\(r=T_A/T_0\\) だけから \\(A/S\\) を表せ。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>今度は円柱を完全に水没させ、その上端が液面から深さ \\(h\\) にある位置で静かに手を離す。各容器について、円柱が浮いて静止する位置からの上向き変位を \\(x\\) とする。円柱が完全水没・部分水没・空中のときの合力を表し、合力と \\(x\\) のグラフを描け。狭い容器で円柱の下端が液面に達するために必要な \\(h\\) の最小値を求めよ。ただし \\(d>L/2\\) とする。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>最後に 円柱の底面積を \\(S=4.0\\times10^{-3}\\,\\mathrm{m^2}\\)、高さを \\(L=0.20\\,\\mathrm m\\)、質量を \\(m=0.60\\,\\mathrm{kg}\\) とする。容器の底面積は \\(A=3S\\)、水の密度は \\(\\rho=1.0\\times10^3\\,\\mathrm{kg/m^3}\\)、重力加速度の大きさは \\(g=10\\,\\mathrm{m/s^2}\\) とする。\\(h=0.18\\,\\mathrm m\\) として、広い浴槽と狭い容器で円柱が空中へ飛び出すか判定せよ。飛び出す場合は円柱の下端が液面より上に達する最大の高さを、有効数字2桁で求めよ。さらに狭い容器の問(2)の \\(W\\) と液体の位置エネルギーの変化を求めよ。</p>"
+    }
+  ],
+  "solution": [
+    {
+      "id": 1,
+      "html": "<p>円柱の質量は \\(m\\) です。静止時には浮力と重力がつり合います。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 340 180\" role=\"img\" aria-label=\"浮体の鉛直力。上向きの浮力と糸の張力、下向きの重力。自由運動では張力ゼロ。\"><rect x=\"135\" y=\"64\" width=\"70\" height=\"62\" fill=\"#f5e4ce\" stroke=\"#344454\"/><g fill=\"none\" stroke-width=\"2\"><path d=\"M150 95V24l-5 8m5 -8l5 8\" stroke=\"#195f99\"/><path d=\"M170 95V160l-5 -8m5 8l5 -8\" stroke=\"#a4521c\"/><path d=\"M170 64V10l-5 8m5 -8l5 8\" stroke=\"#344454\"/><path d=\"M290 100V50l-5 8m5 -8l5 8\" stroke=\"#344454\"/></g><g font-size=\"14\" fill=\"#263746\"><text x=\"130\" y=\"32\" class=\"svg-math-label\">B</text><text x=\"181\" y=\"12\" class=\"svg-math-label\">P</text><text x=\"181\" y=\"158\" class=\"svg-math-label\">mg</text><text x=\"300\" y=\"67\">正</text></g></svg><figcaption>円柱に働く鉛直方向の力。静止して浮いているときと自由運動では張力は0。引き上げ時のみ張力が働く。矢印は向きを示し、重なりを避けるため浮力を左にずらして表示した。</figcaption></figure>\\[\\rho gSd=mg,\\qquad d=\\frac{m}{\\rho S}.\\]<p>上に \\(x\\)、液面が下に \\(y\\) 動くと水没長は \\(d-x-y\\) です。液面の高さまでの容器の体積は \\(Ay\\) 減り、円柱の水没体積は \\(S(x+y)\\) 減ります。液体の体積は変わらないので、</p>\\[Ay=S(x+y),\\qquad y=\\frac{Sx}{A-S}.\\]<p>以後 \\(\\alpha=A/(A-S)\\) とおきます。水没長は \\(d-\\alpha x\\) です。ゆっくり引くので加速度は無視でき、上向きの張力と浮力の和が重力に等しくなります。</p>\\[\\begin{aligned}P&=mg-\\rho gS(d-\\alpha x)\\\\&=\\rho gS\\alpha x.\\end{aligned}\\]<p>水没長が0となる変位は \\(c=d/\\alpha\\) です。広い浴槽では液面が動かないので \\(\\alpha=1\\) とすれば同じ関係を使えます。</p>"
+    },
+    {
+      "id": 2,
+      "html": "<p>張力は0から \\(mg\\) まで変位に比例して増えます。張力と変位のグラフの面積は三角形なので、</p>\\[W=\\frac12mgc=\\frac{mgd}{2\\alpha}.\\]<p>円柱は高さ \\(c\\) だけ上がるため、その位置エネルギーは \\(\\Delta U_{\\mathrm c}=mgc\\) 増えます。始めも終わりも静止しており、抵抗を無視するので外力の仕事は円柱と液体の重力による位置エネルギーの変化の和です。</p>\\[\\Delta U_{\\mathrm w}=W-\\Delta U_{\\mathrm c}=-\\frac12mgc.\\]<p>液面が下がり、液体の一部が円柱の退いた下方の空間へ移ります。そのため液体の重心が下がります。</p><figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 200\" role=\"img\" aria-label=\"引き上げ前後の液体の移動。水面から失われた環状の液体が浮体のあった下部へ移る。\"><g fill=\"#dceef8\" stroke=\"none\"><path d=\"M30 65H180V173H30Z\"/><path d=\"M240 89H390V173H240Z\"/></g><g fill=\"none\" stroke=\"#344454\" stroke-width=\"2\"><path d=\"M30 25V173H180V25M240 25V173H390V25\"/><path d=\"M30 65H180M240 89H390\" stroke=\"#397eaa\"/></g><g fill=\"#f5e4ce\" stroke=\"#344454\"><rect x=\"75\" y=\"40\" width=\"60\" height=\"85\"/><rect x=\"285\" y=\"4\" width=\"60\" height=\"85\"/></g><g fill=\"#72b6d8\" opacity=\".7\"><path d=\"M30 65H75V89H30ZM135 65H180V89H135Z\"/><path d=\"M285 89H345V125H285Z\"/></g><path d=\"M196 91H222l-8 -5m8 5l-8 5\" stroke=\"#344454\" fill=\"none\"/><g font-size=\"14\" fill=\"#263746\" text-anchor=\"middle\"><text x=\"105\" y=\"190\">初め</text><text x=\"315\" y=\"190\">引き上げ後</text><text x=\"105\" y=\"150\">液体</text><text x=\"315\" y=\"150\">液体</text></g></svg><figcaption>引き上げ前後の液体の移動の模式図。濃い青色の部分は上部から下部へ移った液体を表す。</figcaption></figure>"
+    },
+    {
+      "id": 3,
+      "html": "<p>自由運動では張力がなく、上向きの合力は問(1)の張力と逆符号です。鉛直上向きを正とします（問(1)の自由物体図）。</p>\\[ma=-\\rho gS\\alpha x.\\]<p>加速度は変位に比例し逆向きなので、単振動の角振動数は \\(\\sqrt{\\rho gS\\alpha/m}\\) です。広い浴槽では \\(\\alpha=1\\)、狭い容器では \\(\\alpha=A/(A-S)\\) です。</p>\\[\\begin{aligned}T_0&=2\\pi\\sqrt{\\frac{m}{\\rho gS}},\\\\T_A&=T_0\\sqrt{\\frac{A-S}{A}}.\\end{aligned}\\]<p>測定した周期比 \\(r\\) を二乗して整理すると、</p>\\[r^2=1-\\frac SA,\\qquad \\boxed{\\frac AS=\\frac1{1-r^2}}.\\]<p>容器が狭いほど同じ変位で水没長が大きく変わり、復元力が強くなります。</p>"
+    },
+    {
+      "id": 4,
+      "html": "<p>円柱の上端が液面に達するとき、水没長は \\(L\\) です。問(1)の関係は下向き変位にも成り立つため、完全水没に移る境界は \\(x=-b\\)、ただし \\(b=(L-d)/\\alpha\\) です。完全に水没すると押しのける体積は一定で、液面も変わりません。空中でも浮力は0となり液面は一定です。</p>\\[F=\\begin{cases}\\rho gS(L-d)&(x\\le -b),\\\\-\\rho gS\\alpha x&(-b\\le x\\le c),\\\\-mg&(c\\le x).\\end{cases}\\]<figure class=\"teaching-figure\" data-teaching-figure><svg viewBox=\"0 0 400 225\" role=\"img\" aria-label=\"合力のグラフ。完全水没では一定正、部分水没では右下がり直線、空中では一定負。\"><path d=\"M25 105H380M193.46 15V200\" stroke=\"#344454\" fill=\"none\"/><path d=\"M35 45H115L285 175H370\" stroke=\"#195f99\" stroke-width=\"3\" fill=\"none\"/><path d=\"M115 45V105M285 175V105\" stroke=\"#65798a\" stroke-dasharray=\"4 3\"/><g font-size=\"14\" fill=\"#263746\"><text x=\"198\" y=\"15\" class=\"svg-math-label\">F (N)</text><text x=\"340\" y=\"100\" class=\"svg-math-label\">x (m)</text><text x=\"197\" y=\"120\">0</text><text x=\"115\" y=\"125\" text-anchor=\"middle\" class=\"svg-math-label\">−b</text><text x=\"285\" y=\"99\" text-anchor=\"middle\" class=\"svg-math-label\">c</text><text x=\"40\" y=\"36\" class=\"svg-math-label\">ρgSL−mg</text><text x=\"304\" y=\"193\" class=\"svg-math-label\">−mg</text></g></svg><figcaption>合力と変位の関係（模式図）。傾きが変わる境界は −b と c。部分水没の傾きは −ρgSα。</figcaption></figure><p>出発位置は \\(-b-h\\) です。下端が液面に達する \\(x=c\\) までに合力がする仕事は、グラフの長方形と二つの三角形の面積の和です。\\(k=\\rho gS\\alpha\\) とおくと、</p>\\[K_c=kbh+\\frac12kb^2-\\frac12kc^2.\\]<p>初速は0ですから、この仕事が境界における運動エネルギーです。境界に達する最小の \\(h\\) では \\(K_c=0\\) となります。</p>\\[\\begin{aligned}h_{\\min}&=\\frac{c^2-b^2}{2b}\\\\&=\\frac{d^2-(L-d)^2}{2\\alpha(L-d)}\\\\&=\\boxed{\\frac{L(2d-L)}{2\\alpha(L-d)}}.\\end{aligned}\\]<p>条件 \\(d>L/2\\) により正です。これより深ければ正の速さで空中に飛び出します。広い浴槽の場合も \\(\\alpha=1\\) を代入できます。</p>"
+    },
+    {
+      "id": 5,
+      "html": "<p>まず \\(d=m/(\\rho S)=0.15\\,\\mathrm m\\) です。広い浴槽では \\(\\alpha=1\\)、狭い容器では \\(\\alpha=3/2\\) なので、問(4)より</p>\\[\\begin{aligned}h_{\\min,0}&=0.20\\,\\mathrm m,\\\\h_{\\min,A}&=\\frac{0.20}{1.5}\\,\\mathrm m\\simeq0.133\\,\\mathrm m.\\end{aligned}\\]<p>\\(h=0.18\\,\\mathrm m\\) は広い浴槽の限界より浅く、狭い容器の限界より深いため、狭い容器だけで空中へ飛び出します。完全水没中の合力は \\(\\rho gSL-mg=8.0-6.0=2.0\\,\\mathrm N\\) です。限界を超えた深さの分だけ運動エネルギーが増えます。</p>\\[K_c=(2.0)(0.18-0.20/1.5)=0.0933\\ldots\\,\\mathrm J.\\]<p>空中では重力だけが働きます。最高点までにこの運動エネルギーは円柱の重力による位置エネルギーへ変わるので、高さ \\(H\\) は</p>\\[H=\\frac{K_c}{mg}=\\frac{0.0933\\ldots}{6.0}\\,\\mathrm m\\simeq\\boxed{0.016\\,\\mathrm m}.\\]<p>引き上げ距離は \\(c=d/\\alpha=0.10\\,\\mathrm m\\)。問(2)より、</p>\\[W=\\boxed{0.30\\,\\mathrm J},\\qquad \\Delta U_{\\mathrm w}=\\boxed{-0.30\\,\\mathrm J}.\\]<p>円柱の位置エネルギーは \\(0.60\\,\\mathrm J\\) 増え、液体の減少分を加えると外力の仕事に一致します。</p>"
+    }
+  ],
+  "numericalResult": "\\(H\\simeq0.016\\,\\mathrm m,\\ W=0.30\\,\\mathrm J,\\ \\Delta U_{\\mathrm w}=-0.30\\,\\mathrm J\\)",
+  "questionFormats": [
+    "numerical",
+    "graph",
+    "qualitative"
+  ],
+  "formatEvidence": {
+    "numerical": [
+      5
+    ],
+    "graph": [
+      4
+    ],
+    "qualitative": [
+      2
+    ]
+  },
+  "animation": {
+    "kind": "bath-float",
+    "afterQuestion": 5,
+    "params": {
+      "S": 0.004,
+      "L": 0.2,
+      "m": 0.6,
+      "A": 0.012,
+      "rho": 1000,
+      "g": 10,
+      "h": 0.18
+    },
+    "caption": "同じ深さから放した狭い容器内の円柱。最初の最高点までを表示する。",
+    "learningGoal": "完全水没・部分水没・空中の切り替わりと、円柱と液面の位置の関係を確認します。"
+  },
+  "column": {
+    "person": "おじさん",
+    "html": "<p>浮体の沈み方は比重計などで密度を測る原理になります。浮体の上下振動では、押しのける体積による復元力に加え、実際には水の慣性や抵抗も重要になります。</p><p>おじさんは円柱を浮かべているうちに幼少期の記憶を取り戻し、容器まで取り替えて遊んだのでした。物理的には多くの知見が得られましたが、まだ体は洗っていません。</p>"
+  },
+  "lecture": {
+    "title": "大学入門：液体の位置エネルギーを直接求める",
+    "html": "<p>問(2)では全体系の仕事から液体の位置エネルギーを求めました。ここでは体積積分の意味を、薄い水平層の和として考えます。静止時の水面を高さ0とし、狭い容器の初めの円柱底面の高さを \\(-d\\) とします。引き上げ後の水面は \\(-y\\) で、\\(y=d-c\\) です。</p><p>最終状態では初めに円柱が占めていた \\(-d\\) から \\(-y\\) の高さに水が入り、初めに水があった \\(-y\\) から0までの環状部分の水がなくなります。それぞれの体積は \\(Sc\\)、\\((A-S)y\\) で等しいです。</p><p>密度一定の水平層の位置エネルギーは、高さ \\(z\\)、厚さ \\(dz\\)、面積 \\(C\\) に対し \\(\\rho g C z\\,dz\\) です。増えた部分から減った部分を引くと、</p>\\[\\begin{aligned}\\Delta U_{\\mathrm w}&=\\rho g\\left[S\\int_{-d}^{-y}z\\,dz-(A-S)\\int_{-y}^{0}z\\,dz\\right]\\\\&=\\frac{\\rho g}{2}(Ay^2-Sd^2).\\end{aligned}\\]<p>体積保存から \\(y=Sd/A\\) を代入すると、</p>\\[\\Delta U_{\\mathrm w}=-\\frac{\\rho gSd^2}{2}\\left(1-\\frac SA\\right)=-\\frac12mgc.\\]<p>問(2)と一致します。ここでは流体の運動エネルギーを無視できる準静的な引き上げを扱いました。高速運動では周囲の水にも運動エネルギーが生じるため、円柱だけの運動方程式では不十分になる場合があります。</p>"
+  },
+  "sources": [
+    {
+      "title": "OpenStax University Physics Volume 1 §14.4 Archimedes’ Principle and Buoyancy",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy",
+      "scope": "2027-01-02、浮力と浮沈条件の一般法則を照合。例題・図は不使用。"
+    },
+    {
+      "title": "旧東京工業大学 2017年度 物理 第1問（提示画像）／東京科学大学 入試問題案内",
+      "url": "https://admissions.isct.ac.jp/ja/013/undergraduate/examination-questions",
+      "scope": "提示画像1–3頁から円柱浮体、広狭容器、糸の一般機構に着想。URLは二次利用申請案内であり原典画像の直接URLではない。2027-01-02確認。"
+    }
+  ],
+  "rightsReview": "原典画像への接触を記録。大学の二次利用申請案内を確認したが転載・翻案許諾は取得していない。一般的な円柱浮体・水槽・糸の機構と物理法則のみを使用し、問いの順序、一般化、周期の逆推定、条件比較、数値、本文・図は独立設計。第三者独立レビュー未実施。",
+  "verification": "全問を高校物理の力・体積保存・グラフ面積から自己試解し、液体位置エネルギーを直接積分して別経路検算。固有単体・ブラウザ検査を追加。人間の独立試解・実画面目視未実施。"
+}
