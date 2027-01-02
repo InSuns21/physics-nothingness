@@ -7,8 +7,8 @@ export default async function check({page,info,ready}){
   await time.fill('0.5');await expect(root.locator('[data-state]')).toContainText('v = 0.200 m/s');
   await time.fill('1');await expect(root.locator('[data-state]')).toContainText('x = 0.080 m');await expect(root.locator('[data-state]')).toContainText('Q = 0.0641 J');
   await floor.fill('0.04');await expect(root.locator('[data-limit-state]')).toContainText('交互：全体');await expect(root.locator('[data-limit-state]')).toContainText('平行：全体');
-  await floor.fill('0.10');await expect(root.locator('[data-limit-state]')).toContainText('平行：AとB');
-  await floor.fill('0.70');await expect(root.locator('[data-limit-state]')).toContainText('交互：Aのみ 11.60 N');
+  await floor.fill('0.1');await expect(root.locator('[data-limit-state]')).toContainText('平行：AとB');
+  await floor.fill('0.7');await expect(root.locator('[data-limit-state]')).toContainText('交互：Aのみ 11.60 N');
   await root.screenshot({path:info.outputPath('mec-618-'+width+'.png')});
   await root.locator('[data-reset]').click();await expect(root.locator('[data-state]')).toContainText('x = 0.000 m');
  }
